@@ -51,6 +51,80 @@ seen = []
 hits = {"mileage": 0}
 
 
+
+# ── calling a generated method whatever its spec shape ───────────────────────────────────────────────────────
+# A route that gains a required body (magic-fill took {platform, note?}) adds a required `<op>_request` argument to
+# its generated method. The checks below are about the transport, not the body, so a required argument the caller
+# did not pass is filled with the smallest valid instance of its model: enum fields take their first allowed value,
+# strings "x", numbers 1, lists/dicts empty, nested models recursively.
+import datetime
+import importlib
+import inspect
+
+
+def _camel(name):
+    return "".join(part[:1].upper() + part[1:] for part in name.split("_"))
+
+
+def _required_params(fn):
+    return [
+        n
+        for n, p in inspect.signature(fn).parameters.items()
+        if n not in ("self", "_self") and p.kind in (p.POSITIONAL_ONLY, p.POSITIONAL_OR_KEYWORD) and p.default is p.empty
+    ]
+
+
+def _minimal_value(types, depth):
+    t = types[0] if isinstance(types, tuple) and types else types
+    if isinstance(t, list):
+        return []
+    if isinstance(t, dict):
+        return {}
+    if t is bool:
+        return False
+    if t is int:
+        return 1
+    if t is float:
+        return 1.0
+    if t is datetime.datetime:
+        return datetime.datetime(2026, 1, 1, tzinfo=datetime.timezone.utc)
+    if t is datetime.date:
+        return datetime.date(2026, 1, 1)
+    if inspect.isclass(t) and hasattr(t, "openapi_types"):
+        return minimal_model(t, depth + 1)
+    return "x"
+
+
+def minimal_model(cls, depth=0):
+    """The smallest valid instance of a generated model class (required properties only)."""
+    if depth > 8:
+        raise RuntimeError("model nesting too deep: {}".format(cls.__name__))
+    types = cls.openapi_types
+    allowed = getattr(cls, "allowed_values", {}) or {}
+    kwargs = {}
+    for name in _required_params(cls.__init__):
+        if (name,) in allowed and allowed[(name,)]:
+            kwargs[name] = next(iter(allowed[(name,)].values()))
+        else:
+            kwargs[name] = _minimal_value(types.get(name, (str,)), depth)
+    return cls(**kwargs)
+
+
+def call_filling_bodies(fn, *args, **kwargs):
+    """Call a generated API method, building any required model argument the caller left out."""
+    owner = getattr(fn, "__self__", None)
+    root = (type(owner).__module__ if owner is not None else fn.__module__).split(".")[0]
+    models = importlib.import_module(root + ".models")
+    args = list(args)
+    for name in _required_params(fn)[len(args):]:
+        if name in kwargs:
+            continue
+        cls = getattr(models, _camel(name), None)
+        if cls is None:
+            raise TypeError("{}: required argument {} has no model {}".format(fn.__name__, name, _camel(name)))
+        kwargs[name] = minimal_model(cls)
+    return fn(*args, **kwargs)
+
 def mileage(i):
     return {"id": "m{}".format(i), "date": "2026-01-0{}".format(i), "createdAt": "2026-01-01T00:00:00Z",
             "userId": "u1", "miles": "12.5", "purpose": "sourcing"}
@@ -122,17 +196,8 @@ pages = list(c.iter_pages(c.tax.list_mileage, limit=2))
 check(len(pages) == 2, "iter_pages yielded 2 pages")
 
 before = len(seen)
-# The spec gives magic-fill a required body ({platform, note?}); older specs had none. Pass it when the generated
-# method takes it, so the POST-not-retried check survives either shape.
-import inspect
-
-magic_args = ["l1"]
-if "create_listing_magic_fill_request" in inspect.signature(c.listings.create_listing_magic_fill).parameters:
-    from crossly.models import CreateListingMagicFillRequest  # models are sharded by tag under crossly.model.*
-
-    magic_args.append(CreateListingMagicFillRequest(platform="ebay"))
 try:
-    c.listings.create_listing_magic_fill(*magic_args)
+    call_filling_bodies(c.listings.create_listing_magic_fill, "l1")
     check(False, "POST 503 should raise")
 except ServerError as e:
     check(len(seen) - before == 1, "POST not retried on 503 (attempts={})".format(len(seen) - before))

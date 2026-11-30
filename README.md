@@ -132,7 +132,7 @@ carries a signed SLSA provenance attestation:
 gh attestation verify <downloaded-file> --repo crossly-dev/crossly-python
 ```
 
-PyPI shows the same attestations on each file's page, since the packages are uploaded by trusted publishing.
+Once the packages are uploaded by PyPI trusted publishing, PyPI shows the same attestations on each file's page.
 
 ## Contributing
 
