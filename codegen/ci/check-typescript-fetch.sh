@@ -25,8 +25,10 @@ node "$extras/smoke.mjs" .
 echo "::endgroup::"
 
 if [ "$(basename "$PWD")" = seller ]; then
-  echo "::group::type-check honoWebhook against hono"
+  echo "::group::type-check honoWebhook and examples/ against hono"
   rm -rf zz_hono_check && cp -r "$extras/hono-check" zz_hono_check
+  # The repo-root examples/ compile against this client too (@crossly/fetch mapped to ./src).
+  if [ -d "$ci/../../examples" ]; then mkdir -p zz_hono_check/examples && cp "$ci"/../../examples/*.ts zz_hono_check/examples/; fi
   trap 'rm -rf zz_hono_check' EXIT
   npm install --no-audit --no-fund --ignore-scripts --no-package-lock --no-save hono@4.10.8
   npx tsc -p zz_hono_check

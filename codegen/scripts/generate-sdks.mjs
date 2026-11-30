@@ -15,10 +15,11 @@
  * credential the caller holds, and no amount of documentation fixes that.
  *
  * ── WHERE THIS RUNS ──────────────────────────────────────────────────
- * On GitHub Actions in the public crossly-dev/crossly-sdk-gen repo
- * (tools/sdk-gen/ here is that repo's skeleton; tools/ci/publish-sdk-specs.mjs
- * copies this script, its two helpers, the webhook verifiers and the emitted
- * specs there). Layout differences are handled by CROSSLY_SPEC_DIR (default
+ * On GitHub Actions in each language's own public repo, crossly-dev/crossly-<lang>:
+ * tools/sdk-repo/seed.mjs copies this script, its helpers and the webhook
+ * verifiers into the repo's codegen/, and the repo's release workflow fetches the
+ * live specs from crossly.net/openapi, regenerates, tests and releases itself
+ * with build provenance. Layout differences are handled by CROSSLY_SPEC_DIR (default
  * packages/api/openapi) and by accepting either `<api>.openapi.json` or
  * `<api>.json` as the spec file name.
  *
@@ -180,7 +181,18 @@ function packageOptions(lang, api) {
   if (lang.id === 'kotlin') return ['enumPropertyNaming=UPPERCASE'];
   // Go writes enum constants unprefixed by default, so two enums that both
   // hold `date` declared `DATE` twice in one package.
-  if (lang.id === 'go') return ['enumClassPrefix=true'];
+  // The template's pubspec otherwise says `homepage: 'homepage'`, which pub.dev refuses outright.
+  if (lang.id === 'dart') {
+    return [
+      'pubHomepage=https://github.com/crossly-dev/crossly-dart',
+      `pubDescription=Crossly ${api.id} API client for Dart (generated from the OpenAPI spec)`,
+    ];
+  }
+  // gitUserId/gitRepoId: the template otherwise writes `module github.com/GIT_USER_ID/GIT_REPO_ID`. Each client is
+  // its own module in a subdirectory of crossly-dev/crossly-go (tags seller/vX.Y.Z), so the module path names it.
+  if (lang.id === 'go') {
+    return ['enumClassPrefix=true', 'gitHost=github.com', 'gitUserId=crossly-dev', `gitRepoId=crossly-go/${api.id}`];
+  }
   return [];
 }
 
@@ -505,11 +517,11 @@ writeFileSync(
     '',
     '```bash',
     'pnpm --filter @crosslister/api openapi   # derive + emit (the CI generate lane does this for you)',
-    'pnpm sdk:publish-specs                   # Actions in crossly-dev/crossly-sdk-gen regenerates all 24',
+    '# each crossly-dev/crossly-<language> repo picks up the deployed spec and releases itself',
     '```',
     '',
-    'The published clients are the `crossly-dev/crossly-<language>` mirrors, written only by',
-    'that workflow. A copy here is a snapshot (`node scripts/generate-sdks.mjs` still works',
+    'The published clients are the `crossly-dev/crossly-<language>` repos, each written only by',
+    'its own release workflow. A copy here is a snapshot (`node scripts/generate-sdks.mjs` still works',
     'locally with Java 8+, but nothing requires it).',
     '',
     '## Two APIs, two packages per language',
@@ -562,11 +574,10 @@ writeFileSync(
     '',
     '## Where generation runs',
     '',
-    'On free GitHub Actions in the public `crossly-dev/crossly-sdk-gen` repo: one job per',
-    "language and API generates, then compiles the client with that language's own",
-    'toolchain (Swift on macOS); only when every job is green does it push each language',
-    'to its `crossly-dev/crossly-<language>` mirror. Send it the current specs with',
-    '`pnpm sdk:publish-specs` (batched, on release; never per feature).',
+    "On free GitHub Actions in each language's own public repo, `crossly-dev/crossly-<language>`:",
+    'its release workflow fetches the deployed specs from crossly.net/openapi, regenerates both',
+    "clients, tests them with that language's toolchain and releases with build provenance.",
+    'Seeded and re-seeded from `tools/sdk-repo/` (`node tools/sdk-repo/seed.mjs`).',
     '',
   ].join('\n'),
 );

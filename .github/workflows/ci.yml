@@ -32,6 +32,7 @@ jobs:
         run: python check_vectors.py && python -m pip install -q flask django fastapi httpx && python ../../extras/python/selftest.py
       - name: package
         run: |
-          python -m pip install -q build
+          python -m pip install -q build twine
           python -m build seller --outdir dist
           python -m build buyer --outdir dist
+          python -m twine check --strict dist/*
