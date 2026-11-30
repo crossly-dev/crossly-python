@@ -1,6 +1,6 @@
 # Crossly Python SDK
 
-[![ci](https://github.com/crossly-dev/crossly-python/actions/workflows/ci.yml/badge.svg)](https://github.com/crossly-dev/crossly-python/actions/workflows/ci.yml) [![release](https://github.com/crossly-dev/crossly-python/actions/workflows/release.yml/badge.svg)](https://github.com/crossly-dev/crossly-python/actions/workflows/release.yml) [![PyPI](https://img.shields.io/pypi/v/crossly)](https://pypi.org/project/crossly/) [![license](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+[![ci](https://github.com/crossly-dev/crossly-python/actions/workflows/ci.yml/badge.svg)](https://github.com/crossly-dev/crossly-python/actions/workflows/ci.yml) [![release](https://github.com/crossly-dev/crossly-python/actions/workflows/release.yml/badge.svg)](https://github.com/crossly-dev/crossly-python/actions/workflows/release.yml) [![PyPI](https://img.shields.io/pypi/v/crossly)](https://pypi.org/project/crossly/) [![license](https://img.shields.io/badge/license-MIT-blue)](LICENSE) [![docs](https://img.shields.io/badge/docs-crossly.net-0a7cff)](https://crossly.net/docs/api-sdks)
 
 Official Python clients for the [Crossly](https://crossly.net) API: list once and sell across every marketplace, read
 orders, manage inventory, and receive signed webhooks. Generated from the public OpenAPI specs and released
@@ -140,10 +140,12 @@ PyPI shows the same attestations on each file's page, since the packages are upl
 next release. Open an issue instead: the fix goes into the API spec or the generator, and every language picks it
 up. [CONTRIBUTING.md](CONTRIBUTING.md) explains how to regenerate locally.
 
-## More
+## Links
 
-- API reference and guides: https://crossly.net/docs
-- Other languages: https://github.com/crossly-dev
+- [Crossly](https://crossly.net): list once, sell on eBay, Poshmark, Mercari, Depop, Etsy and more
+- [Create a free Crossly account](https://crossly.net/register)
+- SDK guide: https://crossly.net/docs/api-sdks · API reference and guides: https://crossly.net/docs
+- Other languages and all Crossly developer tools: https://github.com/crossly-dev
 - TypeScript (Node and browsers): [`@crossly/sdk`](https://github.com/crossly-dev/crossly-sdk); command line: [`@crossly/cli`](https://github.com/crossly-dev/crossly-cli); AI agents: [`@crossly/mcp`](https://github.com/crossly-dev/crossly-mcp)
 
 ## License
