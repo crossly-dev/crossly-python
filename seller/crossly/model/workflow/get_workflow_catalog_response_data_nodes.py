@@ -68,6 +68,7 @@ class GetWorkflowCatalogResponseDataNodes(ModelNormal):
         },
         ('group',): {
             'DATA': "data",
+            'STOREFRONT': "storefront",
             'LISTINGS': "listings",
             'INVENTORY': "inventory",
             'ORDERS': "orders",
@@ -76,7 +77,6 @@ class GetWorkflowCatalogResponseDataNodes(ModelNormal):
             'OFFERS': "offers",
             'SALES': "sales",
             'INBOX': "inbox",
-            'STOREFRONT': "storefront",
             'NOTIFY': "notify",
             'FLOW': "flow",
             'TRIGGERS': "triggers",
@@ -105,8 +105,8 @@ class GetWorkflowCatalogResponseDataNodes(ModelNormal):
         },
         ('status',): {
             'None': None,
-            'READY': "ready",
             'BETA': "beta",
+            'READY': "ready",
         },
     }
 

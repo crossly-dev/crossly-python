@@ -47,11 +47,21 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = worlds_ads_api.WorldsAdsApi(api_client)
     experience_id = "experienceId_example" # str | 
+    slots = 3.14 # float |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # The ads for a game's in-world ad surfaces (parts tagged CrosslyAdSurface), for the token's owner: Sponsored Listings labelled \"Ad\", served only to signed-in adults where the game's creator turned ads on, never to its team. A click is POST /api/public/shop/ads/click { token }.
         api_response = api_instance.get_world_experience_ad(experience_id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling WorldsAdsApi->get_world_experience_ad: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # The ads for a game's in-world ad surfaces (parts tagged CrosslyAdSurface), for the token's owner: Sponsored Listings labelled \"Ad\", served only to signed-in adults where the game's creator turned ads on, never to its team. A click is POST /api/public/shop/ads/click { token }.
+        api_response = api_instance.get_world_experience_ad(experience_id, slots=slots)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldsAdsApi->get_world_experience_ad: %s\n" % e)
@@ -63,6 +73,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **str**|  |
+ **slots** | **float**|  | [optional]
 
 ### Return type
 
@@ -129,11 +140,21 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = worlds_ads_api.WorldsAdsApi(api_client)
     experience_id = "experienceId_example" # str | 
+    days = 3.14 # float |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # In-game ads over the last N days (default 30, max 90): impressions, clicks, charged clicks, advertiser spend and your earned share, per day.
         api_response = api_instance.get_world_experience_ad_report(experience_id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling WorldsAdsApi->get_world_experience_ad_report: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # In-game ads over the last N days (default 30, max 90): impressions, clicks, charged clicks, advertiser spend and your earned share, per day.
+        api_response = api_instance.get_world_experience_ad_report(experience_id, days=days)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldsAdsApi->get_world_experience_ad_report: %s\n" % e)
@@ -145,6 +166,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **str**|  |
+ **days** | **float**|  | [optional]
 
 ### Return type
 
@@ -270,6 +292,7 @@ import time
 import crossly
 from crossly.api import worlds_ads_api
 from crossly.model.common.error import Error
+from crossly.model.common.enabled_request import EnabledRequest
 from crossly.model.world.get_world_experience_ad_setting_response import GetWorldExperienceAdSettingResponse
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -293,11 +316,23 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = worlds_ads_api.WorldsAdsApi(api_client)
     experience_id = "experienceId_example" # str | 
+    enabled_request = EnabledRequest(
+        enabled=True,
+    ) # EnabledRequest |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # Turn in-game ads on or off for this game. Ads fill the game's ad surfaces (parts tagged CrosslyAdSurface); nothing shows until it has one.
         api_response = api_instance.update_world_experience_ad_setting(experience_id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling WorldsAdsApi->update_world_experience_ad_setting: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Turn in-game ads on or off for this game. Ads fill the game's ad surfaces (parts tagged CrosslyAdSurface); nothing shows until it has one.
+        api_response = api_instance.update_world_experience_ad_setting(experience_id, enabled_request=enabled_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldsAdsApi->update_world_experience_ad_setting: %s\n" % e)
@@ -309,6 +344,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **str**|  |
+ **enabled_request** | **EnabledRequest**|  | [optional]
 
 ### Return type
 
@@ -320,7 +356,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 

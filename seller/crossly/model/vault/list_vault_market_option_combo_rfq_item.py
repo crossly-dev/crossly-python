@@ -60,9 +60,9 @@ class ListVaultMarketOptionComboRfqItem(ModelNormal):
 
     allowed_values = {
         ('status',): {
+            'EXPIRED': "expired",
             'CANCELLED': "cancelled",
             'OPEN': "open",
-            'EXPIRED': "expired",
             'FILLED': "filled",
         },
         ('side',): {
@@ -94,9 +94,9 @@ class ListVaultMarketOptionComboRfqItem(ModelNormal):
             'created_at': (datetime,),  # noqa: E501
             'expires_at': (datetime,),  # noqa: E501
             'status': (str,),  # noqa: E501
-            'strategy': (str,),  # noqa: E501
             'side': (str,),  # noqa: E501
             'series_id': (str,),  # noqa: E501
+            'strategy': (str,),  # noqa: E501
             'combo_key': (str,),  # noqa: E501
             'legs': ([ListVaultMarketOptionCombosItemLegs],),  # noqa: E501
             'qty_milli': (float,),  # noqa: E501
@@ -117,9 +117,9 @@ class ListVaultMarketOptionComboRfqItem(ModelNormal):
         'created_at': 'createdAt',  # noqa: E501
         'expires_at': 'expiresAt',  # noqa: E501
         'status': 'status',  # noqa: E501
-        'strategy': 'strategy',  # noqa: E501
         'side': 'side',  # noqa: E501
         'series_id': 'seriesId',  # noqa: E501
+        'strategy': 'strategy',  # noqa: E501
         'combo_key': 'comboKey',  # noqa: E501
         'legs': 'legs',  # noqa: E501
         'qty_milli': 'qtyMilli',  # noqa: E501
@@ -137,7 +137,7 @@ class ListVaultMarketOptionComboRfqItem(ModelNormal):
 
     @classmethod
     @convert_js_args_to_python_args
-    def _from_openapi_data(cls, id, created_at, expires_at, status, strategy, side, series_id, combo_key, legs, qty_milli, requester_user_id, *args, **kwargs):  # noqa: E501
+    def _from_openapi_data(cls, id, created_at, expires_at, status, side, series_id, strategy, combo_key, legs, qty_milli, requester_user_id, *args, **kwargs):  # noqa: E501
         """ListVaultMarketOptionComboRfqItem - a model defined in OpenAPI
 
         Args:
@@ -145,9 +145,9 @@ class ListVaultMarketOptionComboRfqItem(ModelNormal):
             created_at (datetime):
             expires_at (datetime):
             status (str):
-            strategy (str):
             side (str):
             series_id (str):
+            strategy (str):
             combo_key (str):
             legs ([ListVaultMarketOptionCombosItemLegs]):
             qty_milli (float):
@@ -219,9 +219,9 @@ class ListVaultMarketOptionComboRfqItem(ModelNormal):
         self.created_at = created_at
         self.expires_at = expires_at
         self.status = status
-        self.strategy = strategy
         self.side = side
         self.series_id = series_id
+        self.strategy = strategy
         self.combo_key = combo_key
         self.legs = legs
         self.qty_milli = qty_milli
@@ -246,7 +246,7 @@ class ListVaultMarketOptionComboRfqItem(ModelNormal):
     ])
 
     @convert_js_args_to_python_args
-    def __init__(self, id, created_at, expires_at, status, strategy, side, series_id, combo_key, legs, qty_milli, requester_user_id, *args, **kwargs):  # noqa: E501
+    def __init__(self, id, created_at, expires_at, status, side, series_id, strategy, combo_key, legs, qty_milli, requester_user_id, *args, **kwargs):  # noqa: E501
         """ListVaultMarketOptionComboRfqItem - a model defined in OpenAPI
 
         Args:
@@ -254,9 +254,9 @@ class ListVaultMarketOptionComboRfqItem(ModelNormal):
             created_at (datetime):
             expires_at (datetime):
             status (str):
-            strategy (str):
             side (str):
             series_id (str):
+            strategy (str):
             combo_key (str):
             legs ([ListVaultMarketOptionCombosItemLegs]):
             qty_milli (float):
@@ -326,9 +326,9 @@ class ListVaultMarketOptionComboRfqItem(ModelNormal):
         self.created_at = created_at
         self.expires_at = expires_at
         self.status = status
-        self.strategy = strategy
         self.side = side
         self.series_id = series_id
+        self.strategy = strategy
         self.combo_key = combo_key
         self.legs = legs
         self.qty_milli = qty_milli

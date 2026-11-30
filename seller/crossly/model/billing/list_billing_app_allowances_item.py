@@ -93,6 +93,7 @@ class ListBillingAppAllowancesItem(ModelNormal):
             'limit_mode': (str,),  # noqa: E501
             'limit_period': (str,),  # noqa: E501
             'resets_at': (str, none_type,),  # noqa: E501
+            'store_used': (float, none_type,),  # noqa: E501
         }
 
     @cached_property
@@ -111,6 +112,7 @@ class ListBillingAppAllowancesItem(ModelNormal):
         'limit_mode': 'limitMode',  # noqa: E501
         'limit_period': 'limitPeriod',  # noqa: E501
         'resets_at': 'resetsAt',  # noqa: E501
+        'store_used': 'storeUsed',  # noqa: E501
     }
 
     read_only_vars = {
@@ -166,6 +168,7 @@ class ListBillingAppAllowancesItem(ModelNormal):
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
             resets_at (str, none_type): Monthly period: ISO instant the count resets (the plan's month boundary); null otherwise.. [optional]  # noqa: E501
+            store_used (float, none_type): Of `used`, the units in the asked store's plan pool (STORE-SCOPE-PLAN §4.1); null when no store was asked.. [optional]  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)
@@ -268,6 +271,7 @@ class ListBillingAppAllowancesItem(ModelNormal):
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
             resets_at (str, none_type): Monthly period: ISO instant the count resets (the plan's month boundary); null otherwise.. [optional]  # noqa: E501
+            store_used (float, none_type): Of `used`, the units in the asked store's plan pool (STORE-SCOPE-PLAN §4.1); null when no store was asked.. [optional]  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)

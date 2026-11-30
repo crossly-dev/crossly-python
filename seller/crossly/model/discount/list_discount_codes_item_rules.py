@@ -30,29 +30,29 @@ from crossly.exceptions import ApiAttributeError
 
 
 def lazy_import():
+    from crossly.model.discount.create_discount_code_request_rules_fixed_price_set import CreateDiscountCodeRequestRulesFixedPriceSet
+    from crossly.model.discount.create_discount_code_request_rules_spend_tiers import CreateDiscountCodeRequestRulesSpendTiers
     from crossly.model.automatic.list_automatic_discounts_item_applies_to import ListAutomaticDiscountsItemAppliesTo
     from crossly.model.automatic.list_automatic_discounts_item_exclusions import ListAutomaticDiscountsItemExclusions
     from crossly.model.automatic.list_automatic_discounts_item_stacking import ListAutomaticDiscountsItemStacking
     from crossly.model.discount.list_discount_codes_item_rules_bxgy import ListDiscountCodesItemRulesBxgy
     from crossly.model.discount.list_discount_codes_item_rules_channels_item import ListDiscountCodesItemRulesChannelsItem
     from crossly.model.discount.list_discount_codes_item_rules_display import ListDiscountCodesItemRulesDisplay
-    from crossly.model.discount.list_discount_codes_item_rules_fixed_price_set import ListDiscountCodesItemRulesFixedPriceSet
     from crossly.model.discount.list_discount_codes_item_rules_limits import ListDiscountCodesItemRulesLimits
     from crossly.model.discount.list_discount_codes_item_rules_requirements import ListDiscountCodesItemRulesRequirements
     from crossly.model.discount.list_discount_codes_item_rules_schedule import ListDiscountCodesItemRulesSchedule
-    from crossly.model.discount.list_discount_codes_item_rules_spend_tiers import ListDiscountCodesItemRulesSpendTiers
     from crossly.model.discount.list_discount_codes_item_rules_value import ListDiscountCodesItemRulesValue
+    globals()['CreateDiscountCodeRequestRulesFixedPriceSet'] = CreateDiscountCodeRequestRulesFixedPriceSet
+    globals()['CreateDiscountCodeRequestRulesSpendTiers'] = CreateDiscountCodeRequestRulesSpendTiers
     globals()['ListAutomaticDiscountsItemAppliesTo'] = ListAutomaticDiscountsItemAppliesTo
     globals()['ListAutomaticDiscountsItemExclusions'] = ListAutomaticDiscountsItemExclusions
     globals()['ListAutomaticDiscountsItemStacking'] = ListAutomaticDiscountsItemStacking
     globals()['ListDiscountCodesItemRulesBxgy'] = ListDiscountCodesItemRulesBxgy
     globals()['ListDiscountCodesItemRulesChannelsItem'] = ListDiscountCodesItemRulesChannelsItem
     globals()['ListDiscountCodesItemRulesDisplay'] = ListDiscountCodesItemRulesDisplay
-    globals()['ListDiscountCodesItemRulesFixedPriceSet'] = ListDiscountCodesItemRulesFixedPriceSet
     globals()['ListDiscountCodesItemRulesLimits'] = ListDiscountCodesItemRulesLimits
     globals()['ListDiscountCodesItemRulesRequirements'] = ListDiscountCodesItemRulesRequirements
     globals()['ListDiscountCodesItemRulesSchedule'] = ListDiscountCodesItemRulesSchedule
-    globals()['ListDiscountCodesItemRulesSpendTiers'] = ListDiscountCodesItemRulesSpendTiers
     globals()['ListDiscountCodesItemRulesValue'] = ListDiscountCodesItemRulesValue
 
 
@@ -108,7 +108,7 @@ class ListDiscountCodesItemRules(ModelNormal):
         lazy_import()
         return {
             'value': (ListDiscountCodesItemRulesValue,),  # noqa: E501
-            'spend_tiers': ([ListDiscountCodesItemRulesSpendTiers],),  # noqa: E501
+            'spend_tiers': ([CreateDiscountCodeRequestRulesSpendTiers],),  # noqa: E501
             'requirements': (ListDiscountCodesItemRulesRequirements,),  # noqa: E501
             'applies_to': (ListAutomaticDiscountsItemAppliesTo,),  # noqa: E501
             'exclusions': (ListAutomaticDiscountsItemExclusions,),  # noqa: E501
@@ -119,7 +119,7 @@ class ListDiscountCodesItemRules(ModelNormal):
             'channels': ([ListDiscountCodesItemRulesChannelsItem],),  # noqa: E501
             'display': (ListDiscountCodesItemRulesDisplay,),  # noqa: E501
             'bxgy': (ListDiscountCodesItemRulesBxgy,),  # noqa: E501
-            'fixed_price_set': (ListDiscountCodesItemRulesFixedPriceSet,),  # noqa: E501
+            'fixed_price_set': (CreateDiscountCodeRequestRulesFixedPriceSet,),  # noqa: E501
         }
 
     @cached_property
@@ -155,7 +155,7 @@ class ListDiscountCodesItemRules(ModelNormal):
 
         Args:
             value (ListDiscountCodesItemRulesValue):
-            spend_tiers ([ListDiscountCodesItemRulesSpendTiers]):
+            spend_tiers ([CreateDiscountCodeRequestRulesSpendTiers]):
             requirements (ListDiscountCodesItemRulesRequirements):
             applies_to (ListAutomaticDiscountsItemAppliesTo):
             exclusions (ListAutomaticDiscountsItemExclusions):
@@ -198,7 +198,7 @@ class ListDiscountCodesItemRules(ModelNormal):
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
             bxgy (ListDiscountCodesItemRulesBxgy): [optional]  # noqa: E501
-            fixed_price_set (ListDiscountCodesItemRulesFixedPriceSet): [optional]  # noqa: E501
+            fixed_price_set (CreateDiscountCodeRequestRulesFixedPriceSet): [optional]  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)
@@ -262,7 +262,7 @@ class ListDiscountCodesItemRules(ModelNormal):
 
         Args:
             value (ListDiscountCodesItemRulesValue):
-            spend_tiers ([ListDiscountCodesItemRulesSpendTiers]):
+            spend_tiers ([CreateDiscountCodeRequestRulesSpendTiers]):
             requirements (ListDiscountCodesItemRulesRequirements):
             applies_to (ListAutomaticDiscountsItemAppliesTo):
             exclusions (ListAutomaticDiscountsItemExclusions):
@@ -305,7 +305,7 @@ class ListDiscountCodesItemRules(ModelNormal):
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
             bxgy (ListDiscountCodesItemRulesBxgy): [optional]  # noqa: E501
-            fixed_price_set (ListDiscountCodesItemRulesFixedPriceSet): [optional]  # noqa: E501
+            fixed_price_set (CreateDiscountCodeRequestRulesFixedPriceSet): [optional]  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)

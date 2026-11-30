@@ -31,9 +31,7 @@ from crossly.exceptions import ApiAttributeError
 
 def lazy_import():
     from crossly.model.connection.get_connection_email_response_data import GetConnectionEmailResponseData
-    from crossly.model.connection.get_connection_email_response_oauth import GetConnectionEmailResponseOauth
     globals()['GetConnectionEmailResponseData'] = GetConnectionEmailResponseData
-    globals()['GetConnectionEmailResponseOauth'] = GetConnectionEmailResponseOauth
 
 
 class GetConnectionEmailResponse(ModelNormal):
@@ -82,9 +80,7 @@ class GetConnectionEmailResponse(ModelNormal):
         """
         lazy_import()
         return {
-            'data': ([GetConnectionEmailResponseData],),  # noqa: E501
-            'imap': ([GetConnectionEmailResponseData],),  # noqa: E501
-            'oauth': ([GetConnectionEmailResponseOauth],),  # noqa: E501
+            'data': (GetConnectionEmailResponseData,),  # noqa: E501
         }
 
     @cached_property
@@ -94,8 +90,6 @@ class GetConnectionEmailResponse(ModelNormal):
 
     attribute_map = {
         'data': 'data',  # noqa: E501
-        'imap': 'imap',  # noqa: E501
-        'oauth': 'oauth',  # noqa: E501
     }
 
     read_only_vars = {
@@ -105,13 +99,11 @@ class GetConnectionEmailResponse(ModelNormal):
 
     @classmethod
     @convert_js_args_to_python_args
-    def _from_openapi_data(cls, data, imap, oauth, *args, **kwargs):  # noqa: E501
+    def _from_openapi_data(cls, data, *args, **kwargs):  # noqa: E501
         """GetConnectionEmailResponse - a model defined in OpenAPI
 
         Args:
-            data ([GetConnectionEmailResponseData]):
-            imap ([GetConnectionEmailResponseData]):
-            oauth ([GetConnectionEmailResponseOauth]):
+            data (GetConnectionEmailResponseData):
 
         Keyword Args:
             _check_type (bool): if True, values for parameters in openapi_types
@@ -172,8 +164,6 @@ class GetConnectionEmailResponse(ModelNormal):
         self._visited_composed_classes = _visited_composed_classes + (self.__class__,)
 
         self.data = data
-        self.imap = imap
-        self.oauth = oauth
         for var_name, var_value in kwargs.items():
             if var_name not in self.attribute_map and \
                         self._configuration is not None and \
@@ -194,13 +184,11 @@ class GetConnectionEmailResponse(ModelNormal):
     ])
 
     @convert_js_args_to_python_args
-    def __init__(self, data, imap, oauth, *args, **kwargs):  # noqa: E501
+    def __init__(self, data, *args, **kwargs):  # noqa: E501
         """GetConnectionEmailResponse - a model defined in OpenAPI
 
         Args:
-            data ([GetConnectionEmailResponseData]):
-            imap ([GetConnectionEmailResponseData]):
-            oauth ([GetConnectionEmailResponseOauth]):
+            data (GetConnectionEmailResponseData):
 
         Keyword Args:
             _check_type (bool): if True, values for parameters in openapi_types
@@ -259,8 +247,6 @@ class GetConnectionEmailResponse(ModelNormal):
         self._visited_composed_classes = _visited_composed_classes + (self.__class__,)
 
         self.data = data
-        self.imap = imap
-        self.oauth = oauth
         for var_name, var_value in kwargs.items():
             if var_name not in self.attribute_map and \
                         self._configuration is not None and \

@@ -21,10 +21,12 @@ from crossly.model_utils import (  # noqa: F401
     none_type,
     validate_and_convert_types
 )
+from crossly.model.world.create_world_experience_http_domain_request import CreateWorldExperienceHttpDomainRequest
 from crossly.model.world.create_world_experience_http_domain_response import CreateWorldExperienceHttpDomainResponse
 from crossly.model.spatial.delete_spatial_scene_grant_response import DeleteSpatialSceneGrantResponse
 from crossly.model.common.error import Error
 from crossly.model.world.get_world_experience_http_response import GetWorldExperienceHttpResponse
+from crossly.model.world.update_world_experience_http_secret_request import UpdateWorldExperienceHttpSecretRequest
 from crossly.model.world.update_world_experience_http_secret_response import UpdateWorldExperienceHttpSecretResponse
 
 
@@ -53,6 +55,7 @@ class WorldsHttpApi(object):
             params_map={
                 'all': [
                     'experience_id',
+                    'create_world_experience_http_domain_request',
                 ],
                 'required': [
                     'experience_id',
@@ -72,12 +75,15 @@ class WorldsHttpApi(object):
                 'openapi_types': {
                     'experience_id':
                         (str,),
+                    'create_world_experience_http_domain_request':
+                        (CreateWorldExperienceHttpDomainRequest,),
                 },
                 'attribute_map': {
                     'experience_id': 'experienceId',
                 },
                 'location_map': {
                     'experience_id': 'path',
+                    'create_world_experience_http_domain_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -86,7 +92,9 @@ class WorldsHttpApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -270,6 +278,7 @@ class WorldsHttpApi(object):
                 'all': [
                     'experience_id',
                     'name',
+                    'update_world_experience_http_secret_request',
                 ],
                 'required': [
                     'experience_id',
@@ -292,6 +301,8 @@ class WorldsHttpApi(object):
                         (str,),
                     'name':
                         (str,),
+                    'update_world_experience_http_secret_request':
+                        (UpdateWorldExperienceHttpSecretRequest,),
                 },
                 'attribute_map': {
                     'experience_id': 'experienceId',
@@ -300,6 +311,7 @@ class WorldsHttpApi(object):
                 'location_map': {
                     'experience_id': 'path',
                     'name': 'path',
+                    'update_world_experience_http_secret_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -308,7 +320,9 @@ class WorldsHttpApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -330,6 +344,7 @@ class WorldsHttpApi(object):
             experience_id (str):
 
         Keyword Args:
+            create_world_experience_http_domain_request (CreateWorldExperienceHttpDomainRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -648,6 +663,7 @@ class WorldsHttpApi(object):
             name (str):
 
         Keyword Args:
+            update_world_experience_http_secret_request (UpdateWorldExperienceHttpSecretRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object

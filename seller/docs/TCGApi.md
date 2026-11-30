@@ -46,6 +46,7 @@ Open a 1v1 challenge with one of your decks; another player joins it.
 import time
 import crossly
 from crossly.api import tcg_api
+from crossly.model.common.deck_id_request import DeckIdRequest
 from crossly.model.common.tcg_response import TcgResponse
 from crossly.model.common.error import Error
 from pprint import pprint
@@ -70,11 +71,23 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = tcg_api.TCGApi(api_client)
     game = "game_example" # str | 
+    deck_id_request = DeckIdRequest(
+        deck_id="deck_id_example",
+    ) # DeckIdRequest |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # Open a 1v1 challenge with one of your decks; another player joins it.
         api_response = api_instance.create_tcg_challenge(game)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling TCGApi->create_tcg_challenge: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Open a 1v1 challenge with one of your decks; another player joins it.
+        api_response = api_instance.create_tcg_challenge(game, deck_id_request=deck_id_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling TCGApi->create_tcg_challenge: %s\n" % e)
@@ -86,6 +99,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **game** | **str**|  |
+ **deck_id_request** | **DeckIdRequest**|  | [optional]
 
 ### Return type
 
@@ -97,7 +111,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -128,6 +142,7 @@ Create (no id) or update a deck: its lead (Crew Boss, Mastermind or Keeper) and 
 import time
 import crossly
 from crossly.api import tcg_api
+from crossly.model.tcg.create_tcg_deck_request import CreateTcgDeckRequest
 from crossly.model.common.error import Error
 from crossly.model.tcg.create_tcg_deck_response import CreateTcgDeckResponse
 from pprint import pprint
@@ -152,11 +167,28 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = tcg_api.TCGApi(api_client)
     game = "game_example" # str | 
+    create_tcg_deck_request = CreateTcgDeckRequest(
+        name="name_example",
+        boss="boss_example",
+        cards=[
+            "cards_example",
+        ],
+        id="id_example",
+    ) # CreateTcgDeckRequest |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # Create (no id) or update a deck: its lead (Crew Boss, Mastermind or Keeper) and 40 cards you own, checked against the deck rules of its game.
         api_response = api_instance.create_tcg_deck(game)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling TCGApi->create_tcg_deck: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Create (no id) or update a deck: its lead (Crew Boss, Mastermind or Keeper) and 40 cards you own, checked against the deck rules of its game.
+        api_response = api_instance.create_tcg_deck(game, create_tcg_deck_request=create_tcg_deck_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling TCGApi->create_tcg_deck: %s\n" % e)
@@ -168,6 +200,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **game** | **str**|  |
+ **create_tcg_deck_request** | **CreateTcgDeckRequest**|  | [optional]
 
 ### Return type
 
@@ -179,7 +212,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -212,6 +245,7 @@ import crossly
 from crossly.api import tcg_api
 from crossly.model.common.tcg_response import TcgResponse
 from crossly.model.common.error import Error
+from crossly.model.tcg.create_tcg_match_act_request import CreateTcgMatchActRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -234,11 +268,25 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = tcg_api.TCGApi(api_client)
     id = "id_example" # str | 
+    create_tcg_match_act_request = CreateTcgMatchActRequest(
+        action=CreateTcgMatchActRequestAction(
+            t="t_example",
+        ),
+    ) # CreateTcgMatchActRequest |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # Make one move: { action } as listed in the match's legal moves. The engine checks it.
         api_response = api_instance.create_tcg_match_act(id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling TCGApi->create_tcg_match_act: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Make one move: { action } as listed in the match's legal moves. The engine checks it.
+        api_response = api_instance.create_tcg_match_act(id, create_tcg_match_act_request=create_tcg_match_act_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling TCGApi->create_tcg_match_act: %s\n" % e)
@@ -250,6 +298,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **create_tcg_match_act_request** | **CreateTcgMatchActRequest**|  | [optional]
 
 ### Return type
 
@@ -261,7 +310,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -292,6 +341,7 @@ Join an open 1v1 challenge with one of your decks.
 import time
 import crossly
 from crossly.api import tcg_api
+from crossly.model.common.deck_id_request import DeckIdRequest
 from crossly.model.common.tcg_response import TcgResponse
 from crossly.model.common.error import Error
 from pprint import pprint
@@ -316,11 +366,23 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = tcg_api.TCGApi(api_client)
     id = "id_example" # str | 
+    deck_id_request = DeckIdRequest(
+        deck_id="deck_id_example",
+    ) # DeckIdRequest |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # Join an open 1v1 challenge with one of your decks.
         api_response = api_instance.create_tcg_match_join(id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling TCGApi->create_tcg_match_join: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Join an open 1v1 challenge with one of your decks.
+        api_response = api_instance.create_tcg_match_join(id, deck_id_request=deck_id_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling TCGApi->create_tcg_match_join: %s\n" % e)
@@ -332,6 +394,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **deck_id_request** | **DeckIdRequest**|  | [optional]
 
 ### Return type
 
@@ -343,7 +406,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -456,6 +519,7 @@ Start a practice match against the house bot with one of your decks.
 import time
 import crossly
 from crossly.api import tcg_api
+from crossly.model.common.deck_id_request import DeckIdRequest
 from crossly.model.common.tcg_response import TcgResponse
 from crossly.model.common.error import Error
 from pprint import pprint
@@ -480,11 +544,23 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = tcg_api.TCGApi(api_client)
     game = "game_example" # str | 
+    deck_id_request = DeckIdRequest(
+        deck_id="deck_id_example",
+    ) # DeckIdRequest |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # Start a practice match against the house bot with one of your decks.
         api_response = api_instance.create_tcg_practice(game)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling TCGApi->create_tcg_practice: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Start a practice match against the house bot with one of your decks.
+        api_response = api_instance.create_tcg_practice(game, deck_id_request=deck_id_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling TCGApi->create_tcg_practice: %s\n" % e)
@@ -496,6 +572,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **game** | **str**|  |
+ **deck_id_request** | **DeckIdRequest**|  | [optional]
 
 ### Return type
 
@@ -507,7 +584,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -538,6 +615,7 @@ Join the ranked queue with an owned, legal deck (free). Returns the match at onc
 import time
 import crossly
 from crossly.api import tcg_api
+from crossly.model.common.deck_id_request import DeckIdRequest
 from crossly.model.common.error import Error
 from crossly.model.tcg.create_tcg_queue_response import CreateTcgQueueResponse
 from pprint import pprint
@@ -562,11 +640,23 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = tcg_api.TCGApi(api_client)
     game = "game_example" # str | 
+    deck_id_request = DeckIdRequest(
+        deck_id="deck_id_example",
+    ) # DeckIdRequest |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # Join the ranked queue with an owned, legal deck (free). Returns the match at once when an opponent fits.
         api_response = api_instance.create_tcg_queue(game)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling TCGApi->create_tcg_queue: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Join the ranked queue with an owned, legal deck (free). Returns the match at once when an opponent fits.
+        api_response = api_instance.create_tcg_queue(game, deck_id_request=deck_id_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling TCGApi->create_tcg_queue: %s\n" % e)
@@ -578,6 +668,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **game** | **str**|  |
+ **deck_id_request** | **DeckIdRequest**|  | [optional]
 
 ### Return type
 
@@ -589,7 +680,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -622,6 +713,7 @@ import crossly
 from crossly.api import tcg_api
 from crossly.model.tcg.create_tcg_starter_response import CreateTcgStarterResponse
 from crossly.model.common.error import Error
+from crossly.model.tcg.create_tcg_starter_request import CreateTcgStarterRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -644,11 +736,23 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = tcg_api.TCGApi(api_client)
     game = "game_example" # str | 
+    create_tcg_starter_request = CreateTcgStarterRequest(
+        faction="faction_example",
+    ) # CreateTcgStarterRequest |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # Claim the free starter deck for a game, choosing its faction (once per account; account-bound, untradeable).
         api_response = api_instance.create_tcg_starter(game)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling TCGApi->create_tcg_starter: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Claim the free starter deck for a game, choosing its faction (once per account; account-bound, untradeable).
+        api_response = api_instance.create_tcg_starter(game, create_tcg_starter_request=create_tcg_starter_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling TCGApi->create_tcg_starter: %s\n" % e)
@@ -660,6 +764,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **game** | **str**|  |
+ **create_tcg_starter_request** | **CreateTcgStarterRequest**|  | [optional]
 
 ### Return type
 
@@ -671,7 +776,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -704,6 +809,7 @@ import crossly
 from crossly.api import tcg_api
 from crossly.model.common.tcg_response import TcgResponse
 from crossly.model.common.error import Error
+from crossly.model.tcg.create_tcg_table_request import CreateTcgTableRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -726,11 +832,23 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = tcg_api.TCGApi(api_client)
     game = "game_example" # str | 
+    create_tcg_table_request = CreateTcgTableRequest(
+        starter="starter_example",
+    ) # CreateTcgTableRequest |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # Sit at a table with your free starter deck (claimed now if you never did: starter names it, else one is picked for you): joins the oldest open 1v1 challenge, or opens one; already waiting, your own seat back.
         api_response = api_instance.create_tcg_table(game)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling TCGApi->create_tcg_table: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Sit at a table with your free starter deck (claimed now if you never did: starter names it, else one is picked for you): joins the oldest open 1v1 challenge, or opens one; already waiting, your own seat back.
+        api_response = api_instance.create_tcg_table(game, create_tcg_table_request=create_tcg_table_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling TCGApi->create_tcg_table: %s\n" % e)
@@ -742,6 +860,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **game** | **str**|  |
+ **create_tcg_table_request** | **CreateTcgTableRequest**|  | [optional]
 
 ### Return type
 
@@ -753,7 +872,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -784,6 +903,7 @@ Host a Swiss tournament: name, optional top cut (4 or 8), round length, player c
 import time
 import crossly
 from crossly.api import tcg_api
+from crossly.model.tcg.create_tcg_tournament_request import CreateTcgTournamentRequest
 from crossly.model.common.error import Error
 from crossly.model.tcg.create_tcg_tournament_response import CreateTcgTournamentResponse
 from pprint import pprint
@@ -808,11 +928,27 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = tcg_api.TCGApi(api_client)
     game = "game_example" # str | 
+    create_tcg_tournament_request = CreateTcgTournamentRequest(
+        name="name_example",
+        top_cut=None,
+        round_minutes=3.14,
+        max_players=3.14,
+        starts_at="starts_at_example",
+    ) # CreateTcgTournamentRequest |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # Host a Swiss tournament: name, optional top cut (4 or 8), round length, player cap and start time.
         api_response = api_instance.create_tcg_tournament(game)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling TCGApi->create_tcg_tournament: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Host a Swiss tournament: name, optional top cut (4 or 8), round length, player cap and start time.
+        api_response = api_instance.create_tcg_tournament(game, create_tcg_tournament_request=create_tcg_tournament_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling TCGApi->create_tcg_tournament: %s\n" % e)
@@ -824,6 +960,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **game** | **str**|  |
+ **create_tcg_tournament_request** | **CreateTcgTournamentRequest**|  | [optional]
 
 ### Return type
 
@@ -835,7 +972,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -948,6 +1085,7 @@ Enter a tournament with an owned, legal deck before it starts.
 import time
 import crossly
 from crossly.api import tcg_api
+from crossly.model.common.deck_id_request import DeckIdRequest
 from crossly.model.common.error import Error
 from crossly.model.common.tcg_tournament_response import TcgTournamentResponse
 from pprint import pprint
@@ -972,11 +1110,23 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = tcg_api.TCGApi(api_client)
     id = "id_example" # str | 
+    deck_id_request = DeckIdRequest(
+        deck_id="deck_id_example",
+    ) # DeckIdRequest |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # Enter a tournament with an owned, legal deck before it starts.
         api_response = api_instance.create_tcg_tournament_register(id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling TCGApi->create_tcg_tournament_register: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Enter a tournament with an owned, legal deck before it starts.
+        api_response = api_instance.create_tcg_tournament_register(id, deck_id_request=deck_id_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling TCGApi->create_tcg_tournament_register: %s\n" % e)
@@ -988,6 +1138,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **deck_id_request** | **DeckIdRequest**|  | [optional]
 
 ### Return type
 
@@ -999,7 +1150,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 

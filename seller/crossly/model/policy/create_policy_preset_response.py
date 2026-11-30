@@ -88,6 +88,7 @@ class CreatePolicyPresetResponse(ModelNormal):
             'kind': (str,),  # noqa: E501
             'revision': (float,),  # noqa: E501
             'has_domestic_rules': (bool,),  # noqa: E501
+            'storefront_id': (str, none_type,),  # noqa: E501
         }
 
     @cached_property
@@ -109,6 +110,7 @@ class CreatePolicyPresetResponse(ModelNormal):
         'kind': 'kind',  # noqa: E501
         'revision': 'revision',  # noqa: E501
         'has_domestic_rules': 'hasDomesticRules',  # noqa: E501
+        'storefront_id': 'storefrontId',  # noqa: E501
     }
 
     read_only_vars = {
@@ -167,6 +169,7 @@ class CreatePolicyPresetResponse(ModelNormal):
                                 Animal class but this time we won't travel
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
+            storefront_id (str, none_type): [optional]  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)
@@ -276,6 +279,7 @@ class CreatePolicyPresetResponse(ModelNormal):
                                 Animal class but this time we won't travel
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
+            storefront_id (str, none_type): [optional]  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)

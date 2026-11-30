@@ -21,9 +21,16 @@ from crossly.model_utils import (  # noqa: F401
     none_type,
     validate_and_convert_types
 )
+from crossly.model.automatic.create_automatic_discount_preview_request import CreateAutomaticDiscountPreviewRequest
 from crossly.model.automatic.create_automatic_discount_preview_response import CreateAutomaticDiscountPreviewResponse
+from crossly.model.automatic.create_automatic_discount_request import CreateAutomaticDiscountRequest
 from crossly.model.automatic.create_automatic_discount_response import CreateAutomaticDiscountResponse
+from crossly.model.discount.create_discount_code_generate_request import CreateDiscountCodeGenerateRequest
 from crossly.model.discount.create_discount_code_generate_response import CreateDiscountCodeGenerateResponse
+from crossly.model.discount.create_discount_code_pause_all_request import CreateDiscountCodePauseAllRequest
+from crossly.model.discount.create_discount_code_pause_all_response import CreateDiscountCodePauseAllResponse
+from crossly.model.discount.create_discount_code_request import CreateDiscountCodeRequest
+from crossly.model.discount.create_discount_code_status_request import CreateDiscountCodeStatusRequest
 from crossly.model.discount.create_discount_holder_response import CreateDiscountHolderResponse
 from crossly.model.common.discount_code_response import DiscountCodeResponse
 from crossly.model.common.error import Error
@@ -35,6 +42,7 @@ from crossly.model.discount.list_discount_code_redemptions_response import ListD
 from crossly.model.discount.list_discount_codes_response import ListDiscountCodesResponse
 from crossly.model.discount.list_discount_holders_response import ListDiscountHoldersResponse
 from crossly.model.common.ok_response import OkResponse
+from crossly.model.discount.update_discount_code_request import UpdateDiscountCodeRequest
 from crossly.model.group.update_group_buy_response import UpdateGroupBuyResponse
 
 
@@ -62,8 +70,11 @@ class DiscountsApi(object):
             },
             params_map={
                 'all': [
+                    'create_automatic_discount_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_automatic_discount_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -77,10 +88,13 @@ class DiscountsApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_automatic_discount_request':
+                        (CreateAutomaticDiscountRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_automatic_discount_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -89,7 +103,9 @@ class DiscountsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -106,8 +122,11 @@ class DiscountsApi(object):
             },
             params_map={
                 'all': [
+                    'create_automatic_discount_preview_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_automatic_discount_preview_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -121,10 +140,13 @@ class DiscountsApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_automatic_discount_preview_request':
+                        (CreateAutomaticDiscountPreviewRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_automatic_discount_preview_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -133,7 +155,9 @@ class DiscountsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -150,8 +174,11 @@ class DiscountsApi(object):
             },
             params_map={
                 'all': [
+                    'create_discount_code_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_discount_code_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -165,10 +192,13 @@ class DiscountsApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_discount_code_request':
+                        (CreateDiscountCodeRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_discount_code_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -177,7 +207,9 @@ class DiscountsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -195,9 +227,11 @@ class DiscountsApi(object):
             params_map={
                 'all': [
                     'id',
+                    'create_discount_code_generate_request',
                 ],
                 'required': [
                     'id',
+                    'create_discount_code_generate_request',
                 ],
                 'nullable': [
                 ],
@@ -214,12 +248,15 @@ class DiscountsApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'create_discount_code_generate_request':
+                        (CreateDiscountCodeGenerateRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'create_discount_code_generate_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -228,7 +265,61 @@ class DiscountsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
+            },
+            api_client=api_client
+        )
+        self.create_discount_code_pause_all_endpoint = _Endpoint(
+            settings={
+                'response_type': (CreateDiscountCodePauseAllResponse,),
+                'auth': [
+                    'PersonalAccessToken'
+                ],
+                'endpoint_path': '/v1/discount-codes/pause-all',
+                'operation_id': 'create_discount_code_pause_all',
+                'http_method': 'POST',
+                'servers': None,
+            },
+            params_map={
+                'all': [
+                    'create_discount_code_pause_all_request',
+                ],
+                'required': [
+                    'create_discount_code_pause_all_request',
+                ],
+                'nullable': [
+                ],
+                'enum': [
+                ],
+                'validation': [
+                ]
+            },
+            root_map={
+                'validations': {
+                },
+                'allowed_values': {
+                },
+                'openapi_types': {
+                    'create_discount_code_pause_all_request':
+                        (CreateDiscountCodePauseAllRequest,),
+                },
+                'attribute_map': {
+                },
+                'location_map': {
+                    'create_discount_code_pause_all_request': 'body',
+                },
+                'collection_format_map': {
+                }
+            },
+            headers_map={
+                'accept': [
+                    'application/json'
+                ],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -246,9 +337,11 @@ class DiscountsApi(object):
             params_map={
                 'all': [
                     'id',
+                    'create_discount_code_status_request',
                 ],
                 'required': [
                     'id',
+                    'create_discount_code_status_request',
                 ],
                 'nullable': [
                 ],
@@ -265,12 +358,15 @@ class DiscountsApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'create_discount_code_status_request':
+                        (CreateDiscountCodeStatusRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'create_discount_code_status_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -279,7 +375,9 @@ class DiscountsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -640,6 +738,8 @@ class DiscountsApi(object):
             params_map={
                 'all': [
                     'id',
+                    'limit',
+                    'offset',
                 ],
                 'required': [
                     'id',
@@ -659,12 +759,20 @@ class DiscountsApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'limit':
+                        (float,),
+                    'offset':
+                        (float,),
                 },
                 'attribute_map': {
                     'id': 'id',
+                    'limit': 'limit',
+                    'offset': 'offset',
                 },
                 'location_map': {
                     'id': 'path',
+                    'limit': 'query',
+                    'offset': 'query',
                 },
                 'collection_format_map': {
                 }
@@ -690,11 +798,13 @@ class DiscountsApi(object):
             },
             params_map={
                 'all': [
+                    'archived',
                 ],
                 'required': [],
                 'nullable': [
                 ],
                 'enum': [
+                    'archived',
                 ],
                 'validation': [
                 ]
@@ -703,12 +813,21 @@ class DiscountsApi(object):
                 'validations': {
                 },
                 'allowed_values': {
+                    ('archived',): {
+
+                        "TRUE": "true",
+                        "FALSE": "false"
+                    },
                 },
                 'openapi_types': {
+                    'archived':
+                        (str,),
                 },
                 'attribute_map': {
+                    'archived': 'archived',
                 },
                 'location_map': {
+                    'archived': 'query',
                 },
                 'collection_format_map': {
                 }
@@ -779,9 +898,11 @@ class DiscountsApi(object):
             params_map={
                 'all': [
                     'id',
+                    'create_automatic_discount_request',
                 ],
                 'required': [
                     'id',
+                    'create_automatic_discount_request',
                 ],
                 'nullable': [
                 ],
@@ -798,12 +919,15 @@ class DiscountsApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'create_automatic_discount_request':
+                        (CreateAutomaticDiscountRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'create_automatic_discount_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -812,7 +936,9 @@ class DiscountsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -830,9 +956,11 @@ class DiscountsApi(object):
             params_map={
                 'all': [
                     'id',
+                    'update_discount_code_request',
                 ],
                 'required': [
                     'id',
+                    'update_discount_code_request',
                 ],
                 'nullable': [
                 ],
@@ -849,12 +977,15 @@ class DiscountsApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'update_discount_code_request':
+                        (UpdateDiscountCodeRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'update_discount_code_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -863,7 +994,9 @@ class DiscountsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -921,6 +1054,7 @@ class DiscountsApi(object):
 
     def create_automatic_discount(
         self,
+        create_automatic_discount_request,
         **kwargs
     ):
         """Create an automatic discount.  # noqa: E501
@@ -928,9 +1062,11 @@ class DiscountsApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_automatic_discount(async_req=True)
+        >>> thread = api.create_automatic_discount(create_automatic_discount_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_automatic_discount_request (CreateAutomaticDiscountRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -989,10 +1125,13 @@ class DiscountsApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_automatic_discount_request'] = \
+            create_automatic_discount_request
         return self.create_automatic_discount_endpoint.call_with_http_info(**kwargs)
 
     def create_automatic_discount_preview(
         self,
+        create_automatic_discount_preview_request,
         **kwargs
     ):
         """Preview a hypothetical cart of your listings against your automatic discounts (or an unsaved draft): what each line gets.  # noqa: E501
@@ -1000,9 +1139,11 @@ class DiscountsApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_automatic_discount_preview(async_req=True)
+        >>> thread = api.create_automatic_discount_preview(create_automatic_discount_preview_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_automatic_discount_preview_request (CreateAutomaticDiscountPreviewRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -1061,10 +1202,13 @@ class DiscountsApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_automatic_discount_preview_request'] = \
+            create_automatic_discount_preview_request
         return self.create_automatic_discount_preview_endpoint.call_with_http_info(**kwargs)
 
     def create_discount_code(
         self,
+        create_discount_code_request,
         **kwargs
     ):
         """Create a discount code: percent, fixed, free shipping, buy X get Y, spend tiers or a set price, with requirements, item scope, limits (total, per buyer, per day, budget, regions), schedule and stacking.  # noqa: E501
@@ -1072,9 +1216,11 @@ class DiscountsApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_discount_code(async_req=True)
+        >>> thread = api.create_discount_code(create_discount_code_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_discount_code_request (CreateDiscountCodeRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -1133,11 +1279,14 @@ class DiscountsApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_discount_code_request'] = \
+            create_discount_code_request
         return self.create_discount_code_endpoint.call_with_http_info(**kwargs)
 
     def create_discount_code_generate(
         self,
         id,
+        create_discount_code_generate_request,
         **kwargs
     ):
         """Generate up to 5,000 unique single-use codes with this code’s rules (their uses count toward its limits).  # noqa: E501
@@ -1145,11 +1294,12 @@ class DiscountsApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_discount_code_generate(id, async_req=True)
+        >>> thread = api.create_discount_code_generate(id, create_discount_code_generate_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             id (str):
+            create_discount_code_generate_request (CreateDiscountCodeGenerateRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -1210,11 +1360,91 @@ class DiscountsApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['id'] = \
             id
+        kwargs['create_discount_code_generate_request'] = \
+            create_discount_code_generate_request
         return self.create_discount_code_generate_endpoint.call_with_http_info(**kwargs)
+
+    def create_discount_code_pause_all(
+        self,
+        create_discount_code_pause_all_request,
+        **kwargs
+    ):
+        """Pause every active discount code of the store at once (paused: true), or resume every paused one (paused: false). Archived codes are left alone; returns how many changed.  # noqa: E501
+
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.create_discount_code_pause_all(create_discount_code_pause_all_request, async_req=True)
+        >>> result = thread.get()
+
+        Args:
+            create_discount_code_pause_all_request (CreateDiscountCodePauseAllRequest):
+
+        Keyword Args:
+            _return_http_data_only (bool): response data without head status
+                code and headers. Default is True.
+            _preload_content (bool): if False, the urllib3.HTTPResponse object
+                will be returned without reading/decoding response data.
+                Default is True.
+            _request_timeout (int/float/tuple): timeout setting for this request. If
+                one number provided, it will be total request timeout. It can also
+                be a pair (tuple) of (connection, read) timeouts.
+                Default is None.
+            _check_input_type (bool): specifies if type checking
+                should be done one the data sent to the server.
+                Default is True.
+            _check_return_type (bool): specifies if type checking
+                should be done one the data received from the server.
+                Default is True.
+            _spec_property_naming (bool): True if the variable names in the input data
+                are serialized names, as specified in the OpenAPI document.
+                False if the variable names in the input data
+                are pythonic names, e.g. snake case (default)
+            _content_type (str/None): force body content-type.
+                Default is None and content-type will be predicted by allowed
+                content-types and body.
+            _host_index (int/None): specifies the index of the server
+                that we want to use.
+                Default is read from the configuration.
+            async_req (bool): execute request asynchronously
+
+        Returns:
+            CreateDiscountCodePauseAllResponse
+                If the method is called asynchronously, returns the request
+                thread.
+        """
+        kwargs['async_req'] = kwargs.get(
+            'async_req', False
+        )
+        kwargs['_return_http_data_only'] = kwargs.get(
+            '_return_http_data_only', True
+        )
+        kwargs['_preload_content'] = kwargs.get(
+            '_preload_content', True
+        )
+        kwargs['_request_timeout'] = kwargs.get(
+            '_request_timeout', None
+        )
+        kwargs['_check_input_type'] = kwargs.get(
+            '_check_input_type', True
+        )
+        kwargs['_check_return_type'] = kwargs.get(
+            '_check_return_type', True
+        )
+        kwargs['_spec_property_naming'] = kwargs.get(
+            '_spec_property_naming', False
+        )
+        kwargs['_content_type'] = kwargs.get(
+            '_content_type')
+        kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_discount_code_pause_all_request'] = \
+            create_discount_code_pause_all_request
+        return self.create_discount_code_pause_all_endpoint.call_with_http_info(**kwargs)
 
     def create_discount_code_status(
         self,
         id,
+        create_discount_code_status_request,
         **kwargs
     ):
         """Pause, resume (active) or archive a discount code.  # noqa: E501
@@ -1222,11 +1452,12 @@ class DiscountsApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_discount_code_status(id, async_req=True)
+        >>> thread = api.create_discount_code_status(id, create_discount_code_status_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             id (str):
+            create_discount_code_status_request (CreateDiscountCodeStatusRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -1287,6 +1518,8 @@ class DiscountsApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['id'] = \
             id
+        kwargs['create_discount_code_status_request'] = \
+            create_discount_code_status_request
         return self.create_discount_code_status_endpoint.call_with_http_info(**kwargs)
 
     def create_discount_holder(
@@ -1835,6 +2068,8 @@ class DiscountsApi(object):
             id (str):
 
         Keyword Args:
+            limit (float): [optional]
+            offset (float): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -1909,6 +2144,7 @@ class DiscountsApi(object):
 
 
         Keyword Args:
+            archived (str): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -2042,6 +2278,7 @@ class DiscountsApi(object):
     def update_automatic_discount(
         self,
         id,
+        create_automatic_discount_request,
         **kwargs
     ):
         """Replace an automatic discount.  # noqa: E501
@@ -2049,11 +2286,12 @@ class DiscountsApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.update_automatic_discount(id, async_req=True)
+        >>> thread = api.update_automatic_discount(id, create_automatic_discount_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             id (str):
+            create_automatic_discount_request (CreateAutomaticDiscountRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -2114,11 +2352,14 @@ class DiscountsApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['id'] = \
             id
+        kwargs['create_automatic_discount_request'] = \
+            create_automatic_discount_request
         return self.update_automatic_discount_endpoint.call_with_http_info(**kwargs)
 
     def update_discount_code(
         self,
         id,
+        update_discount_code_request,
         **kwargs
     ):
         """Update a discount code. The code itself can be renamed only until it is first used.  # noqa: E501
@@ -2126,11 +2367,12 @@ class DiscountsApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.update_discount_code(id, async_req=True)
+        >>> thread = api.update_discount_code(id, update_discount_code_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             id (str):
+            update_discount_code_request (UpdateDiscountCodeRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -2191,6 +2433,8 @@ class DiscountsApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['id'] = \
             id
+        kwargs['update_discount_code_request'] = \
+            update_discount_code_request
         return self.update_discount_code_endpoint.call_with_http_info(**kwargs)
 
     def update_discount_holder(

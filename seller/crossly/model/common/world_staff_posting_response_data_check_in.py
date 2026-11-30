@@ -102,9 +102,9 @@ class WorldStaffPostingResponseDataCheckIn(ModelNormal):
         """WorldStaffPostingResponseDataCheckIn - a model defined in OpenAPI
 
         Args:
-            grace_minutes (float): How early a worker may check in, and how late before it counts as missed.
-            presence_ratio (float): Share of the shift (less unpaid breaks) the server must see the worker in the place.
-            require_check_in (bool): In-world: the worker must check in at the place (true), or presence alone counts (false).
+            grace_minutes (float):
+            presence_ratio (float):
+            require_check_in (bool):
 
         Keyword Args:
             _check_type (bool): if True, values for parameters in openapi_types
@@ -191,9 +191,9 @@ class WorldStaffPostingResponseDataCheckIn(ModelNormal):
         """WorldStaffPostingResponseDataCheckIn - a model defined in OpenAPI
 
         Args:
-            grace_minutes (float): How early a worker may check in, and how late before it counts as missed.
-            presence_ratio (float): Share of the shift (less unpaid breaks) the server must see the worker in the place.
-            require_check_in (bool): In-world: the worker must check in at the place (true), or presence alone counts (false).
+            grace_minutes (float):
+            presence_ratio (float):
+            require_check_in (bool):
 
         Keyword Args:
             _check_type (bool): if True, values for parameters in openapi_types

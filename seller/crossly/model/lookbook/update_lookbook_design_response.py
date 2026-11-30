@@ -30,8 +30,8 @@ from crossly.exceptions import ApiAttributeError
 
 
 def lazy_import():
-    from crossly.model.lookbook.update_lookbook_design_response_data import UpdateLookbookDesignResponseData
-    globals()['UpdateLookbookDesignResponseData'] = UpdateLookbookDesignResponseData
+    from crossly.model.world.create_world_experience_config_rollback_request import CreateWorldExperienceConfigRollbackRequest
+    globals()['CreateWorldExperienceConfigRollbackRequest'] = CreateWorldExperienceConfigRollbackRequest
 
 
 class UpdateLookbookDesignResponse(ModelNormal):
@@ -80,7 +80,7 @@ class UpdateLookbookDesignResponse(ModelNormal):
         """
         lazy_import()
         return {
-            'data': (UpdateLookbookDesignResponseData,),  # noqa: E501
+            'data': (CreateWorldExperienceConfigRollbackRequest,),  # noqa: E501
         }
 
     @cached_property
@@ -103,7 +103,7 @@ class UpdateLookbookDesignResponse(ModelNormal):
         """UpdateLookbookDesignResponse - a model defined in OpenAPI
 
         Args:
-            data (UpdateLookbookDesignResponseData):
+            data (CreateWorldExperienceConfigRollbackRequest):
 
         Keyword Args:
             _check_type (bool): if True, values for parameters in openapi_types
@@ -188,7 +188,7 @@ class UpdateLookbookDesignResponse(ModelNormal):
         """UpdateLookbookDesignResponse - a model defined in OpenAPI
 
         Args:
-            data (UpdateLookbookDesignResponseData):
+            data (CreateWorldExperienceConfigRollbackRequest):
 
         Keyword Args:
             _check_type (bool): if True, values for parameters in openapi_types

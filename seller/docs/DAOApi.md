@@ -11,11 +11,12 @@ Method | HTTP request | Description
 [**create_dao_proposal_vote**](DAOApi.md#create_dao_proposal_vote) | **POST** /v1/dao/proposals/{id}/vote | Cast or change a vote while the window is open.
 [**delete_dao_proposal**](DAOApi.md#delete_dao_proposal) | **DELETE** /v1/dao/proposals/{id} | Withdraw your own DRAFT.
 [**get_dao_proposal_tally**](DAOApi.md#get_dao_proposal_tally) | **GET** /v1/dao/proposals/{id}/tally | The live count.
+[**get_dao_subject_participation**](DAOApi.md#get_dao_subject_participation) | **GET** /v1/dao/subjects/{subjectId}/participation | One holder&#39;s participation: votes, voting power over time, share.
 [**list_dao_proposals**](DAOApi.md#list_dao_proposals) | **GET** /v1/dao/proposals | The proposal queue.
 
 
 # **create_dao_proposal**
-> CreateDaoProposalResponse create_dao_proposal()
+> CreateDaoProposalResponse create_dao_proposal(create_dao_proposal_request)
 
 Raise a proposal. Starts as a draft.
 
@@ -30,6 +31,7 @@ import time
 import crossly
 from crossly.api import dao_api
 from crossly.model.common.error import Error
+from crossly.model.dao.create_dao_proposal_request import CreateDaoProposalRequest
 from crossly.model.dao.create_dao_proposal_response import CreateDaoProposalResponse
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -52,11 +54,32 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = dao_api.DAOApi(api_client)
+    create_dao_proposal_request = CreateDaoProposalRequest(
+        subject_id="subject_id_example",
+        title="title_example",
+        body="body_example",
+        beneficiary_kind="marketing",
+        beneficiary_note="beneficiary_note_example",
+        requested_base_units="requested_base_units_example",
+        proposal_kind="spend",
+        params={
+            "key": None,
+        },
+        quorum_bps=3.14,
+        pass_threshold_bps=3.14,
+        charity_goal=CreateDaoProposalRequestCharityGoal(
+            charity_slug="charity_slug_example",
+            title="title_example",
+            mission="mission_example",
+            target_cents=3.14,
+            ends_at="ends_at_example",
+        ),
+    ) # CreateDaoProposalRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Raise a proposal. Starts as a draft.
-        api_response = api_instance.create_dao_proposal()
+        api_response = api_instance.create_dao_proposal(create_dao_proposal_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling DAOApi->create_dao_proposal: %s\n" % e)
@@ -64,7 +87,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_dao_proposal_request** | **CreateDaoProposalRequest**|  |
 
 ### Return type
 
@@ -76,7 +102,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -179,7 +205,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_dao_proposal_open**
-> CreateDaoProposalOpenResponse create_dao_proposal_open(id)
+> CreateDaoProposalOpenResponse create_dao_proposal_open(id, create_dao_proposal_open_request)
 
 Put your draft to a vote. Snapshots voting power.
 
@@ -194,6 +220,7 @@ import time
 import crossly
 from crossly.api import dao_api
 from crossly.model.dao.create_dao_proposal_open_response import CreateDaoProposalOpenResponse
+from crossly.model.dao.create_dao_proposal_open_request import CreateDaoProposalOpenRequest
 from crossly.model.common.error import Error
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -217,11 +244,15 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = dao_api.DAOApi(api_client)
     id = "id_example" # str | 
+    create_dao_proposal_open_request = CreateDaoProposalOpenRequest(
+        subject_id="subject_id_example",
+        voting_days=3.14,
+    ) # CreateDaoProposalOpenRequest | 
 
     # example passing only required values which don't have defaults set
     try:
         # Put your draft to a vote. Snapshots voting power.
-        api_response = api_instance.create_dao_proposal_open(id)
+        api_response = api_instance.create_dao_proposal_open(id, create_dao_proposal_open_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling DAOApi->create_dao_proposal_open: %s\n" % e)
@@ -233,6 +264,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **create_dao_proposal_open_request** | **CreateDaoProposalOpenRequest**|  |
 
 ### Return type
 
@@ -244,7 +276,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -263,7 +295,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_dao_proposal_veto**
-> CreateDaoProposalVetoResponse create_dao_proposal_veto(id)
+> CreateDaoProposalVetoResponse create_dao_proposal_veto(id, create_dao_proposal_veto_request)
 
 Operator block. There is no matching power to PASS.
 
@@ -279,6 +311,7 @@ import crossly
 from crossly.api import dao_api
 from crossly.model.dao.create_dao_proposal_veto_response import CreateDaoProposalVetoResponse
 from crossly.model.common.error import Error
+from crossly.model.dao.create_dao_proposal_veto_request import CreateDaoProposalVetoRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -301,11 +334,15 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = dao_api.DAOApi(api_client)
     id = "id_example" # str | 
+    create_dao_proposal_veto_request = CreateDaoProposalVetoRequest(
+        reason="reason_example",
+        vetoed_by_user_id="vetoed_by_user_id_example",
+    ) # CreateDaoProposalVetoRequest | 
 
     # example passing only required values which don't have defaults set
     try:
         # Operator block. There is no matching power to PASS.
-        api_response = api_instance.create_dao_proposal_veto(id)
+        api_response = api_instance.create_dao_proposal_veto(id, create_dao_proposal_veto_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling DAOApi->create_dao_proposal_veto: %s\n" % e)
@@ -317,6 +354,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **create_dao_proposal_veto_request** | **CreateDaoProposalVetoRequest**|  |
 
 ### Return type
 
@@ -328,7 +366,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -347,7 +385,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_dao_proposal_vote**
-> CreateDaoProposalVoteResponse create_dao_proposal_vote(id)
+> CreateDaoProposalVoteResponse create_dao_proposal_vote(id, create_dao_proposal_vote_request)
 
 Cast or change a vote while the window is open.
 
@@ -362,6 +400,7 @@ import time
 import crossly
 from crossly.api import dao_api
 from crossly.model.common.error import Error
+from crossly.model.dao.create_dao_proposal_vote_request import CreateDaoProposalVoteRequest
 from crossly.model.dao.create_dao_proposal_vote_response import CreateDaoProposalVoteResponse
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -385,11 +424,16 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = dao_api.DAOApi(api_client)
     id = "id_example" # str | 
+    create_dao_proposal_vote_request = CreateDaoProposalVoteRequest(
+        subject_id="subject_id_example",
+        choice="for",
+        reason="reason_example",
+    ) # CreateDaoProposalVoteRequest | 
 
     # example passing only required values which don't have defaults set
     try:
         # Cast or change a vote while the window is open.
-        api_response = api_instance.create_dao_proposal_vote(id)
+        api_response = api_instance.create_dao_proposal_vote(id, create_dao_proposal_vote_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling DAOApi->create_dao_proposal_vote: %s\n" % e)
@@ -401,6 +445,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **create_dao_proposal_vote_request** | **CreateDaoProposalVoteRequest**|  |
 
 ### Return type
 
@@ -412,7 +457,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -446,6 +491,7 @@ import time
 import crossly
 from crossly.api import dao_api
 from crossly.model.common.error import Error
+from crossly.model.common.subject_id_request import SubjectIdRequest
 from crossly.model.dao.delete_dao_proposal_response import DeleteDaoProposalResponse
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -469,11 +515,23 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = dao_api.DAOApi(api_client)
     id = "id_example" # str | 
+    subject_id_request = SubjectIdRequest(
+        subject_id="subject_id_example",
+    ) # SubjectIdRequest |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # Withdraw your own DRAFT.
         api_response = api_instance.delete_dao_proposal(id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling DAOApi->delete_dao_proposal: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Withdraw your own DRAFT.
+        api_response = api_instance.delete_dao_proposal(id, subject_id_request=subject_id_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling DAOApi->delete_dao_proposal: %s\n" % e)
@@ -485,6 +543,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **subject_id_request** | **SubjectIdRequest**|  | [optional]
 
 ### Return type
 
@@ -496,7 +555,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -598,6 +657,90 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
+# **get_dao_subject_participation**
+> GetDaoSubjectParticipationResponse get_dao_subject_participation(subject_id)
+
+One holder's participation: votes, voting power over time, share.
+
+Every vote the subject cast (with the frozen weight it carried), the voting power snapshotted for it at each proposal open (oldest first) with that proposal total, and the latest snapshot share of the total in bps. Amounts are strings of base units. Read-only; the subject must belong to the calling merchant.
+
+### Example
+
+* Bearer Authentication (PersonalAccessToken):
+
+```python
+import time
+import crossly
+from crossly.api import dao_api
+from crossly.model.common.error import Error
+from crossly.model.dao.get_dao_subject_participation_response import GetDaoSubjectParticipationResponse
+from pprint import pprint
+# Defining the host is optional and defaults to https://crossly.net/api
+# See configuration.py for a list of all supported configuration parameters.
+configuration = crossly.Configuration(
+    host = "https://crossly.net/api"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure Bearer authorization: PersonalAccessToken
+configuration = crossly.Configuration(
+    access_token = 'YOUR_BEARER_TOKEN'
+)
+
+# Enter a context with an instance of the API client
+with crossly.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = dao_api.DAOApi(api_client)
+    subject_id = "subjectId_example" # str | 
+
+    # example passing only required values which don't have defaults set
+    try:
+        # One holder's participation: votes, voting power over time, share.
+        api_response = api_instance.get_dao_subject_participation(subject_id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling DAOApi->get_dao_subject_participation: %s\n" % e)
+```
+
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **subject_id** | **str**|  |
+
+### Return type
+
+**GetDaoSubjectParticipationResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**400** | Error |  -  |
+**401** | Error |  -  |
+**403** | Error |  -  |
+**404** | Error |  -  |
+**429** | Error |  -  |
+**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
 # **list_dao_proposals**
 > ListDaoProposalsResponse list_dao_proposals()
 
@@ -636,11 +779,14 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = dao_api.DAOApi(api_client)
+    status = "expired" # str |  (optional)
+    limit = 3.14 # float |  (optional)
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
+    # and optional values
     try:
         # The proposal queue.
-        api_response = api_instance.list_dao_proposals()
+        api_response = api_instance.list_dao_proposals(status=status, limit=limit)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling DAOApi->list_dao_proposals: %s\n" % e)
@@ -648,7 +794,11 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **status** | **str**|  | [optional]
+ **limit** | **float**|  | [optional]
 
 ### Return type
 

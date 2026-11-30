@@ -76,16 +76,22 @@ class GetConnectionHealthResponseAccounts(ModelNormal):
             'NO_COOKIES': "no_cookies",
         },
         ('severity',): {
-            'INFO': "info",
             'UNKNOWN': "unknown",
+            'INFO': "info",
+            'OK': "ok",
             'ERROR': "error",
             'WARN': "warn",
-            'OK': "ok",
         },
         ('audience',): {
-            'SELLER': "seller",
             'CROSSLY': "crossly",
+            'SELLER': "seller",
             'NOBODY': "nobody",
+        },
+        ('account_status',): {
+            'None': None,
+            'ACTIVE': "active",
+            'ARCHIVED': "archived",
+            'NEEDS_REAUTH': "needs_reauth",
         },
     }
 
@@ -121,6 +127,7 @@ class GetConnectionHealthResponseAccounts(ModelNormal):
             'account_slot': (float, none_type,),  # noqa: E501
             'label': (str, none_type,),  # noqa: E501
             'platform_username': (str, none_type,),  # noqa: E501
+            'account_status': (str, none_type,),  # noqa: E501
             'browser': (GetConnectionHealthResponseAccountsBrowser,),  # noqa: E501
             'anchors': (GetConnectionHealthResponseAccountsAnchors,),  # noqa: E501
         }
@@ -144,6 +151,7 @@ class GetConnectionHealthResponseAccounts(ModelNormal):
         'account_slot': 'accountSlot',  # noqa: E501
         'label': 'label',  # noqa: E501
         'platform_username': 'platformUsername',  # noqa: E501
+        'account_status': 'accountStatus',  # noqa: E501
         'browser': 'browser',  # noqa: E501
         'anchors': 'anchors',  # noqa: E501
     }
@@ -204,6 +212,7 @@ class GetConnectionHealthResponseAccounts(ModelNormal):
             account_slot (float, none_type): [optional]  # noqa: E501
             label (str, none_type): [optional]  # noqa: E501
             platform_username (str, none_type): [optional]  # noqa: E501
+            account_status (str, none_type): The row's own status (null = never connected). The CN1 alert sweep reads it: only an `active` account alerts here, a needs_reauth one is connection_incidents'.. [optional]  # noqa: E501
             browser (GetConnectionHealthResponseAccountsBrowser): [optional]  # noqa: E501
             anchors (GetConnectionHealthResponseAccountsAnchors): [optional]  # noqa: E501
         """
@@ -311,6 +320,7 @@ class GetConnectionHealthResponseAccounts(ModelNormal):
             account_slot (float, none_type): [optional]  # noqa: E501
             label (str, none_type): [optional]  # noqa: E501
             platform_username (str, none_type): [optional]  # noqa: E501
+            account_status (str, none_type): The row's own status (null = never connected). The CN1 alert sweep reads it: only an `active` account alerts here, a needs_reauth one is connection_incidents'.. [optional]  # noqa: E501
             browser (GetConnectionHealthResponseAccountsBrowser): [optional]  # noqa: E501
             anchors (GetConnectionHealthResponseAccountsAnchors): [optional]  # noqa: E501
         """

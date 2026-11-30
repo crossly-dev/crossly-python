@@ -21,13 +21,16 @@ from crossly.model_utils import (  # noqa: F401
     none_type,
     validate_and_convert_types
 )
+from crossly.model.world.create_world_experience_badge_request import CreateWorldExperienceBadgeRequest
 from crossly.model.world.create_world_experience_badge_response import CreateWorldExperienceBadgeResponse
 from crossly.model.common.error import Error
 from crossly.model.world.get_world_badge_mine_response import GetWorldBadgeMineResponse
 from crossly.model.world.get_world_experience_badge_response import GetWorldExperienceBadgeResponse
 from crossly.model.world.get_world_game_badge_response import GetWorldGameBadgeResponse
 from crossly.model.world.get_world_player_badge_response import GetWorldPlayerBadgeResponse
+from crossly.model.world.update_world_badge_profile_request import UpdateWorldBadgeProfileRequest
 from crossly.model.world.update_world_badge_profile_response import UpdateWorldBadgeProfileResponse
+from crossly.model.world.update_world_experience_badge_request import UpdateWorldExperienceBadgeRequest
 
 
 class WorldsBadgesApi(object):
@@ -55,6 +58,7 @@ class WorldsBadgesApi(object):
             params_map={
                 'all': [
                     'experience_id',
+                    'create_world_experience_badge_request',
                 ],
                 'required': [
                     'experience_id',
@@ -74,12 +78,15 @@ class WorldsBadgesApi(object):
                 'openapi_types': {
                     'experience_id':
                         (str,),
+                    'create_world_experience_badge_request':
+                        (CreateWorldExperienceBadgeRequest,),
                 },
                 'attribute_map': {
                     'experience_id': 'experienceId',
                 },
                 'location_map': {
                     'experience_id': 'path',
+                    'create_world_experience_badge_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -88,7 +95,9 @@ class WorldsBadgesApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -302,6 +311,7 @@ class WorldsBadgesApi(object):
             },
             params_map={
                 'all': [
+                    'update_world_badge_profile_request',
                 ],
                 'required': [],
                 'nullable': [
@@ -317,10 +327,13 @@ class WorldsBadgesApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'update_world_badge_profile_request':
+                        (UpdateWorldBadgeProfileRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'update_world_badge_profile_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -329,7 +342,9 @@ class WorldsBadgesApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -348,6 +363,7 @@ class WorldsBadgesApi(object):
                 'all': [
                     'experience_id',
                     'badge_id',
+                    'update_world_experience_badge_request',
                 ],
                 'required': [
                     'experience_id',
@@ -370,6 +386,8 @@ class WorldsBadgesApi(object):
                         (str,),
                     'badge_id':
                         (str,),
+                    'update_world_experience_badge_request':
+                        (UpdateWorldExperienceBadgeRequest,),
                 },
                 'attribute_map': {
                     'experience_id': 'experienceId',
@@ -378,6 +396,7 @@ class WorldsBadgesApi(object):
                 'location_map': {
                     'experience_id': 'path',
                     'badge_id': 'path',
+                    'update_world_experience_badge_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -386,7 +405,9 @@ class WorldsBadgesApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -408,6 +429,7 @@ class WorldsBadgesApi(object):
             experience_id (str):
 
         Keyword Args:
+            create_world_experience_badge_request (CreateWorldExperienceBadgeRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -785,6 +807,7 @@ class WorldsBadgesApi(object):
 
 
         Keyword Args:
+            update_world_badge_profile_request (UpdateWorldBadgeProfileRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -862,6 +885,7 @@ class WorldsBadgesApi(object):
             badge_id (str):
 
         Keyword Args:
+            update_world_experience_badge_request (UpdateWorldExperienceBadgeRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object

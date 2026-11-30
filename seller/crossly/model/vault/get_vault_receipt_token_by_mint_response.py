@@ -56,9 +56,9 @@ class GetVaultReceiptTokenByMintResponse(ModelNormal):
 
     allowed_values = {
         ('status',): {
-            'PENDING': "pending",
-            'LIVE': "live",
             'EXPIRED': "expired",
+            'LIVE': "live",
+            'PENDING': "pending",
             'CONFLICT': "conflict",
             'FROZEN': "frozen",
             'BURNED': "burned",

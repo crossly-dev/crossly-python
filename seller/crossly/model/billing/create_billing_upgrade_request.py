@@ -93,6 +93,7 @@ class CreateBillingUpgradeRequest(ModelNormal):
         return {
             'tier': (str,),  # noqa: E501
             'interval': (str,),  # noqa: E501
+            'separate': (bool,),  # noqa: E501
         }
 
     @cached_property
@@ -103,6 +104,7 @@ class CreateBillingUpgradeRequest(ModelNormal):
     attribute_map = {
         'tier': 'tier',  # noqa: E501
         'interval': 'interval',  # noqa: E501
+        'separate': 'separate',  # noqa: E501
     }
 
     read_only_vars = {
@@ -150,6 +152,7 @@ class CreateBillingUpgradeRequest(ModelNormal):
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
             interval (str): [optional] if omitted the server will use the default value of "monthly"  # noqa: E501
+            separate (bool): [optional] if omitted the server will use the default value of False  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)
@@ -236,6 +239,7 @@ class CreateBillingUpgradeRequest(ModelNormal):
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
             interval (str): [optional] if omitted the server will use the default value of "monthly"  # noqa: E501
+            separate (bool): [optional] if omitted the server will use the default value of False  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)

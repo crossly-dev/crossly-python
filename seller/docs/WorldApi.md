@@ -20,6 +20,9 @@ Method | HTTP request | Description
 [**create_spatial_scene_unpin**](WorldApi.md#create_spatial_scene_unpin) | **POST** /v1/spatial/scenes/{id}/unpin | Clear every pin in one of your rooms, so it arranges itself again.
 [**create_spatial_scene_visibility**](WorldApi.md#create_spatial_scene_visibility) | **POST** /v1/spatial/scenes/{id}/visibility | Make one of your rooms private, unlisted (anyone with the link) or public (in the lobby and searchable).
 [**create_spatial_scene_warehouse_stock**](WorldApi.md#create_spatial_scene_warehouse_stock) | **POST** /v1/spatial/scenes/{id}/warehouse/stock | Put an inventory item (or unit) on a rack in one of your warehouse rooms.
+[**create_spatial_street_admission_accept**](WorldApi.md#create_spatial_street_admission_accept) | **POST** /v1/spatial/streets/admissions/{id}/accept | Accept a street admission: an application to a street your store owns, or an invitation to your store shop. Seats the shop.
+[**create_spatial_street_admission_decline**](WorldApi.md#create_spatial_street_admission_decline) | **POST** /v1/spatial/streets/admissions/{id}/decline | Decline a street admission: an application to a street your store owns, or an invitation to your store shop.
+[**create_spatial_street_admission_withdraw**](WorldApi.md#create_spatial_street_admission_withdraw) | **POST** /v1/spatial/streets/admissions/{id}/withdraw | Take back a street admission your store sent: its shop application, or an invitation from its street.
 [**create_spatial_street_apply**](WorldApi.md#create_spatial_street_apply) | **POST** /v1/spatial/streets/{slug}/apply | Ask to open your shop on a street whose owner reviews applications.
 [**create_spatial_street_invite**](WorldApi.md#create_spatial_street_invite) | **POST** /v1/spatial/streets/{slug}/invite | Invite a shop (by its slug) to open on a street you own.
 [**create_world_attendant_test_chat**](WorldApi.md#create_world_attendant_test_chat) | **POST** /v1/world/attendant/test-chat | One test answer from your AI attendant, on your own AI key (409 ai_key_required without one).
@@ -107,7 +110,7 @@ Method | HTTP request | Description
 [**create_world_staff_assignment_rate_worker**](WorldApi.md#create_world_staff_assignment_rate_worker) | **POST** /v1/world/staff/assignments/{id}/rate-worker | Rate the worker of one of your seats.
 [**create_world_staff_posting**](WorldApi.md#create_world_staff_posting) | **POST** /v1/world/staff/postings | Post a job: a showroom, stall or convention, pay, recurrence and rules.
 [**create_world_staff_posting_status**](WorldApi.md#create_world_staff_posting_status) | **POST** /v1/world/staff/postings/{id}/status | Open, pause or close a posting.
-[**create_world_street_owned_upkeep_pay**](WorldApi.md#create_world_street_owned_upkeep_pay) | **POST** /v1/world/streets/owned/{id}/upkeep/pay | Pay your street&#39;s upkeep forward.
+[**create_world_street_owned_upkeep_pay**](WorldApi.md#create_world_street_owned_upkeep_pay) | **POST** /v1/world/streets/owned/{id}/upkeep/pay | Pay your store&#39;s street upkeep forward.
 [**create_world_venue_booking_cancel**](WorldApi.md#create_world_venue_booking_cancel) | **POST** /v1/world/venue-bookings/{id}/cancel | Cancel a hall rental: the whole rent back until 7 days before the first day, nothing after.
 [**create_world_work_assignment_rate_employer**](WorldApi.md#create_world_work_assignment_rate_employer) | **POST** /v1/world/work/assignments/{id}/rate-employer | Rate the employer of a public-job shift you worked: paid on time, job as described, conduct.
 [**create_world_work_posting_apply**](WorldApi.md#create_world_work_posting_apply) | **POST** /v1/world/work/postings/{id}/apply | Apply for a job.
@@ -213,8 +216,10 @@ Method | HTTP request | Description
 [**get_world_space_can_host**](WorldApi.md#get_world_space_can_host) | **GET** /v1/world/spaces/can-host | Whether you may open a Space: sellers only, at most two active.
 [**get_world_staff_posting**](WorldApi.md#get_world_staff_posting) | **GET** /v1/world/staff/postings/{id} | One of your postings, with its shifts.
 [**get_world_staff_reputation**](WorldApi.md#get_world_staff_reputation) | **GET** /v1/world/staff/reputation | Your employer reputation, rated by the people who worked your public jobs.
+[**get_world_stand**](WorldApi.md#get_world_stand) | **GET** /v1/world/stands/{kind}/{id} | The stands of one of your places: kind plot (the showroom standing on it; none &#x3D; no stands) or showroom. Same fields as /api/v1/world/stands/shop.
+[**get_world_stand_shop**](WorldApi.md#get_world_stand_shop) | **GET** /v1/world/stands/shop | The stands of your shop (its primary showroom&#39;s visible fixtures, in order): index (what a drop&#39;s world.boothSpotIndex stores), name, display, units and capacity, whether another of your drops already stands there (takenBy) and priceCents (null: your own place costs nothing extra).
 [**get_world_street_fund**](WorldApi.md#get_world_street_fund) | **GET** /v1/world/streets/{slug}/fund | A street&#39;s fund: the CBX property payments on its plots over the last four weeks, and the street events it unlocked.
-[**get_world_street_owned**](WorldApi.md#get_world_street_owned) | **GET** /v1/world/streets/owned/{id} | A street you own: tenants, applications, upkeep, look, fund.
+[**get_world_street_owned**](WorldApi.md#get_world_street_owned) | **GET** /v1/world/streets/owned/{id} | A street your store owns: tenants, applications, upkeep, look, fund, and the owning &#x60;store&#x60;.
 [**get_world_street_trespass_barrier**](WorldApi.md#get_world_street_trespass_barrier) | **GET** /v1/world/streets/{slug}/trespass-barriers | Plot numbers on the street you are trespassed from.
 [**get_world_trial_leaderboard**](WorldApi.md#get_world_trial_leaderboard) | **GET** /v1/world/trials/{course}/leaderboard | A Time Trials course&#39;s boards, as the board beside it in the Commons shows them: data.course, week, weekly (this week&#39;s ten fastest: rank, name, short, named, ms, at) and allTime (the ten fastest ever, each person once). A name shows only for somebody who chose to be seen by name in the world; everyone else is \&quot;A player\&quot;. 404 for an unknown course; course 1 is commons-loop.
 [**get_world_trial_mine**](WorldApi.md#get_world_trial_mine) | **GET** /v1/world/trials/mine | Your Hoverboard Time Trials bests: data.week (its Monday, YYYY-MM-DD, UTC) and courses, each with course (id, name, parMs, rings, lengthM), week (your best lap this week in ms, your place on the weekly board, laps finished, and the split at each ring) or null, and allTime (your best ever in ms, your place on the all-time board, when) or null. Laps are timed by Crossly from where it saw you ride in the world; nothing here writes one.
@@ -338,7 +343,7 @@ Method | HTTP request | Description
 [**update_world_space_holder_gate**](WorldApi.md#update_world_space_holder_gate) | **PUT** /v1/world/spaces/{slug}/holder-gate | Make your Space holders-only: only holders of an NFT collection join it (others can look in). Send null to open it again. Returns &#x60;{ gate }&#x60;.
 [**update_world_staff_posting**](WorldApi.md#update_world_staff_posting) | **PUT** /v1/world/staff/postings/{id} | Replace a posting; its future unstaffed shifts are re-made.
 [**update_world_stall_booking_booth**](WorldApi.md#update_world_stall_booking_booth) | **PUT** /v1/world/stalls/bookings/{id}/booth | Dress the booth of a stall you booked (decor you hold).
-[**update_world_street_owned_theme**](WorldApi.md#update_world_street_owned_theme) | **PUT** /v1/world/streets/owned/{id}/theme | Set your street&#39;s theme.
+[**update_world_street_owned_theme**](WorldApi.md#update_world_street_owned_theme) | **PUT** /v1/world/streets/owned/{id}/theme | Set your store&#39;s street theme.
 
 
 # **create_game_pack_break**
@@ -434,6 +439,7 @@ import crossly
 from crossly.api import world_api
 from crossly.model.game.create_game_pack_break_pick_response import CreateGamePackBreakPickResponse
 from crossly.model.common.error import Error
+from crossly.model.game.create_game_pack_break_pick_request import CreateGamePackBreakPickRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -456,11 +462,23 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = world_api.WorldApi(api_client)
     id = "id_example" # str | 
+    create_game_pack_break_pick_request = CreateGamePackBreakPickRequest(
+        index=3.14,
+    ) # CreateGamePackBreakPickRequest |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # Pick the pull you think is worth the most: every lowest open ask is revealed, and a win earns a fee-back coupon.
         api_response = api_instance.create_game_pack_break_pick(id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling WorldApi->create_game_pack_break_pick: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Pick the pull you think is worth the most: every lowest open ask is revealed, and a win earns a fee-back coupon.
+        api_response = api_instance.create_game_pack_break_pick(id, create_game_pack_break_pick_request=create_game_pack_break_pick_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldApi->create_game_pack_break_pick: %s\n" % e)
@@ -472,6 +490,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **create_game_pack_break_pick_request** | **CreateGamePackBreakPickRequest**|  | [optional]
 
 ### Return type
 
@@ -483,7 +502,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -502,7 +521,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_showroom**
-> CreateShowroomResponse create_showroom()
+> CreateShowroomResponse create_showroom(create_showroom_request)
 
 Add a showroom. The first is included; an extra one has a monthly fee and is added in the dashboard (402 world_payment_failed here).
 
@@ -515,6 +534,7 @@ import time
 import crossly
 from crossly.api import world_api
 from crossly.model.common.error import Error
+from crossly.model.showroom.create_showroom_request import CreateShowroomRequest
 from crossly.model.showroom.create_showroom_response import CreateShowroomResponse
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -537,13 +557,26 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = world_api.WorldApi(api_client)
+    create_showroom_request = CreateShowroomRequest(
+        name="name_example",
+        auto_include_inventory=True,
+        theme="theme_example",
+    ) # CreateShowroomRequest | 
     storefront_id = "storefrontId_example" # str | Which store (else X-Storefront-Id, else your default store). (optional)
+
+    # example passing only required values which don't have defaults set
+    try:
+        # Add a showroom. The first is included; an extra one has a monthly fee and is added in the dashboard (402 world_payment_failed here).
+        api_response = api_instance.create_showroom(create_showroom_request)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling WorldApi->create_showroom: %s\n" % e)
 
     # example passing only required values which don't have defaults set
     # and optional values
     try:
         # Add a showroom. The first is included; an extra one has a monthly fee and is added in the dashboard (402 world_payment_failed here).
-        api_response = api_instance.create_showroom(storefront_id=storefront_id)
+        api_response = api_instance.create_showroom(create_showroom_request, storefront_id=storefront_id)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldApi->create_showroom: %s\n" % e)
@@ -554,6 +587,7 @@ with crossly.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
+ **create_showroom_request** | **CreateShowroomRequest**|  |
  **storefront_id** | **str**| Which store (else X-Storefront-Id, else your default store). | [optional]
 
 ### Return type
@@ -566,7 +600,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -585,7 +619,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_showroom_placement**
-> CreateShowroomPlacementResponse create_showroom_placement(id)
+> CreateShowroomPlacementResponse create_showroom_placement(id, create_showroom_placement_request)
 
 Stand a showroom on a plot your store owns or rents (403 when it does not; 409 when another showroom stands there).
 
@@ -597,6 +631,7 @@ Stand a showroom on a plot your store owns or rents (403 when it does not; 409 w
 import time
 import crossly
 from crossly.api import world_api
+from crossly.model.showroom.create_showroom_placement_request import CreateShowroomPlacementRequest
 from crossly.model.common.error import Error
 from crossly.model.showroom.create_showroom_placement_response import CreateShowroomPlacementResponse
 from pprint import pprint
@@ -621,12 +656,15 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = world_api.WorldApi(api_client)
     id = "id_example" # str | 
+    create_showroom_placement_request = CreateShowroomPlacementRequest(
+        plot_id="plot_id_example",
+    ) # CreateShowroomPlacementRequest | 
     storefront_id = "storefrontId_example" # str | Which store (else X-Storefront-Id, else your default store). (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # Stand a showroom on a plot your store owns or rents (403 when it does not; 409 when another showroom stands there).
-        api_response = api_instance.create_showroom_placement(id)
+        api_response = api_instance.create_showroom_placement(id, create_showroom_placement_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldApi->create_showroom_placement: %s\n" % e)
@@ -635,7 +673,7 @@ with crossly.ApiClient(configuration) as api_client:
     # and optional values
     try:
         # Stand a showroom on a plot your store owns or rents (403 when it does not; 409 when another showroom stands there).
-        api_response = api_instance.create_showroom_placement(id, storefront_id=storefront_id)
+        api_response = api_instance.create_showroom_placement(id, create_showroom_placement_request, storefront_id=storefront_id)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldApi->create_showroom_placement: %s\n" % e)
@@ -647,6 +685,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **create_showroom_placement_request** | **CreateShowroomPlacementRequest**|  |
  **storefront_id** | **str**| Which store (else X-Storefront-Id, else your default store). | [optional]
 
 ### Return type
@@ -659,7 +698,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -678,7 +717,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_spatial_invite_accept**
-> CreateSpatialInviteAcceptResponse create_spatial_invite_accept()
+> CreateSpatialInviteAcceptResponse create_spatial_invite_accept(create_order_pack_scan_request)
 
 Redeem an invite code (dashes optional); returns the room it opens.
 
@@ -692,6 +731,7 @@ import crossly
 from crossly.api import world_api
 from crossly.model.spatial.create_spatial_invite_accept_response import CreateSpatialInviteAcceptResponse
 from crossly.model.common.error import Error
+from crossly.model.order.create_order_pack_scan_request import CreateOrderPackScanRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -713,11 +753,14 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = world_api.WorldApi(api_client)
+    create_order_pack_scan_request = CreateOrderPackScanRequest(
+        code="code_example",
+    ) # CreateOrderPackScanRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Redeem an invite code (dashes optional); returns the room it opens.
-        api_response = api_instance.create_spatial_invite_accept()
+        api_response = api_instance.create_spatial_invite_accept(create_order_pack_scan_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldApi->create_spatial_invite_accept: %s\n" % e)
@@ -725,7 +768,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_order_pack_scan_request** | **CreateOrderPackScanRequest**|  |
 
 ### Return type
 
@@ -737,7 +783,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -925,7 +971,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_spatial_scene_grant**
-> CreateSpatialSceneGrantResponse create_spatial_scene_grant(id)
+> CreateSpatialSceneGrantResponse create_spatial_scene_grant(id, create_spatial_scene_grant_request)
 
 Let a specific user into one of your rooms (visitor or staff), no code needed.
 
@@ -937,6 +983,7 @@ Let a specific user into one of your rooms (visitor or staff), no code needed.
 import time
 import crossly
 from crossly.api import world_api
+from crossly.model.spatial.create_spatial_scene_grant_request import CreateSpatialSceneGrantRequest
 from crossly.model.spatial.create_spatial_scene_grant_response import CreateSpatialSceneGrantResponse
 from crossly.model.common.error import Error
 from pprint import pprint
@@ -961,11 +1008,15 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = world_api.WorldApi(api_client)
     id = "id_example" # str | 
+    create_spatial_scene_grant_request = CreateSpatialSceneGrantRequest(
+        user_id="user_id_example",
+        role="visitor",
+    ) # CreateSpatialSceneGrantRequest | 
 
     # example passing only required values which don't have defaults set
     try:
         # Let a specific user into one of your rooms (visitor or staff), no code needed.
-        api_response = api_instance.create_spatial_scene_grant(id)
+        api_response = api_instance.create_spatial_scene_grant(id, create_spatial_scene_grant_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldApi->create_spatial_scene_grant: %s\n" % e)
@@ -977,6 +1028,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **create_spatial_scene_grant_request** | **CreateSpatialSceneGrantRequest**|  |
 
 ### Return type
 
@@ -988,7 +1040,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -1019,6 +1071,7 @@ Mint an invite code to one of your rooms (visitor or staff, optional expiry in h
 import time
 import crossly
 from crossly.api import world_api
+from crossly.model.spatial.create_spatial_scene_invite_request import CreateSpatialSceneInviteRequest
 from crossly.model.common.error import Error
 from crossly.model.spatial.create_spatial_scene_invite_response import CreateSpatialSceneInviteResponse
 from pprint import pprint
@@ -1043,11 +1096,24 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = world_api.WorldApi(api_client)
     id = "id_example" # str | 
+    create_spatial_scene_invite_request = CreateSpatialSceneInviteRequest(
+        role="visitor",
+        expires_in_hours=3.14,
+    ) # CreateSpatialSceneInviteRequest |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # Mint an invite code to one of your rooms (visitor or staff, optional expiry in hours). The code is in this response only: just its hash is stored.
         api_response = api_instance.create_spatial_scene_invite(id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling WorldApi->create_spatial_scene_invite: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Mint an invite code to one of your rooms (visitor or staff, optional expiry in hours). The code is in this response only: just its hash is stored.
+        api_response = api_instance.create_spatial_scene_invite(id, create_spatial_scene_invite_request=create_spatial_scene_invite_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldApi->create_spatial_scene_invite: %s\n" % e)
@@ -1059,6 +1125,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **create_spatial_scene_invite_request** | **CreateSpatialSceneInviteRequest**|  | [optional]
 
 ### Return type
 
@@ -1070,7 +1137,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -1089,7 +1156,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_spatial_scene_node**
-> CreateSpatialSceneNodeResponse create_spatial_scene_node(id)
+> CreateSpatialSceneNodeResponse create_spatial_scene_node(id, create_spatial_scene_node_request)
 
 Add a unit (rack, shelf, bin) to one of your warehouse rooms.
 
@@ -1102,6 +1169,7 @@ import time
 import crossly
 from crossly.api import world_api
 from crossly.model.spatial.create_spatial_scene_node_response import CreateSpatialSceneNodeResponse
+from crossly.model.spatial.create_spatial_scene_node_request import CreateSpatialSceneNodeRequest
 from crossly.model.common.error import Error
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -1125,11 +1193,18 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = world_api.WorldApi(api_client)
     id = "id_example" # str | 
+    create_spatial_scene_node_request = CreateSpatialSceneNodeRequest(
+        unit_key="unit_key_example",
+        parent_id="parent_id_example",
+        segment="segment_example",
+        label="label_example",
+        sort=3.14,
+    ) # CreateSpatialSceneNodeRequest | 
 
     # example passing only required values which don't have defaults set
     try:
         # Add a unit (rack, shelf, bin) to one of your warehouse rooms.
-        api_response = api_instance.create_spatial_scene_node(id)
+        api_response = api_instance.create_spatial_scene_node(id, create_spatial_scene_node_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldApi->create_spatial_scene_node: %s\n" % e)
@@ -1141,6 +1216,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **create_spatial_scene_node_request** | **CreateSpatialSceneNodeRequest**|  |
 
 ### Return type
 
@@ -1152,7 +1228,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -1340,7 +1416,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_spatial_scene_shop_place**
-> CreateSpatialSceneShopPlaceResponse create_spatial_scene_shop_place(id)
+> CreateSpatialSceneShopPlaceResponse create_spatial_scene_shop_place(id, create_spatial_scene_shop_place_request)
 
 Place an inventory item in a section and display of your shop room.
 
@@ -1352,6 +1428,7 @@ Place an inventory item in a section and display of your shop room.
 import time
 import crossly
 from crossly.api import world_api
+from crossly.model.spatial.create_spatial_scene_shop_place_request import CreateSpatialSceneShopPlaceRequest
 from crossly.model.common.error import Error
 from crossly.model.spatial.create_spatial_scene_shop_place_response import CreateSpatialSceneShopPlaceResponse
 from pprint import pprint
@@ -1376,11 +1453,19 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = world_api.WorldApi(api_client)
     id = "id_example" # str | 
+    create_spatial_scene_shop_place_request = CreateSpatialSceneShopPlaceRequest(
+        section_id="section_id_example",
+        container_key="container_key_example",
+        container_index=3.14,
+        slot_index=3.14,
+        inventory_item_id="inventory_item_id_example",
+        inventory_unit_id="inventory_unit_id_example",
+    ) # CreateSpatialSceneShopPlaceRequest | 
 
     # example passing only required values which don't have defaults set
     try:
         # Place an inventory item in a section and display of your shop room.
-        api_response = api_instance.create_spatial_scene_shop_place(id)
+        api_response = api_instance.create_spatial_scene_shop_place(id, create_spatial_scene_shop_place_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldApi->create_spatial_scene_shop_place: %s\n" % e)
@@ -1392,6 +1477,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **create_spatial_scene_shop_place_request** | **CreateSpatialSceneShopPlaceRequest**|  |
 
 ### Return type
 
@@ -1403,7 +1489,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -1591,7 +1677,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_spatial_scene_warehouse_stock**
-> CreateSpatialScenePlaceResponse create_spatial_scene_warehouse_stock(id)
+> CreateSpatialScenePlaceResponse create_spatial_scene_warehouse_stock(id, create_spatial_scene_warehouse_stock_request)
 
 Put an inventory item (or unit) on a rack in one of your warehouse rooms.
 
@@ -1605,6 +1691,95 @@ import crossly
 from crossly.api import world_api
 from crossly.model.spatial.create_spatial_scene_place_response import CreateSpatialScenePlaceResponse
 from crossly.model.common.error import Error
+from crossly.model.spatial.create_spatial_scene_warehouse_stock_request import CreateSpatialSceneWarehouseStockRequest
+from pprint import pprint
+# Defining the host is optional and defaults to https://crossly.net/api
+# See configuration.py for a list of all supported configuration parameters.
+configuration = crossly.Configuration(
+    host = "https://crossly.net/api"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure Bearer authorization: PersonalAccessToken
+configuration = crossly.Configuration(
+    access_token = 'YOUR_BEARER_TOKEN'
+)
+
+# Enter a context with an instance of the API client
+with crossly.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = world_api.WorldApi(api_client)
+    id = "id_example" # str | 
+    create_spatial_scene_warehouse_stock_request = CreateSpatialSceneWarehouseStockRequest(
+        node_id="node_id_example",
+        inventory_item_id="inventory_item_id_example",
+        inventory_unit_id="inventory_unit_id_example",
+    ) # CreateSpatialSceneWarehouseStockRequest | 
+
+    # example passing only required values which don't have defaults set
+    try:
+        # Put an inventory item (or unit) on a rack in one of your warehouse rooms.
+        api_response = api_instance.create_spatial_scene_warehouse_stock(id, create_spatial_scene_warehouse_stock_request)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling WorldApi->create_spatial_scene_warehouse_stock: %s\n" % e)
+```
+
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **str**|  |
+ **create_spatial_scene_warehouse_stock_request** | **CreateSpatialSceneWarehouseStockRequest**|  |
+
+### Return type
+
+**CreateSpatialScenePlaceResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**400** | Error |  -  |
+**401** | Error |  -  |
+**403** | Error |  -  |
+**404** | Error |  -  |
+**429** | Error |  -  |
+**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **create_spatial_street_admission_accept**
+> SpatialStreetAdmissionResponse create_spatial_street_admission_accept(id)
+
+Accept a street admission: an application to a street your store owns, or an invitation to your store shop. Seats the shop.
+
+### Example
+
+* Bearer Authentication (PersonalAccessToken):
+
+```python
+import time
+import crossly
+from crossly.api import world_api
+from crossly.model.common.error import Error
+from crossly.model.common.spatial_street_admission_response import SpatialStreetAdmissionResponse
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -1630,11 +1805,11 @@ with crossly.ApiClient(configuration) as api_client:
 
     # example passing only required values which don't have defaults set
     try:
-        # Put an inventory item (or unit) on a rack in one of your warehouse rooms.
-        api_response = api_instance.create_spatial_scene_warehouse_stock(id)
+        # Accept a street admission: an application to a street your store owns, or an invitation to your store shop. Seats the shop.
+        api_response = api_instance.create_spatial_street_admission_accept(id)
         pprint(api_response)
     except crossly.ApiException as e:
-        print("Exception when calling WorldApi->create_spatial_scene_warehouse_stock: %s\n" % e)
+        print("Exception when calling WorldApi->create_spatial_street_admission_accept: %s\n" % e)
 ```
 
 
@@ -1646,7 +1821,171 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**CreateSpatialScenePlaceResponse**
+**SpatialStreetAdmissionResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**400** | Error |  -  |
+**401** | Error |  -  |
+**403** | Error |  -  |
+**404** | Error |  -  |
+**429** | Error |  -  |
+**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **create_spatial_street_admission_decline**
+> SpatialStreetAdmissionResponse create_spatial_street_admission_decline(id)
+
+Decline a street admission: an application to a street your store owns, or an invitation to your store shop.
+
+### Example
+
+* Bearer Authentication (PersonalAccessToken):
+
+```python
+import time
+import crossly
+from crossly.api import world_api
+from crossly.model.common.error import Error
+from crossly.model.common.spatial_street_admission_response import SpatialStreetAdmissionResponse
+from pprint import pprint
+# Defining the host is optional and defaults to https://crossly.net/api
+# See configuration.py for a list of all supported configuration parameters.
+configuration = crossly.Configuration(
+    host = "https://crossly.net/api"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure Bearer authorization: PersonalAccessToken
+configuration = crossly.Configuration(
+    access_token = 'YOUR_BEARER_TOKEN'
+)
+
+# Enter a context with an instance of the API client
+with crossly.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = world_api.WorldApi(api_client)
+    id = "id_example" # str | 
+
+    # example passing only required values which don't have defaults set
+    try:
+        # Decline a street admission: an application to a street your store owns, or an invitation to your store shop.
+        api_response = api_instance.create_spatial_street_admission_decline(id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling WorldApi->create_spatial_street_admission_decline: %s\n" % e)
+```
+
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **str**|  |
+
+### Return type
+
+**SpatialStreetAdmissionResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**400** | Error |  -  |
+**401** | Error |  -  |
+**403** | Error |  -  |
+**404** | Error |  -  |
+**429** | Error |  -  |
+**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **create_spatial_street_admission_withdraw**
+> SpatialStreetAdmissionResponse create_spatial_street_admission_withdraw(id)
+
+Take back a street admission your store sent: its shop application, or an invitation from its street.
+
+### Example
+
+* Bearer Authentication (PersonalAccessToken):
+
+```python
+import time
+import crossly
+from crossly.api import world_api
+from crossly.model.common.error import Error
+from crossly.model.common.spatial_street_admission_response import SpatialStreetAdmissionResponse
+from pprint import pprint
+# Defining the host is optional and defaults to https://crossly.net/api
+# See configuration.py for a list of all supported configuration parameters.
+configuration = crossly.Configuration(
+    host = "https://crossly.net/api"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure Bearer authorization: PersonalAccessToken
+configuration = crossly.Configuration(
+    access_token = 'YOUR_BEARER_TOKEN'
+)
+
+# Enter a context with an instance of the API client
+with crossly.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = world_api.WorldApi(api_client)
+    id = "id_example" # str | 
+
+    # example passing only required values which don't have defaults set
+    try:
+        # Take back a street admission your store sent: its shop application, or an invitation from its street.
+        api_response = api_instance.create_spatial_street_admission_withdraw(id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling WorldApi->create_spatial_street_admission_withdraw: %s\n" % e)
+```
+
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **str**|  |
+
+### Return type
+
+**SpatialStreetAdmissionResponse**
 
 ### Authorization
 
@@ -1755,7 +2094,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_spatial_street_invite**
-> CreateSpatialStreetApplyResponse create_spatial_street_invite(slug)
+> CreateSpatialStreetApplyResponse create_spatial_street_invite(slug, create_spatial_street_invite_request)
 
 Invite a shop (by its slug) to open on a street you own.
 
@@ -1768,6 +2107,7 @@ import time
 import crossly
 from crossly.api import world_api
 from crossly.model.spatial.create_spatial_street_apply_response import CreateSpatialStreetApplyResponse
+from crossly.model.spatial.create_spatial_street_invite_request import CreateSpatialStreetInviteRequest
 from crossly.model.common.error import Error
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -1791,11 +2131,14 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = world_api.WorldApi(api_client)
     slug = "slug_example" # str | 
+    create_spatial_street_invite_request = CreateSpatialStreetInviteRequest(
+        shop_slug="shop_slug_example",
+    ) # CreateSpatialStreetInviteRequest | 
 
     # example passing only required values which don't have defaults set
     try:
         # Invite a shop (by its slug) to open on a street you own.
-        api_response = api_instance.create_spatial_street_invite(slug)
+        api_response = api_instance.create_spatial_street_invite(slug, create_spatial_street_invite_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldApi->create_spatial_street_invite: %s\n" % e)
@@ -1807,6 +2150,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **slug** | **str**|  |
+ **create_spatial_street_invite_request** | **CreateSpatialStreetInviteRequest**|  |
 
 ### Return type
 
@@ -1818,7 +2162,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -1837,7 +2181,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_world_attendant_test_chat**
-> CreateWorldAttendantTestChatResponse create_world_attendant_test_chat()
+> CreateWorldAttendantTestChatResponse create_world_attendant_test_chat(create_world_attendant_test_chat_request)
 
 One test answer from your AI attendant, on your own AI key (409 ai_key_required without one).
 
@@ -1850,6 +2194,7 @@ import time
 import crossly
 from crossly.api import world_api
 from crossly.model.common.error import Error
+from crossly.model.world.create_world_attendant_test_chat_request import CreateWorldAttendantTestChatRequest
 from crossly.model.world.create_world_attendant_test_chat_response import CreateWorldAttendantTestChatResponse
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -1872,11 +2217,15 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = world_api.WorldApi(api_client)
+    create_world_attendant_test_chat_request = CreateWorldAttendantTestChatRequest(
+        message="message_example",
+        scene_id="scene_id_example",
+    ) # CreateWorldAttendantTestChatRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # One test answer from your AI attendant, on your own AI key (409 ai_key_required without one).
-        api_response = api_instance.create_world_attendant_test_chat()
+        api_response = api_instance.create_world_attendant_test_chat(create_world_attendant_test_chat_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldApi->create_world_attendant_test_chat: %s\n" % e)
@@ -1884,7 +2233,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_world_attendant_test_chat_request** | **CreateWorldAttendantTestChatRequest**|  |
 
 ### Return type
 
@@ -1896,7 +2248,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -2101,6 +2453,7 @@ import time
 import crossly
 from crossly.api import world_api
 from crossly.model.world.create_world_avatar_wearable_response import CreateWorldAvatarWearableResponse
+from crossly.model.world.create_world_avatar_wearable_request import CreateWorldAvatarWearableRequest
 from crossly.model.common.error import Error
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -2123,11 +2476,25 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = world_api.WorldApi(api_client)
+    create_world_avatar_wearable_request = CreateWorldAvatarWearableRequest(
+        slug="slug_example",
+        name="name_example",
+        slot="avatar_head",
+        mesh_profile="mesh_profile_example",
+        price_base_units="price_base_units_example",
+        mesh_params={
+            "key": None,
+        },
+        description="description_example",
+        preview_image_url="preview_image_url_example",
+        max_supply=3.14,
+    ) # CreateWorldAvatarWearableRequest |  (optional)
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
+    # and optional values
     try:
         # Author a wearable for a body slot (a mesh profile and params, an asking price in COSM base units as a string). A submission: inactive until an operator approves it.
-        api_response = api_instance.create_world_avatar_wearable()
+        api_response = api_instance.create_world_avatar_wearable(create_world_avatar_wearable_request=create_world_avatar_wearable_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldApi->create_world_avatar_wearable: %s\n" % e)
@@ -2135,7 +2502,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_world_avatar_wearable_request** | **CreateWorldAvatarWearableRequest**|  | [optional]
 
 ### Return type
 
@@ -2147,7 +2517,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -2420,6 +2790,7 @@ Host a convention in one of your rooms: title, dates, tables and how sellers get
 import time
 import crossly
 from crossly.api import world_api
+from crossly.model.world.create_world_convention_request import CreateWorldConventionRequest
 from crossly.model.common.error import Error
 from crossly.model.world.create_world_convention_response import CreateWorldConventionResponse
 from pprint import pprint
@@ -2443,11 +2814,23 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = world_api.WorldApi(api_client)
+    create_world_convention_request = CreateWorldConventionRequest(
+        scene_id="scene_id_example",
+        title="title_example",
+        starts_at=None,
+        ends_at=None,
+        entry_model="free",
+        category_slug="category_slug_example",
+        entry_fee_cents=3.14,
+        revenue_share_bps=3.14,
+        table_count=3.14,
+    ) # CreateWorldConventionRequest |  (optional)
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
+    # and optional values
     try:
         # Host a convention in one of your rooms: title, dates, tables and how sellers get one (invite, free, a fee in cents, or a revenue share in basis points).
-        api_response = api_instance.create_world_convention()
+        api_response = api_instance.create_world_convention(create_world_convention_request=create_world_convention_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldApi->create_world_convention: %s\n" % e)
@@ -2455,7 +2838,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_world_convention_request** | **CreateWorldConventionRequest**|  | [optional]
 
 ### Return type
 
@@ -2467,7 +2853,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -2500,6 +2886,7 @@ import crossly
 from crossly.api import world_api
 from crossly.model.common.error import Error
 from crossly.model.world.create_world_convention_accept_response import CreateWorldConventionAcceptResponse
+from crossly.model.world.create_world_convention_accept_request import CreateWorldConventionAcceptRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -2522,11 +2909,23 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = world_api.WorldApi(api_client)
     id = "id_example" # str | 
+    create_world_convention_accept_request = CreateWorldConventionAcceptRequest(
+        username="username_example",
+    ) # CreateWorldConventionAcceptRequest |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # Accept: your own invitation (no body), or, as host, an application (username).
         api_response = api_instance.create_world_convention_accept(id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling WorldApi->create_world_convention_accept: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Accept: your own invitation (no body), or, as host, an application (username).
+        api_response = api_instance.create_world_convention_accept(id, create_world_convention_accept_request=create_world_convention_accept_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldApi->create_world_convention_accept: %s\n" % e)
@@ -2538,6 +2937,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **create_world_convention_accept_request** | **CreateWorldConventionAcceptRequest**|  | [optional]
 
 ### Return type
 
@@ -2549,7 +2949,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -2662,6 +3062,7 @@ Apply for a booth tier (or book it at once in open mode): { tierId, note?, categ
 import time
 import crossly
 from crossly.api import world_api
+from crossly.model.world.create_world_convention_booth_apply_request import CreateWorldConventionBoothApplyRequest
 from crossly.model.world.create_world_convention_booth_apply_response import CreateWorldConventionBoothApplyResponse
 from crossly.model.common.error import Error
 from pprint import pprint
@@ -2686,11 +3087,27 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = world_api.WorldApi(api_client)
     id = "id_example" # str | 
+    create_world_convention_booth_apply_request = CreateWorldConventionBoothApplyRequest(
+        tier_id="tier_id_example",
+        note="note_example",
+        categories=[
+            "categories_example",
+        ],
+    ) # CreateWorldConventionBoothApplyRequest |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # Apply for a booth tier (or book it at once in open mode): { tierId, note?, categories? }.
         api_response = api_instance.create_world_convention_booth_apply(id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling WorldApi->create_world_convention_booth_apply: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Apply for a booth tier (or book it at once in open mode): { tierId, note?, categories? }.
+        api_response = api_instance.create_world_convention_booth_apply(id, create_world_convention_booth_apply_request=create_world_convention_booth_apply_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldApi->create_world_convention_booth_apply: %s\n" % e)
@@ -2702,6 +3119,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **create_world_convention_booth_apply_request** | **CreateWorldConventionBoothApplyRequest**|  | [optional]
 
 ### Return type
 
@@ -2713,7 +3131,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -2744,6 +3162,7 @@ Pay your booth fee to the organiser on a Worlds rail: { rail: \"cash\" | \"cbx\"
 import time
 import crossly
 from crossly.api import world_api
+from crossly.model.world.create_world_convention_booth_fee_request import CreateWorldConventionBoothFeeRequest
 from crossly.model.common.error import Error
 from crossly.model.world.create_world_convention_booth_fee_response import CreateWorldConventionBoothFeeResponse
 from pprint import pprint
@@ -2768,11 +3187,23 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = world_api.WorldApi(api_client)
     id = "id_example" # str | 
+    create_world_convention_booth_fee_request = CreateWorldConventionBoothFeeRequest(
+        rail="cash",
+    ) # CreateWorldConventionBoothFeeRequest |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # Pay your booth fee to the organiser on a Worlds rail: { rail: \"cash\" | \"cbx\" }. Once per booth. Full-access token and Idempotency-Key required.
         api_response = api_instance.create_world_convention_booth_fee(id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling WorldApi->create_world_convention_booth_fee: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Pay your booth fee to the organiser on a Worlds rail: { rail: \"cash\" | \"cbx\" }. Once per booth. Full-access token and Idempotency-Key required.
+        api_response = api_instance.create_world_convention_booth_fee(id, create_world_convention_booth_fee_request=create_world_convention_booth_fee_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldApi->create_world_convention_booth_fee: %s\n" % e)
@@ -2784,6 +3215,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **create_world_convention_booth_fee_request** | **CreateWorldConventionBoothFeeRequest**|  | [optional]
 
 ### Return type
 
@@ -2795,7 +3227,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -2826,6 +3258,7 @@ Check in: the organiser names { exhibitorId }; an exhibitor checks themselves in
 import time
 import crossly
 from crossly.api import world_api
+from crossly.model.world.create_world_convention_check_in_request import CreateWorldConventionCheckInRequest
 from crossly.model.world.create_world_convention_check_in_response import CreateWorldConventionCheckInResponse
 from crossly.model.common.error import Error
 from pprint import pprint
@@ -2850,11 +3283,23 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = world_api.WorldApi(api_client)
     id = "id_example" # str | 
+    create_world_convention_check_in_request = CreateWorldConventionCheckInRequest(
+        exhibitor_id="exhibitor_id_example",
+    ) # CreateWorldConventionCheckInRequest |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # Check in: the organiser names { exhibitorId }; an exhibitor checks themselves in with {}.
         api_response = api_instance.create_world_convention_check_in(id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling WorldApi->create_world_convention_check_in: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Check in: the organiser names { exhibitorId }; an exhibitor checks themselves in with {}.
+        api_response = api_instance.create_world_convention_check_in(id, create_world_convention_check_in_request=create_world_convention_check_in_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldApi->create_world_convention_check_in: %s\n" % e)
@@ -2866,6 +3311,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **create_world_convention_check_in_request** | **CreateWorldConventionCheckInRequest**|  | [optional]
 
 ### Return type
 
@@ -2877,7 +3323,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -2908,6 +3354,7 @@ Create a convention in full: venue + days (rented and paid now on the rail), hou
 import time
 import crossly
 from crossly.api import world_api
+from crossly.model.world.create_world_convention_full_request import CreateWorldConventionFullRequest
 from crossly.model.common.error import Error
 from crossly.model.world.get_world_convention_manage_response import GetWorldConventionManageResponse
 from pprint import pprint
@@ -2931,11 +3378,51 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = world_api.WorldApi(api_client)
+    create_world_convention_full_request = CreateWorldConventionFullRequest(
+        title="title_example",
+        venue_id="venue_id_example",
+        starts_on="starts_on_example",
+        ends_on="ends_on_example",
+        rail="cash",
+        tiers=[
+            CreateWorldConventionFullRequestTiers(
+                name="name_example",
+                size="small",
+                price_cents=3.14,
+                count=3.14,
+                id="id_example",
+                perks=[
+                    "perks_example",
+                ],
+            ),
+        ],
+        description="description_example",
+        theme="classic",
+        category_slug="category_slug_example",
+        opens_hour=3.14,
+        closes_hour=3.14,
+        timezone="timezone_example",
+        booking_mode="open",
+        revenue_share_bps=3.14,
+        seller_limits=CreateWorldConventionFullRequestSellerLimits(
+            max_sellers=3.14,
+            per_seller_booths=3.14,
+            categories=[
+                "categories_example",
+            ],
+        ),
+        promotion=CreateWorldConventionFullRequestPromotion(
+            ads_campaign_id="ads_campaign_id_example",
+            branding_event=True,
+            featured_requested=True,
+        ),
+    ) # CreateWorldConventionFullRequest |  (optional)
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
+    # and optional values
     try:
         # Create a convention in full: venue + days (rented and paid now on the rail), hours, theme, booth tiers and prices, application or open booking, seller limits, promotion. Full-access token and Idempotency-Key required.
-        api_response = api_instance.create_world_convention_full()
+        api_response = api_instance.create_world_convention_full(create_world_convention_full_request=create_world_convention_full_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldApi->create_world_convention_full: %s\n" % e)
@@ -2943,7 +3430,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_world_convention_full_request** | **CreateWorldConventionFullRequest**|  | [optional]
 
 ### Return type
 
@@ -2955,7 +3445,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -2987,6 +3477,7 @@ import time
 import crossly
 from crossly.api import world_api
 from crossly.model.world.create_world_space_invite_response import CreateWorldSpaceInviteResponse
+from crossly.model.world.create_world_convention_paid_request import CreateWorldConventionPaidRequest
 from crossly.model.common.error import Error
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -3010,11 +3501,23 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = world_api.WorldApi(api_client)
     id = "id_example" # str | 
+    create_world_convention_paid_request = CreateWorldConventionPaidRequest(
+        username="username_example",
+    ) # CreateWorldConventionPaidRequest |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # Invite a seller (by shop handle) to a convention you host.
         api_response = api_instance.create_world_convention_invite(id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling WorldApi->create_world_convention_invite: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Invite a seller (by shop handle) to a convention you host.
+        api_response = api_instance.create_world_convention_invite(id, create_world_convention_paid_request=create_world_convention_paid_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldApi->create_world_convention_invite: %s\n" % e)
@@ -3026,6 +3529,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **create_world_convention_paid_request** | **CreateWorldConventionPaidRequest**|  | [optional]
 
 ### Return type
 
@@ -3037,7 +3541,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -3069,6 +3573,7 @@ import time
 import crossly
 from crossly.api import world_api
 from crossly.model.world.create_world_convention_message_response import CreateWorldConventionMessageResponse
+from crossly.model.world.create_world_convention_message_request import CreateWorldConventionMessageRequest
 from crossly.model.common.error import Error
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -3092,11 +3597,24 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = world_api.WorldApi(api_client)
     id = "id_example" # str | 
+    create_world_convention_message_request = CreateWorldConventionMessageRequest(
+        body="body_example",
+        to_user_id="to_user_id_example",
+    ) # CreateWorldConventionMessageRequest |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # Send a convention message: { body, toUserId? }. The organiser writes to one seller or every seller; an exhibitor writes to the organiser.
         api_response = api_instance.create_world_convention_message(id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling WorldApi->create_world_convention_message: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Send a convention message: { body, toUserId? }. The organiser writes to one seller or every seller; an exhibitor writes to the organiser.
+        api_response = api_instance.create_world_convention_message(id, create_world_convention_message_request=create_world_convention_message_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldApi->create_world_convention_message: %s\n" % e)
@@ -3108,6 +3626,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **create_world_convention_message_request** | **CreateWorldConventionMessageRequest**|  | [optional]
 
 ### Return type
 
@@ -3119,7 +3638,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -3151,6 +3670,7 @@ import time
 import crossly
 from crossly.api import world_api
 from crossly.model.group.update_group_buy_response import UpdateGroupBuyResponse
+from crossly.model.world.create_world_convention_paid_request import CreateWorldConventionPaidRequest
 from crossly.model.common.error import Error
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -3174,11 +3694,23 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = world_api.WorldApi(api_client)
     id = "id_example" # str | 
+    create_world_convention_paid_request = CreateWorldConventionPaidRequest(
+        username="username_example",
+    ) # CreateWorldConventionPaidRequest |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # As host, record that a seller (username) paid their table fee off-platform. Moves no money.
         api_response = api_instance.create_world_convention_paid(id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling WorldApi->create_world_convention_paid: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # As host, record that a seller (username) paid their table fee off-platform. Moves no money.
+        api_response = api_instance.create_world_convention_paid(id, create_world_convention_paid_request=create_world_convention_paid_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldApi->create_world_convention_paid: %s\n" % e)
@@ -3190,6 +3722,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **create_world_convention_paid_request** | **CreateWorldConventionPaidRequest**|  | [optional]
 
 ### Return type
 
@@ -3201,7 +3734,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -3233,6 +3766,7 @@ import time
 import crossly
 from crossly.api import world_api
 from crossly.model.common.error import Error
+from crossly.model.world.create_world_convention_seller_assign_request import CreateWorldConventionSellerAssignRequest
 from crossly.model.world.create_world_convention_seller_assign_response import CreateWorldConventionSellerAssignResponse
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -3256,11 +3790,24 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = world_api.WorldApi(api_client)
     id = "id_example" # str | 
+    create_world_convention_seller_assign_request = CreateWorldConventionSellerAssignRequest(
+        exhibitor_id="exhibitor_id_example",
+        booth_key="booth_key_example",
+    ) # CreateWorldConventionSellerAssignRequest |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # Move an accepted seller to another booth of their tier (swaps with whoever is there): { exhibitorId, boothKey }.
         api_response = api_instance.create_world_convention_seller_assign(id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling WorldApi->create_world_convention_seller_assign: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Move an accepted seller to another booth of their tier (swaps with whoever is there): { exhibitorId, boothKey }.
+        api_response = api_instance.create_world_convention_seller_assign(id, create_world_convention_seller_assign_request=create_world_convention_seller_assign_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldApi->create_world_convention_seller_assign: %s\n" % e)
@@ -3272,6 +3819,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **create_world_convention_seller_assign_request** | **CreateWorldConventionSellerAssignRequest**|  | [optional]
 
 ### Return type
 
@@ -3283,7 +3831,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -3314,6 +3862,7 @@ Approve (terms frozen, a booth assigned) or decline an application: { exhibitorI
 import time
 import crossly
 from crossly.api import world_api
+from crossly.model.world.create_world_convention_seller_decide_request import CreateWorldConventionSellerDecideRequest
 from crossly.model.world.create_world_convention_booth_apply_response import CreateWorldConventionBoothApplyResponse
 from crossly.model.common.error import Error
 from pprint import pprint
@@ -3338,11 +3887,24 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = world_api.WorldApi(api_client)
     id = "id_example" # str | 
+    create_world_convention_seller_decide_request = CreateWorldConventionSellerDecideRequest(
+        exhibitor_id="exhibitor_id_example",
+        decision="decline",
+    ) # CreateWorldConventionSellerDecideRequest |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # Approve (terms frozen, a booth assigned) or decline an application: { exhibitorId, decision }.
         api_response = api_instance.create_world_convention_seller_decide(id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling WorldApi->create_world_convention_seller_decide: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Approve (terms frozen, a booth assigned) or decline an application: { exhibitorId, decision }.
+        api_response = api_instance.create_world_convention_seller_decide(id, create_world_convention_seller_decide_request=create_world_convention_seller_decide_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldApi->create_world_convention_seller_decide: %s\n" % e)
@@ -3354,6 +3916,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **create_world_convention_seller_decide_request** | **CreateWorldConventionSellerDecideRequest**|  | [optional]
 
 ### Return type
 
@@ -3365,7 +3928,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -3398,6 +3961,7 @@ import crossly
 from crossly.api import world_api
 from crossly.model.group.update_group_buy_response import UpdateGroupBuyResponse
 from crossly.model.common.error import Error
+from crossly.model.world.create_world_convention_withdraw_request import CreateWorldConventionWithdrawRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -3420,11 +3984,24 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = world_api.WorldApi(api_client)
     id = "id_example" # str | 
+    create_world_convention_withdraw_request = CreateWorldConventionWithdrawRequest(
+        username="username_example",
+        status="declined",
+    ) # CreateWorldConventionWithdrawRequest |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # Withdraw your table or decline your invitation; as host, decline someone (username).
         api_response = api_instance.create_world_convention_withdraw(id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling WorldApi->create_world_convention_withdraw: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Withdraw your table or decline your invitation; as host, decline someone (username).
+        api_response = api_instance.create_world_convention_withdraw(id, create_world_convention_withdraw_request=create_world_convention_withdraw_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldApi->create_world_convention_withdraw: %s\n" % e)
@@ -3436,6 +4013,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **create_world_convention_withdraw_request** | **CreateWorldConventionWithdrawRequest**|  | [optional]
 
 ### Return type
 
@@ -3447,7 +4025,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -3814,6 +4392,7 @@ import crossly
 from crossly.api import world_api
 from crossly.model.world.create_world_decor_design_response import CreateWorldDecorDesignResponse
 from crossly.model.common.error import Error
+from crossly.model.world.create_world_decor_design_request import CreateWorldDecorDesignRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -3835,11 +4414,25 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = world_api.WorldApi(api_client)
+    create_world_decor_design_request = CreateWorldDecorDesignRequest(
+        unlocks_key="unlocks_key_example",
+        slug="slug_example",
+        name="name_example",
+        mesh_profile="mesh_profile_example",
+        price_base_units="price_base_units_example",
+        mesh_params={
+            "key": None,
+        },
+        description="description_example",
+        preview_image_url="preview_image_url_example",
+        max_supply=3.14,
+    ) # CreateWorldDecorDesignRequest |  (optional)
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
+    # and optional values
     try:
         # Author a decor design (what it unlocks, a mesh profile and params, an asking price in COSM base units as a string). Inactive until an operator approves it.
-        api_response = api_instance.create_world_decor_design()
+        api_response = api_instance.create_world_decor_design(create_world_decor_design_request=create_world_decor_design_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldApi->create_world_decor_design: %s\n" % e)
@@ -3847,7 +4440,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_world_decor_design_request** | **CreateWorldDecorDesignRequest**|  | [optional]
 
 ### Return type
 
@@ -3859,7 +4455,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -3974,6 +4570,7 @@ import crossly
 from crossly.api import world_api
 from crossly.model.world.create_world_decor_retract_response import CreateWorldDecorRetractResponse
 from crossly.model.common.error import Error
+from crossly.model.world.create_world_decor_retract_request import CreateWorldDecorRetractRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -3995,11 +4592,20 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = world_api.WorldApi(api_client)
+    create_world_decor_retract_request = CreateWorldDecorRetractRequest(
+        space=CreateWorldDecorRetractRequestSpace(
+            kind="home",
+            id="id_example",
+        ),
+        key="key_example",
+        value="value_example",
+    ) # CreateWorldDecorRetractRequest |  (optional)
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
+    # and optional values
     try:
         # Take a placed decor piece back into your inventory; answers the inventory after.
-        api_response = api_instance.create_world_decor_retract()
+        api_response = api_instance.create_world_decor_retract(create_world_decor_retract_request=create_world_decor_retract_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldApi->create_world_decor_retract: %s\n" % e)
@@ -4007,7 +4613,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_world_decor_retract_request** | **CreateWorldDecorRetractRequest**|  | [optional]
 
 ### Return type
 
@@ -4019,7 +4628,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -4306,6 +4915,7 @@ Submit a game package version for review: files as { path, base64 } (game.json, 
 import time
 import crossly
 from crossly.api import world_api
+from crossly.model.world.create_world_game_package_request import CreateWorldGamePackageRequest
 from crossly.model.world.create_world_game_package_response import CreateWorldGamePackageResponse
 from crossly.model.common.error import Error
 from pprint import pprint
@@ -4329,11 +4939,23 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = world_api.WorldApi(api_client)
+    create_world_game_package_request = CreateWorldGamePackageRequest(
+        files=[
+            PathBase64(
+                path="path_example",
+                base64="base64_example",
+            ),
+        ],
+        piece_price_base_units="piece_price_base_units_example",
+        max_supply=3.14,
+        submit=True,
+    ) # CreateWorldGamePackageRequest |  (optional)
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
+    # and optional values
     try:
         # Submit a game package version for review: files as { path, base64 } (game.json, thumb.png, logic/, scene/, audio/, images/). Checked like the CLI, assets quarantined, the entry document dry-run, then reviewed by a person.
-        api_response = api_instance.create_world_game_package()
+        api_response = api_instance.create_world_game_package(create_world_game_package_request=create_world_game_package_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldApi->create_world_game_package: %s\n" % e)
@@ -4341,7 +4963,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_world_game_package_request** | **CreateWorldGamePackageRequest**|  | [optional]
 
 ### Return type
 
@@ -4353,7 +4978,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -4386,6 +5011,7 @@ import crossly
 from crossly.api import world_api
 from crossly.model.world.create_world_game_package_check_response import CreateWorldGamePackageCheckResponse
 from crossly.model.common.error import Error
+from crossly.model.tcg.create_tcg_creator_game_request import CreateTcgCreatorGameRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -4407,11 +5033,20 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = world_api.WorldApi(api_client)
+    create_tcg_creator_game_request = CreateTcgCreatorGameRequest(
+        files=[
+            PathBase64(
+                path="path_example",
+                base64="base64_example",
+            ),
+        ],
+    ) # CreateTcgCreatorGameRequest |  (optional)
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
+    # and optional values
     try:
         # Validate a game package exactly as a submission is checked (the shared intake report, your version still free) without storing, uploading or queuing anything: world-kit validate for an agent. Same files body as submit.
-        api_response = api_instance.create_world_game_package_check()
+        api_response = api_instance.create_world_game_package_check(create_tcg_creator_game_request=create_tcg_creator_game_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldApi->create_world_game_package_check: %s\n" % e)
@@ -4419,7 +5054,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_tcg_creator_game_request** | **CreateTcgCreatorGameRequest**|  | [optional]
 
 ### Return type
 
@@ -4431,7 +5069,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -4464,6 +5102,7 @@ import crossly
 from crossly.api import world_api
 from crossly.model.world.create_world_game_package_publish_response import CreateWorldGamePackagePublishResponse
 from crossly.model.common.error import Error
+from crossly.model.world.create_world_game_package_publish_request import CreateWorldGamePackagePublishRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -4486,11 +5125,23 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = world_api.WorldApi(api_client)
     id = "id_example" # str | 
+    create_world_game_package_publish_request = CreateWorldGamePackagePublishRequest(
+        version="version_example",
+    ) # CreateWorldGamePackagePublishRequest |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # Make an approved version the one every placed copy runs (rollback or roll-forward; running copies restart on it) and list the game again if it was unpublished. Body { version }. Starter seller plan or higher.
         api_response = api_instance.create_world_game_package_publish(id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling WorldApi->create_world_game_package_publish: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Make an approved version the one every placed copy runs (rollback or roll-forward; running copies restart on it) and list the game again if it was unpublished. Body { version }. Starter seller plan or higher.
+        api_response = api_instance.create_world_game_package_publish(id, create_world_game_package_publish_request=create_world_game_package_publish_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldApi->create_world_game_package_publish: %s\n" % e)
@@ -4502,6 +5153,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **create_world_game_package_publish_request** | **CreateWorldGamePackagePublishRequest**|  | [optional]
 
 ### Return type
 
@@ -4513,7 +5165,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -4794,6 +5446,7 @@ import crossly
 from crossly.api import world_api
 from crossly.model.common.error import Error
 from crossly.model.world.create_world_game_rating_response import CreateWorldGameRatingResponse
+from crossly.model.world.create_world_game_rating_request import CreateWorldGameRatingRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -4816,11 +5469,23 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = world_api.WorldApi(api_client)
     id = "id_example" # str | 
+    create_world_game_rating_request = CreateWorldGameRatingRequest(
+        stars=3.14,
+    ) # CreateWorldGameRatingRequest |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # Rate a game you played, 1 to 5 stars (rating again replaces it). Only players the runner recorded in that game can rate it.
         api_response = api_instance.create_world_game_rating(id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling WorldApi->create_world_game_rating: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Rate a game you played, 1 to 5 stars (rating again replaces it). Only players the runner recorded in that game can rate it.
+        api_response = api_instance.create_world_game_rating(id, create_world_game_rating_request=create_world_game_rating_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldApi->create_world_game_rating: %s\n" % e)
@@ -4832,6 +5497,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **create_world_game_rating_request** | **CreateWorldGameRatingRequest**|  | [optional]
 
 ### Return type
 
@@ -4843,7 +5509,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -4876,6 +5542,7 @@ import crossly
 from crossly.api import world_api
 from crossly.model.world.create_world_game_report_response import CreateWorldGameReportResponse
 from crossly.model.common.error import Error
+from crossly.model.world.create_world_game_report_request import CreateWorldGameReportRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -4898,11 +5565,24 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = world_api.WorldApi(api_client)
     id = "id_example" # str | 
+    create_world_game_report_request = CreateWorldGameReportRequest(
+        reason="reason_example",
+        detail="detail_example",
+    ) # CreateWorldGameReportRequest |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # Report a game: reason broken | unfair | offensive | scam | other, optional detail. Staff review it; the creator is told the reason, never who.
         api_response = api_instance.create_world_game_report(id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling WorldApi->create_world_game_report: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Report a game: reason broken | unfair | offensive | scam | other, optional detail. Staff review it; the creator is told the reason, never who.
+        api_response = api_instance.create_world_game_report(id, create_world_game_report_request=create_world_game_report_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldApi->create_world_game_report: %s\n" % e)
@@ -4914,6 +5594,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **create_world_game_report_request** | **CreateWorldGameReportRequest**|  | [optional]
 
 ### Return type
 
@@ -4925,7 +5606,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -5040,6 +5721,7 @@ Grail glints: send the ids on show somewhere (listingIds -- listings.id, invento
 import time
 import crossly
 from crossly.api import world_api
+from crossly.model.world.create_world_grail_match_request import CreateWorldGrailMatchRequest
 from crossly.model.common.error import Error
 from crossly.model.world.create_world_grail_match_response import CreateWorldGrailMatchResponse
 from pprint import pprint
@@ -5063,11 +5745,23 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = world_api.WorldApi(api_client)
+    create_world_grail_match_request = CreateWorldGrailMatchRequest(
+        listing_ids=[
+            "listing_ids_example",
+        ],
+        inventory_ids=[
+            "inventory_ids_example",
+        ],
+        sku_ids=[
+            "sku_ids_example",
+        ],
+    ) # CreateWorldGrailMatchRequest |  (optional)
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
+    # and optional values
     try:
         # Grail glints: send the ids on show somewhere (listingIds -- listings.id, inventoryIds, skuIds -- catalogue market SKUs; up to 400 each) and get back data.listingIds / data.inventoryIds / data.skuIds: the ones that are things you already want -- an open bid, a watched or wishlisted listing (or one selling the same SKU), a market watch, or a card your deck is missing. Read-only.
-        api_response = api_instance.create_world_grail_match()
+        api_response = api_instance.create_world_grail_match(create_world_grail_match_request=create_world_grail_match_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldApi->create_world_grail_match: %s\n" % e)
@@ -5075,7 +5769,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_world_grail_match_request** | **CreateWorldGrailMatchRequest**|  | [optional]
 
 ### Return type
 
@@ -5087,7 +5784,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -5119,6 +5816,7 @@ import time
 import crossly
 from crossly.api import world_api
 from crossly.model.world.create_world_hall_loan_response import CreateWorldHallLoanResponse
+from crossly.model.world.create_world_hall_loan_request import CreateWorldHallLoanRequest
 from crossly.model.common.error import Error
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -5141,11 +5839,16 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = world_api.WorldApi(api_client)
+    create_world_hall_loan_request = CreateWorldHallLoanRequest(
+        vault_item_id="vault_item_id_example",
+        credit="name",
+    ) # CreateWorldHallLoanRequest |  (optional)
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
+    # and optional values
     try:
         # Lend a piece from your vault to this week's Hall of Grails exhibition: { vaultItemId, credit: 'name' | 'anonymous' }. It shows under your plaque until the exhibition ends; it stays in your vault (still listable and withdrawable), and stops showing if it leaves.
-        api_response = api_instance.create_world_hall_loan()
+        api_response = api_instance.create_world_hall_loan(create_world_hall_loan_request=create_world_hall_loan_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldApi->create_world_hall_loan: %s\n" % e)
@@ -5153,7 +5856,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_world_hall_loan_request** | **CreateWorldHallLoanRequest**|  | [optional]
 
 ### Return type
 
@@ -5165,7 +5871,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -5196,6 +5902,7 @@ Ask a home owner whether they would sell a piece you saw there (an item or a dec
 import time
 import crossly
 from crossly.api import world_api
+from crossly.model.world.create_world_home_ask_request import CreateWorldHomeAskRequest
 from crossly.model.common.error import Error
 from crossly.model.world.create_world_home_ask_response import CreateWorldHomeAskResponse
 from pprint import pprint
@@ -5220,11 +5927,26 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = world_api.WorldApi(api_client)
     slug = "slug_example" # str | 
+    create_world_home_ask_request = CreateWorldHomeAskRequest(
+        ref=GetWorldHomePlaceableResponseDataItemsRef(
+            kind="inventory",
+            id="id_example",
+        ),
+    ) # CreateWorldHomeAskRequest |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # Ask a home owner whether they would sell a piece you saw there (an item or a decor piece).
         api_response = api_instance.create_world_home_ask(slug)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling WorldApi->create_world_home_ask: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Ask a home owner whether they would sell a piece you saw there (an item or a decor piece).
+        api_response = api_instance.create_world_home_ask(slug, create_world_home_ask_request=create_world_home_ask_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldApi->create_world_home_ask: %s\n" % e)
@@ -5236,6 +5958,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **slug** | **str**|  |
+ **create_world_home_ask_request** | **CreateWorldHomeAskRequest**|  | [optional]
 
 ### Return type
 
@@ -5247,7 +5970,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -5279,6 +6002,7 @@ import time
 import crossly
 from crossly.api import world_api
 from crossly.model.common.error import Error
+from crossly.model.common.body_request import BodyRequest
 from crossly.model.world.create_world_home_guestbook_response import CreateWorldHomeGuestbookResponse
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -5302,11 +6026,23 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = world_api.WorldApi(api_client)
     slug = "slug_example" # str | 
+    body_request = BodyRequest(
+        body="body_example",
+    ) # BodyRequest |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # Sign a home guestbook (one short line).
         api_response = api_instance.create_world_home_guestbook(slug)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling WorldApi->create_world_home_guestbook: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Sign a home guestbook (one short line).
+        api_response = api_instance.create_world_home_guestbook(slug, body_request=body_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldApi->create_world_home_guestbook: %s\n" % e)
@@ -5318,6 +6054,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **slug** | **str**|  |
+ **body_request** | **BodyRequest**|  | [optional]
 
 ### Return type
 
@@ -5329,7 +6066,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -5360,6 +6097,7 @@ Report a guestbook entry to moderation.
 import time
 import crossly
 from crossly.api import world_api
+from crossly.model.world.create_world_home_guestbook_report_request import CreateWorldHomeGuestbookReportRequest
 from crossly.model.world.create_world_game_report_response import CreateWorldGameReportResponse
 from crossly.model.common.error import Error
 from pprint import pprint
@@ -5385,11 +6123,24 @@ with crossly.ApiClient(configuration) as api_client:
     api_instance = world_api.WorldApi(api_client)
     slug = "slug_example" # str | 
     id = "id_example" # str | 
+    create_world_home_guestbook_report_request = CreateWorldHomeGuestbookReportRequest(
+        reason="other",
+        detail="detail_example",
+    ) # CreateWorldHomeGuestbookReportRequest |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # Report a guestbook entry to moderation.
         api_response = api_instance.create_world_home_guestbook_report(slug, id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling WorldApi->create_world_home_guestbook_report: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Report a guestbook entry to moderation.
+        api_response = api_instance.create_world_home_guestbook_report(slug, id, create_world_home_guestbook_report_request=create_world_home_guestbook_report_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldApi->create_world_home_guestbook_report: %s\n" % e)
@@ -5402,6 +6153,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **slug** | **str**|  |
  **id** | **str**|  |
+ **create_world_home_guestbook_report_request** | **CreateWorldHomeGuestbookReportRequest**|  | [optional]
 
 ### Return type
 
@@ -5413,7 +6165,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -5524,6 +6276,7 @@ import crossly
 from crossly.api import world_api
 from crossly.model.world.create_world_interactive_asset_response import CreateWorldInteractiveAssetResponse
 from crossly.model.common.error import Error
+from crossly.model.world.create_world_interactive_asset_request import CreateWorldInteractiveAssetRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -5545,11 +6298,17 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = world_api.WorldApi(api_client)
+    create_world_interactive_asset_request = CreateWorldInteractiveAssetRequest(
+        kind="kind_example",
+        data_base64="data_base64_example",
+        purpose="product",
+    ) # CreateWorldInteractiveAssetRequest |  (optional)
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
+    # and optional values
     try:
         # Upload one asset: kind glb (4 MB), wav (4 MB) or png (1 MB), the file as base64; purpose product (your designs, the default) or game (Carnival Studio files such as badge icons). Answers its sha256 and the path to reference from MML.
-        api_response = api_instance.create_world_interactive_asset()
+        api_response = api_instance.create_world_interactive_asset(create_world_interactive_asset_request=create_world_interactive_asset_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldApi->create_world_interactive_asset: %s\n" % e)
@@ -5557,7 +6316,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_world_interactive_asset_request** | **CreateWorldInteractiveAssetRequest**|  | [optional]
 
 ### Return type
 
@@ -5569,7 +6331,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -5600,6 +6362,7 @@ Create an interactive design: name, footprint (s, m, l or f), optional tint and 
 import time
 import crossly
 from crossly.api import world_api
+from crossly.model.world.create_world_interactive_design_request import CreateWorldInteractiveDesignRequest
 from crossly.model.common.error import Error
 from crossly.model.world.get_world_interactive_design_response import GetWorldInteractiveDesignResponse
 from pprint import pprint
@@ -5623,11 +6386,21 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = world_api.WorldApi(api_client)
+    create_world_interactive_design_request = CreateWorldInteractiveDesignRequest(
+        name="name_example",
+        footprint="f",
+        price_base_units="price_base_units_example",
+        tint="tint_example",
+        description="description_example",
+        max_supply=3.14,
+        source="source_example",
+    ) # CreateWorldInteractiveDesignRequest |  (optional)
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
+    # and optional values
     try:
         # Create an interactive design: name, footprint (s, m, l or f), optional tint and description, an asking price in COSM base units (a string, six decimals) and optional max supply. Inactive until ops approve a submitted version.
-        api_response = api_instance.create_world_interactive_design()
+        api_response = api_instance.create_world_interactive_design(create_world_interactive_design_request=create_world_interactive_design_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldApi->create_world_interactive_design: %s\n" % e)
@@ -5635,7 +6408,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_world_interactive_design_request** | **CreateWorldInteractiveDesignRequest**|  | [optional]
 
 ### Return type
 
@@ -5647,7 +6423,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -5926,6 +6702,7 @@ import crossly
 from crossly.api import world_api
 from crossly.model.world.create_world_interactive_reset_response import CreateWorldInteractiveResetResponse
 from crossly.model.common.error import Error
+from crossly.model.world.create_world_interactive_reset_request import CreateWorldInteractiveResetRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -5947,11 +6724,15 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = world_api.WorldApi(api_client)
+    create_world_interactive_reset_request = CreateWorldInteractiveResetRequest(
+        instance_id="instance_id_example",
+    ) # CreateWorldInteractiveResetRequest |  (optional)
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
+    # and optional values
     try:
         # Wipe the stored state of an interactive piece standing in a place you own (a home or your boutique).
-        api_response = api_instance.create_world_interactive_reset()
+        api_response = api_instance.create_world_interactive_reset(create_world_interactive_reset_request=create_world_interactive_reset_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldApi->create_world_interactive_reset: %s\n" % e)
@@ -5959,7 +6740,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_world_interactive_reset_request** | **CreateWorldInteractiveResetRequest**|  | [optional]
 
 ### Return type
 
@@ -5971,7 +6755,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -5990,7 +6774,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_world_job_appraisal_answer**
-> CreateWorldJobAppraisalAnswerResponse create_world_job_appraisal_answer(id)
+> CreateWorldJobAppraisalAnswerResponse create_world_job_appraisal_answer(id, create_world_job_appraisal_answer_request)
 
 Answer a price check: your estimate of the item value in CENTS and an optional note. Moves no money; the asker may accept it.
 
@@ -6002,6 +6786,7 @@ Answer a price check: your estimate of the item value in CENTS and an optional n
 import time
 import crossly
 from crossly.api import world_api
+from crossly.model.world.create_world_job_appraisal_answer_request import CreateWorldJobAppraisalAnswerRequest
 from crossly.model.common.error import Error
 from crossly.model.world.create_world_job_appraisal_answer_response import CreateWorldJobAppraisalAnswerResponse
 from pprint import pprint
@@ -6026,11 +6811,15 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = world_api.WorldApi(api_client)
     id = "id_example" # str | 
+    create_world_job_appraisal_answer_request = CreateWorldJobAppraisalAnswerRequest(
+        value_cents=3.14,
+        note="note_example",
+    ) # CreateWorldJobAppraisalAnswerRequest | 
 
     # example passing only required values which don't have defaults set
     try:
         # Answer a price check: your estimate of the item value in CENTS and an optional note. Moves no money; the asker may accept it.
-        api_response = api_instance.create_world_job_appraisal_answer(id)
+        api_response = api_instance.create_world_job_appraisal_answer(id, create_world_job_appraisal_answer_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldApi->create_world_job_appraisal_answer: %s\n" % e)
@@ -6042,6 +6831,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **create_world_job_appraisal_answer_request** | **CreateWorldJobAppraisalAnswerRequest**|  |
 
 ### Return type
 
@@ -6053,7 +6843,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -6250,6 +7040,7 @@ import crossly
 from crossly.api import world_api
 from crossly.model.common.error import Error
 from crossly.model.world.create_world_market_buy_response import CreateWorldMarketBuyResponse
+from crossly.model.world.create_world_market_buy_request import CreateWorldMarketBuyRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -6273,11 +7064,26 @@ with crossly.ApiClient(configuration) as api_client:
     api_instance = world_api.WorldApi(api_client)
     kind = "kind_example" # str | 
     id = "id_example" # str | 
+    create_world_market_buy_request = CreateWorldMarketBuyRequest(
+        rail="cash",
+        attempt_id="attempt_id_example",
+        showroom_id="showroom_id_example",
+        autopay=True,
+    ) # CreateWorldMarketBuyRequest |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # Buy a plot or a street.
         api_response = api_instance.create_world_market_buy(kind, id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling WorldApi->create_world_market_buy: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Buy a plot or a street.
+        api_response = api_instance.create_world_market_buy(kind, id, create_world_market_buy_request=create_world_market_buy_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldApi->create_world_market_buy: %s\n" % e)
@@ -6290,6 +7096,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **kind** | **str**|  |
  **id** | **str**|  |
+ **create_world_market_buy_request** | **CreateWorldMarketBuyRequest**|  | [optional]
 
 ### Return type
 
@@ -6301,7 +7108,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -6320,7 +7127,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_world_market_listing**
-> CreateWorldMarketListingResponse create_world_market_listing()
+> CreateWorldMarketListingResponse create_world_market_listing(create_world_market_listing_request)
 
 List a plot for sale or rent, or a street for sale.
 
@@ -6333,6 +7140,7 @@ import time
 import crossly
 from crossly.api import world_api
 from crossly.model.world.create_world_market_listing_response import CreateWorldMarketListingResponse
+from crossly.model.world.create_world_market_listing_request import CreateWorldMarketListingRequest
 from crossly.model.common.error import Error
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -6355,11 +7163,17 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = world_api.WorldApi(api_client)
+    create_world_market_listing_request = CreateWorldMarketListingRequest(
+        kind="plot",
+        id="id_example",
+        mode="sale",
+        price_cents=3.14,
+    ) # CreateWorldMarketListingRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # List a plot for sale or rent, or a street for sale.
-        api_response = api_instance.create_world_market_listing()
+        api_response = api_instance.create_world_market_listing(create_world_market_listing_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldApi->create_world_market_listing: %s\n" % e)
@@ -6367,7 +7181,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_world_market_listing_request** | **CreateWorldMarketListingRequest**|  |
 
 ### Return type
 
@@ -6379,7 +7196,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -6411,6 +7228,7 @@ import time
 import crossly
 from crossly.api import world_api
 from crossly.model.common.error import Error
+from crossly.model.world.create_world_market_buy_request import CreateWorldMarketBuyRequest
 from crossly.model.world.create_world_market_plot_rent_response import CreateWorldMarketPlotRentResponse
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -6434,11 +7252,26 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = world_api.WorldApi(api_client)
     id = "id_example" # str | 
+    create_world_market_buy_request = CreateWorldMarketBuyRequest(
+        rail="cash",
+        attempt_id="attempt_id_example",
+        showroom_id="showroom_id_example",
+        autopay=True,
+    ) # CreateWorldMarketBuyRequest |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # Rent a plot offered for lease.
         api_response = api_instance.create_world_market_plot_rent(id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling WorldApi->create_world_market_plot_rent: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Rent a plot offered for lease.
+        api_response = api_instance.create_world_market_plot_rent(id, create_world_market_buy_request=create_world_market_buy_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldApi->create_world_market_plot_rent: %s\n" % e)
@@ -6450,6 +7283,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **create_world_market_buy_request** | **CreateWorldMarketBuyRequest**|  | [optional]
 
 ### Return type
 
@@ -6461,7 +7295,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -6740,6 +7574,7 @@ Say something in your party chat (up to 2000 characters).
 import time
 import crossly
 from crossly.api import world_api
+from crossly.model.world.create_world_party_chat_request import CreateWorldPartyChatRequest
 from crossly.model.common.error import Error
 from crossly.model.common.world_response import WorldResponse
 from pprint import pprint
@@ -6764,11 +7599,23 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = world_api.WorldApi(api_client)
     id = "id_example" # str | 
+    create_world_party_chat_request = CreateWorldPartyChatRequest(
+        text="text_example",
+    ) # CreateWorldPartyChatRequest |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # Say something in your party chat (up to 2000 characters).
         api_response = api_instance.create_world_party_chat(id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling WorldApi->create_world_party_chat: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Say something in your party chat (up to 2000 characters).
+        api_response = api_instance.create_world_party_chat(id, create_world_party_chat_request=create_world_party_chat_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldApi->create_world_party_chat: %s\n" % e)
@@ -6780,6 +7627,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **create_world_party_chat_request** | **CreateWorldPartyChatRequest**|  | [optional]
 
 ### Return type
 
@@ -6791,7 +7639,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -6823,6 +7671,7 @@ import time
 import crossly
 from crossly.api import world_api
 from crossly.model.common.error import Error
+from crossly.model.common.user_id_request import UserIdRequest
 from crossly.model.world.create_world_party_invite_response import CreateWorldPartyInviteResponse
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -6846,11 +7695,23 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = world_api.WorldApi(api_client)
     id = "id_example" # str | 
+    user_id_request = UserIdRequest(
+        user_id="user_id_example",
+    ) # UserIdRequest |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # Invite a friend (userId) to your party.
         api_response = api_instance.create_world_party_invite(id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling WorldApi->create_world_party_invite: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Invite a friend (userId) to your party.
+        api_response = api_instance.create_world_party_invite(id, user_id_request=user_id_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldApi->create_world_party_invite: %s\n" % e)
@@ -6862,6 +7723,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **user_id_request** | **UserIdRequest**|  | [optional]
 
 ### Return type
 
@@ -6873,7 +7735,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -7070,6 +7932,7 @@ import crossly
 from crossly.api import world_api
 from crossly.model.world.create_world_party_kick_response import CreateWorldPartyKickResponse
 from crossly.model.common.error import Error
+from crossly.model.common.user_id_request import UserIdRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -7092,11 +7955,23 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = world_api.WorldApi(api_client)
     id = "id_example" # str | 
+    user_id_request = UserIdRequest(
+        user_id="user_id_example",
+    ) # UserIdRequest |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # As leader, remove a member (userId).
         api_response = api_instance.create_world_party_kick(id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling WorldApi->create_world_party_kick: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # As leader, remove a member (userId).
+        api_response = api_instance.create_world_party_kick(id, user_id_request=user_id_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldApi->create_world_party_kick: %s\n" % e)
@@ -7108,6 +7983,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **user_id_request** | **UserIdRequest**|  | [optional]
 
 ### Return type
 
@@ -7119,7 +7995,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -7151,6 +8027,7 @@ import time
 import crossly
 from crossly.api import world_api
 from crossly.model.common.error import Error
+from crossly.model.common.user_id_request import UserIdRequest
 from crossly.model.world.create_world_party_leader_response import CreateWorldPartyLeaderResponse
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -7174,11 +8051,23 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = world_api.WorldApi(api_client)
     id = "id_example" # str | 
+    user_id_request = UserIdRequest(
+        user_id="user_id_example",
+    ) # UserIdRequest |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # As leader, pass the lead to a member (userId).
         api_response = api_instance.create_world_party_leader(id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling WorldApi->create_world_party_leader: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # As leader, pass the lead to a member (userId).
+        api_response = api_instance.create_world_party_leader(id, user_id_request=user_id_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldApi->create_world_party_leader: %s\n" % e)
@@ -7190,6 +8079,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **user_id_request** | **UserIdRequest**|  | [optional]
 
 ### Return type
 
@@ -7201,7 +8091,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -7314,6 +8204,7 @@ Add a listing (listingId, or its shop slug) to the party wishlist; answers the w
 import time
 import crossly
 from crossly.api import world_api
+from crossly.model.world.create_world_party_wishlist_request import CreateWorldPartyWishlistRequest
 from crossly.model.common.error import Error
 from crossly.model.world.create_world_party_wishlist_response import CreateWorldPartyWishlistResponse
 from pprint import pprint
@@ -7338,11 +8229,24 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = world_api.WorldApi(api_client)
     id = "id_example" # str | 
+    create_world_party_wishlist_request = CreateWorldPartyWishlistRequest(
+        listing_id="listing_id_example",
+        slug="slug_example",
+    ) # CreateWorldPartyWishlistRequest |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # Add a listing (listingId, or its shop slug) to the party wishlist; answers the wishlist.
         api_response = api_instance.create_world_party_wishlist(id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling WorldApi->create_world_party_wishlist: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Add a listing (listingId, or its shop slug) to the party wishlist; answers the wishlist.
+        api_response = api_instance.create_world_party_wishlist(id, create_world_party_wishlist_request=create_world_party_wishlist_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldApi->create_world_party_wishlist: %s\n" % e)
@@ -7354,6 +8258,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **create_world_party_wishlist_request** | **CreateWorldPartyWishlistRequest**|  | [optional]
 
 ### Return type
 
@@ -7365,7 +8270,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -7552,7 +8457,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_world_property_plot_photo_upload_url**
-> CreateWorldPropertyPlotPhotoUploadUrlResponse create_world_property_plot_photo_upload_url(plot_id)
+> CreateWorldPropertyPlotPhotoUploadUrlResponse create_world_property_plot_photo_upload_url(plot_id, create_world_property_plot_photo_upload_url_request)
 
 A presigned upload for a plot's photo (WebP/PNG/JPEG, up to 4 MB): PUT the image to uploadUrl with the same Content-Type and exact Content-Length, then store publicUrl with PUT .../photo.
 
@@ -7564,6 +8469,7 @@ A presigned upload for a plot's photo (WebP/PNG/JPEG, up to 4 MB): PUT the image
 import time
 import crossly
 from crossly.api import world_api
+from crossly.model.world.create_world_property_plot_photo_upload_url_request import CreateWorldPropertyPlotPhotoUploadUrlRequest
 from crossly.model.common.error import Error
 from crossly.model.world.create_world_property_plot_photo_upload_url_response import CreateWorldPropertyPlotPhotoUploadUrlResponse
 from pprint import pprint
@@ -7588,11 +8494,15 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = world_api.WorldApi(api_client)
     plot_id = "plotId_example" # str | 
+    create_world_property_plot_photo_upload_url_request = CreateWorldPropertyPlotPhotoUploadUrlRequest(
+        content_type="image/jpeg",
+        content_length=3.14,
+    ) # CreateWorldPropertyPlotPhotoUploadUrlRequest | 
 
     # example passing only required values which don't have defaults set
     try:
         # A presigned upload for a plot's photo (WebP/PNG/JPEG, up to 4 MB): PUT the image to uploadUrl with the same Content-Type and exact Content-Length, then store publicUrl with PUT .../photo.
-        api_response = api_instance.create_world_property_plot_photo_upload_url(plot_id)
+        api_response = api_instance.create_world_property_plot_photo_upload_url(plot_id, create_world_property_plot_photo_upload_url_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldApi->create_world_property_plot_photo_upload_url: %s\n" % e)
@@ -7604,6 +8514,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **plot_id** | **str**|  |
+ **create_world_property_plot_photo_upload_url_request** | **CreateWorldPropertyPlotPhotoUploadUrlRequest**|  |
 
 ### Return type
 
@@ -7615,7 +8526,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -7634,7 +8545,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_world_property_plot_showroom**
-> CreateWorldPropertyPlotShowroomResponse create_world_property_plot_showroom(plot_id)
+> CreateWorldPropertyPlotShowroomResponse create_world_property_plot_showroom(plot_id, create_world_property_plot_showroom_request)
 
 Stand one of your showrooms on a plot you own or rent.
 
@@ -7647,6 +8558,7 @@ import time
 import crossly
 from crossly.api import world_api
 from crossly.model.world.create_world_property_plot_showroom_response import CreateWorldPropertyPlotShowroomResponse
+from crossly.model.world.create_world_property_plot_showroom_request import CreateWorldPropertyPlotShowroomRequest
 from crossly.model.common.error import Error
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -7670,11 +8582,14 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = world_api.WorldApi(api_client)
     plot_id = "plotId_example" # str | 
+    create_world_property_plot_showroom_request = CreateWorldPropertyPlotShowroomRequest(
+        showroom_id="showroom_id_example",
+    ) # CreateWorldPropertyPlotShowroomRequest | 
 
     # example passing only required values which don't have defaults set
     try:
         # Stand one of your showrooms on a plot you own or rent.
-        api_response = api_instance.create_world_property_plot_showroom(plot_id)
+        api_response = api_instance.create_world_property_plot_showroom(plot_id, create_world_property_plot_showroom_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldApi->create_world_property_plot_showroom: %s\n" % e)
@@ -7686,6 +8601,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **plot_id** | **str**|  |
+ **create_world_property_plot_showroom_request** | **CreateWorldPropertyPlotShowroomRequest**|  |
 
 ### Return type
 
@@ -7697,7 +8613,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -7716,7 +8632,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_world_property_trespassed**
-> ListWorldPropertyTrespassedResponse create_world_property_trespassed()
+> ListWorldPropertyTrespassedResponse create_world_property_trespassed(create_world_property_trespassed_request)
 
 Ban someone owner-wide or from one showroom.
 
@@ -7728,6 +8644,7 @@ Ban someone owner-wide or from one showroom.
 import time
 import crossly
 from crossly.api import world_api
+from crossly.model.world.create_world_property_trespassed_request import CreateWorldPropertyTrespassedRequest
 from crossly.model.world.list_world_property_trespassed_response import ListWorldPropertyTrespassedResponse
 from crossly.model.common.error import Error
 from pprint import pprint
@@ -7751,11 +8668,18 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = world_api.WorldApi(api_client)
+    create_world_property_trespassed_request = CreateWorldPropertyTrespassedRequest(
+        scope="owner",
+        user_id="user_id_example",
+        handle="handle_example",
+        showroom_id="showroom_id_example",
+        reason="reason_example",
+    ) # CreateWorldPropertyTrespassedRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Ban someone owner-wide or from one showroom.
-        api_response = api_instance.create_world_property_trespassed()
+        api_response = api_instance.create_world_property_trespassed(create_world_property_trespassed_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldApi->create_world_property_trespassed: %s\n" % e)
@@ -7763,7 +8687,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_world_property_trespassed_request** | **CreateWorldPropertyTrespassedRequest**|  |
 
 ### Return type
 
@@ -7775,7 +8702,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -7794,7 +8721,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_world_space**
-> CreateWorldSpaceResponse create_world_space()
+> CreateWorldSpaceResponse create_world_space(create_world_space_request)
 
 Open a Space (sellers only, at most two): slug, name, venue, optional membership and about.
 
@@ -7807,6 +8734,7 @@ import time
 import crossly
 from crossly.api import world_api
 from crossly.model.common.error import Error
+from crossly.model.world.create_world_space_request import CreateWorldSpaceRequest
 from crossly.model.world.create_world_space_response import CreateWorldSpaceResponse
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -7829,11 +8757,18 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = world_api.WorldApi(api_client)
+    create_world_space_request = CreateWorldSpaceRequest(
+        slug="slug_example",
+        name="name_example",
+        venue="stage",
+        membership="open",
+        about="about_example",
+    ) # CreateWorldSpaceRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Open a Space (sellers only, at most two): slug, name, venue, optional membership and about.
-        api_response = api_instance.create_world_space()
+        api_response = api_instance.create_world_space(create_world_space_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldApi->create_world_space: %s\n" % e)
@@ -7841,7 +8776,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_world_space_request** | **CreateWorldSpaceRequest**|  |
 
 ### Return type
 
@@ -7853,7 +8791,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -7872,7 +8810,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_world_space_event**
-> CreateWorldSpaceEventResponse create_world_space_event(slug)
+> CreateWorldSpaceEventResponse create_world_space_event(slug, create_world_space_event_request)
 
 As host or co-host, put an event on: title, kind, optional about, ISO start and end with offset.
 
@@ -7885,6 +8823,7 @@ import time
 import crossly
 from crossly.api import world_api
 from crossly.model.common.error import Error
+from crossly.model.world.create_world_space_event_request import CreateWorldSpaceEventRequest
 from crossly.model.world.create_world_space_event_response import CreateWorldSpaceEventResponse
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -7908,11 +8847,19 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = world_api.WorldApi(api_client)
     slug = "slug_example" # str | 
+    create_world_space_event_request = CreateWorldSpaceEventRequest(
+        title="title_example",
+        kind="live_sale",
+        starts_at="starts_at_example",
+        ends_at="ends_at_example",
+        about="about_example",
+        club_only=True,
+    ) # CreateWorldSpaceEventRequest | 
 
     # example passing only required values which don't have defaults set
     try:
         # As host or co-host, put an event on: title, kind, optional about, ISO start and end with offset.
-        api_response = api_instance.create_world_space_event(slug)
+        api_response = api_instance.create_world_space_event(slug, create_world_space_event_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldApi->create_world_space_event: %s\n" % e)
@@ -7924,6 +8871,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **slug** | **str**|  |
+ **create_world_space_event_request** | **CreateWorldSpaceEventRequest**|  |
 
 ### Return type
 
@@ -7935,7 +8883,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -7954,7 +8902,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_world_space_event_rsvp**
-> CreateWorldSpaceEventRsvpResponse create_world_space_event_rsvp(slug, id)
+> CreateWorldSpaceEventRsvpResponse create_world_space_event_rsvp(slug, id, create_world_space_event_rsvp_request)
 
 Say whether you are going to an event.
 
@@ -7968,6 +8916,7 @@ import crossly
 from crossly.api import world_api
 from crossly.model.world.create_world_space_event_rsvp_response import CreateWorldSpaceEventRsvpResponse
 from crossly.model.common.error import Error
+from crossly.model.world.create_world_space_event_rsvp_request import CreateWorldSpaceEventRsvpRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -7991,11 +8940,14 @@ with crossly.ApiClient(configuration) as api_client:
     api_instance = world_api.WorldApi(api_client)
     slug = "slug_example" # str | 
     id = "id_example" # str | 
+    create_world_space_event_rsvp_request = CreateWorldSpaceEventRsvpRequest(
+        going=True,
+    ) # CreateWorldSpaceEventRsvpRequest | 
 
     # example passing only required values which don't have defaults set
     try:
         # Say whether you are going to an event.
-        api_response = api_instance.create_world_space_event_rsvp(slug, id)
+        api_response = api_instance.create_world_space_event_rsvp(slug, id, create_world_space_event_rsvp_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldApi->create_world_space_event_rsvp: %s\n" % e)
@@ -8008,6 +8960,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **slug** | **str**|  |
  **id** | **str**|  |
+ **create_world_space_event_rsvp_request** | **CreateWorldSpaceEventRsvpRequest**|  |
 
 ### Return type
 
@@ -8019,7 +8972,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -8038,7 +8991,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_world_space_invite**
-> CreateWorldSpaceInviteResponse create_world_space_invite(slug)
+> CreateWorldSpaceInviteResponse create_world_space_invite(slug, user_id_request)
 
 Invite somebody (userId) to a Space.
 
@@ -8052,6 +9005,7 @@ import crossly
 from crossly.api import world_api
 from crossly.model.world.create_world_space_invite_response import CreateWorldSpaceInviteResponse
 from crossly.model.common.error import Error
+from crossly.model.common.user_id_request import UserIdRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -8074,11 +9028,14 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = world_api.WorldApi(api_client)
     slug = "slug_example" # str | 
+    user_id_request = UserIdRequest(
+        user_id="user_id_example",
+    ) # UserIdRequest | 
 
     # example passing only required values which don't have defaults set
     try:
         # Invite somebody (userId) to a Space.
-        api_response = api_instance.create_world_space_invite(slug)
+        api_response = api_instance.create_world_space_invite(slug, user_id_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldApi->create_world_space_invite: %s\n" % e)
@@ -8090,6 +9047,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **slug** | **str**|  |
+ **user_id_request** | **UserIdRequest**|  |
 
 ### Return type
 
@@ -8101,7 +9059,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -8284,7 +9242,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_world_space_request_by_user_id**
-> CreateWorldSpaceRequestByUserIdResponse create_world_space_request_by_user_id(slug, user_id)
+> CreateWorldSpaceRequestByUserIdResponse create_world_space_request_by_user_id(slug, user_id, create_world_space_request_by_user_id_request)
 
 As host or co-host, accept or turn down a request to join.
 
@@ -8298,6 +9256,7 @@ import crossly
 from crossly.api import world_api
 from crossly.model.common.error import Error
 from crossly.model.world.create_world_space_request_by_user_id_response import CreateWorldSpaceRequestByUserIdResponse
+from crossly.model.world.create_world_space_request_by_user_id_request import CreateWorldSpaceRequestByUserIdRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -8321,11 +9280,14 @@ with crossly.ApiClient(configuration) as api_client:
     api_instance = world_api.WorldApi(api_client)
     slug = "slug_example" # str | 
     user_id = "userId_example" # str | 
+    create_world_space_request_by_user_id_request = CreateWorldSpaceRequestByUserIdRequest(
+        accept=True,
+    ) # CreateWorldSpaceRequestByUserIdRequest | 
 
     # example passing only required values which don't have defaults set
     try:
         # As host or co-host, accept or turn down a request to join.
-        api_response = api_instance.create_world_space_request_by_user_id(slug, user_id)
+        api_response = api_instance.create_world_space_request_by_user_id(slug, user_id, create_world_space_request_by_user_id_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldApi->create_world_space_request_by_user_id: %s\n" % e)
@@ -8338,6 +9300,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **slug** | **str**|  |
  **user_id** | **str**|  |
+ **create_world_space_request_by_user_id_request** | **CreateWorldSpaceRequestByUserIdRequest**|  |
 
 ### Return type
 
@@ -8349,7 +9312,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -8368,7 +9331,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_world_space_role**
-> CreateWorldSpaceRoleResponse create_world_space_role(slug)
+> CreateWorldSpaceRoleResponse create_world_space_role(slug, create_world_space_role_request)
 
 As host, make a member a co-host or back to a member.
 
@@ -8380,6 +9343,7 @@ As host, make a member a co-host or back to a member.
 import time
 import crossly
 from crossly.api import world_api
+from crossly.model.world.create_world_space_role_request import CreateWorldSpaceRoleRequest
 from crossly.model.common.error import Error
 from crossly.model.world.create_world_space_role_response import CreateWorldSpaceRoleResponse
 from pprint import pprint
@@ -8404,11 +9368,15 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = world_api.WorldApi(api_client)
     slug = "slug_example" # str | 
+    create_world_space_role_request = CreateWorldSpaceRoleRequest(
+        user_id="user_id_example",
+        role="member",
+    ) # CreateWorldSpaceRoleRequest | 
 
     # example passing only required values which don't have defaults set
     try:
         # As host, make a member a co-host or back to a member.
-        api_response = api_instance.create_world_space_role(slug)
+        api_response = api_instance.create_world_space_role(slug, create_world_space_role_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldApi->create_world_space_role: %s\n" % e)
@@ -8420,6 +9388,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **slug** | **str**|  |
+ **create_world_space_role_request** | **CreateWorldSpaceRoleRequest**|  |
 
 ### Return type
 
@@ -8431,7 +9400,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -8450,7 +9419,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_world_staff_application_decide**
-> CreateWorldStaffApplicationDecideResponse create_world_staff_application_decide(id)
+> CreateWorldStaffApplicationDecideResponse create_world_staff_application_decide(id, create_world_staff_application_decide_request)
 
 Accept or decline an application.
 
@@ -8463,6 +9432,7 @@ import time
 import crossly
 from crossly.api import world_api
 from crossly.model.common.error import Error
+from crossly.model.world.create_world_staff_application_decide_request import CreateWorldStaffApplicationDecideRequest
 from crossly.model.world.create_world_staff_application_decide_response import CreateWorldStaffApplicationDecideResponse
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -8486,11 +9456,14 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = world_api.WorldApi(api_client)
     id = "id_example" # str | 
+    create_world_staff_application_decide_request = CreateWorldStaffApplicationDecideRequest(
+        decision="accept",
+    ) # CreateWorldStaffApplicationDecideRequest | 
 
     # example passing only required values which don't have defaults set
     try:
         # Accept or decline an application.
-        api_response = api_instance.create_world_staff_application_decide(id)
+        api_response = api_instance.create_world_staff_application_decide(id, create_world_staff_application_decide_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldApi->create_world_staff_application_decide: %s\n" % e)
@@ -8502,6 +9475,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **create_world_staff_application_decide_request** | **CreateWorldStaffApplicationDecideRequest**|  |
 
 ### Return type
 
@@ -8513,7 +9487,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -8532,7 +9506,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_world_staff_assignment_rate_worker**
-> CreateWorldStaffAssignmentRateWorkerResponse create_world_staff_assignment_rate_worker(id)
+> CreateWorldStaffAssignmentRateWorkerResponse create_world_staff_assignment_rate_worker(id, create_world_staff_assignment_rate_worker_request)
 
 Rate the worker of one of your seats.
 
@@ -8546,6 +9520,7 @@ import crossly
 from crossly.api import world_api
 from crossly.model.world.create_world_staff_assignment_rate_worker_response import CreateWorldStaffAssignmentRateWorkerResponse
 from crossly.model.common.error import Error
+from crossly.model.world.create_world_staff_assignment_rate_worker_request import CreateWorldStaffAssignmentRateWorkerRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -8568,11 +9543,17 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = world_api.WorldApi(api_client)
     id = "id_example" # str | 
+    create_world_staff_assignment_rate_worker_request = CreateWorldStaffAssignmentRateWorkerRequest(
+        reliability=3.14,
+        skill=3.14,
+        conduct=3.14,
+        comment="comment_example",
+    ) # CreateWorldStaffAssignmentRateWorkerRequest | 
 
     # example passing only required values which don't have defaults set
     try:
         # Rate the worker of one of your seats.
-        api_response = api_instance.create_world_staff_assignment_rate_worker(id)
+        api_response = api_instance.create_world_staff_assignment_rate_worker(id, create_world_staff_assignment_rate_worker_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldApi->create_world_staff_assignment_rate_worker: %s\n" % e)
@@ -8584,6 +9565,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **create_world_staff_assignment_rate_worker_request** | **CreateWorldStaffAssignmentRateWorkerRequest**|  |
 
 ### Return type
 
@@ -8595,7 +9577,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -8614,7 +9596,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_world_staff_posting**
-> WorldStaffPostingResponse create_world_staff_posting()
+> WorldStaffPostingResponse create_world_staff_posting(create_world_staff_posting_request)
 
 Post a job: a showroom, stall or convention, pay, recurrence and rules.
 
@@ -8626,6 +9608,7 @@ Post a job: a showroom, stall or convention, pay, recurrence and rules.
 import time
 import crossly
 from crossly.api import world_api
+from crossly.model.world.create_world_staff_posting_request import CreateWorldStaffPostingRequest
 from crossly.model.common.error import Error
 from crossly.model.common.world_staff_posting_response import WorldStaffPostingResponse
 from pprint import pprint
@@ -8649,11 +9632,70 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = world_api.WorldApi(api_client)
+    create_world_staff_posting_request = CreateWorldStaffPostingRequest(
+        target_kind="showroom",
+        target_id="target_id_example",
+        role="host",
+        title="title_example",
+        visibility="public",
+        pay=CreateWorldStaffPostingRequestPay(
+            rail="cash",
+            basis="shift",
+            cents=3.14,
+            bps=3.14,
+        ),
+        timezone="timezone_example",
+        recurrence=CreateWorldStaffPostingRequestRecurrence(
+            freq="none",
+            days=[
+                3.14,
+            ],
+            until="until_example",
+            count=3.14,
+        ),
+        starts_at="starts_at_example",
+        ends_at="ends_at_example",
+        max_staff=3.14,
+        description="description_example",
+        whitelist=CreateWorldStaffPostingRequestWhitelist(
+            mode="team",
+            user_ids=[
+                "user_ids_example",
+            ],
+        ),
+        blacklist=[
+            "blacklist_example",
+        ],
+        min_worker_rep=3.14,
+        required_badges=[
+            "required_badges_example",
+        ],
+        auto_approve=CreateWorldStaffPostingRequestAutoApprove(
+            min_rep=3.14,
+            team_members=True,
+            previous_workers=True,
+        ),
+        breaks=WorldStaffPostingResponseDataBreaks(
+            every_minutes=3.14,
+            minutes=3.14,
+            paid=True,
+        ),
+        check_in=WorldStaffPostingResponseDataCheckIn(
+            grace_minutes=3.14,
+            presence_ratio=3.14,
+            require_check_in=True,
+        ),
+        no_show=PenaltyRepStrikesToBlock(
+            penalty_rep=3.14,
+            strikes_to_block=3.14,
+        ),
+        notes="notes_example",
+    ) # CreateWorldStaffPostingRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Post a job: a showroom, stall or convention, pay, recurrence and rules.
-        api_response = api_instance.create_world_staff_posting()
+        api_response = api_instance.create_world_staff_posting(create_world_staff_posting_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldApi->create_world_staff_posting: %s\n" % e)
@@ -8661,7 +9703,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_world_staff_posting_request** | **CreateWorldStaffPostingRequest**|  |
 
 ### Return type
 
@@ -8673,7 +9718,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -8692,7 +9737,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_world_staff_posting_status**
-> WorldStaffPostingResponse create_world_staff_posting_status(id)
+> WorldStaffPostingResponse create_world_staff_posting_status(id, create_world_staff_posting_status_request)
 
 Open, pause or close a posting.
 
@@ -8706,6 +9751,7 @@ import crossly
 from crossly.api import world_api
 from crossly.model.common.error import Error
 from crossly.model.common.world_staff_posting_response import WorldStaffPostingResponse
+from crossly.model.world.create_world_staff_posting_status_request import CreateWorldStaffPostingStatusRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -8728,11 +9774,14 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = world_api.WorldApi(api_client)
     id = "id_example" # str | 
+    create_world_staff_posting_status_request = CreateWorldStaffPostingStatusRequest(
+        status="paused",
+    ) # CreateWorldStaffPostingStatusRequest | 
 
     # example passing only required values which don't have defaults set
     try:
         # Open, pause or close a posting.
-        api_response = api_instance.create_world_staff_posting_status(id)
+        api_response = api_instance.create_world_staff_posting_status(id, create_world_staff_posting_status_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldApi->create_world_staff_posting_status: %s\n" % e)
@@ -8744,6 +9793,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **create_world_staff_posting_status_request** | **CreateWorldStaffPostingStatusRequest**|  |
 
 ### Return type
 
@@ -8755,7 +9805,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -8774,9 +9824,9 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_world_street_owned_upkeep_pay**
-> CreateWorldStreetOwnedUpkeepPayResponse create_world_street_owned_upkeep_pay(id)
+> CreateWorldStreetOwnedUpkeepPayResponse create_world_street_owned_upkeep_pay(id, create_world_street_owned_upkeep_pay_request)
 
-Pay your street's upkeep forward.
+Pay your store's street upkeep forward.
 
 ### Example
 
@@ -8786,6 +9836,7 @@ Pay your street's upkeep forward.
 import time
 import crossly
 from crossly.api import world_api
+from crossly.model.world.create_world_street_owned_upkeep_pay_request import CreateWorldStreetOwnedUpkeepPayRequest
 from crossly.model.common.error import Error
 from crossly.model.world.create_world_street_owned_upkeep_pay_response import CreateWorldStreetOwnedUpkeepPayResponse
 from pprint import pprint
@@ -8810,11 +9861,15 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = world_api.WorldApi(api_client)
     id = "id_example" # str | 
+    create_world_street_owned_upkeep_pay_request = CreateWorldStreetOwnedUpkeepPayRequest(
+        weeks=3.14,
+        rail="cash",
+    ) # CreateWorldStreetOwnedUpkeepPayRequest | 
 
     # example passing only required values which don't have defaults set
     try:
-        # Pay your street's upkeep forward.
-        api_response = api_instance.create_world_street_owned_upkeep_pay(id)
+        # Pay your store's street upkeep forward.
+        api_response = api_instance.create_world_street_owned_upkeep_pay(id, create_world_street_owned_upkeep_pay_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldApi->create_world_street_owned_upkeep_pay: %s\n" % e)
@@ -8826,6 +9881,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **create_world_street_owned_upkeep_pay_request** | **CreateWorldStreetOwnedUpkeepPayRequest**|  |
 
 ### Return type
 
@@ -8837,7 +9893,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -8938,7 +9994,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_world_work_assignment_rate_employer**
-> CreateWorldStaffAssignmentRateWorkerResponse create_world_work_assignment_rate_employer(id)
+> CreateWorldStaffAssignmentRateWorkerResponse create_world_work_assignment_rate_employer(id, create_world_work_assignment_rate_employer_request)
 
 Rate the employer of a public-job shift you worked: paid on time, job as described, conduct.
 
@@ -8952,6 +10008,7 @@ import crossly
 from crossly.api import world_api
 from crossly.model.world.create_world_staff_assignment_rate_worker_response import CreateWorldStaffAssignmentRateWorkerResponse
 from crossly.model.common.error import Error
+from crossly.model.world.create_world_work_assignment_rate_employer_request import CreateWorldWorkAssignmentRateEmployerRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -8974,11 +10031,17 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = world_api.WorldApi(api_client)
     id = "id_example" # str | 
+    create_world_work_assignment_rate_employer_request = CreateWorldWorkAssignmentRateEmployerRequest(
+        paid_on_time=3.14,
+        accurate=3.14,
+        conduct=3.14,
+        comment="comment_example",
+    ) # CreateWorldWorkAssignmentRateEmployerRequest | 
 
     # example passing only required values which don't have defaults set
     try:
         # Rate the employer of a public-job shift you worked: paid on time, job as described, conduct.
-        api_response = api_instance.create_world_work_assignment_rate_employer(id)
+        api_response = api_instance.create_world_work_assignment_rate_employer(id, create_world_work_assignment_rate_employer_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldApi->create_world_work_assignment_rate_employer: %s\n" % e)
@@ -8990,6 +10053,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **create_world_work_assignment_rate_employer_request** | **CreateWorldWorkAssignmentRateEmployerRequest**|  |
 
 ### Return type
 
@@ -9001,7 +10065,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -9033,6 +10097,7 @@ import time
 import crossly
 from crossly.api import world_api
 from crossly.model.world.create_world_work_posting_apply_response import CreateWorldWorkPostingApplyResponse
+from crossly.model.video.create_video_request_decline_request import CreateVideoRequestDeclineRequest
 from crossly.model.common.error import Error
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -9056,11 +10121,23 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = world_api.WorldApi(api_client)
     id = "id_example" # str | 
+    create_video_request_decline_request = CreateVideoRequestDeclineRequest(
+        note="note_example",
+    ) # CreateVideoRequestDeclineRequest |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # Apply for a job.
         api_response = api_instance.create_world_work_posting_apply(id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling WorldApi->create_world_work_posting_apply: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Apply for a job.
+        api_response = api_instance.create_world_work_posting_apply(id, create_video_request_decline_request=create_video_request_decline_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldApi->create_world_work_posting_apply: %s\n" % e)
@@ -9072,6 +10149,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **create_video_request_decline_request** | **CreateVideoRequestDeclineRequest**|  | [optional]
 
 ### Return type
 
@@ -9083,7 +10161,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -9374,7 +10452,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **delete_spatial_scene_node**
-> DeleteSpatialSceneNodeResponse delete_spatial_scene_node(id)
+> DeleteSpatialSceneNodeResponse delete_spatial_scene_node(id, delete_spatial_scene_node_request)
 
 Remove units (by id, up to 500) from one of your warehouse rooms.
 
@@ -9386,6 +10464,7 @@ Remove units (by id, up to 500) from one of your warehouse rooms.
 import time
 import crossly
 from crossly.api import world_api
+from crossly.model.spatial.delete_spatial_scene_node_request import DeleteSpatialSceneNodeRequest
 from crossly.model.common.error import Error
 from crossly.model.spatial.delete_spatial_scene_node_response import DeleteSpatialSceneNodeResponse
 from pprint import pprint
@@ -9410,11 +10489,16 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = world_api.WorldApi(api_client)
     id = "id_example" # str | 
+    delete_spatial_scene_node_request = DeleteSpatialSceneNodeRequest(
+        node_ids=[
+            "node_ids_example",
+        ],
+    ) # DeleteSpatialSceneNodeRequest | 
 
     # example passing only required values which don't have defaults set
     try:
         # Remove units (by id, up to 500) from one of your warehouse rooms.
-        api_response = api_instance.delete_spatial_scene_node(id)
+        api_response = api_instance.delete_spatial_scene_node(id, delete_spatial_scene_node_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldApi->delete_spatial_scene_node: %s\n" % e)
@@ -9426,6 +10510,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **delete_spatial_scene_node_request** | **DeleteSpatialSceneNodeRequest**|  |
 
 ### Return type
 
@@ -9437,7 +10522,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -9456,7 +10541,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **delete_spatial_scene_warehouse_stock**
-> DeleteSpatialSceneGrantResponse delete_spatial_scene_warehouse_stock(id)
+> DeleteSpatialSceneGrantResponse delete_spatial_scene_warehouse_stock(id, delete_spatial_scene_warehouse_stock_request)
 
 Take an inventory item (or unit) off its rack.
 
@@ -9468,6 +10553,7 @@ Take an inventory item (or unit) off its rack.
 import time
 import crossly
 from crossly.api import world_api
+from crossly.model.spatial.delete_spatial_scene_warehouse_stock_request import DeleteSpatialSceneWarehouseStockRequest
 from crossly.model.common.error import Error
 from crossly.model.spatial.delete_spatial_scene_grant_response import DeleteSpatialSceneGrantResponse
 from pprint import pprint
@@ -9492,11 +10578,15 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = world_api.WorldApi(api_client)
     id = "id_example" # str | 
+    delete_spatial_scene_warehouse_stock_request = DeleteSpatialSceneWarehouseStockRequest(
+        inventory_item_id="inventory_item_id_example",
+        inventory_unit_id="inventory_unit_id_example",
+    ) # DeleteSpatialSceneWarehouseStockRequest | 
 
     # example passing only required values which don't have defaults set
     try:
         # Take an inventory item (or unit) off its rack.
-        api_response = api_instance.delete_spatial_scene_warehouse_stock(id)
+        api_response = api_instance.delete_spatial_scene_warehouse_stock(id, delete_spatial_scene_warehouse_stock_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldApi->delete_spatial_scene_warehouse_stock: %s\n" % e)
@@ -9508,6 +10598,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **delete_spatial_scene_warehouse_stock_request** | **DeleteSpatialSceneWarehouseStockRequest**|  |
 
 ### Return type
 
@@ -9519,7 +10610,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -9878,6 +10969,7 @@ Delete a Classic game: unpublished, then a tombstone restorable for 30 days.
 import time
 import crossly
 from crossly.api import world_api
+from crossly.model.world.delete_world_experience_request import DeleteWorldExperienceRequest
 from crossly.model.common.error import Error
 from crossly.model.world.delete_world_game_package_response import DeleteWorldGamePackageResponse
 from pprint import pprint
@@ -9902,11 +10994,23 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = world_api.WorldApi(api_client)
     id = "id_example" # str | 
+    delete_world_experience_request = DeleteWorldExperienceRequest(
+        confirm_name="confirm_name_example",
+    ) # DeleteWorldExperienceRequest |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # Delete a Classic game: unpublished, then a tombstone restorable for 30 days.
         api_response = api_instance.delete_world_game_package(id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling WorldApi->delete_world_game_package: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Delete a Classic game: unpublished, then a tombstone restorable for 30 days.
+        api_response = api_instance.delete_world_game_package(id, delete_world_experience_request=delete_world_experience_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldApi->delete_world_game_package: %s\n" % e)
@@ -9918,6 +11022,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **delete_world_experience_request** | **DeleteWorldExperienceRequest**|  | [optional]
 
 ### Return type
 
@@ -9929,7 +11034,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -10696,7 +11801,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **delete_world_property_trespassed**
-> DeleteSpatialSceneGrantResponse delete_world_property_trespassed(user_id)
+> DeleteSpatialSceneGrantResponse delete_world_property_trespassed(user_id, place)
 
 Lift a ban.
 
@@ -10732,11 +11837,12 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = world_api.WorldApi(api_client)
     user_id = "userId_example" # str | 
+    place = "place_example" # str | 
 
     # example passing only required values which don't have defaults set
     try:
         # Lift a ban.
-        api_response = api_instance.delete_world_property_trespassed(user_id)
+        api_response = api_instance.delete_world_property_trespassed(user_id, place)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldApi->delete_world_property_trespassed: %s\n" % e)
@@ -10748,6 +11854,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **user_id** | **str**|  |
+ **place** | **str**|  |
 
 ### Return type
 
@@ -14680,11 +15787,21 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = world_api.WorldApi(api_client)
     id = "id_example" # str | 
+    days = 3.14 # float |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # Play stats for one of your Classic games: 30-day totals, the daily series the launcher ranks on (uniques, sessions, playtime, first-play bounces, D1/D7/D28), its ranking score, test impressions and players right now. ?days=1-90.
         api_response = api_instance.get_world_game_package_stat(id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling WorldApi->get_world_game_package_stat: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Play stats for one of your Classic games: 30-day totals, the daily series the launcher ranks on (uniques, sessions, playtime, first-play bounces, D1/D7/D28), its ranking score, test impressions and players right now. ?days=1-90.
+        api_response = api_instance.get_world_game_package_stat(id, days=days)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldApi->get_world_game_package_stat: %s\n" % e)
@@ -14696,6 +15813,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **days** | **float**|  | [optional]
 
 ### Return type
 
@@ -14844,11 +15962,22 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = world_api.WorldApi(api_client)
     kind = "kind_example" # str | 
+    id = "id_example" # str |  (optional)
+    name = "name_example" # str |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # A fresh game package from a template (table, arena, object; collection is an NFT capability declaration), as { path, base64 } files: the world-kit init, for an agent with no local kit. ?id=my-game&name=My Game.
         api_response = api_instance.get_world_game_template(kind)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling WorldApi->get_world_game_template: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # A fresh game package from a template (table, arena, object; collection is an NFT capability declaration), as { path, base64 } files: the world-kit init, for an agent with no local kit. ?id=my-game&name=My Game.
+        api_response = api_instance.get_world_game_template(kind, id=id, name=name)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldApi->get_world_game_template: %s\n" % e)
@@ -14860,6 +15989,8 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **kind** | **str**|  |
+ **id** | **str**|  | [optional]
+ **name** | **str**|  | [optional]
 
 ### Return type
 
@@ -17381,6 +18512,184 @@ This endpoint does not need any parameter.
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
+# **get_world_stand**
+> GetWorldStandResponse get_world_stand(kind, id)
+
+The stands of one of your places: kind plot (the showroom standing on it; none = no stands) or showroom. Same fields as /api/v1/world/stands/shop.
+
+### Example
+
+* Bearer Authentication (PersonalAccessToken):
+
+```python
+import time
+import crossly
+from crossly.api import world_api
+from crossly.model.world.get_world_stand_response import GetWorldStandResponse
+from crossly.model.common.error import Error
+from pprint import pprint
+# Defining the host is optional and defaults to https://crossly.net/api
+# See configuration.py for a list of all supported configuration parameters.
+configuration = crossly.Configuration(
+    host = "https://crossly.net/api"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure Bearer authorization: PersonalAccessToken
+configuration = crossly.Configuration(
+    access_token = 'YOUR_BEARER_TOKEN'
+)
+
+# Enter a context with an instance of the API client
+with crossly.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = world_api.WorldApi(api_client)
+    kind = "kind_example" # str | 
+    id = "id_example" # str | 
+    storefront_id = "storefrontId_example" # str | Which store (else X-Storefront-Id, else your default store). (optional)
+
+    # example passing only required values which don't have defaults set
+    try:
+        # The stands of one of your places: kind plot (the showroom standing on it; none = no stands) or showroom. Same fields as /api/v1/world/stands/shop.
+        api_response = api_instance.get_world_stand(kind, id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling WorldApi->get_world_stand: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # The stands of one of your places: kind plot (the showroom standing on it; none = no stands) or showroom. Same fields as /api/v1/world/stands/shop.
+        api_response = api_instance.get_world_stand(kind, id, storefront_id=storefront_id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling WorldApi->get_world_stand: %s\n" % e)
+```
+
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **kind** | **str**|  |
+ **id** | **str**|  |
+ **storefront_id** | **str**| Which store (else X-Storefront-Id, else your default store). | [optional]
+
+### Return type
+
+**GetWorldStandResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**400** | Error |  -  |
+**401** | Error |  -  |
+**403** | Error |  -  |
+**404** | Error |  -  |
+**429** | Error |  -  |
+**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **get_world_stand_shop**
+> GetWorldStandResponse get_world_stand_shop()
+
+The stands of your shop (its primary showroom's visible fixtures, in order): index (what a drop's world.boothSpotIndex stores), name, display, units and capacity, whether another of your drops already stands there (takenBy) and priceCents (null: your own place costs nothing extra).
+
+### Example
+
+* Bearer Authentication (PersonalAccessToken):
+
+```python
+import time
+import crossly
+from crossly.api import world_api
+from crossly.model.world.get_world_stand_response import GetWorldStandResponse
+from crossly.model.common.error import Error
+from pprint import pprint
+# Defining the host is optional and defaults to https://crossly.net/api
+# See configuration.py for a list of all supported configuration parameters.
+configuration = crossly.Configuration(
+    host = "https://crossly.net/api"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure Bearer authorization: PersonalAccessToken
+configuration = crossly.Configuration(
+    access_token = 'YOUR_BEARER_TOKEN'
+)
+
+# Enter a context with an instance of the API client
+with crossly.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = world_api.WorldApi(api_client)
+    storefront_id = "storefrontId_example" # str | Which store (else X-Storefront-Id, else your default store). (optional)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # The stands of your shop (its primary showroom's visible fixtures, in order): index (what a drop's world.boothSpotIndex stores), name, display, units and capacity, whether another of your drops already stands there (takenBy) and priceCents (null: your own place costs nothing extra).
+        api_response = api_instance.get_world_stand_shop(storefront_id=storefront_id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling WorldApi->get_world_stand_shop: %s\n" % e)
+```
+
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **storefront_id** | **str**| Which store (else X-Storefront-Id, else your default store). | [optional]
+
+### Return type
+
+**GetWorldStandResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**400** | Error |  -  |
+**401** | Error |  -  |
+**403** | Error |  -  |
+**404** | Error |  -  |
+**429** | Error |  -  |
+**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
 # **get_world_street_fund**
 > GetWorldStreetFundResponse get_world_street_fund(slug)
 
@@ -17466,7 +18775,7 @@ Name | Type | Description  | Notes
 # **get_world_street_owned**
 > GetWorldStreetOwnedResponse get_world_street_owned(id)
 
-A street you own: tenants, applications, upkeep, look, fund.
+A street your store owns: tenants, applications, upkeep, look, fund, and the owning `store`.
 
 ### Example
 
@@ -17503,7 +18812,7 @@ with crossly.ApiClient(configuration) as api_client:
 
     # example passing only required values which don't have defaults set
     try:
-        # A street you own: tenants, applications, upkeep, look, fund.
+        # A street your store owns: tenants, applications, upkeep, look, fund, and the owning `store`.
         api_response = api_instance.get_world_street_owned(id)
         pprint(api_response)
     except crossly.ApiException as e:
@@ -17788,7 +19097,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **get_world_venue_quote**
-> GetWorldVenueQuoteResponse get_world_venue_quote(id)
+> GetWorldVenueQuoteResponse get_world_venue_quote(id, starts_on, ends_on)
 
 What a hall costs for those days (startsOn, endsOn), the full-refund date, and whether it is free.
 
@@ -17824,11 +19133,13 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = world_api.WorldApi(api_client)
     id = "id_example" # str | 
+    starts_on = "startsOn_example" # str | 
+    ends_on = "endsOn_example" # str | 
 
     # example passing only required values which don't have defaults set
     try:
         # What a hall costs for those days (startsOn, endsOn), the full-refund date, and whether it is free.
-        api_response = api_instance.get_world_venue_quote(id)
+        api_response = api_instance.get_world_venue_quote(id, starts_on, ends_on)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldApi->get_world_venue_quote: %s\n" % e)
@@ -17840,6 +19151,8 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **starts_on** | **str**|  |
+ **ends_on** | **str**|  |
 
 ### Return type
 
@@ -18297,6 +19610,11 @@ with crossly.ApiClient(configuration) as api_client:
     api_instance = world_api.WorldApi(api_client)
     id = "id_example" # str | 
     storefront_id = "storefrontId_example" # str | Which store (else X-Storefront-Id, else your default store). (optional)
+    q = "q_example" # str |  (optional)
+    brand = "brand_example" # str |  (optional)
+    category = "category_example" # str |  (optional)
+    condition = "condition_example" # str |  (optional)
+    listed = "any" # str |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
@@ -18310,7 +19628,7 @@ with crossly.ApiClient(configuration) as api_client:
     # and optional values
     try:
         # Search this store's in-stock items (title, brand, SKU) to put on a fixture or in a window slot; each with listed / passport / multi_unit badges.
-        api_response = api_instance.list_showroom_item_search(id, storefront_id=storefront_id)
+        api_response = api_instance.list_showroom_item_search(id, storefront_id=storefront_id, q=q, brand=brand, category=category, condition=condition, listed=listed)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldApi->list_showroom_item_search: %s\n" % e)
@@ -18323,6 +19641,11 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
  **storefront_id** | **str**| Which store (else X-Storefront-Id, else your default store). | [optional]
+ **q** | **str**|  | [optional]
+ **brand** | **str**|  | [optional]
+ **category** | **str**|  | [optional]
+ **condition** | **str**|  | [optional]
+ **listed** | **str**|  | [optional]
 
 ### Return type
 
@@ -18632,11 +19955,22 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = world_api.WorldApi(api_client)
     id = "id_example" # str | 
+    q = "q_example" # str |  (optional)
+    limit = 3.14 # float |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # Stock not yet on a shelf in a warehouse room you can arrange (q filters by title).
         api_response = api_instance.list_spatial_scene_warehouse_unplaced(id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling WorldApi->list_spatial_scene_warehouse_unplaced: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Stock not yet on a shelf in a warehouse room you can arrange (q filters by title).
+        api_response = api_instance.list_spatial_scene_warehouse_unplaced(id, q=q, limit=limit)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldApi->list_spatial_scene_warehouse_unplaced: %s\n" % e)
@@ -18648,6 +19982,8 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **q** | **str**|  | [optional]
+ **limit** | **float**|  | [optional]
 
 ### Return type
 
@@ -19591,11 +20927,21 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = world_api.WorldApi(api_client)
     id = "id_example" # str | 
+    _with = "with_example" # str |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # Convention messages you may read: the organiser all of them (?with=<userId> for one seller), an exhibitor theirs and the broadcasts.
         api_response = api_instance.list_world_convention_messages(id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling WorldApi->list_world_convention_messages: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Convention messages you may read: the organiser all of them (?with=<userId> for one seller), an exhibitor theirs and the broadcasts.
+        api_response = api_instance.list_world_convention_messages(id, _with=_with)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldApi->list_world_convention_messages: %s\n" % e)
@@ -19607,6 +20953,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **_with** | **str**|  | [optional]
 
 ### Return type
 
@@ -20308,11 +21655,13 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = world_api.WorldApi(api_client)
+    pair = "pair_example" # str |  (optional)
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
+    # and optional values
     try:
         # Decor copies other people are reselling (asks in COSM); optional pair filter. Read only: listing and buying stay on crossly.net.
-        api_response = api_instance.list_world_decor_market()
+        api_response = api_instance.list_world_decor_market(pair=pair)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldApi->list_world_decor_market: %s\n" % e)
@@ -20320,7 +21669,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **pair** | **str**|  | [optional]
 
 ### Return type
 
@@ -21565,11 +22917,23 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = world_api.WorldApi(api_client)
+    role = "host" # str |  (optional)
+    rail = "cash" # str |  (optional)
+    basis = "shift" # str |  (optional)
+    place = "showroom" # str |  (optional)
+    min_pay_cents = 3.14 # float |  (optional)
+    min_employer_rep = 3.14 # float |  (optional)
+    after = "after_example" # str |  (optional)
+    before = "before_example" # str |  (optional)
+    q = "q_example" # str |  (optional)
+    sort = "pay" # str |  (optional)
+    limit = 3.14 # float |  (optional)
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
+    # and optional values
     try:
         # The public Job Board, filterable.
-        api_response = api_instance.list_world_job_board()
+        api_response = api_instance.list_world_job_board(role=role, rail=rail, basis=basis, place=place, min_pay_cents=min_pay_cents, min_employer_rep=min_employer_rep, after=after, before=before, q=q, sort=sort, limit=limit)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldApi->list_world_job_board: %s\n" % e)
@@ -21577,7 +22941,20 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **role** | **str**|  | [optional]
+ **rail** | **str**|  | [optional]
+ **basis** | **str**|  | [optional]
+ **place** | **str**|  | [optional]
+ **min_pay_cents** | **float**|  | [optional]
+ **min_employer_rep** | **float**|  | [optional]
+ **after** | **str**|  | [optional]
+ **before** | **str**|  | [optional]
+ **q** | **str**|  | [optional]
+ **sort** | **str**|  | [optional]
+ **limit** | **float**|  | [optional]
 
 ### Return type
 
@@ -21721,11 +23098,23 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = world_api.WorldApi(api_client)
+    kind = "plot" # str |  (optional)
+    mode = "sale" # str |  (optional)
+    street = "street_example" # str |  (optional)
+    theme = "theme_example" # str |  (optional)
+    min_price = 3.14 # float |  (optional)
+    max_price = 3.14 # float |  (optional)
+    size = "small" # str |  (optional)
+    traffic = "quiet" # str |  (optional)
+    sort = "newest" # str |  (optional)
+    offset = 3.14 # float |  (optional)
+    limit = 3.14 # float |  (optional)
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
+    # and optional values
     try:
         # Plots and streets for sale or rent in the Worlds Market.
-        api_response = api_instance.list_world_market()
+        api_response = api_instance.list_world_market(kind=kind, mode=mode, street=street, theme=theme, min_price=min_price, max_price=max_price, size=size, traffic=traffic, sort=sort, offset=offset, limit=limit)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldApi->list_world_market: %s\n" % e)
@@ -21733,7 +23122,20 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **kind** | **str**|  | [optional]
+ **mode** | **str**|  | [optional]
+ **street** | **str**|  | [optional]
+ **theme** | **str**|  | [optional]
+ **min_price** | **float**|  | [optional]
+ **max_price** | **float**|  | [optional]
+ **size** | **str**|  | [optional]
+ **traffic** | **str**|  | [optional]
+ **sort** | **str**|  | [optional]
+ **offset** | **float**|  | [optional]
+ **limit** | **float**|  | [optional]
 
 ### Return type
 
@@ -22533,11 +23935,14 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = world_api.WorldApi(api_client)
+    kind = "showroom" # str |  (optional)
+    limit = 3.14 # float |  (optional)
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
+    # and optional values
     try:
         # Promoted places in Crossly World: boosted showrooms and conventions (Sponsored, labelled \"Promoted\"), with the token to send when one is opened.
-        api_response = api_instance.list_world_promoted()
+        api_response = api_instance.list_world_promoted(kind=kind, limit=limit)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldApi->list_world_promoted: %s\n" % e)
@@ -22545,7 +23950,11 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **kind** | **str**|  | [optional]
+ **limit** | **float**|  | [optional]
 
 ### Return type
 
@@ -22923,11 +24332,13 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = world_api.WorldApi(api_client)
+    listing_ids = "listingIds_example" # str |  (optional)
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
+    # and optional values
     try:
         # Provenance trails: where in Crossly World your purchases were found, newest first (optionally ?listingIds=a,b -- platform listing ids). data: [{ platformListingId, slug (the listing public slug), kind (room | window | stall | space | drop | auction | worn | agent), place (its name, or null when gone), at, line -- e.g. \"Found at The Sneaker Vault, Oct 2026\" }]. Yours only.
-        api_response = api_instance.list_world_provenance()
+        api_response = api_instance.list_world_provenance(listing_ids=listing_ids)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldApi->list_world_provenance: %s\n" % e)
@@ -22935,7 +24346,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **listing_ids** | **str**|  | [optional]
 
 ### Return type
 
@@ -23317,11 +24731,13 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = world_api.WorldApi(api_client)
+    venue = "stage" # str |  (optional)
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
+    # and optional values
     try:
         # The Spaces directory: seller-hosted clubs with a venue, members and events (optional venue filter).
-        api_response = api_instance.list_world_spaces()
+        api_response = api_instance.list_world_spaces(venue=venue)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldApi->list_world_spaces: %s\n" % e)
@@ -23329,7 +24745,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **venue** | **str**|  | [optional]
 
 ### Return type
 
@@ -23395,11 +24814,13 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = world_api.WorldApi(api_client)
+    posting_id = "postingId_example" # str |  (optional)
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
+    # and optional values
     try:
         # Who applied to your postings, with their worker reputation.
-        api_response = api_instance.list_world_staff_applicants()
+        api_response = api_instance.list_world_staff_applicants(posting_id=posting_id)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldApi->list_world_staff_applicants: %s\n" % e)
@@ -23407,7 +24828,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **posting_id** | **str**|  | [optional]
 
 ### Return type
 
@@ -24097,11 +25521,14 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = world_api.WorldApi(api_client)
+    _from = "from_example" # str |  (optional)
+    to = "to_example" # str |  (optional)
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
+    # and optional values
     try:
         # The Convention Center halls for rent: size, floor, booths, price per day, and the days already taken (from, to).
-        api_response = api_instance.list_world_venues()
+        api_response = api_instance.list_world_venues(_from=_from, to=to)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldApi->list_world_venues: %s\n" % e)
@@ -24109,7 +25536,11 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **_from** | **str**|  | [optional]
+ **to** | **str**|  | [optional]
 
 ### Return type
 
@@ -24140,7 +25571,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **update_showroom**
-> UpdateShowroomResponse update_showroom()
+> UpdateShowroomResponse update_showroom(update_showroom_request)
 
 Replace the whole showroom layout (room, fixtures, placements, settings). Validated as a whole: every item must be this store's, every pin must fit its fixture, no two pins share a slot. Send If-Match (or expectedVersion) to refuse with 409 version_conflict if it changed meanwhile.
 
@@ -24152,6 +25583,7 @@ Replace the whole showroom layout (room, fixtures, placements, settings). Valida
 import time
 import crossly
 from crossly.api import world_api
+from crossly.model.showroom.update_showroom_request import UpdateShowroomRequest
 from crossly.model.common.error import Error
 from crossly.model.showroom.update_showroom_response import UpdateShowroomResponse
 from pprint import pprint
@@ -24175,13 +25607,96 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = world_api.WorldApi(api_client)
+    update_showroom_request = UpdateShowroomRequest(
+        room=UpdateShowroomRequestRoom(
+            name="name_example",
+            size="auto",
+            ceiling=3.14,
+            look=UpdateShowroomRequestRoomLook(
+                theme="studio",
+                wall="metal",
+                floor="metal",
+                cove_colour="cove_colour_example",
+                cove_intensity=3.14,
+                shopfront="shopfront_example",
+                shopfront_colour="shopfront_colour_example",
+                facade="facade_example",
+                sign_style="sign_style_example",
+                sign_font="sign_font_example",
+                window_mood="none",
+            ),
+            props=[
+                GetShowroomResponseDataRoomProps(
+                    model="model_example",
+                    position=[
+                        3.14,
+                    ],
+                    rotation_y=3.14,
+                    scale=3.14,
+                    item_id="item_id_example",
+                ),
+            ],
+        ),
+        fixtures=[
+            UpdateShowroomRequestFixtures(
+                id="id_example",
+                display="display_example",
+                label="label_example",
+                hidden=True,
+                position=[
+                    3.14,
+                ],
+                rotation=3.14,
+                units=3.14,
+                holder="holder_example",
+            ),
+        ],
+        placements=[
+            UpdateShowroomRequestPlacements(
+                fixture_id="fixture_id_example",
+                unit=3.14,
+                slot=3.14,
+                item_id="item_id_example",
+                unit_id="unit_id_example",
+            ),
+        ],
+        settings=UpdateShowroomRequestSettings(
+            visibility="unlisted",
+            open_to_all=True,
+            group_by=[
+                UpdateShowroomRequestSettingsGroupByItem("brand"),
+            ],
+            sort_by=[
+                UpdateShowroomRequestSettingsSortByItem("brand"),
+            ],
+            overlay="status",
+            auto_include_inventory=True,
+            hours=UpdateShowroom2ResponseDataSettingsHours(
+                tz="tz_example",
+                windows=[
+                    {
+                        "key": None,
+                    },
+                ],
+            ),
+        ),
+        expected_version="expected_version_example",
+    ) # UpdateShowroomRequest | 
     storefront_id = "storefrontId_example" # str | Which store (else X-Storefront-Id, else your default store). (optional)
+
+    # example passing only required values which don't have defaults set
+    try:
+        # Replace the whole showroom layout (room, fixtures, placements, settings). Validated as a whole: every item must be this store's, every pin must fit its fixture, no two pins share a slot. Send If-Match (or expectedVersion) to refuse with 409 version_conflict if it changed meanwhile.
+        api_response = api_instance.update_showroom(update_showroom_request)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling WorldApi->update_showroom: %s\n" % e)
 
     # example passing only required values which don't have defaults set
     # and optional values
     try:
         # Replace the whole showroom layout (room, fixtures, placements, settings). Validated as a whole: every item must be this store's, every pin must fit its fixture, no two pins share a slot. Send If-Match (or expectedVersion) to refuse with 409 version_conflict if it changed meanwhile.
-        api_response = api_instance.update_showroom(storefront_id=storefront_id)
+        api_response = api_instance.update_showroom(update_showroom_request, storefront_id=storefront_id)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldApi->update_showroom: %s\n" % e)
@@ -24192,6 +25707,7 @@ with crossly.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
+ **update_showroom_request** | **UpdateShowroomRequest**|  |
  **storefront_id** | **str**| Which store (else X-Storefront-Id, else your default store). | [optional]
 
 ### Return type
@@ -24204,7 +25720,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -24223,7 +25739,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **update_showroom2**
-> UpdateShowroom2Response update_showroom2()
+> UpdateShowroom2Response update_showroom2(update_showroom2_request)
 
 Apply showroom ops in order, all or nothing: place, move, remove, fill (from a category / tag / brand / collection / search, in price, age, value or title order), sort, clear, add_fixture, update_fixture, remove_fixture, set_room, set_settings. Idempotent; refusals name the op (details.opIndex) with codes slot_occupied, item_not_in_store, fixture_capacity, unknown_fixture, unknown_display, version_conflict.
 
@@ -24235,6 +25751,7 @@ Apply showroom ops in order, all or nothing: place, move, remove, fill (from a c
 import time
 import crossly
 from crossly.api import world_api
+from crossly.model.showroom2.update_showroom2_request import UpdateShowroom2Request
 from crossly.model.common.error import Error
 from crossly.model.showroom2.update_showroom2_response import UpdateShowroom2Response
 from pprint import pprint
@@ -24258,13 +25775,56 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = world_api.WorldApi(api_client)
+    update_showroom2_request = UpdateShowroom2Request(
+        ops=[
+            UpdateShowroom2RequestOpsItem(
+                fixture_id="fixture_id_example",
+                unit=3.14,
+                slot=3.14,
+                item_id="item_id_example",
+                op="op_example",
+                replace=True,
+                unit_id="unit_id_example",
+                filter={
+                    "key": None,
+                },
+                sort={
+                    "key": None,
+                },
+                mode="replace",
+                by="age",
+                dir="asc",
+                fixture={
+                    "key": None,
+                },
+                patch={
+                    "key": None,
+                },
+                room={
+                    "key": None,
+                },
+                settings={
+                    "key": None,
+                },
+            ),
+        ],
+        expected_version="expected_version_example",
+    ) # UpdateShowroom2Request | 
     storefront_id = "storefrontId_example" # str | Which store (else X-Storefront-Id, else your default store). (optional)
+
+    # example passing only required values which don't have defaults set
+    try:
+        # Apply showroom ops in order, all or nothing: place, move, remove, fill (from a category / tag / brand / collection / search, in price, age, value or title order), sort, clear, add_fixture, update_fixture, remove_fixture, set_room, set_settings. Idempotent; refusals name the op (details.opIndex) with codes slot_occupied, item_not_in_store, fixture_capacity, unknown_fixture, unknown_display, version_conflict.
+        api_response = api_instance.update_showroom2(update_showroom2_request)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling WorldApi->update_showroom2: %s\n" % e)
 
     # example passing only required values which don't have defaults set
     # and optional values
     try:
         # Apply showroom ops in order, all or nothing: place, move, remove, fill (from a category / tag / brand / collection / search, in price, age, value or title order), sort, clear, add_fixture, update_fixture, remove_fixture, set_room, set_settings. Idempotent; refusals name the op (details.opIndex) with codes slot_occupied, item_not_in_store, fixture_capacity, unknown_fixture, unknown_display, version_conflict.
-        api_response = api_instance.update_showroom2(storefront_id=storefront_id)
+        api_response = api_instance.update_showroom2(update_showroom2_request, storefront_id=storefront_id)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldApi->update_showroom2: %s\n" % e)
@@ -24275,6 +25835,7 @@ with crossly.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
+ **update_showroom2_request** | **UpdateShowroom2Request**|  |
  **storefront_id** | **str**| Which store (else X-Storefront-Id, else your default store). | [optional]
 
 ### Return type
@@ -24287,7 +25848,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -24306,7 +25867,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **update_showroom3**
-> UpdateShowroom2Response update_showroom3(id)
+> UpdateShowroom2Response update_showroom3(id, update_showroom2_request)
 
 Apply ops to one showroom in order, all or nothing (the same ops as PATCH /api/v1/showroom).
 
@@ -24318,6 +25879,7 @@ Apply ops to one showroom in order, all or nothing (the same ops as PATCH /api/v
 import time
 import crossly
 from crossly.api import world_api
+from crossly.model.showroom2.update_showroom2_request import UpdateShowroom2Request
 from crossly.model.common.error import Error
 from crossly.model.showroom2.update_showroom2_response import UpdateShowroom2Response
 from pprint import pprint
@@ -24342,12 +25904,47 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = world_api.WorldApi(api_client)
     id = "id_example" # str | 
+    update_showroom2_request = UpdateShowroom2Request(
+        ops=[
+            UpdateShowroom2RequestOpsItem(
+                fixture_id="fixture_id_example",
+                unit=3.14,
+                slot=3.14,
+                item_id="item_id_example",
+                op="op_example",
+                replace=True,
+                unit_id="unit_id_example",
+                filter={
+                    "key": None,
+                },
+                sort={
+                    "key": None,
+                },
+                mode="replace",
+                by="age",
+                dir="asc",
+                fixture={
+                    "key": None,
+                },
+                patch={
+                    "key": None,
+                },
+                room={
+                    "key": None,
+                },
+                settings={
+                    "key": None,
+                },
+            ),
+        ],
+        expected_version="expected_version_example",
+    ) # UpdateShowroom2Request | 
     storefront_id = "storefrontId_example" # str | Which store (else X-Storefront-Id, else your default store). (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # Apply ops to one showroom in order, all or nothing (the same ops as PATCH /api/v1/showroom).
-        api_response = api_instance.update_showroom3(id)
+        api_response = api_instance.update_showroom3(id, update_showroom2_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldApi->update_showroom3: %s\n" % e)
@@ -24356,7 +25953,7 @@ with crossly.ApiClient(configuration) as api_client:
     # and optional values
     try:
         # Apply ops to one showroom in order, all or nothing (the same ops as PATCH /api/v1/showroom).
-        api_response = api_instance.update_showroom3(id, storefront_id=storefront_id)
+        api_response = api_instance.update_showroom3(id, update_showroom2_request, storefront_id=storefront_id)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldApi->update_showroom3: %s\n" % e)
@@ -24368,6 +25965,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **update_showroom2_request** | **UpdateShowroom2Request**|  |
  **storefront_id** | **str**| Which store (else X-Storefront-Id, else your default store). | [optional]
 
 ### Return type
@@ -24380,7 +25978,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -24399,7 +25997,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **update_showroom_by_id**
-> UpdateShowroomResponse update_showroom_by_id(id)
+> UpdateShowroomResponse update_showroom_by_id(id, update_showroom_request)
 
 Replace one showroom's whole layout. If-Match (or expectedVersion) refuses with 409 version_conflict on a concurrent edit.
 
@@ -24411,6 +26009,7 @@ Replace one showroom's whole layout. If-Match (or expectedVersion) refuses with 
 import time
 import crossly
 from crossly.api import world_api
+from crossly.model.showroom.update_showroom_request import UpdateShowroomRequest
 from crossly.model.common.error import Error
 from crossly.model.showroom.update_showroom_response import UpdateShowroomResponse
 from pprint import pprint
@@ -24435,12 +26034,87 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = world_api.WorldApi(api_client)
     id = "id_example" # str | 
+    update_showroom_request = UpdateShowroomRequest(
+        room=UpdateShowroomRequestRoom(
+            name="name_example",
+            size="auto",
+            ceiling=3.14,
+            look=UpdateShowroomRequestRoomLook(
+                theme="studio",
+                wall="metal",
+                floor="metal",
+                cove_colour="cove_colour_example",
+                cove_intensity=3.14,
+                shopfront="shopfront_example",
+                shopfront_colour="shopfront_colour_example",
+                facade="facade_example",
+                sign_style="sign_style_example",
+                sign_font="sign_font_example",
+                window_mood="none",
+            ),
+            props=[
+                GetShowroomResponseDataRoomProps(
+                    model="model_example",
+                    position=[
+                        3.14,
+                    ],
+                    rotation_y=3.14,
+                    scale=3.14,
+                    item_id="item_id_example",
+                ),
+            ],
+        ),
+        fixtures=[
+            UpdateShowroomRequestFixtures(
+                id="id_example",
+                display="display_example",
+                label="label_example",
+                hidden=True,
+                position=[
+                    3.14,
+                ],
+                rotation=3.14,
+                units=3.14,
+                holder="holder_example",
+            ),
+        ],
+        placements=[
+            UpdateShowroomRequestPlacements(
+                fixture_id="fixture_id_example",
+                unit=3.14,
+                slot=3.14,
+                item_id="item_id_example",
+                unit_id="unit_id_example",
+            ),
+        ],
+        settings=UpdateShowroomRequestSettings(
+            visibility="unlisted",
+            open_to_all=True,
+            group_by=[
+                UpdateShowroomRequestSettingsGroupByItem("brand"),
+            ],
+            sort_by=[
+                UpdateShowroomRequestSettingsSortByItem("brand"),
+            ],
+            overlay="status",
+            auto_include_inventory=True,
+            hours=UpdateShowroom2ResponseDataSettingsHours(
+                tz="tz_example",
+                windows=[
+                    {
+                        "key": None,
+                    },
+                ],
+            ),
+        ),
+        expected_version="expected_version_example",
+    ) # UpdateShowroomRequest | 
     storefront_id = "storefrontId_example" # str | Which store (else X-Storefront-Id, else your default store). (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # Replace one showroom's whole layout. If-Match (or expectedVersion) refuses with 409 version_conflict on a concurrent edit.
-        api_response = api_instance.update_showroom_by_id(id)
+        api_response = api_instance.update_showroom_by_id(id, update_showroom_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldApi->update_showroom_by_id: %s\n" % e)
@@ -24449,7 +26123,7 @@ with crossly.ApiClient(configuration) as api_client:
     # and optional values
     try:
         # Replace one showroom's whole layout. If-Match (or expectedVersion) refuses with 409 version_conflict on a concurrent edit.
-        api_response = api_instance.update_showroom_by_id(id, storefront_id=storefront_id)
+        api_response = api_instance.update_showroom_by_id(id, update_showroom_request, storefront_id=storefront_id)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldApi->update_showroom_by_id: %s\n" % e)
@@ -24461,6 +26135,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **update_showroom_request** | **UpdateShowroomRequest**|  |
  **storefront_id** | **str**| Which store (else X-Storefront-Id, else your default store). | [optional]
 
 ### Return type
@@ -24473,7 +26148,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -24574,7 +26249,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **update_spatial_scene_node**
-> UpdateSpatialSceneNodeResponse update_spatial_scene_node(id, node_id)
+> UpdateSpatialSceneNodeResponse update_spatial_scene_node(id, node_id, update_spatial_scene_node_request)
 
 Move a rack in one of your warehouse rooms (position in metres).
 
@@ -24587,6 +26262,7 @@ import time
 import crossly
 from crossly.api import world_api
 from crossly.model.spatial.update_spatial_scene_node_response import UpdateSpatialSceneNodeResponse
+from crossly.model.spatial.update_spatial_scene_node_request import UpdateSpatialSceneNodeRequest
 from crossly.model.common.error import Error
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -24611,11 +26287,16 @@ with crossly.ApiClient(configuration) as api_client:
     api_instance = world_api.WorldApi(api_client)
     id = "id_example" # str | 
     node_id = "nodeId_example" # str | 
+    update_spatial_scene_node_request = UpdateSpatialSceneNodeRequest(
+        position=[
+            3.14,
+        ],
+    ) # UpdateSpatialSceneNodeRequest | 
 
     # example passing only required values which don't have defaults set
     try:
         # Move a rack in one of your warehouse rooms (position in metres).
-        api_response = api_instance.update_spatial_scene_node(id, node_id)
+        api_response = api_instance.update_spatial_scene_node(id, node_id, update_spatial_scene_node_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldApi->update_spatial_scene_node: %s\n" % e)
@@ -24628,6 +26309,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
  **node_id** | **str**|  |
+ **update_spatial_scene_node_request** | **UpdateSpatialSceneNodeRequest**|  |
 
 ### Return type
 
@@ -24639,7 +26321,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -24671,6 +26353,7 @@ import time
 import crossly
 from crossly.api import world_api
 from crossly.model.common.spatial_scene_response import SpatialSceneResponse
+from crossly.model.spatial.update_spatial_scene_setting_request import UpdateSpatialSceneSettingRequest
 from crossly.model.common.error import Error
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -24694,11 +26377,38 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = world_api.WorldApi(api_client)
     id = "id_example" # str | 
+    update_spatial_scene_setting_request = UpdateSpatialSceneSettingRequest(
+        group_by=[
+            "group_by_example",
+        ],
+        sort_by=[
+            "sort_by_example",
+        ],
+        theme="theme_example",
+        overlay="overlay_example",
+        camera=UpdateSpatialSceneSettingRequestCamera(
+            position=[
+                3.14,
+            ],
+            target=[
+                3.14,
+            ],
+        ),
+    ) # UpdateSpatialSceneSettingRequest |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # How one of your rooms is laid out and lit: grouping and sort keys, theme, overlay and the arrival camera. Cosmetics and the shop layout have their own writers.
         api_response = api_instance.update_spatial_scene_setting(id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling WorldApi->update_spatial_scene_setting: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # How one of your rooms is laid out and lit: grouping and sort keys, theme, overlay and the arrival camera. Cosmetics and the shop layout have their own writers.
+        api_response = api_instance.update_spatial_scene_setting(id, update_spatial_scene_setting_request=update_spatial_scene_setting_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldApi->update_spatial_scene_setting: %s\n" % e)
@@ -24710,6 +26420,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **update_spatial_scene_setting_request** | **UpdateSpatialSceneSettingRequest**|  | [optional]
 
 ### Return type
 
@@ -24721,7 +26432,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -24740,7 +26451,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **update_spatial_scene_shop_layout**
-> UpdateSpatialSceneShopLayoutResponse update_spatial_scene_shop_layout(id)
+> UpdateSpatialSceneShopLayoutResponse update_spatial_scene_shop_layout(id, update_spatial_scene_shop_layout_request)
 
 Save your shop room's sections and displays (validated server-side; the response is the stored layout).
 
@@ -24753,6 +26464,7 @@ import time
 import crossly
 from crossly.api import world_api
 from crossly.model.common.error import Error
+from crossly.model.spatial.update_spatial_scene_shop_layout_request import UpdateSpatialSceneShopLayoutRequest
 from crossly.model.spatial.update_spatial_scene_shop_layout_response import UpdateSpatialSceneShopLayoutResponse
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -24776,11 +26488,14 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = world_api.WorldApi(api_client)
     id = "id_example" # str | 
+    update_spatial_scene_shop_layout_request = UpdateSpatialSceneShopLayoutRequest(
+        layout=None,
+    ) # UpdateSpatialSceneShopLayoutRequest | 
 
     # example passing only required values which don't have defaults set
     try:
         # Save your shop room's sections and displays (validated server-side; the response is the stored layout).
-        api_response = api_instance.update_spatial_scene_shop_layout(id)
+        api_response = api_instance.update_spatial_scene_shop_layout(id, update_spatial_scene_shop_layout_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldApi->update_spatial_scene_shop_layout: %s\n" % e)
@@ -24792,6 +26507,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **update_spatial_scene_shop_layout_request** | **UpdateSpatialSceneShopLayoutRequest**|  |
 
 ### Return type
 
@@ -24803,7 +26519,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -24822,7 +26538,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **update_spatial_scene_window**
-> UpdateSpatialSceneWindowResponse update_spatial_scene_window(id)
+> UpdateSpatialSceneWindowResponse update_spatial_scene_window(id, update_brand_drop_listing_request)
 
 Choose up to three of your live Crossly listings for the street window of your shop, in slot order. Picks that sell drop out and the newest fill in; an empty list goes back to newest first.
 
@@ -24834,6 +26550,7 @@ Choose up to three of your live Crossly listings for the street window of your s
 import time
 import crossly
 from crossly.api import world_api
+from crossly.model.brand.update_brand_drop_listing_request import UpdateBrandDropListingRequest
 from crossly.model.spatial.update_spatial_scene_window_response import UpdateSpatialSceneWindowResponse
 from crossly.model.common.error import Error
 from pprint import pprint
@@ -24858,11 +26575,16 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = world_api.WorldApi(api_client)
     id = "id_example" # str | 
+    update_brand_drop_listing_request = UpdateBrandDropListingRequest(
+        listing_ids=[
+            "listing_ids_example",
+        ],
+    ) # UpdateBrandDropListingRequest | 
 
     # example passing only required values which don't have defaults set
     try:
         # Choose up to three of your live Crossly listings for the street window of your shop, in slot order. Picks that sell drop out and the newest fill in; an empty list goes back to newest first.
-        api_response = api_instance.update_spatial_scene_window(id)
+        api_response = api_instance.update_spatial_scene_window(id, update_brand_drop_listing_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldApi->update_spatial_scene_window: %s\n" % e)
@@ -24874,6 +26596,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **update_brand_drop_listing_request** | **UpdateBrandDropListingRequest**|  |
 
 ### Return type
 
@@ -24885,7 +26608,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -24986,7 +26709,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **update_spatial_street_owned**
-> SpatialStreetResponse update_spatial_street_owned(id)
+> SpatialStreetResponse update_spatial_street_owned(id, update_spatial_street_owned_request)
 
 Who may open a shop on a street you own (open, apply or invite).
 
@@ -25000,6 +26723,7 @@ import crossly
 from crossly.api import world_api
 from crossly.model.common.spatial_street_response import SpatialStreetResponse
 from crossly.model.common.error import Error
+from crossly.model.spatial.update_spatial_street_owned_request import UpdateSpatialStreetOwnedRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -25022,11 +26746,14 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = world_api.WorldApi(api_client)
     id = "id_example" # str | 
+    update_spatial_street_owned_request = UpdateSpatialStreetOwnedRequest(
+        admission="admission_example",
+    ) # UpdateSpatialStreetOwnedRequest | 
 
     # example passing only required values which don't have defaults set
     try:
         # Who may open a shop on a street you own (open, apply or invite).
-        api_response = api_instance.update_spatial_street_owned(id)
+        api_response = api_instance.update_spatial_street_owned(id, update_spatial_street_owned_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldApi->update_spatial_street_owned: %s\n" % e)
@@ -25038,6 +26765,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **update_spatial_street_owned_request** | **UpdateSpatialStreetOwnedRequest**|  |
 
 ### Return type
 
@@ -25049,7 +26777,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -25068,7 +26796,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **update_world_attendant**
-> UpdateWorldAttendantResponse update_world_attendant()
+> UpdateWorldAttendantResponse update_world_attendant(update_world_attendant_request)
 
 Create or replace your AI attendant (BYOK: switching it on needs your AI key).
 
@@ -25080,6 +26808,7 @@ Create or replace your AI attendant (BYOK: switching it on needs your AI key).
 import time
 import crossly
 from crossly.api import world_api
+from crossly.model.world.update_world_attendant_request import UpdateWorldAttendantRequest
 from crossly.model.common.error import Error
 from crossly.model.world.update_world_attendant_response import UpdateWorldAttendantResponse
 from pprint import pprint
@@ -25103,11 +26832,93 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = world_api.WorldApi(api_client)
+    update_world_attendant_request = UpdateWorldAttendantRequest(
+        name="name_example",
+        brain="rules",
+        enabled=True,
+        appearance=UpdateWorldAttendantRequestAppearance(
+            avatar_model="humanoid",
+            outfit="shop_apron",
+            colours=GetWorldAttendantResponseDataAttendantAppearanceColours(
+                primary="primary_example",
+                accent="accent_example",
+            ),
+        ),
+        personality=GetWorldAttendantResponseDataAttendantPersonality(
+            tone="friendly",
+            verbosity="brief",
+            greeting="greeting_example",
+            catchphrases=[
+                "catchphrases_example",
+            ],
+        ),
+        knowledge=UpdateWorldAttendantRequestKnowledge(
+            listings=True,
+            policies=True,
+            faqs=[
+                UpdateWorldAttendantRequestKnowledgeFaqs(
+                    q="q_example",
+                    a="a_example",
+                ),
+            ],
+        ),
+        languages=[
+            UpdateWorldAttendantRequestLanguagesItem("it"),
+        ],
+        hours=UpdateWorldAttendantRequestHours(
+            timezone="timezone_example",
+            days=UpdateWorldAttendantRequestHoursDays(
+                _0=OpenClose(
+                    open="open_example",
+                    close="close_example",
+                ),
+                _1=OpenClose(
+                    open="open_example",
+                    close="close_example",
+                ),
+                _2=OpenClose(
+                    open="open_example",
+                    close="close_example",
+                ),
+                _3=OpenClose(
+                    open="open_example",
+                    close="close_example",
+                ),
+                _4=OpenClose(
+                    open="open_example",
+                    close="close_example",
+                ),
+                _5=OpenClose(
+                    open="open_example",
+                    close="close_example",
+                ),
+                _6=OpenClose(
+                    open="open_example",
+                    close="close_example",
+                ),
+            ),
+        ),
+        allowed_actions=GetWorldAttendantResponseDataAttendantAllowedActions(
+            answer=True,
+            offers=GetWorldAttendantResponseDataAttendantAllowedActionsOffers(
+                enabled=True,
+                max_discount_bps=3.14,
+            ),
+            holds=GetWorldAttendantResponseDataAttendantAllowedActionsHolds(
+                enabled=True,
+                minutes=3.14,
+            ),
+            handoff=True,
+        ),
+        showroom_ids=[
+            "showroom_ids_example",
+        ],
+    ) # UpdateWorldAttendantRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Create or replace your AI attendant (BYOK: switching it on needs your AI key).
-        api_response = api_instance.update_world_attendant()
+        api_response = api_instance.update_world_attendant(update_world_attendant_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldApi->update_world_attendant: %s\n" % e)
@@ -25115,7 +26926,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **update_world_attendant_request** | **UpdateWorldAttendantRequest**|  |
 
 ### Return type
 
@@ -25127,7 +26941,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -25160,6 +26974,7 @@ import crossly
 from crossly.api import world_api
 from crossly.model.world.update_world_avatar_identity_response import UpdateWorldAvatarIdentityResponse
 from crossly.model.common.error import Error
+from crossly.model.world.update_world_avatar_identity_request import UpdateWorldAvatarIdentityRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -25181,11 +26996,15 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = world_api.WorldApi(api_client)
+    update_world_avatar_identity_request = UpdateWorldAvatarIdentityRequest(
+        choice="anonymous",
+    ) # UpdateWorldAvatarIdentityRequest |  (optional)
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
+    # and optional values
     try:
         # Choose named or anonymous. Rooms you are already in keep the old answer until you rejoin.
-        api_response = api_instance.update_world_avatar_identity()
+        api_response = api_instance.update_world_avatar_identity(update_world_avatar_identity_request=update_world_avatar_identity_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldApi->update_world_avatar_identity: %s\n" % e)
@@ -25193,7 +27012,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **update_world_avatar_identity_request** | **UpdateWorldAvatarIdentityRequest**|  | [optional]
 
 ### Return type
 
@@ -25205,7 +27027,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -25236,6 +27058,7 @@ Save your world look to the account, so every device starts from it. look: null 
 import time
 import crossly
 from crossly.api import world_api
+from crossly.model.world.update_world_avatar_look_request import UpdateWorldAvatarLookRequest
 from crossly.model.world.update_world_avatar_look_response import UpdateWorldAvatarLookResponse
 from crossly.model.common.error import Error
 from pprint import pprint
@@ -25259,11 +27082,18 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = world_api.WorldApi(api_client)
+    update_world_avatar_look_request = UpdateWorldAvatarLookRequest(
+        look=None,
+        appearance={
+            "key": None,
+        },
+    ) # UpdateWorldAvatarLookRequest |  (optional)
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
+    # and optional values
     try:
         # Save your world look to the account, so every device starts from it. look: null stays anonymous. appearance.outfit = { top, outer, bottom, shoes, hat } picks the basic outfit (GET /v1/world/avatar/basics).
-        api_response = api_instance.update_world_avatar_look()
+        api_response = api_instance.update_world_avatar_look(update_world_avatar_look_request=update_world_avatar_look_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldApi->update_world_avatar_look: %s\n" % e)
@@ -25271,7 +27101,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **update_world_avatar_look_request** | **UpdateWorldAvatarLookRequest**|  | [optional]
 
 ### Return type
 
@@ -25283,7 +27116,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -25393,6 +27226,7 @@ import time
 import crossly
 from crossly.api import world_api
 from crossly.model.world.get_world_capability_wear_response import GetWorldCapabilityWearResponse
+from crossly.model.world.update_world_capability_wear_request import UpdateWorldCapabilityWearRequest
 from crossly.model.common.error import Error
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -25415,11 +27249,16 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = world_api.WorldApi(api_client)
+    update_world_capability_wear_request = UpdateWorldCapabilityWearRequest(
+        slot="slot_example",
+        ref_id="ref_id_example",
+    ) # UpdateWorldCapabilityWearRequest |  (optional)
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
+    # and optional values
     try:
         # Wear a held token on an avatar slot (refId from GET /v1/world/capabilities), or pass refId null to take it off. Its collection must declare a wear capability for that slot.
-        api_response = api_instance.update_world_capability_wear()
+        api_response = api_instance.update_world_capability_wear(update_world_capability_wear_request=update_world_capability_wear_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldApi->update_world_capability_wear: %s\n" % e)
@@ -25427,7 +27266,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **update_world_capability_wear_request** | **UpdateWorldCapabilityWearRequest**|  | [optional]
 
 ### Return type
 
@@ -25439,7 +27281,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -25554,6 +27396,7 @@ Save your world controls settings to the account (any subset of prefs; out-of-ra
 import time
 import crossly
 from crossly.api import world_api
+from crossly.model.world.update_world_control_request import UpdateWorldControlRequest
 from crossly.model.world.get_world_control_response import GetWorldControlResponse
 from crossly.model.common.error import Error
 from pprint import pprint
@@ -25577,11 +27420,18 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = world_api.WorldApi(api_client)
+    update_world_control_request = UpdateWorldControlRequest(
+        prefs={
+            "key": None,
+        },
+        tutorial_seen=True,
+    ) # UpdateWorldControlRequest |  (optional)
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
+    # and optional values
     try:
         # Save your world controls settings to the account (any subset of prefs; out-of-range values take the default) and/or mark the controls tutorial seen.
-        api_response = api_instance.update_world_control()
+        api_response = api_instance.update_world_control(update_world_control_request=update_world_control_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldApi->update_world_control: %s\n" % e)
@@ -25589,7 +27439,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **update_world_control_request** | **UpdateWorldControlRequest**|  | [optional]
 
 ### Return type
 
@@ -25601,7 +27454,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -25634,6 +27487,7 @@ import crossly
 from crossly.api import world_api
 from crossly.model.world.update_world_convention_hall_response import UpdateWorldConventionHallResponse
 from crossly.model.common.error import Error
+from crossly.model.world.update_world_convention_hall_request import UpdateWorldConventionHallRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -25656,11 +27510,24 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = world_api.WorldApi(api_client)
     id = "id_example" # str | 
+    update_world_convention_hall_request = UpdateWorldConventionHallRequest(
+        doc=None,
+        expected_version=3.14,
+    ) # UpdateWorldConventionHallRequest |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # Save the hall design: { doc, expectedVersion }. Refused on overlaps, narrow aisles, too many booths or a booth with a seller removed.
         api_response = api_instance.update_world_convention_hall(id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling WorldApi->update_world_convention_hall: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Save the hall design: { doc, expectedVersion }. Refused on overlaps, narrow aisles, too many booths or a booth with a seller removed.
+        api_response = api_instance.update_world_convention_hall(id, update_world_convention_hall_request=update_world_convention_hall_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldApi->update_world_convention_hall: %s\n" % e)
@@ -25672,6 +27539,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **update_world_convention_hall_request** | **UpdateWorldConventionHallRequest**|  | [optional]
 
 ### Return type
 
@@ -25683,7 +27551,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -25715,6 +27583,7 @@ import time
 import crossly
 from crossly.api import world_api
 from crossly.model.world.update_world_convention_my_booth_response import UpdateWorldConventionMyBoothResponse
+from crossly.model.brand.update_brand_drop_listing_request import UpdateBrandDropListingRequest
 from crossly.model.common.error import Error
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -25738,11 +27607,25 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = world_api.WorldApi(api_client)
     id = "id_example" # str | 
+    update_brand_drop_listing_request = UpdateBrandDropListingRequest(
+        listing_ids=[
+            "listing_ids_example",
+        ],
+    ) # UpdateBrandDropListingRequest |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # Pick what your booth shows: { listingIds } — any of your live listings, up to the tier’s capacity.
         api_response = api_instance.update_world_convention_my_booth(id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling WorldApi->update_world_convention_my_booth: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Pick what your booth shows: { listingIds } — any of your live listings, up to the tier’s capacity.
+        api_response = api_instance.update_world_convention_my_booth(id, update_brand_drop_listing_request=update_brand_drop_listing_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldApi->update_world_convention_my_booth: %s\n" % e)
@@ -25754,6 +27637,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **update_brand_drop_listing_request** | **UpdateBrandDropListingRequest**|  | [optional]
 
 ### Return type
 
@@ -25765,7 +27649,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -25798,6 +27682,7 @@ import crossly
 from crossly.api import world_api
 from crossly.model.common.error import Error
 from crossly.model.world.update_world_convention_status_response import UpdateWorldConventionStatusResponse
+from crossly.model.world.update_world_convention_status_request import UpdateWorldConventionStatusRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -25820,11 +27705,23 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = world_api.WorldApi(api_client)
     id = "id_example" # str | 
+    update_world_convention_status_request = UpdateWorldConventionStatusRequest(
+        status="live",
+    ) # UpdateWorldConventionStatusRequest |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # Open, start, end or cancel a convention you host.
         api_response = api_instance.update_world_convention_status(id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling WorldApi->update_world_convention_status: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Open, start, end or cancel a convention you host.
+        api_response = api_instance.update_world_convention_status(id, update_world_convention_status_request=update_world_convention_status_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldApi->update_world_convention_status: %s\n" % e)
@@ -25836,6 +27733,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **update_world_convention_status_request** | **UpdateWorldConventionStatusRequest**|  | [optional]
 
 ### Return type
 
@@ -25847,7 +27745,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -25879,6 +27777,7 @@ import time
 import crossly
 from crossly.api import world_api
 from crossly.model.common.error import Error
+from crossly.model.common.enabled_request import EnabledRequest
 from crossly.model.cosm.create_cosm_designer_chain_auto_unlock_response import CreateCosmDesignerChainAutoUnlockResponse
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -25902,11 +27801,23 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = world_api.WorldApi(api_client)
     id = "id_example" # str | 
+    enabled_request = EnabledRequest(
+        enabled=True,
+    ) # EnabledRequest |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # Opt one of your COSM designs in or out of the free chain unlock it earns when popular (on by default). Answers its popularity.
         api_response = api_instance.update_world_cosm_design_chain_auto_unlock(id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling WorldApi->update_world_cosm_design_chain_auto_unlock: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Opt one of your COSM designs in or out of the free chain unlock it earns when popular (on by default). Answers its popularity.
+        api_response = api_instance.update_world_cosm_design_chain_auto_unlock(id, enabled_request=enabled_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldApi->update_world_cosm_design_chain_auto_unlock: %s\n" % e)
@@ -25918,6 +27829,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **enabled_request** | **EnabledRequest**|  | [optional]
 
 ### Return type
 
@@ -25929,7 +27841,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -26049,6 +27961,7 @@ import crossly
 from crossly.api import world_api
 from crossly.model.common.error import Error
 from crossly.model.world.update_world_fit_value_share_response import UpdateWorldFitValueShareResponse
+from crossly.model.world.update_world_fit_value_share_request import UpdateWorldFitValueShareRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -26070,11 +27983,15 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = world_api.WorldApi(api_client)
+    update_world_fit_value_share_request = UpdateWorldFitValueShareRequest(
+        share=True,
+    ) # UpdateWorldFitValueShareRequest |  (optional)
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
+    # and optional values
     try:
         # Whether people in a room can see what your outfit is worth.
-        api_response = api_instance.update_world_fit_value_share()
+        api_response = api_instance.update_world_fit_value_share(update_world_fit_value_share_request=update_world_fit_value_share_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldApi->update_world_fit_value_share: %s\n" % e)
@@ -26082,7 +27999,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **update_world_fit_value_share_request** | **UpdateWorldFitValueShareRequest**|  | [optional]
 
 ### Return type
 
@@ -26094,7 +28014,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -26126,6 +28046,7 @@ import time
 import crossly
 from crossly.api import world_api
 from crossly.model.common.world_home_response import WorldHomeResponse
+from crossly.model.world.update_world_home_request import UpdateWorldHomeRequest
 from crossly.model.common.error import Error
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -26148,11 +28069,21 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = world_api.WorldApi(api_client)
+    update_world_home_request = UpdateWorldHomeRequest(
+        privacy="open",
+        theme="studio",
+        decor=UpdateWorldHomeRequestDecor(
+            wall="wall_example",
+            floor="floor_example",
+            mood="mood_example",
+        ),
+    ) # UpdateWorldHomeRequest |  (optional)
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
+    # and optional values
     try:
         # Your home: privacy (open, friends, private), theme, and wall, floor and mood decor you hold.
-        api_response = api_instance.update_world_home()
+        api_response = api_instance.update_world_home(update_world_home_request=update_world_home_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldApi->update_world_home: %s\n" % e)
@@ -26160,7 +28091,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **update_world_home_request** | **UpdateWorldHomeRequest**|  | [optional]
 
 ### Return type
 
@@ -26172,7 +28106,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -26292,6 +28226,7 @@ import crossly
 from crossly.api import world_api
 from crossly.model.common.world_home_response import WorldHomeResponse
 from crossly.model.common.error import Error
+from crossly.model.world.update_world_home_layout_request import UpdateWorldHomeLayoutRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -26313,11 +28248,17 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = world_api.WorldApi(api_client)
+    update_world_home_layout_request = UpdateWorldHomeLayoutRequest(
+        layout=[
+            None,
+        ],
+    ) # UpdateWorldHomeLayoutRequest |  (optional)
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
+    # and optional values
     try:
         # Arrange your home: the full layout (up to 200 pieces you own), validated server-side.
-        api_response = api_instance.update_world_home_layout()
+        api_response = api_instance.update_world_home_layout(update_world_home_layout_request=update_world_home_layout_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldApi->update_world_home_layout: %s\n" % e)
@@ -26325,7 +28266,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **update_world_home_layout_request** | **UpdateWorldHomeLayoutRequest**|  | [optional]
 
 ### Return type
 
@@ -26337,7 +28281,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -26370,6 +28314,7 @@ import crossly
 from crossly.api import world_api
 from crossly.model.common.world_home_response import WorldHomeResponse
 from crossly.model.common.error import Error
+from crossly.model.world.update_world_home_layout_request import UpdateWorldHomeLayoutRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -26392,11 +28337,25 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = world_api.WorldApi(api_client)
     slug = "slug_example" # str | 
+    update_world_home_layout_request = UpdateWorldHomeLayoutRequest(
+        layout=[
+            None,
+        ],
+    ) # UpdateWorldHomeLayoutRequest |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # Rearrange a home you co-build (never adding the owner bought pieces).
         api_response = api_instance.update_world_home_layout_by_slug(slug)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling WorldApi->update_world_home_layout_by_slug: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Rearrange a home you co-build (never adding the owner bought pieces).
+        api_response = api_instance.update_world_home_layout_by_slug(slug, update_world_home_layout_request=update_world_home_layout_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldApi->update_world_home_layout_by_slug: %s\n" % e)
@@ -26408,6 +28367,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **slug** | **str**|  |
+ **update_world_home_layout_request** | **UpdateWorldHomeLayoutRequest**|  | [optional]
 
 ### Return type
 
@@ -26419,7 +28379,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -26452,6 +28412,7 @@ import crossly
 from crossly.api import world_api
 from crossly.model.world.update_world_interactive_design_draft_response import UpdateWorldInteractiveDesignDraftResponse
 from crossly.model.common.error import Error
+from crossly.model.world.update_world_interactive_design_draft_request import UpdateWorldInteractiveDesignDraftRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -26474,11 +28435,23 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = world_api.WorldApi(api_client)
     id = "id_example" # str | 
+    update_world_interactive_design_draft_request = UpdateWorldInteractiveDesignDraftRequest(
+        source="source_example",
+    ) # UpdateWorldInteractiveDesignDraftRequest |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # Save the draft MML source (up to 64 KB); the response carries its static check.
         api_response = api_instance.update_world_interactive_design_draft(id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling WorldApi->update_world_interactive_design_draft: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Save the draft MML source (up to 64 KB); the response carries its static check.
+        api_response = api_instance.update_world_interactive_design_draft(id, update_world_interactive_design_draft_request=update_world_interactive_design_draft_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldApi->update_world_interactive_design_draft: %s\n" % e)
@@ -26490,6 +28463,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **update_world_interactive_design_draft_request** | **UpdateWorldInteractiveDesignDraftRequest**|  | [optional]
 
 ### Return type
 
@@ -26501,7 +28475,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -26534,6 +28508,7 @@ import crossly
 from crossly.api import world_api
 from crossly.model.world.update_world_listing_holders_only_response import UpdateWorldListingHoldersOnlyResponse
 from crossly.model.common.error import Error
+from crossly.model.common.enabled_request import EnabledRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -26556,11 +28531,23 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = world_api.WorldApi(api_client)
     id = "id_example" # str | 
+    enabled_request = EnabledRequest(
+        enabled=True,
+    ) # EnabledRequest |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # Reserve one of your listings for holders of a collection you declared a holders_only perk for (or release it). Checkout refuses anybody else.
         api_response = api_instance.update_world_listing_holders_only(id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling WorldApi->update_world_listing_holders_only: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Reserve one of your listings for holders of a collection you declared a holders_only perk for (or release it). Checkout refuses anybody else.
+        api_response = api_instance.update_world_listing_holders_only(id, enabled_request=enabled_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldApi->update_world_listing_holders_only: %s\n" % e)
@@ -26572,6 +28559,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **enabled_request** | **EnabledRequest**|  | [optional]
 
 ### Return type
 
@@ -26583,7 +28571,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -26774,7 +28762,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **update_world_property_plot_photo**
-> UpdateWorldPropertyPlotPhotoResponse update_world_property_plot_photo(plot_id)
+> UpdateWorldPropertyPlotPhotoResponse update_world_property_plot_photo(plot_id, update_world_property_plot_photo_request)
 
 Store a plot's photo: an image of its frontage you uploaded through POST .../photo/upload-url, a render (buildKey must be the plot's current one) or an in-world capture.
 
@@ -26788,6 +28776,7 @@ import crossly
 from crossly.api import world_api
 from crossly.model.world.update_world_property_plot_photo_response import UpdateWorldPropertyPlotPhotoResponse
 from crossly.model.common.error import Error
+from crossly.model.world.update_world_property_plot_photo_request import UpdateWorldPropertyPlotPhotoRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -26810,11 +28799,16 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = world_api.WorldApi(api_client)
     plot_id = "plotId_example" # str | 
+    update_world_property_plot_photo_request = UpdateWorldPropertyPlotPhotoRequest(
+        url="url_example",
+        build_key="build_key_example",
+        source="capture",
+    ) # UpdateWorldPropertyPlotPhotoRequest | 
 
     # example passing only required values which don't have defaults set
     try:
         # Store a plot's photo: an image of its frontage you uploaded through POST .../photo/upload-url, a render (buildKey must be the plot's current one) or an in-world capture.
-        api_response = api_instance.update_world_property_plot_photo(plot_id)
+        api_response = api_instance.update_world_property_plot_photo(plot_id, update_world_property_plot_photo_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldApi->update_world_property_plot_photo: %s\n" % e)
@@ -26826,6 +28820,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **plot_id** | **str**|  |
+ **update_world_property_plot_photo_request** | **UpdateWorldPropertyPlotPhotoRequest**|  |
 
 ### Return type
 
@@ -26837,7 +28832,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -26856,7 +28851,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **update_world_property_renting**
-> UpdateWorldPropertyRentingResponse update_world_property_renting(lease_id)
+> UpdateWorldPropertyRentingResponse update_world_property_renting(lease_id, update_world_property_renting_request)
 
 Turn weekly autopay on or off (card leases).
 
@@ -26869,6 +28864,7 @@ import time
 import crossly
 from crossly.api import world_api
 from crossly.model.common.error import Error
+from crossly.model.world.update_world_property_renting_request import UpdateWorldPropertyRentingRequest
 from crossly.model.world.update_world_property_renting_response import UpdateWorldPropertyRentingResponse
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -26892,11 +28888,14 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = world_api.WorldApi(api_client)
     lease_id = "leaseId_example" # str | 
+    update_world_property_renting_request = UpdateWorldPropertyRentingRequest(
+        autopay=True,
+    ) # UpdateWorldPropertyRentingRequest | 
 
     # example passing only required values which don't have defaults set
     try:
         # Turn weekly autopay on or off (card leases).
-        api_response = api_instance.update_world_property_renting(lease_id)
+        api_response = api_instance.update_world_property_renting(lease_id, update_world_property_renting_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldApi->update_world_property_renting: %s\n" % e)
@@ -26908,6 +28907,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **lease_id** | **str**|  |
+ **update_world_property_renting_request** | **UpdateWorldPropertyRentingRequest**|  |
 
 ### Return type
 
@@ -26919,7 +28919,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -27105,7 +29105,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **update_world_space**
-> UpdateWorldSpaceResponse update_world_space(slug)
+> UpdateWorldSpaceResponse update_world_space(slug, update_world_space_request)
 
 As host, change a Space name, about or membership.
 
@@ -27119,6 +29119,7 @@ import crossly
 from crossly.api import world_api
 from crossly.model.common.error import Error
 from crossly.model.world.update_world_space_response import UpdateWorldSpaceResponse
+from crossly.model.world.update_world_space_request import UpdateWorldSpaceRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -27141,11 +29142,16 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = world_api.WorldApi(api_client)
     slug = "slug_example" # str | 
+    update_world_space_request = UpdateWorldSpaceRequest(
+        name="name_example",
+        about="about_example",
+        membership="open",
+    ) # UpdateWorldSpaceRequest | 
 
     # example passing only required values which don't have defaults set
     try:
         # As host, change a Space name, about or membership.
-        api_response = api_instance.update_world_space(slug)
+        api_response = api_instance.update_world_space(slug, update_world_space_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldApi->update_world_space: %s\n" % e)
@@ -27157,6 +29163,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **slug** | **str**|  |
+ **update_world_space_request** | **UpdateWorldSpaceRequest**|  |
 
 ### Return type
 
@@ -27168,7 +29175,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -27269,7 +29276,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **update_world_staff_posting**
-> WorldStaffPostingResponse update_world_staff_posting(id)
+> WorldStaffPostingResponse update_world_staff_posting(id, create_world_staff_posting_request)
 
 Replace a posting; its future unstaffed shifts are re-made.
 
@@ -27281,6 +29288,7 @@ Replace a posting; its future unstaffed shifts are re-made.
 import time
 import crossly
 from crossly.api import world_api
+from crossly.model.world.create_world_staff_posting_request import CreateWorldStaffPostingRequest
 from crossly.model.common.error import Error
 from crossly.model.common.world_staff_posting_response import WorldStaffPostingResponse
 from pprint import pprint
@@ -27305,11 +29313,70 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = world_api.WorldApi(api_client)
     id = "id_example" # str | 
+    create_world_staff_posting_request = CreateWorldStaffPostingRequest(
+        target_kind="showroom",
+        target_id="target_id_example",
+        role="host",
+        title="title_example",
+        visibility="public",
+        pay=CreateWorldStaffPostingRequestPay(
+            rail="cash",
+            basis="shift",
+            cents=3.14,
+            bps=3.14,
+        ),
+        timezone="timezone_example",
+        recurrence=CreateWorldStaffPostingRequestRecurrence(
+            freq="none",
+            days=[
+                3.14,
+            ],
+            until="until_example",
+            count=3.14,
+        ),
+        starts_at="starts_at_example",
+        ends_at="ends_at_example",
+        max_staff=3.14,
+        description="description_example",
+        whitelist=CreateWorldStaffPostingRequestWhitelist(
+            mode="team",
+            user_ids=[
+                "user_ids_example",
+            ],
+        ),
+        blacklist=[
+            "blacklist_example",
+        ],
+        min_worker_rep=3.14,
+        required_badges=[
+            "required_badges_example",
+        ],
+        auto_approve=CreateWorldStaffPostingRequestAutoApprove(
+            min_rep=3.14,
+            team_members=True,
+            previous_workers=True,
+        ),
+        breaks=WorldStaffPostingResponseDataBreaks(
+            every_minutes=3.14,
+            minutes=3.14,
+            paid=True,
+        ),
+        check_in=WorldStaffPostingResponseDataCheckIn(
+            grace_minutes=3.14,
+            presence_ratio=3.14,
+            require_check_in=True,
+        ),
+        no_show=PenaltyRepStrikesToBlock(
+            penalty_rep=3.14,
+            strikes_to_block=3.14,
+        ),
+        notes="notes_example",
+    ) # CreateWorldStaffPostingRequest | 
 
     # example passing only required values which don't have defaults set
     try:
         # Replace a posting; its future unstaffed shifts are re-made.
-        api_response = api_instance.update_world_staff_posting(id)
+        api_response = api_instance.update_world_staff_posting(id, create_world_staff_posting_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldApi->update_world_staff_posting: %s\n" % e)
@@ -27321,6 +29388,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **create_world_staff_posting_request** | **CreateWorldStaffPostingRequest**|  |
 
 ### Return type
 
@@ -27332,7 +29400,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -27433,9 +29501,9 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **update_world_street_owned_theme**
-> UpdateWorldStreetOwnedThemeResponse update_world_street_owned_theme(id)
+> UpdateWorldStreetOwnedThemeResponse update_world_street_owned_theme(id, update_world_street_owned_theme_request)
 
-Set your street's theme.
+Set your store's street theme.
 
 ### Example
 
@@ -27446,6 +29514,7 @@ import time
 import crossly
 from crossly.api import world_api
 from crossly.model.world.update_world_street_owned_theme_response import UpdateWorldStreetOwnedThemeResponse
+from crossly.model.world.update_world_street_owned_theme_request import UpdateWorldStreetOwnedThemeRequest
 from crossly.model.common.error import Error
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -27469,11 +29538,14 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = world_api.WorldApi(api_client)
     id = "id_example" # str | 
+    update_world_street_owned_theme_request = UpdateWorldStreetOwnedThemeRequest(
+        theme="theme_example",
+    ) # UpdateWorldStreetOwnedThemeRequest | 
 
     # example passing only required values which don't have defaults set
     try:
-        # Set your street's theme.
-        api_response = api_instance.update_world_street_owned_theme(id)
+        # Set your store's street theme.
+        api_response = api_instance.update_world_street_owned_theme(id, update_world_street_owned_theme_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldApi->update_world_street_owned_theme: %s\n" % e)
@@ -27485,6 +29557,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **update_world_street_owned_theme_request** | **UpdateWorldStreetOwnedThemeRequest**|  |
 
 ### Return type
 
@@ -27496,7 +29569,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 

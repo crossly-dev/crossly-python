@@ -58,9 +58,9 @@ class UpdateStorefrontSettingResponseDataStorePoliciesShipping(ModelNormal):
         ('level',): {
             'DEFAULT': "default",
             'OVERRIDE': "override",
-            'STORE': "store",
-            'LISTING': "listing",
             'LEGACY': "legacy",
+            'LISTING': "listing",
+            'STORE': "store",
             'SELLER_DEFAULT': "seller_default",
         },
     }

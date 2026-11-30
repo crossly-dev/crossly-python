@@ -30,8 +30,8 @@ from crossly.exceptions import ApiAttributeError
 
 
 def lazy_import():
-    from crossly.model.common.rental_response_data_inspection import RentalResponseDataInspection
-    globals()['RentalResponseDataInspection'] = RentalResponseDataInspection
+    from crossly.model.common.item_ok import ItemOk
+    globals()['ItemOk'] = ItemOk
 
 
 class RentalResponseData(ModelNormal):
@@ -111,7 +111,7 @@ class RentalResponseData(ModelNormal):
             'rent_refunded_cents': (float,),  # noqa: E501
             'payout_timing': (str,),  # noqa: E501
             'condition_photos_return': ([str],),  # noqa: E501
-            'inspection': ([RentalResponseDataInspection],),  # noqa: E501
+            'inspection': ([ItemOk],),  # noqa: E501
             'storefront_id': (str, none_type,),  # noqa: E501
             'shipped_at': (datetime, none_type,),  # noqa: E501
             'delivered_at': (datetime, none_type,),  # noqa: E501
@@ -244,7 +244,7 @@ class RentalResponseData(ModelNormal):
             rent_refunded_cents (float):
             payout_timing (str):
             condition_photos_return ([str]):
-            inspection ([RentalResponseDataInspection]):
+            inspection ([ItemOk]):
 
         Keyword Args:
             _check_type (bool): if True, values for parameters in openapi_types
@@ -415,7 +415,7 @@ class RentalResponseData(ModelNormal):
             rent_refunded_cents (float):
             payout_timing (str):
             condition_photos_return ([str]):
-            inspection ([RentalResponseDataInspection]):
+            inspection ([ItemOk]):
 
         Keyword Args:
             _check_type (bool): if True, values for parameters in openapi_types

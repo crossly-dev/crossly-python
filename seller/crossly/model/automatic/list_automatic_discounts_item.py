@@ -35,13 +35,13 @@ def lazy_import():
     from crossly.model.automatic.list_automatic_discounts_item_exclusions import ListAutomaticDiscountsItemExclusions
     from crossly.model.automatic.list_automatic_discounts_item_schedule import ListAutomaticDiscountsItemSchedule
     from crossly.model.automatic.list_automatic_discounts_item_stacking import ListAutomaticDiscountsItemStacking
-    from crossly.model.automatic.list_automatic_discounts_item_tiers import ListAutomaticDiscountsItemTiers
+    from crossly.model.common.min_qty_percent_bps import MinQtyPercentBps
     globals()['ListAutomaticDiscountsItemAppliesTo'] = ListAutomaticDiscountsItemAppliesTo
     globals()['ListAutomaticDiscountsItemChannelsItem'] = ListAutomaticDiscountsItemChannelsItem
     globals()['ListAutomaticDiscountsItemExclusions'] = ListAutomaticDiscountsItemExclusions
     globals()['ListAutomaticDiscountsItemSchedule'] = ListAutomaticDiscountsItemSchedule
     globals()['ListAutomaticDiscountsItemStacking'] = ListAutomaticDiscountsItemStacking
-    globals()['ListAutomaticDiscountsItemTiers'] = ListAutomaticDiscountsItemTiers
+    globals()['MinQtyPercentBps'] = MinQtyPercentBps
 
 
 class ListAutomaticDiscountsItem(ModelNormal):
@@ -97,7 +97,7 @@ class ListAutomaticDiscountsItem(ModelNormal):
             'id': (str,),  # noqa: E501
             'name': (str,),  # noqa: E501
             'kind': (str,),  # noqa: E501
-            'tiers': ([ListAutomaticDiscountsItemTiers],),  # noqa: E501
+            'tiers': ([MinQtyPercentBps],),  # noqa: E501
             'applies_to': (ListAutomaticDiscountsItemAppliesTo,),  # noqa: E501
             'exclusions': (ListAutomaticDiscountsItemExclusions,),  # noqa: E501
             'channels': ([ListAutomaticDiscountsItemChannelsItem],),  # noqa: E501
@@ -142,7 +142,7 @@ class ListAutomaticDiscountsItem(ModelNormal):
             id (str):
             name (str):
             kind (str):
-            tiers ([ListAutomaticDiscountsItemTiers]):
+            tiers ([MinQtyPercentBps]):
             applies_to (ListAutomaticDiscountsItemAppliesTo):
             exclusions (ListAutomaticDiscountsItemExclusions):
             channels ([ListAutomaticDiscountsItemChannelsItem]):
@@ -249,7 +249,7 @@ class ListAutomaticDiscountsItem(ModelNormal):
             id (str):
             name (str):
             kind (str):
-            tiers ([ListAutomaticDiscountsItemTiers]):
+            tiers ([MinQtyPercentBps]):
             applies_to (ListAutomaticDiscountsItemAppliesTo):
             exclusions (ListAutomaticDiscountsItemExclusions):
             channels ([ListAutomaticDiscountsItemChannelsItem]):

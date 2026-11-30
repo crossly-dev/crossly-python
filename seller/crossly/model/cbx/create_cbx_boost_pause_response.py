@@ -30,8 +30,8 @@ from crossly.exceptions import ApiAttributeError
 
 
 def lazy_import():
-    from crossly.model.cbx.create_cbx_boost_pause_response_data import CreateCbxBoostPauseResponseData
-    globals()['CreateCbxBoostPauseResponseData'] = CreateCbxBoostPauseResponseData
+    from crossly.model.discount.create_discount_code_pause_all_request import CreateDiscountCodePauseAllRequest
+    globals()['CreateDiscountCodePauseAllRequest'] = CreateDiscountCodePauseAllRequest
 
 
 class CreateCbxBoostPauseResponse(ModelNormal):
@@ -80,7 +80,7 @@ class CreateCbxBoostPauseResponse(ModelNormal):
         """
         lazy_import()
         return {
-            'data': (CreateCbxBoostPauseResponseData,),  # noqa: E501
+            'data': (CreateDiscountCodePauseAllRequest,),  # noqa: E501
         }
 
     @cached_property
@@ -103,7 +103,7 @@ class CreateCbxBoostPauseResponse(ModelNormal):
         """CreateCbxBoostPauseResponse - a model defined in OpenAPI
 
         Args:
-            data (CreateCbxBoostPauseResponseData):
+            data (CreateDiscountCodePauseAllRequest):
 
         Keyword Args:
             _check_type (bool): if True, values for parameters in openapi_types
@@ -188,7 +188,7 @@ class CreateCbxBoostPauseResponse(ModelNormal):
         """CreateCbxBoostPauseResponse - a model defined in OpenAPI
 
         Args:
-            data (CreateCbxBoostPauseResponseData):
+            data (CreateDiscountCodePauseAllRequest):
 
         Keyword Args:
             _check_type (bool): if True, values for parameters in openapi_types

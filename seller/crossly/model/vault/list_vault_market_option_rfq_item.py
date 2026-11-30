@@ -56,9 +56,9 @@ class ListVaultMarketOptionRfqItem(ModelNormal):
 
     allowed_values = {
         ('status',): {
+            'EXPIRED': "expired",
             'CANCELLED': "cancelled",
             'OPEN': "open",
-            'EXPIRED': "expired",
             'FILLED': "filled",
         },
         ('side',): {

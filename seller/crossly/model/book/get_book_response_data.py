@@ -30,7 +30,7 @@ from crossly.exceptions import ApiAttributeError
 
 
 def lazy_import():
-    from crossly.model.common.from_to2 import FromTo2
+    from crossly.model.listing.create_listing_tag_rename_request import CreateListingTagRenameRequest
     from crossly.model.book.get_book_expense_response_data_range import GetBookExpenseResponseDataRange
     from crossly.model.book.get_book_response_data_by_marketplace import GetBookResponseDataByMarketplace
     from crossly.model.book.get_book_response_data_cogs_detail import GetBookResponseDataCogsDetail
@@ -42,7 +42,7 @@ def lazy_import():
     from crossly.model.book.get_book_response_data_monthly import GetBookResponseDataMonthly
     from crossly.model.book.get_book_response_data_pnl import GetBookResponseDataPnl
     from crossly.model.book.get_book_response_data_sales_tax import GetBookResponseDataSalesTax
-    globals()['FromTo2'] = FromTo2
+    globals()['CreateListingTagRenameRequest'] = CreateListingTagRenameRequest
     globals()['GetBookExpenseResponseDataRange'] = GetBookExpenseResponseDataRange
     globals()['GetBookResponseDataByMarketplace'] = GetBookResponseDataByMarketplace
     globals()['GetBookResponseDataCogsDetail'] = GetBookResponseDataCogsDetail
@@ -125,7 +125,7 @@ class GetBookResponseData(ModelNormal):
             'year': (float,),  # noqa: E501
             'period': (str,),  # noqa: E501
             'range': (GetBookExpenseResponseDataRange,),  # noqa: E501
-            'prev_range': (FromTo2,),  # noqa: E501
+            'prev_range': (CreateListingTagRenameRequest,),  # noqa: E501
             'kpis': (GetBookResponseDataKpis,),  # noqa: E501
             'pnl': (GetBookResponseDataPnl,),  # noqa: E501
             'monthly': ([GetBookResponseDataMonthly],),  # noqa: E501
@@ -176,7 +176,7 @@ class GetBookResponseData(ModelNormal):
             year (float):
             period (str):
             range (GetBookExpenseResponseDataRange):
-            prev_range (FromTo2):
+            prev_range (CreateListingTagRenameRequest):
             kpis (GetBookResponseDataKpis):
             pnl (GetBookResponseDataPnl):
             monthly ([GetBookResponseDataMonthly]):
@@ -288,7 +288,7 @@ class GetBookResponseData(ModelNormal):
             year (float):
             period (str):
             range (GetBookExpenseResponseDataRange):
-            prev_range (FromTo2):
+            prev_range (CreateListingTagRenameRequest):
             kpis (GetBookResponseDataKpis):
             pnl (GetBookResponseDataPnl):
             monthly ([GetBookResponseDataMonthly]):

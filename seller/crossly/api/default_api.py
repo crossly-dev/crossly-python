@@ -21,11 +21,17 @@ from crossly.model_utils import (  # noqa: F401
     none_type,
     validate_and_convert_types
 )
+from crossly.model.cosm.create_cosm_designer_chain_auto_unlock_request import CreateCosmDesignerChainAutoUnlockRequest
 from crossly.model.cosm.create_cosm_designer_chain_auto_unlock_response import CreateCosmDesignerChainAutoUnlockResponse
+from crossly.model.cosm.create_cosm_designer_chain_unlock_request import CreateCosmDesignerChainUnlockRequest
 from crossly.model.cosm.create_cosm_designer_chain_unlock_response import CreateCosmDesignerChainUnlockResponse
+from crossly.model.cosm.create_cosm_designer_materialise_confirm_request import CreateCosmDesignerMaterialiseConfirmRequest
 from crossly.model.cosm.create_cosm_designer_materialise_confirm_response import CreateCosmDesignerMaterialiseConfirmResponse
+from crossly.model.cosm.create_cosm_designer_materialise_release_request import CreateCosmDesignerMaterialiseReleaseRequest
+from crossly.model.cosm.create_cosm_designer_materialise_request import CreateCosmDesignerMaterialiseRequest
 from crossly.model.cosm.create_cosm_designer_materialise_response import CreateCosmDesignerMaterialiseResponse
 from crossly.model.cosm.create_cosm_designer_submit_for_review_response import CreateCosmDesignerSubmitForReviewResponse
+from crossly.model.cosm.create_cosm_designer_term_request import CreateCosmDesignerTermRequest
 from crossly.model.cosm.create_cosm_designer_term_response import CreateCosmDesignerTermResponse
 from crossly.model.world.create_world_job_shift_release_response import CreateWorldJobShiftReleaseResponse
 from crossly.model.common.error import Error
@@ -72,10 +78,10 @@ class DefaultApi(object):
             },
             params_map={
                 'all': [
-                    'request_body',
+                    'create_cosm_designer_chain_auto_unlock_request',
                 ],
                 'required': [
-                    'request_body',
+                    'create_cosm_designer_chain_auto_unlock_request',
                 ],
                 'nullable': [
                 ],
@@ -90,13 +96,13 @@ class DefaultApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
-                    'request_body':
-                        ({str: (bool, date, datetime, dict, float, int, list, str, none_type)},),
+                    'create_cosm_designer_chain_auto_unlock_request':
+                        (CreateCosmDesignerChainAutoUnlockRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
-                    'request_body': 'body',
+                    'create_cosm_designer_chain_auto_unlock_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -124,10 +130,10 @@ class DefaultApi(object):
             },
             params_map={
                 'all': [
-                    'request_body',
+                    'create_cosm_designer_chain_unlock_request',
                 ],
                 'required': [
-                    'request_body',
+                    'create_cosm_designer_chain_unlock_request',
                 ],
                 'nullable': [
                 ],
@@ -142,13 +148,13 @@ class DefaultApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
-                    'request_body':
-                        ({str: (bool, date, datetime, dict, float, int, list, str, none_type)},),
+                    'create_cosm_designer_chain_unlock_request':
+                        (CreateCosmDesignerChainUnlockRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
-                    'request_body': 'body',
+                    'create_cosm_designer_chain_unlock_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -176,10 +182,10 @@ class DefaultApi(object):
             },
             params_map={
                 'all': [
-                    'request_body',
+                    'create_cosm_designer_materialise_request',
                 ],
                 'required': [
-                    'request_body',
+                    'create_cosm_designer_materialise_request',
                 ],
                 'nullable': [
                 ],
@@ -194,13 +200,13 @@ class DefaultApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
-                    'request_body':
-                        ({str: (bool, date, datetime, dict, float, int, list, str, none_type)},),
+                    'create_cosm_designer_materialise_request':
+                        (CreateCosmDesignerMaterialiseRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
-                    'request_body': 'body',
+                    'create_cosm_designer_materialise_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -228,10 +234,10 @@ class DefaultApi(object):
             },
             params_map={
                 'all': [
-                    'request_body',
+                    'create_cosm_designer_materialise_confirm_request',
                 ],
                 'required': [
-                    'request_body',
+                    'create_cosm_designer_materialise_confirm_request',
                 ],
                 'nullable': [
                 ],
@@ -246,13 +252,13 @@ class DefaultApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
-                    'request_body':
-                        ({str: (bool, date, datetime, dict, float, int, list, str, none_type)},),
+                    'create_cosm_designer_materialise_confirm_request':
+                        (CreateCosmDesignerMaterialiseConfirmRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
-                    'request_body': 'body',
+                    'create_cosm_designer_materialise_confirm_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -280,10 +286,10 @@ class DefaultApi(object):
             },
             params_map={
                 'all': [
-                    'request_body',
+                    'create_cosm_designer_materialise_release_request',
                 ],
                 'required': [
-                    'request_body',
+                    'create_cosm_designer_materialise_release_request',
                 ],
                 'nullable': [
                 ],
@@ -298,13 +304,13 @@ class DefaultApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
-                    'request_body':
-                        ({str: (bool, date, datetime, dict, float, int, list, str, none_type)},),
+                    'create_cosm_designer_materialise_release_request':
+                        (CreateCosmDesignerMaterialiseReleaseRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
-                    'request_body': 'body',
+                    'create_cosm_designer_materialise_release_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -332,10 +338,10 @@ class DefaultApi(object):
             },
             params_map={
                 'all': [
-                    'request_body',
+                    'create_cosm_designer_chain_unlock_request',
                 ],
                 'required': [
-                    'request_body',
+                    'create_cosm_designer_chain_unlock_request',
                 ],
                 'nullable': [
                 ],
@@ -350,13 +356,13 @@ class DefaultApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
-                    'request_body':
-                        ({str: (bool, date, datetime, dict, float, int, list, str, none_type)},),
+                    'create_cosm_designer_chain_unlock_request':
+                        (CreateCosmDesignerChainUnlockRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
-                    'request_body': 'body',
+                    'create_cosm_designer_chain_unlock_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -384,10 +390,10 @@ class DefaultApi(object):
             },
             params_map={
                 'all': [
-                    'request_body',
+                    'create_cosm_designer_term_request',
                 ],
                 'required': [
-                    'request_body',
+                    'create_cosm_designer_term_request',
                 ],
                 'nullable': [
                 ],
@@ -402,13 +408,13 @@ class DefaultApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
-                    'request_body':
-                        ({str: (bool, date, datetime, dict, float, int, list, str, none_type)},),
+                    'create_cosm_designer_term_request':
+                        (CreateCosmDesignerTermRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
-                    'request_body': 'body',
+                    'create_cosm_designer_term_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -1244,7 +1250,7 @@ class DefaultApi(object):
 
     def create_cosm_designer_chain_auto_unlock(
         self,
-        request_body,
+        create_cosm_designer_chain_auto_unlock_request,
         **kwargs
     ):
         """create_cosm_designer_chain_auto_unlock  # noqa: E501
@@ -1253,11 +1259,11 @@ class DefaultApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_cosm_designer_chain_auto_unlock(request_body, async_req=True)
+        >>> thread = api.create_cosm_designer_chain_auto_unlock(create_cosm_designer_chain_auto_unlock_request, async_req=True)
         >>> result = thread.get()
 
         Args:
-            request_body ({str: (bool, date, datetime, dict, float, int, list, str, none_type)}):
+            create_cosm_designer_chain_auto_unlock_request (CreateCosmDesignerChainAutoUnlockRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -1316,13 +1322,13 @@ class DefaultApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
-        kwargs['request_body'] = \
-            request_body
+        kwargs['create_cosm_designer_chain_auto_unlock_request'] = \
+            create_cosm_designer_chain_auto_unlock_request
         return self.create_cosm_designer_chain_auto_unlock_endpoint.call_with_http_info(**kwargs)
 
     def create_cosm_designer_chain_unlock(
         self,
-        request_body,
+        create_cosm_designer_chain_unlock_request,
         **kwargs
     ):
         """create_cosm_designer_chain_unlock  # noqa: E501
@@ -1331,11 +1337,11 @@ class DefaultApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_cosm_designer_chain_unlock(request_body, async_req=True)
+        >>> thread = api.create_cosm_designer_chain_unlock(create_cosm_designer_chain_unlock_request, async_req=True)
         >>> result = thread.get()
 
         Args:
-            request_body ({str: (bool, date, datetime, dict, float, int, list, str, none_type)}):
+            create_cosm_designer_chain_unlock_request (CreateCosmDesignerChainUnlockRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -1394,13 +1400,13 @@ class DefaultApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
-        kwargs['request_body'] = \
-            request_body
+        kwargs['create_cosm_designer_chain_unlock_request'] = \
+            create_cosm_designer_chain_unlock_request
         return self.create_cosm_designer_chain_unlock_endpoint.call_with_http_info(**kwargs)
 
     def create_cosm_designer_materialise(
         self,
-        request_body,
+        create_cosm_designer_materialise_request,
         **kwargs
     ):
         """create_cosm_designer_materialise  # noqa: E501
@@ -1409,11 +1415,11 @@ class DefaultApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_cosm_designer_materialise(request_body, async_req=True)
+        >>> thread = api.create_cosm_designer_materialise(create_cosm_designer_materialise_request, async_req=True)
         >>> result = thread.get()
 
         Args:
-            request_body ({str: (bool, date, datetime, dict, float, int, list, str, none_type)}):
+            create_cosm_designer_materialise_request (CreateCosmDesignerMaterialiseRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -1472,13 +1478,13 @@ class DefaultApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
-        kwargs['request_body'] = \
-            request_body
+        kwargs['create_cosm_designer_materialise_request'] = \
+            create_cosm_designer_materialise_request
         return self.create_cosm_designer_materialise_endpoint.call_with_http_info(**kwargs)
 
     def create_cosm_designer_materialise_confirm(
         self,
-        request_body,
+        create_cosm_designer_materialise_confirm_request,
         **kwargs
     ):
         """create_cosm_designer_materialise_confirm  # noqa: E501
@@ -1487,11 +1493,11 @@ class DefaultApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_cosm_designer_materialise_confirm(request_body, async_req=True)
+        >>> thread = api.create_cosm_designer_materialise_confirm(create_cosm_designer_materialise_confirm_request, async_req=True)
         >>> result = thread.get()
 
         Args:
-            request_body ({str: (bool, date, datetime, dict, float, int, list, str, none_type)}):
+            create_cosm_designer_materialise_confirm_request (CreateCosmDesignerMaterialiseConfirmRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -1550,13 +1556,13 @@ class DefaultApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
-        kwargs['request_body'] = \
-            request_body
+        kwargs['create_cosm_designer_materialise_confirm_request'] = \
+            create_cosm_designer_materialise_confirm_request
         return self.create_cosm_designer_materialise_confirm_endpoint.call_with_http_info(**kwargs)
 
     def create_cosm_designer_materialise_release(
         self,
-        request_body,
+        create_cosm_designer_materialise_release_request,
         **kwargs
     ):
         """create_cosm_designer_materialise_release  # noqa: E501
@@ -1565,11 +1571,11 @@ class DefaultApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_cosm_designer_materialise_release(request_body, async_req=True)
+        >>> thread = api.create_cosm_designer_materialise_release(create_cosm_designer_materialise_release_request, async_req=True)
         >>> result = thread.get()
 
         Args:
-            request_body ({str: (bool, date, datetime, dict, float, int, list, str, none_type)}):
+            create_cosm_designer_materialise_release_request (CreateCosmDesignerMaterialiseReleaseRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -1628,13 +1634,13 @@ class DefaultApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
-        kwargs['request_body'] = \
-            request_body
+        kwargs['create_cosm_designer_materialise_release_request'] = \
+            create_cosm_designer_materialise_release_request
         return self.create_cosm_designer_materialise_release_endpoint.call_with_http_info(**kwargs)
 
     def create_cosm_designer_submit_for_review(
         self,
-        request_body,
+        create_cosm_designer_chain_unlock_request,
         **kwargs
     ):
         """create_cosm_designer_submit_for_review  # noqa: E501
@@ -1643,11 +1649,11 @@ class DefaultApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_cosm_designer_submit_for_review(request_body, async_req=True)
+        >>> thread = api.create_cosm_designer_submit_for_review(create_cosm_designer_chain_unlock_request, async_req=True)
         >>> result = thread.get()
 
         Args:
-            request_body ({str: (bool, date, datetime, dict, float, int, list, str, none_type)}):
+            create_cosm_designer_chain_unlock_request (CreateCosmDesignerChainUnlockRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -1706,13 +1712,13 @@ class DefaultApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
-        kwargs['request_body'] = \
-            request_body
+        kwargs['create_cosm_designer_chain_unlock_request'] = \
+            create_cosm_designer_chain_unlock_request
         return self.create_cosm_designer_submit_for_review_endpoint.call_with_http_info(**kwargs)
 
     def create_cosm_designer_term(
         self,
-        request_body,
+        create_cosm_designer_term_request,
         **kwargs
     ):
         """create_cosm_designer_term  # noqa: E501
@@ -1721,11 +1727,11 @@ class DefaultApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_cosm_designer_term(request_body, async_req=True)
+        >>> thread = api.create_cosm_designer_term(create_cosm_designer_term_request, async_req=True)
         >>> result = thread.get()
 
         Args:
-            request_body ({str: (bool, date, datetime, dict, float, int, list, str, none_type)}):
+            create_cosm_designer_term_request (CreateCosmDesignerTermRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -1784,8 +1790,8 @@ class DefaultApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
-        kwargs['request_body'] = \
-            request_body
+        kwargs['create_cosm_designer_term_request'] = \
+            create_cosm_designer_term_request
         return self.create_cosm_designer_term_endpoint.call_with_http_info(**kwargs)
 
     def get_cosm_designer_copy_state(

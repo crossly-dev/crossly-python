@@ -8,7 +8,7 @@ Method | HTTP request | Description
 
 
 # **create_spatial_auction_room_bid**
-> CreateSpatialAuctionRoomBidResponse create_spatial_auction_room_bid(scene_id)
+> CreateSpatialAuctionRoomBidResponse create_spatial_auction_room_bid(scene_id, create_spatial_auction_room_bid_request)
 
 Bid on the lot currently up in a room.
 
@@ -24,6 +24,7 @@ import crossly
 from crossly.api import buyer_api
 from crossly.model.spatial.create_spatial_auction_room_bid_response import CreateSpatialAuctionRoomBidResponse
 from crossly.model.common.error import Error
+from crossly.model.spatial.create_spatial_auction_room_bid_request import CreateSpatialAuctionRoomBidRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -46,11 +47,15 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = buyer_api.BuyerApi(api_client)
     scene_id = "sceneId_example" # str | 
+    create_spatial_auction_room_bid_request = CreateSpatialAuctionRoomBidRequest(
+        amount_cents=None,
+        lot_id="lot_id_example",
+    ) # CreateSpatialAuctionRoomBidRequest | 
 
     # example passing only required values which don't have defaults set
     try:
         # Bid on the lot currently up in a room.
-        api_response = api_instance.create_spatial_auction_room_bid(scene_id)
+        api_response = api_instance.create_spatial_auction_room_bid(scene_id, create_spatial_auction_room_bid_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling BuyerApi->create_spatial_auction_room_bid: %s\n" % e)
@@ -62,6 +67,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **scene_id** | **str**|  |
+ **create_spatial_auction_room_bid_request** | **CreateSpatialAuctionRoomBidRequest**|  |
 
 ### Return type
 
@@ -73,7 +79,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 

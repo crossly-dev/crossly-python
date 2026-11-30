@@ -30,10 +30,10 @@ from crossly.exceptions import ApiAttributeError
 
 
 def lazy_import():
-    from crossly.model.common.from_to2 import FromTo2
+    from crossly.model.listing.create_listing_tag_rename_request import CreateListingTagRenameRequest
     from crossly.model.analytic.get_analytic_dashboard_response_sell_through_cohort_prev import GetAnalyticDashboardResponseSellThroughCohortPrev
     from crossly.model.analytic.get_analytic_overview_response_data_kpis_net_sales_delta import GetAnalyticOverviewResponseDataKpisNetSalesDelta
-    globals()['FromTo2'] = FromTo2
+    globals()['CreateListingTagRenameRequest'] = CreateListingTagRenameRequest
     globals()['GetAnalyticDashboardResponseSellThroughCohortPrev'] = GetAnalyticDashboardResponseSellThroughCohortPrev
     globals()['GetAnalyticOverviewResponseDataKpisNetSalesDelta'] = GetAnalyticOverviewResponseDataKpisNetSalesDelta
 
@@ -84,7 +84,7 @@ class GetAnalyticDashboardResponseSellThroughCohort(ModelNormal):
         """
         lazy_import()
         return {
-            'window': (FromTo2,),  # noqa: E501
+            'window': (CreateListingTagRenameRequest,),  # noqa: E501
             'maturity_days': (float,),  # noqa: E501
             'sold': (float,),  # noqa: E501
             'n': (float,),  # noqa: E501
@@ -121,7 +121,7 @@ class GetAnalyticDashboardResponseSellThroughCohort(ModelNormal):
         """GetAnalyticDashboardResponseSellThroughCohort - a model defined in OpenAPI
 
         Args:
-            window (FromTo2):
+            window (CreateListingTagRenameRequest):
             maturity_days (float):
             sold (float):
             n (float):
@@ -218,7 +218,7 @@ class GetAnalyticDashboardResponseSellThroughCohort(ModelNormal):
         """GetAnalyticDashboardResponseSellThroughCohort - a model defined in OpenAPI
 
         Args:
-            window (FromTo2):
+            window (CreateListingTagRenameRequest):
             maturity_days (float):
             sold (float):
             n (float):

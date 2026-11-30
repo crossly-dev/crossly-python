@@ -78,6 +78,7 @@ class ListConnectionsItem(ModelNormal):
             'id': (str,),  # noqa: E501
             'platform': (str,),  # noqa: E501
             'is_active': (bool,),  # noqa: E501
+            'attached_to_store': (bool, none_type,),  # noqa: E501
             'shop_url': (str, none_type,),  # noqa: E501
             'last_seen_active': (datetime, none_type,),  # noqa: E501
             'token_expires_at': (datetime, none_type,),  # noqa: E501
@@ -93,6 +94,7 @@ class ListConnectionsItem(ModelNormal):
         'id': 'id',  # noqa: E501
         'platform': 'platform',  # noqa: E501
         'is_active': 'isActive',  # noqa: E501
+        'attached_to_store': 'attachedToStore',  # noqa: E501
         'shop_url': 'shopUrl',  # noqa: E501
         'last_seen_active': 'lastSeenActive',  # noqa: E501
         'token_expires_at': 'tokenExpiresAt',  # noqa: E501
@@ -145,6 +147,7 @@ class ListConnectionsItem(ModelNormal):
                                 Animal class but this time we won't travel
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
+            attached_to_store (bool, none_type): [optional]  # noqa: E501
             shop_url (str, none_type): [optional]  # noqa: E501
             last_seen_active (datetime, none_type): [optional]  # noqa: E501
             token_expires_at (datetime, none_type): [optional]  # noqa: E501
@@ -238,6 +241,7 @@ class ListConnectionsItem(ModelNormal):
                                 Animal class but this time we won't travel
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
+            attached_to_store (bool, none_type): [optional]  # noqa: E501
             shop_url (str, none_type): [optional]  # noqa: E501
             last_seen_active (datetime, none_type): [optional]  # noqa: E501
             token_expires_at (datetime, none_type): [optional]  # noqa: E501

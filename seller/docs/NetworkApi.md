@@ -408,7 +408,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **update_network_pool**
-> OkResponse update_network_pool()
+> OkResponse update_network_pool(update_network_pool_request)
 
 Update per-action toggles + platforms on pool membership.
 
@@ -420,6 +420,7 @@ Update per-action toggles + platforms on pool membership.
 import time
 import crossly
 from crossly.api import network_api
+from crossly.model.network.update_network_pool_request import UpdateNetworkPoolRequest
 from crossly.model.common.ok_response import OkResponse
 from crossly.model.common.error import Error
 from pprint import pprint
@@ -443,11 +444,19 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = network_api.NetworkApi(api_client)
+    update_network_pool_request = UpdateNetworkPoolRequest(
+        share_enabled=True,
+        follow_enabled=True,
+        like_enabled=True,
+        platforms=[
+            "platforms_example",
+        ],
+    ) # UpdateNetworkPoolRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Update per-action toggles + platforms on pool membership.
-        api_response = api_instance.update_network_pool()
+        api_response = api_instance.update_network_pool(update_network_pool_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling NetworkApi->update_network_pool: %s\n" % e)
@@ -455,7 +464,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **update_network_pool_request** | **UpdateNetworkPoolRequest**|  |
 
 ### Return type
 
@@ -467,7 +479,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 

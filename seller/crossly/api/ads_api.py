@@ -21,11 +21,16 @@ from crossly.model_utils import (  # noqa: F401
     none_type,
     validate_and_convert_types
 )
+from crossly.model.ad.create_ad_offsite_campaign_request import CreateAdOffsiteCampaignRequest
 from crossly.model.ad.create_ad_offsite_campaign_response import CreateAdOffsiteCampaignResponse
 from crossly.model.ad.create_ad_offsite_resume_response import CreateAdOffsiteResumeResponse
+from crossly.model.listing.create_listing_ad_bulk_add_request import CreateListingAdBulkAddRequest
 from crossly.model.listing.create_listing_ad_bulk_add_response import CreateListingAdBulkAddResponse
+from crossly.model.listing.create_listing_ad_campaign_listing_request import CreateListingAdCampaignListingRequest
 from crossly.model.listing.create_listing_ad_campaign_listing_response import CreateListingAdCampaignListingResponse
+from crossly.model.listing.create_listing_ad_campaign_request import CreateListingAdCampaignRequest
 from crossly.model.listing.create_listing_ad_campaign_response import CreateListingAdCampaignResponse
+from crossly.model.sponsored.create_sponsored_ad_billing_topup_link_request import CreateSponsoredAdBillingTopupLinkRequest
 from crossly.model.sponsored.create_sponsored_ad_billing_topup_link_response import CreateSponsoredAdBillingTopupLinkResponse
 from crossly.model.sponsored.create_sponsored_ad_boost_remove_response import CreateSponsoredAdBoostRemoveResponse
 from crossly.model.common.error import Error
@@ -46,8 +51,14 @@ from crossly.model.sponsored.list_sponsored_ad_campaigns_response import ListSpo
 from crossly.model.sponsored.list_sponsored_ad_listings_response import ListSponsoredAdListingsResponse
 from crossly.model.common.sponsored_ad_campaign_response import SponsoredAdCampaignResponse
 from crossly.model.common.sponsored_ad_response import SponsoredAdResponse
+from crossly.model.ad.update_ad_offsite_request import UpdateAdOffsiteRequest
 from crossly.model.ad.update_ad_offsite_response import UpdateAdOffsiteResponse
+from crossly.model.listing.update_listing_ad_campaign_request import UpdateListingAdCampaignRequest
+from crossly.model.listing.update_listing_ad_listing_rate_request import UpdateListingAdListingRateRequest
 from crossly.model.listing.update_listing_ad_listing_rate_response import UpdateListingAdListingRateResponse
+from crossly.model.live.update_live_stream_lineup_request import UpdateLiveStreamLineupRequest
+from crossly.model.sponsored.update_sponsored_ad_billing_auto_topup_request import UpdateSponsoredAdBillingAutoTopupRequest
+from crossly.model.sponsored.update_sponsored_ad_boost_request import UpdateSponsoredAdBoostRequest
 from crossly.model.sponsored.update_sponsored_ad_boost_response import UpdateSponsoredAdBoostResponse
 
 
@@ -75,8 +86,11 @@ class AdsApi(object):
             },
             params_map={
                 'all': [
+                    'create_ad_offsite_campaign_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_ad_offsite_campaign_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -90,10 +104,13 @@ class AdsApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_ad_offsite_campaign_request':
+                        (CreateAdOffsiteCampaignRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_ad_offsite_campaign_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -102,7 +119,9 @@ class AdsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -163,8 +182,11 @@ class AdsApi(object):
             },
             params_map={
                 'all': [
+                    'create_listing_ad_bulk_add_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_listing_ad_bulk_add_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -178,10 +200,13 @@ class AdsApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_listing_ad_bulk_add_request':
+                        (CreateListingAdBulkAddRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_listing_ad_bulk_add_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -190,7 +215,9 @@ class AdsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -208,9 +235,11 @@ class AdsApi(object):
             params_map={
                 'all': [
                     'platform',
+                    'create_listing_ad_campaign_request',
                 ],
                 'required': [
                     'platform',
+                    'create_listing_ad_campaign_request',
                 ],
                 'nullable': [
                 ],
@@ -227,12 +256,15 @@ class AdsApi(object):
                 'openapi_types': {
                     'platform':
                         (str,),
+                    'create_listing_ad_campaign_request':
+                        (CreateListingAdCampaignRequest,),
                 },
                 'attribute_map': {
                     'platform': 'platform',
                 },
                 'location_map': {
                     'platform': 'path',
+                    'create_listing_ad_campaign_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -241,7 +273,9 @@ class AdsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -260,10 +294,12 @@ class AdsApi(object):
                 'all': [
                     'platform',
                     'campaign_id',
+                    'create_listing_ad_campaign_listing_request',
                 ],
                 'required': [
                     'platform',
                     'campaign_id',
+                    'create_listing_ad_campaign_listing_request',
                 ],
                 'nullable': [
                 ],
@@ -282,6 +318,8 @@ class AdsApi(object):
                         (str,),
                     'campaign_id':
                         (str,),
+                    'create_listing_ad_campaign_listing_request':
+                        (CreateListingAdCampaignListingRequest,),
                 },
                 'attribute_map': {
                     'platform': 'platform',
@@ -290,6 +328,7 @@ class AdsApi(object):
                 'location_map': {
                     'platform': 'path',
                     'campaign_id': 'path',
+                    'create_listing_ad_campaign_listing_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -298,7 +337,9 @@ class AdsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -317,10 +358,12 @@ class AdsApi(object):
                 'all': [
                     'platform',
                     'campaign_id',
+                    'update_live_stream_lineup_request',
                 ],
                 'required': [
                     'platform',
                     'campaign_id',
+                    'update_live_stream_lineup_request',
                 ],
                 'nullable': [
                 ],
@@ -339,6 +382,8 @@ class AdsApi(object):
                         (str,),
                     'campaign_id':
                         (str,),
+                    'update_live_stream_lineup_request':
+                        (UpdateLiveStreamLineupRequest,),
                 },
                 'attribute_map': {
                     'platform': 'platform',
@@ -347,6 +392,7 @@ class AdsApi(object):
                 'location_map': {
                     'platform': 'path',
                     'campaign_id': 'path',
+                    'update_live_stream_lineup_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -355,7 +401,9 @@ class AdsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -372,8 +420,11 @@ class AdsApi(object):
             },
             params_map={
                 'all': [
+                    'create_sponsored_ad_billing_topup_link_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_sponsored_ad_billing_topup_link_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -387,10 +438,13 @@ class AdsApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_sponsored_ad_billing_topup_link_request':
+                        (CreateSponsoredAdBillingTopupLinkRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_sponsored_ad_billing_topup_link_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -399,7 +453,9 @@ class AdsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -416,8 +472,11 @@ class AdsApi(object):
             },
             params_map={
                 'all': [
+                    'update_live_stream_lineup_request',
                 ],
-                'required': [],
+                'required': [
+                    'update_live_stream_lineup_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -431,10 +490,13 @@ class AdsApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'update_live_stream_lineup_request':
+                        (UpdateLiveStreamLineupRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'update_live_stream_lineup_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -443,7 +505,9 @@ class AdsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -650,11 +714,17 @@ class AdsApi(object):
             },
             params_map={
                 'all': [
+                    'network',
+                    'category',
                 ],
-                'required': [],
+                'required': [
+                    'network',
+                    'category',
+                ],
                 'nullable': [
                 ],
                 'enum': [
+                    'network',
                 ],
                 'validation': [
                 ]
@@ -663,12 +733,28 @@ class AdsApi(object):
                 'validations': {
                 },
                 'allowed_values': {
+                    ('network',): {
+
+                        "GOOGLE": "google",
+                        "TIKTOK": "tiktok",
+                        "REDDIT": "reddit",
+                        "META": "meta",
+                        "PINTEREST": "pinterest"
+                    },
                 },
                 'openapi_types': {
+                    'network':
+                        (str,),
+                    'category':
+                        (str,),
                 },
                 'attribute_map': {
+                    'network': 'network',
+                    'category': 'category',
                 },
                 'location_map': {
+                    'network': 'query',
+                    'category': 'query',
                 },
                 'collection_format_map': {
                 }
@@ -789,11 +875,13 @@ class AdsApi(object):
             },
             params_map={
                 'all': [
+                    'refresh',
                 ],
                 'required': [],
                 'nullable': [
                 ],
                 'enum': [
+                    'refresh',
                 ],
                 'validation': [
                 ]
@@ -802,12 +890,21 @@ class AdsApi(object):
                 'validations': {
                 },
                 'allowed_values': {
+                    ('refresh',): {
+
+                        "TRUE": "true",
+                        "FALSE": "false"
+                    },
                 },
                 'openapi_types': {
+                    'refresh':
+                        (str,),
                 },
                 'attribute_map': {
+                    'refresh': 'refresh',
                 },
                 'location_map': {
+                    'refresh': 'query',
                 },
                 'collection_format_map': {
                 }
@@ -989,6 +1086,8 @@ class AdsApi(object):
             params_map={
                 'all': [
                     'id',
+                    '_from',
+                    'to',
                 ],
                 'required': [
                     'id',
@@ -1008,12 +1107,20 @@ class AdsApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    '_from':
+                        (str,),
+                    'to':
+                        (str,),
                 },
                 'attribute_map': {
                     'id': 'id',
+                    '_from': 'from',
+                    'to': 'to',
                 },
                 'location_map': {
                     'id': 'path',
+                    '_from': 'query',
+                    'to': 'query',
                 },
                 'collection_format_map': {
                 }
@@ -1039,11 +1146,13 @@ class AdsApi(object):
             },
             params_map={
                 'all': [
+                    'refresh',
                 ],
                 'required': [],
                 'nullable': [
                 ],
                 'enum': [
+                    'refresh',
                 ],
                 'validation': [
                 ]
@@ -1052,12 +1161,21 @@ class AdsApi(object):
                 'validations': {
                 },
                 'allowed_values': {
+                    ('refresh',): {
+
+                        "TRUE": "true",
+                        "FALSE": "false"
+                    },
                 },
                 'openapi_types': {
+                    'refresh':
+                        (str,),
                 },
                 'attribute_map': {
+                    'refresh': 'refresh',
                 },
                 'location_map': {
+                    'refresh': 'query',
                 },
                 'collection_format_map': {
                 }
@@ -1083,6 +1201,8 @@ class AdsApi(object):
             },
             params_map={
                 'all': [
+                    '_from',
+                    'to',
                 ],
                 'required': [],
                 'nullable': [
@@ -1098,10 +1218,18 @@ class AdsApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    '_from':
+                        (str,),
+                    'to':
+                        (str,),
                 },
                 'attribute_map': {
+                    '_from': 'from',
+                    'to': 'to',
                 },
                 'location_map': {
+                    '_from': 'query',
+                    'to': 'query',
                 },
                 'collection_format_map': {
                 }
@@ -1172,6 +1300,7 @@ class AdsApi(object):
             params_map={
                 'all': [
                     'platform',
+                    'refresh',
                 ],
                 'required': [
                     'platform',
@@ -1179,6 +1308,7 @@ class AdsApi(object):
                 'nullable': [
                 ],
                 'enum': [
+                    'refresh',
                 ],
                 'validation': [
                 ]
@@ -1187,16 +1317,27 @@ class AdsApi(object):
                 'validations': {
                 },
                 'allowed_values': {
+                    ('refresh',): {
+
+                        "0": "0",
+                        "1": "1",
+                        "TRUE": "true",
+                        "FALSE": "false"
+                    },
                 },
                 'openapi_types': {
                     'platform':
                         (str,),
+                    'refresh':
+                        (str,),
                 },
                 'attribute_map': {
                     'platform': 'platform',
+                    'refresh': 'refresh',
                 },
                 'location_map': {
                     'platform': 'path',
+                    'refresh': 'query',
                 },
                 'collection_format_map': {
                 }
@@ -1266,11 +1407,15 @@ class AdsApi(object):
             },
             params_map={
                 'all': [
+                    'kind',
+                    'before',
+                    'limit',
                 ],
                 'required': [],
                 'nullable': [
                 ],
                 'enum': [
+                    'kind',
                 ],
                 'validation': [
                 ]
@@ -1279,12 +1424,32 @@ class AdsApi(object):
                 'validations': {
                 },
                 'allowed_values': {
+                    ('kind',): {
+
+                        "TOPUP": "topup",
+                        "REFUND": "refund",
+                        "CREDIT": "credit",
+                        "CHARGE": "charge",
+                        "BOOST_FEE": "boost_fee"
+                    },
                 },
                 'openapi_types': {
+                    'kind':
+                        (str,),
+                    'before':
+                        (str,),
+                    'limit':
+                        (float,),
                 },
                 'attribute_map': {
+                    'kind': 'kind',
+                    'before': 'before',
+                    'limit': 'limit',
                 },
                 'location_map': {
+                    'kind': 'query',
+                    'before': 'query',
+                    'limit': 'query',
                 },
                 'collection_format_map': {
                 }
@@ -1398,6 +1563,8 @@ class AdsApi(object):
             },
             params_map={
                 'all': [
+                    '_from',
+                    'to',
                 ],
                 'required': [],
                 'nullable': [
@@ -1413,10 +1580,18 @@ class AdsApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    '_from':
+                        (str,),
+                    'to':
+                        (str,),
                 },
                 'attribute_map': {
+                    '_from': 'from',
+                    'to': 'to',
                 },
                 'location_map': {
+                    '_from': 'query',
+                    'to': 'query',
                 },
                 'collection_format_map': {
                 }
@@ -1442,6 +1617,8 @@ class AdsApi(object):
             },
             params_map={
                 'all': [
+                    '_from',
+                    'to',
                 ],
                 'required': [],
                 'nullable': [
@@ -1457,10 +1634,18 @@ class AdsApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    '_from':
+                        (str,),
+                    'to':
+                        (str,),
                 },
                 'attribute_map': {
+                    '_from': 'from',
+                    'to': 'to',
                 },
                 'location_map': {
+                    '_from': 'query',
+                    'to': 'query',
                 },
                 'collection_format_map': {
                 }
@@ -1486,8 +1671,11 @@ class AdsApi(object):
             },
             params_map={
                 'all': [
+                    'update_ad_offsite_request',
                 ],
-                'required': [],
+                'required': [
+                    'update_ad_offsite_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -1501,10 +1689,13 @@ class AdsApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'update_ad_offsite_request':
+                        (UpdateAdOffsiteRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'update_ad_offsite_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -1513,7 +1704,9 @@ class AdsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -1532,10 +1725,12 @@ class AdsApi(object):
                 'all': [
                     'platform',
                     'campaign_id',
+                    'update_listing_ad_campaign_request',
                 ],
                 'required': [
                     'platform',
                     'campaign_id',
+                    'update_listing_ad_campaign_request',
                 ],
                 'nullable': [
                 ],
@@ -1554,6 +1749,8 @@ class AdsApi(object):
                         (str,),
                     'campaign_id':
                         (str,),
+                    'update_listing_ad_campaign_request':
+                        (UpdateListingAdCampaignRequest,),
                 },
                 'attribute_map': {
                     'platform': 'platform',
@@ -1562,6 +1759,7 @@ class AdsApi(object):
                 'location_map': {
                     'platform': 'path',
                     'campaign_id': 'path',
+                    'update_listing_ad_campaign_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -1570,7 +1768,9 @@ class AdsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -1589,10 +1789,12 @@ class AdsApi(object):
                 'all': [
                     'platform',
                     'platform_listing_id',
+                    'update_listing_ad_listing_rate_request',
                 ],
                 'required': [
                     'platform',
                     'platform_listing_id',
+                    'update_listing_ad_listing_rate_request',
                 ],
                 'nullable': [
                 ],
@@ -1611,6 +1813,8 @@ class AdsApi(object):
                         (str,),
                     'platform_listing_id':
                         (str,),
+                    'update_listing_ad_listing_rate_request':
+                        (UpdateListingAdListingRateRequest,),
                 },
                 'attribute_map': {
                     'platform': 'platform',
@@ -1619,6 +1823,7 @@ class AdsApi(object):
                 'location_map': {
                     'platform': 'path',
                     'platform_listing_id': 'path',
+                    'update_listing_ad_listing_rate_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -1627,7 +1832,9 @@ class AdsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -1644,8 +1851,11 @@ class AdsApi(object):
             },
             params_map={
                 'all': [
+                    'update_sponsored_ad_billing_auto_topup_request',
                 ],
-                'required': [],
+                'required': [
+                    'update_sponsored_ad_billing_auto_topup_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -1659,10 +1869,13 @@ class AdsApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'update_sponsored_ad_billing_auto_topup_request':
+                        (UpdateSponsoredAdBillingAutoTopupRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'update_sponsored_ad_billing_auto_topup_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -1671,7 +1884,9 @@ class AdsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -1688,8 +1903,11 @@ class AdsApi(object):
             },
             params_map={
                 'all': [
+                    'update_sponsored_ad_boost_request',
                 ],
-                'required': [],
+                'required': [
+                    'update_sponsored_ad_boost_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -1703,10 +1921,13 @@ class AdsApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'update_sponsored_ad_boost_request':
+                        (UpdateSponsoredAdBoostRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'update_sponsored_ad_boost_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -1715,7 +1936,9 @@ class AdsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -1817,6 +2040,7 @@ class AdsApi(object):
 
     def create_ad_offsite_campaign(
         self,
+        create_ad_offsite_campaign_request,
         **kwargs
     ):
         """Launch an offsite campaign for an item.  # noqa: E501
@@ -1825,9 +2049,11 @@ class AdsApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_ad_offsite_campaign(async_req=True)
+        >>> thread = api.create_ad_offsite_campaign(create_ad_offsite_campaign_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_ad_offsite_campaign_request (CreateAdOffsiteCampaignRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -1886,6 +2112,8 @@ class AdsApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_ad_offsite_campaign_request'] = \
+            create_ad_offsite_campaign_request
         return self.create_ad_offsite_campaign_endpoint.call_with_http_info(**kwargs)
 
     def create_ad_offsite_resume(
@@ -1963,6 +2191,7 @@ class AdsApi(object):
 
     def create_listing_ad_bulk_add(
         self,
+        create_listing_ad_bulk_add_request,
         **kwargs
     ):
         """Add listings to a campaign by master listing id: each listing's live row on `platform` joins campaignId (a Crossly campaign uuid, or the marketplace's campaign id). A listing not live there is its own failed result.  # noqa: E501
@@ -1970,9 +2199,11 @@ class AdsApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_listing_ad_bulk_add(async_req=True)
+        >>> thread = api.create_listing_ad_bulk_add(create_listing_ad_bulk_add_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_listing_ad_bulk_add_request (CreateListingAdBulkAddRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -2031,11 +2262,14 @@ class AdsApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_listing_ad_bulk_add_request'] = \
+            create_listing_ad_bulk_add_request
         return self.create_listing_ad_bulk_add_endpoint.call_with_http_info(**kwargs)
 
     def create_listing_ad_campaign(
         self,
         platform,
+        create_listing_ad_campaign_request,
         **kwargs
     ):
         """Create a campaign on the marketplace: program (promoted_listing_rate = eBay General, a % of the sale; cpc_campaign = eBay Priority, a daily budget), name, ratePct or dailyBudgetCents, startsAt/endsAt, and the program fields. Idempotency-Key supported.  # noqa: E501
@@ -2043,11 +2277,12 @@ class AdsApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_listing_ad_campaign(platform, async_req=True)
+        >>> thread = api.create_listing_ad_campaign(platform, create_listing_ad_campaign_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             platform (str):
+            create_listing_ad_campaign_request (CreateListingAdCampaignRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -2108,12 +2343,15 @@ class AdsApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['platform'] = \
             platform
+        kwargs['create_listing_ad_campaign_request'] = \
+            create_listing_ad_campaign_request
         return self.create_listing_ad_campaign_endpoint.call_with_http_info(**kwargs)
 
     def create_listing_ad_campaign_listing(
         self,
         platform,
         campaign_id,
+        create_listing_ad_campaign_listing_request,
         **kwargs
     ):
         """Promote listings in a marketplace campaign. platformListingIds are Crossly platform-listing ids on that marketplace; ratePct sets the ad rate (eBay General). One result per listing.  # noqa: E501
@@ -2121,12 +2359,13 @@ class AdsApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_listing_ad_campaign_listing(platform, campaign_id, async_req=True)
+        >>> thread = api.create_listing_ad_campaign_listing(platform, campaign_id, create_listing_ad_campaign_listing_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             platform (str):
             campaign_id (str):
+            create_listing_ad_campaign_listing_request (CreateListingAdCampaignListingRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -2189,12 +2428,15 @@ class AdsApi(object):
             platform
         kwargs['campaign_id'] = \
             campaign_id
+        kwargs['create_listing_ad_campaign_listing_request'] = \
+            create_listing_ad_campaign_listing_request
         return self.create_listing_ad_campaign_listing_endpoint.call_with_http_info(**kwargs)
 
     def create_listing_ad_campaign_listing_remove(
         self,
         platform,
         campaign_id,
+        update_live_stream_lineup_request,
         **kwargs
     ):
         """Stop promoting listings in a marketplace campaign. One result per listing.  # noqa: E501
@@ -2202,12 +2444,13 @@ class AdsApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_listing_ad_campaign_listing_remove(platform, campaign_id, async_req=True)
+        >>> thread = api.create_listing_ad_campaign_listing_remove(platform, campaign_id, update_live_stream_lineup_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             platform (str):
             campaign_id (str):
+            update_live_stream_lineup_request (UpdateLiveStreamLineupRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -2270,10 +2513,13 @@ class AdsApi(object):
             platform
         kwargs['campaign_id'] = \
             campaign_id
+        kwargs['update_live_stream_lineup_request'] = \
+            update_live_stream_lineup_request
         return self.create_listing_ad_campaign_listing_remove_endpoint.call_with_http_info(**kwargs)
 
     def create_sponsored_ad_billing_topup_link(
         self,
+        create_sponsored_ad_billing_topup_link_request,
         **kwargs
     ):
         """A Stripe Checkout link that adds amountCents ($5–$10,000) to the ad balance when the seller pays it. Nothing is charged until they do. Use an Idempotency-Key to get the same link back on a retry.  # noqa: E501
@@ -2281,9 +2527,11 @@ class AdsApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_sponsored_ad_billing_topup_link(async_req=True)
+        >>> thread = api.create_sponsored_ad_billing_topup_link(create_sponsored_ad_billing_topup_link_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_sponsored_ad_billing_topup_link_request (CreateSponsoredAdBillingTopupLinkRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -2342,10 +2590,13 @@ class AdsApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_sponsored_ad_billing_topup_link_request'] = \
+            create_sponsored_ad_billing_topup_link_request
         return self.create_sponsored_ad_billing_topup_link_endpoint.call_with_http_info(**kwargs)
 
     def create_sponsored_ad_boost_remove(
         self,
+        update_live_stream_lineup_request,
         **kwargs
     ):
         """Stop boosting listings in bulk.  # noqa: E501
@@ -2353,9 +2604,11 @@ class AdsApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_sponsored_ad_boost_remove(async_req=True)
+        >>> thread = api.create_sponsored_ad_boost_remove(update_live_stream_lineup_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            update_live_stream_lineup_request (UpdateLiveStreamLineupRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -2414,6 +2667,8 @@ class AdsApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['update_live_stream_lineup_request'] = \
+            update_live_stream_lineup_request
         return self.create_sponsored_ad_boost_remove_endpoint.call_with_http_info(**kwargs)
 
     def create_sponsored_ad_campaign(
@@ -2717,6 +2972,8 @@ class AdsApi(object):
 
     def get_ad_offsite_eligibility(
         self,
+        network,
+        category,
         **kwargs
     ):
         """Whether an item can run offsite, and why not.  # noqa: E501
@@ -2725,9 +2982,12 @@ class AdsApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.get_ad_offsite_eligibility(async_req=True)
+        >>> thread = api.get_ad_offsite_eligibility(network, category, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            network (str):
+            category (str):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -2786,6 +3046,10 @@ class AdsApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['network'] = \
+            network
+        kwargs['category'] = \
+            category
         return self.get_ad_offsite_eligibility_endpoint.call_with_http_info(**kwargs)
 
     def get_ad_offsite_report(
@@ -2952,6 +3216,7 @@ class AdsApi(object):
 
 
         Keyword Args:
+            refresh (str): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -3258,6 +3523,8 @@ class AdsApi(object):
             id (str):
 
         Keyword Args:
+            _from (str): [optional]
+            to (str): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -3332,6 +3599,7 @@ class AdsApi(object):
 
 
         Keyword Args:
+            refresh (str): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -3404,6 +3672,8 @@ class AdsApi(object):
 
 
         Keyword Args:
+            _from (str): [optional]
+            to (str): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -3551,6 +3821,7 @@ class AdsApi(object):
             platform (str):
 
         Keyword Args:
+            refresh (str): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -3697,6 +3968,9 @@ class AdsApi(object):
 
 
         Keyword Args:
+            kind (str): [optional]
+            before (str): [optional]
+            limit (float): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -3913,6 +4187,8 @@ class AdsApi(object):
 
 
         Keyword Args:
+            _from (str): [optional]
+            to (str): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -3985,6 +4261,8 @@ class AdsApi(object):
 
 
         Keyword Args:
+            _from (str): [optional]
+            to (str): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -4045,6 +4323,7 @@ class AdsApi(object):
 
     def update_ad_offsite(
         self,
+        update_ad_offsite_request,
         **kwargs
     ):
         """Turn offsite ads on or off. Yours alone to set.  # noqa: E501
@@ -4053,9 +4332,11 @@ class AdsApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.update_ad_offsite(async_req=True)
+        >>> thread = api.update_ad_offsite(update_ad_offsite_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            update_ad_offsite_request (UpdateAdOffsiteRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -4114,12 +4395,15 @@ class AdsApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['update_ad_offsite_request'] = \
+            update_ad_offsite_request
         return self.update_ad_offsite_endpoint.call_with_http_info(**kwargs)
 
     def update_listing_ad_campaign(
         self,
         platform,
         campaign_id,
+        update_listing_ad_campaign_request,
         **kwargs
     ):
         """Change a marketplace campaign: name, dailyBudgetCents, endsAt (null clears), status paused | running | ended.  # noqa: E501
@@ -4127,12 +4411,13 @@ class AdsApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.update_listing_ad_campaign(platform, campaign_id, async_req=True)
+        >>> thread = api.update_listing_ad_campaign(platform, campaign_id, update_listing_ad_campaign_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             platform (str):
             campaign_id (str):
+            update_listing_ad_campaign_request (UpdateListingAdCampaignRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -4195,12 +4480,15 @@ class AdsApi(object):
             platform
         kwargs['campaign_id'] = \
             campaign_id
+        kwargs['update_listing_ad_campaign_request'] = \
+            update_listing_ad_campaign_request
         return self.update_listing_ad_campaign_endpoint.call_with_http_info(**kwargs)
 
     def update_listing_ad_listing_rate(
         self,
         platform,
         platform_listing_id,
+        update_listing_ad_listing_rate_request,
         **kwargs
     ):
         """Change one promoted listing's ad rate (percent of the sale) in the campaign it is in.  # noqa: E501
@@ -4208,12 +4496,13 @@ class AdsApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.update_listing_ad_listing_rate(platform, platform_listing_id, async_req=True)
+        >>> thread = api.update_listing_ad_listing_rate(platform, platform_listing_id, update_listing_ad_listing_rate_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             platform (str):
             platform_listing_id (str):
+            update_listing_ad_listing_rate_request (UpdateListingAdListingRateRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -4276,10 +4565,13 @@ class AdsApi(object):
             platform
         kwargs['platform_listing_id'] = \
             platform_listing_id
+        kwargs['update_listing_ad_listing_rate_request'] = \
+            update_listing_ad_listing_rate_request
         return self.update_listing_ad_listing_rate_endpoint.call_with_http_info(**kwargs)
 
     def update_sponsored_ad_billing_auto_topup(
         self,
+        update_sponsored_ad_billing_auto_topup_request,
         **kwargs
     ):
         """Auto top-up: enabled, thresholdCents (top up when the ad balance drops below it), amountCents (how much). Needs a saved payment method (the first top-up saves it).  # noqa: E501
@@ -4287,9 +4579,11 @@ class AdsApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.update_sponsored_ad_billing_auto_topup(async_req=True)
+        >>> thread = api.update_sponsored_ad_billing_auto_topup(update_sponsored_ad_billing_auto_topup_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            update_sponsored_ad_billing_auto_topup_request (UpdateSponsoredAdBillingAutoTopupRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -4348,10 +4642,13 @@ class AdsApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['update_sponsored_ad_billing_auto_topup_request'] = \
+            update_sponsored_ad_billing_auto_topup_request
         return self.update_sponsored_ad_billing_auto_topup_endpoint.call_with_http_info(**kwargs)
 
     def update_sponsored_ad_boost(
         self,
+        update_sponsored_ad_boost_request,
         **kwargs
     ):
         """Boost listings in bulk (platformListingIds, upliftBps 100–2000 = 1–20%), or change their rate. Your own live Crossly listings only.  # noqa: E501
@@ -4359,9 +4656,11 @@ class AdsApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.update_sponsored_ad_boost(async_req=True)
+        >>> thread = api.update_sponsored_ad_boost(update_sponsored_ad_boost_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            update_sponsored_ad_boost_request (UpdateSponsoredAdBoostRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -4420,6 +4719,8 @@ class AdsApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['update_sponsored_ad_boost_request'] = \
+            update_sponsored_ad_boost_request
         return self.update_sponsored_ad_boost_endpoint.call_with_http_info(**kwargs)
 
     def update_sponsored_ad_campaign(

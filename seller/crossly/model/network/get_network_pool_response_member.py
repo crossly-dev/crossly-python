@@ -62,7 +62,7 @@ class GetNetworkPoolResponseMember(ModelNormal):
 
     additional_properties_type = None
 
-    _nullable = False
+    _nullable = True
 
     @cached_property
     def openapi_types():
@@ -77,8 +77,8 @@ class GetNetworkPoolResponseMember(ModelNormal):
         return {
             'id': (str,),  # noqa: E501
             'user_id': (str,),  # noqa: E501
-            'platforms': (str,),  # noqa: E501
             'joined_at': (datetime,),  # noqa: E501
+            'platforms': (str,),  # noqa: E501
             'share_enabled': (bool,),  # noqa: E501
             'follow_enabled': (bool,),  # noqa: E501
             'like_enabled': (bool,),  # noqa: E501
@@ -96,8 +96,8 @@ class GetNetworkPoolResponseMember(ModelNormal):
     attribute_map = {
         'id': 'id',  # noqa: E501
         'user_id': 'userId',  # noqa: E501
-        'platforms': 'platforms',  # noqa: E501
         'joined_at': 'joinedAt',  # noqa: E501
+        'platforms': 'platforms',  # noqa: E501
         'share_enabled': 'shareEnabled',  # noqa: E501
         'follow_enabled': 'followEnabled',  # noqa: E501
         'like_enabled': 'likeEnabled',  # noqa: E501
@@ -114,14 +114,14 @@ class GetNetworkPoolResponseMember(ModelNormal):
 
     @classmethod
     @convert_js_args_to_python_args
-    def _from_openapi_data(cls, id, user_id, platforms, joined_at, share_enabled, follow_enabled, like_enabled, engagements_performed, engagements_received, *args, **kwargs):  # noqa: E501
+    def _from_openapi_data(cls, id, user_id, joined_at, platforms, share_enabled, follow_enabled, like_enabled, engagements_performed, engagements_received, *args, **kwargs):  # noqa: E501
         """GetNetworkPoolResponseMember - a model defined in OpenAPI
 
         Args:
             id (str):
             user_id (str):
-            platforms (str):
             joined_at (datetime):
+            platforms (str):
             share_enabled (bool):
             follow_enabled (bool):
             like_enabled (bool):
@@ -190,8 +190,8 @@ class GetNetworkPoolResponseMember(ModelNormal):
 
         self.id = id
         self.user_id = user_id
-        self.platforms = platforms
         self.joined_at = joined_at
+        self.platforms = platforms
         self.share_enabled = share_enabled
         self.follow_enabled = follow_enabled
         self.like_enabled = like_enabled
@@ -217,14 +217,14 @@ class GetNetworkPoolResponseMember(ModelNormal):
     ])
 
     @convert_js_args_to_python_args
-    def __init__(self, id, user_id, platforms, joined_at, share_enabled, follow_enabled, like_enabled, engagements_performed, engagements_received, *args, **kwargs):  # noqa: E501
+    def __init__(self, id, user_id, joined_at, platforms, share_enabled, follow_enabled, like_enabled, engagements_performed, engagements_received, *args, **kwargs):  # noqa: E501
         """GetNetworkPoolResponseMember - a model defined in OpenAPI
 
         Args:
             id (str):
             user_id (str):
-            platforms (str):
             joined_at (datetime):
+            platforms (str):
             share_enabled (bool):
             follow_enabled (bool):
             like_enabled (bool):
@@ -291,8 +291,8 @@ class GetNetworkPoolResponseMember(ModelNormal):
 
         self.id = id
         self.user_id = user_id
-        self.platforms = platforms
         self.joined_at = joined_at
+        self.platforms = platforms
         self.share_enabled = share_enabled
         self.follow_enabled = follow_enabled
         self.like_enabled = like_enabled

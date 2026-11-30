@@ -80,15 +80,22 @@ class GetOrderShipmentResponseData(ModelNormal):
             'user_id': (str,),  # noqa: E501
             'source': (str,),  # noqa: E501
             'order_id': (str,),  # noqa: E501
+            'weight_oz': (str, none_type,),  # noqa: E501
             'carrier': (str, none_type,),  # noqa: E501
             'service': (str, none_type,),  # noqa: E501
             'tracking_number': (str, none_type,),  # noqa: E501
-            'label_cost_cents': (float, none_type,),  # noqa: E501
+            'length_in': (str, none_type,),  # noqa: E501
+            'width_in': (str, none_type,),  # noqa: E501
+            'height_in': (str, none_type,),  # noqa: E501
             'label_url': (str, none_type,),  # noqa: E501
             'label_qr_url': (str, none_type,),  # noqa: E501
+            'label_cost_cents': (float, none_type,),  # noqa: E501
             'shippo_shipment_id': (str, none_type,),  # noqa: E501
             'tracking_registered_at': (datetime, none_type,),  # noqa: E501
             'voided_at': (datetime, none_type,),  # noqa: E501
+            'preset_id': (str, none_type,),  # noqa: E501
+            'label_printed_at': (datetime, none_type,),  # noqa: E501
+            'label_print_job_id': (str, none_type,),  # noqa: E501
         }
 
     @cached_property
@@ -102,15 +109,22 @@ class GetOrderShipmentResponseData(ModelNormal):
         'user_id': 'userId',  # noqa: E501
         'source': 'source',  # noqa: E501
         'order_id': 'orderId',  # noqa: E501
+        'weight_oz': 'weightOz',  # noqa: E501
         'carrier': 'carrier',  # noqa: E501
         'service': 'service',  # noqa: E501
         'tracking_number': 'trackingNumber',  # noqa: E501
-        'label_cost_cents': 'labelCostCents',  # noqa: E501
+        'length_in': 'lengthIn',  # noqa: E501
+        'width_in': 'widthIn',  # noqa: E501
+        'height_in': 'heightIn',  # noqa: E501
         'label_url': 'labelUrl',  # noqa: E501
         'label_qr_url': 'labelQrUrl',  # noqa: E501
+        'label_cost_cents': 'labelCostCents',  # noqa: E501
         'shippo_shipment_id': 'shippoShipmentId',  # noqa: E501
         'tracking_registered_at': 'trackingRegisteredAt',  # noqa: E501
         'voided_at': 'voidedAt',  # noqa: E501
+        'preset_id': 'presetId',  # noqa: E501
+        'label_printed_at': 'labelPrintedAt',  # noqa: E501
+        'label_print_job_id': 'labelPrintJobId',  # noqa: E501
     }
 
     read_only_vars = {
@@ -161,15 +175,22 @@ class GetOrderShipmentResponseData(ModelNormal):
                                 Animal class but this time we won't travel
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
+            weight_oz (str, none_type): [optional]  # noqa: E501
             carrier (str, none_type): [optional]  # noqa: E501
             service (str, none_type): [optional]  # noqa: E501
             tracking_number (str, none_type): [optional]  # noqa: E501
-            label_cost_cents (float, none_type): [optional]  # noqa: E501
+            length_in (str, none_type): [optional]  # noqa: E501
+            width_in (str, none_type): [optional]  # noqa: E501
+            height_in (str, none_type): [optional]  # noqa: E501
             label_url (str, none_type): [optional]  # noqa: E501
             label_qr_url (str, none_type): [optional]  # noqa: E501
+            label_cost_cents (float, none_type): [optional]  # noqa: E501
             shippo_shipment_id (str, none_type): [optional]  # noqa: E501
             tracking_registered_at (datetime, none_type): [optional]  # noqa: E501
             voided_at (datetime, none_type): [optional]  # noqa: E501
+            preset_id (str, none_type): [optional]  # noqa: E501
+            label_printed_at (datetime, none_type): [optional]  # noqa: E501
+            label_print_job_id (str, none_type): [optional]  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)
@@ -263,15 +284,22 @@ class GetOrderShipmentResponseData(ModelNormal):
                                 Animal class but this time we won't travel
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
+            weight_oz (str, none_type): [optional]  # noqa: E501
             carrier (str, none_type): [optional]  # noqa: E501
             service (str, none_type): [optional]  # noqa: E501
             tracking_number (str, none_type): [optional]  # noqa: E501
-            label_cost_cents (float, none_type): [optional]  # noqa: E501
+            length_in (str, none_type): [optional]  # noqa: E501
+            width_in (str, none_type): [optional]  # noqa: E501
+            height_in (str, none_type): [optional]  # noqa: E501
             label_url (str, none_type): [optional]  # noqa: E501
             label_qr_url (str, none_type): [optional]  # noqa: E501
+            label_cost_cents (float, none_type): [optional]  # noqa: E501
             shippo_shipment_id (str, none_type): [optional]  # noqa: E501
             tracking_registered_at (datetime, none_type): [optional]  # noqa: E501
             voided_at (datetime, none_type): [optional]  # noqa: E501
+            preset_id (str, none_type): [optional]  # noqa: E501
+            label_printed_at (datetime, none_type): [optional]  # noqa: E501
+            label_print_job_id (str, none_type): [optional]  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)

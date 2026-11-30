@@ -23,6 +23,7 @@ Method | HTTP request | Description
 [**get_funding_control**](FundingApi.md#get_funding_control) | **GET** /v1/funding/controls | Your funding spend controls: approved uses, supplier allow/block lists, the approval threshold, the two-person rule and each team member’s funding limit.
 [**get_funding_draw**](FundingApi.md#get_funding_draw) | **GET** /v1/funding/draws/{id} | One draw: amount, use, supplier, stage and its timeline (requested → approved → disbursed → spent → repaid).
 [**get_funding_draw_invoice**](FundingApi.md#get_funding_draw_invoice) | **GET** /v1/funding/draws/{id}/invoice | A 15-minute signed link to a draw&#39;s uploaded supplier invoice, with the file&#39;s name, type and size. 404 when the draw has no uploaded file.
+[**get_funding_invoice_advance_eligibility**](FundingApi.md#get_funding_invoice_advance_eligibility) | **GET** /v1/funding/invoice-advance-eligibility | What your Crossly Funding line could advance against your open wholesale invoices: per invoice its balance due, the advance at the rate (80%), what the line can cover now within its headroom (earliest due first), and why not (overdue, no line, line unavailable, over headroom). Eligibility only: an advance cannot be drawn against an invoice yet. X-Storefront-Id narrows to one store.
 [**get_funding_line**](FundingApi.md#get_funding_line) | **GET** /v1/funding/line | Your line: limit, available, outstanding (principal + interest), APR, interest accrued since the last posting, the payoff figure, next due date, anything overdue, the per-draw schedule and your auto-repay share.
 [**get_funding_offer**](FundingApi.md#get_funding_offer) | **GET** /v1/funding/offer | Your pre-qualified Crossly Funding limit and the eligibility checklist: each rule, whether you pass it, and what to do if not. Works with or without a line.
 [**get_funding_pool**](FundingApi.md#get_funding_pool) | **GET** /v1/funding/pool | The Crossly Funding pool: live or not and why (no token yet, no pool, no price, no capacity), capacity, utilisation, the reserve, and the uses and suppliers it allows.
@@ -39,7 +40,7 @@ Method | HTTP request | Description
 
 
 # **create_funding_apply**
-> CreateFundingApplyResponse create_funding_apply()
+> CreateFundingApplyResponse create_funding_apply(create_funding_apply_request)
 
 Apply for Crossly Funding. Decided at once on the checklist rules: approved opens your line (limit = 25% of 90 days of settled Crossly payouts), declined lists why, needs_review goes to a person.
 
@@ -52,6 +53,7 @@ import time
 import crossly
 from crossly.api import funding_api
 from crossly.model.common.error import Error
+from crossly.model.funding.create_funding_apply_request import CreateFundingApplyRequest
 from crossly.model.funding.create_funding_apply_response import CreateFundingApplyResponse
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -74,11 +76,37 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = funding_api.FundingApi(api_client)
+    create_funding_apply_request = CreateFundingApplyRequest(
+        requested_cents=3.14,
+        legal_name="legal_name_example",
+        entity_type="other",
+        years_operating=3.14,
+        monthly_revenue_crossly_cents=3.14,
+        monthly_revenue_other_cents=3.14,
+        uses=[
+            CreateFundingApplyRequestUsesItem("ads"),
+        ],
+        use_breakdown=[
+            CreateFundingApplyRequestUseBreakdown(
+                use="ads",
+                cents=3.14,
+            ),
+        ],
+        term_days=None,
+        autorepay_pct=3.14,
+        document_file_ids=[
+            "document_file_ids_example",
+        ],
+        attest=True,
+        accepted_terms_version="accepted_terms_version_example",
+        intended_use="other",
+        note="note_example",
+    ) # CreateFundingApplyRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Apply for Crossly Funding. Decided at once on the checklist rules: approved opens your line (limit = 25% of 90 days of settled Crossly payouts), declined lists why, needs_review goes to a person.
-        api_response = api_instance.create_funding_apply()
+        api_response = api_instance.create_funding_apply(create_funding_apply_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling FundingApi->create_funding_apply: %s\n" % e)
@@ -86,7 +114,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_funding_apply_request** | **CreateFundingApplyRequest**|  |
 
 ### Return type
 
@@ -98,7 +129,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -117,7 +148,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_funding_draw**
-> CreateFundingDrawResponse create_funding_draw()
+> CreateFundingDrawResponse create_funding_draw(create_funding_draw_request)
 
 Draw on your line for a supplier order. Send the supplier, the invoice (an uploaded invoiceFileId from POST /v1/funding/invoice-files, a reference, or a URL) and the APR from the quote you accepted (acceptedAprBps); refused if your rate changed. The advance is held as in-platform Crossly balance, never cash. Idempotent on idempotencyKey.
 
@@ -131,6 +162,7 @@ import crossly
 from crossly.api import funding_api
 from crossly.model.common.error import Error
 from crossly.model.funding.create_funding_draw_response import CreateFundingDrawResponse
+from crossly.model.funding.create_funding_draw_request import CreateFundingDrawRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -152,11 +184,20 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = funding_api.FundingApi(api_client)
+    create_funding_draw_request = CreateFundingDrawRequest(
+        amount_cents=3.14,
+        supplier_name="supplier_name_example",
+        accepted_apr_bps=3.14,
+        idempotency_key="idempotency_key_example",
+        invoice_ref="invoice_ref_example",
+        invoice_url="invoice_url_example",
+        invoice_file_id="invoice_file_id_example",
+    ) # CreateFundingDrawRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Draw on your line for a supplier order. Send the supplier, the invoice (an uploaded invoiceFileId from POST /v1/funding/invoice-files, a reference, or a URL) and the APR from the quote you accepted (acceptedAprBps); refused if your rate changed. The advance is held as in-platform Crossly balance, never cash. Idempotent on idempotencyKey.
-        api_response = api_instance.create_funding_draw()
+        api_response = api_instance.create_funding_draw(create_funding_draw_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling FundingApi->create_funding_draw: %s\n" % e)
@@ -164,7 +205,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_funding_draw_request** | **CreateFundingDrawRequest**|  |
 
 ### Return type
 
@@ -176,7 +220,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -207,6 +251,7 @@ Approve a held draw. The two-person rule needs two distinct approvers; the reque
 import time
 import crossly
 from crossly.api import funding_api
+from crossly.model.common.note_request import NoteRequest
 from crossly.model.funding.create_funding_draw_reject_response import CreateFundingDrawRejectResponse
 from crossly.model.common.error import Error
 from pprint import pprint
@@ -231,11 +276,23 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = funding_api.FundingApi(api_client)
     id = "id_example" # str | 
+    note_request = NoteRequest(
+        note="note_example",
+    ) # NoteRequest |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # Approve a held draw. The two-person rule needs two distinct approvers; the requester never approves their own.
         api_response = api_instance.create_funding_draw_approve(id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling FundingApi->create_funding_draw_approve: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Approve a held draw. The two-person rule needs two distinct approvers; the requester never approves their own.
+        api_response = api_instance.create_funding_draw_approve(id, note_request=note_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling FundingApi->create_funding_draw_approve: %s\n" % e)
@@ -247,6 +304,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **note_request** | **NoteRequest**|  | [optional]
 
 ### Return type
 
@@ -258,7 +316,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -277,7 +335,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_funding_draw_quote**
-> CreateFundingDrawQuoteResponse create_funding_draw_quote()
+> CreateFundingDrawQuoteResponse create_funding_draw_quote(create_funding_draw_quote_request)
 
 The disclosure for a draw of amountCents: APR, the simple-interest fee for the full term, the total and the due date, plus your available headroom. Nothing is drawn.
 
@@ -290,6 +348,7 @@ import time
 import crossly
 from crossly.api import funding_api
 from crossly.model.common.error import Error
+from crossly.model.funding.create_funding_draw_quote_request import CreateFundingDrawQuoteRequest
 from crossly.model.funding.create_funding_draw_quote_response import CreateFundingDrawQuoteResponse
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -312,11 +371,14 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = funding_api.FundingApi(api_client)
+    create_funding_draw_quote_request = CreateFundingDrawQuoteRequest(
+        amount_cents=3.14,
+    ) # CreateFundingDrawQuoteRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # The disclosure for a draw of amountCents: APR, the simple-interest fee for the full term, the total and the due date, plus your available headroom. Nothing is drawn.
-        api_response = api_instance.create_funding_draw_quote()
+        api_response = api_instance.create_funding_draw_quote(create_funding_draw_quote_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling FundingApi->create_funding_draw_quote: %s\n" % e)
@@ -324,7 +386,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_funding_draw_quote_request** | **CreateFundingDrawQuoteRequest**|  |
 
 ### Return type
 
@@ -336,7 +401,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -367,6 +432,7 @@ Reject a held draw. Nothing was drawn, so nothing is owed.
 import time
 import crossly
 from crossly.api import funding_api
+from crossly.model.common.note_request import NoteRequest
 from crossly.model.funding.create_funding_draw_reject_response import CreateFundingDrawRejectResponse
 from crossly.model.common.error import Error
 from pprint import pprint
@@ -391,11 +457,23 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = funding_api.FundingApi(api_client)
     id = "id_example" # str | 
+    note_request = NoteRequest(
+        note="note_example",
+    ) # NoteRequest |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # Reject a held draw. Nothing was drawn, so nothing is owed.
         api_response = api_instance.create_funding_draw_reject(id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling FundingApi->create_funding_draw_reject: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Reject a held draw. Nothing was drawn, so nothing is owed.
+        api_response = api_instance.create_funding_draw_reject(id, note_request=note_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling FundingApi->create_funding_draw_reject: %s\n" % e)
@@ -407,6 +485,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **note_request** | **NoteRequest**|  | [optional]
 
 ### Return type
 
@@ -418,7 +497,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -437,7 +516,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_funding_draw_use**
-> CreateFundingDrawUseResponse create_funding_draw_use()
+> CreateFundingDrawUseResponse create_funding_draw_use(create_funding_draw_use_request)
 
 Request a draw for an approved use. Refused by the spend controls, held for approval (stage requested — no debt until disbursed), or disbursed at once as restricted funding CBX. A DEBT with interest: show the disclosure first.
 
@@ -451,6 +530,7 @@ import crossly
 from crossly.api import funding_api
 from crossly.model.funding.create_funding_draw_use_response import CreateFundingDrawUseResponse
 from crossly.model.common.error import Error
+from crossly.model.funding.create_funding_draw_use_request import CreateFundingDrawUseRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -472,11 +552,20 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = funding_api.FundingApi(api_client)
+    create_funding_draw_use_request = CreateFundingDrawUseRequest(
+        cents=3.14,
+        use="ads",
+        accepted_apr_bps=3.14,
+        idempotency_key="idempotency_key_example",
+        counterparty_user_id="counterparty_user_id_example",
+        for_member_user_id="for_member_user_id_example",
+        note="note_example",
+    ) # CreateFundingDrawUseRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Request a draw for an approved use. Refused by the spend controls, held for approval (stage requested — no debt until disbursed), or disbursed at once as restricted funding CBX. A DEBT with interest: show the disclosure first.
-        api_response = api_instance.create_funding_draw_use()
+        api_response = api_instance.create_funding_draw_use(create_funding_draw_use_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling FundingApi->create_funding_draw_use: %s\n" % e)
@@ -484,7 +573,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_funding_draw_use_request** | **CreateFundingDrawUseRequest**|  |
 
 ### Return type
 
@@ -496,7 +588,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -515,7 +607,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_funding_invoice_file**
-> CreateFundingInvoiceFileResponse create_funding_invoice_file()
+> CreateFundingInvoiceFileResponse create_funding_invoice_file(create_funding_invoice_file_request)
 
 Sign an upload for a supplier invoice: a PDF or image (application/pdf, image/jpeg, image/png, image/webp, image/heic) of at most 15 MB. PUT the bytes to uploadUrl with the same Content-Type and exactly contentLength bytes, then draw with invoiceFileId = file.id. Stored privately; one draw per file.
 
@@ -529,6 +621,7 @@ import crossly
 from crossly.api import funding_api
 from crossly.model.funding.create_funding_invoice_file_response import CreateFundingInvoiceFileResponse
 from crossly.model.common.error import Error
+from crossly.model.funding.create_funding_invoice_file_request import CreateFundingInvoiceFileRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -550,11 +643,16 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = funding_api.FundingApi(api_client)
+    create_funding_invoice_file_request = CreateFundingInvoiceFileRequest(
+        file_name="file_name_example",
+        content_type="content_type_example",
+        content_length=3.14,
+    ) # CreateFundingInvoiceFileRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Sign an upload for a supplier invoice: a PDF or image (application/pdf, image/jpeg, image/png, image/webp, image/heic) of at most 15 MB. PUT the bytes to uploadUrl with the same Content-Type and exactly contentLength bytes, then draw with invoiceFileId = file.id. Stored privately; one draw per file.
-        api_response = api_instance.create_funding_invoice_file()
+        api_response = api_instance.create_funding_invoice_file(create_funding_invoice_file_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling FundingApi->create_funding_invoice_file: %s\n" % e)
@@ -562,7 +660,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_funding_invoice_file_request** | **CreateFundingInvoiceFileRequest**|  |
 
 ### Return type
 
@@ -574,7 +675,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -593,7 +694,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_funding_pay_crossly_fee**
-> CreateFundingPayCrosslyFeeResponse create_funding_pay_crossly_fee()
+> CreateFundingPayCrosslyFeeResponse create_funding_pay_crossly_fee(create_funding_pay_crossly_fee_request)
 
 Pay an open invoice of your Crossly plan with restricted funding CBX (no card is charged; the invoice is marked paid). Idempotent per invoice.
 
@@ -605,6 +706,7 @@ Pay an open invoice of your Crossly plan with restricted funding CBX (no card is
 import time
 import crossly
 from crossly.api import funding_api
+from crossly.model.funding.create_funding_pay_crossly_fee_request import CreateFundingPayCrosslyFeeRequest
 from crossly.model.funding.create_funding_pay_crossly_fee_response import CreateFundingPayCrosslyFeeResponse
 from crossly.model.common.error import Error
 from pprint import pprint
@@ -628,11 +730,14 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = funding_api.FundingApi(api_client)
+    create_funding_pay_crossly_fee_request = CreateFundingPayCrosslyFeeRequest(
+        invoice_id="invoice_id_example",
+    ) # CreateFundingPayCrosslyFeeRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Pay an open invoice of your Crossly plan with restricted funding CBX (no card is charged; the invoice is marked paid). Idempotent per invoice.
-        api_response = api_instance.create_funding_pay_crossly_fee()
+        api_response = api_instance.create_funding_pay_crossly_fee(create_funding_pay_crossly_fee_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling FundingApi->create_funding_pay_crossly_fee: %s\n" % e)
@@ -640,7 +745,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_funding_pay_crossly_fee_request** | **CreateFundingPayCrosslyFeeRequest**|  |
 
 ### Return type
 
@@ -652,7 +760,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -671,7 +779,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_funding_pay_shipping_label**
-> CreateFundingPayShippingLabelResponse create_funding_pay_shipping_label()
+> CreateFundingPayShippingLabelResponse create_funding_pay_shipping_label(create_funding_pay_shipping_label_request)
 
 Top up your shipping wallet with restricted funding CBX; labels you buy are then debited from it. Idempotent on idempotencyKey. Refused when the spend controls forbid shipping labels or it is over your approval threshold with no approved draw.
 
@@ -685,6 +793,7 @@ import crossly
 from crossly.api import funding_api
 from crossly.model.common.error import Error
 from crossly.model.funding.create_funding_pay_shipping_label_response import CreateFundingPayShippingLabelResponse
+from crossly.model.funding.create_funding_pay_shipping_label_request import CreateFundingPayShippingLabelRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -706,11 +815,15 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = funding_api.FundingApi(api_client)
+    create_funding_pay_shipping_label_request = CreateFundingPayShippingLabelRequest(
+        amount_cents=None,
+        idempotency_key="idempotency_key_example",
+    ) # CreateFundingPayShippingLabelRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Top up your shipping wallet with restricted funding CBX; labels you buy are then debited from it. Idempotent on idempotencyKey. Refused when the spend controls forbid shipping labels or it is over your approval threshold with no approved draw.
-        api_response = api_instance.create_funding_pay_shipping_label()
+        api_response = api_instance.create_funding_pay_shipping_label(create_funding_pay_shipping_label_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling FundingApi->create_funding_pay_shipping_label: %s\n" % e)
@@ -718,7 +831,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_funding_pay_shipping_label_request** | **CreateFundingPayShippingLabelRequest**|  |
 
 ### Return type
 
@@ -730,7 +846,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -749,7 +865,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_funding_pay_vault_fee**
-> CreateFundingPayVaultFeeResponse create_funding_pay_vault_fee()
+> CreateFundingPayVaultFeeResponse create_funding_pay_vault_fee(create_funding_pay_vault_fee_request)
 
 Ship a stored Vault unit home and pay its fee (shipping, storage owed, early withdrawal) with restricted funding CBX instead of your card.
 
@@ -763,6 +879,7 @@ import crossly
 from crossly.api import funding_api
 from crossly.model.common.error import Error
 from crossly.model.funding.create_funding_pay_vault_fee_response import CreateFundingPayVaultFeeResponse
+from crossly.model.funding.create_funding_pay_vault_fee_request import CreateFundingPayVaultFeeRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -784,11 +901,15 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = funding_api.FundingApi(api_client)
+    create_funding_pay_vault_fee_request = CreateFundingPayVaultFeeRequest(
+        vault_item_id="vault_item_id_example",
+        speed="standard",
+    ) # CreateFundingPayVaultFeeRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Ship a stored Vault unit home and pay its fee (shipping, storage owed, early withdrawal) with restricted funding CBX instead of your card.
-        api_response = api_instance.create_funding_pay_vault_fee()
+        api_response = api_instance.create_funding_pay_vault_fee(create_funding_pay_vault_fee_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling FundingApi->create_funding_pay_vault_fee: %s\n" % e)
@@ -796,7 +917,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_funding_pay_vault_fee_request** | **CreateFundingPayVaultFeeRequest**|  |
 
 ### Return type
 
@@ -808,7 +932,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -827,7 +951,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_funding_pool_stake**
-> CreateFundingPoolStakeResponse create_funding_pool_stake()
+> CreateFundingPoolStakeResponse create_funding_pool_stake(create_funding_pool_stake_request)
 
 Stake earned CBX into the funding pool. Refused, with the reason, until the pool is live and staking is open.
 
@@ -839,6 +963,7 @@ Stake earned CBX into the funding pool. Refused, with the reason, until the pool
 import time
 import crossly
 from crossly.api import funding_api
+from crossly.model.funding.create_funding_pool_stake_request import CreateFundingPoolStakeRequest
 from crossly.model.common.error import Error
 from crossly.model.funding.create_funding_pool_stake_response import CreateFundingPoolStakeResponse
 from pprint import pprint
@@ -862,11 +987,17 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = funding_api.FundingApi(api_client)
+    create_funding_pool_stake_request = CreateFundingPoolStakeRequest(
+        base_units="base_units_example",
+        accepted_disclosure=True,
+        idempotency_key="idempotency_key_example",
+        lockup_days=None,
+    ) # CreateFundingPoolStakeRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Stake earned CBX into the funding pool. Refused, with the reason, until the pool is live and staking is open.
-        api_response = api_instance.create_funding_pool_stake()
+        api_response = api_instance.create_funding_pool_stake(create_funding_pool_stake_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling FundingApi->create_funding_pool_stake: %s\n" % e)
@@ -874,7 +1005,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_funding_pool_stake_request** | **CreateFundingPoolStakeRequest**|  |
 
 ### Return type
 
@@ -886,7 +1020,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -905,7 +1039,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_funding_pool_unstake**
-> FundingPoolResponse create_funding_pool_unstake()
+> FundingPoolResponse create_funding_pool_unstake(create_funding_pool_unstake_request)
 
 Queue an unstake. Paid first-in first-out once your lockup has passed.
 
@@ -918,6 +1052,7 @@ import time
 import crossly
 from crossly.api import funding_api
 from crossly.model.common.funding_pool_response import FundingPoolResponse
+from crossly.model.funding.create_funding_pool_unstake_request import CreateFundingPoolUnstakeRequest
 from crossly.model.common.error import Error
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -940,11 +1075,15 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = funding_api.FundingApi(api_client)
+    create_funding_pool_unstake_request = CreateFundingPoolUnstakeRequest(
+        shares="shares_example",
+        idempotency_key="idempotency_key_example",
+    ) # CreateFundingPoolUnstakeRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Queue an unstake. Paid first-in first-out once your lockup has passed.
-        api_response = api_instance.create_funding_pool_unstake()
+        api_response = api_instance.create_funding_pool_unstake(create_funding_pool_unstake_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling FundingApi->create_funding_pool_unstake: %s\n" % e)
@@ -952,7 +1091,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_funding_pool_unstake_request** | **CreateFundingPoolUnstakeRequest**|  |
 
 ### Return type
 
@@ -964,7 +1106,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -1143,7 +1285,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_funding_repay**
-> CreateFundingRepayResponse create_funding_repay()
+> CreateFundingRepayResponse create_funding_repay(create_funding_repay_request)
 
 Repay. source \"balance\" (default) takes it from your available Stripe payout balance and applies it at once. source \"card\" returns a PaymentIntent client secret to confirm with Stripe; source \"checkout\" returns checkoutUrl, a hosted Stripe Checkout page the seller pays on (no Stripe SDK needed). source \"cbx\" pays early from your EARNED CBX at the obligation rate (granted and funding CBX never repay a line) and applies at once. Card and checkout apply when the payment succeeds. Never more than you owe; idempotent on idempotencyKey.
 
@@ -1157,6 +1299,7 @@ import crossly
 from crossly.api import funding_api
 from crossly.model.common.error import Error
 from crossly.model.funding.create_funding_repay_response import CreateFundingRepayResponse
+from crossly.model.funding.create_funding_repay_request import CreateFundingRepayRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -1178,11 +1321,16 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = funding_api.FundingApi(api_client)
+    create_funding_repay_request = CreateFundingRepayRequest(
+        amount_cents=3.14,
+        idempotency_key="idempotency_key_example",
+        source="card",
+    ) # CreateFundingRepayRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Repay. source \"balance\" (default) takes it from your available Stripe payout balance and applies it at once. source \"card\" returns a PaymentIntent client secret to confirm with Stripe; source \"checkout\" returns checkoutUrl, a hosted Stripe Checkout page the seller pays on (no Stripe SDK needed). source \"cbx\" pays early from your EARNED CBX at the obligation rate (granted and funding CBX never repay a line) and applies at once. Card and checkout apply when the payment succeeds. Never more than you owe; idempotent on idempotencyKey.
-        api_response = api_instance.create_funding_repay()
+        api_response = api_instance.create_funding_repay(create_funding_repay_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling FundingApi->create_funding_repay: %s\n" % e)
@@ -1190,7 +1338,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_funding_repay_request** | **CreateFundingRepayRequest**|  |
 
 ### Return type
 
@@ -1202,7 +1353,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -1519,6 +1670,84 @@ Name | Type | Description  | Notes
 ### Return type
 
 **GetFundingDrawInvoiceResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**400** | Error |  -  |
+**401** | Error |  -  |
+**403** | Error |  -  |
+**404** | Error |  -  |
+**429** | Error |  -  |
+**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **get_funding_invoice_advance_eligibility**
+> GetFundingInvoiceAdvanceEligibilityResponse get_funding_invoice_advance_eligibility()
+
+What your Crossly Funding line could advance against your open wholesale invoices: per invoice its balance due, the advance at the rate (80%), what the line can cover now within its headroom (earliest due first), and why not (overdue, no line, line unavailable, over headroom). Eligibility only: an advance cannot be drawn against an invoice yet. X-Storefront-Id narrows to one store.
+
+### Example
+
+* Bearer Authentication (PersonalAccessToken):
+
+```python
+import time
+import crossly
+from crossly.api import funding_api
+from crossly.model.funding.get_funding_invoice_advance_eligibility_response import GetFundingInvoiceAdvanceEligibilityResponse
+from crossly.model.common.error import Error
+from pprint import pprint
+# Defining the host is optional and defaults to https://crossly.net/api
+# See configuration.py for a list of all supported configuration parameters.
+configuration = crossly.Configuration(
+    host = "https://crossly.net/api"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure Bearer authorization: PersonalAccessToken
+configuration = crossly.Configuration(
+    access_token = 'YOUR_BEARER_TOKEN'
+)
+
+# Enter a context with an instance of the API client
+with crossly.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = funding_api.FundingApi(api_client)
+
+    # example, this endpoint has no required or optional parameters
+    try:
+        # What your Crossly Funding line could advance against your open wholesale invoices: per invoice its balance due, the advance at the rate (80%), what the line can cover now within its headroom (earliest due first), and why not (overdue, no line, line unavailable, over headroom). Eligibility only: an advance cannot be drawn against an invoice yet. X-Storefront-Id narrows to one store.
+        api_response = api_instance.get_funding_invoice_advance_eligibility()
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling FundingApi->get_funding_invoice_advance_eligibility: %s\n" % e)
+```
+
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+**GetFundingInvoiceAdvanceEligibilityResponse**
 
 ### Authorization
 
@@ -2204,11 +2433,13 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = funding_api.FundingApi(api_client)
+    limit = 3.14 # float |  (optional)
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
+    # and optional values
     try:
         # Your funding payments to Crossly, newest first: the use, what it paid for, cents, status (pending, paid, failed) and the draw it was stamped against.
-        api_response = api_instance.list_funding_receipts()
+        api_response = api_instance.list_funding_receipts(limit=limit)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling FundingApi->list_funding_receipts: %s\n" % e)
@@ -2216,7 +2447,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **limit** | **float**|  | [optional]
 
 ### Return type
 
@@ -2325,7 +2559,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **update_funding_autorepay**
-> UpdateFundingAutorepayResponse update_funding_autorepay()
+> UpdateFundingAutorepayResponse update_funding_autorepay(update_funding_autorepay_request)
 
 Set the share of each Crossly payout applied to what you owe: a whole percent from 10 to 100 (default 20). Never more than you owe is taken.
 
@@ -2337,6 +2571,7 @@ Set the share of each Crossly payout applied to what you owe: a whole percent fr
 import time
 import crossly
 from crossly.api import funding_api
+from crossly.model.funding.update_funding_autorepay_request import UpdateFundingAutorepayRequest
 from crossly.model.common.error import Error
 from crossly.model.funding.update_funding_autorepay_response import UpdateFundingAutorepayResponse
 from pprint import pprint
@@ -2360,11 +2595,14 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = funding_api.FundingApi(api_client)
+    update_funding_autorepay_request = UpdateFundingAutorepayRequest(
+        pct=3.14,
+    ) # UpdateFundingAutorepayRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Set the share of each Crossly payout applied to what you owe: a whole percent from 10 to 100 (default 20). Never more than you owe is taken.
-        api_response = api_instance.update_funding_autorepay()
+        api_response = api_instance.update_funding_autorepay(update_funding_autorepay_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling FundingApi->update_funding_autorepay: %s\n" % e)
@@ -2372,7 +2610,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **update_funding_autorepay_request** | **UpdateFundingAutorepayRequest**|  |
 
 ### Return type
 
@@ -2384,7 +2625,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -2403,7 +2644,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **update_funding_control**
-> UpdateFundingControlResponse update_funding_control()
+> UpdateFundingControlResponse update_funding_control(update_funding_control_request)
 
 Change your funding spend controls. Enforced at every spend: wholesale checkout, labels, ads, Crossly and Vault fees.
 
@@ -2415,6 +2656,7 @@ Change your funding spend controls. Enforced at every spend: wholesale checkout,
 import time
 import crossly
 from crossly.api import funding_api
+from crossly.model.funding.update_funding_control_request import UpdateFundingControlRequest
 from crossly.model.common.error import Error
 from crossly.model.funding.update_funding_control_response import UpdateFundingControlResponse
 from pprint import pprint
@@ -2438,11 +2680,24 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = funding_api.FundingApi(api_client)
+    update_funding_control_request = UpdateFundingControlRequest(
+        allowed_uses=[
+            UpdateFundingControlRequestAllowedUsesItem("ads"),
+        ],
+        allowed_counterparty_ids=[
+            "allowed_counterparty_ids_example",
+        ],
+        blocked_counterparty_ids=[
+            "blocked_counterparty_ids_example",
+        ],
+        approval_threshold_cents=3.14,
+        two_person_rule=True,
+    ) # UpdateFundingControlRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Change your funding spend controls. Enforced at every spend: wholesale checkout, labels, ads, Crossly and Vault fees.
-        api_response = api_instance.update_funding_control()
+        api_response = api_instance.update_funding_control(update_funding_control_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling FundingApi->update_funding_control: %s\n" % e)
@@ -2450,7 +2705,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **update_funding_control_request** | **UpdateFundingControlRequest**|  |
 
 ### Return type
 
@@ -2462,7 +2720,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -2481,7 +2739,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **update_funding_member**
-> UpdateFundingMemberResponse update_funding_member(member_user_id)
+> UpdateFundingMemberResponse update_funding_member(member_user_id, update_funding_member_request)
 
 Set a team member’s funding limit (per draw or per month).
 
@@ -2495,6 +2753,7 @@ import crossly
 from crossly.api import funding_api
 from crossly.model.common.error import Error
 from crossly.model.funding.update_funding_member_response import UpdateFundingMemberResponse
+from crossly.model.funding.update_funding_member_request import UpdateFundingMemberRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -2517,11 +2776,15 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = funding_api.FundingApi(api_client)
     member_user_id = "memberUserId_example" # str | 
+    update_funding_member_request = UpdateFundingMemberRequest(
+        limit_cents=3.14,
+        period="month",
+    ) # UpdateFundingMemberRequest | 
 
     # example passing only required values which don't have defaults set
     try:
         # Set a team member’s funding limit (per draw or per month).
-        api_response = api_instance.update_funding_member(member_user_id)
+        api_response = api_instance.update_funding_member(member_user_id, update_funding_member_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling FundingApi->update_funding_member: %s\n" % e)
@@ -2533,6 +2796,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **member_user_id** | **str**|  |
+ **update_funding_member_request** | **UpdateFundingMemberRequest**|  |
 
 ### Return type
 
@@ -2544,7 +2808,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 

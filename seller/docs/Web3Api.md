@@ -116,6 +116,7 @@ Method | HTTP request | Description
 [**list_web3_search**](Web3Api.md#list_web3_search) | **GET** /v1/web3/search | Find collections by contract address (every chain) or by name.
 [**list_web3_search_tokens**](Web3Api.md#list_web3_search_tokens) | **GET** /v1/web3/search/tokens | Find tokens by collection name and number: &#39;pudgy 42&#39;, &#39;Bored Ape #1234&#39;.
 [**list_web3_store_wallet_balances**](Web3Api.md#list_web3_store_wallet_balances) | **GET** /v1/web3/store-wallets/balances | The native-coin balance (SOL, ETH, POL, …) of each of the store&#39;s selling wallets, read on chain.
+[**list_web3_store_wallet_marketplaces**](Web3Api.md#list_web3_store_wallet_marketplaces) | **GET** /v1/web3/store-wallets/marketplaces | Each NFT marketplace&#39;s status for this store: Live only with a usable API key AND a verified store wallet of its network switched on for it. &#x60;keyMode&#x60; is &#x60;crossly&#x60; (Crossly&#39;s key, nothing to set up) or &#x60;own_key&#x60; (connect your own key).
 [**list_web3_store_wallets**](Web3Api.md#list_web3_store_wallets) | **GET** /v1/web3/store-wallets | List the store&#39;s selling wallets (X-Storefront-Id; default store when omitted).
 [**list_web3_wallets**](Web3Api.md#list_web3_wallets) | **GET** /v1/web3/wallets | List your verified, linked wallets (EVM and Solana).
 [**list_web3_watchlist**](Web3Api.md#list_web3_watchlist) | **GET** /v1/web3/watchlist | Your favourited NFTs, with the cheapest open Crossly listing and the last sale of each.
@@ -126,11 +127,12 @@ Method | HTTP request | Description
 [**update_web3_marketplace_key**](Web3Api.md#update_web3_marketplace_key) | **PUT** /v1/web3/marketplace-keys/{marketplace} | Save your own API key for a marketplace (checked against the marketplace first where it can be); stored encrypted.
 [**update_web3_store_wallet**](Web3Api.md#update_web3_store_wallet) | **PATCH** /v1/web3/store-wallets/{walletId} | Turn on or off whether syncing this store wallet adds new NFTs to the store’s inventory (X-Storefront-Id).
 [**update_web3_store_wallet_default**](Web3Api.md#update_web3_store_wallet_default) | **PUT** /v1/web3/store-wallets/{walletId}/default | Make a linked wallet the store&#39;s default selling wallet on its network (EVM or Solana).
+[**update_web3_store_wallet_marketplace**](Web3Api.md#update_web3_store_wallet_marketplace) | **PUT** /v1/web3/store-wallets/{walletId}/marketplaces/{marketplace} | Switch one NFT marketplace (opensea, rarible on EVM; magic_eden, tensor on Solana) on or off for a store wallet: &#x60;{ enabled }&#x60;.
 [**update_web3_wallet**](Web3Api.md#update_web3_wallet) | **PATCH** /v1/web3/wallets/{id} | Change a linked wallet: &#x60;autoImport&#x60; (a sync adds new NFTs to inventory; off, it only refreshes the ones there) and &#x60;label&#x60;.
 
 
 # **create_web3_alert**
-> IdResponse create_web3_alert()
+> IdResponse create_web3_alert(create_web3_alert_request)
 
 Set a price alert on a token, or on a whole collection without tokenId: you are notified when one is listed at or below `price` (the chain's native coin). Setting it again moves the price.
 
@@ -142,6 +144,7 @@ Set a price alert on a token, or on a whole collection without tokenId: you are 
 import time
 import crossly
 from crossly.api import web3_api
+from crossly.model.web3.create_web3_alert_request import CreateWeb3AlertRequest
 from crossly.model.common.id_response import IdResponse
 from crossly.model.common.error import Error
 from pprint import pprint
@@ -165,11 +168,17 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = web3_api.Web3Api(api_client)
+    create_web3_alert_request = CreateWeb3AlertRequest(
+        chain="ethereum",
+        contract="contract_example",
+        price="price_example",
+        token_id="token_id_example",
+    ) # CreateWeb3AlertRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Set a price alert on a token, or on a whole collection without tokenId: you are notified when one is listed at or below `price` (the chain's native coin). Setting it again moves the price.
-        api_response = api_instance.create_web3_alert()
+        api_response = api_instance.create_web3_alert(create_web3_alert_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling Web3Api->create_web3_alert: %s\n" % e)
@@ -177,7 +186,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_web3_alert_request** | **CreateWeb3AlertRequest**|  |
 
 ### Return type
 
@@ -189,7 +201,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -208,7 +220,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_web3_auction**
-> CreateWeb3AuctionResponse create_web3_auction()
+> CreateWeb3AuctionResponse create_web3_auction(create_web3_auction_request)
 
 Start an English auction on a token in your linked wallet: `reserve` is the opening bid in the chain's native coin, `hours` its length (1–720). Bids must rise 5%; a late bid extends the end by 10 minutes.
 
@@ -221,6 +233,7 @@ import time
 import crossly
 from crossly.api import web3_api
 from crossly.model.common.error import Error
+from crossly.model.web3.create_web3_auction_request import CreateWeb3AuctionRequest
 from crossly.model.web3.create_web3_auction_response import CreateWeb3AuctionResponse
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -243,11 +256,18 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = web3_api.Web3Api(api_client)
+    create_web3_auction_request = CreateWeb3AuctionRequest(
+        chain="ethereum",
+        contract="contract_example",
+        token_id="token_id_example",
+        reserve="reserve_example",
+        hours=None,
+    ) # CreateWeb3AuctionRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Start an English auction on a token in your linked wallet: `reserve` is the opening bid in the chain's native coin, `hours` its length (1–720). Bids must rise 5%; a late bid extends the end by 10 minutes.
-        api_response = api_instance.create_web3_auction()
+        api_response = api_instance.create_web3_auction(create_web3_auction_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling Web3Api->create_web3_auction: %s\n" % e)
@@ -255,7 +275,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_web3_auction_request** | **CreateWeb3AuctionRequest**|  |
 
 ### Return type
 
@@ -267,7 +290,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -368,7 +391,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_web3_creator_claim**
-> CreateWeb3CreatorClaimResponse create_web3_creator_claim()
+> CreateWeb3CreatorClaimResponse create_web3_creator_claim(create_web3_creator_claim_request)
 
 Claim an EVM collection as its creator: its owner() must be one of your verified wallets. Returns `{ chain, contract }`.
 
@@ -380,6 +403,7 @@ Claim an EVM collection as its creator: its owner() must be one of your verified
 import time
 import crossly
 from crossly.api import web3_api
+from crossly.model.web3.create_web3_creator_claim_request import CreateWeb3CreatorClaimRequest
 from crossly.model.common.error import Error
 from crossly.model.web3.create_web3_creator_claim_response import CreateWeb3CreatorClaimResponse
 from pprint import pprint
@@ -403,11 +427,15 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = web3_api.Web3Api(api_client)
+    create_web3_creator_claim_request = CreateWeb3CreatorClaimRequest(
+        chain="ethereum",
+        contract="contract_example",
+    ) # CreateWeb3CreatorClaimRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Claim an EVM collection as its creator: its owner() must be one of your verified wallets. Returns `{ chain, contract }`.
-        api_response = api_instance.create_web3_creator_claim()
+        api_response = api_instance.create_web3_creator_claim(create_web3_creator_claim_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling Web3Api->create_web3_creator_claim: %s\n" % e)
@@ -415,7 +443,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_web3_creator_claim_request** | **CreateWeb3CreatorClaimRequest**|  |
 
 ### Return type
 
@@ -427,7 +458,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -446,7 +477,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_web3_crosslist**
-> CreateWeb3CrosslistResponse create_web3_crosslist()
+> CreateWeb3CrosslistResponse create_web3_crosslist(create_web3_crosslist_request)
 
 Submit signed Seaport listings for several marketplaces at once (crossly, opensea); results per marketplace.
 
@@ -458,6 +489,7 @@ Submit signed Seaport listings for several marketplaces at once (crossly, opense
 import time
 import crossly
 from crossly.api import web3_api
+from crossly.model.web3.create_web3_crosslist_request import CreateWeb3CrosslistRequest
 from crossly.model.web3.create_web3_crosslist_response import CreateWeb3CrosslistResponse
 from crossly.model.common.error import Error
 from pprint import pprint
@@ -481,11 +513,41 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = web3_api.Web3Api(api_client)
+    create_web3_crosslist_request = CreateWeb3CrosslistRequest(
+        chain="ethereum",
+        orders=[
+            CreateWeb3CrosslistRequestOrders(
+                marketplace="crossly",
+                components=CreateWeb3CrosslistRequestOrdersComponents(
+                    offerer="offerer_example",
+                    zone="zone_example",
+                    offer=[
+                        {
+                            "key": None,
+                        },
+                    ],
+                    consideration=[
+                        {
+                            "key": None,
+                        },
+                    ],
+                    order_type=None,
+                    start_time="start_time_example",
+                    end_time="end_time_example",
+                    zone_hash="zone_hash_example",
+                    salt="salt_example",
+                    conduit_key="conduit_key_example",
+                    counter="counter_example",
+                ),
+                signature="signature_example",
+            ),
+        ],
+    ) # CreateWeb3CrosslistRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Submit signed Seaport listings for several marketplaces at once (crossly, opensea); results per marketplace.
-        api_response = api_instance.create_web3_crosslist()
+        api_response = api_instance.create_web3_crosslist(create_web3_crosslist_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling Web3Api->create_web3_crosslist: %s\n" % e)
@@ -493,7 +555,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_web3_crosslist_request** | **CreateWeb3CrosslistRequest**|  |
 
 ### Return type
 
@@ -505,7 +570,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -606,7 +671,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_web3_favorite**
-> CreateWeb3FavoriteResponse create_web3_favorite()
+> CreateWeb3FavoriteResponse create_web3_favorite(create_web3_favorite_request)
 
 Favourite an NFT, or unfavourite it if it already is. Returns `{ favorited }`.
 
@@ -620,6 +685,7 @@ import crossly
 from crossly.api import web3_api
 from crossly.model.web3.create_web3_favorite_response import CreateWeb3FavoriteResponse
 from crossly.model.common.error import Error
+from crossly.model.web3.create_web3_favorite_request import CreateWeb3FavoriteRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -641,11 +707,16 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = web3_api.Web3Api(api_client)
+    create_web3_favorite_request = CreateWeb3FavoriteRequest(
+        chain="ethereum",
+        contract="contract_example",
+        token_id="token_id_example",
+    ) # CreateWeb3FavoriteRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Favourite an NFT, or unfavourite it if it already is. Returns `{ favorited }`.
-        api_response = api_instance.create_web3_favorite()
+        api_response = api_instance.create_web3_favorite(create_web3_favorite_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling Web3Api->create_web3_favorite: %s\n" % e)
@@ -653,7 +724,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_web3_favorite_request** | **CreateWeb3FavoriteRequest**|  |
 
 ### Return type
 
@@ -665,7 +739,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -684,7 +758,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_web3_launch**
-> ListWeb3LaunchesItem create_web3_launch()
+> ListWeb3LaunchesItem create_web3_launch(create_web3_launch_request)
 
 Draft a launchpad collection: name, symbol, supply, mint price (wei of the chain’s native currency), schedule, optional holder phase and royalty. Crossly takes 5% of each mint inside the contract.
 
@@ -696,6 +770,7 @@ Draft a launchpad collection: name, symbol, supply, mint price (wei of the chain
 import time
 import crossly
 from crossly.api import web3_api
+from crossly.model.web3.create_web3_launch_request import CreateWeb3LaunchRequest
 from crossly.model.web3.list_web3_launches_item import ListWeb3LaunchesItem
 from crossly.model.common.error import Error
 from pprint import pprint
@@ -719,11 +794,43 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = web3_api.Web3Api(api_client)
+    create_web3_launch_request = CreateWeb3LaunchRequest(
+        chain="ethereum",
+        name="name_example",
+        symbol="symbol_example",
+        max_supply=3.14,
+        price_wei="price_wei_example",
+        public_start="public_start_example",
+        owner_address="owner_address_example",
+        description="description_example",
+        image_url="image_url_example",
+        holder_start="holder_start_example",
+        end_time="end_time_example",
+        holder_gate="holder_gate_example",
+        max_per_wallet=3.14,
+        royalty_bps=3.14,
+        card_set_id="card_set_id_example",
+        creation_refs=[
+            "creation_refs_example",
+        ],
+        holder_perks=[
+            CreateWeb3LaunchRequestHolderPerksItem(
+                type="type_example",
+                percent=3.14,
+                note="note_example",
+                hours=3.14,
+                creation_ref="creation_ref_example",
+                name="name_example",
+                tier_id="tier_id_example",
+                tier_name="tier_name_example",
+            ),
+        ],
+    ) # CreateWeb3LaunchRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Draft a launchpad collection: name, symbol, supply, mint price (wei of the chain’s native currency), schedule, optional holder phase and royalty. Crossly takes 5% of each mint inside the contract.
-        api_response = api_instance.create_web3_launch()
+        api_response = api_instance.create_web3_launch(create_web3_launch_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling Web3Api->create_web3_launch: %s\n" % e)
@@ -731,7 +838,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_web3_launch_request** | **CreateWeb3LaunchRequest**|  |
 
 ### Return type
 
@@ -743,7 +853,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -1172,7 +1282,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_web3_order**
-> CreateWeb3OrderResponse create_web3_order()
+> CreateWeb3OrderResponse create_web3_order(create_web3_order_request)
 
 Place a signed Seaport 1.6 order (listing, offer or collection offer) in the Crossly book.
 
@@ -1185,6 +1295,7 @@ import time
 import crossly
 from crossly.api import web3_api
 from crossly.model.common.error import Error
+from crossly.model.web3.create_web3_order_request import CreateWeb3OrderRequest
 from crossly.model.web3.create_web3_order_response import CreateWeb3OrderResponse
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -1207,11 +1318,53 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = web3_api.Web3Api(api_client)
+    create_web3_order_request = CreateWeb3OrderRequest(
+        chain="ethereum",
+        signature="signature_example",
+        components=CreateWeb3OrderRequestComponents(
+            offerer="offerer_example",
+            zone="zone_example",
+            offer=[
+                CreateWeb3OrderRequestComponentsOffer(
+                    item_type=None,
+                    token="token_example",
+                    identifier_or_criteria="identifier_or_criteria_example",
+                    start_amount="start_amount_example",
+                    end_amount="end_amount_example",
+                ),
+            ],
+            consideration=[
+                CreateWeb3OrderRequestComponentsConsideration(
+                    item_type=None,
+                    token="token_example",
+                    identifier_or_criteria="identifier_or_criteria_example",
+                    start_amount="start_amount_example",
+                    end_amount="end_amount_example",
+                    recipient="recipient_example",
+                ),
+            ],
+            order_type=None,
+            start_time="start_time_example",
+            end_time="end_time_example",
+            zone_hash="zone_hash_example",
+            salt="salt_example",
+            conduit_key="conduit_key_example",
+            counter="counter_example",
+        ),
+        criteria=CreateWeb3OrderRequestCriteria(
+            trait_type="trait_type_example",
+            value="value_example",
+            token_ids=[
+                "token_ids_example",
+            ],
+        ),
+        reserved_for="reserved_for_example",
+    ) # CreateWeb3OrderRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Place a signed Seaport 1.6 order (listing, offer or collection offer) in the Crossly book.
-        api_response = api_instance.create_web3_order()
+        api_response = api_instance.create_web3_order(create_web3_order_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling Web3Api->create_web3_order: %s\n" % e)
@@ -1219,7 +1372,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_web3_order_request** | **CreateWeb3OrderRequest**|  |
 
 ### Return type
 
@@ -1231,7 +1387,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -1334,7 +1490,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_web3_order_fulfillment_batch**
-> CreateWeb3OrderFulfillmentBatchResponse create_web3_order_fulfillment_batch()
+> CreateWeb3OrderFulfillmentBatchResponse create_web3_order_fulfillment_batch(create_web3_order_fulfillment_batch_request)
 
 Fulfilments for sweeping several listings in one Seaport transaction; unfillable ones are skipped with a reason.
 
@@ -1346,6 +1502,7 @@ Fulfilments for sweeping several listings in one Seaport transaction; unfillable
 import time
 import crossly
 from crossly.api import web3_api
+from crossly.model.web3.create_web3_order_fulfillment_batch_request import CreateWeb3OrderFulfillmentBatchRequest
 from crossly.model.common.error import Error
 from crossly.model.web3.create_web3_order_fulfillment_batch_response import CreateWeb3OrderFulfillmentBatchResponse
 from pprint import pprint
@@ -1369,11 +1526,17 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = web3_api.Web3Api(api_client)
+    create_web3_order_fulfillment_batch_request = CreateWeb3OrderFulfillmentBatchRequest(
+        chain="ethereum",
+        order_hashes=[
+            "order_hashes_example",
+        ],
+    ) # CreateWeb3OrderFulfillmentBatchRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Fulfilments for sweeping several listings in one Seaport transaction; unfillable ones are skipped with a reason.
-        api_response = api_instance.create_web3_order_fulfillment_batch()
+        api_response = api_instance.create_web3_order_fulfillment_batch(create_web3_order_fulfillment_batch_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling Web3Api->create_web3_order_fulfillment_batch: %s\n" % e)
@@ -1381,7 +1544,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_web3_order_fulfillment_batch_request** | **CreateWeb3OrderFulfillmentBatchRequest**|  |
 
 ### Return type
 
@@ -1393,7 +1559,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -1412,7 +1578,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_web3_phygital**
-> CreateWeb3PhygitalResponse create_web3_phygital()
+> CreateWeb3PhygitalResponse create_web3_phygital(create_web3_phygital_request)
 
 Make an NFT you hold redeemable for one of your physical inventory items.
 
@@ -1425,6 +1591,7 @@ import time
 import crossly
 from crossly.api import web3_api
 from crossly.model.common.error import Error
+from crossly.model.web3.create_web3_phygital_request import CreateWeb3PhygitalRequest
 from crossly.model.web3.create_web3_phygital_response import CreateWeb3PhygitalResponse
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -1447,11 +1614,19 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = web3_api.Web3Api(api_client)
+    create_web3_phygital_request = CreateWeb3PhygitalRequest(
+        chain="ethereum",
+        contract="contract_example",
+        token_id="token_id_example",
+        inventory_item_id="inventory_item_id_example",
+        title="title_example",
+        description="description_example",
+    ) # CreateWeb3PhygitalRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Make an NFT you hold redeemable for one of your physical inventory items.
-        api_response = api_instance.create_web3_phygital()
+        api_response = api_instance.create_web3_phygital(create_web3_phygital_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling Web3Api->create_web3_phygital: %s\n" % e)
@@ -1459,7 +1634,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_web3_phygital_request** | **CreateWeb3PhygitalRequest**|  |
 
 ### Return type
 
@@ -1471,7 +1649,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -1490,7 +1668,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_web3_phygital_redeem**
-> CreateWeb3PhygitalRedeemResponse create_web3_phygital_redeem(id)
+> CreateWeb3PhygitalRedeemResponse create_web3_phygital_redeem(id, create_web3_phygital_redeem_request)
 
 Redeem a phygital you hold (checked on-chain) for its physical item, with a shipping address. Once per phygital.
 
@@ -1503,6 +1681,7 @@ import time
 import crossly
 from crossly.api import web3_api
 from crossly.model.web3.create_web3_phygital_redeem_response import CreateWeb3PhygitalRedeemResponse
+from crossly.model.web3.create_web3_phygital_redeem_request import CreateWeb3PhygitalRedeemRequest
 from crossly.model.common.error import Error
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -1526,11 +1705,23 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = web3_api.Web3Api(api_client)
     id = "id_example" # str | 
+    create_web3_phygital_redeem_request = CreateWeb3PhygitalRedeemRequest(
+        ship_to=CreateWeb3PhygitalRedeemRequestShipTo(
+            name="name_example",
+            line1="line1_example",
+            city="city_example",
+            postal_code="postal_code_example",
+            country="country_example",
+            line2="line2_example",
+            region="region_example",
+            phone="phone_example",
+        ),
+    ) # CreateWeb3PhygitalRedeemRequest | 
 
     # example passing only required values which don't have defaults set
     try:
         # Redeem a phygital you hold (checked on-chain) for its physical item, with a shipping address. Once per phygital.
-        api_response = api_instance.create_web3_phygital_redeem(id)
+        api_response = api_instance.create_web3_phygital_redeem(id, create_web3_phygital_redeem_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling Web3Api->create_web3_phygital_redeem: %s\n" % e)
@@ -1542,6 +1733,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **create_web3_phygital_redeem_request** | **CreateWeb3PhygitalRedeemRequest**|  |
 
 ### Return type
 
@@ -1553,7 +1745,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -1572,7 +1764,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_web3_phygital_redemption_ship**
-> OkResponse create_web3_phygital_redemption_ship(id)
+> OkResponse create_web3_phygital_redemption_ship(id, create_web3_phygital_redemption_ship_request)
 
 Mark a redemption shipped with its carrier and tracking number; the redeemer is notified.
 
@@ -1586,6 +1778,7 @@ import crossly
 from crossly.api import web3_api
 from crossly.model.common.ok_response import OkResponse
 from crossly.model.common.error import Error
+from crossly.model.web3.create_web3_phygital_redemption_ship_request import CreateWeb3PhygitalRedemptionShipRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -1608,11 +1801,15 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = web3_api.Web3Api(api_client)
     id = "id_example" # str | 
+    create_web3_phygital_redemption_ship_request = CreateWeb3PhygitalRedemptionShipRequest(
+        carrier="carrier_example",
+        tracking_number="tracking_number_example",
+    ) # CreateWeb3PhygitalRedemptionShipRequest | 
 
     # example passing only required values which don't have defaults set
     try:
         # Mark a redemption shipped with its carrier and tracking number; the redeemer is notified.
-        api_response = api_instance.create_web3_phygital_redemption_ship(id)
+        api_response = api_instance.create_web3_phygital_redemption_ship(id, create_web3_phygital_redemption_ship_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling Web3Api->create_web3_phygital_redemption_ship: %s\n" % e)
@@ -1624,6 +1821,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **create_web3_phygital_redemption_ship_request** | **CreateWeb3PhygitalRedemptionShipRequest**|  |
 
 ### Return type
 
@@ -1635,7 +1833,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -1654,7 +1852,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_web3_rarible_draft**
-> CreateWeb3RaribleDraftResponse create_web3_rarible_draft()
+> CreateWeb3RaribleDraftResponse create_web3_rarible_draft(create_web3_rarible_draft_request)
 
 Draft a Rarible V2 listing for an NFT in your linked wallet: the EIP-712 order to sign and whether Rarible's transfer proxy is approved.
 
@@ -1666,6 +1864,7 @@ Draft a Rarible V2 listing for an NFT in your linked wallet: the EIP-712 order t
 import time
 import crossly
 from crossly.api import web3_api
+from crossly.model.web3.create_web3_rarible_draft_request import CreateWeb3RaribleDraftRequest
 from crossly.model.common.error import Error
 from crossly.model.web3.create_web3_rarible_draft_response import CreateWeb3RaribleDraftResponse
 from pprint import pprint
@@ -1689,11 +1888,20 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = web3_api.Web3Api(api_client)
+    create_web3_rarible_draft_request = CreateWeb3RaribleDraftRequest(
+        chain="ethereum",
+        maker="maker_example",
+        contract="contract_example",
+        token_id="token_id_example",
+        standard="erc721",
+        price_wei="price_wei_example",
+        days=None,
+    ) # CreateWeb3RaribleDraftRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Draft a Rarible V2 listing for an NFT in your linked wallet: the EIP-712 order to sign and whether Rarible's transfer proxy is approved.
-        api_response = api_instance.create_web3_rarible_draft()
+        api_response = api_instance.create_web3_rarible_draft(create_web3_rarible_draft_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling Web3Api->create_web3_rarible_draft: %s\n" % e)
@@ -1701,7 +1909,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_web3_rarible_draft_request** | **CreateWeb3RaribleDraftRequest**|  |
 
 ### Return type
 
@@ -1713,7 +1924,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -1732,7 +1943,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_web3_rarible_listing**
-> OrderHashResponse create_web3_rarible_listing()
+> OrderHashResponse create_web3_rarible_listing(create_web3_rarible_listing_request)
 
 Submit a signed Rarible V2 listing: the signature is verified, then the order is posted to Rarible and recorded.
 
@@ -1745,6 +1956,7 @@ import time
 import crossly
 from crossly.api import web3_api
 from crossly.model.common.error import Error
+from crossly.model.web3.create_web3_rarible_listing_request import CreateWeb3RaribleListingRequest
 from crossly.model.common.order_hash_response import OrderHashResponse
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -1767,11 +1979,23 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = web3_api.Web3Api(api_client)
+    create_web3_rarible_listing_request = CreateWeb3RaribleListingRequest(
+        token_id="token_id_example",
+        standard="erc721",
+        chain="ethereum",
+        contract="contract_example",
+        maker="maker_example",
+        price_wei="price_wei_example",
+        salt="salt_example",
+        start=None,
+        end=None,
+        signature="signature_example",
+    ) # CreateWeb3RaribleListingRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Submit a signed Rarible V2 listing: the signature is verified, then the order is posted to Rarible and recorded.
-        api_response = api_instance.create_web3_rarible_listing()
+        api_response = api_instance.create_web3_rarible_listing(create_web3_rarible_listing_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling Web3Api->create_web3_rarible_listing: %s\n" % e)
@@ -1779,7 +2003,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_web3_rarible_listing_request** | **CreateWeb3RaribleListingRequest**|  |
 
 ### Return type
 
@@ -1791,7 +2018,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -1810,7 +2037,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_web3_solana_list_tx**
-> CreateWeb3SolanaListTxResponse create_web3_solana_list_tx(marketplace)
+> CreateWeb3SolanaListTxResponse create_web3_solana_list_tx(marketplace, create_web3_solana_list_tx_request)
 
 Build an unsigned listing transaction on the Crossly book, Tensor or Magic Eden for a Solana NFT in your linked wallet.
 
@@ -1823,6 +2050,7 @@ import time
 import crossly
 from crossly.api import web3_api
 from crossly.model.web3.create_web3_solana_list_tx_response import CreateWeb3SolanaListTxResponse
+from crossly.model.web3.create_web3_solana_list_tx_request import CreateWeb3SolanaListTxRequest
 from crossly.model.common.error import Error
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -1846,11 +2074,18 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = web3_api.Web3Api(api_client)
     marketplace = "crossly" # str | 
+    create_web3_solana_list_tx_request = CreateWeb3SolanaListTxRequest(
+        mint="mint_example",
+        owner="owner_example",
+        price_sol="price_sol_example",
+        blockhash="blockhash_example",
+        expire_in_days=None,
+    ) # CreateWeb3SolanaListTxRequest | 
 
     # example passing only required values which don't have defaults set
     try:
         # Build an unsigned listing transaction on the Crossly book, Tensor or Magic Eden for a Solana NFT in your linked wallet.
-        api_response = api_instance.create_web3_solana_list_tx(marketplace)
+        api_response = api_instance.create_web3_solana_list_tx(marketplace, create_web3_solana_list_tx_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling Web3Api->create_web3_solana_list_tx: %s\n" % e)
@@ -1862,6 +2097,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **marketplace** | **str**|  |
+ **create_web3_solana_list_tx_request** | **CreateWeb3SolanaListTxRequest**|  |
 
 ### Return type
 
@@ -1873,7 +2109,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -1892,7 +2128,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_web3_solana_listing**
-> OrderHashResponse create_web3_solana_listing(marketplace)
+> OrderHashResponse create_web3_solana_listing(marketplace, create_web3_solana_listing_request)
 
 Record a Crossly-book, Tensor or Magic Eden listing your wallet sent (read back from the chain first).
 
@@ -1905,6 +2141,7 @@ import time
 import crossly
 from crossly.api import web3_api
 from crossly.model.common.error import Error
+from crossly.model.web3.create_web3_solana_listing_request import CreateWeb3SolanaListingRequest
 from crossly.model.common.order_hash_response import OrderHashResponse
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -1928,11 +2165,18 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = web3_api.Web3Api(api_client)
     marketplace = "crossly" # str | 
+    create_web3_solana_listing_request = CreateWeb3SolanaListingRequest(
+        owner="owner_example",
+        mint="mint_example",
+        price_sol="price_sol_example",
+        signature="signature_example",
+        expire_in_days=None,
+    ) # CreateWeb3SolanaListingRequest | 
 
     # example passing only required values which don't have defaults set
     try:
         # Record a Crossly-book, Tensor or Magic Eden listing your wallet sent (read back from the chain first).
-        api_response = api_instance.create_web3_solana_listing(marketplace)
+        api_response = api_instance.create_web3_solana_listing(marketplace, create_web3_solana_listing_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling Web3Api->create_web3_solana_listing: %s\n" % e)
@@ -1944,6 +2188,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **marketplace** | **str**|  |
+ **create_web3_solana_listing_request** | **CreateWeb3SolanaListingRequest**|  |
 
 ### Return type
 
@@ -1955,7 +2200,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -1974,7 +2219,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_web3_solana_offer**
-> OrderHashResponse create_web3_solana_offer()
+> OrderHashResponse create_web3_solana_offer(create_web3_solana_offer_request)
 
 Record a sent bid; it is recorded only once its trade state exists on chain.
 
@@ -1987,6 +2232,7 @@ import time
 import crossly
 from crossly.api import web3_api
 from crossly.model.common.error import Error
+from crossly.model.web3.create_web3_solana_offer_request import CreateWeb3SolanaOfferRequest
 from crossly.model.common.order_hash_response import OrderHashResponse
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -2009,11 +2255,17 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = web3_api.Web3Api(api_client)
+    create_web3_solana_offer_request = CreateWeb3SolanaOfferRequest(
+        mint="mint_example",
+        buyer="buyer_example",
+        price_sol="price_sol_example",
+        signature="signature_example",
+    ) # CreateWeb3SolanaOfferRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Record a sent bid; it is recorded only once its trade state exists on chain.
-        api_response = api_instance.create_web3_solana_offer()
+        api_response = api_instance.create_web3_solana_offer(create_web3_solana_offer_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling Web3Api->create_web3_solana_offer: %s\n" % e)
@@ -2021,7 +2273,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_web3_solana_offer_request** | **CreateWeb3SolanaOfferRequest**|  |
 
 ### Return type
 
@@ -2033,7 +2288,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -2052,7 +2307,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_web3_solana_offer_accept_tx**
-> CreateWeb3SolanaListTxResponse create_web3_solana_offer_accept_tx(hash)
+> CreateWeb3SolanaListTxResponse create_web3_solana_offer_accept_tx(hash, create_web3_solana_offer_accept_tx_request)
 
 Build the sale into a bid from your linked wallet that holds the NFT (sell + execute_sale, one transaction).
 
@@ -2066,6 +2321,7 @@ import crossly
 from crossly.api import web3_api
 from crossly.model.web3.create_web3_solana_list_tx_response import CreateWeb3SolanaListTxResponse
 from crossly.model.common.error import Error
+from crossly.model.web3.create_web3_solana_offer_accept_tx_request import CreateWeb3SolanaOfferAcceptTxRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -2088,11 +2344,15 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = web3_api.Web3Api(api_client)
     hash = "hash_example" # str | 
+    create_web3_solana_offer_accept_tx_request = CreateWeb3SolanaOfferAcceptTxRequest(
+        seller="seller_example",
+        blockhash="blockhash_example",
+    ) # CreateWeb3SolanaOfferAcceptTxRequest | 
 
     # example passing only required values which don't have defaults set
     try:
         # Build the sale into a bid from your linked wallet that holds the NFT (sell + execute_sale, one transaction).
-        api_response = api_instance.create_web3_solana_offer_accept_tx(hash)
+        api_response = api_instance.create_web3_solana_offer_accept_tx(hash, create_web3_solana_offer_accept_tx_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling Web3Api->create_web3_solana_offer_accept_tx: %s\n" % e)
@@ -2104,6 +2364,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **hash** | **str**|  |
+ **create_web3_solana_offer_accept_tx_request** | **CreateWeb3SolanaOfferAcceptTxRequest**|  |
 
 ### Return type
 
@@ -2115,7 +2376,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -2134,7 +2395,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_web3_solana_offer_cancel_tx**
-> CreateWeb3SolanaListTxResponse create_web3_solana_offer_cancel_tx(hash)
+> CreateWeb3SolanaListTxResponse create_web3_solana_offer_cancel_tx(hash, create_web3_solana_offer_cancel_tx_request)
 
 Build the cancel of your bid: the SOL your other bids do not need comes back.
 
@@ -2148,6 +2409,7 @@ import crossly
 from crossly.api import web3_api
 from crossly.model.web3.create_web3_solana_list_tx_response import CreateWeb3SolanaListTxResponse
 from crossly.model.common.error import Error
+from crossly.model.web3.create_web3_solana_offer_cancel_tx_request import CreateWeb3SolanaOfferCancelTxRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -2170,11 +2432,14 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = web3_api.Web3Api(api_client)
     hash = "hash_example" # str | 
+    create_web3_solana_offer_cancel_tx_request = CreateWeb3SolanaOfferCancelTxRequest(
+        blockhash="blockhash_example",
+    ) # CreateWeb3SolanaOfferCancelTxRequest | 
 
     # example passing only required values which don't have defaults set
     try:
         # Build the cancel of your bid: the SOL your other bids do not need comes back.
-        api_response = api_instance.create_web3_solana_offer_cancel_tx(hash)
+        api_response = api_instance.create_web3_solana_offer_cancel_tx(hash, create_web3_solana_offer_cancel_tx_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling Web3Api->create_web3_solana_offer_cancel_tx: %s\n" % e)
@@ -2186,6 +2451,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **hash** | **str**|  |
+ **create_web3_solana_offer_cancel_tx_request** | **CreateWeb3SolanaOfferCancelTxRequest**|  |
 
 ### Return type
 
@@ -2197,7 +2463,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -2216,7 +2482,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_web3_solana_offer_confirm**
-> CreateWeb3SolanaOfferConfirmResponse create_web3_solana_offer_confirm(hash)
+> CreateWeb3SolanaOfferConfirmResponse create_web3_solana_offer_confirm(hash, create_web3_solana_offer_confirm_request)
 
 Apply a sent accept or cancel once the chain shows the bid closed.
 
@@ -2229,6 +2495,7 @@ import time
 import crossly
 from crossly.api import web3_api
 from crossly.model.web3.create_web3_solana_offer_confirm_response import CreateWeb3SolanaOfferConfirmResponse
+from crossly.model.web3.create_web3_solana_offer_confirm_request import CreateWeb3SolanaOfferConfirmRequest
 from crossly.model.common.error import Error
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -2252,11 +2519,16 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = web3_api.Web3Api(api_client)
     hash = "hash_example" # str | 
+    create_web3_solana_offer_confirm_request = CreateWeb3SolanaOfferConfirmRequest(
+        signature="signature_example",
+        action="accept",
+        seller="seller_example",
+    ) # CreateWeb3SolanaOfferConfirmRequest | 
 
     # example passing only required values which don't have defaults set
     try:
         # Apply a sent accept or cancel once the chain shows the bid closed.
-        api_response = api_instance.create_web3_solana_offer_confirm(hash)
+        api_response = api_instance.create_web3_solana_offer_confirm(hash, create_web3_solana_offer_confirm_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling Web3Api->create_web3_solana_offer_confirm: %s\n" % e)
@@ -2268,6 +2540,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **hash** | **str**|  |
+ **create_web3_solana_offer_confirm_request** | **CreateWeb3SolanaOfferConfirmRequest**|  |
 
 ### Return type
 
@@ -2279,7 +2552,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -2298,7 +2571,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_web3_solana_offer_tx**
-> CreateWeb3SolanaOfferTxResponse create_web3_solana_offer_tx()
+> CreateWeb3SolanaOfferTxResponse create_web3_solana_offer_tx(create_web3_solana_offer_tx_request)
 
 Build a bid on a Solana NFT on Crossly's book for your linked wallet to sign; the SOL goes into your Auction House escrow.
 
@@ -2310,6 +2583,7 @@ Build a bid on a Solana NFT on Crossly's book for your linked wallet to sign; th
 import time
 import crossly
 from crossly.api import web3_api
+from crossly.model.web3.create_web3_solana_offer_tx_request import CreateWeb3SolanaOfferTxRequest
 from crossly.model.common.error import Error
 from crossly.model.web3.create_web3_solana_offer_tx_response import CreateWeb3SolanaOfferTxResponse
 from pprint import pprint
@@ -2333,11 +2607,17 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = web3_api.Web3Api(api_client)
+    create_web3_solana_offer_tx_request = CreateWeb3SolanaOfferTxRequest(
+        mint="mint_example",
+        buyer="buyer_example",
+        price_sol="price_sol_example",
+        blockhash="blockhash_example",
+    ) # CreateWeb3SolanaOfferTxRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Build a bid on a Solana NFT on Crossly's book for your linked wallet to sign; the SOL goes into your Auction House escrow.
-        api_response = api_instance.create_web3_solana_offer_tx()
+        api_response = api_instance.create_web3_solana_offer_tx(create_web3_solana_offer_tx_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling Web3Api->create_web3_solana_offer_tx: %s\n" % e)
@@ -2345,7 +2625,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_web3_solana_offer_tx_request** | **CreateWeb3SolanaOfferTxRequest**|  |
 
 ### Return type
 
@@ -2357,7 +2640,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -2376,7 +2659,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_web3_solana_order_buy_tx**
-> CreateWeb3SolanaOrderBuyTxResponse create_web3_solana_order_buy_tx(hash)
+> CreateWeb3SolanaOrderBuyTxResponse create_web3_solana_order_buy_tx(hash, create_web3_solana_order_buy_tx_request)
 
 Build the unsigned transaction that buys a Solana listing (price capped at the listed price).
 
@@ -2388,6 +2671,7 @@ Build the unsigned transaction that buys a Solana listing (price capped at the l
 import time
 import crossly
 from crossly.api import web3_api
+from crossly.model.web3.create_web3_solana_order_buy_tx_request import CreateWeb3SolanaOrderBuyTxRequest
 from crossly.model.common.error import Error
 from crossly.model.web3.create_web3_solana_order_buy_tx_response import CreateWeb3SolanaOrderBuyTxResponse
 from pprint import pprint
@@ -2412,11 +2696,15 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = web3_api.Web3Api(api_client)
     hash = "hash_example" # str | 
+    create_web3_solana_order_buy_tx_request = CreateWeb3SolanaOrderBuyTxRequest(
+        buyer="buyer_example",
+        blockhash="blockhash_example",
+    ) # CreateWeb3SolanaOrderBuyTxRequest | 
 
     # example passing only required values which don't have defaults set
     try:
         # Build the unsigned transaction that buys a Solana listing (price capped at the listed price).
-        api_response = api_instance.create_web3_solana_order_buy_tx(hash)
+        api_response = api_instance.create_web3_solana_order_buy_tx(hash, create_web3_solana_order_buy_tx_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling Web3Api->create_web3_solana_order_buy_tx: %s\n" % e)
@@ -2428,6 +2716,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **hash** | **str**|  |
+ **create_web3_solana_order_buy_tx_request** | **CreateWeb3SolanaOrderBuyTxRequest**|  |
 
 ### Return type
 
@@ -2439,7 +2728,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -2458,7 +2747,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_web3_solana_order_confirm**
-> CreateWeb3SolanaOfferConfirmResponse create_web3_solana_order_confirm(hash)
+> CreateWeb3SolanaOfferConfirmResponse create_web3_solana_order_confirm(hash, create_web3_solana_order_confirm_request)
 
 Apply a sent Solana buy or delist to the book (the transaction is read back from the chain).
 
@@ -2471,6 +2760,7 @@ import time
 import crossly
 from crossly.api import web3_api
 from crossly.model.web3.create_web3_solana_offer_confirm_response import CreateWeb3SolanaOfferConfirmResponse
+from crossly.model.web3.create_web3_solana_order_confirm_request import CreateWeb3SolanaOrderConfirmRequest
 from crossly.model.common.error import Error
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -2494,11 +2784,16 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = web3_api.Web3Api(api_client)
     hash = "hash_example" # str | 
+    create_web3_solana_order_confirm_request = CreateWeb3SolanaOrderConfirmRequest(
+        signature="signature_example",
+        action="delist",
+        buyer="buyer_example",
+    ) # CreateWeb3SolanaOrderConfirmRequest | 
 
     # example passing only required values which don't have defaults set
     try:
         # Apply a sent Solana buy or delist to the book (the transaction is read back from the chain).
-        api_response = api_instance.create_web3_solana_order_confirm(hash)
+        api_response = api_instance.create_web3_solana_order_confirm(hash, create_web3_solana_order_confirm_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling Web3Api->create_web3_solana_order_confirm: %s\n" % e)
@@ -2510,6 +2805,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **hash** | **str**|  |
+ **create_web3_solana_order_confirm_request** | **CreateWeb3SolanaOrderConfirmRequest**|  |
 
 ### Return type
 
@@ -2521,7 +2817,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -2540,7 +2836,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_web3_solana_order_delist_tx**
-> CreateWeb3SolanaListTxResponse create_web3_solana_order_delist_tx(hash)
+> CreateWeb3SolanaListTxResponse create_web3_solana_order_delist_tx(hash, create_web3_solana_offer_cancel_tx_request)
 
 Build the unsigned transaction that takes your Solana listing down.
 
@@ -2554,6 +2850,7 @@ import crossly
 from crossly.api import web3_api
 from crossly.model.web3.create_web3_solana_list_tx_response import CreateWeb3SolanaListTxResponse
 from crossly.model.common.error import Error
+from crossly.model.web3.create_web3_solana_offer_cancel_tx_request import CreateWeb3SolanaOfferCancelTxRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -2576,11 +2873,14 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = web3_api.Web3Api(api_client)
     hash = "hash_example" # str | 
+    create_web3_solana_offer_cancel_tx_request = CreateWeb3SolanaOfferCancelTxRequest(
+        blockhash="blockhash_example",
+    ) # CreateWeb3SolanaOfferCancelTxRequest | 
 
     # example passing only required values which don't have defaults set
     try:
         # Build the unsigned transaction that takes your Solana listing down.
-        api_response = api_instance.create_web3_solana_order_delist_tx(hash)
+        api_response = api_instance.create_web3_solana_order_delist_tx(hash, create_web3_solana_offer_cancel_tx_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling Web3Api->create_web3_solana_order_delist_tx: %s\n" % e)
@@ -2592,6 +2892,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **hash** | **str**|  |
+ **create_web3_solana_offer_cancel_tx_request** | **CreateWeb3SolanaOfferCancelTxRequest**|  |
 
 ### Return type
 
@@ -2603,7 +2904,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -3090,7 +3391,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_web3_store_wallet**
-> CreateWeb3StoreWalletResponse create_web3_store_wallet()
+> CreateWeb3StoreWalletResponse create_web3_store_wallet(create_web3_store_wallet_request)
 
 Link one of your verified wallets to the store so it sells NFTs from it and is paid into it.
 
@@ -3103,6 +3404,7 @@ import time
 import crossly
 from crossly.api import web3_api
 from crossly.model.web3.create_web3_store_wallet_response import CreateWeb3StoreWalletResponse
+from crossly.model.web3.create_web3_store_wallet_request import CreateWeb3StoreWalletRequest
 from crossly.model.common.error import Error
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -3125,11 +3427,14 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = web3_api.Web3Api(api_client)
+    create_web3_store_wallet_request = CreateWeb3StoreWalletRequest(
+        wallet_id="wallet_id_example",
+    ) # CreateWeb3StoreWalletRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Link one of your verified wallets to the store so it sells NFTs from it and is paid into it.
-        api_response = api_instance.create_web3_store_wallet()
+        api_response = api_instance.create_web3_store_wallet(create_web3_store_wallet_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling Web3Api->create_web3_store_wallet: %s\n" % e)
@@ -3137,7 +3442,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_web3_store_wallet_request** | **CreateWeb3StoreWalletRequest**|  |
 
 ### Return type
 
@@ -3149,7 +3457,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -3168,7 +3476,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_web3_store_wallet_challenge**
-> CreateWeb3WalletChallengeResponse create_web3_store_wallet_challenge()
+> CreateWeb3WalletChallengeResponse create_web3_store_wallet_challenge(create_web3_wallet_challenge_request)
 
 Start adding a selling wallet to the store: the message the wallet signs.
 
@@ -3180,6 +3488,7 @@ Start adding a selling wallet to the store: the message the wallet signs.
 import time
 import crossly
 from crossly.api import web3_api
+from crossly.model.web3.create_web3_wallet_challenge_request import CreateWeb3WalletChallengeRequest
 from crossly.model.web3.create_web3_wallet_challenge_response import CreateWeb3WalletChallengeResponse
 from crossly.model.common.error import Error
 from pprint import pprint
@@ -3203,11 +3512,16 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = web3_api.Web3Api(api_client)
+    create_web3_wallet_challenge_request = CreateWeb3WalletChallengeRequest(
+        family="solana",
+        address="address_example",
+        chain_id=None,
+    ) # CreateWeb3WalletChallengeRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Start adding a selling wallet to the store: the message the wallet signs.
-        api_response = api_instance.create_web3_store_wallet_challenge()
+        api_response = api_instance.create_web3_store_wallet_challenge(create_web3_wallet_challenge_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling Web3Api->create_web3_store_wallet_challenge: %s\n" % e)
@@ -3215,7 +3529,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_web3_wallet_challenge_request** | **CreateWeb3WalletChallengeRequest**|  |
 
 ### Return type
 
@@ -3227,7 +3544,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -3246,7 +3563,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_web3_store_wallet_import**
-> CreateWeb3WalletImportResponse create_web3_store_wallet_import(wallet_id)
+> CreateWeb3WalletImportResponse create_web3_store_wallet_import(wallet_id, create_web3_store_wallet_import_request)
 
 Add picked NFTs (`tokens: [{ chain, contract, tokenId }]`) from a store wallet to inventory.
 
@@ -3259,6 +3576,7 @@ import time
 import crossly
 from crossly.api import web3_api
 from crossly.model.common.error import Error
+from crossly.model.web3.create_web3_store_wallet_import_request import CreateWeb3StoreWalletImportRequest
 from crossly.model.web3.create_web3_wallet_import_response import CreateWeb3WalletImportResponse
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -3282,11 +3600,20 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = web3_api.Web3Api(api_client)
     wallet_id = "walletId_example" # str | 
+    create_web3_store_wallet_import_request = CreateWeb3StoreWalletImportRequest(
+        tokens=[
+            CreateWeb3FavoriteRequest(
+                chain="ethereum",
+                contract="contract_example",
+                token_id="token_id_example",
+            ),
+        ],
+    ) # CreateWeb3StoreWalletImportRequest | 
 
     # example passing only required values which don't have defaults set
     try:
         # Add picked NFTs (`tokens: [{ chain, contract, tokenId }]`) from a store wallet to inventory.
-        api_response = api_instance.create_web3_store_wallet_import(wallet_id)
+        api_response = api_instance.create_web3_store_wallet_import(wallet_id, create_web3_store_wallet_import_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling Web3Api->create_web3_store_wallet_import: %s\n" % e)
@@ -3298,6 +3625,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **wallet_id** | **str**|  |
+ **create_web3_store_wallet_import_request** | **CreateWeb3StoreWalletImportRequest**|  |
 
 ### Return type
 
@@ -3309,7 +3637,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -3410,7 +3738,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_web3_store_wallet_verify**
-> CreateWeb3StoreWalletResponse create_web3_store_wallet_verify()
+> CreateWeb3StoreWalletResponse create_web3_store_wallet_verify(create_web3_store_wallet_verify_request)
 
 Finish adding a selling wallet: verify its signature and link it to the store.
 
@@ -3424,6 +3752,7 @@ import crossly
 from crossly.api import web3_api
 from crossly.model.web3.create_web3_store_wallet_response import CreateWeb3StoreWalletResponse
 from crossly.model.common.error import Error
+from crossly.model.web3.create_web3_store_wallet_verify_request import CreateWeb3StoreWalletVerifyRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -3445,11 +3774,15 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = web3_api.Web3Api(api_client)
+    create_web3_store_wallet_verify_request = CreateWeb3StoreWalletVerifyRequest(
+        wallet_id="wallet_id_example",
+        signature="signature_example",
+    ) # CreateWeb3StoreWalletVerifyRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Finish adding a selling wallet: verify its signature and link it to the store.
-        api_response = api_instance.create_web3_store_wallet_verify()
+        api_response = api_instance.create_web3_store_wallet_verify(create_web3_store_wallet_verify_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling Web3Api->create_web3_store_wallet_verify: %s\n" % e)
@@ -3457,7 +3790,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_web3_store_wallet_verify_request** | **CreateWeb3StoreWalletVerifyRequest**|  |
 
 ### Return type
 
@@ -3469,7 +3805,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -3574,7 +3910,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_web3_transaction**
-> CreateWeb3TransactionResponse create_web3_transaction()
+> CreateWeb3TransactionResponse create_web3_transaction(create_web3_transaction_request)
 
 Apply a Seaport transaction's fills and cancels to the Crossly book (read from the receipt).
 
@@ -3587,6 +3923,7 @@ import time
 import crossly
 from crossly.api import web3_api
 from crossly.model.common.error import Error
+from crossly.model.web3.create_web3_transaction_request import CreateWeb3TransactionRequest
 from crossly.model.web3.create_web3_transaction_response import CreateWeb3TransactionResponse
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -3609,11 +3946,15 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = web3_api.Web3Api(api_client)
+    create_web3_transaction_request = CreateWeb3TransactionRequest(
+        chain="ethereum",
+        tx_hash="tx_hash_example",
+    ) # CreateWeb3TransactionRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Apply a Seaport transaction's fills and cancels to the Crossly book (read from the receipt).
-        api_response = api_instance.create_web3_transaction()
+        api_response = api_instance.create_web3_transaction(create_web3_transaction_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling Web3Api->create_web3_transaction: %s\n" % e)
@@ -3621,7 +3962,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_web3_transaction_request** | **CreateWeb3TransactionRequest**|  |
 
 ### Return type
 
@@ -3633,7 +3977,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -3652,7 +3996,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_web3_wallet_challenge**
-> CreateWeb3WalletChallengeResponse create_web3_wallet_challenge()
+> CreateWeb3WalletChallengeResponse create_web3_wallet_challenge(create_web3_wallet_challenge_request)
 
 Start linking a wallet: returns the message the wallet must sign.
 
@@ -3664,6 +4008,7 @@ Start linking a wallet: returns the message the wallet must sign.
 import time
 import crossly
 from crossly.api import web3_api
+from crossly.model.web3.create_web3_wallet_challenge_request import CreateWeb3WalletChallengeRequest
 from crossly.model.web3.create_web3_wallet_challenge_response import CreateWeb3WalletChallengeResponse
 from crossly.model.common.error import Error
 from pprint import pprint
@@ -3687,11 +4032,16 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = web3_api.Web3Api(api_client)
+    create_web3_wallet_challenge_request = CreateWeb3WalletChallengeRequest(
+        family="solana",
+        address="address_example",
+        chain_id=None,
+    ) # CreateWeb3WalletChallengeRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Start linking a wallet: returns the message the wallet must sign.
-        api_response = api_instance.create_web3_wallet_challenge()
+        api_response = api_instance.create_web3_wallet_challenge(create_web3_wallet_challenge_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling Web3Api->create_web3_wallet_challenge: %s\n" % e)
@@ -3699,7 +4049,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_web3_wallet_challenge_request** | **CreateWeb3WalletChallengeRequest**|  |
 
 ### Return type
 
@@ -3711,7 +4064,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -3894,7 +4247,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_web3_wallet_verify**
-> CreateWeb3WalletVerifyResponse create_web3_wallet_verify()
+> CreateWeb3WalletVerifyResponse create_web3_wallet_verify(create_web3_wallet_verify_request)
 
 Finish linking a wallet with its signature over the challenge message.
 
@@ -3907,6 +4260,7 @@ import time
 import crossly
 from crossly.api import web3_api
 from crossly.model.common.error import Error
+from crossly.model.web3.create_web3_wallet_verify_request import CreateWeb3WalletVerifyRequest
 from crossly.model.web3.create_web3_wallet_verify_response import CreateWeb3WalletVerifyResponse
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -3929,11 +4283,15 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = web3_api.Web3Api(api_client)
+    create_web3_wallet_verify_request = CreateWeb3WalletVerifyRequest(
+        wallet_id="wallet_id_example",
+        signature="signature_example",
+    ) # CreateWeb3WalletVerifyRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Finish linking a wallet with its signature over the challenge message.
-        api_response = api_instance.create_web3_wallet_verify()
+        api_response = api_instance.create_web3_wallet_verify(create_web3_wallet_verify_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling Web3Api->create_web3_wallet_verify: %s\n" % e)
@@ -3941,7 +4299,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_web3_wallet_verify_request** | **CreateWeb3WalletVerifyRequest**|  |
 
 ### Return type
 
@@ -3953,7 +4314,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -4825,11 +5186,14 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = web3_api.Web3Api(api_client)
+    chain = "ethereum" # str |  (optional)
+    category = "pfps" # str |  (optional)
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
+    # and optional values
     try:
         # The Web3 directory's categories and chains, with how many collections each holds.
-        api_response = api_instance.get_web3_browse()
+        api_response = api_instance.get_web3_browse(chain=chain, category=category)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling Web3Api->get_web3_browse: %s\n" % e)
@@ -4837,7 +5201,11 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **chain** | **str**|  | [optional]
+ **category** | **str**|  | [optional]
 
 ### Return type
 
@@ -5157,11 +5525,27 @@ with crossly.ApiClient(configuration) as api_client:
     api_instance = web3_api.Web3Api(api_client)
     chain = "chain_example" # str | 
     contract = "contract_example" # str | 
+    offset = 3.14 # float |  (optional)
+    limit = 3.14 # float |  (optional)
+    q = "q_example" # str |  (optional)
+    sort = "id" # str |  (optional)
+    trait = "trait_example" # str |  (optional)
+    listed = True # bool |  (optional)
+    page_key = "pageKey_example" # str |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # A collection's NFTs: filter by traits (repeat trait=Type:Value; OR within a type, AND across), search by name or token id, sort by id, rarity or Crossly price. Whole-collection once indexed.
         api_response = api_instance.get_web3_collection_item(chain, contract)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling Web3Api->get_web3_collection_item: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # A collection's NFTs: filter by traits (repeat trait=Type:Value; OR within a type, AND across), search by name or token id, sort by id, rarity or Crossly price. Whole-collection once indexed.
+        api_response = api_instance.get_web3_collection_item(chain, contract, offset=offset, limit=limit, q=q, sort=sort, trait=trait, listed=listed, page_key=page_key)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling Web3Api->get_web3_collection_item: %s\n" % e)
@@ -5174,6 +5558,13 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **chain** | **str**|  |
  **contract** | **str**|  |
+ **offset** | **float**|  | [optional]
+ **limit** | **float**|  | [optional]
+ **q** | **str**|  | [optional]
+ **sort** | **str**|  | [optional]
+ **trait** | **str**|  | [optional]
+ **listed** | **bool**|  | [optional]
+ **page_key** | **str**|  | [optional]
 
 ### Return type
 
@@ -5288,7 +5679,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **get_web3_collection_trait_token**
-> GetWeb3CollectionTraitTokenResponse get_web3_collection_trait_token(chain, contract)
+> GetWeb3CollectionTraitTokenResponse get_web3_collection_trait_token(chain, contract, type, value)
 
 Token ids in a collection with one trait — what a trait offer commits to.
 
@@ -5325,11 +5716,13 @@ with crossly.ApiClient(configuration) as api_client:
     api_instance = web3_api.Web3Api(api_client)
     chain = "chain_example" # str | 
     contract = "contract_example" # str | 
+    type = "type_example" # str | 
+    value = "value_example" # str | 
 
     # example passing only required values which don't have defaults set
     try:
         # Token ids in a collection with one trait — what a trait offer commits to.
-        api_response = api_instance.get_web3_collection_trait_token(chain, contract)
+        api_response = api_instance.get_web3_collection_trait_token(chain, contract, type, value)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling Web3Api->get_web3_collection_trait_token: %s\n" % e)
@@ -5342,6 +5735,8 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **chain** | **str**|  |
  **contract** | **str**|  |
+ **type** | **str**|  |
+ **value** | **str**|  |
 
 ### Return type
 
@@ -5534,7 +5929,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **get_web3_crosslist_quote**
-> GetWeb3CrosslistQuoteResponse get_web3_crosslist_quote()
+> GetWeb3CrosslistQuoteResponse get_web3_crosslist_quote(chain, contract, token_id)
 
 Each marketplace's terms for listing a token: Crossly fee, OpenSea required fees and zone, Tensor availability.
 
@@ -5569,11 +5964,14 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = web3_api.Web3Api(api_client)
+    chain = "ethereum" # str | 
+    contract = "contract_example" # str | 
+    token_id = "tokenId_example" # str | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Each marketplace's terms for listing a token: Crossly fee, OpenSea required fees and zone, Tensor availability.
-        api_response = api_instance.get_web3_crosslist_quote()
+        api_response = api_instance.get_web3_crosslist_quote(chain, contract, token_id)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling Web3Api->get_web3_crosslist_quote: %s\n" % e)
@@ -5581,7 +5979,12 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **chain** | **str**|  |
+ **contract** | **str**|  |
+ **token_id** | **str**|  |
 
 ### Return type
 
@@ -6137,11 +6540,21 @@ with crossly.ApiClient(configuration) as api_client:
     api_instance = web3_api.Web3Api(api_client)
     chain = "chain_example" # str | 
     hash = "hash_example" # str | 
+    token_id = "tokenId_example" # str |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # The signed order a taker passes to Seaport, after re-checking it can still fill.
         api_response = api_instance.get_web3_order_fulfillment(chain, hash)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling Web3Api->get_web3_order_fulfillment: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # The signed order a taker passes to Seaport, after re-checking it can still fill.
+        api_response = api_instance.get_web3_order_fulfillment(chain, hash, token_id=token_id)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling Web3Api->get_web3_order_fulfillment: %s\n" % e)
@@ -6154,6 +6567,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **chain** | **str**|  |
  **hash** | **str**|  |
+ **token_id** | **str**|  | [optional]
 
 ### Return type
 
@@ -6426,7 +6840,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **get_web3_portfolio_tax**
-> GetWeb3PortfolioTaxResponse get_web3_portfolio_tax()
+> GetWeb3PortfolioTaxResponse get_web3_portfolio_tax(year)
 
 One calendar year of NFT disposals from your linked wallets as CSV text: acquired, sold, proceeds, cost basis, gain (coin and USD).
 
@@ -6461,11 +6875,12 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = web3_api.Web3Api(api_client)
+    year = 3.14 # float | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # One calendar year of NFT disposals from your linked wallets as CSV text: acquired, sold, proceeds, cost basis, gain (coin and USD).
-        api_response = api_instance.get_web3_portfolio_tax()
+        api_response = api_instance.get_web3_portfolio_tax(year)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling Web3Api->get_web3_portfolio_tax: %s\n" % e)
@@ -6473,7 +6888,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **year** | **float**|  |
 
 ### Return type
 
@@ -7195,11 +7613,16 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = web3_api.Web3Api(api_client)
+    chain = "ethereum" # str |  (optional)
+    contract = "contract_example" # str |  (optional)
+    token_id = "tokenId_example" # str |  (optional)
+    limit = 3.14 # float |  (optional)
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
+    # and optional values
     try:
         # Listings, offers, sales and cancels in the Crossly book, newest first.
-        api_response = api_instance.list_web3_activity()
+        api_response = api_instance.list_web3_activity(chain=chain, contract=contract, token_id=token_id, limit=limit)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling Web3Api->list_web3_activity: %s\n" % e)
@@ -7207,7 +7630,13 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **chain** | **str**|  | [optional]
+ **contract** | **str**|  | [optional]
+ **token_id** | **str**|  | [optional]
+ **limit** | **float**|  | [optional]
 
 ### Return type
 
@@ -7429,11 +7858,14 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = web3_api.Web3Api(api_client)
+    chain = "ethereum" # str |  (optional)
+    limit = 3.14 # float |  (optional)
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
+    # and optional values
     try:
         # Live English auctions on the Crossly book, ending soonest first, each with its top bid and the least the next bid can be.
-        api_response = api_instance.list_web3_auctions()
+        api_response = api_instance.list_web3_auctions(chain=chain, limit=limit)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling Web3Api->list_web3_auctions: %s\n" % e)
@@ -7441,7 +7873,11 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **chain** | **str**|  | [optional]
+ **limit** | **float**|  | [optional]
 
 ### Return type
 
@@ -7507,11 +7943,22 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = web3_api.Web3Api(api_client)
+    chain = "ethereum" # str |  (optional)
+    category = "pfps" # str |  (optional)
+    q = "q_example" # str |  (optional)
+    sort = "name" # str |  (optional)
+    listed = True # bool |  (optional)
+    verified = True # bool |  (optional)
+    floor_min = "floorMin_example" # str | Floor range in the chosen chain's native coin, e.g. 0.5 (ETH); ignored without a chain. (optional)
+    floor_max = "floorMax_example" # str |  (optional)
+    limit = 3.14 # float |  (optional)
+    offset = 3.14 # float |  (optional)
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
+    # and optional values
     try:
         # Browse NFT collections by chain, category and name; sort hot (Crossly sales, listings, favourites), new, volume, floor or name.
-        api_response = api_instance.list_web3_browse_collections()
+        api_response = api_instance.list_web3_browse_collections(chain=chain, category=category, q=q, sort=sort, listed=listed, verified=verified, floor_min=floor_min, floor_max=floor_max, limit=limit, offset=offset)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling Web3Api->list_web3_browse_collections: %s\n" % e)
@@ -7519,7 +7966,19 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **chain** | **str**|  | [optional]
+ **category** | **str**|  | [optional]
+ **q** | **str**|  | [optional]
+ **sort** | **str**|  | [optional]
+ **listed** | **bool**|  | [optional]
+ **verified** | **bool**|  | [optional]
+ **floor_min** | **str**| Floor range in the chosen chain&#39;s native coin, e.g. 0.5 (ETH); ignored without a chain. | [optional]
+ **floor_max** | **str**|  | [optional]
+ **limit** | **float**|  | [optional]
+ **offset** | **float**|  | [optional]
 
 ### Return type
 
@@ -7585,11 +8044,15 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = web3_api.Web3Api(api_client)
+    chain = "ethereum" # str |  (optional)
+    category = "pfps" # str |  (optional)
+    limit = 3.14 # float |  (optional)
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
+    # and optional values
     try:
         # Hot NFTs: what is for sale on Crossly first, then tokens from the hottest collections.
-        api_response = api_instance.list_web3_browse_tokens()
+        api_response = api_instance.list_web3_browse_tokens(chain=chain, category=category, limit=limit)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling Web3Api->list_web3_browse_tokens: %s\n" % e)
@@ -7597,7 +8060,12 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **chain** | **str**|  | [optional]
+ **category** | **str**|  | [optional]
+ **limit** | **float**|  | [optional]
 
 ### Return type
 
@@ -7663,11 +8131,15 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = web3_api.Web3Api(api_client)
+    chain = "ethereum" # str |  (optional)
+    contract = "contract_example" # str |  (optional)
+    limit = 3.14 # float |  (optional)
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
+    # and optional values
     try:
         # Open bundle listings (2–30 NFTs for one price), newest first, by chain or by a contract any item is from.
-        api_response = api_instance.list_web3_bundles()
+        api_response = api_instance.list_web3_bundles(chain=chain, contract=contract, limit=limit)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling Web3Api->list_web3_bundles: %s\n" % e)
@@ -7675,7 +8147,12 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **chain** | **str**|  | [optional]
+ **contract** | **str**|  | [optional]
+ **limit** | **float**|  | [optional]
 
 ### Return type
 
@@ -7743,11 +8220,21 @@ with crossly.ApiClient(configuration) as api_client:
     api_instance = web3_api.Web3Api(api_client)
     chain = "chain_example" # str | 
     contract = "contract_example" # str | 
+    days = 3.14 # float |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # Daily floor, sales, volume, holders and listed count for a collection, oldest first (up to 365 days).
         api_response = api_instance.list_web3_collection_history(chain, contract)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling Web3Api->list_web3_collection_history: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Daily floor, sales, volume, holders and listed count for a collection, oldest first (up to 365 days).
+        api_response = api_instance.list_web3_collection_history(chain, contract, days=days)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling Web3Api->list_web3_collection_history: %s\n" % e)
@@ -7760,6 +8247,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **chain** | **str**|  |
  **contract** | **str**|  |
+ **days** | **float**|  | [optional]
 
 ### Return type
 
@@ -7825,11 +8313,14 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = web3_api.Web3Api(api_client)
+    chain = "ethereum" # str |  (optional)
+    limit = 3.14 # float |  (optional)
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
+    # and optional values
     try:
         # Collections ranked by 30-day Crossly volume, with floor and listed count.
-        api_response = api_instance.list_web3_collections()
+        api_response = api_instance.list_web3_collections(chain=chain, limit=limit)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling Web3Api->list_web3_collections: %s\n" % e)
@@ -7837,7 +8328,11 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **chain** | **str**|  | [optional]
+ **limit** | **float**|  | [optional]
 
 ### Return type
 
@@ -8297,11 +8792,17 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = web3_api.Web3Api(api_client)
+    chain = "ethereum" # str |  (optional)
+    contract = "contract_example" # str |  (optional)
+    sort = "price_asc" # str |  (optional)
+    page = 3.14 # float |  (optional)
+    limit = 3.14 # float |  (optional)
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
+    # and optional values
     try:
         # Open NFT listings in the Crossly book — the cheapest per token.
-        api_response = api_instance.list_web3_listings()
+        api_response = api_instance.list_web3_listings(chain=chain, contract=contract, sort=sort, page=page, limit=limit)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling Web3Api->list_web3_listings: %s\n" % e)
@@ -8309,7 +8810,14 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **chain** | **str**|  | [optional]
+ **contract** | **str**|  | [optional]
+ **sort** | **str**|  | [optional]
+ **page** | **float**|  | [optional]
+ **limit** | **float**|  | [optional]
 
 ### Return type
 
@@ -8698,11 +9206,16 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = web3_api.Web3Api(api_client)
+    window = "7d" # str |  (optional)
+    chain = "ethereum" # str |  (optional)
+    category = "pfps" # str |  (optional)
+    limit = 3.14 # float |  (optional)
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
+    # and optional values
     try:
         # Collections by sales volume over 24h, 7d or 30d, in one coin: the ETH chains together, or Polygon / Solana on their own.
-        api_response = api_instance.list_web3_rankings()
+        api_response = api_instance.list_web3_rankings(window=window, chain=chain, category=category, limit=limit)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling Web3Api->list_web3_rankings: %s\n" % e)
@@ -8710,7 +9223,13 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **window** | **str**|  | [optional]
+ **chain** | **str**|  | [optional]
+ **category** | **str**|  | [optional]
+ **limit** | **float**|  | [optional]
 
 ### Return type
 
@@ -8854,11 +9373,16 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = web3_api.Web3Api(api_client)
+    chain = "ethereum" # str |  (optional)
+    category = "pfps" # str |  (optional)
+    limit = 3.14 # float |  (optional)
+    before = "before_example" # str |  (optional)
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
+    # and optional values
     try:
         # The latest NFT sales across the directory, from the chain (Seaport and Blur) and the Crossly book, newest first; page with `before`.
-        api_response = api_instance.list_web3_sales()
+        api_response = api_instance.list_web3_sales(chain=chain, category=category, limit=limit, before=before)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling Web3Api->list_web3_sales: %s\n" % e)
@@ -8866,7 +9390,13 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **chain** | **str**|  | [optional]
+ **category** | **str**|  | [optional]
+ **limit** | **float**|  | [optional]
+ **before** | **str**|  | [optional]
 
 ### Return type
 
@@ -8897,7 +9427,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **list_web3_search**
-> ListWeb3SearchResponse list_web3_search()
+> ListWeb3SearchResponse list_web3_search(q)
 
 Find collections by contract address (every chain) or by name.
 
@@ -8932,11 +9462,12 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = web3_api.Web3Api(api_client)
+    q = "q_example" # str | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Find collections by contract address (every chain) or by name.
-        api_response = api_instance.list_web3_search()
+        api_response = api_instance.list_web3_search(q)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling Web3Api->list_web3_search: %s\n" % e)
@@ -8944,7 +9475,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **q** | **str**|  |
 
 ### Return type
 
@@ -8975,7 +9509,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **list_web3_search_tokens**
-> ListWeb3SearchTokensResponse list_web3_search_tokens()
+> ListWeb3SearchTokensResponse list_web3_search_tokens(q)
 
 Find tokens by collection name and number: 'pudgy 42', 'Bored Ape #1234'.
 
@@ -9010,11 +9544,12 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = web3_api.Web3Api(api_client)
+    q = "q_example" # str | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Find tokens by collection name and number: 'pudgy 42', 'Bored Ape #1234'.
-        api_response = api_instance.list_web3_search_tokens()
+        api_response = api_instance.list_web3_search_tokens(q)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling Web3Api->list_web3_search_tokens: %s\n" % e)
@@ -9022,7 +9557,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **q** | **str**|  |
 
 ### Return type
 
@@ -9105,6 +9643,84 @@ This endpoint does not need any parameter.
 ### Return type
 
 **ListWeb3StoreWalletBalancesResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**400** | Error |  -  |
+**401** | Error |  -  |
+**403** | Error |  -  |
+**404** | Error |  -  |
+**429** | Error |  -  |
+**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **list_web3_store_wallet_marketplaces**
+> ListWeb3StoreWalletMarketplacesResponse list_web3_store_wallet_marketplaces()
+
+Each NFT marketplace's status for this store: Live only with a usable API key AND a verified store wallet of its network switched on for it. `keyMode` is `crossly` (Crossly's key, nothing to set up) or `own_key` (connect your own key).
+
+### Example
+
+* Bearer Authentication (PersonalAccessToken):
+
+```python
+import time
+import crossly
+from crossly.api import web3_api
+from crossly.model.web3.list_web3_store_wallet_marketplaces_response import ListWeb3StoreWalletMarketplacesResponse
+from crossly.model.common.error import Error
+from pprint import pprint
+# Defining the host is optional and defaults to https://crossly.net/api
+# See configuration.py for a list of all supported configuration parameters.
+configuration = crossly.Configuration(
+    host = "https://crossly.net/api"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure Bearer authorization: PersonalAccessToken
+configuration = crossly.Configuration(
+    access_token = 'YOUR_BEARER_TOKEN'
+)
+
+# Enter a context with an instance of the API client
+with crossly.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = web3_api.Web3Api(api_client)
+
+    # example, this endpoint has no required or optional parameters
+    try:
+        # Each NFT marketplace's status for this store: Live only with a usable API key AND a verified store wallet of its network switched on for it. `keyMode` is `crossly` (Crossly's key, nothing to set up) or `own_key` (connect your own key).
+        api_response = api_instance.list_web3_store_wallet_marketplaces()
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling Web3Api->list_web3_store_wallet_marketplaces: %s\n" % e)
+```
+
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+**ListWeb3StoreWalletMarketplacesResponse**
 
 ### Authorization
 
@@ -9365,7 +9981,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **update_web3_holder_perk**
-> UpdateWeb3HolderPerkResponse update_web3_holder_perk()
+> UpdateWeb3HolderPerkResponse update_web3_holder_perk(update_web3_holder_perk_request)
 
 DEPRECATED: use /api/v1/discounts/holders. Set the percent off (100–5000 bps) holders of a collection get in your store (the key’s store, else the default); one per collection.
 
@@ -9379,6 +9995,7 @@ import crossly
 from crossly.api import web3_api
 from crossly.model.web3.update_web3_holder_perk_response import UpdateWeb3HolderPerkResponse
 from crossly.model.common.error import Error
+from crossly.model.web3.update_web3_holder_perk_request import UpdateWeb3HolderPerkRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -9400,11 +10017,17 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = web3_api.Web3Api(api_client)
+    update_web3_holder_perk_request = UpdateWeb3HolderPerkRequest(
+        chain="ethereum",
+        contract="contract_example",
+        percent_off_bps=3.14,
+        active=True,
+    ) # UpdateWeb3HolderPerkRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # DEPRECATED: use /api/v1/discounts/holders. Set the percent off (100–5000 bps) holders of a collection get in your store (the key’s store, else the default); one per collection.
-        api_response = api_instance.update_web3_holder_perk()
+        api_response = api_instance.update_web3_holder_perk(update_web3_holder_perk_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling Web3Api->update_web3_holder_perk: %s\n" % e)
@@ -9412,7 +10035,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **update_web3_holder_perk_request** | **UpdateWeb3HolderPerkRequest**|  |
 
 ### Return type
 
@@ -9424,7 +10050,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -9689,7 +10315,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **update_web3_marketplace_key**
-> ListWeb3MarketplaceKeysItem update_web3_marketplace_key(marketplace)
+> ListWeb3MarketplaceKeysItem update_web3_marketplace_key(marketplace, update_web3_marketplace_key_request)
 
 Save your own API key for a marketplace (checked against the marketplace first where it can be); stored encrypted.
 
@@ -9702,6 +10328,7 @@ import time
 import crossly
 from crossly.api import web3_api
 from crossly.model.common.error import Error
+from crossly.model.web3.update_web3_marketplace_key_request import UpdateWeb3MarketplaceKeyRequest
 from crossly.model.web3.list_web3_marketplace_keys_item import ListWeb3MarketplaceKeysItem
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -9725,11 +10352,14 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = web3_api.Web3Api(api_client)
     marketplace = "opensea" # str | 
+    update_web3_marketplace_key_request = UpdateWeb3MarketplaceKeyRequest(
+        api_key="api_key_example",
+    ) # UpdateWeb3MarketplaceKeyRequest | 
 
     # example passing only required values which don't have defaults set
     try:
         # Save your own API key for a marketplace (checked against the marketplace first where it can be); stored encrypted.
-        api_response = api_instance.update_web3_marketplace_key(marketplace)
+        api_response = api_instance.update_web3_marketplace_key(marketplace, update_web3_marketplace_key_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling Web3Api->update_web3_marketplace_key: %s\n" % e)
@@ -9741,6 +10371,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **marketplace** | **str**|  |
+ **update_web3_marketplace_key_request** | **UpdateWeb3MarketplaceKeyRequest**|  |
 
 ### Return type
 
@@ -9752,7 +10383,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -9771,7 +10402,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **update_web3_store_wallet**
-> UpdateWeb3StoreWalletResponse update_web3_store_wallet(wallet_id)
+> UpdateWeb3StoreWalletResponse update_web3_store_wallet(wallet_id, update_web3_store_wallet_request)
 
 Turn on or off whether syncing this store wallet adds new NFTs to the store’s inventory (X-Storefront-Id).
 
@@ -9785,6 +10416,7 @@ import crossly
 from crossly.api import web3_api
 from crossly.model.web3.update_web3_store_wallet_response import UpdateWeb3StoreWalletResponse
 from crossly.model.common.error import Error
+from crossly.model.web3.update_web3_store_wallet_request import UpdateWeb3StoreWalletRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -9807,11 +10439,14 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = web3_api.Web3Api(api_client)
     wallet_id = "walletId_example" # str | 
+    update_web3_store_wallet_request = UpdateWeb3StoreWalletRequest(
+        auto_import=True,
+    ) # UpdateWeb3StoreWalletRequest | 
 
     # example passing only required values which don't have defaults set
     try:
         # Turn on or off whether syncing this store wallet adds new NFTs to the store’s inventory (X-Storefront-Id).
-        api_response = api_instance.update_web3_store_wallet(wallet_id)
+        api_response = api_instance.update_web3_store_wallet(wallet_id, update_web3_store_wallet_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling Web3Api->update_web3_store_wallet: %s\n" % e)
@@ -9823,6 +10458,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **wallet_id** | **str**|  |
+ **update_web3_store_wallet_request** | **UpdateWeb3StoreWalletRequest**|  |
 
 ### Return type
 
@@ -9834,7 +10470,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -9917,6 +10553,95 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
  - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**400** | Error |  -  |
+**401** | Error |  -  |
+**403** | Error |  -  |
+**404** | Error |  -  |
+**429** | Error |  -  |
+**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **update_web3_store_wallet_marketplace**
+> UpdateWeb3StoreWalletResponse update_web3_store_wallet_marketplace(wallet_id, marketplace, enabled_request)
+
+Switch one NFT marketplace (opensea, rarible on EVM; magic_eden, tensor on Solana) on or off for a store wallet: `{ enabled }`.
+
+### Example
+
+* Bearer Authentication (PersonalAccessToken):
+
+```python
+import time
+import crossly
+from crossly.api import web3_api
+from crossly.model.web3.update_web3_store_wallet_response import UpdateWeb3StoreWalletResponse
+from crossly.model.common.error import Error
+from crossly.model.common.enabled_request import EnabledRequest
+from pprint import pprint
+# Defining the host is optional and defaults to https://crossly.net/api
+# See configuration.py for a list of all supported configuration parameters.
+configuration = crossly.Configuration(
+    host = "https://crossly.net/api"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure Bearer authorization: PersonalAccessToken
+configuration = crossly.Configuration(
+    access_token = 'YOUR_BEARER_TOKEN'
+)
+
+# Enter a context with an instance of the API client
+with crossly.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = web3_api.Web3Api(api_client)
+    wallet_id = "walletId_example" # str | 
+    marketplace = "opensea" # str | 
+    enabled_request = EnabledRequest(
+        enabled=True,
+    ) # EnabledRequest | 
+
+    # example passing only required values which don't have defaults set
+    try:
+        # Switch one NFT marketplace (opensea, rarible on EVM; magic_eden, tensor on Solana) on or off for a store wallet: `{ enabled }`.
+        api_response = api_instance.update_web3_store_wallet_marketplace(wallet_id, marketplace, enabled_request)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling Web3Api->update_web3_store_wallet_marketplace: %s\n" % e)
+```
+
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **wallet_id** | **str**|  |
+ **marketplace** | **str**|  |
+ **enabled_request** | **EnabledRequest**|  |
+
+### Return type
+
+**UpdateWeb3StoreWalletResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 

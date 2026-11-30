@@ -31,10 +31,12 @@ from crossly.exceptions import ApiAttributeError
 
 def lazy_import():
     from crossly.model.order.get_order_response_app_share import GetOrderResponseAppShare
+    from crossly.model.order.get_order_response_buyer_company import GetOrderResponseBuyerCompany
     from crossly.model.order.get_order_response_line_items import GetOrderResponseLineItems
     from crossly.model.order.get_order_response_tracking_history import GetOrderResponseTrackingHistory
     from crossly.model.order.get_order_response_trade import GetOrderResponseTrade
     globals()['GetOrderResponseAppShare'] = GetOrderResponseAppShare
+    globals()['GetOrderResponseBuyerCompany'] = GetOrderResponseBuyerCompany
     globals()['GetOrderResponseLineItems'] = GetOrderResponseLineItems
     globals()['GetOrderResponseTrackingHistory'] = GetOrderResponseTrackingHistory
     globals()['GetOrderResponseTrade'] = GetOrderResponseTrade
@@ -67,8 +69,8 @@ class GetOrderResponse(ModelNormal):
     allowed_values = {
         ('carrier_tracking',): {
             'PLATFORM': "platform",
-            'NONE': "none",
             'CROSSLY': "crossly",
+            'NONE': "none",
             'OFF': "off",
             'CROSSLY_LABEL': "crossly_label",
         },
@@ -112,6 +114,7 @@ class GetOrderResponse(ModelNormal):
             'fulfillment_method': (str,),  # noqa: E501
             'app_share': (GetOrderResponseAppShare,),  # noqa: E501
             'trade': (GetOrderResponseTrade,),  # noqa: E501
+            'buyer_company': (GetOrderResponseBuyerCompany,),  # noqa: E501
             'sale_price': (float, none_type,),  # noqa: E501
             'platform_fee': (float, none_type,),  # noqa: E501
             'tax_collected': (float, none_type,),  # noqa: E501
@@ -119,13 +122,15 @@ class GetOrderResponse(ModelNormal):
             'fee_source': (str, none_type,),  # noqa: E501
             'sku': (str, none_type,),  # noqa: E501
             'notes': (str, none_type,),  # noqa: E501
+            'storefront_id': (str, none_type,),  # noqa: E501
             'source': (str, none_type,),  # noqa: E501
+            'assignee_member_id': (str, none_type,),  # noqa: E501
             'inventory_item_id': (str, none_type,),  # noqa: E501
             'listing_id': (str, none_type,),  # noqa: E501
             'platform_listing_id': (str, none_type,),  # noqa: E501
-            'storefront_id': (str, none_type,),  # noqa: E501
             'handling_time_days': (float, none_type,),  # noqa: E501
             'platform_order_id': (str, none_type,),  # noqa: E501
+            'order_number': (str, none_type,),  # noqa: E501
             'reported_by_app_id': (str, none_type,),  # noqa: E501
             'buyer_username': (str, none_type,),  # noqa: E501
             'pickup_point': ({str: (bool, date, datetime, dict, float, int, list, str, none_type)}, none_type,),  # noqa: E501
@@ -161,6 +166,7 @@ class GetOrderResponse(ModelNormal):
             'ship_by_alerted_at': (datetime, none_type,),  # noqa: E501
             'last_status_check_at': (datetime, none_type,),  # noqa: E501
             'last_chat_check_at': (datetime, none_type,),  # noqa: E501
+            'last_tracking_check_at': (datetime, none_type,),  # noqa: E501
             'dispute_reason': (str, none_type,),  # noqa: E501
             'dispute_platform_case_id': (str, none_type,),  # noqa: E501
             'dispute_resolved_at': (datetime, none_type,),  # noqa: E501
@@ -206,6 +212,7 @@ class GetOrderResponse(ModelNormal):
         'fulfillment_method': 'fulfillmentMethod',  # noqa: E501
         'app_share': 'appShare',  # noqa: E501
         'trade': 'trade',  # noqa: E501
+        'buyer_company': 'buyerCompany',  # noqa: E501
         'sale_price': 'salePrice',  # noqa: E501
         'platform_fee': 'platformFee',  # noqa: E501
         'tax_collected': 'taxCollected',  # noqa: E501
@@ -213,13 +220,15 @@ class GetOrderResponse(ModelNormal):
         'fee_source': 'feeSource',  # noqa: E501
         'sku': 'sku',  # noqa: E501
         'notes': 'notes',  # noqa: E501
+        'storefront_id': 'storefrontId',  # noqa: E501
         'source': 'source',  # noqa: E501
+        'assignee_member_id': 'assigneeMemberId',  # noqa: E501
         'inventory_item_id': 'inventoryItemId',  # noqa: E501
         'listing_id': 'listingId',  # noqa: E501
         'platform_listing_id': 'platformListingId',  # noqa: E501
-        'storefront_id': 'storefrontId',  # noqa: E501
         'handling_time_days': 'handlingTimeDays',  # noqa: E501
         'platform_order_id': 'platformOrderId',  # noqa: E501
+        'order_number': 'orderNumber',  # noqa: E501
         'reported_by_app_id': 'reportedByAppId',  # noqa: E501
         'buyer_username': 'buyerUsername',  # noqa: E501
         'pickup_point': 'pickupPoint',  # noqa: E501
@@ -255,6 +264,7 @@ class GetOrderResponse(ModelNormal):
         'ship_by_alerted_at': 'shipByAlertedAt',  # noqa: E501
         'last_status_check_at': 'lastStatusCheckAt',  # noqa: E501
         'last_chat_check_at': 'lastChatCheckAt',  # noqa: E501
+        'last_tracking_check_at': 'lastTrackingCheckAt',  # noqa: E501
         'dispute_reason': 'disputeReason',  # noqa: E501
         'dispute_platform_case_id': 'disputePlatformCaseId',  # noqa: E501
         'dispute_resolved_at': 'disputeResolvedAt',  # noqa: E501
@@ -337,6 +347,7 @@ class GetOrderResponse(ModelNormal):
                                 _visited_composed_classes = (Animal,)
             app_share (GetOrderResponseAppShare): [optional]  # noqa: E501
             trade (GetOrderResponseTrade): [optional]  # noqa: E501
+            buyer_company (GetOrderResponseBuyerCompany): [optional]  # noqa: E501
             sale_price (float, none_type): DOLLARS (numbers, as order.created sends them). null = not known (no sale row, or details pending).. [optional]  # noqa: E501
             platform_fee (float, none_type): [optional]  # noqa: E501
             tax_collected (float, none_type): [optional]  # noqa: E501
@@ -344,13 +355,15 @@ class GetOrderResponse(ModelNormal):
             fee_source (str, none_type): 'exact' (the marketplace's charged fee) | 'estimated'.. [optional]  # noqa: E501
             sku (str, none_type): The listing's SKU (order.created `sku`).. [optional]  # noqa: E501
             notes (str, none_type): [optional]  # noqa: E501
+            storefront_id (str, none_type): [optional]  # noqa: E501
             source (str, none_type): [optional]  # noqa: E501
+            assignee_member_id (str, none_type): [optional]  # noqa: E501
             inventory_item_id (str, none_type): [optional]  # noqa: E501
             listing_id (str, none_type): [optional]  # noqa: E501
             platform_listing_id (str, none_type): [optional]  # noqa: E501
-            storefront_id (str, none_type): [optional]  # noqa: E501
             handling_time_days (float, none_type): [optional]  # noqa: E501
             platform_order_id (str, none_type): [optional]  # noqa: E501
+            order_number (str, none_type): [optional]  # noqa: E501
             reported_by_app_id (str, none_type): [optional]  # noqa: E501
             buyer_username (str, none_type): [optional]  # noqa: E501
             pickup_point ({str: (bool, date, datetime, dict, float, int, list, str, none_type)}, none_type): [optional]  # noqa: E501
@@ -386,6 +399,7 @@ class GetOrderResponse(ModelNormal):
             ship_by_alerted_at (datetime, none_type): [optional]  # noqa: E501
             last_status_check_at (datetime, none_type): [optional]  # noqa: E501
             last_chat_check_at (datetime, none_type): [optional]  # noqa: E501
+            last_tracking_check_at (datetime, none_type): [optional]  # noqa: E501
             dispute_reason (str, none_type): [optional]  # noqa: E501
             dispute_platform_case_id (str, none_type): [optional]  # noqa: E501
             dispute_resolved_at (datetime, none_type): [optional]  # noqa: E501
@@ -523,6 +537,7 @@ class GetOrderResponse(ModelNormal):
                                 _visited_composed_classes = (Animal,)
             app_share (GetOrderResponseAppShare): [optional]  # noqa: E501
             trade (GetOrderResponseTrade): [optional]  # noqa: E501
+            buyer_company (GetOrderResponseBuyerCompany): [optional]  # noqa: E501
             sale_price (float, none_type): DOLLARS (numbers, as order.created sends them). null = not known (no sale row, or details pending).. [optional]  # noqa: E501
             platform_fee (float, none_type): [optional]  # noqa: E501
             tax_collected (float, none_type): [optional]  # noqa: E501
@@ -530,13 +545,15 @@ class GetOrderResponse(ModelNormal):
             fee_source (str, none_type): 'exact' (the marketplace's charged fee) | 'estimated'.. [optional]  # noqa: E501
             sku (str, none_type): The listing's SKU (order.created `sku`).. [optional]  # noqa: E501
             notes (str, none_type): [optional]  # noqa: E501
+            storefront_id (str, none_type): [optional]  # noqa: E501
             source (str, none_type): [optional]  # noqa: E501
+            assignee_member_id (str, none_type): [optional]  # noqa: E501
             inventory_item_id (str, none_type): [optional]  # noqa: E501
             listing_id (str, none_type): [optional]  # noqa: E501
             platform_listing_id (str, none_type): [optional]  # noqa: E501
-            storefront_id (str, none_type): [optional]  # noqa: E501
             handling_time_days (float, none_type): [optional]  # noqa: E501
             platform_order_id (str, none_type): [optional]  # noqa: E501
+            order_number (str, none_type): [optional]  # noqa: E501
             reported_by_app_id (str, none_type): [optional]  # noqa: E501
             buyer_username (str, none_type): [optional]  # noqa: E501
             pickup_point ({str: (bool, date, datetime, dict, float, int, list, str, none_type)}, none_type): [optional]  # noqa: E501
@@ -572,6 +589,7 @@ class GetOrderResponse(ModelNormal):
             ship_by_alerted_at (datetime, none_type): [optional]  # noqa: E501
             last_status_check_at (datetime, none_type): [optional]  # noqa: E501
             last_chat_check_at (datetime, none_type): [optional]  # noqa: E501
+            last_tracking_check_at (datetime, none_type): [optional]  # noqa: E501
             dispute_reason (str, none_type): [optional]  # noqa: E501
             dispute_platform_case_id (str, none_type): [optional]  # noqa: E501
             dispute_resolved_at (datetime, none_type): [optional]  # noqa: E501

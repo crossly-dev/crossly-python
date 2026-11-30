@@ -31,6 +31,7 @@ from crossly.model.stall.list_stall_listing_search_response import ListStallList
 from crossly.model.stall.list_stall_mine_response import ListStallMineResponse
 from crossly.model.street.list_street_events_response import ListStreetEventsResponse
 from crossly.model.street.list_street_stalls_response import ListStreetStallsResponse
+from crossly.model.stall.update_stall_booking_request import UpdateStallBookingRequest
 
 
 class StallsApi(object):
@@ -287,6 +288,8 @@ class StallsApi(object):
             params_map={
                 'all': [
                     'slug',
+                    '_from',
+                    'days',
                 ],
                 'required': [
                     'slug',
@@ -306,12 +309,20 @@ class StallsApi(object):
                 'openapi_types': {
                     'slug':
                         (str,),
+                    '_from':
+                        (str,),
+                    'days':
+                        (float,),
                 },
                 'attribute_map': {
                     'slug': 'slug',
+                    '_from': 'from',
+                    'days': 'days',
                 },
                 'location_map': {
                     'slug': 'path',
+                    '_from': 'query',
+                    'days': 'query',
                 },
                 'collection_format_map': {
                 }
@@ -528,6 +539,7 @@ class StallsApi(object):
             params_map={
                 'all': [
                     'id',
+                    'update_stall_booking_request',
                 ],
                 'required': [
                     'id',
@@ -547,12 +559,15 @@ class StallsApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'update_stall_booking_request':
+                        (UpdateStallBookingRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'update_stall_booking_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -561,7 +576,9 @@ class StallsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -894,6 +911,8 @@ class StallsApi(object):
             slug (str):
 
         Keyword Args:
+            _from (str): [optional]
+            days (float): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -1269,6 +1288,7 @@ class StallsApi(object):
             id (str):
 
         Keyword Args:
+            update_stall_booking_request (UpdateStallBookingRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object

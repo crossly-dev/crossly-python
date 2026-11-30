@@ -32,8 +32,10 @@ from crossly.exceptions import ApiAttributeError
 def lazy_import():
     from crossly.model.app.get_app_earning_response_ledger import GetAppEarningResponseLedger
     from crossly.model.app.get_app_earning_response_summary import GetAppEarningResponseSummary
+    from crossly.model.common.id_name2 import IdName2
     globals()['GetAppEarningResponseLedger'] = GetAppEarningResponseLedger
     globals()['GetAppEarningResponseSummary'] = GetAppEarningResponseSummary
+    globals()['IdName2'] = IdName2
 
 
 class GetAppEarningResponse(ModelNormal):
@@ -84,6 +86,8 @@ class GetAppEarningResponse(ModelNormal):
         return {
             'summary': (GetAppEarningResponseSummary,),  # noqa: E501
             'ledger': ([GetAppEarningResponseLedger],),  # noqa: E501
+            'held': (bool,),  # noqa: E501
+            'store': (IdName2,),  # noqa: E501
         }
 
     @cached_property
@@ -94,6 +98,8 @@ class GetAppEarningResponse(ModelNormal):
     attribute_map = {
         'summary': 'summary',  # noqa: E501
         'ledger': 'ledger',  # noqa: E501
+        'held': 'held',  # noqa: E501
+        'store': 'store',  # noqa: E501
     }
 
     read_only_vars = {
@@ -103,12 +109,13 @@ class GetAppEarningResponse(ModelNormal):
 
     @classmethod
     @convert_js_args_to_python_args
-    def _from_openapi_data(cls, summary, ledger, *args, **kwargs):  # noqa: E501
+    def _from_openapi_data(cls, summary, ledger, held, *args, **kwargs):  # noqa: E501
         """GetAppEarningResponse - a model defined in OpenAPI
 
         Args:
             summary (GetAppEarningResponseSummary):
             ledger ([GetAppEarningResponseLedger]):
+            held (bool): True while the app has no store: earnings keep accruing and wait here, never lost.
 
         Keyword Args:
             _check_type (bool): if True, values for parameters in openapi_types
@@ -141,6 +148,7 @@ class GetAppEarningResponse(ModelNormal):
                                 Animal class but this time we won't travel
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
+            store (IdName2): [optional]  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)
@@ -170,6 +178,7 @@ class GetAppEarningResponse(ModelNormal):
 
         self.summary = summary
         self.ledger = ledger
+        self.held = held
         for var_name, var_value in kwargs.items():
             if var_name not in self.attribute_map and \
                         self._configuration is not None and \
@@ -190,12 +199,13 @@ class GetAppEarningResponse(ModelNormal):
     ])
 
     @convert_js_args_to_python_args
-    def __init__(self, summary, ledger, *args, **kwargs):  # noqa: E501
+    def __init__(self, summary, ledger, held, *args, **kwargs):  # noqa: E501
         """GetAppEarningResponse - a model defined in OpenAPI
 
         Args:
             summary (GetAppEarningResponseSummary):
             ledger ([GetAppEarningResponseLedger]):
+            held (bool): True while the app has no store: earnings keep accruing and wait here, never lost.
 
         Keyword Args:
             _check_type (bool): if True, values for parameters in openapi_types
@@ -228,6 +238,7 @@ class GetAppEarningResponse(ModelNormal):
                                 Animal class but this time we won't travel
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
+            store (IdName2): [optional]  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)
@@ -255,6 +266,7 @@ class GetAppEarningResponse(ModelNormal):
 
         self.summary = summary
         self.ledger = ledger
+        self.held = held
         for var_name, var_value in kwargs.items():
             if var_name not in self.attribute_map and \
                         self._configuration is not None and \

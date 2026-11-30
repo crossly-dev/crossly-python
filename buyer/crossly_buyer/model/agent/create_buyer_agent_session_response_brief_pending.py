@@ -56,8 +56,8 @@ class CreateBuyerAgentSessionResponseBriefPending(ModelNormal):
 
     allowed_values = {
         ('kind',): {
-            'RETURN': "return",
             'CANCEL': "cancel",
+            'RETURN': "return",
             'DISPUTE': "dispute",
         },
     }

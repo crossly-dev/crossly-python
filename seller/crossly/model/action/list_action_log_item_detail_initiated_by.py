@@ -56,12 +56,12 @@ class ListActionLogItemDetailInitiatedBy(ModelNormal):
 
     allowed_values = {
         ('kind',): {
+            'APP': "app",
             'PERSON': "person",
             'RULE': "rule",
             'SALE': "sale",
             'BULK': "bulk",
             'SCHEDULE': "schedule",
-            'APP': "app",
             'SYSTEM': "system",
         },
     }

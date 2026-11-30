@@ -380,7 +380,7 @@ class AppsApi(object):
         id,
         **kwargs
     ):
-        """Your OAuth app's revenue-share earnings: summary + ledger. Owner only.  # noqa: E501
+        """Your store's OAuth app's revenue-share earnings: summary (with the store they pay out to) + ledger. The app's store owner, or a teammate with apps:read on it.  # noqa: E501
 
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True

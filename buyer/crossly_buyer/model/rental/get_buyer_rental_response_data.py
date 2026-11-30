@@ -114,6 +114,7 @@ class GetBuyerRentalResponseData(ModelNormal):
             'buyout': (GetBuyerRentalResponseDataBuyout,),  # noqa: E501
             'inspection': ([BuyerRentalResponseDataInspection],),  # noqa: E501
             'checklist': ([str],),  # noqa: E501
+            'claim_window_days': (float,),  # noqa: E501
             'cancellation': (CreateBuyerCatalogListingRentalQuoteResponseDataCancellation,),  # noqa: E501
             'actions': ([str],),  # noqa: E501
             'payments': (GetBuyerRentalResponseDataPayments,),  # noqa: E501
@@ -147,6 +148,7 @@ class GetBuyerRentalResponseData(ModelNormal):
             'thread_id': (str, none_type,),  # noqa: E501
             'renter_name': (str, none_type,),  # noqa: E501
             'return_policy': (str, none_type,),  # noqa: E501
+            'policy': ({str: (bool, date, datetime, dict, float, int, list, str, none_type)}, none_type,),  # noqa: E501
             'claim_window_ends_at': (str, none_type,),  # noqa: E501
             'days_left': (float, none_type,),  # noqa: E501
             'shipped_at': (str, none_type,),  # noqa: E501
@@ -189,6 +191,7 @@ class GetBuyerRentalResponseData(ModelNormal):
         'buyout': 'buyout',  # noqa: E501
         'inspection': 'inspection',  # noqa: E501
         'checklist': 'checklist',  # noqa: E501
+        'claim_window_days': 'claimWindowDays',  # noqa: E501
         'cancellation': 'cancellation',  # noqa: E501
         'actions': 'actions',  # noqa: E501
         'payments': 'payments',  # noqa: E501
@@ -222,6 +225,7 @@ class GetBuyerRentalResponseData(ModelNormal):
         'thread_id': 'threadId',  # noqa: E501
         'renter_name': 'renterName',  # noqa: E501
         'return_policy': 'returnPolicy',  # noqa: E501
+        'policy': 'policy',  # noqa: E501
         'claim_window_ends_at': 'claimWindowEndsAt',  # noqa: E501
         'days_left': 'daysLeft',  # noqa: E501
         'shipped_at': 'shippedAt',  # noqa: E501
@@ -254,7 +258,7 @@ class GetBuyerRentalResponseData(ModelNormal):
 
     @classmethod
     @convert_js_args_to_python_args
-    def _from_openapi_data(cls, shipping, deposit_status, status_label, overdue, timeline, events, extensions, extension, buyout, inspection, checklist, cancellation, actions, payments, created_at, id, status, title, image_url, start_date, end_date, days, rent_cents, shipping_cents, deposit_cents, claim_cents, claim_photos, claim_disputed, condition_photos_out, condition_photos_in, deposit_refunded_cents, unit, fulfilment, cleaning_fee_cents, damage_waiver, damage_waiver_cents, late_fee_cents, rent_refunded_cents, charges, condition_photos_return, *args, **kwargs):  # noqa: E501
+    def _from_openapi_data(cls, shipping, deposit_status, status_label, overdue, timeline, events, extensions, extension, buyout, inspection, checklist, claim_window_days, cancellation, actions, payments, created_at, id, status, title, image_url, start_date, end_date, days, rent_cents, shipping_cents, deposit_cents, claim_cents, claim_photos, claim_disputed, condition_photos_out, condition_photos_in, deposit_refunded_cents, unit, fulfilment, cleaning_fee_cents, damage_waiver, damage_waiver_cents, late_fee_cents, rent_refunded_cents, charges, condition_photos_return, *args, **kwargs):  # noqa: E501
         """GetBuyerRentalResponseData - a model defined in OpenAPI
 
         Args:
@@ -269,6 +273,7 @@ class GetBuyerRentalResponseData(ModelNormal):
             buyout (GetBuyerRentalResponseDataBuyout):
             inspection ([BuyerRentalResponseDataInspection]):
             checklist ([str]):
+            claim_window_days (float):
             cancellation (CreateBuyerCatalogListingRentalQuoteResponseDataCancellation):
             actions ([str]):
             payments (GetBuyerRentalResponseDataPayments):
@@ -334,6 +339,7 @@ class GetBuyerRentalResponseData(ModelNormal):
             thread_id (str, none_type): [optional]  # noqa: E501
             renter_name (str, none_type): [optional]  # noqa: E501
             return_policy (str, none_type): [optional]  # noqa: E501
+            policy ({str: (bool, date, datetime, dict, float, int, list, str, none_type)}, none_type): [optional]  # noqa: E501
             claim_window_ends_at (str, none_type): [optional]  # noqa: E501
             days_left (float, none_type): [optional]  # noqa: E501
             shipped_at (str, none_type): [optional]  # noqa: E501
@@ -395,6 +401,7 @@ class GetBuyerRentalResponseData(ModelNormal):
         self.buyout = buyout
         self.inspection = inspection
         self.checklist = checklist
+        self.claim_window_days = claim_window_days
         self.cancellation = cancellation
         self.actions = actions
         self.payments = payments
@@ -444,7 +451,7 @@ class GetBuyerRentalResponseData(ModelNormal):
     ])
 
     @convert_js_args_to_python_args
-    def __init__(self, shipping, deposit_status, status_label, overdue, timeline, events, extensions, extension, buyout, inspection, checklist, cancellation, actions, payments, created_at, id, status, title, image_url, start_date, end_date, days, rent_cents, shipping_cents, deposit_cents, claim_cents, claim_photos, claim_disputed, condition_photos_out, condition_photos_in, deposit_refunded_cents, unit, fulfilment, cleaning_fee_cents, damage_waiver, damage_waiver_cents, late_fee_cents, rent_refunded_cents, charges, condition_photos_return, *args, **kwargs):  # noqa: E501
+    def __init__(self, shipping, deposit_status, status_label, overdue, timeline, events, extensions, extension, buyout, inspection, checklist, claim_window_days, cancellation, actions, payments, created_at, id, status, title, image_url, start_date, end_date, days, rent_cents, shipping_cents, deposit_cents, claim_cents, claim_photos, claim_disputed, condition_photos_out, condition_photos_in, deposit_refunded_cents, unit, fulfilment, cleaning_fee_cents, damage_waiver, damage_waiver_cents, late_fee_cents, rent_refunded_cents, charges, condition_photos_return, *args, **kwargs):  # noqa: E501
         """GetBuyerRentalResponseData - a model defined in OpenAPI
 
         Args:
@@ -459,6 +466,7 @@ class GetBuyerRentalResponseData(ModelNormal):
             buyout (GetBuyerRentalResponseDataBuyout):
             inspection ([BuyerRentalResponseDataInspection]):
             checklist ([str]):
+            claim_window_days (float):
             cancellation (CreateBuyerCatalogListingRentalQuoteResponseDataCancellation):
             actions ([str]):
             payments (GetBuyerRentalResponseDataPayments):
@@ -524,6 +532,7 @@ class GetBuyerRentalResponseData(ModelNormal):
             thread_id (str, none_type): [optional]  # noqa: E501
             renter_name (str, none_type): [optional]  # noqa: E501
             return_policy (str, none_type): [optional]  # noqa: E501
+            policy ({str: (bool, date, datetime, dict, float, int, list, str, none_type)}, none_type): [optional]  # noqa: E501
             claim_window_ends_at (str, none_type): [optional]  # noqa: E501
             days_left (float, none_type): [optional]  # noqa: E501
             shipped_at (str, none_type): [optional]  # noqa: E501
@@ -583,6 +592,7 @@ class GetBuyerRentalResponseData(ModelNormal):
         self.buyout = buyout
         self.inspection = inspection
         self.checklist = checklist
+        self.claim_window_days = claim_window_days
         self.cancellation = cancellation
         self.actions = actions
         self.payments = payments

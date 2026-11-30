@@ -24,7 +24,9 @@ from crossly.model_utils import (  # noqa: F401
 from crossly.model.billing.create_billing_upgrade_request import CreateBillingUpgradeRequest
 from crossly.model.billing.create_billing_upgrade_response import CreateBillingUpgradeResponse
 from crossly.model.common.error import Error
+from crossly.model.billing.get_billing_usage_response import GetBillingUsageResponse
 from crossly.model.billing.list_billing_app_allowances_response import ListBillingAppAllowancesResponse
+from crossly.model.billing.list_billing_invoices_response import ListBillingInvoicesResponse
 from crossly.model.billing.list_billing_plans_response import ListBillingPlansResponse
 
 
@@ -91,6 +93,50 @@ class BillingApi(object):
             },
             api_client=api_client
         )
+        self.get_billing_usage_endpoint = _Endpoint(
+            settings={
+                'response_type': (GetBillingUsageResponse,),
+                'auth': [
+                    'PersonalAccessToken'
+                ],
+                'endpoint_path': '/v1/billing/usage',
+                'operation_id': 'get_billing_usage',
+                'http_method': 'GET',
+                'servers': None,
+            },
+            params_map={
+                'all': [
+                ],
+                'required': [],
+                'nullable': [
+                ],
+                'enum': [
+                ],
+                'validation': [
+                ]
+            },
+            root_map={
+                'validations': {
+                },
+                'allowed_values': {
+                },
+                'openapi_types': {
+                },
+                'attribute_map': {
+                },
+                'location_map': {
+                },
+                'collection_format_map': {
+                }
+            },
+            headers_map={
+                'accept': [
+                    'application/json'
+                ],
+                'content_type': [],
+            },
+            api_client=api_client
+        )
         self.list_billing_app_allowances_endpoint = _Endpoint(
             settings={
                 'response_type': (ListBillingAppAllowancesResponse,),
@@ -123,6 +169,137 @@ class BillingApi(object):
                 'attribute_map': {
                 },
                 'location_map': {
+                },
+                'collection_format_map': {
+                }
+            },
+            headers_map={
+                'accept': [
+                    'application/json'
+                ],
+                'content_type': [],
+            },
+            api_client=api_client
+        )
+        self.list_billing_invoices_endpoint = _Endpoint(
+            settings={
+                'response_type': (ListBillingInvoicesResponse,),
+                'auth': [
+                    'PersonalAccessToken'
+                ],
+                'endpoint_path': '/v1/billing/invoices',
+                'operation_id': 'list_billing_invoices',
+                'http_method': 'GET',
+                'servers': None,
+            },
+            params_map={
+                'all': [
+                    'cursor',
+                    'status',
+                    '_from',
+                    'to',
+                    'min',
+                    'max',
+                    'q',
+                    'limit',
+                ],
+                'required': [],
+                'nullable': [
+                ],
+                'enum': [
+                    'status',
+                ],
+                'validation': [
+                    'cursor',
+                    '_from',
+                    'to',
+                    'min',
+                    'max',
+                    'q',
+                    'limit',
+                ]
+            },
+            root_map={
+                'validations': {
+                    ('cursor',): {
+                        'max_length': 200,
+                    },
+                    ('_from',): {
+
+                        'regex': {
+                            'pattern': r'^\d{4}-\d{2}-\d{2}$',  # noqa: E501
+                        },
+                    },
+                    ('to',): {
+
+                        'regex': {
+                            'pattern': r'^\d{4}-\d{2}-\d{2}$',  # noqa: E501
+                        },
+                    },
+                    ('min',): {
+
+                        'inclusive_minimum': 0,
+                    },
+                    ('max',): {
+
+                        'inclusive_minimum': 0,
+                    },
+                    ('q',): {
+                        'max_length': 80,
+                    },
+                    ('limit',): {
+
+                        'inclusive_maximum': 100,
+                        'inclusive_minimum': 1,
+                    },
+                },
+                'allowed_values': {
+                    ('status',): {
+
+                        "DRAFT": "draft",
+                        "OPEN": "open",
+                        "PAID": "paid",
+                        "UNCOLLECTIBLE": "uncollectible",
+                        "VOID": "void"
+                    },
+                },
+                'openapi_types': {
+                    'cursor':
+                        (str,),
+                    'status':
+                        (str,),
+                    '_from':
+                        (str,),
+                    'to':
+                        (str,),
+                    'min':
+                        (int,),
+                    'max':
+                        (int,),
+                    'q':
+                        (str,),
+                    'limit':
+                        (int,),
+                },
+                'attribute_map': {
+                    'cursor': 'cursor',
+                    'status': 'status',
+                    '_from': 'from',
+                    'to': 'to',
+                    'min': 'min',
+                    'max': 'max',
+                    'q': 'q',
+                    'limit': 'limit',
+                },
+                'location_map': {
+                    'cursor': 'query',
+                    'status': 'query',
+                    '_from': 'query',
+                    'to': 'query',
+                    'min': 'query',
+                    'max': 'query',
+                    'q': 'query',
+                    'limit': 'query',
                 },
                 'collection_format_map': {
                 }
@@ -185,9 +362,9 @@ class BillingApi(object):
         create_billing_upgrade_request,
         **kwargs
     ):
-        """Start an upgrade to a higher plan.  # noqa: E501
+        """Start an upgrade of a store's plan.  # noqa: E501
 
-        Returns a Stripe Checkout URL. Nothing is charged by this call — a person completes the payment. Downgrades and cancellation are not available to a token at all; they stay with the account owner.  # noqa: E501
+        Returns a Stripe Checkout URL. Nothing is charged by this call — a person completes the payment. Downgrades and cancellation are not available to a token at all; they stay with the account owner. Every store has its own plan: the store is `X-Storefront-Id` (omitted: the default store). A store already on a plan answers 409 (change it in Billing); a store sharing a grandfathered plan can pass `separate: true` to take its own.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
@@ -257,6 +434,79 @@ class BillingApi(object):
         kwargs['create_billing_upgrade_request'] = \
             create_billing_upgrade_request
         return self.create_billing_upgrade_endpoint.call_with_http_info(**kwargs)
+
+    def get_billing_usage(
+        self,
+        **kwargs
+    ):
+        """A store's plan and its usage against the plan's limits (used of limit, per metered limit).  # noqa: E501
+
+        The store is `X-Storefront-Id` (omitted: the default store). `pooled` is true when one plan covers several stores and its limits are shared by them; `used` is then the sum across those stores. A null `limit` means no cap. `upgradeTier` is the cheapest plan that raises a limit; `resetsAt` is when a monthly count starts again (null for a standing count). A teammate's token needs a billing grant on that store.  # noqa: E501
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.get_billing_usage(async_req=True)
+        >>> result = thread.get()
+
+
+        Keyword Args:
+            _return_http_data_only (bool): response data without head status
+                code and headers. Default is True.
+            _preload_content (bool): if False, the urllib3.HTTPResponse object
+                will be returned without reading/decoding response data.
+                Default is True.
+            _request_timeout (int/float/tuple): timeout setting for this request. If
+                one number provided, it will be total request timeout. It can also
+                be a pair (tuple) of (connection, read) timeouts.
+                Default is None.
+            _check_input_type (bool): specifies if type checking
+                should be done one the data sent to the server.
+                Default is True.
+            _check_return_type (bool): specifies if type checking
+                should be done one the data received from the server.
+                Default is True.
+            _spec_property_naming (bool): True if the variable names in the input data
+                are serialized names, as specified in the OpenAPI document.
+                False if the variable names in the input data
+                are pythonic names, e.g. snake case (default)
+            _content_type (str/None): force body content-type.
+                Default is None and content-type will be predicted by allowed
+                content-types and body.
+            _host_index (int/None): specifies the index of the server
+                that we want to use.
+                Default is read from the configuration.
+            async_req (bool): execute request asynchronously
+
+        Returns:
+            GetBillingUsageResponse
+                If the method is called asynchronously, returns the request
+                thread.
+        """
+        kwargs['async_req'] = kwargs.get(
+            'async_req', False
+        )
+        kwargs['_return_http_data_only'] = kwargs.get(
+            '_return_http_data_only', True
+        )
+        kwargs['_preload_content'] = kwargs.get(
+            '_preload_content', True
+        )
+        kwargs['_request_timeout'] = kwargs.get(
+            '_request_timeout', None
+        )
+        kwargs['_check_input_type'] = kwargs.get(
+            '_check_input_type', True
+        )
+        kwargs['_check_return_type'] = kwargs.get(
+            '_check_return_type', True
+        )
+        kwargs['_spec_property_naming'] = kwargs.get(
+            '_spec_property_naming', False
+        )
+        kwargs['_content_type'] = kwargs.get(
+            '_content_type')
+        kwargs['_host_index'] = kwargs.get('_host_index')
+        return self.get_billing_usage_endpoint.call_with_http_info(**kwargs)
 
     def list_billing_app_allowances(
         self,
@@ -330,6 +580,87 @@ class BillingApi(object):
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
         return self.list_billing_app_allowances_endpoint.call_with_http_info(**kwargs)
+
+    def list_billing_invoices(
+        self,
+        **kwargs
+    ):
+        """List a store's plan invoices, newest first, with search and filters.  # noqa: E501
+
+        The store is `X-Storefront-Id` (omitted: the default store). Filters: `status`, `from`/`to` (YYYY-MM-DD, inclusive, UTC), `min`/`max` (amount in cents), `q` (part of the invoice number). Paged by `cursor`: pass `meta.nextCursor` of the previous page; null means the last page. Amounts are cents in `currency`.  # noqa: E501
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.list_billing_invoices(async_req=True)
+        >>> result = thread.get()
+
+
+        Keyword Args:
+            cursor (str): [optional]
+            status (str): [optional]
+            _from (str): [optional]
+            to (str): [optional]
+            min (int): [optional]
+            max (int): [optional]
+            q (str): [optional]
+            limit (int): [optional] if omitted the server will use the default value of 25
+            _return_http_data_only (bool): response data without head status
+                code and headers. Default is True.
+            _preload_content (bool): if False, the urllib3.HTTPResponse object
+                will be returned without reading/decoding response data.
+                Default is True.
+            _request_timeout (int/float/tuple): timeout setting for this request. If
+                one number provided, it will be total request timeout. It can also
+                be a pair (tuple) of (connection, read) timeouts.
+                Default is None.
+            _check_input_type (bool): specifies if type checking
+                should be done one the data sent to the server.
+                Default is True.
+            _check_return_type (bool): specifies if type checking
+                should be done one the data received from the server.
+                Default is True.
+            _spec_property_naming (bool): True if the variable names in the input data
+                are serialized names, as specified in the OpenAPI document.
+                False if the variable names in the input data
+                are pythonic names, e.g. snake case (default)
+            _content_type (str/None): force body content-type.
+                Default is None and content-type will be predicted by allowed
+                content-types and body.
+            _host_index (int/None): specifies the index of the server
+                that we want to use.
+                Default is read from the configuration.
+            async_req (bool): execute request asynchronously
+
+        Returns:
+            ListBillingInvoicesResponse
+                If the method is called asynchronously, returns the request
+                thread.
+        """
+        kwargs['async_req'] = kwargs.get(
+            'async_req', False
+        )
+        kwargs['_return_http_data_only'] = kwargs.get(
+            '_return_http_data_only', True
+        )
+        kwargs['_preload_content'] = kwargs.get(
+            '_preload_content', True
+        )
+        kwargs['_request_timeout'] = kwargs.get(
+            '_request_timeout', None
+        )
+        kwargs['_check_input_type'] = kwargs.get(
+            '_check_input_type', True
+        )
+        kwargs['_check_return_type'] = kwargs.get(
+            '_check_return_type', True
+        )
+        kwargs['_spec_property_naming'] = kwargs.get(
+            '_spec_property_naming', False
+        )
+        kwargs['_content_type'] = kwargs.get(
+            '_content_type')
+        kwargs['_host_index'] = kwargs.get('_host_index')
+        return self.list_billing_invoices_endpoint.call_with_http_info(**kwargs)
 
     def list_billing_plans(
         self,

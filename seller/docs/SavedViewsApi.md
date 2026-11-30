@@ -11,7 +11,7 @@ Method | HTTP request | Description
 
 
 # **create_saved_view**
-> ListSavedViewsItem create_saved_view()
+> ListSavedViewsItem create_saved_view(create_saved_view_request)
 
 Create a saved view preset.
 
@@ -23,6 +23,7 @@ Create a saved view preset.
 import time
 import crossly
 from crossly.api import saved_views_api
+from crossly.model.common.create_saved_view_request import CreateSavedViewRequest
 from crossly.model.common.error import Error
 from crossly.model.common.list_saved_views_item import ListSavedViewsItem
 from pprint import pprint
@@ -46,11 +47,20 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = saved_views_api.SavedViewsApi(api_client)
+    create_saved_view_request = CreateSavedViewRequest(
+        resource="listings",
+        name="name_example",
+        filters={
+            "key": None,
+        },
+        view_mode="view_mode_example",
+        is_default=True,
+    ) # CreateSavedViewRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Create a saved view preset.
-        api_response = api_instance.create_saved_view()
+        api_response = api_instance.create_saved_view(create_saved_view_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling SavedViewsApi->create_saved_view: %s\n" % e)
@@ -58,7 +68,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_saved_view_request** | **CreateSavedViewRequest**|  |
 
 ### Return type
 
@@ -70,7 +83,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -254,7 +267,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **update_saved_view**
-> ListSavedViewsItem update_saved_view(id)
+> ListSavedViewsItem update_saved_view(id, update_saved_view_request)
 
 Update a saved view preset.
 
@@ -266,6 +279,7 @@ Update a saved view preset.
 import time
 import crossly
 from crossly.api import saved_views_api
+from crossly.model.common.update_saved_view_request import UpdateSavedViewRequest
 from crossly.model.common.error import Error
 from crossly.model.common.list_saved_views_item import ListSavedViewsItem
 from pprint import pprint
@@ -290,11 +304,20 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = saved_views_api.SavedViewsApi(api_client)
     id = "id_example" # str | 
+    update_saved_view_request = UpdateSavedViewRequest(
+        name="name_example",
+        filters={
+            "key": None,
+        },
+        view_mode="view_mode_example",
+        is_default=True,
+        sort_order=3.14,
+    ) # UpdateSavedViewRequest | 
 
     # example passing only required values which don't have defaults set
     try:
         # Update a saved view preset.
-        api_response = api_instance.update_saved_view(id)
+        api_response = api_instance.update_saved_view(id, update_saved_view_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling SavedViewsApi->update_saved_view: %s\n" % e)
@@ -306,6 +329,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **update_saved_view_request** | **UpdateSavedViewRequest**|  |
 
 ### Return type
 
@@ -317,7 +341,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 

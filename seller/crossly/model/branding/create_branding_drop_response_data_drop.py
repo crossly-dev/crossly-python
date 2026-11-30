@@ -32,8 +32,10 @@ from crossly.exceptions import ApiAttributeError
 def lazy_import():
     from crossly.model.branding.create_branding_drop_response_data_drop_config import CreateBrandingDropResponseDataDropConfig
     from crossly.model.branding.list_branding_drops_item_counts import ListBrandingDropsItemCounts
+    from crossly.model.branding.list_branding_drops_item_linked_group_buy import ListBrandingDropsItemLinkedGroupBuy
     globals()['CreateBrandingDropResponseDataDropConfig'] = CreateBrandingDropResponseDataDropConfig
     globals()['ListBrandingDropsItemCounts'] = ListBrandingDropsItemCounts
+    globals()['ListBrandingDropsItemLinkedGroupBuy'] = ListBrandingDropsItemLinkedGroupBuy
 
 
 class CreateBrandingDropResponseDataDrop(ModelNormal):
@@ -119,6 +121,8 @@ class CreateBrandingDropResponseDataDrop(ModelNormal):
             'review_note': (str, none_type,),  # noqa: E501
             'units_available': (float, none_type,),  # noqa: E501
             'current_price_cents': (float, none_type,),  # noqa: E501
+            'linked_group_buy': (ListBrandingDropsItemLinkedGroupBuy,),  # noqa: E501
+            'restock_listings': ([{str: (bool, date, datetime, dict, float, int, list, str, none_type)}], none_type,),  # noqa: E501
         }
 
     @cached_property
@@ -156,6 +160,8 @@ class CreateBrandingDropResponseDataDrop(ModelNormal):
         'review_note': 'reviewNote',  # noqa: E501
         'units_available': 'unitsAvailable',  # noqa: E501
         'current_price_cents': 'currentPriceCents',  # noqa: E501
+        'linked_group_buy': 'linkedGroupBuy',  # noqa: E501
+        'restock_listings': 'restockListings',  # noqa: E501
     }
 
     read_only_vars = {
@@ -230,6 +236,8 @@ class CreateBrandingDropResponseDataDrop(ModelNormal):
             review_note (str, none_type): [optional]  # noqa: E501
             units_available (float, none_type): Units on offer now (released waves, else the format's units), null = the listings' stock.. [optional]  # noqa: E501
             current_price_cents (float, none_type): The dutch price right now, else the configured price.. [optional]  # noqa: E501
+            linked_group_buy (ListBrandingDropsItemLinkedGroupBuy): [optional]  # noqa: E501
+            restock_listings ([{str: (bool, date, datetime, dict, float, int, list, str, none_type)}], none_type): E5: the drop's Crossly listings with their stock now; only set by getSellerDrop.. [optional]  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)
@@ -355,6 +363,8 @@ class CreateBrandingDropResponseDataDrop(ModelNormal):
             review_note (str, none_type): [optional]  # noqa: E501
             units_available (float, none_type): Units on offer now (released waves, else the format's units), null = the listings' stock.. [optional]  # noqa: E501
             current_price_cents (float, none_type): The dutch price right now, else the configured price.. [optional]  # noqa: E501
+            linked_group_buy (ListBrandingDropsItemLinkedGroupBuy): [optional]  # noqa: E501
+            restock_listings ([{str: (bool, date, datetime, dict, float, int, list, str, none_type)}], none_type): E5: the drop's Crossly listings with their stock now; only set by getSellerDrop.. [optional]  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)

@@ -58,8 +58,8 @@ class GetWorldAssistantStatusResponseDataAllowance(ModelNormal):
         ('reason',): {
             'None': None,
             'MONTHLY': "monthly",
-            'DAILY': "daily",
             'PLAN': "plan",
+            'DAILY': "daily",
         },
     }
 

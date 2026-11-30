@@ -33,14 +33,14 @@ def lazy_import():
     from crossly.model.world.get_world_attendant_response_data_attendant_allowed_actions import GetWorldAttendantResponseDataAttendantAllowedActions
     from crossly.model.world.get_world_attendant_response_data_attendant_appearance import GetWorldAttendantResponseDataAttendantAppearance
     from crossly.model.world.get_world_attendant_response_data_attendant_personality import GetWorldAttendantResponseDataAttendantPersonality
+    from crossly.model.world.update_world_attendant_request_knowledge import UpdateWorldAttendantRequestKnowledge
     from crossly.model.world.update_world_attendant_response_data_hours import UpdateWorldAttendantResponseDataHours
-    from crossly.model.world.update_world_attendant_response_data_knowledge import UpdateWorldAttendantResponseDataKnowledge
     from crossly.model.world.update_world_attendant_response_data_languages_item import UpdateWorldAttendantResponseDataLanguagesItem
     globals()['GetWorldAttendantResponseDataAttendantAllowedActions'] = GetWorldAttendantResponseDataAttendantAllowedActions
     globals()['GetWorldAttendantResponseDataAttendantAppearance'] = GetWorldAttendantResponseDataAttendantAppearance
     globals()['GetWorldAttendantResponseDataAttendantPersonality'] = GetWorldAttendantResponseDataAttendantPersonality
+    globals()['UpdateWorldAttendantRequestKnowledge'] = UpdateWorldAttendantRequestKnowledge
     globals()['UpdateWorldAttendantResponseDataHours'] = UpdateWorldAttendantResponseDataHours
-    globals()['UpdateWorldAttendantResponseDataKnowledge'] = UpdateWorldAttendantResponseDataKnowledge
     globals()['UpdateWorldAttendantResponseDataLanguagesItem'] = UpdateWorldAttendantResponseDataLanguagesItem
 
 
@@ -103,7 +103,7 @@ class UpdateWorldAttendantResponseData(ModelNormal):
             'enabled': (bool,),  # noqa: E501
             'appearance': (GetWorldAttendantResponseDataAttendantAppearance,),  # noqa: E501
             'personality': (GetWorldAttendantResponseDataAttendantPersonality,),  # noqa: E501
-            'knowledge': (UpdateWorldAttendantResponseDataKnowledge,),  # noqa: E501
+            'knowledge': (UpdateWorldAttendantRequestKnowledge,),  # noqa: E501
             'languages': ([UpdateWorldAttendantResponseDataLanguagesItem],),  # noqa: E501
             'allowed_actions': (GetWorldAttendantResponseDataAttendantAllowedActions,),  # noqa: E501
             'showroom_ids': ([str],),  # noqa: E501
@@ -152,7 +152,7 @@ class UpdateWorldAttendantResponseData(ModelNormal):
             enabled (bool):
             appearance (GetWorldAttendantResponseDataAttendantAppearance):
             personality (GetWorldAttendantResponseDataAttendantPersonality):
-            knowledge (UpdateWorldAttendantResponseDataKnowledge):
+            knowledge (UpdateWorldAttendantRequestKnowledge):
             languages ([UpdateWorldAttendantResponseDataLanguagesItem]):
             allowed_actions (GetWorldAttendantResponseDataAttendantAllowedActions):
             showroom_ids ([str]): The showrooms (spatial_scenes ids) it stands in.
@@ -261,7 +261,7 @@ class UpdateWorldAttendantResponseData(ModelNormal):
             enabled (bool):
             appearance (GetWorldAttendantResponseDataAttendantAppearance):
             personality (GetWorldAttendantResponseDataAttendantPersonality):
-            knowledge (UpdateWorldAttendantResponseDataKnowledge):
+            knowledge (UpdateWorldAttendantRequestKnowledge):
             languages ([UpdateWorldAttendantResponseDataLanguagesItem]):
             allowed_actions (GetWorldAttendantResponseDataAttendantAllowedActions):
             showroom_ids ([str]): The showrooms (spatial_scenes ids) it stands in.

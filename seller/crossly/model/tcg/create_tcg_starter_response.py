@@ -30,8 +30,8 @@ from crossly.exceptions import ApiAttributeError
 
 
 def lazy_import():
-    from crossly.model.tcg.create_tcg_starter_response_data import CreateTcgStarterResponseData
-    globals()['CreateTcgStarterResponseData'] = CreateTcgStarterResponseData
+    from crossly.model.common.deck_id_request import DeckIdRequest
+    globals()['DeckIdRequest'] = DeckIdRequest
 
 
 class CreateTcgStarterResponse(ModelNormal):
@@ -80,7 +80,7 @@ class CreateTcgStarterResponse(ModelNormal):
         """
         lazy_import()
         return {
-            'data': (CreateTcgStarterResponseData,),  # noqa: E501
+            'data': (DeckIdRequest,),  # noqa: E501
         }
 
     @cached_property
@@ -103,7 +103,7 @@ class CreateTcgStarterResponse(ModelNormal):
         """CreateTcgStarterResponse - a model defined in OpenAPI
 
         Args:
-            data (CreateTcgStarterResponseData):
+            data (DeckIdRequest):
 
         Keyword Args:
             _check_type (bool): if True, values for parameters in openapi_types
@@ -188,7 +188,7 @@ class CreateTcgStarterResponse(ModelNormal):
         """CreateTcgStarterResponse - a model defined in OpenAPI
 
         Args:
-            data (CreateTcgStarterResponseData):
+            data (DeckIdRequest):
 
         Keyword Args:
             _check_type (bool): if True, values for parameters in openapi_types

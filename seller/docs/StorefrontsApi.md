@@ -16,7 +16,7 @@ Method | HTTP request | Description
 [**delete_storefront_section_by_section_id**](StorefrontsApi.md#delete_storefront_section_by_section_id) | **DELETE** /v1/storefronts/{id}/sections/{sectionId} | Remove a section from a store. Listings on a removed shelf stay live.
 [**delete_storefront_team_access**](StorefrontsApi.md#delete_storefront_team_access) | **DELETE** /v1/storefronts/team-access | Revoke a team member&#39;s access to one store (or their all-stores grant).
 [**get_hub_setup**](StorefrontsApi.md#get_hub_setup) | **GET** /v1/hub/setup/{section} | A Hub section&#39;s setup checklist: each step, whether it is done and the page that completes it. Derived from what exists, never stored.
-[**get_storefront_by_id**](StorefrontsApi.md#get_storefront_by_id) | **GET** /v1/storefronts/{id} | One store: name, slug, status (draft|live|paused|archived), isDefault, nameAuto, onboardedAt.
+[**get_storefront_by_id**](StorefrontsApi.md#get_storefront_by_id) | **GET** /v1/storefronts/{id} | One store: name, slug, status (draft|live|paused|archived), isDefault, nameAuto, onboardedAt, currency (null &#x3D; never chosen).
 [**get_storefront_onboarding**](StorefrontsApi.md#get_storefront_onboarding) | **GET** /v1/storefronts/onboarding | Crossly Shop setup state: whether you have a store, the generated name/slug a skip would use, each optional step and whether it is done, the listing-gate requirements, payouts readiness and the public URL once live.
 [**get_storefront_policy**](StorefrontsApi.md#get_storefront_policy) | **GET** /v1/storefronts/{id}/policies | A store&#39;s policies: per kind (shipping, return, payment) the preset the store picked (presetId, null &#x3D; your default) and what the store resolves to (resolvedPresetId, resolvedPresetName, level: store | seller_default | legacy | default, body).
 [**get_storefront_requirement**](StorefrontsApi.md#get_storefront_requirement) | **GET** /v1/storefronts/{id}/requirements | What this store still needs before a NEW Crossly listing can publish into it: ship_from, shipping_policy, return_policy, payouts — with where to fix each.
@@ -26,6 +26,7 @@ Method | HTTP request | Description
 [**list_storefront_team_access**](StorefrontsApi.md#list_storefront_team_access) | **GET** /v1/storefronts/team-access | Every active per-store grant you have made to team members (storefrontId null &#x3D; all stores).
 [**list_storefronts**](StorefrontsApi.md#list_storefronts) | **GET** /v1/storefronts | Your stores (default first). includeArchived&#x3D;true adds archived ones.
 [**update_storefront_by_id**](StorefrontsApi.md#update_storefront_by_id) | **PATCH** /v1/storefronts/{id} | Rename a store. Never changes the slug or your @handle.
+[**update_storefront_currency**](StorefrontsApi.md#update_storefront_currency) | **PUT** /v1/storefronts/{id}/currency | Set a store&#39;s currency (ISO 4217, e.g. GBP): what its inventory values, totals and analytics show in, and what a price sent without a currency is stored in.
 [**update_storefront_default**](StorefrontsApi.md#update_storefront_default) | **PUT** /v1/storefronts/{id}/default | Make this store your default (where a Crossly publish with no storefrontId lands).
 [**update_storefront_policy**](StorefrontsApi.md#update_storefront_policy) | **PUT** /v1/storefronts/{id}/policies | Set a store&#39;s policies: shippingPresetId, returnPresetId, paymentPresetId (a policy preset of that kind you own, or null for your default). Omitted &#x3D; unchanged. Listings in the store with no preset of their own follow these.
 [**update_storefront_section_by_section_id**](StorefrontsApi.md#update_storefront_section_by_section_id) | **PATCH** /v1/storefronts/{id}/sections/{sectionId} | Rename, show/hide, refill (listings shelves) or reconfigure one section of a store.
@@ -1011,7 +1012,7 @@ Name | Type | Description  | Notes
 # **get_storefront_by_id**
 > StorefrontResponse get_storefront_by_id(id)
 
-One store: name, slug, status (draft|live|paused|archived), isDefault, nameAuto, onboardedAt.
+One store: name, slug, status (draft|live|paused|archived), isDefault, nameAuto, onboardedAt, currency (null = never chosen).
 
 ### Example
 
@@ -1048,7 +1049,7 @@ with crossly.ApiClient(configuration) as api_client:
 
     # example passing only required values which don't have defaults set
     try:
-        # One store: name, slug, status (draft|live|paused|archived), isDefault, nameAuto, onboardedAt.
+        # One store: name, slug, status (draft|live|paused|archived), isDefault, nameAuto, onboardedAt, currency (null = never chosen).
         api_response = api_instance.get_storefront_by_id(id)
         pprint(api_response)
     except crossly.ApiException as e:
@@ -1415,7 +1416,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **get_storefront_slug_available**
-> GetStorefrontSlugAvailableResponse get_storefront_slug_available()
+> GetStorefrontSlugAvailableResponse get_storefront_slug_available(slug)
 
 Is this store slug free? Checks shape, reserved words, current slugs and retired ones.
 
@@ -1450,11 +1451,12 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = storefronts_api.StorefrontsApi(api_client)
+    slug = "slug_example" # str | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Is this store slug free? Checks shape, reserved words, current slugs and retired ones.
-        api_response = api_instance.get_storefront_slug_available()
+        api_response = api_instance.get_storefront_slug_available(slug)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling StorefrontsApi->get_storefront_slug_available: %s\n" % e)
@@ -1462,7 +1464,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **slug** | **str**|  |
 
 ### Return type
 
@@ -1688,11 +1693,13 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = storefronts_api.StorefrontsApi(api_client)
+    include_archived = "true" # str |  (optional)
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
+    # and optional values
     try:
         # Your stores (default first). includeArchived=true adds archived ones.
-        api_response = api_instance.list_storefronts()
+        api_response = api_instance.list_storefronts(include_archived=include_archived)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling StorefrontsApi->list_storefronts: %s\n" % e)
@@ -1700,7 +1707,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **include_archived** | **str**|  | [optional]
 
 ### Return type
 
@@ -1775,6 +1785,88 @@ with crossly.ApiClient(configuration) as api_client:
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling StorefrontsApi->update_storefront_by_id: %s\n" % e)
+```
+
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **str**|  |
+
+### Return type
+
+**StorefrontResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**400** | Error |  -  |
+**401** | Error |  -  |
+**403** | Error |  -  |
+**404** | Error |  -  |
+**429** | Error |  -  |
+**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **update_storefront_currency**
+> StorefrontResponse update_storefront_currency(id)
+
+Set a store's currency (ISO 4217, e.g. GBP): what its inventory values, totals and analytics show in, and what a price sent without a currency is stored in.
+
+### Example
+
+* Bearer Authentication (PersonalAccessToken):
+
+```python
+import time
+import crossly
+from crossly.api import storefronts_api
+from crossly.model.common.error import Error
+from crossly.model.common.storefront_response import StorefrontResponse
+from pprint import pprint
+# Defining the host is optional and defaults to https://crossly.net/api
+# See configuration.py for a list of all supported configuration parameters.
+configuration = crossly.Configuration(
+    host = "https://crossly.net/api"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure Bearer authorization: PersonalAccessToken
+configuration = crossly.Configuration(
+    access_token = 'YOUR_BEARER_TOKEN'
+)
+
+# Enter a context with an instance of the API client
+with crossly.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = storefronts_api.StorefrontsApi(api_client)
+    id = "id_example" # str | 
+
+    # example passing only required values which don't have defaults set
+    try:
+        # Set a store's currency (ISO 4217, e.g. GBP): what its inventory values, totals and analytics show in, and what a price sent without a currency is stored in.
+        api_response = api_instance.update_storefront_currency(id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling StorefrontsApi->update_storefront_currency: %s\n" % e)
 ```
 
 

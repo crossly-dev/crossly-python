@@ -21,11 +21,22 @@ from crossly.model_utils import (  # noqa: F401
     none_type,
     validate_and_convert_types
 )
+from crossly.model.creator.create_creator_card_game_publish_response import CreateCreatorCardGamePublishResponse
+from crossly.model.creator.create_creator_card_set_art_request import CreateCreatorCardSetArtRequest
 from crossly.model.creator.create_creator_card_set_publish_response import CreateCreatorCardSetPublishResponse
+from crossly.model.creator.create_creator_card_set_request import CreateCreatorCardSetRequest
+from crossly.model.creator.create_creator_creation_submit_request import CreateCreatorCreationSubmitRequest
 from crossly.model.creator.create_creator_creation_submit_response import CreateCreatorCreationSubmitResponse
 from crossly.model.creator.create_creator_import_commit_response import CreateCreatorImportCommitResponse
+from crossly.model.creator.create_creator_import_request import CreateCreatorImportRequest
+from crossly.model.creator.create_creator_item_model_check_request import CreateCreatorItemModelCheckRequest
 from crossly.model.creator.create_creator_item_model_check_response import CreateCreatorItemModelCheckResponse
+from crossly.model.creator.create_creator_item_model_request import CreateCreatorItemModelRequest
 from crossly.model.creator.create_creator_item_preview_response import CreateCreatorItemPreviewResponse
+from crossly.model.creator.create_creator_item_wearable_request import CreateCreatorItemWearableRequest
+from crossly.model.creator.create_creator_item_wearable_submit_request import CreateCreatorItemWearableSubmitRequest
+from crossly.model.creator.create_creator_review_reply_request import CreateCreatorReviewReplyRequest
+from crossly.model.common.creator_card_game_response import CreatorCardGameResponse
 from crossly.model.common.creator_card_set_response import CreatorCardSetResponse
 from crossly.model.common.creator_item_model_response import CreatorItemModelResponse
 from crossly.model.common.creator_item_wearable_response import CreatorItemWearableResponse
@@ -42,6 +53,7 @@ from crossly.model.creator.get_creator_item_template_response import GetCreatorI
 from crossly.model.creator.get_creator_minting_response import GetCreatorMintingResponse
 from crossly.model.creator.get_creator_overview_response import GetCreatorOverviewResponse
 from crossly.model.creator.get_creator_template_response import GetCreatorTemplateResponse
+from crossly.model.creator.list_creator_card_games_response import ListCreatorCardGamesResponse
 from crossly.model.creator.list_creator_card_sets_response import ListCreatorCardSetsResponse
 from crossly.model.creator.list_creator_creation_reviews_response import ListCreatorCreationReviewsResponse
 from crossly.model.creator.list_creator_creations_response import ListCreatorCreationsResponse
@@ -51,6 +63,9 @@ from crossly.model.creator.list_creator_item_models_response import ListCreatorI
 from crossly.model.creator.list_creator_item_wearables_response import ListCreatorItemWearablesResponse
 from crossly.model.creator.list_creator_items_response import ListCreatorItemsResponse
 from crossly.model.creator.list_creator_reviews_response import ListCreatorReviewsResponse
+from crossly.model.common.reason_request import ReasonRequest
+from crossly.model.common.reason_request2 import ReasonRequest2
+from crossly.model.creator.update_creator_item_wearable_request import UpdateCreatorItemWearableRequest
 
 
 class CreatorStudioApi(object):
@@ -64,14 +79,14 @@ class CreatorStudioApi(object):
         if api_client is None:
             api_client = ApiClient()
         self.api_client = api_client
-        self.create_creator_card_set_endpoint = _Endpoint(
+        self.create_creator_card_game_endpoint = _Endpoint(
             settings={
-                'response_type': (CreatorCardSetResponse,),
+                'response_type': (CreatorCardGameResponse,),
                 'auth': [
                     'PersonalAccessToken'
                 ],
-                'endpoint_path': '/v1/creator/cards/sets',
-                'operation_id': 'create_creator_card_set',
+                'endpoint_path': '/v1/creator/cards/games',
+                'operation_id': 'create_creator_card_game',
                 'http_method': 'POST',
                 'servers': None,
             },
@@ -108,6 +123,158 @@ class CreatorStudioApi(object):
             },
             api_client=api_client
         )
+        self.create_creator_card_game_check_endpoint = _Endpoint(
+            settings={
+                'response_type': (CreatorCardGameResponse,),
+                'auth': [
+                    'PersonalAccessToken'
+                ],
+                'endpoint_path': '/v1/creator/cards/games/{id}/check',
+                'operation_id': 'create_creator_card_game_check',
+                'http_method': 'POST',
+                'servers': None,
+            },
+            params_map={
+                'all': [
+                    'id',
+                ],
+                'required': [
+                    'id',
+                ],
+                'nullable': [
+                ],
+                'enum': [
+                ],
+                'validation': [
+                ]
+            },
+            root_map={
+                'validations': {
+                },
+                'allowed_values': {
+                },
+                'openapi_types': {
+                    'id':
+                        (str,),
+                },
+                'attribute_map': {
+                    'id': 'id',
+                },
+                'location_map': {
+                    'id': 'path',
+                },
+                'collection_format_map': {
+                }
+            },
+            headers_map={
+                'accept': [
+                    'application/json'
+                ],
+                'content_type': [],
+            },
+            api_client=api_client
+        )
+        self.create_creator_card_game_publish_endpoint = _Endpoint(
+            settings={
+                'response_type': (CreateCreatorCardGamePublishResponse,),
+                'auth': [
+                    'PersonalAccessToken'
+                ],
+                'endpoint_path': '/v1/creator/cards/games/{id}/publish',
+                'operation_id': 'create_creator_card_game_publish',
+                'http_method': 'POST',
+                'servers': None,
+            },
+            params_map={
+                'all': [
+                    'id',
+                ],
+                'required': [
+                    'id',
+                ],
+                'nullable': [
+                ],
+                'enum': [
+                ],
+                'validation': [
+                ]
+            },
+            root_map={
+                'validations': {
+                },
+                'allowed_values': {
+                },
+                'openapi_types': {
+                    'id':
+                        (str,),
+                },
+                'attribute_map': {
+                    'id': 'id',
+                },
+                'location_map': {
+                    'id': 'path',
+                },
+                'collection_format_map': {
+                }
+            },
+            headers_map={
+                'accept': [
+                    'application/json'
+                ],
+                'content_type': [],
+            },
+            api_client=api_client
+        )
+        self.create_creator_card_set_endpoint = _Endpoint(
+            settings={
+                'response_type': (CreatorCardSetResponse,),
+                'auth': [
+                    'PersonalAccessToken'
+                ],
+                'endpoint_path': '/v1/creator/cards/sets',
+                'operation_id': 'create_creator_card_set',
+                'http_method': 'POST',
+                'servers': None,
+            },
+            params_map={
+                'all': [
+                    'create_creator_card_set_request',
+                ],
+                'required': [],
+                'nullable': [
+                ],
+                'enum': [
+                ],
+                'validation': [
+                ]
+            },
+            root_map={
+                'validations': {
+                },
+                'allowed_values': {
+                },
+                'openapi_types': {
+                    'create_creator_card_set_request':
+                        (CreateCreatorCardSetRequest,),
+                },
+                'attribute_map': {
+                },
+                'location_map': {
+                    'create_creator_card_set_request': 'body',
+                },
+                'collection_format_map': {
+                }
+            },
+            headers_map={
+                'accept': [
+                    'application/json'
+                ],
+                'content_type': [
+                    'application/json'
+                ]
+            },
+            api_client=api_client
+        )
         self.create_creator_card_set_art_endpoint = _Endpoint(
             settings={
                 'response_type': (CreatorCardSetResponse,),
@@ -123,6 +290,7 @@ class CreatorStudioApi(object):
                 'all': [
                     'id',
                     'slug',
+                    'create_creator_card_set_art_request',
                 ],
                 'required': [
                     'id',
@@ -145,6 +313,8 @@ class CreatorStudioApi(object):
                         (str,),
                     'slug':
                         (str,),
+                    'create_creator_card_set_art_request':
+                        (CreateCreatorCardSetArtRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
@@ -153,6 +323,7 @@ class CreatorStudioApi(object):
                 'location_map': {
                     'id': 'path',
                     'slug': 'path',
+                    'create_creator_card_set_art_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -161,7 +332,9 @@ class CreatorStudioApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -282,6 +455,7 @@ class CreatorStudioApi(object):
                 'all': [
                     'format',
                     'id',
+                    'create_creator_creation_submit_request',
                 ],
                 'required': [
                     'format',
@@ -304,6 +478,8 @@ class CreatorStudioApi(object):
                         (str,),
                     'id':
                         (str,),
+                    'create_creator_creation_submit_request':
+                        (CreateCreatorCreationSubmitRequest,),
                 },
                 'attribute_map': {
                     'format': 'format',
@@ -312,6 +488,7 @@ class CreatorStudioApi(object):
                 'location_map': {
                     'format': 'path',
                     'id': 'path',
+                    'create_creator_creation_submit_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -320,7 +497,9 @@ class CreatorStudioApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -337,6 +516,7 @@ class CreatorStudioApi(object):
             },
             params_map={
                 'all': [
+                    'create_creator_import_request',
                 ],
                 'required': [],
                 'nullable': [
@@ -352,10 +532,13 @@ class CreatorStudioApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_creator_import_request':
+                        (CreateCreatorImportRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_creator_import_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -364,7 +547,9 @@ class CreatorStudioApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -432,6 +617,7 @@ class CreatorStudioApi(object):
             },
             params_map={
                 'all': [
+                    'create_creator_item_model_request',
                 ],
                 'required': [],
                 'nullable': [
@@ -447,10 +633,13 @@ class CreatorStudioApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_creator_item_model_request':
+                        (CreateCreatorItemModelRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_creator_item_model_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -459,7 +648,9 @@ class CreatorStudioApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -476,6 +667,7 @@ class CreatorStudioApi(object):
             },
             params_map={
                 'all': [
+                    'create_creator_item_model_check_request',
                 ],
                 'required': [],
                 'nullable': [
@@ -491,10 +683,13 @@ class CreatorStudioApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_creator_item_model_check_request':
+                        (CreateCreatorItemModelCheckRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_creator_item_model_check_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -503,7 +698,9 @@ class CreatorStudioApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -571,6 +768,7 @@ class CreatorStudioApi(object):
             },
             params_map={
                 'all': [
+                    'create_creator_card_set_art_request',
                 ],
                 'required': [],
                 'nullable': [
@@ -586,10 +784,13 @@ class CreatorStudioApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_creator_card_set_art_request':
+                        (CreateCreatorCardSetArtRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_creator_card_set_art_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -598,7 +799,9 @@ class CreatorStudioApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -615,6 +818,7 @@ class CreatorStudioApi(object):
             },
             params_map={
                 'all': [
+                    'create_creator_item_wearable_request',
                 ],
                 'required': [],
                 'nullable': [
@@ -630,10 +834,13 @@ class CreatorStudioApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_creator_item_wearable_request':
+                        (CreateCreatorItemWearableRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_creator_item_wearable_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -642,7 +849,9 @@ class CreatorStudioApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -660,6 +869,7 @@ class CreatorStudioApi(object):
             params_map={
                 'all': [
                     'id',
+                    'create_creator_item_wearable_submit_request',
                 ],
                 'required': [
                     'id',
@@ -679,12 +889,15 @@ class CreatorStudioApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'create_creator_item_wearable_submit_request':
+                        (CreateCreatorItemWearableSubmitRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'create_creator_item_wearable_submit_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -693,7 +906,9 @@ class CreatorStudioApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -711,6 +926,7 @@ class CreatorStudioApi(object):
             params_map={
                 'all': [
                     'review_id',
+                    'reason_request2',
                 ],
                 'required': [
                     'review_id',
@@ -730,12 +946,15 @@ class CreatorStudioApi(object):
                 'openapi_types': {
                     'review_id':
                         (str,),
+                    'reason_request2':
+                        (ReasonRequest2,),
                 },
                 'attribute_map': {
                     'review_id': 'reviewId',
                 },
                 'location_map': {
                     'review_id': 'path',
+                    'reason_request2': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -744,7 +963,9 @@ class CreatorStudioApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -762,6 +983,7 @@ class CreatorStudioApi(object):
             params_map={
                 'all': [
                     'review_id',
+                    'create_creator_review_reply_request',
                 ],
                 'required': [
                     'review_id',
@@ -781,12 +1003,15 @@ class CreatorStudioApi(object):
                 'openapi_types': {
                     'review_id':
                         (str,),
+                    'create_creator_review_reply_request':
+                        (CreateCreatorReviewReplyRequest,),
                 },
                 'attribute_map': {
                     'review_id': 'reviewId',
                 },
                 'location_map': {
                     'review_id': 'path',
+                    'create_creator_review_reply_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -795,7 +1020,9 @@ class CreatorStudioApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -813,6 +1040,7 @@ class CreatorStudioApi(object):
             params_map={
                 'all': [
                     'review_id',
+                    'reason_request',
                 ],
                 'required': [
                     'review_id',
@@ -832,12 +1060,15 @@ class CreatorStudioApi(object):
                 'openapi_types': {
                     'review_id':
                         (str,),
+                    'reason_request':
+                        (ReasonRequest,),
                 },
                 'attribute_map': {
                     'review_id': 'reviewId',
                 },
                 'location_map': {
                     'review_id': 'path',
+                    'reason_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -846,7 +1077,9 @@ class CreatorStudioApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -889,6 +1122,57 @@ class CreatorStudioApi(object):
                 },
                 'location_map': {
                     'review_id': 'path',
+                },
+                'collection_format_map': {
+                }
+            },
+            headers_map={
+                'accept': [
+                    'application/json'
+                ],
+                'content_type': [],
+            },
+            api_client=api_client
+        )
+        self.delete_creator_card_game_endpoint = _Endpoint(
+            settings={
+                'response_type': None,
+                'auth': [
+                    'PersonalAccessToken'
+                ],
+                'endpoint_path': '/v1/creator/cards/games/{id}',
+                'operation_id': 'delete_creator_card_game',
+                'http_method': 'DELETE',
+                'servers': None,
+            },
+            params_map={
+                'all': [
+                    'id',
+                ],
+                'required': [
+                    'id',
+                ],
+                'nullable': [
+                ],
+                'enum': [
+                ],
+                'validation': [
+                ]
+            },
+            root_map={
+                'validations': {
+                },
+                'allowed_values': {
+                },
+                'openapi_types': {
+                    'id':
+                        (str,),
+                },
+                'attribute_map': {
+                    'id': 'id',
+                },
+                'location_map': {
+                    'id': 'path',
                 },
                 'collection_format_map': {
                 }
@@ -1012,6 +1296,57 @@ class CreatorStudioApi(object):
                 'endpoint_path': '/v1/creator/items/wearables/{id}',
                 'operation_id': 'delete_creator_item_wearable',
                 'http_method': 'DELETE',
+                'servers': None,
+            },
+            params_map={
+                'all': [
+                    'id',
+                ],
+                'required': [
+                    'id',
+                ],
+                'nullable': [
+                ],
+                'enum': [
+                ],
+                'validation': [
+                ]
+            },
+            root_map={
+                'validations': {
+                },
+                'allowed_values': {
+                },
+                'openapi_types': {
+                    'id':
+                        (str,),
+                },
+                'attribute_map': {
+                    'id': 'id',
+                },
+                'location_map': {
+                    'id': 'path',
+                },
+                'collection_format_map': {
+                }
+            },
+            headers_map={
+                'accept': [
+                    'application/json'
+                ],
+                'content_type': [],
+            },
+            api_client=api_client
+        )
+        self.get_creator_card_game_endpoint = _Endpoint(
+            settings={
+                'response_type': (CreatorCardGameResponse,),
+                'auth': [
+                    'PersonalAccessToken'
+                ],
+                'endpoint_path': '/v1/creator/cards/games/{id}',
+                'operation_id': 'get_creator_card_game',
+                'http_method': 'GET',
                 'servers': None,
             },
             params_map={
@@ -1943,6 +2278,50 @@ class CreatorStudioApi(object):
             },
             api_client=api_client
         )
+        self.list_creator_card_games_endpoint = _Endpoint(
+            settings={
+                'response_type': (ListCreatorCardGamesResponse,),
+                'auth': [
+                    'PersonalAccessToken'
+                ],
+                'endpoint_path': '/v1/creator/cards/games',
+                'operation_id': 'list_creator_card_games',
+                'http_method': 'GET',
+                'servers': None,
+            },
+            params_map={
+                'all': [
+                ],
+                'required': [],
+                'nullable': [
+                ],
+                'enum': [
+                ],
+                'validation': [
+                ]
+            },
+            root_map={
+                'validations': {
+                },
+                'allowed_values': {
+                },
+                'openapi_types': {
+                },
+                'attribute_map': {
+                },
+                'location_map': {
+                },
+                'collection_format_map': {
+                }
+            },
+            headers_map={
+                'accept': [
+                    'application/json'
+                ],
+                'content_type': [],
+            },
+            api_client=api_client
+        )
         self.list_creator_card_sets_endpoint = _Endpoint(
             settings={
                 'response_type': (ListCreatorCardSetsResponse,),
@@ -2002,6 +2381,8 @@ class CreatorStudioApi(object):
                 'all': [
                     'format',
                     'id',
+                    'cursor',
+                    'limit',
                 ],
                 'required': [
                     'format',
@@ -2024,14 +2405,22 @@ class CreatorStudioApi(object):
                         (str,),
                     'id':
                         (str,),
+                    'cursor':
+                        (str,),
+                    'limit':
+                        (float,),
                 },
                 'attribute_map': {
                     'format': 'format',
                     'id': 'id',
+                    'cursor': 'cursor',
+                    'limit': 'limit',
                 },
                 'location_map': {
                     'format': 'path',
                     'id': 'path',
+                    'cursor': 'query',
+                    'limit': 'query',
                 },
                 'collection_format_map': {
                 }
@@ -2057,11 +2446,19 @@ class CreatorStudioApi(object):
             },
             params_map={
                 'all': [
+                    'kind',
+                    'format',
+                    'status',
+                    'collection',
+                    'q',
                 ],
                 'required': [],
                 'nullable': [
                 ],
                 'enum': [
+                    'kind',
+                    'format',
+                    'status',
                 ],
                 'validation': [
                 ]
@@ -2070,12 +2467,60 @@ class CreatorStudioApi(object):
                 'validations': {
                 },
                 'allowed_values': {
+                    ('kind',): {
+
+                        "ITEM": "item",
+                        "DECOR": "decor",
+                        "INTERACTIVE": "interactive",
+                        "CARD": "card",
+                        "GAME": "game"
+                    },
+                    ('format',): {
+
+                        "WEARABLE": "wearable",
+                        "MODEL": "model",
+                        "DECOR": "decor",
+                        "INTERACTIVE": "interactive",
+                        "CARD": "card",
+                        "CLASSIC_GAME": "classic_game",
+                        "CARD_GAME": "card_game"
+                    },
+                    ('status',): {
+
+                        "DRAFT": "draft",
+                        "LIVE": "live",
+                        "PAUSED": "paused",
+                        "IN_REVIEW": "in_review",
+                        "CHANGES_REQUESTED": "changes_requested",
+                        "REJECTED": "rejected",
+                        "RETIRED": "retired"
+                    },
                 },
                 'openapi_types': {
+                    'kind':
+                        (str,),
+                    'format':
+                        (str,),
+                    'status':
+                        (str,),
+                    'collection':
+                        (str,),
+                    'q':
+                        (str,),
                 },
                 'attribute_map': {
+                    'kind': 'kind',
+                    'format': 'format',
+                    'status': 'status',
+                    'collection': 'collection',
+                    'q': 'q',
                 },
                 'location_map': {
+                    'kind': 'query',
+                    'format': 'query',
+                    'status': 'query',
+                    'collection': 'query',
+                    'q': 'query',
                 },
                 'collection_format_map': {
                 }
@@ -2589,6 +3034,57 @@ class CreatorStudioApi(object):
             },
             api_client=api_client
         )
+        self.update_creator_card_game_endpoint = _Endpoint(
+            settings={
+                'response_type': (CreatorCardGameResponse,),
+                'auth': [
+                    'PersonalAccessToken'
+                ],
+                'endpoint_path': '/v1/creator/cards/games/{id}',
+                'operation_id': 'update_creator_card_game',
+                'http_method': 'PUT',
+                'servers': None,
+            },
+            params_map={
+                'all': [
+                    'id',
+                ],
+                'required': [
+                    'id',
+                ],
+                'nullable': [
+                ],
+                'enum': [
+                ],
+                'validation': [
+                ]
+            },
+            root_map={
+                'validations': {
+                },
+                'allowed_values': {
+                },
+                'openapi_types': {
+                    'id':
+                        (str,),
+                },
+                'attribute_map': {
+                    'id': 'id',
+                },
+                'location_map': {
+                    'id': 'path',
+                },
+                'collection_format_map': {
+                }
+            },
+            headers_map={
+                'accept': [
+                    'application/json'
+                ],
+                'content_type': [],
+            },
+            api_client=api_client
+        )
         self.update_creator_card_set_endpoint = _Endpoint(
             settings={
                 'response_type': (CreatorCardSetResponse,),
@@ -2705,6 +3201,7 @@ class CreatorStudioApi(object):
             params_map={
                 'all': [
                     'id',
+                    'update_creator_item_wearable_request',
                 ],
                 'required': [
                     'id',
@@ -2724,12 +3221,15 @@ class CreatorStudioApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'update_creator_item_wearable_request':
+                        (UpdateCreatorItemWearableRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'update_creator_item_wearable_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -2738,10 +3238,238 @@ class CreatorStudioApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
+
+    def create_creator_card_game(
+        self,
+        **kwargs
+    ):
+        """Compose a card game from your card sets: a game id, its own set code, a name and the set ids; optionally the deck size (8-40), copies per card (1-4), the win condition (most points, or first to N) and the cover (a card with art, or a colour). Paid seller plans only.  # noqa: E501
+
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.create_creator_card_game(async_req=True)
+        >>> result = thread.get()
+
+
+        Keyword Args:
+            _return_http_data_only (bool): response data without head status
+                code and headers. Default is True.
+            _preload_content (bool): if False, the urllib3.HTTPResponse object
+                will be returned without reading/decoding response data.
+                Default is True.
+            _request_timeout (int/float/tuple): timeout setting for this request. If
+                one number provided, it will be total request timeout. It can also
+                be a pair (tuple) of (connection, read) timeouts.
+                Default is None.
+            _check_input_type (bool): specifies if type checking
+                should be done one the data sent to the server.
+                Default is True.
+            _check_return_type (bool): specifies if type checking
+                should be done one the data received from the server.
+                Default is True.
+            _spec_property_naming (bool): True if the variable names in the input data
+                are serialized names, as specified in the OpenAPI document.
+                False if the variable names in the input data
+                are pythonic names, e.g. snake case (default)
+            _content_type (str/None): force body content-type.
+                Default is None and content-type will be predicted by allowed
+                content-types and body.
+            _host_index (int/None): specifies the index of the server
+                that we want to use.
+                Default is read from the configuration.
+            async_req (bool): execute request asynchronously
+
+        Returns:
+            CreatorCardGameResponse
+                If the method is called asynchronously, returns the request
+                thread.
+        """
+        kwargs['async_req'] = kwargs.get(
+            'async_req', False
+        )
+        kwargs['_return_http_data_only'] = kwargs.get(
+            '_return_http_data_only', True
+        )
+        kwargs['_preload_content'] = kwargs.get(
+            '_preload_content', True
+        )
+        kwargs['_request_timeout'] = kwargs.get(
+            '_request_timeout', None
+        )
+        kwargs['_check_input_type'] = kwargs.get(
+            '_check_input_type', True
+        )
+        kwargs['_check_return_type'] = kwargs.get(
+            '_check_return_type', True
+        )
+        kwargs['_spec_property_naming'] = kwargs.get(
+            '_spec_property_naming', False
+        )
+        kwargs['_content_type'] = kwargs.get(
+            '_content_type')
+        kwargs['_host_index'] = kwargs.get('_host_index')
+        return self.create_creator_card_game_endpoint.call_with_http_info(**kwargs)
+
+    def create_creator_card_game_check(
+        self,
+        id,
+        **kwargs
+    ):
+        """The full check publish runs: issues, tcgStaticConformance and bot-vs-bot games of the composed rules.  # noqa: E501
+
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.create_creator_card_game_check(id, async_req=True)
+        >>> result = thread.get()
+
+        Args:
+            id (str):
+
+        Keyword Args:
+            _return_http_data_only (bool): response data without head status
+                code and headers. Default is True.
+            _preload_content (bool): if False, the urllib3.HTTPResponse object
+                will be returned without reading/decoding response data.
+                Default is True.
+            _request_timeout (int/float/tuple): timeout setting for this request. If
+                one number provided, it will be total request timeout. It can also
+                be a pair (tuple) of (connection, read) timeouts.
+                Default is None.
+            _check_input_type (bool): specifies if type checking
+                should be done one the data sent to the server.
+                Default is True.
+            _check_return_type (bool): specifies if type checking
+                should be done one the data received from the server.
+                Default is True.
+            _spec_property_naming (bool): True if the variable names in the input data
+                are serialized names, as specified in the OpenAPI document.
+                False if the variable names in the input data
+                are pythonic names, e.g. snake case (default)
+            _content_type (str/None): force body content-type.
+                Default is None and content-type will be predicted by allowed
+                content-types and body.
+            _host_index (int/None): specifies the index of the server
+                that we want to use.
+                Default is read from the configuration.
+            async_req (bool): execute request asynchronously
+
+        Returns:
+            CreatorCardGameResponse
+                If the method is called asynchronously, returns the request
+                thread.
+        """
+        kwargs['async_req'] = kwargs.get(
+            'async_req', False
+        )
+        kwargs['_return_http_data_only'] = kwargs.get(
+            '_return_http_data_only', True
+        )
+        kwargs['_preload_content'] = kwargs.get(
+            '_preload_content', True
+        )
+        kwargs['_request_timeout'] = kwargs.get(
+            '_request_timeout', None
+        )
+        kwargs['_check_input_type'] = kwargs.get(
+            '_check_input_type', True
+        )
+        kwargs['_check_return_type'] = kwargs.get(
+            '_check_return_type', True
+        )
+        kwargs['_spec_property_naming'] = kwargs.get(
+            '_spec_property_naming', False
+        )
+        kwargs['_content_type'] = kwargs.get(
+            '_content_type')
+        kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['id'] = \
+            id
+        return self.create_creator_card_game_check_endpoint.call_with_http_info(**kwargs)
+
+    def create_creator_card_game_publish(
+        self,
+        id,
+        **kwargs
+    ):
+        """Publish: the composition must pass its check; its cards, the composed rules, art and cover are packaged and submitted as a new immutable version for review, through the same intake as every card game.  # noqa: E501
+
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.create_creator_card_game_publish(id, async_req=True)
+        >>> result = thread.get()
+
+        Args:
+            id (str):
+
+        Keyword Args:
+            _return_http_data_only (bool): response data without head status
+                code and headers. Default is True.
+            _preload_content (bool): if False, the urllib3.HTTPResponse object
+                will be returned without reading/decoding response data.
+                Default is True.
+            _request_timeout (int/float/tuple): timeout setting for this request. If
+                one number provided, it will be total request timeout. It can also
+                be a pair (tuple) of (connection, read) timeouts.
+                Default is None.
+            _check_input_type (bool): specifies if type checking
+                should be done one the data sent to the server.
+                Default is True.
+            _check_return_type (bool): specifies if type checking
+                should be done one the data received from the server.
+                Default is True.
+            _spec_property_naming (bool): True if the variable names in the input data
+                are serialized names, as specified in the OpenAPI document.
+                False if the variable names in the input data
+                are pythonic names, e.g. snake case (default)
+            _content_type (str/None): force body content-type.
+                Default is None and content-type will be predicted by allowed
+                content-types and body.
+            _host_index (int/None): specifies the index of the server
+                that we want to use.
+                Default is read from the configuration.
+            async_req (bool): execute request asynchronously
+
+        Returns:
+            CreateCreatorCardGamePublishResponse
+                If the method is called asynchronously, returns the request
+                thread.
+        """
+        kwargs['async_req'] = kwargs.get(
+            'async_req', False
+        )
+        kwargs['_return_http_data_only'] = kwargs.get(
+            '_return_http_data_only', True
+        )
+        kwargs['_preload_content'] = kwargs.get(
+            '_preload_content', True
+        )
+        kwargs['_request_timeout'] = kwargs.get(
+            '_request_timeout', None
+        )
+        kwargs['_check_input_type'] = kwargs.get(
+            '_check_input_type', True
+        )
+        kwargs['_check_return_type'] = kwargs.get(
+            '_check_return_type', True
+        )
+        kwargs['_spec_property_naming'] = kwargs.get(
+            '_spec_property_naming', False
+        )
+        kwargs['_content_type'] = kwargs.get(
+            '_content_type')
+        kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['id'] = \
+            id
+        return self.create_creator_card_game_publish_endpoint.call_with_http_info(**kwargs)
 
     def create_creator_card_set(
         self,
@@ -2757,6 +3485,7 @@ class CreatorStudioApi(object):
 
 
         Keyword Args:
+            create_creator_card_set_request (CreateCreatorCardSetRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -2834,6 +3563,7 @@ class CreatorStudioApi(object):
             slug (str):
 
         Keyword Args:
+            create_creator_card_set_art_request (CreateCreatorCardSetArtRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -3069,6 +3799,7 @@ class CreatorStudioApi(object):
             id (str):
 
         Keyword Args:
+            create_creator_creation_submit_request (CreateCreatorCreationSubmitRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -3145,6 +3876,7 @@ class CreatorStudioApi(object):
 
 
         Keyword Args:
+            create_creator_import_request (CreateCreatorImportRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -3294,6 +4026,7 @@ class CreatorStudioApi(object):
 
 
         Keyword Args:
+            create_creator_item_model_request (CreateCreatorItemModelRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -3366,6 +4099,7 @@ class CreatorStudioApi(object):
 
 
         Keyword Args:
+            create_creator_item_model_check_request (CreateCreatorItemModelCheckRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -3515,6 +4249,7 @@ class CreatorStudioApi(object):
 
 
         Keyword Args:
+            create_creator_card_set_art_request (CreateCreatorCardSetArtRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -3587,6 +4322,7 @@ class CreatorStudioApi(object):
 
 
         Keyword Args:
+            create_creator_item_wearable_request (CreateCreatorItemWearableRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -3662,6 +4398,7 @@ class CreatorStudioApi(object):
             id (str):
 
         Keyword Args:
+            create_creator_item_wearable_submit_request (CreateCreatorItemWearableSubmitRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -3739,6 +4476,7 @@ class CreatorStudioApi(object):
             review_id (str):
 
         Keyword Args:
+            reason_request2 (ReasonRequest2): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -3816,6 +4554,7 @@ class CreatorStudioApi(object):
             review_id (str):
 
         Keyword Args:
+            create_creator_review_reply_request (CreateCreatorReviewReplyRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -3893,6 +4632,7 @@ class CreatorStudioApi(object):
             review_id (str):
 
         Keyword Args:
+            reason_request (ReasonRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -4029,6 +4769,83 @@ class CreatorStudioApi(object):
         kwargs['review_id'] = \
             review_id
         return self.create_creator_review_unhide_endpoint.call_with_http_info(**kwargs)
+
+    def delete_creator_card_game(
+        self,
+        id,
+        **kwargs
+    ):
+        """Delete a composed card game that was never published.  # noqa: E501
+
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.delete_creator_card_game(id, async_req=True)
+        >>> result = thread.get()
+
+        Args:
+            id (str):
+
+        Keyword Args:
+            _return_http_data_only (bool): response data without head status
+                code and headers. Default is True.
+            _preload_content (bool): if False, the urllib3.HTTPResponse object
+                will be returned without reading/decoding response data.
+                Default is True.
+            _request_timeout (int/float/tuple): timeout setting for this request. If
+                one number provided, it will be total request timeout. It can also
+                be a pair (tuple) of (connection, read) timeouts.
+                Default is None.
+            _check_input_type (bool): specifies if type checking
+                should be done one the data sent to the server.
+                Default is True.
+            _check_return_type (bool): specifies if type checking
+                should be done one the data received from the server.
+                Default is True.
+            _spec_property_naming (bool): True if the variable names in the input data
+                are serialized names, as specified in the OpenAPI document.
+                False if the variable names in the input data
+                are pythonic names, e.g. snake case (default)
+            _content_type (str/None): force body content-type.
+                Default is None and content-type will be predicted by allowed
+                content-types and body.
+            _host_index (int/None): specifies the index of the server
+                that we want to use.
+                Default is read from the configuration.
+            async_req (bool): execute request asynchronously
+
+        Returns:
+            None
+                If the method is called asynchronously, returns the request
+                thread.
+        """
+        kwargs['async_req'] = kwargs.get(
+            'async_req', False
+        )
+        kwargs['_return_http_data_only'] = kwargs.get(
+            '_return_http_data_only', True
+        )
+        kwargs['_preload_content'] = kwargs.get(
+            '_preload_content', True
+        )
+        kwargs['_request_timeout'] = kwargs.get(
+            '_request_timeout', None
+        )
+        kwargs['_check_input_type'] = kwargs.get(
+            '_check_input_type', True
+        )
+        kwargs['_check_return_type'] = kwargs.get(
+            '_check_return_type', True
+        )
+        kwargs['_spec_property_naming'] = kwargs.get(
+            '_spec_property_naming', False
+        )
+        kwargs['_content_type'] = kwargs.get(
+            '_content_type')
+        kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['id'] = \
+            id
+        return self.delete_creator_card_game_endpoint.call_with_http_info(**kwargs)
 
     def delete_creator_card_set(
         self,
@@ -4260,6 +5077,83 @@ class CreatorStudioApi(object):
         kwargs['id'] = \
             id
         return self.delete_creator_item_wearable_endpoint.call_with_http_info(**kwargs)
+
+    def get_creator_card_game(
+        self,
+        id,
+        **kwargs
+    ):
+        """One composed card game with its check: issues by field and conformance problems.  # noqa: E501
+
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.get_creator_card_game(id, async_req=True)
+        >>> result = thread.get()
+
+        Args:
+            id (str):
+
+        Keyword Args:
+            _return_http_data_only (bool): response data without head status
+                code and headers. Default is True.
+            _preload_content (bool): if False, the urllib3.HTTPResponse object
+                will be returned without reading/decoding response data.
+                Default is True.
+            _request_timeout (int/float/tuple): timeout setting for this request. If
+                one number provided, it will be total request timeout. It can also
+                be a pair (tuple) of (connection, read) timeouts.
+                Default is None.
+            _check_input_type (bool): specifies if type checking
+                should be done one the data sent to the server.
+                Default is True.
+            _check_return_type (bool): specifies if type checking
+                should be done one the data received from the server.
+                Default is True.
+            _spec_property_naming (bool): True if the variable names in the input data
+                are serialized names, as specified in the OpenAPI document.
+                False if the variable names in the input data
+                are pythonic names, e.g. snake case (default)
+            _content_type (str/None): force body content-type.
+                Default is None and content-type will be predicted by allowed
+                content-types and body.
+            _host_index (int/None): specifies the index of the server
+                that we want to use.
+                Default is read from the configuration.
+            async_req (bool): execute request asynchronously
+
+        Returns:
+            CreatorCardGameResponse
+                If the method is called asynchronously, returns the request
+                thread.
+        """
+        kwargs['async_req'] = kwargs.get(
+            'async_req', False
+        )
+        kwargs['_return_http_data_only'] = kwargs.get(
+            '_return_http_data_only', True
+        )
+        kwargs['_preload_content'] = kwargs.get(
+            '_preload_content', True
+        )
+        kwargs['_request_timeout'] = kwargs.get(
+            '_request_timeout', None
+        )
+        kwargs['_check_input_type'] = kwargs.get(
+            '_check_input_type', True
+        )
+        kwargs['_check_return_type'] = kwargs.get(
+            '_check_return_type', True
+        )
+        kwargs['_spec_property_naming'] = kwargs.get(
+            '_spec_property_naming', False
+        )
+        kwargs['_content_type'] = kwargs.get(
+            '_content_type')
+        kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['id'] = \
+            id
+        return self.get_creator_card_game_endpoint.call_with_http_info(**kwargs)
 
     def get_creator_card_set(
         self,
@@ -5484,6 +6378,78 @@ class CreatorStudioApi(object):
             format
         return self.get_creator_template_zip_endpoint.call_with_http_info(**kwargs)
 
+    def list_creator_card_games(
+        self,
+        **kwargs
+    ):
+        """Your card games composed from several card sets: the sets, deck size, copies per card, win condition and cover, each with its check.  # noqa: E501
+
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.list_creator_card_games(async_req=True)
+        >>> result = thread.get()
+
+
+        Keyword Args:
+            _return_http_data_only (bool): response data without head status
+                code and headers. Default is True.
+            _preload_content (bool): if False, the urllib3.HTTPResponse object
+                will be returned without reading/decoding response data.
+                Default is True.
+            _request_timeout (int/float/tuple): timeout setting for this request. If
+                one number provided, it will be total request timeout. It can also
+                be a pair (tuple) of (connection, read) timeouts.
+                Default is None.
+            _check_input_type (bool): specifies if type checking
+                should be done one the data sent to the server.
+                Default is True.
+            _check_return_type (bool): specifies if type checking
+                should be done one the data received from the server.
+                Default is True.
+            _spec_property_naming (bool): True if the variable names in the input data
+                are serialized names, as specified in the OpenAPI document.
+                False if the variable names in the input data
+                are pythonic names, e.g. snake case (default)
+            _content_type (str/None): force body content-type.
+                Default is None and content-type will be predicted by allowed
+                content-types and body.
+            _host_index (int/None): specifies the index of the server
+                that we want to use.
+                Default is read from the configuration.
+            async_req (bool): execute request asynchronously
+
+        Returns:
+            ListCreatorCardGamesResponse
+                If the method is called asynchronously, returns the request
+                thread.
+        """
+        kwargs['async_req'] = kwargs.get(
+            'async_req', False
+        )
+        kwargs['_return_http_data_only'] = kwargs.get(
+            '_return_http_data_only', True
+        )
+        kwargs['_preload_content'] = kwargs.get(
+            '_preload_content', True
+        )
+        kwargs['_request_timeout'] = kwargs.get(
+            '_request_timeout', None
+        )
+        kwargs['_check_input_type'] = kwargs.get(
+            '_check_input_type', True
+        )
+        kwargs['_check_return_type'] = kwargs.get(
+            '_check_return_type', True
+        )
+        kwargs['_spec_property_naming'] = kwargs.get(
+            '_spec_property_naming', False
+        )
+        kwargs['_content_type'] = kwargs.get(
+            '_content_type')
+        kwargs['_host_index'] = kwargs.get('_host_index')
+        return self.list_creator_card_games_endpoint.call_with_http_info(**kwargs)
+
     def list_creator_card_sets(
         self,
         **kwargs
@@ -5575,6 +6541,8 @@ class CreatorStudioApi(object):
             id (str):
 
         Keyword Args:
+            cursor (str): [optional]
+            limit (float): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -5651,6 +6619,11 @@ class CreatorStudioApi(object):
 
 
         Keyword Args:
+            kind (str): [optional]
+            format (str): [optional]
+            status (str): [optional]
+            collection (str): [optional]
+            q (str): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -6162,6 +7135,83 @@ class CreatorStudioApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         return self.list_creator_reviews_endpoint.call_with_http_info(**kwargs)
 
+    def update_creator_card_game(
+        self,
+        id,
+        **kwargs
+    ):
+        """Save the whole composition: name, description, setTitle, the set ids, deck size, copies per card, win condition and cover. Every word goes through the text filter. Answers the check.  # noqa: E501
+
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.update_creator_card_game(id, async_req=True)
+        >>> result = thread.get()
+
+        Args:
+            id (str):
+
+        Keyword Args:
+            _return_http_data_only (bool): response data without head status
+                code and headers. Default is True.
+            _preload_content (bool): if False, the urllib3.HTTPResponse object
+                will be returned without reading/decoding response data.
+                Default is True.
+            _request_timeout (int/float/tuple): timeout setting for this request. If
+                one number provided, it will be total request timeout. It can also
+                be a pair (tuple) of (connection, read) timeouts.
+                Default is None.
+            _check_input_type (bool): specifies if type checking
+                should be done one the data sent to the server.
+                Default is True.
+            _check_return_type (bool): specifies if type checking
+                should be done one the data received from the server.
+                Default is True.
+            _spec_property_naming (bool): True if the variable names in the input data
+                are serialized names, as specified in the OpenAPI document.
+                False if the variable names in the input data
+                are pythonic names, e.g. snake case (default)
+            _content_type (str/None): force body content-type.
+                Default is None and content-type will be predicted by allowed
+                content-types and body.
+            _host_index (int/None): specifies the index of the server
+                that we want to use.
+                Default is read from the configuration.
+            async_req (bool): execute request asynchronously
+
+        Returns:
+            CreatorCardGameResponse
+                If the method is called asynchronously, returns the request
+                thread.
+        """
+        kwargs['async_req'] = kwargs.get(
+            'async_req', False
+        )
+        kwargs['_return_http_data_only'] = kwargs.get(
+            '_return_http_data_only', True
+        )
+        kwargs['_preload_content'] = kwargs.get(
+            '_preload_content', True
+        )
+        kwargs['_request_timeout'] = kwargs.get(
+            '_request_timeout', None
+        )
+        kwargs['_check_input_type'] = kwargs.get(
+            '_check_input_type', True
+        )
+        kwargs['_check_return_type'] = kwargs.get(
+            '_check_return_type', True
+        )
+        kwargs['_spec_property_naming'] = kwargs.get(
+            '_spec_property_naming', False
+        )
+        kwargs['_content_type'] = kwargs.get(
+            '_content_type')
+        kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['id'] = \
+            id
+        return self.update_creator_card_game_endpoint.call_with_http_info(**kwargs)
+
     def update_creator_card_set(
         self,
         id,
@@ -6333,6 +7383,7 @@ class CreatorStudioApi(object):
             id (str):
 
         Keyword Args:
+            update_creator_item_wearable_request (UpdateCreatorItemWearableRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object

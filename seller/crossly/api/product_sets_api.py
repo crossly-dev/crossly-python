@@ -21,12 +21,16 @@ from crossly.model_utils import (  # noqa: F401
     none_type,
     validate_and_convert_types
 )
+from crossly.model.product.create_product_set_bulk_request import CreateProductSetBulkRequest
 from crossly.model.product.create_product_set_bulk_response import CreateProductSetBulkResponse
+from crossly.model.product.create_product_set_member_request import CreateProductSetMemberRequest
+from crossly.model.product.create_product_set_request import CreateProductSetRequest
 from crossly.model.common.error import Error
 from crossly.model.product.list_product_set_members_response import ListProductSetMembersResponse
 from crossly.model.product.list_product_sets_item import ListProductSetsItem
 from crossly.model.product.list_product_sets_response import ListProductSetsResponse
 from crossly.model.common.ok_response import OkResponse
+from crossly.model.product.update_product_set_request import UpdateProductSetRequest
 
 
 class ProductSetsApi(object):
@@ -53,8 +57,11 @@ class ProductSetsApi(object):
             },
             params_map={
                 'all': [
+                    'create_product_set_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_product_set_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -68,10 +75,13 @@ class ProductSetsApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_product_set_request':
+                        (CreateProductSetRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_product_set_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -80,7 +90,9 @@ class ProductSetsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -98,9 +110,11 @@ class ProductSetsApi(object):
             params_map={
                 'all': [
                     'id',
+                    'create_product_set_bulk_request',
                 ],
                 'required': [
                     'id',
+                    'create_product_set_bulk_request',
                 ],
                 'nullable': [
                 ],
@@ -117,12 +131,15 @@ class ProductSetsApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'create_product_set_bulk_request':
+                        (CreateProductSetBulkRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'create_product_set_bulk_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -131,7 +148,9 @@ class ProductSetsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -149,9 +168,11 @@ class ProductSetsApi(object):
             params_map={
                 'all': [
                     'id',
+                    'create_product_set_member_request',
                 ],
                 'required': [
                     'id',
+                    'create_product_set_member_request',
                 ],
                 'nullable': [
                 ],
@@ -168,12 +189,15 @@ class ProductSetsApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'create_product_set_member_request':
+                        (CreateProductSetMemberRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'create_product_set_member_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -182,7 +206,9 @@ class ProductSetsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -418,9 +444,11 @@ class ProductSetsApi(object):
             params_map={
                 'all': [
                     'id',
+                    'update_product_set_request',
                 ],
                 'required': [
                     'id',
+                    'update_product_set_request',
                 ],
                 'nullable': [
                 ],
@@ -437,12 +465,15 @@ class ProductSetsApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'update_product_set_request':
+                        (UpdateProductSetRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'update_product_set_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -451,13 +482,16 @@ class ProductSetsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
 
     def create_product_set(
         self,
+        create_product_set_request,
         **kwargs
     ):
         """Create a product set (filters, explicit picks, or both).  # noqa: E501
@@ -465,9 +499,11 @@ class ProductSetsApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_product_set(async_req=True)
+        >>> thread = api.create_product_set(create_product_set_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_product_set_request (CreateProductSetRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -526,11 +562,14 @@ class ProductSetsApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_product_set_request'] = \
+            create_product_set_request
         return self.create_product_set_endpoint.call_with_http_info(**kwargs)
 
     def create_product_set_bulk(
         self,
         id,
+        create_product_set_bulk_request,
         **kwargs
     ):
         """Run a bulk action (delist / relist / check-status) against the set's current members.  # noqa: E501
@@ -538,11 +577,12 @@ class ProductSetsApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_product_set_bulk(id, async_req=True)
+        >>> thread = api.create_product_set_bulk(id, create_product_set_bulk_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             id (str):
+            create_product_set_bulk_request (CreateProductSetBulkRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -603,11 +643,14 @@ class ProductSetsApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['id'] = \
             id
+        kwargs['create_product_set_bulk_request'] = \
+            create_product_set_bulk_request
         return self.create_product_set_bulk_endpoint.call_with_http_info(**kwargs)
 
     def create_product_set_member(
         self,
         id,
+        create_product_set_member_request,
         **kwargs
     ):
         """Add / exclude / remove explicit picks for a set.  # noqa: E501
@@ -615,11 +658,12 @@ class ProductSetsApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_product_set_member(id, async_req=True)
+        >>> thread = api.create_product_set_member(id, create_product_set_member_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             id (str):
+            create_product_set_member_request (CreateProductSetMemberRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -680,6 +724,8 @@ class ProductSetsApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['id'] = \
             id
+        kwargs['create_product_set_member_request'] = \
+            create_product_set_member_request
         return self.create_product_set_member_endpoint.call_with_http_info(**kwargs)
 
     def delete_product_set(
@@ -990,6 +1036,7 @@ class ProductSetsApi(object):
     def update_product_set(
         self,
         id,
+        update_product_set_request,
         **kwargs
     ):
         """Update a set: rename, description, or replace its filters.  # noqa: E501
@@ -997,11 +1044,12 @@ class ProductSetsApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.update_product_set(id, async_req=True)
+        >>> thread = api.update_product_set(id, update_product_set_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             id (str):
+            update_product_set_request (UpdateProductSetRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -1062,5 +1110,7 @@ class ProductSetsApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['id'] = \
             id
+        kwargs['update_product_set_request'] = \
+            update_product_set_request
         return self.update_product_set_endpoint.call_with_http_info(**kwargs)
 

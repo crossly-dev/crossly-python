@@ -10,7 +10,7 @@ Method | HTTP request | Description
 
 
 # **create_buyer_checkout**
-> CreateBuyerCheckoutResponse create_buyer_checkout()
+> CreateBuyerCheckoutResponse create_buyer_checkout(create_buyer_checkout_request)
 
 Buy a listing without being present.
 
@@ -24,7 +24,8 @@ An Idempotency-Key header is REQUIRED — this endpoint refuses without one, bec
 import time
 import crossly_buyer
 from crossly_buyer.api import buyer_checkout_api
-from crossly_buyer.model.common.create_buyer_checkout_response import CreateBuyerCheckoutResponse
+from crossly_buyer.model.checkout.create_buyer_checkout_request import CreateBuyerCheckoutRequest
+from crossly_buyer.model.checkout.create_buyer_checkout_response import CreateBuyerCheckoutResponse
 from crossly_buyer.model.common.error import Error
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -47,11 +48,55 @@ configuration = crossly_buyer.Configuration(
 with crossly_buyer.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = buyer_checkout_api.BuyerCheckoutApi(api_client)
+    create_buyer_checkout_request = CreateBuyerCheckoutRequest(
+        listing_slug="listing_slug_example",
+        payment_method_id="payment_method_id_example",
+        listing_variant_id="listing_variant_id_example",
+        quantity=None,
+        authentication="direct",
+        protection_plan_id="protection_plan_id_example",
+        gift=CreateBuyerCheckoutRequestGift(
+            recipient_name="recipient_name_example",
+            recipient_email="recipient_email_example",
+            message="message_example",
+            teaser_at="teaser_at_example",
+            sender_name="sender_name_example",
+        ),
+        ship_to=CreateBuyerCheckoutRequestShipTo(
+            name="name_example",
+            street1="street1_example",
+            city="city_example",
+            street2="street2_example",
+            state="state_example",
+            zip="zip_example",
+            country="country_example",
+            phone="phone_example",
+        ),
+        local_pickup=True,
+        shipping_service_id="shipping_service_id_example",
+        pickup_point=CreateBuyerCheckoutRequestPickupPoint(
+            carrier="ups",
+            id="id_example",
+            name="name_example",
+            address=CreateBuyerCheckoutRequestPickupPointAddress(
+                line1="line1_example",
+                city="city_example",
+                state="state_example",
+                zip="zip_example",
+                country="country_example",
+                line2="line2_example",
+            ),
+            distance_mi=3.14,
+            hours="hours_example",
+        ),
+        max_total_cents=None,
+        pay_in_currency="pay_in_currency_example",
+    ) # CreateBuyerCheckoutRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Buy a listing without being present.
-        api_response = api_instance.create_buyer_checkout()
+        api_response = api_instance.create_buyer_checkout(create_buyer_checkout_request)
         pprint(api_response)
     except crossly_buyer.ApiException as e:
         print("Exception when calling BuyerCheckoutApi->create_buyer_checkout: %s\n" % e)
@@ -59,7 +104,10 @@ with crossly_buyer.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_buyer_checkout_request** | **CreateBuyerCheckoutRequest**|  |
 
 ### Return type
 
@@ -71,7 +119,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -104,7 +152,7 @@ Reports the controls for the key making the call — not for your account. Every
 import time
 import crossly_buyer
 from crossly_buyer.api import buyer_checkout_api
-from crossly_buyer.model.common.get_buyer_checkout_control_response import GetBuyerCheckoutControlResponse
+from crossly_buyer.model.checkout.get_buyer_checkout_control_response import GetBuyerCheckoutControlResponse
 from crossly_buyer.model.common.error import Error
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -170,7 +218,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **update_buyer_checkout_control**
-> GetBuyerCheckoutControlResponse update_buyer_checkout_control()
+> GetBuyerCheckoutControlResponse update_buyer_checkout_control(update_buyer_checkout_control_request)
 
 Switch this key on for spending, and set its limits.
 
@@ -184,7 +232,8 @@ A key can only ever raise or lower ITS OWN limits, and only if the token already
 import time
 import crossly_buyer
 from crossly_buyer.api import buyer_checkout_api
-from crossly_buyer.model.common.get_buyer_checkout_control_response import GetBuyerCheckoutControlResponse
+from crossly_buyer.model.checkout.get_buyer_checkout_control_response import GetBuyerCheckoutControlResponse
+from crossly_buyer.model.checkout.update_buyer_checkout_control_request import UpdateBuyerCheckoutControlRequest
 from crossly_buyer.model.common.error import Error
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -207,11 +256,17 @@ configuration = crossly_buyer.Configuration(
 with crossly_buyer.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = buyer_checkout_api.BuyerCheckoutApi(api_client)
+    update_buyer_checkout_control_request = UpdateBuyerCheckoutControlRequest(
+        enabled=True,
+        daily_limit_cents=3.14,
+        per_order_limit_cents=3.14,
+        max_units_per_listing_per_day=3.14,
+    ) # UpdateBuyerCheckoutControlRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Switch this key on for spending, and set its limits.
-        api_response = api_instance.update_buyer_checkout_control()
+        api_response = api_instance.update_buyer_checkout_control(update_buyer_checkout_control_request)
         pprint(api_response)
     except crossly_buyer.ApiException as e:
         print("Exception when calling BuyerCheckoutApi->update_buyer_checkout_control: %s\n" % e)
@@ -219,7 +274,10 @@ with crossly_buyer.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **update_buyer_checkout_control_request** | **UpdateBuyerCheckoutControlRequest**|  |
 
 ### Return type
 
@@ -231,7 +289,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 

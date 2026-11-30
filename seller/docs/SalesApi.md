@@ -9,7 +9,7 @@ Method | HTTP request | Description
 
 
 # **create_sale_bulk_delete**
-> CreateSaleBulkDeleteResponse create_sale_bulk_delete()
+> CreateSaleBulkDeleteResponse create_sale_bulk_delete(create_listing_by_id_request)
 
 Bulk soft-delete sales rows.
 
@@ -22,6 +22,7 @@ import time
 import crossly
 from crossly.api import sales_api
 from crossly.model.common.create_sale_bulk_delete_response import CreateSaleBulkDeleteResponse
+from crossly.model.listing.create_listing_by_id_request import CreateListingByIdRequest
 from crossly.model.common.error import Error
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -44,11 +45,16 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = sales_api.SalesApi(api_client)
+    create_listing_by_id_request = CreateListingByIdRequest(
+        ids=[
+            "ids_example",
+        ],
+    ) # CreateListingByIdRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Bulk soft-delete sales rows.
-        api_response = api_instance.create_sale_bulk_delete()
+        api_response = api_instance.create_sale_bulk_delete(create_listing_by_id_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling SalesApi->create_sale_bulk_delete: %s\n" % e)
@@ -56,7 +62,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_listing_by_id_request** | **CreateListingByIdRequest**|  |
 
 ### Return type
 
@@ -68,7 +77,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -122,11 +131,14 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = sales_api.SalesApi(api_client)
+    page = 1 # int |  (optional) if omitted the server will use the default value of 1
+    limit = 25 # int |  (optional) if omitted the server will use the default value of 25
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
+    # and optional values
     try:
         # List sales (each unique sale event).
-        api_response = api_instance.list_sales()
+        api_response = api_instance.list_sales(page=page, limit=limit)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling SalesApi->list_sales: %s\n" % e)
@@ -134,7 +146,11 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **page** | **int**|  | [optional] if omitted the server will use the default value of 1
+ **limit** | **int**|  | [optional] if omitted the server will use the default value of 25
 
 ### Return type
 

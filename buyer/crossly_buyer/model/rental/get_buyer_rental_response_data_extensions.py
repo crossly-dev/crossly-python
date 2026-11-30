@@ -78,6 +78,7 @@ class GetBuyerRentalResponseDataExtensions(ModelNormal):
             'id': (str,),  # noqa: E501
             'days': (float,),  # noqa: E501
             'cents': (float,),  # noqa: E501
+            'free_days': (float,),  # noqa: E501
             'status': (str,),  # noqa: E501
             'created_at': (str,),  # noqa: E501
             'decided_at': (str, none_type,),  # noqa: E501
@@ -92,6 +93,7 @@ class GetBuyerRentalResponseDataExtensions(ModelNormal):
         'id': 'id',  # noqa: E501
         'days': 'days',  # noqa: E501
         'cents': 'cents',  # noqa: E501
+        'free_days': 'freeDays',  # noqa: E501
         'status': 'status',  # noqa: E501
         'created_at': 'createdAt',  # noqa: E501
         'decided_at': 'decidedAt',  # noqa: E501
@@ -104,13 +106,14 @@ class GetBuyerRentalResponseDataExtensions(ModelNormal):
 
     @classmethod
     @convert_js_args_to_python_args
-    def _from_openapi_data(cls, id, days, cents, status, created_at, *args, **kwargs):  # noqa: E501
+    def _from_openapi_data(cls, id, days, cents, free_days, status, created_at, *args, **kwargs):  # noqa: E501
         """GetBuyerRentalResponseDataExtensions - a model defined in OpenAPI
 
         Args:
             id (str):
             days (float):
             cents (float):
+            free_days (float):
             status (str):
             created_at (str):
 
@@ -176,6 +179,7 @@ class GetBuyerRentalResponseDataExtensions(ModelNormal):
         self.id = id
         self.days = days
         self.cents = cents
+        self.free_days = free_days
         self.status = status
         self.created_at = created_at
         for var_name, var_value in kwargs.items():
@@ -198,13 +202,14 @@ class GetBuyerRentalResponseDataExtensions(ModelNormal):
     ])
 
     @convert_js_args_to_python_args
-    def __init__(self, id, days, cents, status, created_at, *args, **kwargs):  # noqa: E501
+    def __init__(self, id, days, cents, free_days, status, created_at, *args, **kwargs):  # noqa: E501
         """GetBuyerRentalResponseDataExtensions - a model defined in OpenAPI
 
         Args:
             id (str):
             days (float):
             cents (float):
+            free_days (float):
             status (str):
             created_at (str):
 
@@ -268,6 +273,7 @@ class GetBuyerRentalResponseDataExtensions(ModelNormal):
         self.id = id
         self.days = days
         self.cents = cents
+        self.free_days = free_days
         self.status = status
         self.created_at = created_at
         for var_name, var_value in kwargs.items():

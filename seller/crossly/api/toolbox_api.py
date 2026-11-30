@@ -21,7 +21,10 @@ from crossly.model_utils import (  # noqa: F401
     none_type,
     validate_and_convert_types
 )
+from crossly.model.toolbox.create_toolbox_asset_request import CreateToolboxAssetRequest
+from crossly.model.toolbox.create_toolbox_asset_use_request import CreateToolboxAssetUseRequest
 from crossly.model.toolbox.create_toolbox_asset_use_response import CreateToolboxAssetUseResponse
+from crossly.model.toolbox.create_toolbox_asset_version_request import CreateToolboxAssetVersionRequest
 from crossly.model.world.create_world_me_receipt_refund_response import CreateWorldMeReceiptRefundResponse
 from crossly.model.spatial.delete_spatial_scene_grant_response import DeleteSpatialSceneGrantResponse
 from crossly.model.common.error import Error
@@ -32,8 +35,11 @@ from crossly.model.toolbox.list_toolbox_assets_response import ListToolboxAssets
 from crossly.model.toolbox.list_toolbox_library_response import ListToolboxLibraryResponse
 from crossly.model.toolbox.list_toolbox_mine_response import ListToolboxMineResponse
 from crossly.model.toolbox.list_toolbox_sales_response import ListToolboxSalesResponse
+from crossly.model.common.reason_request2 import ReasonRequest2
 from crossly.model.common.toolbox_asset_response import ToolboxAssetResponse
+from crossly.model.toolbox.update_toolbox_asset_rating_mine_request import UpdateToolboxAssetRatingMineRequest
 from crossly.model.toolbox.update_toolbox_asset_rating_mine_response import UpdateToolboxAssetRatingMineResponse
+from crossly.model.toolbox.update_toolbox_asset_request import UpdateToolboxAssetRequest
 
 
 class ToolboxApi(object):
@@ -60,6 +66,7 @@ class ToolboxApi(object):
             },
             params_map={
                 'all': [
+                    'create_toolbox_asset_request',
                 ],
                 'required': [],
                 'nullable': [
@@ -75,10 +82,13 @@ class ToolboxApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_toolbox_asset_request':
+                        (CreateToolboxAssetRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_toolbox_asset_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -87,7 +97,9 @@ class ToolboxApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -207,6 +219,7 @@ class ToolboxApi(object):
             params_map={
                 'all': [
                     'asset_id',
+                    'create_toolbox_asset_use_request',
                 ],
                 'required': [
                     'asset_id',
@@ -226,12 +239,15 @@ class ToolboxApi(object):
                 'openapi_types': {
                     'asset_id':
                         (str,),
+                    'create_toolbox_asset_use_request':
+                        (CreateToolboxAssetUseRequest,),
                 },
                 'attribute_map': {
                     'asset_id': 'assetId',
                 },
                 'location_map': {
                     'asset_id': 'path',
+                    'create_toolbox_asset_use_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -240,7 +256,9 @@ class ToolboxApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -258,6 +276,7 @@ class ToolboxApi(object):
             params_map={
                 'all': [
                     'asset_id',
+                    'create_toolbox_asset_version_request',
                 ],
                 'required': [
                     'asset_id',
@@ -277,12 +296,15 @@ class ToolboxApi(object):
                 'openapi_types': {
                     'asset_id':
                         (str,),
+                    'create_toolbox_asset_version_request':
+                        (CreateToolboxAssetVersionRequest,),
                 },
                 'attribute_map': {
                     'asset_id': 'assetId',
                 },
                 'location_map': {
                     'asset_id': 'path',
+                    'create_toolbox_asset_version_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -291,7 +313,9 @@ class ToolboxApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -309,6 +333,7 @@ class ToolboxApi(object):
             params_map={
                 'all': [
                     'purchase_id',
+                    'reason_request2',
                 ],
                 'required': [
                     'purchase_id',
@@ -328,12 +353,15 @@ class ToolboxApi(object):
                 'openapi_types': {
                     'purchase_id':
                         (str,),
+                    'reason_request2':
+                        (ReasonRequest2,),
                 },
                 'attribute_map': {
                     'purchase_id': 'purchaseId',
                 },
                 'location_map': {
                     'purchase_id': 'path',
+                    'reason_request2': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -342,7 +370,9 @@ class ToolboxApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -563,11 +593,21 @@ class ToolboxApi(object):
             },
             params_map={
                 'all': [
+                    'q',
+                    'kind',
+                    'price',
+                    'sort',
+                    'min_rating',
+                    'cursor',
+                    'limit',
                 ],
                 'required': [],
                 'nullable': [
                 ],
                 'enum': [
+                    'kind',
+                    'price',
+                    'sort',
                 ],
                 'validation': [
                 ]
@@ -576,12 +616,63 @@ class ToolboxApi(object):
                 'validations': {
                 },
                 'allowed_values': {
+                    ('kind',): {
+
+                        "PACKAGE": "package",
+                        "IMAGE": "image",
+                        "MODEL": "model",
+                        "SCRIPT": "script",
+                        "SOUND": "sound",
+                        "ANIMATION": "animation",
+                        "PLUGIN": "plugin"
+                    },
+                    ('price',): {
+
+                        "FREE": "free",
+                        "ALL": "all",
+                        "PAID": "paid"
+                    },
+                    ('sort',): {
+
+                        "PRICE": "price",
+                        "NEW": "new",
+                        "TOP_RATED": "top_rated",
+                        "POPULAR": "popular"
+                    },
                 },
                 'openapi_types': {
+                    'q':
+                        (str,),
+                    'kind':
+                        (str,),
+                    'price':
+                        (str,),
+                    'sort':
+                        (str,),
+                    'min_rating':
+                        (float,),
+                    'cursor':
+                        (str,),
+                    'limit':
+                        (float,),
                 },
                 'attribute_map': {
+                    'q': 'q',
+                    'kind': 'kind',
+                    'price': 'price',
+                    'sort': 'sort',
+                    'min_rating': 'minRating',
+                    'cursor': 'cursor',
+                    'limit': 'limit',
                 },
                 'location_map': {
+                    'q': 'query',
+                    'kind': 'query',
+                    'price': 'query',
+                    'sort': 'query',
+                    'min_rating': 'query',
+                    'cursor': 'query',
+                    'limit': 'query',
                 },
                 'collection_format_map': {
                 }
@@ -695,6 +786,8 @@ class ToolboxApi(object):
             },
             params_map={
                 'all': [
+                    'cursor',
+                    'limit',
                 ],
                 'required': [],
                 'nullable': [
@@ -710,10 +803,18 @@ class ToolboxApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'cursor':
+                        (str,),
+                    'limit':
+                        (float,),
                 },
                 'attribute_map': {
+                    'cursor': 'cursor',
+                    'limit': 'limit',
                 },
                 'location_map': {
+                    'cursor': 'query',
+                    'limit': 'query',
                 },
                 'collection_format_map': {
                 }
@@ -740,6 +841,7 @@ class ToolboxApi(object):
             params_map={
                 'all': [
                     'asset_id',
+                    'update_toolbox_asset_request',
                 ],
                 'required': [
                     'asset_id',
@@ -759,12 +861,15 @@ class ToolboxApi(object):
                 'openapi_types': {
                     'asset_id':
                         (str,),
+                    'update_toolbox_asset_request':
+                        (UpdateToolboxAssetRequest,),
                 },
                 'attribute_map': {
                     'asset_id': 'assetId',
                 },
                 'location_map': {
                     'asset_id': 'path',
+                    'update_toolbox_asset_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -773,7 +878,9 @@ class ToolboxApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -791,6 +898,7 @@ class ToolboxApi(object):
             params_map={
                 'all': [
                     'asset_id',
+                    'update_toolbox_asset_rating_mine_request',
                 ],
                 'required': [
                     'asset_id',
@@ -810,12 +918,15 @@ class ToolboxApi(object):
                 'openapi_types': {
                     'asset_id':
                         (str,),
+                    'update_toolbox_asset_rating_mine_request':
+                        (UpdateToolboxAssetRatingMineRequest,),
                 },
                 'attribute_map': {
                     'asset_id': 'assetId',
                 },
                 'location_map': {
                     'asset_id': 'path',
+                    'update_toolbox_asset_rating_mine_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -824,7 +935,9 @@ class ToolboxApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -843,6 +956,7 @@ class ToolboxApi(object):
 
 
         Keyword Args:
+            create_toolbox_asset_request (CreateToolboxAssetRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -1072,6 +1186,7 @@ class ToolboxApi(object):
             asset_id (str):
 
         Keyword Args:
+            create_toolbox_asset_use_request (CreateToolboxAssetUseRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -1149,6 +1264,7 @@ class ToolboxApi(object):
             asset_id (str):
 
         Keyword Args:
+            create_toolbox_asset_version_request (CreateToolboxAssetVersionRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -1226,6 +1342,7 @@ class ToolboxApi(object):
             purchase_id (str):
 
         Keyword Args:
+            reason_request2 (ReasonRequest2): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -1608,6 +1725,13 @@ class ToolboxApi(object):
 
 
         Keyword Args:
+            q (str): [optional]
+            kind (str): [optional]
+            price (str): [optional]
+            sort (str): [optional]
+            min_rating (float): [optional]
+            cursor (str): [optional]
+            limit (float): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -1824,6 +1948,8 @@ class ToolboxApi(object):
 
 
         Keyword Args:
+            cursor (str): [optional]
+            limit (float): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -1899,6 +2025,7 @@ class ToolboxApi(object):
             asset_id (str):
 
         Keyword Args:
+            update_toolbox_asset_request (UpdateToolboxAssetRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -1976,6 +2103,7 @@ class ToolboxApi(object):
             asset_id (str):
 
         Keyword Args:
+            update_toolbox_asset_rating_mine_request (UpdateToolboxAssetRatingMineRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object

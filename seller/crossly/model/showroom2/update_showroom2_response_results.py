@@ -56,10 +56,10 @@ class UpdateShowroom2ResponseResults(ModelNormal):
 
     allowed_values = {
         ('op',): {
-            'MOVE': "move",
-            'REMOVE': "remove",
             'SORT': "sort",
             'FILL': "fill",
+            'MOVE': "move",
+            'REMOVE': "remove",
             'PLACE': "place",
             'CLEAR': "clear",
             'ADD_FIXTURE': "add_fixture",

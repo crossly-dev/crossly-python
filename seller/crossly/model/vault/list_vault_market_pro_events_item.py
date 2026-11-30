@@ -77,8 +77,8 @@ class ListVaultMarketProEventsItem(ModelNormal):
         return {
             'created_at': (datetime,),  # noqa: E501
             'user_id': (str,),  # noqa: E501
-            'order_id': (str,),  # noqa: E501
             'kind': (str,),  # noqa: E501
+            'order_id': (str,),  # noqa: E501
             'seq': (float,),  # noqa: E501
             'quantity': (float, none_type,),  # noqa: E501
             'price_cents': (float, none_type,),  # noqa: E501
@@ -94,8 +94,8 @@ class ListVaultMarketProEventsItem(ModelNormal):
     attribute_map = {
         'created_at': 'createdAt',  # noqa: E501
         'user_id': 'userId',  # noqa: E501
-        'order_id': 'orderId',  # noqa: E501
         'kind': 'kind',  # noqa: E501
+        'order_id': 'orderId',  # noqa: E501
         'seq': 'seq',  # noqa: E501
         'quantity': 'quantity',  # noqa: E501
         'price_cents': 'priceCents',  # noqa: E501
@@ -110,14 +110,14 @@ class ListVaultMarketProEventsItem(ModelNormal):
 
     @classmethod
     @convert_js_args_to_python_args
-    def _from_openapi_data(cls, created_at, user_id, order_id, kind, seq, *args, **kwargs):  # noqa: E501
+    def _from_openapi_data(cls, created_at, user_id, kind, order_id, seq, *args, **kwargs):  # noqa: E501
         """ListVaultMarketProEventsItem - a model defined in OpenAPI
 
         Args:
             created_at (datetime):
             user_id (str):
-            order_id (str):
             kind (str):
+            order_id (str):
             seq (float):
 
         Keyword Args:
@@ -184,8 +184,8 @@ class ListVaultMarketProEventsItem(ModelNormal):
 
         self.created_at = created_at
         self.user_id = user_id
-        self.order_id = order_id
         self.kind = kind
+        self.order_id = order_id
         self.seq = seq
         for var_name, var_value in kwargs.items():
             if var_name not in self.attribute_map and \
@@ -207,14 +207,14 @@ class ListVaultMarketProEventsItem(ModelNormal):
     ])
 
     @convert_js_args_to_python_args
-    def __init__(self, created_at, user_id, order_id, kind, seq, *args, **kwargs):  # noqa: E501
+    def __init__(self, created_at, user_id, kind, order_id, seq, *args, **kwargs):  # noqa: E501
         """ListVaultMarketProEventsItem - a model defined in OpenAPI
 
         Args:
             created_at (datetime):
             user_id (str):
-            order_id (str):
             kind (str):
+            order_id (str):
             seq (float):
 
         Keyword Args:
@@ -279,8 +279,8 @@ class ListVaultMarketProEventsItem(ModelNormal):
 
         self.created_at = created_at
         self.user_id = user_id
-        self.order_id = order_id
         self.kind = kind
+        self.order_id = order_id
         self.seq = seq
         for var_name, var_value in kwargs.items():
             if var_name not in self.attribute_map and \

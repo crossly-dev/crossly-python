@@ -55,6 +55,21 @@ class ListAuthSessionsItem(ModelNormal):
     """
 
     allowed_values = {
+        ('source',): {
+            'ATLAS': "atlas",
+            'LEGACY': "legacy",
+        },
+        ('status',): {
+            'ACTIVE': "active",
+            'EXPIRED': "expired",
+        },
+        ('device_type',): {
+            'DESKTOP': "desktop",
+            'MOBILE': "mobile",
+            'TABLET': "tablet",
+            'APP': "app",
+            'UNKNOWN': "unknown",
+        },
     }
 
     validations = {
@@ -75,14 +90,22 @@ class ListAuthSessionsItem(ModelNormal):
                 and the value is attribute type.
         """
         return {
-            'is_current': (bool,),  # noqa: E501
+            'source': (str,),  # noqa: E501
+            'status': (str,),  # noqa: E501
+            'device_type': (str,),  # noqa: E501
             'id': (str,),  # noqa: E501
+            'device': (str,),  # noqa: E501
+            'is_current': (bool,),  # noqa: E501
+            'two_step': (bool,),  # noqa: E501
             'user_agent': (str, none_type,),  # noqa: E501
-            'ip_address': (str, none_type,),  # noqa: E501
             'ip_country': (str, none_type,),  # noqa: E501
-            'created_at': (str, none_type,),  # noqa: E501
             'last_used_at': (str, none_type,),  # noqa: E501
+            'ip_address': (str, none_type,),  # noqa: E501
+            'location': (str, none_type,),  # noqa: E501
+            'created_at': (str, none_type,),  # noqa: E501
+            'last_active_at': (str, none_type,),  # noqa: E501
             'expires_at': (str, none_type,),  # noqa: E501
+            'signed_in_with': (str, none_type,),  # noqa: E501
         }
 
     @cached_property
@@ -91,14 +114,22 @@ class ListAuthSessionsItem(ModelNormal):
 
 
     attribute_map = {
-        'is_current': 'isCurrent',  # noqa: E501
+        'source': 'source',  # noqa: E501
+        'status': 'status',  # noqa: E501
+        'device_type': 'deviceType',  # noqa: E501
         'id': 'id',  # noqa: E501
+        'device': 'device',  # noqa: E501
+        'is_current': 'isCurrent',  # noqa: E501
+        'two_step': 'twoStep',  # noqa: E501
         'user_agent': 'userAgent',  # noqa: E501
-        'ip_address': 'ipAddress',  # noqa: E501
         'ip_country': 'ipCountry',  # noqa: E501
-        'created_at': 'createdAt',  # noqa: E501
         'last_used_at': 'lastUsedAt',  # noqa: E501
+        'ip_address': 'ipAddress',  # noqa: E501
+        'location': 'location',  # noqa: E501
+        'created_at': 'createdAt',  # noqa: E501
+        'last_active_at': 'lastActiveAt',  # noqa: E501
         'expires_at': 'expiresAt',  # noqa: E501
+        'signed_in_with': 'signedInWith',  # noqa: E501
     }
 
     read_only_vars = {
@@ -108,12 +139,17 @@ class ListAuthSessionsItem(ModelNormal):
 
     @classmethod
     @convert_js_args_to_python_args
-    def _from_openapi_data(cls, is_current, id, *args, **kwargs):  # noqa: E501
+    def _from_openapi_data(cls, source, status, device_type, id, device, is_current, two_step, *args, **kwargs):  # noqa: E501
         """ListAuthSessionsItem - a model defined in OpenAPI
 
         Args:
-            is_current (bool):
+            source (str): 'atlas', or 'legacy' for an old Crossly session the bridge could still revive (v1 only, until 2027-01-15).
+            status (str):
+            device_type (str):
             id (str):
+            device (str): \"Chrome on macOS\".
+            is_current (bool): The session making the call (cookie or bearer: Atlas marks exactly one).
+            two_step (bool): A second step was proven at sign-in (or by a later step-up).
 
         Keyword Args:
             _check_type (bool): if True, values for parameters in openapi_types
@@ -147,11 +183,14 @@ class ListAuthSessionsItem(ModelNormal):
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
             user_agent (str, none_type): [optional]  # noqa: E501
-            ip_address (str, none_type): [optional]  # noqa: E501
             ip_country (str, none_type): [optional]  # noqa: E501
+            last_used_at (str, none_type): = lastActiveAt (the v1 name since before Atlas).. [optional]  # noqa: E501
+            ip_address (str, none_type): [optional]  # noqa: E501
+            location (str, none_type): \"New Brunswick, US\".. [optional]  # noqa: E501
             created_at (str, none_type): [optional]  # noqa: E501
-            last_used_at (str, none_type): [optional]  # noqa: E501
+            last_active_at (str, none_type): [optional]  # noqa: E501
             expires_at (str, none_type): [optional]  # noqa: E501
+            signed_in_with (str, none_type): How it signed in: \"Google\", \"Password\", \"Passkey\"…; null for a session from before Atlas recorded it.. [optional]  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)
@@ -179,8 +218,13 @@ class ListAuthSessionsItem(ModelNormal):
         self._configuration = _configuration
         self._visited_composed_classes = _visited_composed_classes + (self.__class__,)
 
-        self.is_current = is_current
+        self.source = source
+        self.status = status
+        self.device_type = device_type
         self.id = id
+        self.device = device
+        self.is_current = is_current
+        self.two_step = two_step
         for var_name, var_value in kwargs.items():
             if var_name not in self.attribute_map and \
                         self._configuration is not None and \
@@ -201,12 +245,17 @@ class ListAuthSessionsItem(ModelNormal):
     ])
 
     @convert_js_args_to_python_args
-    def __init__(self, is_current, id, *args, **kwargs):  # noqa: E501
+    def __init__(self, source, status, device_type, id, device, is_current, two_step, *args, **kwargs):  # noqa: E501
         """ListAuthSessionsItem - a model defined in OpenAPI
 
         Args:
-            is_current (bool):
+            source (str): 'atlas', or 'legacy' for an old Crossly session the bridge could still revive (v1 only, until 2027-01-15).
+            status (str):
+            device_type (str):
             id (str):
+            device (str): \"Chrome on macOS\".
+            is_current (bool): The session making the call (cookie or bearer: Atlas marks exactly one).
+            two_step (bool): A second step was proven at sign-in (or by a later step-up).
 
         Keyword Args:
             _check_type (bool): if True, values for parameters in openapi_types
@@ -240,11 +289,14 @@ class ListAuthSessionsItem(ModelNormal):
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
             user_agent (str, none_type): [optional]  # noqa: E501
-            ip_address (str, none_type): [optional]  # noqa: E501
             ip_country (str, none_type): [optional]  # noqa: E501
+            last_used_at (str, none_type): = lastActiveAt (the v1 name since before Atlas).. [optional]  # noqa: E501
+            ip_address (str, none_type): [optional]  # noqa: E501
+            location (str, none_type): \"New Brunswick, US\".. [optional]  # noqa: E501
             created_at (str, none_type): [optional]  # noqa: E501
-            last_used_at (str, none_type): [optional]  # noqa: E501
+            last_active_at (str, none_type): [optional]  # noqa: E501
             expires_at (str, none_type): [optional]  # noqa: E501
+            signed_in_with (str, none_type): How it signed in: \"Google\", \"Password\", \"Passkey\"…; null for a session from before Atlas recorded it.. [optional]  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)
@@ -270,8 +322,13 @@ class ListAuthSessionsItem(ModelNormal):
         self._configuration = _configuration
         self._visited_composed_classes = _visited_composed_classes + (self.__class__,)
 
-        self.is_current = is_current
+        self.source = source
+        self.status = status
+        self.device_type = device_type
         self.id = id
+        self.device = device
+        self.is_current = is_current
+        self.two_step = two_step
         for var_name, var_value in kwargs.items():
             if var_name not in self.attribute_map and \
                         self._configuration is not None and \

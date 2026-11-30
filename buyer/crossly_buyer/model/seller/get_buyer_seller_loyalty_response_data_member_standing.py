@@ -78,6 +78,7 @@ class GetBuyerSellerLoyaltyResponseDataMemberStanding(ModelNormal):
             'spend_cents': (float,),  # noqa: E501
             'orders': (float,),  # noqa: E501
             'points': (float,),  # noqa: E501
+            'balance': (float, none_type,),  # noqa: E501
         }
 
     @cached_property
@@ -89,6 +90,7 @@ class GetBuyerSellerLoyaltyResponseDataMemberStanding(ModelNormal):
         'spend_cents': 'spendCents',  # noqa: E501
         'orders': 'orders',  # noqa: E501
         'points': 'points',  # noqa: E501
+        'balance': 'balance',  # noqa: E501
     }
 
     read_only_vars = {
@@ -137,6 +139,7 @@ class GetBuyerSellerLoyaltyResponseDataMemberStanding(ModelNormal):
                                 Animal class but this time we won't travel
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
+            balance (float, none_type): [optional]  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)
@@ -226,6 +229,7 @@ class GetBuyerSellerLoyaltyResponseDataMemberStanding(ModelNormal):
                                 Animal class but this time we won't travel
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
+            balance (float, none_type): [optional]  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)

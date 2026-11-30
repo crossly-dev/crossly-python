@@ -81,6 +81,7 @@ class CreateRentalExtensionDecideResponseData(ModelNormal):
             'cents': (float,),  # noqa: E501
             'status': (str,),  # noqa: E501
             'created_at': (datetime,),  # noqa: E501
+            'free_days': (float, none_type,),  # noqa: E501
             'stripe_payment_intent_id': (str, none_type,),  # noqa: E501
             'decided_at': (datetime, none_type,),  # noqa: E501
         }
@@ -97,6 +98,7 @@ class CreateRentalExtensionDecideResponseData(ModelNormal):
         'cents': 'cents',  # noqa: E501
         'status': 'status',  # noqa: E501
         'created_at': 'createdAt',  # noqa: E501
+        'free_days': 'freeDays',  # noqa: E501
         'stripe_payment_intent_id': 'stripePaymentIntentId',  # noqa: E501
         'decided_at': 'decidedAt',  # noqa: E501
     }
@@ -150,6 +152,7 @@ class CreateRentalExtensionDecideResponseData(ModelNormal):
                                 Animal class but this time we won't travel
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
+            free_days (float, none_type): Days of it a loyalty perk gave free (rental_free_extension; `cents` is for the rest). Migration 1521.. [optional]  # noqa: E501
             stripe_payment_intent_id (str, none_type): [optional]  # noqa: E501
             decided_at (datetime, none_type): [optional]  # noqa: E501
         """
@@ -247,6 +250,7 @@ class CreateRentalExtensionDecideResponseData(ModelNormal):
                                 Animal class but this time we won't travel
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
+            free_days (float, none_type): Days of it a loyalty perk gave free (rental_free_extension; `cents` is for the rest). Migration 1521.. [optional]  # noqa: E501
             stripe_payment_intent_id (str, none_type): [optional]  # noqa: E501
             decided_at (datetime, none_type): [optional]  # noqa: E501
         """

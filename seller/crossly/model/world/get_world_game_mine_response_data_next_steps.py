@@ -70,6 +70,7 @@ class GetWorldGameMineResponseDataNextSteps(ModelNormal):
             'REWARDS': "rewards",
             'ACCESS': "access",
             'PLACES': "places",
+            'LOCALIZATION': "localization",
             'VERSIONS': "versions",
             'ASSETS': "assets",
             'SAFETY': "safety",

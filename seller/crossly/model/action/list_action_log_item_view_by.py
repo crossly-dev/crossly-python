@@ -56,14 +56,14 @@ class ListActionLogItemViewBy(ModelNormal):
 
     allowed_values = {
         ('kind',): {
+            'APP': "app",
+            'UNKNOWN': "unknown",
             'PERSON': "person",
             'RULE': "rule",
             'SALE': "sale",
             'BULK': "bulk",
             'SCHEDULE': "schedule",
-            'APP': "app",
             'SYSTEM': "system",
-            'UNKNOWN': "unknown",
         },
     }
 

@@ -21,12 +21,23 @@ from crossly.model_utils import (  # noqa: F401
     none_type,
     validate_and_convert_types
 )
-from crossly.model.common.create_geo_location_check_response import CreateGeoLocationCheckResponse
+from crossly.model.geo.create_geo_location_check_request import CreateGeoLocationCheckRequest
+from crossly.model.geo.create_geo_location_check_response import CreateGeoLocationCheckResponse
+from crossly.model.policy.create_policy_preset_request import CreatePolicyPresetRequest
 from crossly.model.policy.create_policy_preset_response import CreatePolicyPresetResponse
 from crossly.model.policy.delete_policy_preset_response import DeletePolicyPresetResponse
 from crossly.model.common.error import Error
+from crossly.model.policy.get_policy_general_response import GetPolicyGeneralResponse
+from crossly.model.policy.get_policy_preset_response import GetPolicyPresetResponse
 from crossly.model.policy.get_policy_response import GetPolicyResponse
+from crossly.model.policy.list_policy_preset_accounts_response import ListPolicyPresetAccountsResponse
+from crossly.model.policy.list_policy_presets_item import ListPolicyPresetsItem
 from crossly.model.policy.list_policy_presets_response import ListPolicyPresetsResponse
+from crossly.model.policy.update_policy_general_request import UpdatePolicyGeneralRequest
+from crossly.model.policy.update_policy_general_response import UpdatePolicyGeneralResponse
+from crossly.model.policy.update_policy_preset_application_request import UpdatePolicyPresetApplicationRequest
+from crossly.model.policy.update_policy_preset_application_response import UpdatePolicyPresetApplicationResponse
+from crossly.model.policy.update_policy_preset_request import UpdatePolicyPresetRequest
 
 
 class PolicyPresetsApi(object):
@@ -53,8 +64,11 @@ class PolicyPresetsApi(object):
             },
             params_map={
                 'all': [
+                    'create_geo_location_check_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_geo_location_check_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -68,10 +82,13 @@ class PolicyPresetsApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_geo_location_check_request':
+                        (CreateGeoLocationCheckRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_geo_location_check_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -80,7 +97,9 @@ class PolicyPresetsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -97,8 +116,11 @@ class PolicyPresetsApi(object):
             },
             params_map={
                 'all': [
+                    'create_policy_preset_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_policy_preset_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -112,10 +134,66 @@ class PolicyPresetsApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_policy_preset_request':
+                        (CreatePolicyPresetRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_policy_preset_request': 'body',
+                },
+                'collection_format_map': {
+                }
+            },
+            headers_map={
+                'accept': [
+                    'application/json'
+                ],
+                'content_type': [
+                    'application/json'
+                ]
+            },
+            api_client=api_client
+        )
+        self.create_policy_preset_duplicate_endpoint = _Endpoint(
+            settings={
+                'response_type': (ListPolicyPresetsItem,),
+                'auth': [
+                    'PersonalAccessToken'
+                ],
+                'endpoint_path': '/v1/policy-presets/{id}/duplicate',
+                'operation_id': 'create_policy_preset_duplicate',
+                'http_method': 'POST',
+                'servers': None,
+            },
+            params_map={
+                'all': [
+                    'id',
+                ],
+                'required': [
+                    'id',
+                ],
+                'nullable': [
+                ],
+                'enum': [
+                ],
+                'validation': [
+                ]
+            },
+            root_map={
+                'validations': {
+                },
+                'allowed_values': {
+                },
+                'openapi_types': {
+                    'id':
+                        (str,),
+                },
+                'attribute_map': {
+                    'id': 'id',
+                },
+                'location_map': {
+                    'id': 'path',
                 },
                 'collection_format_map': {
                 }
@@ -223,26 +301,24 @@ class PolicyPresetsApi(object):
             },
             api_client=api_client
         )
-        self.list_policy_presets_endpoint = _Endpoint(
+        self.get_policy_general_endpoint = _Endpoint(
             settings={
-                'response_type': (ListPolicyPresetsResponse,),
+                'response_type': (GetPolicyGeneralResponse,),
                 'auth': [
                     'PersonalAccessToken'
                 ],
-                'endpoint_path': '/v1/policy-presets',
-                'operation_id': 'list_policy_presets',
+                'endpoint_path': '/v1/policies/general',
+                'operation_id': 'get_policy_general',
                 'http_method': 'GET',
                 'servers': None,
             },
             params_map={
                 'all': [
-                    'kind',
                 ],
                 'required': [],
                 'nullable': [
                 ],
                 'enum': [
-                    'kind',
                 ],
                 'validation': [
                 ]
@@ -251,22 +327,12 @@ class PolicyPresetsApi(object):
                 'validations': {
                 },
                 'allowed_values': {
-                    ('kind',): {
-
-                        "RETURN": "return",
-                        "SHIPPING": "shipping",
-                        "PAYMENT": "payment"
-                    },
                 },
                 'openapi_types': {
-                    'kind':
-                        (str,),
                 },
                 'attribute_map': {
-                    'kind': 'kind',
                 },
                 'location_map': {
-                    'kind': 'query',
                 },
                 'collection_format_map': {
                 }
@@ -279,15 +345,15 @@ class PolicyPresetsApi(object):
             },
             api_client=api_client
         )
-        self.update_policy_preset_endpoint = _Endpoint(
+        self.get_policy_preset_endpoint = _Endpoint(
             settings={
-                'response_type': (CreatePolicyPresetResponse,),
+                'response_type': (GetPolicyPresetResponse,),
                 'auth': [
                     'PersonalAccessToken'
                 ],
                 'endpoint_path': '/v1/policy-presets/{id}',
-                'operation_id': 'update_policy_preset',
-                'http_method': 'PATCH',
+                'operation_id': 'get_policy_preset',
+                'http_method': 'GET',
                 'servers': None,
             },
             params_map={
@@ -330,9 +396,279 @@ class PolicyPresetsApi(object):
             },
             api_client=api_client
         )
+        self.list_policy_preset_accounts_endpoint = _Endpoint(
+            settings={
+                'response_type': (ListPolicyPresetAccountsResponse,),
+                'auth': [
+                    'PersonalAccessToken'
+                ],
+                'endpoint_path': '/v1/policy-presets/accounts',
+                'operation_id': 'list_policy_preset_accounts',
+                'http_method': 'GET',
+                'servers': None,
+            },
+            params_map={
+                'all': [
+                ],
+                'required': [],
+                'nullable': [
+                ],
+                'enum': [
+                ],
+                'validation': [
+                ]
+            },
+            root_map={
+                'validations': {
+                },
+                'allowed_values': {
+                },
+                'openapi_types': {
+                },
+                'attribute_map': {
+                },
+                'location_map': {
+                },
+                'collection_format_map': {
+                }
+            },
+            headers_map={
+                'accept': [
+                    'application/json'
+                ],
+                'content_type': [],
+            },
+            api_client=api_client
+        )
+        self.list_policy_presets_endpoint = _Endpoint(
+            settings={
+                'response_type': (ListPolicyPresetsResponse,),
+                'auth': [
+                    'PersonalAccessToken'
+                ],
+                'endpoint_path': '/v1/policy-presets',
+                'operation_id': 'list_policy_presets',
+                'http_method': 'GET',
+                'servers': None,
+            },
+            params_map={
+                'all': [
+                    'kind',
+                ],
+                'required': [],
+                'nullable': [
+                ],
+                'enum': [
+                    'kind',
+                ],
+                'validation': [
+                ]
+            },
+            root_map={
+                'validations': {
+                },
+                'allowed_values': {
+                    ('kind',): {
+
+                        "RETURN": "return",
+                        "SHIPPING": "shipping",
+                        "PAYMENT": "payment",
+                        "PRICING": "pricing"
+                    },
+                },
+                'openapi_types': {
+                    'kind':
+                        (str,),
+                },
+                'attribute_map': {
+                    'kind': 'kind',
+                },
+                'location_map': {
+                    'kind': 'query',
+                },
+                'collection_format_map': {
+                }
+            },
+            headers_map={
+                'accept': [
+                    'application/json'
+                ],
+                'content_type': [],
+            },
+            api_client=api_client
+        )
+        self.update_policy_general_endpoint = _Endpoint(
+            settings={
+                'response_type': (UpdatePolicyGeneralResponse,),
+                'auth': [
+                    'PersonalAccessToken'
+                ],
+                'endpoint_path': '/v1/policies/general',
+                'operation_id': 'update_policy_general',
+                'http_method': 'PUT',
+                'servers': None,
+            },
+            params_map={
+                'all': [
+                    'update_policy_general_request',
+                ],
+                'required': [
+                    'update_policy_general_request',
+                ],
+                'nullable': [
+                ],
+                'enum': [
+                ],
+                'validation': [
+                ]
+            },
+            root_map={
+                'validations': {
+                },
+                'allowed_values': {
+                },
+                'openapi_types': {
+                    'update_policy_general_request':
+                        (UpdatePolicyGeneralRequest,),
+                },
+                'attribute_map': {
+                },
+                'location_map': {
+                    'update_policy_general_request': 'body',
+                },
+                'collection_format_map': {
+                }
+            },
+            headers_map={
+                'accept': [
+                    'application/json'
+                ],
+                'content_type': [
+                    'application/json'
+                ]
+            },
+            api_client=api_client
+        )
+        self.update_policy_preset_endpoint = _Endpoint(
+            settings={
+                'response_type': (CreatePolicyPresetResponse,),
+                'auth': [
+                    'PersonalAccessToken'
+                ],
+                'endpoint_path': '/v1/policy-presets/{id}',
+                'operation_id': 'update_policy_preset',
+                'http_method': 'PATCH',
+                'servers': None,
+            },
+            params_map={
+                'all': [
+                    'id',
+                    'update_policy_preset_request',
+                ],
+                'required': [
+                    'id',
+                    'update_policy_preset_request',
+                ],
+                'nullable': [
+                ],
+                'enum': [
+                ],
+                'validation': [
+                ]
+            },
+            root_map={
+                'validations': {
+                },
+                'allowed_values': {
+                },
+                'openapi_types': {
+                    'id':
+                        (str,),
+                    'update_policy_preset_request':
+                        (UpdatePolicyPresetRequest,),
+                },
+                'attribute_map': {
+                    'id': 'id',
+                },
+                'location_map': {
+                    'id': 'path',
+                    'update_policy_preset_request': 'body',
+                },
+                'collection_format_map': {
+                }
+            },
+            headers_map={
+                'accept': [
+                    'application/json'
+                ],
+                'content_type': [
+                    'application/json'
+                ]
+            },
+            api_client=api_client
+        )
+        self.update_policy_preset_application_endpoint = _Endpoint(
+            settings={
+                'response_type': (UpdatePolicyPresetApplicationResponse,),
+                'auth': [
+                    'PersonalAccessToken'
+                ],
+                'endpoint_path': '/v1/policy-presets/{id}/applications',
+                'operation_id': 'update_policy_preset_application',
+                'http_method': 'PUT',
+                'servers': None,
+            },
+            params_map={
+                'all': [
+                    'id',
+                    'update_policy_preset_application_request',
+                ],
+                'required': [
+                    'id',
+                    'update_policy_preset_application_request',
+                ],
+                'nullable': [
+                ],
+                'enum': [
+                ],
+                'validation': [
+                ]
+            },
+            root_map={
+                'validations': {
+                },
+                'allowed_values': {
+                },
+                'openapi_types': {
+                    'id':
+                        (str,),
+                    'update_policy_preset_application_request':
+                        (UpdatePolicyPresetApplicationRequest,),
+                },
+                'attribute_map': {
+                    'id': 'id',
+                },
+                'location_map': {
+                    'id': 'path',
+                    'update_policy_preset_application_request': 'body',
+                },
+                'collection_format_map': {
+                }
+            },
+            headers_map={
+                'accept': [
+                    'application/json'
+                ],
+                'content_type': [
+                    'application/json'
+                ]
+            },
+            api_client=api_client
+        )
 
     def create_geo_location_check(
         self,
+        create_geo_location_check_request,
         **kwargs
     ):
         """Check whether a shipping policy ships to an address.  # noqa: E501
@@ -341,9 +677,11 @@ class PolicyPresetsApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_geo_location_check(async_req=True)
+        >>> thread = api.create_geo_location_check(create_geo_location_check_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_geo_location_check_request (CreateGeoLocationCheckRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -402,20 +740,25 @@ class PolicyPresetsApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_geo_location_check_request'] = \
+            create_geo_location_check_request
         return self.create_geo_location_check_endpoint.call_with_http_info(**kwargs)
 
     def create_policy_preset(
         self,
+        create_policy_preset_request,
         **kwargs
     ):
-        """Create a return / shipping / payment policy preset.  # noqa: E501
+        """Create a return / shipping / payment / pricing policy preset.  # noqa: E501
 
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_policy_preset(async_req=True)
+        >>> thread = api.create_policy_preset(create_policy_preset_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_policy_preset_request (CreatePolicyPresetRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -474,7 +817,86 @@ class PolicyPresetsApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_policy_preset_request'] = \
+            create_policy_preset_request
         return self.create_policy_preset_endpoint.call_with_http_info(**kwargs)
+
+    def create_policy_preset_duplicate(
+        self,
+        id,
+        **kwargs
+    ):
+        """Copy a policy preset (\"<name> (copy)\", never the default; a pricing copy applies nowhere yet).  # noqa: E501
+
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.create_policy_preset_duplicate(id, async_req=True)
+        >>> result = thread.get()
+
+        Args:
+            id (str):
+
+        Keyword Args:
+            _return_http_data_only (bool): response data without head status
+                code and headers. Default is True.
+            _preload_content (bool): if False, the urllib3.HTTPResponse object
+                will be returned without reading/decoding response data.
+                Default is True.
+            _request_timeout (int/float/tuple): timeout setting for this request. If
+                one number provided, it will be total request timeout. It can also
+                be a pair (tuple) of (connection, read) timeouts.
+                Default is None.
+            _check_input_type (bool): specifies if type checking
+                should be done one the data sent to the server.
+                Default is True.
+            _check_return_type (bool): specifies if type checking
+                should be done one the data received from the server.
+                Default is True.
+            _spec_property_naming (bool): True if the variable names in the input data
+                are serialized names, as specified in the OpenAPI document.
+                False if the variable names in the input data
+                are pythonic names, e.g. snake case (default)
+            _content_type (str/None): force body content-type.
+                Default is None and content-type will be predicted by allowed
+                content-types and body.
+            _host_index (int/None): specifies the index of the server
+                that we want to use.
+                Default is read from the configuration.
+            async_req (bool): execute request asynchronously
+
+        Returns:
+            ListPolicyPresetsItem
+                If the method is called asynchronously, returns the request
+                thread.
+        """
+        kwargs['async_req'] = kwargs.get(
+            'async_req', False
+        )
+        kwargs['_return_http_data_only'] = kwargs.get(
+            '_return_http_data_only', True
+        )
+        kwargs['_preload_content'] = kwargs.get(
+            '_preload_content', True
+        )
+        kwargs['_request_timeout'] = kwargs.get(
+            '_request_timeout', None
+        )
+        kwargs['_check_input_type'] = kwargs.get(
+            '_check_input_type', True
+        )
+        kwargs['_check_return_type'] = kwargs.get(
+            '_check_return_type', True
+        )
+        kwargs['_spec_property_naming'] = kwargs.get(
+            '_spec_property_naming', False
+        )
+        kwargs['_content_type'] = kwargs.get(
+            '_content_type')
+        kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['id'] = \
+            id
+        return self.create_policy_preset_duplicate_endpoint.call_with_http_info(**kwargs)
 
     def delete_policy_preset(
         self,
@@ -557,7 +979,7 @@ class PolicyPresetsApi(object):
         self,
         **kwargs
     ):
-        """The seller's shipping / return / payment policy presets by kind, with each kind's default.  # noqa: E501
+        """The store's shipping / return / payment policy presets by kind, with each kind's default (X-Storefront-Id, else the default store).  # noqa: E501
 
         Pass a preset `id` as `policies.shippingPresetId` / `returnPresetId` / `paymentPresetId` on POST or PATCH /v1/listings (null = the marketplace's own default). A kind you omit uses `defaultPresetId`.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
@@ -626,11 +1048,232 @@ class PolicyPresetsApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         return self.get_policy_endpoint.call_with_http_info(**kwargs)
 
+    def get_policy_general(
+        self,
+        **kwargs
+    ):
+        """Settings that fit no policy kind: vacation mode (schedule, scope, message, auto-actions).  # noqa: E501
+
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.get_policy_general(async_req=True)
+        >>> result = thread.get()
+
+
+        Keyword Args:
+            _return_http_data_only (bool): response data without head status
+                code and headers. Default is True.
+            _preload_content (bool): if False, the urllib3.HTTPResponse object
+                will be returned without reading/decoding response data.
+                Default is True.
+            _request_timeout (int/float/tuple): timeout setting for this request. If
+                one number provided, it will be total request timeout. It can also
+                be a pair (tuple) of (connection, read) timeouts.
+                Default is None.
+            _check_input_type (bool): specifies if type checking
+                should be done one the data sent to the server.
+                Default is True.
+            _check_return_type (bool): specifies if type checking
+                should be done one the data received from the server.
+                Default is True.
+            _spec_property_naming (bool): True if the variable names in the input data
+                are serialized names, as specified in the OpenAPI document.
+                False if the variable names in the input data
+                are pythonic names, e.g. snake case (default)
+            _content_type (str/None): force body content-type.
+                Default is None and content-type will be predicted by allowed
+                content-types and body.
+            _host_index (int/None): specifies the index of the server
+                that we want to use.
+                Default is read from the configuration.
+            async_req (bool): execute request asynchronously
+
+        Returns:
+            GetPolicyGeneralResponse
+                If the method is called asynchronously, returns the request
+                thread.
+        """
+        kwargs['async_req'] = kwargs.get(
+            'async_req', False
+        )
+        kwargs['_return_http_data_only'] = kwargs.get(
+            '_return_http_data_only', True
+        )
+        kwargs['_preload_content'] = kwargs.get(
+            '_preload_content', True
+        )
+        kwargs['_request_timeout'] = kwargs.get(
+            '_request_timeout', None
+        )
+        kwargs['_check_input_type'] = kwargs.get(
+            '_check_input_type', True
+        )
+        kwargs['_check_return_type'] = kwargs.get(
+            '_check_return_type', True
+        )
+        kwargs['_spec_property_naming'] = kwargs.get(
+            '_spec_property_naming', False
+        )
+        kwargs['_content_type'] = kwargs.get(
+            '_content_type')
+        kwargs['_host_index'] = kwargs.get('_host_index')
+        return self.get_policy_general_endpoint.call_with_http_info(**kwargs)
+
+    def get_policy_preset(
+        self,
+        id,
+        **kwargs
+    ):
+        """One policy: its fields, how many listings use it, where it applies per platform account (use this policy / the marketplace's own setting / default for that marketplace) with what each marketplace receives, and its history.  # noqa: E501
+
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.get_policy_preset(id, async_req=True)
+        >>> result = thread.get()
+
+        Args:
+            id (str):
+
+        Keyword Args:
+            _return_http_data_only (bool): response data without head status
+                code and headers. Default is True.
+            _preload_content (bool): if False, the urllib3.HTTPResponse object
+                will be returned without reading/decoding response data.
+                Default is True.
+            _request_timeout (int/float/tuple): timeout setting for this request. If
+                one number provided, it will be total request timeout. It can also
+                be a pair (tuple) of (connection, read) timeouts.
+                Default is None.
+            _check_input_type (bool): specifies if type checking
+                should be done one the data sent to the server.
+                Default is True.
+            _check_return_type (bool): specifies if type checking
+                should be done one the data received from the server.
+                Default is True.
+            _spec_property_naming (bool): True if the variable names in the input data
+                are serialized names, as specified in the OpenAPI document.
+                False if the variable names in the input data
+                are pythonic names, e.g. snake case (default)
+            _content_type (str/None): force body content-type.
+                Default is None and content-type will be predicted by allowed
+                content-types and body.
+            _host_index (int/None): specifies the index of the server
+                that we want to use.
+                Default is read from the configuration.
+            async_req (bool): execute request asynchronously
+
+        Returns:
+            GetPolicyPresetResponse
+                If the method is called asynchronously, returns the request
+                thread.
+        """
+        kwargs['async_req'] = kwargs.get(
+            'async_req', False
+        )
+        kwargs['_return_http_data_only'] = kwargs.get(
+            '_return_http_data_only', True
+        )
+        kwargs['_preload_content'] = kwargs.get(
+            '_preload_content', True
+        )
+        kwargs['_request_timeout'] = kwargs.get(
+            '_request_timeout', None
+        )
+        kwargs['_check_input_type'] = kwargs.get(
+            '_check_input_type', True
+        )
+        kwargs['_check_return_type'] = kwargs.get(
+            '_check_return_type', True
+        )
+        kwargs['_spec_property_naming'] = kwargs.get(
+            '_spec_property_naming', False
+        )
+        kwargs['_content_type'] = kwargs.get(
+            '_content_type')
+        kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['id'] = \
+            id
+        return self.get_policy_preset_endpoint.call_with_http_info(**kwargs)
+
+    def list_policy_preset_accounts(
+        self,
+        **kwargs
+    ):
+        """The connected platform accounts a policy can apply to (\"Where this applies\").  # noqa: E501
+
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.list_policy_preset_accounts(async_req=True)
+        >>> result = thread.get()
+
+
+        Keyword Args:
+            _return_http_data_only (bool): response data without head status
+                code and headers. Default is True.
+            _preload_content (bool): if False, the urllib3.HTTPResponse object
+                will be returned without reading/decoding response data.
+                Default is True.
+            _request_timeout (int/float/tuple): timeout setting for this request. If
+                one number provided, it will be total request timeout. It can also
+                be a pair (tuple) of (connection, read) timeouts.
+                Default is None.
+            _check_input_type (bool): specifies if type checking
+                should be done one the data sent to the server.
+                Default is True.
+            _check_return_type (bool): specifies if type checking
+                should be done one the data received from the server.
+                Default is True.
+            _spec_property_naming (bool): True if the variable names in the input data
+                are serialized names, as specified in the OpenAPI document.
+                False if the variable names in the input data
+                are pythonic names, e.g. snake case (default)
+            _content_type (str/None): force body content-type.
+                Default is None and content-type will be predicted by allowed
+                content-types and body.
+            _host_index (int/None): specifies the index of the server
+                that we want to use.
+                Default is read from the configuration.
+            async_req (bool): execute request asynchronously
+
+        Returns:
+            ListPolicyPresetAccountsResponse
+                If the method is called asynchronously, returns the request
+                thread.
+        """
+        kwargs['async_req'] = kwargs.get(
+            'async_req', False
+        )
+        kwargs['_return_http_data_only'] = kwargs.get(
+            '_return_http_data_only', True
+        )
+        kwargs['_preload_content'] = kwargs.get(
+            '_preload_content', True
+        )
+        kwargs['_request_timeout'] = kwargs.get(
+            '_request_timeout', None
+        )
+        kwargs['_check_input_type'] = kwargs.get(
+            '_check_input_type', True
+        )
+        kwargs['_check_return_type'] = kwargs.get(
+            '_check_return_type', True
+        )
+        kwargs['_spec_property_naming'] = kwargs.get(
+            '_spec_property_naming', False
+        )
+        kwargs['_content_type'] = kwargs.get(
+            '_content_type')
+        kwargs['_host_index'] = kwargs.get('_host_index')
+        return self.list_policy_preset_accounts_endpoint.call_with_http_info(**kwargs)
+
     def list_policy_presets(
         self,
         **kwargs
     ):
-        """List the seller's return / shipping / payment policy presets. meta.migrationNotices lists defaults the policy migration demoted (kind still has no default).  # noqa: E501
+        """List the seller's return / shipping / payment / pricing policy presets (no kind = the three listing kinds). meta.migrationNotices lists defaults the policy migration demoted (kind still has no default).  # noqa: E501
 
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
@@ -699,9 +1342,87 @@ class PolicyPresetsApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         return self.list_policy_presets_endpoint.call_with_http_info(**kwargs)
 
+    def update_policy_general(
+        self,
+        update_policy_general_request,
+        **kwargs
+    ):
+        """Save vacation mode: on now or scheduled, everywhere or chosen accounts, message, auto-actions.  # noqa: E501
+
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.update_policy_general(update_policy_general_request, async_req=True)
+        >>> result = thread.get()
+
+        Args:
+            update_policy_general_request (UpdatePolicyGeneralRequest):
+
+        Keyword Args:
+            _return_http_data_only (bool): response data without head status
+                code and headers. Default is True.
+            _preload_content (bool): if False, the urllib3.HTTPResponse object
+                will be returned without reading/decoding response data.
+                Default is True.
+            _request_timeout (int/float/tuple): timeout setting for this request. If
+                one number provided, it will be total request timeout. It can also
+                be a pair (tuple) of (connection, read) timeouts.
+                Default is None.
+            _check_input_type (bool): specifies if type checking
+                should be done one the data sent to the server.
+                Default is True.
+            _check_return_type (bool): specifies if type checking
+                should be done one the data received from the server.
+                Default is True.
+            _spec_property_naming (bool): True if the variable names in the input data
+                are serialized names, as specified in the OpenAPI document.
+                False if the variable names in the input data
+                are pythonic names, e.g. snake case (default)
+            _content_type (str/None): force body content-type.
+                Default is None and content-type will be predicted by allowed
+                content-types and body.
+            _host_index (int/None): specifies the index of the server
+                that we want to use.
+                Default is read from the configuration.
+            async_req (bool): execute request asynchronously
+
+        Returns:
+            UpdatePolicyGeneralResponse
+                If the method is called asynchronously, returns the request
+                thread.
+        """
+        kwargs['async_req'] = kwargs.get(
+            'async_req', False
+        )
+        kwargs['_return_http_data_only'] = kwargs.get(
+            '_return_http_data_only', True
+        )
+        kwargs['_preload_content'] = kwargs.get(
+            '_preload_content', True
+        )
+        kwargs['_request_timeout'] = kwargs.get(
+            '_request_timeout', None
+        )
+        kwargs['_check_input_type'] = kwargs.get(
+            '_check_input_type', True
+        )
+        kwargs['_check_return_type'] = kwargs.get(
+            '_check_return_type', True
+        )
+        kwargs['_spec_property_naming'] = kwargs.get(
+            '_spec_property_naming', False
+        )
+        kwargs['_content_type'] = kwargs.get(
+            '_content_type')
+        kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['update_policy_general_request'] = \
+            update_policy_general_request
+        return self.update_policy_general_endpoint.call_with_http_info(**kwargs)
+
     def update_policy_preset(
         self,
         id,
+        update_policy_preset_request,
         **kwargs
     ):
         """Update a policy preset.  # noqa: E501
@@ -709,11 +1430,12 @@ class PolicyPresetsApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.update_policy_preset(id, async_req=True)
+        >>> thread = api.update_policy_preset(id, update_policy_preset_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             id (str):
+            update_policy_preset_request (UpdatePolicyPresetRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -774,5 +1496,88 @@ class PolicyPresetsApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['id'] = \
             id
+        kwargs['update_policy_preset_request'] = \
+            update_policy_preset_request
         return self.update_policy_preset_endpoint.call_with_http_info(**kwargs)
+
+    def update_policy_preset_application(
+        self,
+        id,
+        update_policy_preset_application_request,
+        **kwargs
+    ):
+        """Replace where a policy applies: per platform account, push (use this policy), marketplace (the marketplace's own setting, optionally an eBay business policy id) or off (pricing), and isDefault (default for that marketplace).  # noqa: E501
+
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.update_policy_preset_application(id, update_policy_preset_application_request, async_req=True)
+        >>> result = thread.get()
+
+        Args:
+            id (str):
+            update_policy_preset_application_request (UpdatePolicyPresetApplicationRequest):
+
+        Keyword Args:
+            _return_http_data_only (bool): response data without head status
+                code and headers. Default is True.
+            _preload_content (bool): if False, the urllib3.HTTPResponse object
+                will be returned without reading/decoding response data.
+                Default is True.
+            _request_timeout (int/float/tuple): timeout setting for this request. If
+                one number provided, it will be total request timeout. It can also
+                be a pair (tuple) of (connection, read) timeouts.
+                Default is None.
+            _check_input_type (bool): specifies if type checking
+                should be done one the data sent to the server.
+                Default is True.
+            _check_return_type (bool): specifies if type checking
+                should be done one the data received from the server.
+                Default is True.
+            _spec_property_naming (bool): True if the variable names in the input data
+                are serialized names, as specified in the OpenAPI document.
+                False if the variable names in the input data
+                are pythonic names, e.g. snake case (default)
+            _content_type (str/None): force body content-type.
+                Default is None and content-type will be predicted by allowed
+                content-types and body.
+            _host_index (int/None): specifies the index of the server
+                that we want to use.
+                Default is read from the configuration.
+            async_req (bool): execute request asynchronously
+
+        Returns:
+            UpdatePolicyPresetApplicationResponse
+                If the method is called asynchronously, returns the request
+                thread.
+        """
+        kwargs['async_req'] = kwargs.get(
+            'async_req', False
+        )
+        kwargs['_return_http_data_only'] = kwargs.get(
+            '_return_http_data_only', True
+        )
+        kwargs['_preload_content'] = kwargs.get(
+            '_preload_content', True
+        )
+        kwargs['_request_timeout'] = kwargs.get(
+            '_request_timeout', None
+        )
+        kwargs['_check_input_type'] = kwargs.get(
+            '_check_input_type', True
+        )
+        kwargs['_check_return_type'] = kwargs.get(
+            '_check_return_type', True
+        )
+        kwargs['_spec_property_naming'] = kwargs.get(
+            '_spec_property_naming', False
+        )
+        kwargs['_content_type'] = kwargs.get(
+            '_content_type')
+        kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['id'] = \
+            id
+        kwargs['update_policy_preset_application_request'] = \
+            update_policy_preset_application_request
+        return self.update_policy_preset_application_endpoint.call_with_http_info(**kwargs)
 

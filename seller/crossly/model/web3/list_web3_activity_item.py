@@ -57,8 +57,8 @@ class ListWeb3ActivityItem(ModelNormal):
     allowed_values = {
         ('event',): {
             'SALE': "sale",
-            'OFFER': "offer",
             'LISTING': "listing",
+            'OFFER': "offer",
             'CANCEL': "cancel",
         },
     }

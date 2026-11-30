@@ -56,8 +56,8 @@ class ListAutomaticDiscountsItemAppliesTo(ModelNormal):
 
     allowed_values = {
         ('mode',): {
-            'SELECTION': "selection",
             'ALL': "all",
+            'SELECTION': "selection",
         },
     }
 

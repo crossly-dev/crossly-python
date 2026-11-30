@@ -55,6 +55,16 @@ class CreateWebhookResponse(ModelNormal):
     """
 
     allowed_values = {
+        ('kind',): {
+            'JSON': "json",
+            'TEAMS': "teams",
+            'DISCORD': "discord",
+            'SLACK': "slack",
+            'TELEGRAM': "telegram",
+            'GOOGLE_CHAT': "google_chat",
+            'MATTERMOST': "mattermost",
+            'ZAPIER': "zapier",
+        },
     }
 
     validations = {
@@ -75,13 +85,25 @@ class CreateWebhookResponse(ModelNormal):
                 and the value is attribute type.
         """
         return {
-            'secret': (str,),  # noqa: E501
             'id': (str,),  # noqa: E501
             'created_at': (datetime,),  # noqa: E501
+            'kind': (str,),  # noqa: E501
+            'enabled': (bool,),  # noqa: E501
+            'consecutive_failures': (float,),  # noqa: E501
             'events': ([str],),  # noqa: E501
             'url': (str,),  # noqa: E501
-            'enabled': (bool,),  # noqa: E501
+            'destination': ({str: (bool, date, datetime, dict, float, int, list, str, none_type)},),  # noqa: E501
+            'event_delivery': (bool,),  # noqa: E501
+            'has_bot_token': (bool,),  # noqa: E501
+            'header_names': ([str],),  # noqa: E501
+            'secret': (str, none_type,),  # noqa: E501
+            'name': (str, none_type,),  # noqa: E501
             'description': (str, none_type,),  # noqa: E501
+            'storefront_id': (str, none_type,),  # noqa: E501
+            'last_error': (str, none_type,),  # noqa: E501
+            'last_error_at': (datetime, none_type,),  # noqa: E501
+            'last_delivery_at': (datetime, none_type,),  # noqa: E501
+            'oauth_app_id': (str, none_type,),  # noqa: E501
         }
 
     @cached_property
@@ -90,13 +112,25 @@ class CreateWebhookResponse(ModelNormal):
 
 
     attribute_map = {
-        'secret': 'secret',  # noqa: E501
         'id': 'id',  # noqa: E501
         'created_at': 'createdAt',  # noqa: E501
+        'kind': 'kind',  # noqa: E501
+        'enabled': 'enabled',  # noqa: E501
+        'consecutive_failures': 'consecutiveFailures',  # noqa: E501
         'events': 'events',  # noqa: E501
         'url': 'url',  # noqa: E501
-        'enabled': 'enabled',  # noqa: E501
+        'destination': 'destination',  # noqa: E501
+        'event_delivery': 'eventDelivery',  # noqa: E501
+        'has_bot_token': 'hasBotToken',  # noqa: E501
+        'header_names': 'headerNames',  # noqa: E501
+        'secret': 'secret',  # noqa: E501
+        'name': 'name',  # noqa: E501
         'description': 'description',  # noqa: E501
+        'storefront_id': 'storefrontId',  # noqa: E501
+        'last_error': 'lastError',  # noqa: E501
+        'last_error_at': 'lastErrorAt',  # noqa: E501
+        'last_delivery_at': 'lastDeliveryAt',  # noqa: E501
+        'oauth_app_id': 'oauthAppId',  # noqa: E501
     }
 
     read_only_vars = {
@@ -106,16 +140,21 @@ class CreateWebhookResponse(ModelNormal):
 
     @classmethod
     @convert_js_args_to_python_args
-    def _from_openapi_data(cls, secret, id, created_at, events, url, enabled, *args, **kwargs):  # noqa: E501
+    def _from_openapi_data(cls, id, created_at, kind, enabled, consecutive_failures, events, url, destination, event_delivery, has_bot_token, header_names, *args, **kwargs):  # noqa: E501
         """CreateWebhookResponse - a model defined in OpenAPI
 
         Args:
-            secret (str):
             id (str):
             created_at (datetime):
+            kind (str):
+            enabled (bool):
+            consecutive_failures (float):
             events ([str]):
             url (str):
-            enabled (bool):
+            destination ({str: (bool, date, datetime, dict, float, int, list, str, none_type)}):
+            event_delivery (bool):
+            has_bot_token (bool):
+            header_names ([str]): json: the custom header NAMES (values are credentials and never leave the api).
 
         Keyword Args:
             _check_type (bool): if True, values for parameters in openapi_types
@@ -148,7 +187,14 @@ class CreateWebhookResponse(ModelNormal):
                                 Animal class but this time we won't travel
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
+            secret (str, none_type): [optional]  # noqa: E501
+            name (str, none_type): [optional]  # noqa: E501
             description (str, none_type): [optional]  # noqa: E501
+            storefront_id (str, none_type): [optional]  # noqa: E501
+            last_error (str, none_type): [optional]  # noqa: E501
+            last_error_at (datetime, none_type): [optional]  # noqa: E501
+            last_delivery_at (datetime, none_type): [optional]  # noqa: E501
+            oauth_app_id (str, none_type): [optional]  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)
@@ -176,12 +222,17 @@ class CreateWebhookResponse(ModelNormal):
         self._configuration = _configuration
         self._visited_composed_classes = _visited_composed_classes + (self.__class__,)
 
-        self.secret = secret
         self.id = id
         self.created_at = created_at
+        self.kind = kind
+        self.enabled = enabled
+        self.consecutive_failures = consecutive_failures
         self.events = events
         self.url = url
-        self.enabled = enabled
+        self.destination = destination
+        self.event_delivery = event_delivery
+        self.has_bot_token = has_bot_token
+        self.header_names = header_names
         for var_name, var_value in kwargs.items():
             if var_name not in self.attribute_map and \
                         self._configuration is not None and \
@@ -202,16 +253,21 @@ class CreateWebhookResponse(ModelNormal):
     ])
 
     @convert_js_args_to_python_args
-    def __init__(self, secret, id, created_at, events, url, enabled, *args, **kwargs):  # noqa: E501
+    def __init__(self, id, created_at, kind, enabled, consecutive_failures, events, url, destination, event_delivery, has_bot_token, header_names, *args, **kwargs):  # noqa: E501
         """CreateWebhookResponse - a model defined in OpenAPI
 
         Args:
-            secret (str):
             id (str):
             created_at (datetime):
+            kind (str):
+            enabled (bool):
+            consecutive_failures (float):
             events ([str]):
             url (str):
-            enabled (bool):
+            destination ({str: (bool, date, datetime, dict, float, int, list, str, none_type)}):
+            event_delivery (bool):
+            has_bot_token (bool):
+            header_names ([str]): json: the custom header NAMES (values are credentials and never leave the api).
 
         Keyword Args:
             _check_type (bool): if True, values for parameters in openapi_types
@@ -244,7 +300,14 @@ class CreateWebhookResponse(ModelNormal):
                                 Animal class but this time we won't travel
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
+            secret (str, none_type): [optional]  # noqa: E501
+            name (str, none_type): [optional]  # noqa: E501
             description (str, none_type): [optional]  # noqa: E501
+            storefront_id (str, none_type): [optional]  # noqa: E501
+            last_error (str, none_type): [optional]  # noqa: E501
+            last_error_at (datetime, none_type): [optional]  # noqa: E501
+            last_delivery_at (datetime, none_type): [optional]  # noqa: E501
+            oauth_app_id (str, none_type): [optional]  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)
@@ -270,12 +333,17 @@ class CreateWebhookResponse(ModelNormal):
         self._configuration = _configuration
         self._visited_composed_classes = _visited_composed_classes + (self.__class__,)
 
-        self.secret = secret
         self.id = id
         self.created_at = created_at
+        self.kind = kind
+        self.enabled = enabled
+        self.consecutive_failures = consecutive_failures
         self.events = events
         self.url = url
-        self.enabled = enabled
+        self.destination = destination
+        self.event_delivery = event_delivery
+        self.has_bot_token = has_bot_token
+        self.header_names = header_names
         for var_name, var_value in kwargs.items():
             if var_name not in self.attribute_map and \
                         self._configuration is not None and \

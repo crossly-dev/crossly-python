@@ -131,8 +131,10 @@ class GetListingResponsePlatformListings(ModelNormal):
             'verification_failed': (bool,),  # noqa: E501
             'details_pending': (bool,),  # noqa: E501
             'marketplace_id': (str, none_type,),  # noqa: E501
-            'inventory_item_id': (str, none_type,),  # noqa: E501
             'currency': (str, none_type,),  # noqa: E501
+            'storefront_id': (str, none_type,),  # noqa: E501
+            'platform_connection_id': (str, none_type,),  # noqa: E501
+            'inventory_item_id': (str, none_type,),  # noqa: E501
             'delisted_at': (datetime, none_type,),  # noqa: E501
             'sold_at': (datetime, none_type,),  # noqa: E501
             'platform_listing_url': (str, none_type,),  # noqa: E501
@@ -154,7 +156,6 @@ class GetListingResponsePlatformListings(ModelNormal):
             'crossly_price_usd_cents': (float, none_type,),  # noqa: E501
             'crossly_price_fx_as_of': (str, none_type,),  # noqa: E501
             'bundle_promo': (GetInventoryResponsePlatformListingsBundlePromo,),  # noqa: E501
-            'storefront_id': (str, none_type,),  # noqa: E501
             'hashtags': ([str], none_type,),  # noqa: E501
             'scheduled_publish_at': (datetime, none_type,),  # noqa: E501
             'dutch_start_cents': (float, none_type,),  # noqa: E501
@@ -237,8 +238,10 @@ class GetListingResponsePlatformListings(ModelNormal):
         'verification_failed': 'verificationFailed',  # noqa: E501
         'details_pending': 'detailsPending',  # noqa: E501
         'marketplace_id': 'marketplaceId',  # noqa: E501
-        'inventory_item_id': 'inventoryItemId',  # noqa: E501
         'currency': 'currency',  # noqa: E501
+        'storefront_id': 'storefrontId',  # noqa: E501
+        'platform_connection_id': 'platformConnectionId',  # noqa: E501
+        'inventory_item_id': 'inventoryItemId',  # noqa: E501
         'delisted_at': 'delistedAt',  # noqa: E501
         'sold_at': 'soldAt',  # noqa: E501
         'platform_listing_url': 'platformListingUrl',  # noqa: E501
@@ -260,7 +263,6 @@ class GetListingResponsePlatformListings(ModelNormal):
         'crossly_price_usd_cents': 'crosslyPriceUsdCents',  # noqa: E501
         'crossly_price_fx_as_of': 'crosslyPriceFxAsOf',  # noqa: E501
         'bundle_promo': 'bundlePromo',  # noqa: E501
-        'storefront_id': 'storefrontId',  # noqa: E501
         'hashtags': 'hashtags',  # noqa: E501
         'scheduled_publish_at': 'scheduledPublishAt',  # noqa: E501
         'dutch_start_cents': 'dutchStartCents',  # noqa: E501
@@ -380,8 +382,10 @@ class GetListingResponsePlatformListings(ModelNormal):
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
             marketplace_id (str, none_type): [optional]  # noqa: E501
-            inventory_item_id (str, none_type): [optional]  # noqa: E501
             currency (str, none_type): [optional]  # noqa: E501
+            storefront_id (str, none_type): [optional]  # noqa: E501
+            platform_connection_id (str, none_type): [optional]  # noqa: E501
+            inventory_item_id (str, none_type): [optional]  # noqa: E501
             delisted_at (datetime, none_type): [optional]  # noqa: E501
             sold_at (datetime, none_type): [optional]  # noqa: E501
             platform_listing_url (str, none_type): [optional]  # noqa: E501
@@ -403,7 +407,6 @@ class GetListingResponsePlatformListings(ModelNormal):
             crossly_price_usd_cents (float, none_type): [optional]  # noqa: E501
             crossly_price_fx_as_of (str, none_type): [optional]  # noqa: E501
             bundle_promo (GetInventoryResponsePlatformListingsBundlePromo): [optional]  # noqa: E501
-            storefront_id (str, none_type): [optional]  # noqa: E501
             hashtags ([str], none_type): [optional]  # noqa: E501
             scheduled_publish_at (datetime, none_type): [optional]  # noqa: E501
             dutch_start_cents (float, none_type): [optional]  # noqa: E501
@@ -586,8 +589,10 @@ class GetListingResponsePlatformListings(ModelNormal):
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
             marketplace_id (str, none_type): [optional]  # noqa: E501
-            inventory_item_id (str, none_type): [optional]  # noqa: E501
             currency (str, none_type): [optional]  # noqa: E501
+            storefront_id (str, none_type): [optional]  # noqa: E501
+            platform_connection_id (str, none_type): [optional]  # noqa: E501
+            inventory_item_id (str, none_type): [optional]  # noqa: E501
             delisted_at (datetime, none_type): [optional]  # noqa: E501
             sold_at (datetime, none_type): [optional]  # noqa: E501
             platform_listing_url (str, none_type): [optional]  # noqa: E501
@@ -609,7 +614,6 @@ class GetListingResponsePlatformListings(ModelNormal):
             crossly_price_usd_cents (float, none_type): [optional]  # noqa: E501
             crossly_price_fx_as_of (str, none_type): [optional]  # noqa: E501
             bundle_promo (GetInventoryResponsePlatformListingsBundlePromo): [optional]  # noqa: E501
-            storefront_id (str, none_type): [optional]  # noqa: E501
             hashtags ([str], none_type): [optional]  # noqa: E501
             scheduled_publish_at (datetime, none_type): [optional]  # noqa: E501
             dutch_start_cents (float, none_type): [optional]  # noqa: E501

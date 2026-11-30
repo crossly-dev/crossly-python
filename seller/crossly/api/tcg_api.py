@@ -21,11 +21,17 @@ from crossly.model_utils import (  # noqa: F401
     none_type,
     validate_and_convert_types
 )
+from crossly.model.tcg.create_tcg_deck_request import CreateTcgDeckRequest
 from crossly.model.tcg.create_tcg_deck_response import CreateTcgDeckResponse
+from crossly.model.tcg.create_tcg_match_act_request import CreateTcgMatchActRequest
 from crossly.model.tcg.create_tcg_pack_open_response import CreateTcgPackOpenResponse
 from crossly.model.tcg.create_tcg_queue_response import CreateTcgQueueResponse
+from crossly.model.tcg.create_tcg_starter_request import CreateTcgStarterRequest
 from crossly.model.tcg.create_tcg_starter_response import CreateTcgStarterResponse
+from crossly.model.tcg.create_tcg_table_request import CreateTcgTableRequest
+from crossly.model.tcg.create_tcg_tournament_request import CreateTcgTournamentRequest
 from crossly.model.tcg.create_tcg_tournament_response import CreateTcgTournamentResponse
+from crossly.model.common.deck_id_request import DeckIdRequest
 from crossly.model.common.error import Error
 from crossly.model.tcg.get_tcg_creator_game_print_response import GetTcgCreatorGamePrintResponse
 from crossly.model.tcg.get_tcg_ladder_me_response import GetTcgLadderMeResponse
@@ -65,6 +71,7 @@ class TCGApi(object):
             params_map={
                 'all': [
                     'game',
+                    'deck_id_request',
                 ],
                 'required': [
                     'game',
@@ -84,12 +91,15 @@ class TCGApi(object):
                 'openapi_types': {
                     'game':
                         (str,),
+                    'deck_id_request':
+                        (DeckIdRequest,),
                 },
                 'attribute_map': {
                     'game': 'game',
                 },
                 'location_map': {
                     'game': 'path',
+                    'deck_id_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -98,7 +108,9 @@ class TCGApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -116,6 +128,7 @@ class TCGApi(object):
             params_map={
                 'all': [
                     'game',
+                    'create_tcg_deck_request',
                 ],
                 'required': [
                     'game',
@@ -135,12 +148,15 @@ class TCGApi(object):
                 'openapi_types': {
                     'game':
                         (str,),
+                    'create_tcg_deck_request':
+                        (CreateTcgDeckRequest,),
                 },
                 'attribute_map': {
                     'game': 'game',
                 },
                 'location_map': {
                     'game': 'path',
+                    'create_tcg_deck_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -149,7 +165,9 @@ class TCGApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -167,6 +185,7 @@ class TCGApi(object):
             params_map={
                 'all': [
                     'id',
+                    'create_tcg_match_act_request',
                 ],
                 'required': [
                     'id',
@@ -186,12 +205,15 @@ class TCGApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'create_tcg_match_act_request':
+                        (CreateTcgMatchActRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'create_tcg_match_act_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -200,7 +222,9 @@ class TCGApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -218,6 +242,7 @@ class TCGApi(object):
             params_map={
                 'all': [
                     'id',
+                    'deck_id_request',
                 ],
                 'required': [
                     'id',
@@ -237,12 +262,15 @@ class TCGApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'deck_id_request':
+                        (DeckIdRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'deck_id_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -251,7 +279,9 @@ class TCGApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -320,6 +350,7 @@ class TCGApi(object):
             params_map={
                 'all': [
                     'game',
+                    'deck_id_request',
                 ],
                 'required': [
                     'game',
@@ -339,12 +370,15 @@ class TCGApi(object):
                 'openapi_types': {
                     'game':
                         (str,),
+                    'deck_id_request':
+                        (DeckIdRequest,),
                 },
                 'attribute_map': {
                     'game': 'game',
                 },
                 'location_map': {
                     'game': 'path',
+                    'deck_id_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -353,7 +387,9 @@ class TCGApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -371,6 +407,7 @@ class TCGApi(object):
             params_map={
                 'all': [
                     'game',
+                    'deck_id_request',
                 ],
                 'required': [
                     'game',
@@ -390,12 +427,15 @@ class TCGApi(object):
                 'openapi_types': {
                     'game':
                         (str,),
+                    'deck_id_request':
+                        (DeckIdRequest,),
                 },
                 'attribute_map': {
                     'game': 'game',
                 },
                 'location_map': {
                     'game': 'path',
+                    'deck_id_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -404,7 +444,9 @@ class TCGApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -422,6 +464,7 @@ class TCGApi(object):
             params_map={
                 'all': [
                     'game',
+                    'create_tcg_starter_request',
                 ],
                 'required': [
                     'game',
@@ -441,12 +484,15 @@ class TCGApi(object):
                 'openapi_types': {
                     'game':
                         (str,),
+                    'create_tcg_starter_request':
+                        (CreateTcgStarterRequest,),
                 },
                 'attribute_map': {
                     'game': 'game',
                 },
                 'location_map': {
                     'game': 'path',
+                    'create_tcg_starter_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -455,7 +501,9 @@ class TCGApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -473,6 +521,7 @@ class TCGApi(object):
             params_map={
                 'all': [
                     'game',
+                    'create_tcg_table_request',
                 ],
                 'required': [
                     'game',
@@ -492,12 +541,15 @@ class TCGApi(object):
                 'openapi_types': {
                     'game':
                         (str,),
+                    'create_tcg_table_request':
+                        (CreateTcgTableRequest,),
                 },
                 'attribute_map': {
                     'game': 'game',
                 },
                 'location_map': {
                     'game': 'path',
+                    'create_tcg_table_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -506,7 +558,9 @@ class TCGApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -524,6 +578,7 @@ class TCGApi(object):
             params_map={
                 'all': [
                     'game',
+                    'create_tcg_tournament_request',
                 ],
                 'required': [
                     'game',
@@ -543,12 +598,15 @@ class TCGApi(object):
                 'openapi_types': {
                     'game':
                         (str,),
+                    'create_tcg_tournament_request':
+                        (CreateTcgTournamentRequest,),
                 },
                 'attribute_map': {
                     'game': 'game',
                 },
                 'location_map': {
                     'game': 'path',
+                    'create_tcg_tournament_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -557,7 +615,9 @@ class TCGApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -626,6 +686,7 @@ class TCGApi(object):
             params_map={
                 'all': [
                     'id',
+                    'deck_id_request',
                 ],
                 'required': [
                     'id',
@@ -645,12 +706,15 @@ class TCGApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'deck_id_request':
+                        (DeckIdRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'deck_id_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -659,7 +723,9 @@ class TCGApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -1446,6 +1512,7 @@ class TCGApi(object):
             game (str):
 
         Keyword Args:
+            deck_id_request (DeckIdRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -1523,6 +1590,7 @@ class TCGApi(object):
             game (str):
 
         Keyword Args:
+            create_tcg_deck_request (CreateTcgDeckRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -1600,6 +1668,7 @@ class TCGApi(object):
             id (str):
 
         Keyword Args:
+            create_tcg_match_act_request (CreateTcgMatchActRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -1677,6 +1746,7 @@ class TCGApi(object):
             id (str):
 
         Keyword Args:
+            deck_id_request (DeckIdRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -1831,6 +1901,7 @@ class TCGApi(object):
             game (str):
 
         Keyword Args:
+            deck_id_request (DeckIdRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -1908,6 +1979,7 @@ class TCGApi(object):
             game (str):
 
         Keyword Args:
+            deck_id_request (DeckIdRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -1985,6 +2057,7 @@ class TCGApi(object):
             game (str):
 
         Keyword Args:
+            create_tcg_starter_request (CreateTcgStarterRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -2062,6 +2135,7 @@ class TCGApi(object):
             game (str):
 
         Keyword Args:
+            create_tcg_table_request (CreateTcgTableRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -2139,6 +2213,7 @@ class TCGApi(object):
             game (str):
 
         Keyword Args:
+            create_tcg_tournament_request (CreateTcgTournamentRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -2293,6 +2368,7 @@ class TCGApi(object):
             id (str):
 
         Keyword Args:
+            deck_id_request (DeckIdRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object

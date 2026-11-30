@@ -53,11 +53,11 @@ class CreateBrandingDropPublishResponseDataConfigAccessModesItem(ModelSimple):
     allowed_values = {
         ('value',): {
             'PUBLIC': "public",
-            'LOYALTY_TIER': "loyalty_tier",
             'FOLLOWERS': "followers",
+            'LOYALTY_TIER': "loyalty_tier",
+            'WHOLESALE_BUYERS': "wholesale_buyers",
             'TOKEN_HOLDERS': "token_holders",
             'INVITE': "invite",
-            'WHOLESALE_BUYERS': "wholesale_buyers",
             'VERIFIED_BUYERS': "verified_buyers",
         },
     }
@@ -110,10 +110,10 @@ class CreateBrandingDropPublishResponseDataConfigAccessModesItem(ModelSimple):
         Note that value can be passed either in args or in kwargs, but not in both.
 
         Args:
-            args[0] (str):, must be one of ["public", "loyalty_tier", "followers", "token_holders", "invite", "wholesale_buyers", "verified_buyers", ]  # noqa: E501
+            args[0] (str):, must be one of ["public", "followers", "loyalty_tier", "wholesale_buyers", "token_holders", "invite", "verified_buyers", ]  # noqa: E501
 
         Keyword Args:
-            value (str):, must be one of ["public", "loyalty_tier", "followers", "token_holders", "invite", "wholesale_buyers", "verified_buyers", ]  # noqa: E501
+            value (str):, must be one of ["public", "followers", "loyalty_tier", "wholesale_buyers", "token_holders", "invite", "verified_buyers", ]  # noqa: E501
             _check_type (bool): if True, values for parameters in openapi_types
                                 will be type checked and a TypeError will be
                                 raised if the wrong type is input.
@@ -200,10 +200,10 @@ class CreateBrandingDropPublishResponseDataConfigAccessModesItem(ModelSimple):
         Note that value can be passed either in args or in kwargs, but not in both.
 
         Args:
-            args[0] (str):, must be one of ["public", "loyalty_tier", "followers", "token_holders", "invite", "wholesale_buyers", "verified_buyers", ]  # noqa: E501
+            args[0] (str):, must be one of ["public", "followers", "loyalty_tier", "wholesale_buyers", "token_holders", "invite", "verified_buyers", ]  # noqa: E501
 
         Keyword Args:
-            value (str):, must be one of ["public", "loyalty_tier", "followers", "token_holders", "invite", "wholesale_buyers", "verified_buyers", ]  # noqa: E501
+            value (str):, must be one of ["public", "followers", "loyalty_tier", "wholesale_buyers", "token_holders", "invite", "verified_buyers", ]  # noqa: E501
             _check_type (bool): if True, values for parameters in openapi_types
                                 will be type checked and a TypeError will be
                                 raised if the wrong type is input.

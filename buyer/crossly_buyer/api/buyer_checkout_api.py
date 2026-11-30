@@ -21,9 +21,11 @@ from crossly_buyer.model_utils import (  # noqa: F401
     none_type,
     validate_and_convert_types
 )
-from crossly_buyer.model.common.create_buyer_checkout_response import CreateBuyerCheckoutResponse
+from crossly_buyer.model.checkout.create_buyer_checkout_request import CreateBuyerCheckoutRequest
+from crossly_buyer.model.checkout.create_buyer_checkout_response import CreateBuyerCheckoutResponse
 from crossly_buyer.model.common.error import Error
-from crossly_buyer.model.common.get_buyer_checkout_control_response import GetBuyerCheckoutControlResponse
+from crossly_buyer.model.checkout.get_buyer_checkout_control_response import GetBuyerCheckoutControlResponse
+from crossly_buyer.model.checkout.update_buyer_checkout_control_request import UpdateBuyerCheckoutControlRequest
 
 
 class BuyerCheckoutApi(object):
@@ -50,8 +52,11 @@ class BuyerCheckoutApi(object):
             },
             params_map={
                 'all': [
+                    'create_buyer_checkout_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_buyer_checkout_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -65,10 +70,13 @@ class BuyerCheckoutApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_buyer_checkout_request':
+                        (CreateBuyerCheckoutRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_buyer_checkout_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -77,7 +85,9 @@ class BuyerCheckoutApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -138,8 +148,11 @@ class BuyerCheckoutApi(object):
             },
             params_map={
                 'all': [
+                    'update_buyer_checkout_control_request',
                 ],
-                'required': [],
+                'required': [
+                    'update_buyer_checkout_control_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -153,10 +166,13 @@ class BuyerCheckoutApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'update_buyer_checkout_control_request':
+                        (UpdateBuyerCheckoutControlRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'update_buyer_checkout_control_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -165,13 +181,16 @@ class BuyerCheckoutApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
 
     def create_buyer_checkout(
         self,
+        create_buyer_checkout_request,
         **kwargs
     ):
         """Buy a listing without being present.  # noqa: E501
@@ -180,9 +199,11 @@ class BuyerCheckoutApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_buyer_checkout(async_req=True)
+        >>> thread = api.create_buyer_checkout(create_buyer_checkout_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_buyer_checkout_request (CreateBuyerCheckoutRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -241,6 +262,8 @@ class BuyerCheckoutApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_buyer_checkout_request'] = \
+            create_buyer_checkout_request
         return self.create_buyer_checkout_endpoint.call_with_http_info(**kwargs)
 
     def get_buyer_checkout_control(
@@ -318,6 +341,7 @@ class BuyerCheckoutApi(object):
 
     def update_buyer_checkout_control(
         self,
+        update_buyer_checkout_control_request,
         **kwargs
     ):
         """Switch this key on for spending, and set its limits.  # noqa: E501
@@ -326,9 +350,11 @@ class BuyerCheckoutApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.update_buyer_checkout_control(async_req=True)
+        >>> thread = api.update_buyer_checkout_control(update_buyer_checkout_control_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            update_buyer_checkout_control_request (UpdateBuyerCheckoutControlRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -387,5 +413,7 @@ class BuyerCheckoutApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['update_buyer_checkout_control_request'] = \
+            update_buyer_checkout_control_request
         return self.update_buyer_checkout_control_endpoint.call_with_http_info(**kwargs)
 

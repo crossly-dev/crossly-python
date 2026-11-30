@@ -83,6 +83,7 @@ class GetReturnResponse(ModelNormal):
             'requested_at': (datetime,),  # noqa: E501
             'identity_check': (str,),  # noqa: E501
             'notes': (str, none_type,),  # noqa: E501
+            'assignee_member_id': (str, none_type,),  # noqa: E501
             'refund_amount': (str, none_type,),  # noqa: E501
             'reason': (str, none_type,),  # noqa: E501
             'received_at': (datetime, none_type,),  # noqa: E501
@@ -108,6 +109,7 @@ class GetReturnResponse(ModelNormal):
         'requested_at': 'requestedAt',  # noqa: E501
         'identity_check': 'identityCheck',  # noqa: E501
         'notes': 'notes',  # noqa: E501
+        'assignee_member_id': 'assigneeMemberId',  # noqa: E501
         'refund_amount': 'refundAmount',  # noqa: E501
         'reason': 'reason',  # noqa: E501
         'received_at': 'receivedAt',  # noqa: E501
@@ -170,6 +172,7 @@ class GetReturnResponse(ModelNormal):
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
             notes (str, none_type): [optional]  # noqa: E501
+            assignee_member_id (str, none_type): [optional]  # noqa: E501
             refund_amount (str, none_type): [optional]  # noqa: E501
             reason (str, none_type): [optional]  # noqa: E501
             received_at (datetime, none_type): [optional]  # noqa: E501
@@ -277,6 +280,7 @@ class GetReturnResponse(ModelNormal):
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
             notes (str, none_type): [optional]  # noqa: E501
+            assignee_member_id (str, none_type): [optional]  # noqa: E501
             refund_amount (str, none_type): [optional]  # noqa: E501
             reason (str, none_type): [optional]  # noqa: E501
             received_at (datetime, none_type): [optional]  # noqa: E501

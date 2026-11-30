@@ -1793,7 +1793,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_vault_market_block**
-> ListVaultMarketBlocksItem create_vault_market_block()
+> ListVaultMarketBlocksItem create_vault_market_block(create_vault_market_block_request)
 
 Place a block buy for an entity: one order booked to the first sub-account in `plan` (it pays from its custodian account), split across every sub-account in the plan at the average price, fees included, once it is done and the custodian confirmed each payment. Each share's cash moves between the entity's own custodian accounts; its units move only after that settles. Every sub-account must be one you may trade, and its share must fit its limits.
 
@@ -1807,6 +1807,7 @@ import crossly
 from crossly.api import vault_markets_api
 from crossly.model.common.error import Error
 from crossly.model.vault.list_vault_market_blocks_item import ListVaultMarketBlocksItem
+from crossly.model.vault.create_vault_market_block_request import CreateVaultMarketBlockRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -1828,11 +1829,36 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = vault_markets_api.VaultMarketsApi(api_client)
+    create_vault_market_block_request = CreateVaultMarketBlockRequest(
+        entity_id="entity_id_example",
+        order=CreateVaultMarketBlockRequestOrder(
+            quantity=3.14,
+            side="buy",
+            book_key="book_key_example",
+            expires_at="expires_at_example",
+            type="limit",
+            tif="gtc",
+            client_order_id="client_order_id_example",
+            limit_cents=3.14,
+            post_only=True,
+            stop_cents=3.14,
+            display_quantity=3.14,
+            algo="twap",
+            algo_ends_at="algo_ends_at_example",
+        ),
+        plan=[
+            CreateVaultMarketBlockRequestPlan(
+                subaccount_id="subaccount_id_example",
+                quantity=3.14,
+            ),
+        ],
+        note="note_example",
+    ) # CreateVaultMarketBlockRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Place a block buy for an entity: one order booked to the first sub-account in `plan` (it pays from its custodian account), split across every sub-account in the plan at the average price, fees included, once it is done and the custodian confirmed each payment. Each share's cash moves between the entity's own custodian accounts; its units move only after that settles. Every sub-account must be one you may trade, and its share must fit its limits.
-        api_response = api_instance.create_vault_market_block()
+        api_response = api_instance.create_vault_market_block(create_vault_market_block_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling VaultMarketsApi->create_vault_market_block: %s\n" % e)
@@ -1840,7 +1866,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_vault_market_block_request** | **CreateVaultMarketBlockRequest**|  |
 
 ### Return type
 
@@ -1852,7 +1881,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -2429,7 +2458,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_vault_market_dcm_link**
-> CreateVaultMarketDcmLinkResponse create_vault_market_dcm_link()
+> CreateVaultMarketDcmLinkResponse create_vault_market_dcm_link(create_vault_market_dcm_link_request)
 
 Link a partner exchange account to your account (or to a firm sub-account you manage, `subaccountId`) so Crossly can show its positions: `accountRef` (the account id there) and `code` (the one-time link code it gave you). The partner must confirm the code; the code is never stored. Read-only: Crossly never trades on it.
 
@@ -2441,6 +2470,7 @@ Link a partner exchange account to your account (or to a firm sub-account you ma
 import time
 import crossly
 from crossly.api import vault_markets_api
+from crossly.model.vault.create_vault_market_dcm_link_request import CreateVaultMarketDcmLinkRequest
 from crossly.model.common.error import Error
 from crossly.model.vault.create_vault_market_dcm_link_response import CreateVaultMarketDcmLinkResponse
 from pprint import pprint
@@ -2464,11 +2494,16 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = vault_markets_api.VaultMarketsApi(api_client)
+    create_vault_market_dcm_link_request = CreateVaultMarketDcmLinkRequest(
+        account_ref="account_ref_example",
+        code="code_example",
+        subaccount_id="subaccount_id_example",
+    ) # CreateVaultMarketDcmLinkRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Link a partner exchange account to your account (or to a firm sub-account you manage, `subaccountId`) so Crossly can show its positions: `accountRef` (the account id there) and `code` (the one-time link code it gave you). The partner must confirm the code; the code is never stored. Read-only: Crossly never trades on it.
-        api_response = api_instance.create_vault_market_dcm_link()
+        api_response = api_instance.create_vault_market_dcm_link(create_vault_market_dcm_link_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling VaultMarketsApi->create_vault_market_dcm_link: %s\n" % e)
@@ -2476,7 +2511,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_vault_market_dcm_link_request** | **CreateVaultMarketDcmLinkRequest**|  |
 
 ### Return type
 
@@ -2488,7 +2526,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -2520,6 +2558,7 @@ import time
 import crossly
 from crossly.api import vault_markets_api
 from crossly.model.common.error import Error
+from crossly.model.vault.create_vault_market_dcm_unlink_request import CreateVaultMarketDcmUnlinkRequest
 from crossly.model.vault.create_vault_market_dcm_unlink_response import CreateVaultMarketDcmUnlinkResponse
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -2542,11 +2581,15 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = vault_markets_api.VaultMarketsApi(api_client)
+    create_vault_market_dcm_unlink_request = CreateVaultMarketDcmUnlinkRequest(
+        subaccount_id="subaccount_id_example",
+    ) # CreateVaultMarketDcmUnlinkRequest |  (optional)
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
+    # and optional values
     try:
         # Unlink the partner exchange account from your account (or the firm sub-account `subaccountId`): Crossly stops reading it and its hedges leave portfolio margin.
-        api_response = api_instance.create_vault_market_dcm_unlink()
+        api_response = api_instance.create_vault_market_dcm_unlink(create_vault_market_dcm_unlink_request=create_vault_market_dcm_unlink_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling VaultMarketsApi->create_vault_market_dcm_unlink: %s\n" % e)
@@ -2554,7 +2597,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_vault_market_dcm_unlink_request** | **CreateVaultMarketDcmUnlinkRequest**|  | [optional]
 
 ### Return type
 
@@ -2566,7 +2612,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -3135,7 +3181,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_vault_market_entity**
-> CreateVaultMarketEntityResponse create_vault_market_entity()
+> CreateVaultMarketEntityResponse create_vault_market_entity(create_vault_market_entity_request)
 
 Open an entity account: you become its admin and the custodian partner starts KYB (its own flow; Crossly keeps only its reference). Needs a verified ID and the custodian (503 names what is missing).
 
@@ -3148,6 +3194,7 @@ import time
 import crossly
 from crossly.api import vault_markets_api
 from crossly.model.common.error import Error
+from crossly.model.vault.create_vault_market_entity_request import CreateVaultMarketEntityRequest
 from crossly.model.vault.create_vault_market_entity_response import CreateVaultMarketEntityResponse
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -3170,11 +3217,18 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = vault_markets_api.VaultMarketsApi(api_client)
+    create_vault_market_entity_request = CreateVaultMarketEntityRequest(
+        legal_name="legal_name_example",
+        entity_type="llc",
+        jurisdiction="jurisdiction_example",
+        lei="lei_example",
+        tax_classification="tax_classification_example",
+    ) # CreateVaultMarketEntityRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Open an entity account: you become its admin and the custodian partner starts KYB (its own flow; Crossly keeps only its reference). Needs a verified ID and the custodian (503 names what is missing).
-        api_response = api_instance.create_vault_market_entity()
+        api_response = api_instance.create_vault_market_entity(create_vault_market_entity_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling VaultMarketsApi->create_vault_market_entity: %s\n" % e)
@@ -3182,7 +3236,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_vault_market_entity_request** | **CreateVaultMarketEntityRequest**|  |
 
 ### Return type
 
@@ -3194,7 +3251,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -3295,7 +3352,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_vault_market_entity_halt**
-> CreateVaultMarketEntityHaltResponse create_vault_market_entity_halt(id)
+> CreateVaultMarketEntityHaltResponse create_vault_market_entity_halt(id, create_vault_market_entity_halt_request)
 
 Admin or risk: the firm kill switch. Halts the entity (no `subaccountId`) or one sub-account: open orders on it are cancelled and no new ones are placed until cleared.
 
@@ -3307,6 +3364,7 @@ Admin or risk: the firm kill switch. Halts the entity (no `subaccountId`) or one
 import time
 import crossly
 from crossly.api import vault_markets_api
+from crossly.model.vault.create_vault_market_entity_halt_request import CreateVaultMarketEntityHaltRequest
 from crossly.model.common.error import Error
 from crossly.model.vault.create_vault_market_entity_halt_response import CreateVaultMarketEntityHaltResponse
 from pprint import pprint
@@ -3331,11 +3389,15 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = vault_markets_api.VaultMarketsApi(api_client)
     id = "id_example" # str | 
+    create_vault_market_entity_halt_request = CreateVaultMarketEntityHaltRequest(
+        reason="reason_example",
+        subaccount_id="subaccount_id_example",
+    ) # CreateVaultMarketEntityHaltRequest | 
 
     # example passing only required values which don't have defaults set
     try:
         # Admin or risk: the firm kill switch. Halts the entity (no `subaccountId`) or one sub-account: open orders on it are cancelled and no new ones are placed until cleared.
-        api_response = api_instance.create_vault_market_entity_halt(id)
+        api_response = api_instance.create_vault_market_entity_halt(id, create_vault_market_entity_halt_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling VaultMarketsApi->create_vault_market_entity_halt: %s\n" % e)
@@ -3347,6 +3409,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **create_vault_market_entity_halt_request** | **CreateVaultMarketEntityHaltRequest**|  |
 
 ### Return type
 
@@ -3358,7 +3421,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -3461,7 +3524,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_vault_market_entity_invitation**
-> GetVaultMarketEntityResponse create_vault_market_entity_invitation(id)
+> GetVaultMarketEntityResponse create_vault_market_entity_invitation(id, create_world_space_request_by_user_id_request)
 
 Accept or decline an invitation (`accept`). Trading, admin and risk roles need a verified ID to accept.
 
@@ -3475,6 +3538,7 @@ import crossly
 from crossly.api import vault_markets_api
 from crossly.model.common.error import Error
 from crossly.model.vault.get_vault_market_entity_response import GetVaultMarketEntityResponse
+from crossly.model.world.create_world_space_request_by_user_id_request import CreateWorldSpaceRequestByUserIdRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -3497,11 +3561,14 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = vault_markets_api.VaultMarketsApi(api_client)
     id = "id_example" # str | 
+    create_world_space_request_by_user_id_request = CreateWorldSpaceRequestByUserIdRequest(
+        accept=True,
+    ) # CreateWorldSpaceRequestByUserIdRequest | 
 
     # example passing only required values which don't have defaults set
     try:
         # Accept or decline an invitation (`accept`). Trading, admin and risk roles need a verified ID to accept.
-        api_response = api_instance.create_vault_market_entity_invitation(id)
+        api_response = api_instance.create_vault_market_entity_invitation(id, create_world_space_request_by_user_id_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling VaultMarketsApi->create_vault_market_entity_invitation: %s\n" % e)
@@ -3513,6 +3580,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **create_world_space_request_by_user_id_request** | **CreateWorldSpaceRequestByUserIdRequest**|  |
 
 ### Return type
 
@@ -3524,7 +3592,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -3625,7 +3693,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_vault_market_entity_member**
-> GetVaultMarketEntityByIdResponse create_vault_market_entity_member(id)
+> GetVaultMarketEntityByIdResponse create_vault_market_entity_member(id, create_vault_market_entity_member_request)
 
 Admin: invite a Crossly user by email as admin, trader, risk, ops or viewer (a viewer can never place an order), with optional limits and sub-accounts.
 
@@ -3638,6 +3706,7 @@ import time
 import crossly
 from crossly.api import vault_markets_api
 from crossly.model.common.error import Error
+from crossly.model.vault.create_vault_market_entity_member_request import CreateVaultMarketEntityMemberRequest
 from crossly.model.vault.get_vault_market_entity_by_id_response import GetVaultMarketEntityByIdResponse
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -3661,11 +3730,25 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = vault_markets_api.VaultMarketsApi(api_client)
     id = "id_example" # str | 
+    create_vault_market_entity_member_request = CreateVaultMarketEntityMemberRequest(
+        email="email_example",
+        role="viewer",
+        limits=CreateVaultMarketEntityMemberRequestLimits(
+            max_order_notional_cents=3.14,
+            max_units_per_key=3.14,
+            max_gross_cents=3.14,
+            max_net_cents=3.14,
+            max_leverage_x100=3.14,
+        ),
+        subaccount_ids=[
+            "subaccount_ids_example",
+        ],
+    ) # CreateVaultMarketEntityMemberRequest | 
 
     # example passing only required values which don't have defaults set
     try:
         # Admin: invite a Crossly user by email as admin, trader, risk, ops or viewer (a viewer can never place an order), with optional limits and sub-accounts.
-        api_response = api_instance.create_vault_market_entity_member(id)
+        api_response = api_instance.create_vault_market_entity_member(id, create_vault_market_entity_member_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling VaultMarketsApi->create_vault_market_entity_member: %s\n" % e)
@@ -3677,6 +3760,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **create_vault_market_entity_member_request** | **CreateVaultMarketEntityMemberRequest**|  |
 
 ### Return type
 
@@ -3688,7 +3772,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -3707,7 +3791,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_vault_market_entity_subaccount**
-> GetVaultMarketEntityByIdResponse create_vault_market_entity_subaccount(id)
+> GetVaultMarketEntityByIdResponse create_vault_market_entity_subaccount(id, create_vault_market_entity_subaccount_request)
 
 Admin: open a sub-account once the custodian approved the entity; its limits are held to the entity's caps.
 
@@ -3719,6 +3803,7 @@ Admin: open a sub-account once the custodian approved the entity; its limits are
 import time
 import crossly
 from crossly.api import vault_markets_api
+from crossly.model.vault.create_vault_market_entity_subaccount_request import CreateVaultMarketEntitySubaccountRequest
 from crossly.model.common.error import Error
 from crossly.model.vault.get_vault_market_entity_by_id_response import GetVaultMarketEntityByIdResponse
 from pprint import pprint
@@ -3743,11 +3828,22 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = vault_markets_api.VaultMarketsApi(api_client)
     id = "id_example" # str | 
+    create_vault_market_entity_subaccount_request = CreateVaultMarketEntitySubaccountRequest(
+        name="name_example",
+        strategy_tag="strategy_tag_example",
+        limits=CreateVaultMarketEntityMemberRequestLimits(
+            max_order_notional_cents=3.14,
+            max_units_per_key=3.14,
+            max_gross_cents=3.14,
+            max_net_cents=3.14,
+            max_leverage_x100=3.14,
+        ),
+    ) # CreateVaultMarketEntitySubaccountRequest | 
 
     # example passing only required values which don't have defaults set
     try:
         # Admin: open a sub-account once the custodian approved the entity; its limits are held to the entity's caps.
-        api_response = api_instance.create_vault_market_entity_subaccount(id)
+        api_response = api_instance.create_vault_market_entity_subaccount(id, create_vault_market_entity_subaccount_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling VaultMarketsApi->create_vault_market_entity_subaccount: %s\n" % e)
@@ -3759,6 +3855,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **create_vault_market_entity_subaccount_request** | **CreateVaultMarketEntitySubaccountRequest**|  |
 
 ### Return type
 
@@ -3770,7 +3867,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -4289,6 +4386,7 @@ import crossly
 from crossly.api import vault_markets_api
 from crossly.model.common.error import Error
 from crossly.model.vault.list_vault_market_grade_to_vault_item import ListVaultMarketGradeToVaultItem
+from crossly.model.vault.create_vault_market_grade_to_vault_request import CreateVaultMarketGradeToVaultRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -4310,11 +4408,22 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = vault_markets_api.VaultMarketsApi(api_client)
+    create_vault_market_grade_to_vault_request = CreateVaultMarketGradeToVaultRequest(
+        source="inventory",
+        inventory_item_id="inventory_item_id_example",
+        vault_item_id="vault_item_id_example",
+        run_id="run_id_example",
+        declared_value_cents=3.14,
+        target_price_cents=3.14,
+        prescreen=True,
+        miss_mode="release",
+    ) # CreateVaultMarketGradeToVaultRequest |  (optional)
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
+    # and optional values
     try:
         # Start Grade to Vault on one item (`source` inventory or vault_unit). With `runId` the grading slot is booked at once (free; your saved card is charged only if the run locks). Nothing is listed until you confirm a price after the grade.
-        api_response = api_instance.create_vault_market_grade_to_vault()
+        api_response = api_instance.create_vault_market_grade_to_vault(create_vault_market_grade_to_vault_request=create_vault_market_grade_to_vault_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling VaultMarketsApi->create_vault_market_grade_to_vault: %s\n" % e)
@@ -4322,7 +4431,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_vault_market_grade_to_vault_request** | **CreateVaultMarketGradeToVaultRequest**|  | [optional]
 
 ### Return type
 
@@ -4334,7 +4446,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -4366,6 +4478,7 @@ import time
 import crossly
 from crossly.api import vault_markets_api
 from crossly.model.common.error import Error
+from crossly.model.vault.create_vault_market_grade_to_vault_book_request import CreateVaultMarketGradeToVaultBookRequest
 from crossly.model.vault.list_vault_market_grade_to_vault_item import ListVaultMarketGradeToVaultItem
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -4389,11 +4502,26 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = vault_markets_api.VaultMarketsApi(api_client)
     id = "id_example" # str | 
+    create_vault_market_grade_to_vault_book_request = CreateVaultMarketGradeToVaultBookRequest(
+        run_id="run_id_example",
+        declared_value_cents=3.14,
+        prescreen=True,
+        miss_mode="release",
+    ) # CreateVaultMarketGradeToVaultBookRequest |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # Book (or re-book) the grading slot of a flow still at \"picked\". Answers 503 naming GRADING_HUB_ADDRESS when runs are not open.
         api_response = api_instance.create_vault_market_grade_to_vault_book(id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling VaultMarketsApi->create_vault_market_grade_to_vault_book: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Book (or re-book) the grading slot of a flow still at \"picked\". Answers 503 naming GRADING_HUB_ADDRESS when runs are not open.
+        api_response = api_instance.create_vault_market_grade_to_vault_book(id, create_vault_market_grade_to_vault_book_request=create_vault_market_grade_to_vault_book_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling VaultMarketsApi->create_vault_market_grade_to_vault_book: %s\n" % e)
@@ -4405,6 +4533,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **create_vault_market_grade_to_vault_book_request** | **CreateVaultMarketGradeToVaultBookRequest**|  | [optional]
 
 ### Return type
 
@@ -4416,7 +4545,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -4611,6 +4740,7 @@ Confirm the price for the grade the unit came back with (`confirm: true`, `grade
 import time
 import crossly
 from crossly.api import vault_markets_api
+from crossly.model.vault.create_vault_market_grade_to_vault_list_request import CreateVaultMarketGradeToVaultListRequest
 from crossly.model.common.error import Error
 from crossly.model.vault.list_vault_market_grade_to_vault_item import ListVaultMarketGradeToVaultItem
 from pprint import pprint
@@ -4635,11 +4765,25 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = vault_markets_api.VaultMarketsApi(api_client)
     id = "id_example" # str | 
+    create_vault_market_grade_to_vault_list_request = CreateVaultMarketGradeToVaultListRequest(
+        price_cents=3.14,
+        grade_key="grade_key_example",
+        confirm=True,
+    ) # CreateVaultMarketGradeToVaultListRequest |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # Confirm the price for the grade the unit came back with (`confirm: true`, `gradeKey` must match the unit). Pre-trade risk, the price band and the ID line apply, then one shelf ask is placed on the Crossly order book.
         api_response = api_instance.create_vault_market_grade_to_vault_list(id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling VaultMarketsApi->create_vault_market_grade_to_vault_list: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Confirm the price for the grade the unit came back with (`confirm: true`, `gradeKey` must match the unit). Pre-trade risk, the price band and the ID line apply, then one shelf ask is placed on the Crossly order book.
+        api_response = api_instance.create_vault_market_grade_to_vault_list(id, create_vault_market_grade_to_vault_list_request=create_vault_market_grade_to_vault_list_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling VaultMarketsApi->create_vault_market_grade_to_vault_list: %s\n" % e)
@@ -4651,6 +4795,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **create_vault_market_grade_to_vault_list_request** | **CreateVaultMarketGradeToVaultListRequest**|  | [optional]
 
 ### Return type
 
@@ -4662,7 +4807,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -4695,6 +4840,7 @@ import crossly
 from crossly.api import vault_markets_api
 from crossly.model.common.error import Error
 from crossly.model.vault.list_vault_market_grade_to_vault_item import ListVaultMarketGradeToVaultItem
+from crossly.model.grading.create_grading_submission_shipped_request import CreateGradingSubmissionShippedRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -4717,11 +4863,23 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = vault_markets_api.VaultMarketsApi(api_client)
     id = "id_example" # str | 
+    create_grading_submission_shipped_request = CreateGradingSubmissionShippedRequest(
+        tracking="tracking_example",
+    ) # CreateGradingSubmissionShippedRequest |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # You mailed the card to the grading hub (an inventory card, once its run locked).
         api_response = api_instance.create_vault_market_grade_to_vault_shipped(id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling VaultMarketsApi->create_vault_market_grade_to_vault_shipped: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # You mailed the card to the grading hub (an inventory card, once its run locked).
+        api_response = api_instance.create_vault_market_grade_to_vault_shipped(id, create_grading_submission_shipped_request=create_grading_submission_shipped_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling VaultMarketsApi->create_vault_market_grade_to_vault_shipped: %s\n" % e)
@@ -4733,6 +4891,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **create_grading_submission_shipped_request** | **CreateGradingSubmissionShippedRequest**|  | [optional]
 
 ### Return type
 
@@ -4744,7 +4903,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -7993,7 +8152,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_vault_market_option_combo**
-> CreateVaultMarketOptionComboResponse create_vault_market_option_combo()
+> CreateVaultMarketOptionComboResponse create_vault_market_option_combo(create_vault_market_option_combo_request)
 
 Place a strategy: 2 to 4 legs on one underlying with ratios, a quantity (units, three decimals) and ONE signed net limit per unit (+ the most you pay, - the least credit you take). Margined on the combined scenario loss of all its legs; matched against the combo book, then the legs' own books; every leg fills at once or none does. Crossly venue only (409 combos_self_venue_only on the partner venue).
 
@@ -8005,6 +8164,7 @@ Place a strategy: 2 to 4 legs on one underlying with ratios, a quantity (units, 
 import time
 import crossly
 from crossly.api import vault_markets_api
+from crossly.model.vault.create_vault_market_option_combo_request import CreateVaultMarketOptionComboRequest
 from crossly.model.common.error import Error
 from crossly.model.vault.create_vault_market_option_combo_response import CreateVaultMarketOptionComboResponse
 from pprint import pprint
@@ -8028,11 +8188,28 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = vault_markets_api.VaultMarketsApi(api_client)
+    create_vault_market_option_combo_request = CreateVaultMarketOptionComboRequest(
+        legs=[
+            CreateVaultMarketOptionComboRequestLegs(
+                contract_id="contract_id_example",
+                side="buy",
+                ratio=3.14,
+            ),
+        ],
+        quantity=3.14,
+        limit_net_cents=3.14,
+        strategy="custom",
+        tif="gtc",
+        expires_at="expires_at_example",
+        post_only=True,
+        client_order_id="client_order_id_example",
+        subaccount_id="subaccount_id_example",
+    ) # CreateVaultMarketOptionComboRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Place a strategy: 2 to 4 legs on one underlying with ratios, a quantity (units, three decimals) and ONE signed net limit per unit (+ the most you pay, - the least credit you take). Margined on the combined scenario loss of all its legs; matched against the combo book, then the legs' own books; every leg fills at once or none does. Crossly venue only (409 combos_self_venue_only on the partner venue).
-        api_response = api_instance.create_vault_market_option_combo()
+        api_response = api_instance.create_vault_market_option_combo(create_vault_market_option_combo_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling VaultMarketsApi->create_vault_market_option_combo: %s\n" % e)
@@ -8040,7 +8217,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_vault_market_option_combo_request** | **CreateVaultMarketOptionComboRequest**|  |
 
 ### Return type
 
@@ -8052,7 +8232,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -8559,7 +8739,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_vault_market_option_covered_call**
-> CreateVaultMarketOptionCoveredCallResponse create_vault_market_option_covered_call()
+> CreateVaultMarketOptionCoveredCallResponse create_vault_market_option_covered_call(create_vault_market_option_covered_call_request)
 
 Write a covered call: lock a stored vault unit (`vaultItemId`) as collateral and sell up to one call on its own key (`contractId`, `quantity` <= 1) at a price or an implied vol. The unit cannot be sold, moved, lent or withdrawn until the call is bought back or expires; if assigned you pay cash, or the unit sells at the vault auction to cover.
 
@@ -8573,6 +8753,7 @@ import crossly
 from crossly.api import vault_markets_api
 from crossly.model.common.error import Error
 from crossly.model.vault.create_vault_market_option_covered_call_response import CreateVaultMarketOptionCoveredCallResponse
+from crossly.model.vault.create_vault_market_option_covered_call_request import CreateVaultMarketOptionCoveredCallRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -8594,11 +8775,22 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = vault_markets_api.VaultMarketsApi(api_client)
+    create_vault_market_option_covered_call_request = CreateVaultMarketOptionCoveredCallRequest(
+        vault_item_id="vault_item_id_example",
+        contract_id="contract_id_example",
+        quantity=3.14,
+        quote_mode="price",
+        price_cents=3.14,
+        iv=3.14,
+        tif="gtc",
+        expires_at="expires_at_example",
+        terms_version="terms_version_example",
+    ) # CreateVaultMarketOptionCoveredCallRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Write a covered call: lock a stored vault unit (`vaultItemId`) as collateral and sell up to one call on its own key (`contractId`, `quantity` <= 1) at a price or an implied vol. The unit cannot be sold, moved, lent or withdrawn until the call is bought back or expires; if assigned you pay cash, or the unit sells at the vault auction to cover.
-        api_response = api_instance.create_vault_market_option_covered_call()
+        api_response = api_instance.create_vault_market_option_covered_call(create_vault_market_option_covered_call_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling VaultMarketsApi->create_vault_market_option_covered_call: %s\n" % e)
@@ -8606,7 +8798,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_vault_market_option_covered_call_request** | **CreateVaultMarketOptionCoveredCallRequest**|  |
 
 ### Return type
 
@@ -8618,7 +8813,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -8953,7 +9148,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_vault_market_option_order**
-> CreateVaultMarketOptionOrderResponse create_vault_market_option_order()
+> CreateVaultMarketOptionOrderResponse create_vault_market_option_order(create_vault_market_option_order_request)
 
 Place an options order: `contractId`, `side`, `quantity` in contracts (three decimals), a `priceCents` or an `iv` (`quoteMode`), `tif` gtc / gtd (with `expiresAt`) / ioc, `postOnly`. Idempotent on `clientOrderId`. On the Crossly venue it matches price-time with self-trade prevention after a scenario-margin check; on the partner venue it routes to the partner (accept its `termsVersion`). `subaccountId` trades for a firm sub-account you may trade.
 
@@ -8967,6 +9162,7 @@ import crossly
 from crossly.api import vault_markets_api
 from crossly.model.vault.create_vault_market_option_order_response import CreateVaultMarketOptionOrderResponse
 from crossly.model.common.error import Error
+from crossly.model.vault.create_vault_market_option_order_request import CreateVaultMarketOptionOrderRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -8988,11 +9184,25 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = vault_markets_api.VaultMarketsApi(api_client)
+    create_vault_market_option_order_request = CreateVaultMarketOptionOrderRequest(
+        contract_id="contract_id_example",
+        side="buy",
+        quantity=3.14,
+        quote_mode="price",
+        price_cents=3.14,
+        iv=3.14,
+        subaccount_id="subaccount_id_example",
+        tif="gtc",
+        post_only=True,
+        expires_at="expires_at_example",
+        client_order_id="client_order_id_example",
+        terms_version="terms_version_example",
+    ) # CreateVaultMarketOptionOrderRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Place an options order: `contractId`, `side`, `quantity` in contracts (three decimals), a `priceCents` or an `iv` (`quoteMode`), `tif` gtc / gtd (with `expiresAt`) / ioc, `postOnly`. Idempotent on `clientOrderId`. On the Crossly venue it matches price-time with self-trade prevention after a scenario-margin check; on the partner venue it routes to the partner (accept its `termsVersion`). `subaccountId` trades for a firm sub-account you may trade.
-        api_response = api_instance.create_vault_market_option_order()
+        api_response = api_instance.create_vault_market_option_order(create_vault_market_option_order_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling VaultMarketsApi->create_vault_market_option_order: %s\n" % e)
@@ -9000,7 +9210,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_vault_market_option_order_request** | **CreateVaultMarketOptionOrderRequest**|  |
 
 ### Return type
 
@@ -9012,7 +9225,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -9429,7 +9642,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_vault_market_option_quote**
-> CreateVaultMarketOptionQuoteResponse create_vault_market_option_quote()
+> CreateVaultMarketOptionQuoteResponse create_vault_market_option_quote(create_vault_market_option_quote_request)
 
 Price a ticket without placing it: give a price per contract or an implied vol (`quoteMode`), get the other back, the premium and fee, the Greeks for your size, the payoff at expiry and the margin it would need on your account (authoritative on the Crossly venue, an estimate when the partner clears). A bad entry is reported, not thrown.
 
@@ -9441,6 +9654,7 @@ Price a ticket without placing it: give a price per contract or an implied vol (
 import time
 import crossly
 from crossly.api import vault_markets_api
+from crossly.model.vault.create_vault_market_option_quote_request import CreateVaultMarketOptionQuoteRequest
 from crossly.model.common.error import Error
 from crossly.model.vault.create_vault_market_option_quote_response import CreateVaultMarketOptionQuoteResponse
 from pprint import pprint
@@ -9464,11 +9678,20 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = vault_markets_api.VaultMarketsApi(api_client)
+    create_vault_market_option_quote_request = CreateVaultMarketOptionQuoteRequest(
+        contract_id="contract_id_example",
+        side="buy",
+        quantity=3.14,
+        quote_mode="price",
+        price_cents=3.14,
+        iv=3.14,
+        subaccount_id="subaccount_id_example",
+    ) # CreateVaultMarketOptionQuoteRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Price a ticket without placing it: give a price per contract or an implied vol (`quoteMode`), get the other back, the premium and fee, the Greeks for your size, the payoff at expiry and the margin it would need on your account (authoritative on the Crossly venue, an estimate when the partner clears). A bad entry is reported, not thrown.
-        api_response = api_instance.create_vault_market_option_quote()
+        api_response = api_instance.create_vault_market_option_quote(create_vault_market_option_quote_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling VaultMarketsApi->create_vault_market_option_quote: %s\n" % e)
@@ -9476,7 +9699,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_vault_market_option_quote_request** | **CreateVaultMarketOptionQuoteRequest**|  |
 
 ### Return type
 
@@ -9488,7 +9714,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -9913,7 +10139,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_vault_market_option_roll**
-> CreateVaultMarketOptionRollResponse create_vault_market_option_roll()
+> CreateVaultMarketOptionRollResponse create_vault_market_option_roll(create_vault_market_option_roll_request)
 
 Roll a position to another contract as one strategy order at one net price (+ you pay, - you receive): the close and the open fill together or not at all. `practice` rolls a practice position.
 
@@ -9926,6 +10152,7 @@ import time
 import crossly
 from crossly.api import vault_markets_api
 from crossly.model.vault.create_vault_market_option_roll_response import CreateVaultMarketOptionRollResponse
+from crossly.model.vault.create_vault_market_option_roll_request import CreateVaultMarketOptionRollRequest
 from crossly.model.common.error import Error
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -9948,11 +10175,21 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = vault_markets_api.VaultMarketsApi(api_client)
+    create_vault_market_option_roll_request = CreateVaultMarketOptionRollRequest(
+        from_contract_id="from_contract_id_example",
+        to_contract_id="to_contract_id_example",
+        limit_net_cents=3.14,
+        quantity=3.14,
+        tif="gtc",
+        expires_at="expires_at_example",
+        subaccount_id="subaccount_id_example",
+        practice=True,
+    ) # CreateVaultMarketOptionRollRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Roll a position to another contract as one strategy order at one net price (+ you pay, - you receive): the close and the open fill together or not at all. `practice` rolls a practice position.
-        api_response = api_instance.create_vault_market_option_roll()
+        api_response = api_instance.create_vault_market_option_roll(create_vault_market_option_roll_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling VaultMarketsApi->create_vault_market_option_roll: %s\n" % e)
@@ -9960,7 +10197,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_vault_market_option_roll_request** | **CreateVaultMarketOptionRollRequest**|  |
 
 ### Return type
 
@@ -9972,7 +10212,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -10245,6 +10485,7 @@ Borrower: look for a cheaper lender. A refinancing auction runs for `hours` (1-7
 import time
 import crossly
 from crossly.api import vault_markets_api
+from crossly.model.vault.create_vault_market_p2p_loan_refi_auction_request import CreateVaultMarketP2pLoanRefiAuctionRequest
 from crossly.model.common.error import Error
 from crossly.model.vault.get_vault_market_p2p_loan_response import GetVaultMarketP2pLoanResponse
 from pprint import pprint
@@ -10269,11 +10510,24 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = vault_markets_api.VaultMarketsApi(api_client)
     id = "id_example" # str | 
+    create_vault_market_p2p_loan_refi_auction_request = CreateVaultMarketP2pLoanRefiAuctionRequest(
+        start_apr_bps=3.14,
+        hours=3.14,
+    ) # CreateVaultMarketP2pLoanRefiAuctionRequest |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # Borrower: look for a cheaper lender. A refinancing auction runs for `hours` (1-72, default 24); the rate a new lender gets climbs from `startAprBps` (default half the loan rate) to just under the loan rate now. The first lender to take it pays your lender off and the loan carries on at that lower rate. Nobody by the end: nothing changes.
         api_response = api_instance.create_vault_market_p2p_loan_refi_auction(id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling VaultMarketsApi->create_vault_market_p2p_loan_refi_auction: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Borrower: look for a cheaper lender. A refinancing auction runs for `hours` (1-72, default 24); the rate a new lender gets climbs from `startAprBps` (default half the loan rate) to just under the loan rate now. The first lender to take it pays your lender off and the loan carries on at that lower rate. Nobody by the end: nothing changes.
+        api_response = api_instance.create_vault_market_p2p_loan_refi_auction(id, create_vault_market_p2p_loan_refi_auction_request=create_vault_market_p2p_loan_refi_auction_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling VaultMarketsApi->create_vault_market_p2p_loan_refi_auction: %s\n" % e)
@@ -10285,6 +10539,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **create_vault_market_p2p_loan_refi_auction_request** | **CreateVaultMarketP2pLoanRefiAuctionRequest**|  | [optional]
 
 ### Return type
 
@@ -10296,7 +10551,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -10409,6 +10664,7 @@ Take over a loan in a refinancing auction (a lender call or a borrower search fo
 import time
 import crossly
 from crossly.api import vault_markets_api
+from crossly.model.vault.create_vault_market_p2p_loan_refinance_request import CreateVaultMarketP2pLoanRefinanceRequest
 from crossly.model.common.error import Error
 from crossly.model.vault.get_vault_market_p2p_loan_response import GetVaultMarketP2pLoanResponse
 from pprint import pprint
@@ -10433,11 +10689,24 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = vault_markets_api.VaultMarketsApi(api_client)
     id = "id_example" # str | 
+    create_vault_market_p2p_loan_refinance_request = CreateVaultMarketP2pLoanRefinanceRequest(
+        request_id="request_id_example",
+        max_payoff_cents=3.14,
+    ) # CreateVaultMarketP2pLoanRefinanceRequest |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # Take over a loan in a refinancing auction (a lender call or a borrower search for a cheaper lender): you pay the old lender everything owed now (refused above `maxPayoffCents`), which becomes your loan to the same borrower at the auction rate now. Needs a verified ID, an active account and the current lending terms. Pass `requestId` to make a retry safe.
         api_response = api_instance.create_vault_market_p2p_loan_refinance(id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling VaultMarketsApi->create_vault_market_p2p_loan_refinance: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Take over a loan in a refinancing auction (a lender call or a borrower search for a cheaper lender): you pay the old lender everything owed now (refused above `maxPayoffCents`), which becomes your loan to the same borrower at the auction rate now. Needs a verified ID, an active account and the current lending terms. Pass `requestId` to make a retry safe.
+        api_response = api_instance.create_vault_market_p2p_loan_refinance(id, create_vault_market_p2p_loan_refinance_request=create_vault_market_p2p_loan_refinance_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling VaultMarketsApi->create_vault_market_p2p_loan_refinance: %s\n" % e)
@@ -10449,6 +10718,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **create_vault_market_p2p_loan_refinance_request** | **CreateVaultMarketP2pLoanRefinanceRequest**|  | [optional]
 
 ### Return type
 
@@ -10460,7 +10730,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -10493,6 +10763,7 @@ import crossly
 from crossly.api import vault_markets_api
 from crossly.model.common.error import Error
 from crossly.model.vault.get_vault_market_p2p_loan_response import GetVaultMarketP2pLoanResponse
+from crossly.model.vault.create_vault_market_p2p_loan_repay_request import CreateVaultMarketP2pLoanRepayRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -10515,11 +10786,24 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = vault_markets_api.VaultMarketsApi(api_client)
     id = "id_example" # str | 
+    create_vault_market_p2p_loan_repay_request = CreateVaultMarketP2pLoanRepayRequest(
+        request_id="request_id_example",
+        amount_cents=3.14,
+    ) # CreateVaultMarketP2pLoanRepayRequest |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # Borrower: repay from your custodian account to the lender. Without `amountCents`, in full (principal plus interest to the second; the unit is free once the custodian has it). With `amountCents` below what is owed, a part payment: interest first, then principal, at least the interest owed now and at least $1; the loan stays open on the principal left. Pass `requestId` to make a retry safe.
         api_response = api_instance.create_vault_market_p2p_loan_repay(id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling VaultMarketsApi->create_vault_market_p2p_loan_repay: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Borrower: repay from your custodian account to the lender. Without `amountCents`, in full (principal plus interest to the second; the unit is free once the custodian has it). With `amountCents` below what is owed, a part payment: interest first, then principal, at least the interest owed now and at least $1; the loan stays open on the principal left. Pass `requestId` to make a retry safe.
+        api_response = api_instance.create_vault_market_p2p_loan_repay(id, create_vault_market_p2p_loan_repay_request=create_vault_market_p2p_loan_repay_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling VaultMarketsApi->create_vault_market_p2p_loan_repay: %s\n" % e)
@@ -10531,6 +10815,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **create_vault_market_p2p_loan_repay_request** | **CreateVaultMarketP2pLoanRepayRequest**|  | [optional]
 
 ### Return type
 
@@ -10542,7 +10827,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -10561,7 +10846,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_vault_market_p2p_offer**
-> ListVaultMarketP2pOffersItem create_vault_market_p2p_offer()
+> ListVaultMarketP2pOffersItem create_vault_market_p2p_offer(create_vault_market_p2p_offer_request)
 
 Offer to lend: `principalCents` per loan at `aprBps` a year against an item (`bookKey`) or one unit (`vaultItemId`), for up to `maxLoans` loans, lasting `expiresInDays` (default 90). Nothing is held: the custodian pays from your own account when a borrower takes it. Needs a verified ID, an active account and the current lending terms.
 
@@ -10573,6 +10858,7 @@ Offer to lend: `principalCents` per loan at `aprBps` a year against an item (`bo
 import time
 import crossly
 from crossly.api import vault_markets_api
+from crossly.model.vault.create_vault_market_p2p_offer_request import CreateVaultMarketP2pOfferRequest
 from crossly.model.vault.list_vault_market_p2p_offers_item import ListVaultMarketP2pOffersItem
 from crossly.model.common.error import Error
 from pprint import pprint
@@ -10596,11 +10882,20 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = vault_markets_api.VaultMarketsApi(api_client)
+    create_vault_market_p2p_offer_request = CreateVaultMarketP2pOfferRequest(
+        principal_cents=3.14,
+        apr_bps=3.14,
+        book_key="book_key_example",
+        vault_item_id="vault_item_id_example",
+        max_loans=3.14,
+        expires_in_days=3.14,
+        note="note_example",
+    ) # CreateVaultMarketP2pOfferRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Offer to lend: `principalCents` per loan at `aprBps` a year against an item (`bookKey`) or one unit (`vaultItemId`), for up to `maxLoans` loans, lasting `expiresInDays` (default 90). Nothing is held: the custodian pays from your own account when a borrower takes it. Needs a verified ID, an active account and the current lending terms.
-        api_response = api_instance.create_vault_market_p2p_offer()
+        api_response = api_instance.create_vault_market_p2p_offer(create_vault_market_p2p_offer_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling VaultMarketsApi->create_vault_market_p2p_offer: %s\n" % e)
@@ -10608,7 +10903,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_vault_market_p2p_offer_request** | **CreateVaultMarketP2pOfferRequest**|  |
 
 ### Return type
 
@@ -10620,7 +10918,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -10721,7 +11019,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_vault_market_p2p_offer_take**
-> GetVaultMarketP2pLoanResponse create_vault_market_p2p_offer_take(id)
+> GetVaultMarketP2pLoanResponse create_vault_market_p2p_offer_take(id, create_vault_market_p2p_offer_take_request)
 
 Borrow: take an offer against one of your stored vault units (`vaultItemId`). The unit is pledged (no listing, lending or withdrawal) and the principal is paid into your custodian account. Interest accrues by the second; repay any time. Pass `requestId` to make a retry safe.
 
@@ -10735,6 +11033,7 @@ import crossly
 from crossly.api import vault_markets_api
 from crossly.model.common.error import Error
 from crossly.model.vault.get_vault_market_p2p_loan_response import GetVaultMarketP2pLoanResponse
+from crossly.model.vault.create_vault_market_p2p_offer_take_request import CreateVaultMarketP2pOfferTakeRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -10757,11 +11056,15 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = vault_markets_api.VaultMarketsApi(api_client)
     id = "id_example" # str | 
+    create_vault_market_p2p_offer_take_request = CreateVaultMarketP2pOfferTakeRequest(
+        vault_item_id="vault_item_id_example",
+        request_id="request_id_example",
+    ) # CreateVaultMarketP2pOfferTakeRequest | 
 
     # example passing only required values which don't have defaults set
     try:
         # Borrow: take an offer against one of your stored vault units (`vaultItemId`). The unit is pledged (no listing, lending or withdrawal) and the principal is paid into your custodian account. Interest accrues by the second; repay any time. Pass `requestId` to make a retry safe.
-        api_response = api_instance.create_vault_market_p2p_offer_take(id)
+        api_response = api_instance.create_vault_market_p2p_offer_take(id, create_vault_market_p2p_offer_take_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling VaultMarketsApi->create_vault_market_p2p_offer_take: %s\n" % e)
@@ -10773,6 +11076,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **create_vault_market_p2p_offer_take_request** | **CreateVaultMarketP2pOfferTakeRequest**|  |
 
 ### Return type
 
@@ -10784,7 +11088,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -11435,7 +11739,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_vault_market_portfolio_margin_enroll**
-> CreateVaultMarketPortfolioMarginEnrollResponse create_vault_market_portfolio_margin_enroll()
+> CreateVaultMarketPortfolioMarginEnrollResponse create_vault_market_portfolio_margin_enroll(create_vault_market_portfolio_margin_leave_request)
 
 Admin: put a firm sub-account under portfolio margin. Needs VAULT_LEVERAGE_VENUE, your ID, an ECP-attested entity that passed KYB, and the minimum equity. Its positions are then margined on the whole account, recalculated every 5 minutes; calls and auctions are unchanged. Audited.
 
@@ -11449,6 +11753,7 @@ import crossly
 from crossly.api import vault_markets_api
 from crossly.model.vault.create_vault_market_portfolio_margin_enroll_response import CreateVaultMarketPortfolioMarginEnrollResponse
 from crossly.model.common.error import Error
+from crossly.model.vault.create_vault_market_portfolio_margin_leave_request import CreateVaultMarketPortfolioMarginLeaveRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -11470,11 +11775,14 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = vault_markets_api.VaultMarketsApi(api_client)
+    create_vault_market_portfolio_margin_leave_request = CreateVaultMarketPortfolioMarginLeaveRequest(
+        subaccount_id="subaccount_id_example",
+    ) # CreateVaultMarketPortfolioMarginLeaveRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Admin: put a firm sub-account under portfolio margin. Needs VAULT_LEVERAGE_VENUE, your ID, an ECP-attested entity that passed KYB, and the minimum equity. Its positions are then margined on the whole account, recalculated every 5 minutes; calls and auctions are unchanged. Audited.
-        api_response = api_instance.create_vault_market_portfolio_margin_enroll()
+        api_response = api_instance.create_vault_market_portfolio_margin_enroll(create_vault_market_portfolio_margin_leave_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling VaultMarketsApi->create_vault_market_portfolio_margin_enroll: %s\n" % e)
@@ -11482,7 +11790,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_vault_market_portfolio_margin_leave_request** | **CreateVaultMarketPortfolioMarginLeaveRequest**|  |
 
 ### Return type
 
@@ -11494,7 +11805,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -11513,7 +11824,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_vault_market_portfolio_margin_leave**
-> CreateVaultMarketPortfolioMarginLeaveResponse create_vault_market_portfolio_margin_leave()
+> CreateVaultMarketPortfolioMarginLeaveResponse create_vault_market_portfolio_margin_leave(create_vault_market_portfolio_margin_leave_request)
 
 Admin: take a firm sub-account off portfolio margin. Each position is then held to its own tier floors again and may be called at once. Audited.
 
@@ -11526,6 +11837,7 @@ import time
 import crossly
 from crossly.api import vault_markets_api
 from crossly.model.common.error import Error
+from crossly.model.vault.create_vault_market_portfolio_margin_leave_request import CreateVaultMarketPortfolioMarginLeaveRequest
 from crossly.model.vault.create_vault_market_portfolio_margin_leave_response import CreateVaultMarketPortfolioMarginLeaveResponse
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -11548,11 +11860,14 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = vault_markets_api.VaultMarketsApi(api_client)
+    create_vault_market_portfolio_margin_leave_request = CreateVaultMarketPortfolioMarginLeaveRequest(
+        subaccount_id="subaccount_id_example",
+    ) # CreateVaultMarketPortfolioMarginLeaveRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Admin: take a firm sub-account off portfolio margin. Each position is then held to its own tier floors again and may be called at once. Audited.
-        api_response = api_instance.create_vault_market_portfolio_margin_leave()
+        api_response = api_instance.create_vault_market_portfolio_margin_leave(create_vault_market_portfolio_margin_leave_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling VaultMarketsApi->create_vault_market_portfolio_margin_leave: %s\n" % e)
@@ -11560,7 +11875,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_vault_market_portfolio_margin_leave_request** | **CreateVaultMarketPortfolioMarginLeaveRequest**|  |
 
 ### Return type
 
@@ -11572,7 +11890,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -14611,7 +14929,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_vault_market_pro_order**
-> CreateVaultMarketProOrderResponse create_vault_market_pro_order()
+> CreateVaultMarketProOrderResponse create_vault_market_pro_order(create_vault_market_pro_order_request)
 
 Place an order on a vault book: limit, market (protected, IOC), stop or stop-limit; GTC, GTD, IOC or FOK; post-only; an iceberg `displayQuantity`; a TWAP or VWAP algo over a window. Idempotent on `clientOrderId`. `subaccountId` trades for a firm sub-account you may trade (your role, its KYB, its limits, no firm halt; buys pay from its custodian account and land in it).
 
@@ -14624,6 +14942,7 @@ import time
 import crossly
 from crossly.api import vault_markets_api
 from crossly.model.vault.create_vault_market_pro_order_response import CreateVaultMarketProOrderResponse
+from crossly.model.vault.create_vault_market_pro_order_request import CreateVaultMarketProOrderRequest
 from crossly.model.common.error import Error
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -14646,11 +14965,29 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = vault_markets_api.VaultMarketsApi(api_client)
+    create_vault_market_pro_order_request = CreateVaultMarketProOrderRequest(
+        book_key="book_key_example",
+        side="buy",
+        quantity=3.14,
+        type="limit",
+        tif="gtc",
+        limit_cents=3.14,
+        stop_cents=3.14,
+        post_only=True,
+        display_quantity=3.14,
+        expires_at="expires_at_example",
+        algo="twap",
+        algo_ends_at="algo_ends_at_example",
+        funding="card",
+        stripe_payment_method_id="stripe_payment_method_id_example",
+        client_order_id="client_order_id_example",
+        subaccount_id="subaccount_id_example",
+    ) # CreateVaultMarketProOrderRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Place an order on a vault book: limit, market (protected, IOC), stop or stop-limit; GTC, GTD, IOC or FOK; post-only; an iceberg `displayQuantity`; a TWAP or VWAP algo over a window. Idempotent on `clientOrderId`. `subaccountId` trades for a firm sub-account you may trade (your role, its KYB, its limits, no firm halt; buys pay from its custodian account and land in it).
-        api_response = api_instance.create_vault_market_pro_order()
+        api_response = api_instance.create_vault_market_pro_order(create_vault_market_pro_order_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling VaultMarketsApi->create_vault_market_pro_order: %s\n" % e)
@@ -14658,7 +14995,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_vault_market_pro_order_request** | **CreateVaultMarketProOrderRequest**|  |
 
 ### Return type
 
@@ -14670,7 +15010,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -14785,6 +15125,7 @@ import crossly
 from crossly.api import vault_markets_api
 from crossly.model.common.error import Error
 from crossly.model.vault.create_vault_market_pro_order_cancel_all_response import CreateVaultMarketProOrderCancelAllResponse
+from crossly.model.vault.create_vault_market_pro_order_cancel_all_request import CreateVaultMarketProOrderCancelAllRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -14806,11 +15147,15 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = vault_markets_api.VaultMarketsApi(api_client)
+    create_vault_market_pro_order_cancel_all_request = CreateVaultMarketProOrderCancelAllRequest(
+        book_key="book_key_example",
+    ) # CreateVaultMarketProOrderCancelAllRequest |  (optional)
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
+    # and optional values
     try:
         # Cancel every open order, or every one on a book key. Returns `{ cancelled }`.
-        api_response = api_instance.create_vault_market_pro_order_cancel_all()
+        api_response = api_instance.create_vault_market_pro_order_cancel_all(create_vault_market_pro_order_cancel_all_request=create_vault_market_pro_order_cancel_all_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling VaultMarketsApi->create_vault_market_pro_order_cancel_all: %s\n" % e)
@@ -14818,7 +15163,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_vault_market_pro_order_cancel_all_request** | **CreateVaultMarketProOrderCancelAllRequest**|  | [optional]
 
 ### Return type
 
@@ -14830,7 +15178,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -15973,7 +16321,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_vault_market_share_auto_invest**
-> ListVaultMarketShareAutoInvestItem create_vault_market_share_auto_invest()
+> ListVaultMarketShareAutoInvestItem create_vault_market_share_auto_invest(create_vault_market_share_auto_invest_request)
 
 Start auto-invest: `amountCents` ($5-$10,000) `every` week or month into `seriesIds` (equal weights) or `targets` (seriesId + weightBps summing to 10,000) or a `basketId` (with `rebalance` to keep your own shares on its weights). Whole shares only; the rest rolls over. Offerings are subscribed at their price; trading books are bought at the best ask up to `maxPremiumBps` over the indicative value. `practice` runs it on paper.
 
@@ -15985,6 +16333,7 @@ Start auto-invest: `amountCents` ($5-$10,000) `every` week or month into `series
 import time
 import crossly
 from crossly.api import vault_markets_api
+from crossly.model.vault.create_vault_market_share_auto_invest_request import CreateVaultMarketShareAutoInvestRequest
 from crossly.model.common.error import Error
 from crossly.model.vault.list_vault_market_share_auto_invest_item import ListVaultMarketShareAutoInvestItem
 from pprint import pprint
@@ -16008,11 +16357,30 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = vault_markets_api.VaultMarketsApi(api_client)
+    create_vault_market_share_auto_invest_request = CreateVaultMarketShareAutoInvestRequest(
+        amount_cents=3.14,
+        every="monthly",
+        series_ids=[
+            "series_ids_example",
+        ],
+        targets=[
+            SeriesIdWeightBps(
+                series_id="series_id_example",
+                weight_bps=3.14,
+            ),
+        ],
+        basket_id=None,
+        max_premium_bps=3.14,
+        rebalance=True,
+        practice=True,
+        start_at=None,
+        request_id=None,
+    ) # CreateVaultMarketShareAutoInvestRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Start auto-invest: `amountCents` ($5-$10,000) `every` week or month into `seriesIds` (equal weights) or `targets` (seriesId + weightBps summing to 10,000) or a `basketId` (with `rebalance` to keep your own shares on its weights). Whole shares only; the rest rolls over. Offerings are subscribed at their price; trading books are bought at the best ask up to `maxPremiumBps` over the indicative value. `practice` runs it on paper.
-        api_response = api_instance.create_vault_market_share_auto_invest()
+        api_response = api_instance.create_vault_market_share_auto_invest(create_vault_market_share_auto_invest_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling VaultMarketsApi->create_vault_market_share_auto_invest: %s\n" % e)
@@ -16020,7 +16388,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_vault_market_share_auto_invest_request** | **CreateVaultMarketShareAutoInvestRequest**|  |
 
 ### Return type
 
@@ -16032,7 +16403,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -16133,7 +16504,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_vault_market_share_auto_invest_update**
-> ListVaultMarketShareAutoInvestItem create_vault_market_share_auto_invest_update(id)
+> ListVaultMarketShareAutoInvestItem create_vault_market_share_auto_invest_update(id, create_vault_market_share_auto_invest_update_request)
 
 Change a plan (amount, cadence, series or weights, cap, rebalance) or set its `status` active, paused or cancelled.
 
@@ -16145,6 +16516,7 @@ Change a plan (amount, cadence, series or weights, cap, rebalance) or set its `s
 import time
 import crossly
 from crossly.api import vault_markets_api
+from crossly.model.vault.create_vault_market_share_auto_invest_update_request import CreateVaultMarketShareAutoInvestUpdateRequest
 from crossly.model.common.error import Error
 from crossly.model.vault.list_vault_market_share_auto_invest_item import ListVaultMarketShareAutoInvestItem
 from pprint import pprint
@@ -16169,11 +16541,27 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = vault_markets_api.VaultMarketsApi(api_client)
     id = "id_example" # str | 
+    create_vault_market_share_auto_invest_update_request = CreateVaultMarketShareAutoInvestUpdateRequest(
+        amount_cents=3.14,
+        every="monthly",
+        series_ids=[
+            "series_ids_example",
+        ],
+        targets=[
+            SeriesIdWeightBps(
+                series_id="series_id_example",
+                weight_bps=3.14,
+            ),
+        ],
+        max_premium_bps=3.14,
+        rebalance=True,
+        status="active",
+    ) # CreateVaultMarketShareAutoInvestUpdateRequest | 
 
     # example passing only required values which don't have defaults set
     try:
         # Change a plan (amount, cadence, series or weights, cap, rebalance) or set its `status` active, paused or cancelled.
-        api_response = api_instance.create_vault_market_share_auto_invest_update(id)
+        api_response = api_instance.create_vault_market_share_auto_invest_update(id, create_vault_market_share_auto_invest_update_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling VaultMarketsApi->create_vault_market_share_auto_invest_update: %s\n" % e)
@@ -16185,6 +16573,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **create_vault_market_share_auto_invest_update_request** | **CreateVaultMarketShareAutoInvestUpdateRequest**|  |
 
 ### Return type
 
@@ -16196,7 +16585,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -16215,7 +16604,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_vault_market_share_basket_buy**
-> CreateVaultMarketShareBasketBuyResponse create_vault_market_share_basket_buy(id)
+> CreateVaultMarketShareBasketBuyResponse create_vault_market_share_basket_buy(id, create_vault_market_share_basket_buy_request)
 
 Buy a basket once: `amountCents` split by its live weights into whole shares of each series, in your own name (offerings subscribed, trading books at the best ask up to `maxPremiumBps`). `practice` buys on paper.
 
@@ -16229,6 +16618,7 @@ import crossly
 from crossly.api import vault_markets_api
 from crossly.model.vault.create_vault_market_share_basket_buy_response import CreateVaultMarketShareBasketBuyResponse
 from crossly.model.common.error import Error
+from crossly.model.vault.create_vault_market_share_basket_buy_request import CreateVaultMarketShareBasketBuyRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -16251,11 +16641,17 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = vault_markets_api.VaultMarketsApi(api_client)
     id = "id_example" # str | 
+    create_vault_market_share_basket_buy_request = CreateVaultMarketShareBasketBuyRequest(
+        amount_cents=3.14,
+        practice=True,
+        max_premium_bps=3.14,
+        request_id=None,
+    ) # CreateVaultMarketShareBasketBuyRequest | 
 
     # example passing only required values which don't have defaults set
     try:
         # Buy a basket once: `amountCents` split by its live weights into whole shares of each series, in your own name (offerings subscribed, trading books at the best ask up to `maxPremiumBps`). `practice` buys on paper.
-        api_response = api_instance.create_vault_market_share_basket_buy(id)
+        api_response = api_instance.create_vault_market_share_basket_buy(id, create_vault_market_share_basket_buy_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling VaultMarketsApi->create_vault_market_share_basket_buy: %s\n" % e)
@@ -16267,6 +16663,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **create_vault_market_share_basket_buy_request** | **CreateVaultMarketShareBasketBuyRequest**|  |
 
 ### Return type
 
@@ -16278,7 +16675,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -16379,7 +16776,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_vault_market_share_buyout_vote**
-> CreateVaultMarketShareBuyoutFundResponse create_vault_market_share_buyout_vote(id)
+> CreateVaultMarketShareBuyoutFundResponse create_vault_market_share_buyout_vote(id, create_vault_market_share_buyout_vote_request)
 
 Vote `yes` or `no` on a buyout with the shares you held when the vote opened. You can change your vote while it is open.
 
@@ -16391,6 +16788,7 @@ Vote `yes` or `no` on a buyout with the shares you held when the vote opened. Yo
 import time
 import crossly
 from crossly.api import vault_markets_api
+from crossly.model.vault.create_vault_market_share_buyout_vote_request import CreateVaultMarketShareBuyoutVoteRequest
 from crossly.model.common.error import Error
 from crossly.model.vault.create_vault_market_share_buyout_fund_response import CreateVaultMarketShareBuyoutFundResponse
 from pprint import pprint
@@ -16415,11 +16813,14 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = vault_markets_api.VaultMarketsApi(api_client)
     id = "id_example" # str | 
+    create_vault_market_share_buyout_vote_request = CreateVaultMarketShareBuyoutVoteRequest(
+        choice="no",
+    ) # CreateVaultMarketShareBuyoutVoteRequest | 
 
     # example passing only required values which don't have defaults set
     try:
         # Vote `yes` or `no` on a buyout with the shares you held when the vote opened. You can change your vote while it is open.
-        api_response = api_instance.create_vault_market_share_buyout_vote(id)
+        api_response = api_instance.create_vault_market_share_buyout_vote(id, create_vault_market_share_buyout_vote_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling VaultMarketsApi->create_vault_market_share_buyout_vote: %s\n" % e)
@@ -16431,6 +16832,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **create_vault_market_share_buyout_vote_request** | **CreateVaultMarketShareBuyoutVoteRequest**|  |
 
 ### Return type
 
@@ -16442,7 +16844,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -16867,7 +17269,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_vault_market_share_investor**
-> GetVaultMarketShareInvestorResponse create_vault_market_share_investor()
+> GetVaultMarketShareInvestorResponse create_vault_market_share_investor(create_vault_market_share_investor_request)
 
 Open or update your investor account at the venue: accept the current investor terms (`acceptTerms`), and state accredited status or your annual income and net worth for the Reg A+ limit. Needs a verified ID.
 
@@ -16880,6 +17282,7 @@ import time
 import crossly
 from crossly.api import vault_markets_api
 from crossly.model.common.error import Error
+from crossly.model.vault.create_vault_market_share_investor_request import CreateVaultMarketShareInvestorRequest
 from crossly.model.vault.get_vault_market_share_investor_response import GetVaultMarketShareInvestorResponse
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -16902,11 +17305,17 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = vault_markets_api.VaultMarketsApi(api_client)
+    create_vault_market_share_investor_request = CreateVaultMarketShareInvestorRequest(
+        accept_terms="accept_terms_example",
+        accredited=True,
+        annual_income_cents=3.14,
+        net_worth_cents=3.14,
+    ) # CreateVaultMarketShareInvestorRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Open or update your investor account at the venue: accept the current investor terms (`acceptTerms`), and state accredited status or your annual income and net worth for the Reg A+ limit. Needs a verified ID.
-        api_response = api_instance.create_vault_market_share_investor()
+        api_response = api_instance.create_vault_market_share_investor(create_vault_market_share_investor_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling VaultMarketsApi->create_vault_market_share_investor: %s\n" % e)
@@ -16914,7 +17323,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_vault_market_share_investor_request** | **CreateVaultMarketShareInvestorRequest**|  |
 
 ### Return type
 
@@ -16926,7 +17338,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -17187,7 +17599,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_vault_market_share_paper_sery_order**
-> CreateVaultMarketSharePaperSeryOrderResponse create_vault_market_share_paper_sery_order(id)
+> CreateVaultMarketSharePaperSeryOrderResponse create_vault_market_share_paper_sery_order(id, create_vault_market_share_sery_order_request)
 
 Place a practice order (play money) with the same rules as the real share book.
 
@@ -17199,6 +17611,7 @@ Place a practice order (play money) with the same rules as the real share book.
 import time
 import crossly
 from crossly.api import vault_markets_api
+from crossly.model.vault.create_vault_market_share_sery_order_request import CreateVaultMarketShareSeryOrderRequest
 from crossly.model.common.error import Error
 from crossly.model.vault.create_vault_market_share_paper_sery_order_response import CreateVaultMarketSharePaperSeryOrderResponse
 from pprint import pprint
@@ -17223,11 +17636,23 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = vault_markets_api.VaultMarketsApi(api_client)
     id = "id_example" # str | 
+    create_vault_market_share_sery_order_request = CreateVaultMarketShareSeryOrderRequest(
+        side="buy",
+        type="limit",
+        tif="gtc",
+        shares=3.14,
+        amount_cents=3.14,
+        limit_cents=3.14,
+        expires_at=None,
+        post_only=True,
+        request_id=None,
+        joint_vault_id=None,
+    ) # CreateVaultMarketShareSeryOrderRequest | 
 
     # example passing only required values which don't have defaults set
     try:
         # Place a practice order (play money) with the same rules as the real share book.
-        api_response = api_instance.create_vault_market_share_paper_sery_order(id)
+        api_response = api_instance.create_vault_market_share_paper_sery_order(id, create_vault_market_share_sery_order_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling VaultMarketsApi->create_vault_market_share_paper_sery_order: %s\n" % e)
@@ -17239,6 +17664,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **create_vault_market_share_sery_order_request** | **CreateVaultMarketShareSeryOrderRequest**|  |
 
 ### Return type
 
@@ -17250,7 +17676,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -17269,7 +17695,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_vault_market_share_paper_sery_subscribe**
-> GetVaultMarketSharePaperResponse create_vault_market_share_paper_sery_subscribe(id)
+> GetVaultMarketSharePaperResponse create_vault_market_share_paper_sery_subscribe(id, create_vault_market_share_paper_sery_subscribe_request)
 
 Subscribe with play money to a practice series’ offering.
 
@@ -17283,6 +17709,7 @@ import crossly
 from crossly.api import vault_markets_api
 from crossly.model.common.error import Error
 from crossly.model.vault.get_vault_market_share_paper_response import GetVaultMarketSharePaperResponse
+from crossly.model.vault.create_vault_market_share_paper_sery_subscribe_request import CreateVaultMarketSharePaperSerySubscribeRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -17305,11 +17732,14 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = vault_markets_api.VaultMarketsApi(api_client)
     id = "id_example" # str | 
+    create_vault_market_share_paper_sery_subscribe_request = CreateVaultMarketSharePaperSerySubscribeRequest(
+        shares=3.14,
+    ) # CreateVaultMarketSharePaperSerySubscribeRequest | 
 
     # example passing only required values which don't have defaults set
     try:
         # Subscribe with play money to a practice series’ offering.
-        api_response = api_instance.create_vault_market_share_paper_sery_subscribe(id)
+        api_response = api_instance.create_vault_market_share_paper_sery_subscribe(id, create_vault_market_share_paper_sery_subscribe_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling VaultMarketsApi->create_vault_market_share_paper_sery_subscribe: %s\n" % e)
@@ -17321,6 +17751,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **create_vault_market_share_paper_sery_subscribe_request** | **CreateVaultMarketSharePaperSerySubscribeRequest**|  |
 
 ### Return type
 
@@ -17332,7 +17763,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -17351,7 +17782,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_vault_market_share_room_hide**
-> CreateVaultMarketShareRoomHideResponse create_vault_market_share_room_hide(id)
+> CreateVaultMarketShareRoomHideResponse create_vault_market_share_room_hide(id, reason_request)
 
 Take down one of your own holder-room posts (`reason`).
 
@@ -17364,6 +17795,7 @@ import time
 import crossly
 from crossly.api import vault_markets_api
 from crossly.model.vault.create_vault_market_share_room_hide_response import CreateVaultMarketShareRoomHideResponse
+from crossly.model.common.reason_request import ReasonRequest
 from crossly.model.common.error import Error
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -17387,11 +17819,14 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = vault_markets_api.VaultMarketsApi(api_client)
     id = "id_example" # str | 
+    reason_request = ReasonRequest(
+        reason="reason_example",
+    ) # ReasonRequest | 
 
     # example passing only required values which don't have defaults set
     try:
         # Take down one of your own holder-room posts (`reason`).
-        api_response = api_instance.create_vault_market_share_room_hide(id)
+        api_response = api_instance.create_vault_market_share_room_hide(id, reason_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling VaultMarketsApi->create_vault_market_share_room_hide: %s\n" % e)
@@ -17403,6 +17838,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **reason_request** | **ReasonRequest**|  |
 
 ### Return type
 
@@ -17414,7 +17850,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -17433,7 +17869,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_vault_market_share_sery**
-> ListVaultMarketShareSeriesItem create_vault_market_share_sery()
+> ListVaultMarketShareSeriesItem create_vault_market_share_sery(create_vault_market_share_sery_request)
 
 Propose a Vault Shares series for one of your units (`vaultItemId`), keeping `retainedShares` (0-50%), with an optional minimum raise, offering length (7-60 days) and reserve. Ops then qualify it, attach the offering circular and open the offering. With no venue it is a practice series. Pass `requestId` to make a retry safe.
 
@@ -17445,6 +17881,7 @@ Propose a Vault Shares series for one of your units (`vaultItemId`), keeping `re
 import time
 import crossly
 from crossly.api import vault_markets_api
+from crossly.model.vault.create_vault_market_share_sery_request import CreateVaultMarketShareSeryRequest
 from crossly.model.vault.list_vault_market_share_series_item import ListVaultMarketShareSeriesItem
 from crossly.model.common.error import Error
 from pprint import pprint
@@ -17468,11 +17905,19 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = vault_markets_api.VaultMarketsApi(api_client)
+    create_vault_market_share_sery_request = CreateVaultMarketShareSeryRequest(
+        vault_item_id="vault_item_id_example",
+        retained_shares=3.14,
+        min_raise_shares=3.14,
+        days=3.14,
+        reserve_cents=3.14,
+        request_id=None,
+    ) # CreateVaultMarketShareSeryRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Propose a Vault Shares series for one of your units (`vaultItemId`), keeping `retainedShares` (0-50%), with an optional minimum raise, offering length (7-60 days) and reserve. Ops then qualify it, attach the offering circular and open the offering. With no venue it is a practice series. Pass `requestId` to make a retry safe.
-        api_response = api_instance.create_vault_market_share_sery()
+        api_response = api_instance.create_vault_market_share_sery(create_vault_market_share_sery_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling VaultMarketsApi->create_vault_market_share_sery: %s\n" % e)
@@ -17480,7 +17925,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_vault_market_share_sery_request** | **CreateVaultMarketShareSeryRequest**|  |
 
 ### Return type
 
@@ -17492,7 +17940,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -17511,7 +17959,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_vault_market_share_sery_buyout**
-> CreateVaultMarketShareBuyoutFundResponse create_vault_market_share_sery_buyout(id)
+> CreateVaultMarketShareBuyoutFundResponse create_vault_market_share_sery_buyout(id, create_vault_market_share_sery_buyout_request)
 
 Bid for the whole item (`offerCents`, at least the mark x 1.10). The bid is escrowed at the venue, then holders vote by shares: two-thirds yes accepts, a majority against rejects, 14 days with no majority against accepts. Accepted, the item is yours and the price is paid out pro rata after storage and insurance.
 
@@ -17523,6 +17971,7 @@ Bid for the whole item (`offerCents`, at least the mark x 1.10). The bid is escr
 import time
 import crossly
 from crossly.api import vault_markets_api
+from crossly.model.vault.create_vault_market_share_sery_buyout_request import CreateVaultMarketShareSeryBuyoutRequest
 from crossly.model.common.error import Error
 from crossly.model.vault.create_vault_market_share_buyout_fund_response import CreateVaultMarketShareBuyoutFundResponse
 from pprint import pprint
@@ -17547,11 +17996,15 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = vault_markets_api.VaultMarketsApi(api_client)
     id = "id_example" # str | 
+    create_vault_market_share_sery_buyout_request = CreateVaultMarketShareSeryBuyoutRequest(
+        offer_cents=3.14,
+        request_id=None,
+    ) # CreateVaultMarketShareSeryBuyoutRequest | 
 
     # example passing only required values which don't have defaults set
     try:
         # Bid for the whole item (`offerCents`, at least the mark x 1.10). The bid is escrowed at the venue, then holders vote by shares: two-thirds yes accepts, a majority against rejects, 14 days with no majority against accepts. Accepted, the item is yours and the price is paid out pro rata after storage and insurance.
-        api_response = api_instance.create_vault_market_share_sery_buyout(id)
+        api_response = api_instance.create_vault_market_share_sery_buyout(id, create_vault_market_share_sery_buyout_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling VaultMarketsApi->create_vault_market_share_sery_buyout: %s\n" % e)
@@ -17563,6 +18016,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **create_vault_market_share_sery_buyout_request** | **CreateVaultMarketShareSeryBuyoutRequest**|  |
 
 ### Return type
 
@@ -17574,7 +18028,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -17593,7 +18047,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_vault_market_share_sery_gift**
-> ListVaultMarketShareGiftsItem create_vault_market_share_sery_gift(id)
+> ListVaultMarketShareGiftsItem create_vault_market_share_sery_gift(id, create_vault_market_share_sery_gift_request)
 
 Give whole `shares` of a series to someone (`to`: their @handle, email or user id), with an optional `message`. The shares are set aside until they accept (14 days). On acceptance the broker-dealer or transfer agent verifies them and moves the shares on the register: no money moves, and your cost basis and holding date carry over.
 
@@ -17606,6 +18060,7 @@ import time
 import crossly
 from crossly.api import vault_markets_api
 from crossly.model.common.error import Error
+from crossly.model.vault.create_vault_market_share_sery_gift_request import CreateVaultMarketShareSeryGiftRequest
 from crossly.model.vault.list_vault_market_share_gifts_item import ListVaultMarketShareGiftsItem
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -17629,11 +18084,17 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = vault_markets_api.VaultMarketsApi(api_client)
     id = "id_example" # str | 
+    create_vault_market_share_sery_gift_request = CreateVaultMarketShareSeryGiftRequest(
+        to="to_example",
+        shares=3.14,
+        message="message_example",
+        request_id=None,
+    ) # CreateVaultMarketShareSeryGiftRequest | 
 
     # example passing only required values which don't have defaults set
     try:
         # Give whole `shares` of a series to someone (`to`: their @handle, email or user id), with an optional `message`. The shares are set aside until they accept (14 days). On acceptance the broker-dealer or transfer agent verifies them and moves the shares on the register: no money moves, and your cost basis and holding date carry over.
-        api_response = api_instance.create_vault_market_share_sery_gift(id)
+        api_response = api_instance.create_vault_market_share_sery_gift(id, create_vault_market_share_sery_gift_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling VaultMarketsApi->create_vault_market_share_sery_gift: %s\n" % e)
@@ -17645,6 +18106,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **create_vault_market_share_sery_gift_request** | **CreateVaultMarketShareSeryGiftRequest**|  |
 
 ### Return type
 
@@ -17656,7 +18118,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -17675,7 +18137,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_vault_market_share_sery_order**
-> ListVaultMarketShareOrdersItem create_vault_market_share_sery_order(id)
+> ListVaultMarketShareOrdersItem create_vault_market_share_sery_order(id, create_vault_market_share_sery_order_request)
 
 Place an order on a series’ share book: `side`, `type` limit or market (immediate-or-cancel inside a 10% band), `tif` gtc / gtd (`expiresAt`) / ioc, whole `shares` or a buy’s `amountCents` (turned into whole shares at the most it could pay), integer `limitCents` a share, `postOnly`. Fees: maker 0, taker 100 bps plus the broker-dealer pass-through. Self-trades are prevented. Pass `requestId` to make a retry safe.
 
@@ -17687,6 +18149,7 @@ Place an order on a series’ share book: `side`, `type` limit or market (immedi
 import time
 import crossly
 from crossly.api import vault_markets_api
+from crossly.model.vault.create_vault_market_share_sery_order_request import CreateVaultMarketShareSeryOrderRequest
 from crossly.model.common.error import Error
 from crossly.model.vault.list_vault_market_share_orders_item import ListVaultMarketShareOrdersItem
 from pprint import pprint
@@ -17711,11 +18174,23 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = vault_markets_api.VaultMarketsApi(api_client)
     id = "id_example" # str | 
+    create_vault_market_share_sery_order_request = CreateVaultMarketShareSeryOrderRequest(
+        side="buy",
+        type="limit",
+        tif="gtc",
+        shares=3.14,
+        amount_cents=3.14,
+        limit_cents=3.14,
+        expires_at=None,
+        post_only=True,
+        request_id=None,
+        joint_vault_id=None,
+    ) # CreateVaultMarketShareSeryOrderRequest | 
 
     # example passing only required values which don't have defaults set
     try:
         # Place an order on a series’ share book: `side`, `type` limit or market (immediate-or-cancel inside a 10% band), `tif` gtc / gtd (`expiresAt`) / ioc, whole `shares` or a buy’s `amountCents` (turned into whole shares at the most it could pay), integer `limitCents` a share, `postOnly`. Fees: maker 0, taker 100 bps plus the broker-dealer pass-through. Self-trades are prevented. Pass `requestId` to make a retry safe.
-        api_response = api_instance.create_vault_market_share_sery_order(id)
+        api_response = api_instance.create_vault_market_share_sery_order(id, create_vault_market_share_sery_order_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling VaultMarketsApi->create_vault_market_share_sery_order: %s\n" % e)
@@ -17727,6 +18202,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **create_vault_market_share_sery_order_request** | **CreateVaultMarketShareSeryOrderRequest**|  |
 
 ### Return type
 
@@ -17738,7 +18214,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -17770,6 +18246,7 @@ import time
 import crossly
 from crossly.api import vault_markets_api
 from crossly.model.common.error import Error
+from crossly.model.vault.create_vault_market_share_sery_recombine_request import CreateVaultMarketShareSeryRecombineRequest
 from crossly.model.vault.create_vault_market_share_sery_recombine_response import CreateVaultMarketShareSeryRecombineResponse
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -17793,11 +18270,25 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = vault_markets_api.VaultMarketsApi(api_client)
     id = "id_example" # str | 
+    create_vault_market_share_sery_recombine_request = CreateVaultMarketShareSeryRecombineRequest(
+        withdraw=CreateVaultMarketShareSeryRecombineRequestWithdraw(
+            speed="standard",
+        ),
+    ) # CreateVaultMarketShareSeryRecombineRequest |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # You hold every share: take the item back whole. With `withdraw`, it ships home at once (any receipt token is burned as it leaves). Storage and insurance the series owed stay with the unit.
         api_response = api_instance.create_vault_market_share_sery_recombine(id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling VaultMarketsApi->create_vault_market_share_sery_recombine: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # You hold every share: take the item back whole. With `withdraw`, it ships home at once (any receipt token is burned as it leaves). Storage and insurance the series owed stay with the unit.
+        api_response = api_instance.create_vault_market_share_sery_recombine(id, create_vault_market_share_sery_recombine_request=create_vault_market_share_sery_recombine_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling VaultMarketsApi->create_vault_market_share_sery_recombine: %s\n" % e)
@@ -17809,6 +18300,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **create_vault_market_share_sery_recombine_request** | **CreateVaultMarketShareSeryRecombineRequest**|  | [optional]
 
 ### Return type
 
@@ -17820,7 +18312,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -17839,7 +18331,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_vault_market_share_sery_room**
-> CreateVaultMarketShareSeryRoomResponse create_vault_market_share_sery_room(id)
+> CreateVaultMarketShareSeryRoomResponse create_vault_market_share_sery_room(id, body_request)
 
 Post in the holder room (shareholders only), up to 1,000 characters.
 
@@ -17853,6 +18345,7 @@ import crossly
 from crossly.api import vault_markets_api
 from crossly.model.vault.create_vault_market_share_sery_room_response import CreateVaultMarketShareSeryRoomResponse
 from crossly.model.common.error import Error
+from crossly.model.common.body_request import BodyRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -17875,11 +18368,14 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = vault_markets_api.VaultMarketsApi(api_client)
     id = "id_example" # str | 
+    body_request = BodyRequest(
+        body="body_example",
+    ) # BodyRequest | 
 
     # example passing only required values which don't have defaults set
     try:
         # Post in the holder room (shareholders only), up to 1,000 characters.
-        api_response = api_instance.create_vault_market_share_sery_room(id)
+        api_response = api_instance.create_vault_market_share_sery_room(id, body_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling VaultMarketsApi->create_vault_market_share_sery_room: %s\n" % e)
@@ -17891,6 +18387,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **body_request** | **BodyRequest**|  |
 
 ### Return type
 
@@ -17902,7 +18399,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -17921,7 +18418,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_vault_market_share_sery_subscribe**
-> ListVaultMarketShareSubscriptionsItem create_vault_market_share_sery_subscribe(id)
+> ListVaultMarketShareSubscriptionsItem create_vault_market_share_sery_subscribe(id, create_vault_market_share_sery_subscribe_request)
 
 Subscribe for whole `shares` in an open offering at its fixed price. The money goes into the venue’s escrow in your own name and is refunded if the offering misses its minimum. Reg A+ limits apply. A joint vault member with trade rights may pass `jointVaultId`. Pass `requestId` to make a retry safe.
 
@@ -17933,6 +18430,7 @@ Subscribe for whole `shares` in an open offering at its fixed price. The money g
 import time
 import crossly
 from crossly.api import vault_markets_api
+from crossly.model.vault.create_vault_market_share_sery_subscribe_request import CreateVaultMarketShareSerySubscribeRequest
 from crossly.model.common.error import Error
 from crossly.model.vault.list_vault_market_share_subscriptions_item import ListVaultMarketShareSubscriptionsItem
 from pprint import pprint
@@ -17957,11 +18455,16 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = vault_markets_api.VaultMarketsApi(api_client)
     id = "id_example" # str | 
+    create_vault_market_share_sery_subscribe_request = CreateVaultMarketShareSerySubscribeRequest(
+        shares=3.14,
+        request_id=None,
+        joint_vault_id=None,
+    ) # CreateVaultMarketShareSerySubscribeRequest | 
 
     # example passing only required values which don't have defaults set
     try:
         # Subscribe for whole `shares` in an open offering at its fixed price. The money goes into the venue’s escrow in your own name and is refunded if the offering misses its minimum. Reg A+ limits apply. A joint vault member with trade rights may pass `jointVaultId`. Pass `requestId` to make a retry safe.
-        api_response = api_instance.create_vault_market_share_sery_subscribe(id)
+        api_response = api_instance.create_vault_market_share_sery_subscribe(id, create_vault_market_share_sery_subscribe_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling VaultMarketsApi->create_vault_market_share_sery_subscribe: %s\n" % e)
@@ -17973,6 +18476,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **create_vault_market_share_sery_subscribe_request** | **CreateVaultMarketShareSerySubscribeRequest**|  |
 
 ### Return type
 
@@ -17984,7 +18488,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -18016,6 +18520,7 @@ import time
 import crossly
 from crossly.api import vault_markets_api
 from crossly.model.common.error import Error
+from crossly.model.vault.create_vault_market_share_sery_unwatch_request import CreateVaultMarketShareSeryUnwatchRequest
 from crossly.model.vault.create_vault_market_share_sery_watch_response import CreateVaultMarketShareSeryWatchResponse
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -18039,11 +18544,23 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = vault_markets_api.VaultMarketsApi(api_client)
     id = "id_example" # str | 
+    create_vault_market_share_sery_unwatch_request = CreateVaultMarketShareSeryUnwatchRequest(
+        kind="notify",
+    ) # CreateVaultMarketShareSeryUnwatchRequest |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # Stop being told about a drop (`kind` notify) or leave its waitlist (`kind` waitlist).
         api_response = api_instance.create_vault_market_share_sery_unwatch(id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling VaultMarketsApi->create_vault_market_share_sery_unwatch: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Stop being told about a drop (`kind` notify) or leave its waitlist (`kind` waitlist).
+        api_response = api_instance.create_vault_market_share_sery_unwatch(id, create_vault_market_share_sery_unwatch_request=create_vault_market_share_sery_unwatch_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling VaultMarketsApi->create_vault_market_share_sery_unwatch: %s\n" % e)
@@ -18055,6 +18572,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **create_vault_market_share_sery_unwatch_request** | **CreateVaultMarketShareSeryUnwatchRequest**|  | [optional]
 
 ### Return type
 
@@ -18066,7 +18584,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -18085,7 +18603,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_vault_market_share_sery_update**
-> IdResponse create_vault_market_share_sery_update(id)
+> IdResponse create_vault_market_share_sery_update(id, create_vault_market_share_sery_update_request)
 
 Post an update on your own item’s series (you are its originator): `kind` story, provenance, condition, appraisal, exhibition or event, a `title`, a `body`, an optional https `mediaUrl`, `holdersOnly`. Holders are told.
 
@@ -18099,6 +18617,7 @@ import crossly
 from crossly.api import vault_markets_api
 from crossly.model.common.id_response import IdResponse
 from crossly.model.common.error import Error
+from crossly.model.vault.create_vault_market_share_sery_update_request import CreateVaultMarketShareSeryUpdateRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -18121,11 +18640,18 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = vault_markets_api.VaultMarketsApi(api_client)
     id = "id_example" # str | 
+    create_vault_market_share_sery_update_request = CreateVaultMarketShareSeryUpdateRequest(
+        kind="condition",
+        title="title_example",
+        body="body_example",
+        media_url=None,
+        holders_only=True,
+    ) # CreateVaultMarketShareSeryUpdateRequest | 
 
     # example passing only required values which don't have defaults set
     try:
         # Post an update on your own item’s series (you are its originator): `kind` story, provenance, condition, appraisal, exhibition or event, a `title`, a `body`, an optional https `mediaUrl`, `holdersOnly`. Holders are told.
-        api_response = api_instance.create_vault_market_share_sery_update(id)
+        api_response = api_instance.create_vault_market_share_sery_update(id, create_vault_market_share_sery_update_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling VaultMarketsApi->create_vault_market_share_sery_update: %s\n" % e)
@@ -18137,6 +18663,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **create_vault_market_share_sery_update_request** | **CreateVaultMarketShareSeryUpdateRequest**|  |
 
 ### Return type
 
@@ -18148,7 +18675,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -18167,7 +18694,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_vault_market_share_sery_watch**
-> CreateVaultMarketShareSeryWatchResponse create_vault_market_share_sery_watch(id)
+> CreateVaultMarketShareSeryWatchResponse create_vault_market_share_sery_watch(id, create_vault_market_share_sery_watch_request)
 
 Ask to be told about a drop (`kind` notify: when your early access opens and when it opens to everyone) or join the waitlist of a sold-out first-come offering (`kind` waitlist, with the `shares` you want).
 
@@ -18181,6 +18708,7 @@ import crossly
 from crossly.api import vault_markets_api
 from crossly.model.common.error import Error
 from crossly.model.vault.create_vault_market_share_sery_watch_response import CreateVaultMarketShareSeryWatchResponse
+from crossly.model.vault.create_vault_market_share_sery_watch_request import CreateVaultMarketShareSeryWatchRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -18203,11 +18731,15 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = vault_markets_api.VaultMarketsApi(api_client)
     id = "id_example" # str | 
+    create_vault_market_share_sery_watch_request = CreateVaultMarketShareSeryWatchRequest(
+        kind="notify",
+        shares=3.14,
+    ) # CreateVaultMarketShareSeryWatchRequest | 
 
     # example passing only required values which don't have defaults set
     try:
         # Ask to be told about a drop (`kind` notify: when your early access opens and when it opens to everyone) or join the waitlist of a sold-out first-come offering (`kind` waitlist, with the `shares` you want).
-        api_response = api_instance.create_vault_market_share_sery_watch(id)
+        api_response = api_instance.create_vault_market_share_sery_watch(id, create_vault_market_share_sery_watch_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling VaultMarketsApi->create_vault_market_share_sery_watch: %s\n" % e)
@@ -18219,6 +18751,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **create_vault_market_share_sery_watch_request** | **CreateVaultMarketShareSeryWatchRequest**|  |
 
 ### Return type
 
@@ -18230,7 +18763,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -18425,6 +18958,7 @@ Book a place on a viewing day (shareholders only), with up to the day’s `guest
 import time
 import crossly
 from crossly.api import vault_markets_api
+from crossly.model.vault.create_vault_market_share_viewing_book_request import CreateVaultMarketShareViewingBookRequest
 from crossly.model.common.error import Error
 from crossly.model.vault.create_vault_market_share_viewing_book_response import CreateVaultMarketShareViewingBookResponse
 from pprint import pprint
@@ -18449,11 +18983,23 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = vault_markets_api.VaultMarketsApi(api_client)
     id = "id_example" # str | 
+    create_vault_market_share_viewing_book_request = CreateVaultMarketShareViewingBookRequest(
+        guests=3.14,
+    ) # CreateVaultMarketShareViewingBookRequest |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # Book a place on a viewing day (shareholders only), with up to the day’s `guests`. Bookings close a day before; booking again changes your guests.
         api_response = api_instance.create_vault_market_share_viewing_book(id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling VaultMarketsApi->create_vault_market_share_viewing_book: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Book a place on a viewing day (shareholders only), with up to the day’s `guests`. Bookings close a day before; booking again changes your guests.
+        api_response = api_instance.create_vault_market_share_viewing_book(id, create_vault_market_share_viewing_book_request=create_vault_market_share_viewing_book_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling VaultMarketsApi->create_vault_market_share_viewing_book: %s\n" % e)
@@ -18465,6 +19011,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **create_vault_market_share_viewing_book_request** | **CreateVaultMarketShareViewingBookRequest**|  | [optional]
 
 ### Return type
 
@@ -18476,7 +19023,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -18667,6 +19214,7 @@ Buy a box's prepaid label again after it failed (for example once a ship-from ad
 import time
 import crossly
 from crossly.api import vault_markets_api
+from crossly.model.vault.create_vault_market_supply_batch_label_request import CreateVaultMarketSupplyBatchLabelRequest
 from crossly.model.common.error import Error
 from crossly.model.vault.get_vault_market_supply_batch_response import GetVaultMarketSupplyBatchResponse
 from pprint import pprint
@@ -18691,11 +19239,28 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = vault_markets_api.VaultMarketsApi(api_client)
     id = "id_example" # str | 
+    create_vault_market_supply_batch_label_request = CreateVaultMarketSupplyBatchLabelRequest(
+        parcel=CreateVaultMarketSupplyBatchLabelRequestParcel(
+            length_in=3.14,
+            width_in=3.14,
+            height_in=3.14,
+            weight_oz=3.14,
+        ),
+    ) # CreateVaultMarketSupplyBatchLabelRequest |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # Buy a box's prepaid label again after it failed (for example once a ship-from address is saved). A box that has a label keeps it.
         api_response = api_instance.create_vault_market_supply_batch_label(id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling VaultMarketsApi->create_vault_market_supply_batch_label: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Buy a box's prepaid label again after it failed (for example once a ship-from address is saved). A box that has a label keeps it.
+        api_response = api_instance.create_vault_market_supply_batch_label(id, create_vault_market_supply_batch_label_request=create_vault_market_supply_batch_label_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling VaultMarketsApi->create_vault_market_supply_batch_label: %s\n" % e)
@@ -18707,6 +19272,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **create_vault_market_supply_batch_label_request** | **CreateVaultMarketSupplyBatchLabelRequest**|  | [optional]
 
 ### Return type
 
@@ -18718,7 +19284,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -18819,7 +19385,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_vault_market_supply_send**
-> CreateVaultMarketSupplySendResponse create_vault_market_supply_send()
+> CreateVaultMarketSupplySendResponse create_vault_market_supply_send(create_vault_market_supply_send_request)
 
 Send inventory items matched to a catalogue variant to the vault as one box: each becomes an inbound vault unit, and the box gets one prepaid inbound label (a PDF to print). Optional: auto-list each unit in the vault book at a share of the mark once stored, and lend when idle. Items that cannot go say why. Crosslisted listings stay live.
 
@@ -18831,6 +19397,7 @@ Send inventory items matched to a catalogue variant to the vault as one box: eac
 import time
 import crossly
 from crossly.api import vault_markets_api
+from crossly.model.vault.create_vault_market_supply_send_request import CreateVaultMarketSupplySendRequest
 from crossly.model.common.error import Error
 from crossly.model.vault.create_vault_market_supply_send_response import CreateVaultMarketSupplySendResponse
 from pprint import pprint
@@ -18854,11 +19421,28 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = vault_markets_api.VaultMarketsApi(api_client)
+    create_vault_market_supply_send_request = CreateVaultMarketSupplySendRequest(
+        items=[
+            CreateVaultMarketSupplySendRequestItems(
+                inventory_item_id="inventory_item_id_example",
+                condition="DS",
+                grade_key="grade_key_example",
+            ),
+        ],
+        auto_list_bps=3.14,
+        lend_when_idle=True,
+        parcel=CreateVaultMarketSupplyBatchLabelRequestParcel(
+            length_in=3.14,
+            width_in=3.14,
+            height_in=3.14,
+            weight_oz=3.14,
+        ),
+    ) # CreateVaultMarketSupplySendRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Send inventory items matched to a catalogue variant to the vault as one box: each becomes an inbound vault unit, and the box gets one prepaid inbound label (a PDF to print). Optional: auto-list each unit in the vault book at a share of the mark once stored, and lend when idle. Items that cannot go say why. Crosslisted listings stay live.
-        api_response = api_instance.create_vault_market_supply_send()
+        api_response = api_instance.create_vault_market_supply_send(create_vault_market_supply_send_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling VaultMarketsApi->create_vault_market_supply_send: %s\n" % e)
@@ -18866,7 +19450,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_vault_market_supply_send_request** | **CreateVaultMarketSupplySendRequest**|  |
 
 ### Return type
 
@@ -18878,7 +19465,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -18897,7 +19484,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_vault_market_supply_send_in**
-> CreateVaultMarketSupplySendInResponse create_vault_market_supply_send_in()
+> CreateVaultMarketSupplySendInResponse create_vault_market_supply_send_in(create_vault_market_supply_send_in_request)
 
 Send inventory items to the vault: `method: label` (one box on a prepaid label) or `dropoff` at a partner (`partnerId`, from the finder; you get a counter code). Each item can carry its declared value; `insured` insures the box for it.
 
@@ -18910,6 +19497,7 @@ import time
 import crossly
 from crossly.api import vault_markets_api
 from crossly.model.common.error import Error
+from crossly.model.vault.create_vault_market_supply_send_in_request import CreateVaultMarketSupplySendInRequest
 from crossly.model.vault.create_vault_market_supply_send_in_response import CreateVaultMarketSupplySendInResponse
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -18932,11 +19520,28 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = vault_markets_api.VaultMarketsApi(api_client)
+    create_vault_market_supply_send_in_request = CreateVaultMarketSupplySendInRequest(
+        items=[
+            CreateVaultMarketSupplySendInRequestItems(
+                inventory_item_id="inventory_item_id_example",
+                declared_value_cents=3.14,
+            ),
+        ],
+        method="label",
+        partner_id="partner_id_example",
+        insured=True,
+        parcel=CreateVaultMarketSupplyBatchLabelRequestParcel(
+            length_in=3.14,
+            width_in=3.14,
+            height_in=3.14,
+            weight_oz=3.14,
+        ),
+    ) # CreateVaultMarketSupplySendInRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Send inventory items to the vault: `method: label` (one box on a prepaid label) or `dropoff` at a partner (`partnerId`, from the finder; you get a counter code). Each item can carry its declared value; `insured` insures the box for it.
-        api_response = api_instance.create_vault_market_supply_send_in()
+        api_response = api_instance.create_vault_market_supply_send_in(create_vault_market_supply_send_in_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling VaultMarketsApi->create_vault_market_supply_send_in: %s\n" % e)
@@ -18944,7 +19549,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_vault_market_supply_send_in_request** | **CreateVaultMarketSupplySendInRequest**|  |
 
 ### Return type
 
@@ -18956,7 +19564,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -19701,7 +20309,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_vault_market_valuation_statement**
-> CreateVaultMarketValuationStatementResponse create_vault_market_valuation_statement()
+> CreateVaultMarketValuationStatementResponse create_vault_market_valuation_statement(create_vault_market_valuation_statement_request)
 
 Issue an insurance or appraisal statement for a day: frozen with the sha256 of its record, sealed in the Crossly audit chain, with a public verify link. preparedFor and policyRef are printed on it and never shown on verify. Moves no money.
 
@@ -19713,6 +20321,7 @@ Issue an insurance or appraisal statement for a day: frozen with the sha256 of i
 import time
 import crossly
 from crossly.api import vault_markets_api
+from crossly.model.vault.create_vault_market_valuation_statement_request import CreateVaultMarketValuationStatementRequest
 from crossly.model.vault.create_vault_market_valuation_statement_response import CreateVaultMarketValuationStatementResponse
 from crossly.model.common.error import Error
 from pprint import pprint
@@ -19736,11 +20345,18 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = vault_markets_api.VaultMarketsApi(api_client)
+    create_vault_market_valuation_statement_request = CreateVaultMarketValuationStatementRequest(
+        purpose="appraisal",
+        as_of=None,
+        subaccount_id=None,
+        prepared_for=None,
+        policy_ref=None,
+    ) # CreateVaultMarketValuationStatementRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Issue an insurance or appraisal statement for a day: frozen with the sha256 of its record, sealed in the Crossly audit chain, with a public verify link. preparedFor and policyRef are printed on it and never shown on verify. Moves no money.
-        api_response = api_instance.create_vault_market_valuation_statement()
+        api_response = api_instance.create_vault_market_valuation_statement(create_vault_market_valuation_statement_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling VaultMarketsApi->create_vault_market_valuation_statement: %s\n" % e)
@@ -19748,7 +20364,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_vault_market_valuation_statement_request** | **CreateVaultMarketValuationStatementRequest**|  |
 
 ### Return type
 
@@ -19760,7 +20379,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -19869,6 +20488,7 @@ Mint a widget token for one phone (`deviceName`, `installId`); minting again wit
 import time
 import crossly
 from crossly.api import vault_markets_api
+from crossly.model.vault.create_vault_market_widget_token_request import CreateVaultMarketWidgetTokenRequest
 from crossly.model.vault.create_vault_market_widget_token_response import CreateVaultMarketWidgetTokenResponse
 from crossly.model.common.error import Error
 from pprint import pprint
@@ -19892,11 +20512,16 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = vault_markets_api.VaultMarketsApi(api_client)
+    create_vault_market_widget_token_request = CreateVaultMarketWidgetTokenRequest(
+        device_name="device_name_example",
+        install_id="install_id_example",
+    ) # CreateVaultMarketWidgetTokenRequest |  (optional)
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
+    # and optional values
     try:
         # Mint a widget token for one phone (`deviceName`, `installId`); minting again with the same pair replaces that phone token. The token reads the widget summary and nothing else, and is returned once. At most five phones.
-        api_response = api_instance.create_vault_market_widget_token()
+        api_response = api_instance.create_vault_market_widget_token(create_vault_market_widget_token_request=create_vault_market_widget_token_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling VaultMarketsApi->create_vault_market_widget_token: %s\n" % e)
@@ -19904,7 +20529,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_vault_market_widget_token_request** | **CreateVaultMarketWidgetTokenRequest**|  | [optional]
 
 ### Return type
 
@@ -19916,7 +20544,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -19949,6 +20577,7 @@ import crossly
 from crossly.api import vault_markets_api
 from crossly.model.common.error import Error
 from crossly.model.vault.create_vault_receipt_token_confirm_response import CreateVaultReceiptTokenConfirmResponse
+from crossly.model.vault.create_vault_receipt_token_confirm_request import CreateVaultReceiptTokenConfirmRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -19971,11 +20600,23 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = vault_markets_api.VaultMarketsApi(api_client)
     id = "id_example" # str | 
+    create_vault_receipt_token_confirm_request = CreateVaultReceiptTokenConfirmRequest(
+        signature="signature_example",
+    ) # CreateVaultReceiptTokenConfirmRequest |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # After your wallet sent the export: read the chain and mark the token live once its one token exists. Pass the `signature` your wallet returned to record it (kept only if it landed).
         api_response = api_instance.create_vault_receipt_token_confirm(id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling VaultMarketsApi->create_vault_receipt_token_confirm: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # After your wallet sent the export: read the chain and mark the token live once its one token exists. Pass the `signature` your wallet returned to record it (kept only if it landed).
+        api_response = api_instance.create_vault_receipt_token_confirm(id, create_vault_receipt_token_confirm_request=create_vault_receipt_token_confirm_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling VaultMarketsApi->create_vault_receipt_token_confirm: %s\n" % e)
@@ -19987,6 +20628,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **create_vault_receipt_token_confirm_request** | **CreateVaultReceiptTokenConfirmRequest**|  | [optional]
 
 ### Return type
 
@@ -19998,7 +20640,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -20017,7 +20659,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_vault_receipt_token_export**
-> CreateVaultReceiptTokenExportResponse create_vault_receipt_token_export()
+> CreateVaultReceiptTokenExportResponse create_vault_receipt_token_export(create_vault_receipt_token_export_request)
 
 Send one unit (`vaultItemId`) warehouse receipt to one of your verified Solana wallets (`wallet`) as a token, accepting the current terms (`acceptTerms`). Returns a base64 transaction already signed by the new mint and the receipts authority: your wallet pays the rent and must sign and send it within about two minutes, then call confirm. Nothing is minted until it does. Needs a verified ID; the unit must be stored, unpledged, not lent and not for sale.
 
@@ -20030,6 +20672,7 @@ import time
 import crossly
 from crossly.api import vault_markets_api
 from crossly.model.common.error import Error
+from crossly.model.vault.create_vault_receipt_token_export_request import CreateVaultReceiptTokenExportRequest
 from crossly.model.vault.create_vault_receipt_token_export_response import CreateVaultReceiptTokenExportResponse
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -20052,11 +20695,16 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = vault_markets_api.VaultMarketsApi(api_client)
+    create_vault_receipt_token_export_request = CreateVaultReceiptTokenExportRequest(
+        vault_item_id="vault_item_id_example",
+        wallet="wallet_example",
+        accept_terms="accept_terms_example",
+    ) # CreateVaultReceiptTokenExportRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Send one unit (`vaultItemId`) warehouse receipt to one of your verified Solana wallets (`wallet`) as a token, accepting the current terms (`acceptTerms`). Returns a base64 transaction already signed by the new mint and the receipts authority: your wallet pays the rent and must sign and send it within about two minutes, then call confirm. Nothing is minted until it does. Needs a verified ID; the unit must be stored, unpledged, not lent and not for sale.
-        api_response = api_instance.create_vault_receipt_token_export()
+        api_response = api_instance.create_vault_receipt_token_export(create_vault_receipt_token_export_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling VaultMarketsApi->create_vault_receipt_token_export: %s\n" % e)
@@ -20064,7 +20712,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_vault_receipt_token_export_request** | **CreateVaultReceiptTokenExportRequest**|  |
 
 ### Return type
 
@@ -20076,7 +20727,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -20095,7 +20746,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_vault_receipt_token_redeem**
-> CreateVaultReceiptTokenRedeemResponse create_vault_receipt_token_redeem(id)
+> CreateVaultReceiptTokenRedeemResponse create_vault_receipt_token_redeem(id, create_vault_receipt_token_redeem_request)
 
 Redeem a receipt token held in one of your verified Solana wallets (`wallet`): returns an unsigned base64 burn your wallet signs and sends (it also closes the token account and returns its rent to you). Once it lands, call redeem/confirm and the unit is yours in the vault. Refused while the token is frozen.
 
@@ -20109,6 +20760,7 @@ import crossly
 from crossly.api import vault_markets_api
 from crossly.model.vault.create_vault_receipt_token_redeem_response import CreateVaultReceiptTokenRedeemResponse
 from crossly.model.common.error import Error
+from crossly.model.vault.create_vault_receipt_token_redeem_request import CreateVaultReceiptTokenRedeemRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -20131,11 +20783,14 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = vault_markets_api.VaultMarketsApi(api_client)
     id = "id_example" # str | 
+    create_vault_receipt_token_redeem_request = CreateVaultReceiptTokenRedeemRequest(
+        wallet="wallet_example",
+    ) # CreateVaultReceiptTokenRedeemRequest | 
 
     # example passing only required values which don't have defaults set
     try:
         # Redeem a receipt token held in one of your verified Solana wallets (`wallet`): returns an unsigned base64 burn your wallet signs and sends (it also closes the token account and returns its rent to you). Once it lands, call redeem/confirm and the unit is yours in the vault. Refused while the token is frozen.
-        api_response = api_instance.create_vault_receipt_token_redeem(id)
+        api_response = api_instance.create_vault_receipt_token_redeem(id, create_vault_receipt_token_redeem_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling VaultMarketsApi->create_vault_receipt_token_redeem: %s\n" % e)
@@ -20147,6 +20802,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **create_vault_receipt_token_redeem_request** | **CreateVaultReceiptTokenRedeemRequest**|  |
 
 ### Return type
 
@@ -20158,7 +20814,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -20191,6 +20847,7 @@ import crossly
 from crossly.api import vault_markets_api
 from crossly.model.common.error import Error
 from crossly.model.vault.create_vault_receipt_token_redeem_confirm_response import CreateVaultReceiptTokenRedeemConfirmResponse
+from crossly.model.vault.create_vault_receipt_token_confirm_request import CreateVaultReceiptTokenConfirmRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -20213,11 +20870,23 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = vault_markets_api.VaultMarketsApi(api_client)
     id = "id_example" # str | 
+    create_vault_receipt_token_confirm_request = CreateVaultReceiptTokenConfirmRequest(
+        signature="signature_example",
+    ) # CreateVaultReceiptTokenConfirmRequest |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # After your wallet sent the redeem: read the chain; once the token is burned the unit moves into your vault (if it was not yours already). Pass the `signature` to record it.
         api_response = api_instance.create_vault_receipt_token_redeem_confirm(id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling VaultMarketsApi->create_vault_receipt_token_redeem_confirm: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # After your wallet sent the redeem: read the chain; once the token is burned the unit moves into your vault (if it was not yours already). Pass the `signature` to record it.
+        api_response = api_instance.create_vault_receipt_token_redeem_confirm(id, create_vault_receipt_token_confirm_request=create_vault_receipt_token_confirm_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling VaultMarketsApi->create_vault_receipt_token_redeem_confirm: %s\n" % e)
@@ -20229,6 +20898,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **create_vault_receipt_token_confirm_request** | **CreateVaultReceiptTokenConfirmRequest**|  | [optional]
 
 ### Return type
 
@@ -20240,7 +20910,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -20259,7 +20929,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_vault_receipt_token_wallet_allow**
-> CreateVaultReceiptTokenWalletAllowResponse create_vault_receipt_token_wallet_allow()
+> CreateVaultReceiptTokenWalletAllowResponse create_vault_receipt_token_wallet_allow(create_vault_receipt_token_redeem_request)
 
 Put one of your verified Solana wallets (`wallet`) on the receipt-token allow-list so it can hold and receive receipt tokens. Returns a base64 transaction already signed by the receipts authority: the wallet pays the small rent (about 0.001 SOL) and must sign and send it within about two minutes. Needs a verified ID and a wallet that passes the sanctions screen.
 
@@ -20273,6 +20943,7 @@ import crossly
 from crossly.api import vault_markets_api
 from crossly.model.vault.create_vault_receipt_token_wallet_allow_response import CreateVaultReceiptTokenWalletAllowResponse
 from crossly.model.common.error import Error
+from crossly.model.vault.create_vault_receipt_token_redeem_request import CreateVaultReceiptTokenRedeemRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -20294,11 +20965,14 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = vault_markets_api.VaultMarketsApi(api_client)
+    create_vault_receipt_token_redeem_request = CreateVaultReceiptTokenRedeemRequest(
+        wallet="wallet_example",
+    ) # CreateVaultReceiptTokenRedeemRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Put one of your verified Solana wallets (`wallet`) on the receipt-token allow-list so it can hold and receive receipt tokens. Returns a base64 transaction already signed by the receipts authority: the wallet pays the small rent (about 0.001 SOL) and must sign and send it within about two minutes. Needs a verified ID and a wallet that passes the sanctions screen.
-        api_response = api_instance.create_vault_receipt_token_wallet_allow()
+        api_response = api_instance.create_vault_receipt_token_wallet_allow(create_vault_receipt_token_redeem_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling VaultMarketsApi->create_vault_receipt_token_wallet_allow: %s\n" % e)
@@ -20306,7 +20980,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_vault_receipt_token_redeem_request** | **CreateVaultReceiptTokenRedeemRequest**|  |
 
 ### Return type
 
@@ -20318,7 +20995,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -26832,7 +27509,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **get_vault_market_index_feed_funding**
-> GetVaultMarketIndexFeedFundingResponse get_vault_market_index_feed_funding(slug)
+> GetVaultMarketIndexFeedFundingResponse get_vault_market_index_feed_funding(slug, premium_bps)
 
 Reference funding for a perpetual-style future on the index: your premium `premiumBps` (TWAP of (impact mid - index)/index) through F = P + clamp(I - P, ±0.05%) per 8 h, |F| capped at 0.5%/day, with the index level it is relative to. The partner DCM computes and settles funding; this is the reference math.
 
@@ -26868,11 +27545,22 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = vault_markets_api.VaultMarketsApi(api_client)
     slug = "slug_example" # str | 
+    premium_bps = 3.14 # float | 
+    interest_bps = 3.14 # float |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # Reference funding for a perpetual-style future on the index: your premium `premiumBps` (TWAP of (impact mid - index)/index) through F = P + clamp(I - P, ±0.05%) per 8 h, |F| capped at 0.5%/day, with the index level it is relative to. The partner DCM computes and settles funding; this is the reference math.
-        api_response = api_instance.get_vault_market_index_feed_funding(slug)
+        api_response = api_instance.get_vault_market_index_feed_funding(slug, premium_bps)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling VaultMarketsApi->get_vault_market_index_feed_funding: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Reference funding for a perpetual-style future on the index: your premium `premiumBps` (TWAP of (impact mid - index)/index) through F = P + clamp(I - P, ±0.05%) per 8 h, |F| capped at 0.5%/day, with the index level it is relative to. The partner DCM computes and settles funding; this is the reference math.
+        api_response = api_instance.get_vault_market_index_feed_funding(slug, premium_bps, interest_bps=interest_bps)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling VaultMarketsApi->get_vault_market_index_feed_funding: %s\n" % e)
@@ -26884,6 +27572,8 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **slug** | **str**|  |
+ **premium_bps** | **float**|  |
+ **interest_bps** | **float**|  | [optional]
 
 ### Return type
 
@@ -26950,11 +27640,21 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = vault_markets_api.VaultMarketsApi(api_client)
     slug = "slug_example" # str | 
+    days = 3.14 # float |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # The frozen 7-day TWAP settlement series for a licensed index (written once a day, never restated), with the closes behind each value. Signed like the feed.
         api_response = api_instance.get_vault_market_index_feed_settlement(slug)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling VaultMarketsApi->get_vault_market_index_feed_settlement: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # The frozen 7-day TWAP settlement series for a licensed index (written once a day, never restated), with the closes behind each value. Signed like the feed.
+        api_response = api_instance.get_vault_market_index_feed_settlement(slug, days=days)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling VaultMarketsApi->get_vault_market_index_feed_settlement: %s\n" % e)
@@ -26966,6 +27666,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **slug** | **str**|  |
+ **days** | **float**|  | [optional]
 
 ### Return type
 
@@ -33450,7 +34151,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **get_vault_market_prediction_stream**
-> str get_vault_market_prediction_stream()
+> str get_vault_market_prediction_stream(markets)
 
 A server-sent event stream for up to 50 markets (`markets`=id,id): `ready`, then `pm_depth`, `pm_trades`, `pm_probability`, `pm_status` and `pm_settlement`, each carrying its marketId.
 
@@ -33484,11 +34185,12 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = vault_markets_api.VaultMarketsApi(api_client)
+    markets = "markets_example" # str | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # A server-sent event stream for up to 50 markets (`markets`=id,id): `ready`, then `pm_depth`, `pm_trades`, `pm_probability`, `pm_status` and `pm_settlement`, each carrying its marketId.
-        api_response = api_instance.get_vault_market_prediction_stream()
+        api_response = api_instance.get_vault_market_prediction_stream(markets)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling VaultMarketsApi->get_vault_market_prediction_stream: %s\n" % e)
@@ -33496,7 +34198,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **markets** | **str**|  |
 
 ### Return type
 
@@ -34159,7 +34864,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **get_vault_market_pro_stream**
-> str get_vault_market_pro_stream()
+> str get_vault_market_pro_stream(book_key)
 
 A long-lived text/event-stream for a book key: `snapshot` first, then `depth`, `trades`, `mark` and `halt` events as they change.
 
@@ -34193,11 +34898,12 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = vault_markets_api.VaultMarketsApi(api_client)
+    book_key = "bookKey_example" # str | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # A long-lived text/event-stream for a book key: `snapshot` first, then `depth`, `trades`, `mark` and `halt` events as they change.
-        api_response = api_instance.get_vault_market_pro_stream()
+        api_response = api_instance.get_vault_market_pro_stream(book_key)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling VaultMarketsApi->get_vault_market_pro_stream: %s\n" % e)
@@ -34205,7 +34911,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **book_key** | **str**|  |
 
 ### Return type
 
@@ -42058,11 +42767,13 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = vault_markets_api.VaultMarketsApi(api_client)
+    live = "0" # str |  (optional)
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
+    # and optional values
     try:
         # Your Grade to Vault flows, newest first, each brought up to date: its step, the grading submission, the unit, the grade, the market for it, and the ask once listed. `live=1` for those still going.
-        api_response = api_instance.list_vault_market_grade_to_vault()
+        api_response = api_instance.list_vault_market_grade_to_vault(live=live)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling VaultMarketsApi->list_vault_market_grade_to_vault: %s\n" % e)
@@ -42070,7 +42781,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **live** | **str**|  | [optional]
 
 ### Return type
 
@@ -46220,11 +46934,14 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = vault_markets_api.VaultMarketsApi(api_client)
+    postal_code = "postalCode_example" # str |  (optional)
+    service = "consignment" # str |  (optional)
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
+    # and optional values
     try:
         # Vault drop-off partners near a `postalCode`, optionally offering a `service`: address, hours and services.
-        api_response = api_instance.list_vault_market_partner_finder()
+        api_response = api_instance.list_vault_market_partner_finder(postal_code=postal_code, service=service)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling VaultMarketsApi->list_vault_market_partner_finder: %s\n" % e)
@@ -46232,7 +46949,11 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **postal_code** | **str**|  | [optional]
+ **service** | **str**|  | [optional]
 
 ### Return type
 
@@ -50230,11 +50951,13 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = vault_markets_api.VaultMarketsApi(api_client)
+    inventory_item_ids = "inventoryItemIds_example" # str |  (optional)
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
+    # and optional values
     try:
         # What each item's declared value starts at, by your insurance rule (market, cost or price). `inventoryItemIds` comma-separated.
-        api_response = api_instance.list_vault_market_supply_declared_values()
+        api_response = api_instance.list_vault_market_supply_declared_values(inventory_item_ids=inventory_item_ids)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling VaultMarketsApi->list_vault_market_supply_declared_values: %s\n" % e)
@@ -50242,7 +50965,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **inventory_item_ids** | **str**|  | [optional]
 
 ### Return type
 
@@ -50308,11 +51034,13 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = vault_markets_api.VaultMarketsApi(api_client)
+    inventory_item_ids = "inventoryItemIds_example" # str |  (optional)
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
+    # and optional values
     try:
         # Your units sent to the vault, newest first, each with its state and its key's Instant Exit line (\"Instant Exit now: $X (N% of mark)\" or \"No market yet\"). Filter with `inventoryItemIds` (comma-separated).
-        api_response = api_instance.list_vault_market_supply_deposits()
+        api_response = api_instance.list_vault_market_supply_deposits(inventory_item_ids=inventory_item_ids)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling VaultMarketsApi->list_vault_market_supply_deposits: %s\n" % e)
@@ -50320,7 +51048,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **inventory_item_ids** | **str**|  | [optional]
 
 ### Return type
 
@@ -50386,11 +51117,14 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = vault_markets_api.VaultMarketsApi(api_client)
+    inventory_item_ids = "inventoryItemIds_example" # str |  (optional)
+    listing_id = "listingId_example" # str |  (optional)
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
+    # and optional values
     try:
         # Can these inventory items (`inventoryItemIds`, comma-separated, or every item linked to `listingId`) be sent to the vault now? Each says why not.
-        api_response = api_instance.list_vault_market_supply_eligibility()
+        api_response = api_instance.list_vault_market_supply_eligibility(inventory_item_ids=inventory_item_ids, listing_id=listing_id)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling VaultMarketsApi->list_vault_market_supply_eligibility: %s\n" % e)
@@ -50398,7 +51132,11 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **inventory_item_ids** | **str**|  | [optional]
+ **listing_id** | **str**|  | [optional]
 
 ### Return type
 
@@ -51521,7 +52259,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **update_vault_market_auto_buy**
-> UpdateVaultMarketAutoBuyResponse update_vault_market_auto_buy()
+> UpdateVaultMarketAutoBuyResponse update_vault_market_auto_buy(update_vault_market_auto_buy_request)
 
 Set up or change Auto-buy with payouts: `shareBps` (1–50%) and the whole want list in order, each with an optional `maxPriceCents` (fee included).
 
@@ -51533,6 +52271,7 @@ Set up or change Auto-buy with payouts: `shareBps` (1–50%) and the whole want 
 import time
 import crossly
 from crossly.api import vault_markets_api
+from crossly.model.vault.update_vault_market_auto_buy_request import UpdateVaultMarketAutoBuyRequest
 from crossly.model.vault.update_vault_market_auto_buy_response import UpdateVaultMarketAutoBuyResponse
 from crossly.model.common.error import Error
 from pprint import pprint
@@ -51556,11 +52295,20 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = vault_markets_api.VaultMarketsApi(api_client)
+    update_vault_market_auto_buy_request = UpdateVaultMarketAutoBuyRequest(
+        share_bps=3.14,
+        wants=[
+            UpdateVaultMarketAutoBuyRequestWants(
+                book_key="book_key_example",
+                max_price_cents=3.14,
+            ),
+        ],
+    ) # UpdateVaultMarketAutoBuyRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Set up or change Auto-buy with payouts: `shareBps` (1–50%) and the whole want list in order, each with an optional `maxPriceCents` (fee included).
-        api_response = api_instance.update_vault_market_auto_buy()
+        api_response = api_instance.update_vault_market_auto_buy(update_vault_market_auto_buy_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling VaultMarketsApi->update_vault_market_auto_buy: %s\n" % e)
@@ -51568,7 +52316,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **update_vault_market_auto_buy_request** | **UpdateVaultMarketAutoBuyRequest**|  |
 
 ### Return type
 
@@ -51580,7 +52331,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -51599,7 +52350,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **update_vault_market_block_allocation**
-> ListVaultMarketBlocksItem update_vault_market_block_allocation(order_id)
+> ListVaultMarketBlocksItem update_vault_market_block_allocation(order_id, update_vault_market_block_allocation_request)
 
 Post-trade allocation: set or replace the plan for a buy you placed for one of the entity's sub-accounts (that sub-account leads). Refused once any share has moved.
 
@@ -51611,6 +52362,7 @@ Post-trade allocation: set or replace the plan for a buy you placed for one of t
 import time
 import crossly
 from crossly.api import vault_markets_api
+from crossly.model.vault.update_vault_market_block_allocation_request import UpdateVaultMarketBlockAllocationRequest
 from crossly.model.common.error import Error
 from crossly.model.vault.list_vault_market_blocks_item import ListVaultMarketBlocksItem
 from pprint import pprint
@@ -51635,11 +52387,19 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = vault_markets_api.VaultMarketsApi(api_client)
     order_id = "orderId_example" # str | 
+    update_vault_market_block_allocation_request = UpdateVaultMarketBlockAllocationRequest(
+        plan=[
+            CreateVaultMarketBlockRequestPlan(
+                subaccount_id="subaccount_id_example",
+                quantity=3.14,
+            ),
+        ],
+    ) # UpdateVaultMarketBlockAllocationRequest | 
 
     # example passing only required values which don't have defaults set
     try:
         # Post-trade allocation: set or replace the plan for a buy you placed for one of the entity's sub-accounts (that sub-account leads). Refused once any share has moved.
-        api_response = api_instance.update_vault_market_block_allocation(order_id)
+        api_response = api_instance.update_vault_market_block_allocation(order_id, update_vault_market_block_allocation_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling VaultMarketsApi->update_vault_market_block_allocation: %s\n" % e)
@@ -51651,6 +52411,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **order_id** | **str**|  |
+ **update_vault_market_block_allocation_request** | **UpdateVaultMarketBlockAllocationRequest**|  |
 
 ### Return type
 
@@ -51662,7 +52423,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -51931,6 +52692,7 @@ Admin: change a member's role, limits or sub-accounts. The last admin cannot be 
 import time
 import crossly
 from crossly.api import vault_markets_api
+from crossly.model.vault.update_vault_market_entity_member_request import UpdateVaultMarketEntityMemberRequest
 from crossly.model.common.error import Error
 from crossly.model.vault.get_vault_market_entity_by_id_response import GetVaultMarketEntityByIdResponse
 from pprint import pprint
@@ -51956,11 +52718,33 @@ with crossly.ApiClient(configuration) as api_client:
     api_instance = vault_markets_api.VaultMarketsApi(api_client)
     id = "id_example" # str | 
     member_id = "memberId_example" # str | 
+    update_vault_market_entity_member_request = UpdateVaultMarketEntityMemberRequest(
+        role="viewer",
+        limits=CreateVaultMarketEntityMemberRequestLimits(
+            max_order_notional_cents=3.14,
+            max_units_per_key=3.14,
+            max_gross_cents=3.14,
+            max_net_cents=3.14,
+            max_leverage_x100=3.14,
+        ),
+        subaccount_ids=[
+            "subaccount_ids_example",
+        ],
+    ) # UpdateVaultMarketEntityMemberRequest |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # Admin: change a member's role, limits or sub-accounts. The last admin cannot be demoted.
         api_response = api_instance.update_vault_market_entity_member(id, member_id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling VaultMarketsApi->update_vault_market_entity_member: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Admin: change a member's role, limits or sub-accounts. The last admin cannot be demoted.
+        api_response = api_instance.update_vault_market_entity_member(id, member_id, update_vault_market_entity_member_request=update_vault_market_entity_member_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling VaultMarketsApi->update_vault_market_entity_member: %s\n" % e)
@@ -51973,6 +52757,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
  **member_id** | **str**|  |
+ **update_vault_market_entity_member_request** | **UpdateVaultMarketEntityMemberRequest**|  | [optional]
 
 ### Return type
 
@@ -51984,7 +52769,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -52003,7 +52788,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **update_vault_market_entity_subaccount_limit**
-> GetVaultMarketEntityByIdResponse update_vault_market_entity_subaccount_limit(id, sub_id)
+> GetVaultMarketEntityByIdResponse update_vault_market_entity_subaccount_limit(id, sub_id, update_vault_market_entity_subaccount_limit_request)
 
 Admin: set a sub-account's limits (per-order notional, units per key, gross, net, leverage), held to the entity's caps. `limits: null` clears them.
 
@@ -52016,6 +52801,7 @@ import time
 import crossly
 from crossly.api import vault_markets_api
 from crossly.model.common.error import Error
+from crossly.model.vault.update_vault_market_entity_subaccount_limit_request import UpdateVaultMarketEntitySubaccountLimitRequest
 from crossly.model.vault.get_vault_market_entity_by_id_response import GetVaultMarketEntityByIdResponse
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -52040,11 +52826,20 @@ with crossly.ApiClient(configuration) as api_client:
     api_instance = vault_markets_api.VaultMarketsApi(api_client)
     id = "id_example" # str | 
     sub_id = "subId_example" # str | 
+    update_vault_market_entity_subaccount_limit_request = UpdateVaultMarketEntitySubaccountLimitRequest(
+        limits=CreateVaultMarketEntityMemberRequestLimits(
+            max_order_notional_cents=3.14,
+            max_units_per_key=3.14,
+            max_gross_cents=3.14,
+            max_net_cents=3.14,
+            max_leverage_x100=3.14,
+        ),
+    ) # UpdateVaultMarketEntitySubaccountLimitRequest | 
 
     # example passing only required values which don't have defaults set
     try:
         # Admin: set a sub-account's limits (per-order notional, units per key, gross, net, leverage), held to the entity's caps. `limits: null` clears them.
-        api_response = api_instance.update_vault_market_entity_subaccount_limit(id, sub_id)
+        api_response = api_instance.update_vault_market_entity_subaccount_limit(id, sub_id, update_vault_market_entity_subaccount_limit_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling VaultMarketsApi->update_vault_market_entity_subaccount_limit: %s\n" % e)
@@ -52057,6 +52852,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
  **sub_id** | **str**|  |
+ **update_vault_market_entity_subaccount_limit_request** | **UpdateVaultMarketEntitySubaccountLimitRequest**|  |
 
 ### Return type
 
@@ -52068,7 +52864,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -52087,7 +52883,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **update_vault_market_entity_usd_election**
-> GetVaultMarketEntityByIdResponse update_vault_market_entity_usd_election(id)
+> GetVaultMarketEntityByIdResponse update_vault_market_entity_usd_election(id, update_vault_market_entity_usd_election_request)
 
 Admin: elect USD for the entity (`usdOnly`). Its sub-accounts then post collateral in USD only and pay every fee in USD, and any CBX reward paid to one of them is converted to USD by the custodian in that account. Audited; it can be turned off again.
 
@@ -52100,6 +52896,7 @@ import time
 import crossly
 from crossly.api import vault_markets_api
 from crossly.model.common.error import Error
+from crossly.model.vault.update_vault_market_entity_usd_election_request import UpdateVaultMarketEntityUsdElectionRequest
 from crossly.model.vault.get_vault_market_entity_by_id_response import GetVaultMarketEntityByIdResponse
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -52123,11 +52920,14 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = vault_markets_api.VaultMarketsApi(api_client)
     id = "id_example" # str | 
+    update_vault_market_entity_usd_election_request = UpdateVaultMarketEntityUsdElectionRequest(
+        usd_only=True,
+    ) # UpdateVaultMarketEntityUsdElectionRequest | 
 
     # example passing only required values which don't have defaults set
     try:
         # Admin: elect USD for the entity (`usdOnly`). Its sub-accounts then post collateral in USD only and pay every fee in USD, and any CBX reward paid to one of them is converted to USD by the custodian in that account. Audited; it can be turned off again.
-        api_response = api_instance.update_vault_market_entity_usd_election(id)
+        api_response = api_instance.update_vault_market_entity_usd_election(id, update_vault_market_entity_usd_election_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling VaultMarketsApi->update_vault_market_entity_usd_election: %s\n" % e)
@@ -52139,6 +52939,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **update_vault_market_entity_usd_election_request** | **UpdateVaultMarketEntityUsdElectionRequest**|  |
 
 ### Return type
 
@@ -52150,7 +52951,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -52489,7 +53290,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **update_vault_market_item_sell_from**
-> GetVaultMarketItemLocationResponse update_vault_market_item_sell_from(inventory_item_id)
+> GetVaultMarketItemLocationResponse update_vault_market_item_sell_from(inventory_item_id, update_vault_market_item_sell_from_request)
 
 Set which unit a sale of this item ships first: `vault_first`, `warehouse_first` or `cheapest` (to ship); null = your default. Quantities stay the same on every channel: only who ships changes.
 
@@ -52501,6 +53302,7 @@ Set which unit a sale of this item ships first: `vault_first`, `warehouse_first`
 import time
 import crossly
 from crossly.api import vault_markets_api
+from crossly.model.vault.update_vault_market_item_sell_from_request import UpdateVaultMarketItemSellFromRequest
 from crossly.model.common.error import Error
 from crossly.model.vault.get_vault_market_item_location_response import GetVaultMarketItemLocationResponse
 from pprint import pprint
@@ -52525,11 +53327,14 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = vault_markets_api.VaultMarketsApi(api_client)
     inventory_item_id = "inventoryItemId_example" # str | 
+    update_vault_market_item_sell_from_request = UpdateVaultMarketItemSellFromRequest(
+        sell_from="vault_first",
+    ) # UpdateVaultMarketItemSellFromRequest | 
 
     # example passing only required values which don't have defaults set
     try:
         # Set which unit a sale of this item ships first: `vault_first`, `warehouse_first` or `cheapest` (to ship); null = your default. Quantities stay the same on every channel: only who ships changes.
-        api_response = api_instance.update_vault_market_item_sell_from(inventory_item_id)
+        api_response = api_instance.update_vault_market_item_sell_from(inventory_item_id, update_vault_market_item_sell_from_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling VaultMarketsApi->update_vault_market_item_sell_from: %s\n" % e)
@@ -52541,6 +53346,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **inventory_item_id** | **str**|  |
+ **update_vault_market_item_sell_from_request** | **UpdateVaultMarketItemSellFromRequest**|  |
 
 ### Return type
 
@@ -52552,7 +53358,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -53052,6 +53858,7 @@ import time
 import crossly
 from crossly.api import vault_markets_api
 from crossly.model.vault.update_vault_market_partner_me_response import UpdateVaultMarketPartnerMeResponse
+from crossly.model.vault.update_vault_market_partner_me_request import UpdateVaultMarketPartnerMeRequest
 from crossly.model.common.error import Error
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -53074,11 +53881,22 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = vault_markets_api.VaultMarketsApi(api_client)
+    update_vault_market_partner_me_request = UpdateVaultMarketPartnerMeRequest(
+        postal_code="postal_code_example",
+        hours={
+            "key": None,
+        },
+        services=[
+            UpdateVaultMarketPartnerMeRequestServicesItem("consignment"),
+        ],
+        listed=True,
+    ) # UpdateVaultMarketPartnerMeRequest |  (optional)
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
+    # and optional values
     try:
         # Your drop-off partnership's finder profile: postal code, opening hours, services and whether you are listed.
-        api_response = api_instance.update_vault_market_partner_me()
+        api_response = api_instance.update_vault_market_partner_me(update_vault_market_partner_me_request=update_vault_market_partner_me_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling VaultMarketsApi->update_vault_market_partner_me: %s\n" % e)
@@ -53086,7 +53904,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **update_vault_market_partner_me_request** | **UpdateVaultMarketPartnerMeRequest**|  | [optional]
 
 ### Return type
 
@@ -53098,7 +53919,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -53773,6 +54594,7 @@ Change your vault defaults; send only the fields you change.
 import time
 import crossly
 from crossly.api import vault_markets_api
+from crossly.model.vault.update_vault_market_setting_request import UpdateVaultMarketSettingRequest
 from crossly.model.common.error import Error
 from crossly.model.vault.get_vault_market_setting_response import GetVaultMarketSettingResponse
 from pprint import pprint
@@ -53796,11 +54618,18 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = vault_markets_api.VaultMarketsApi(api_client)
+    update_vault_market_setting_request = UpdateVaultMarketSettingRequest(
+        sell_from_default="vault_first",
+        suggest_new_inventory=True,
+        insurance_rule="price",
+        default_grading_tier="default_grading_tier_example",
+    ) # UpdateVaultMarketSettingRequest |  (optional)
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
+    # and optional values
     try:
         # Change your vault defaults; send only the fields you change.
-        api_response = api_instance.update_vault_market_setting()
+        api_response = api_instance.update_vault_market_setting(update_vault_market_setting_request=update_vault_market_setting_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling VaultMarketsApi->update_vault_market_setting: %s\n" % e)
@@ -53808,7 +54637,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **update_vault_market_setting_request** | **UpdateVaultMarketSettingRequest**|  | [optional]
 
 ### Return type
 
@@ -53820,7 +54652,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -53921,7 +54753,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **update_vault_market_supply_deposit**
-> UpdateVaultMarketSupplyDepositResponse update_vault_market_supply_deposit(id)
+> UpdateVaultMarketSupplyDepositResponse update_vault_market_supply_deposit(id, update_vault_market_supply_deposit_request)
 
 Change a deposit's toggles: `autoListBps` (list at that share of the mark once stored; null = do not) and `lendWhenIdle`.
 
@@ -53935,6 +54767,7 @@ import crossly
 from crossly.api import vault_markets_api
 from crossly.model.vault.update_vault_market_supply_deposit_response import UpdateVaultMarketSupplyDepositResponse
 from crossly.model.common.error import Error
+from crossly.model.vault.update_vault_market_supply_deposit_request import UpdateVaultMarketSupplyDepositRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -53957,11 +54790,15 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = vault_markets_api.VaultMarketsApi(api_client)
     id = "id_example" # str | 
+    update_vault_market_supply_deposit_request = UpdateVaultMarketSupplyDepositRequest(
+        auto_list_bps=3.14,
+        lend_when_idle=True,
+    ) # UpdateVaultMarketSupplyDepositRequest | 
 
     # example passing only required values which don't have defaults set
     try:
         # Change a deposit's toggles: `autoListBps` (list at that share of the mark once stored; null = do not) and `lendWhenIdle`.
-        api_response = api_instance.update_vault_market_supply_deposit(id)
+        api_response = api_instance.update_vault_market_supply_deposit(id, update_vault_market_supply_deposit_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling VaultMarketsApi->update_vault_market_supply_deposit: %s\n" % e)
@@ -53973,6 +54810,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **update_vault_market_supply_deposit_request** | **UpdateVaultMarketSupplyDepositRequest**|  |
 
 ### Return type
 
@@ -53984,7 +54822,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 

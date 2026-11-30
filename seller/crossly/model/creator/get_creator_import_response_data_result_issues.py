@@ -58,13 +58,13 @@ class GetCreatorImportResponseDataResultIssues(ModelNormal):
         ('code',): {
             'FORMAT': "format",
             'ENUM': "enum",
+            'PLAN': "plan",
             'BUDGET': "budget",
             'REQUIRED': "required",
             'DUPLICATE': "duplicate",
             'TOO_LARGE': "too_large",
             'MISSING_FILE': "missing_file",
             'MODERATION': "moderation",
-            'PLAN': "plan",
         },
         ('severity',): {
             'WARNING': "warning",

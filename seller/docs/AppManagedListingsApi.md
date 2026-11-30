@@ -119,6 +119,7 @@ import time
 import crossly
 from crossly.api import app_managed_listings_api
 from crossly.model.listing.list_listing_commands_item import ListListingCommandsItem
+from crossly.model.listing.create_listing_command_complete_request import CreateListingCommandCompleteRequest
 from crossly.model.common.error import Error
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -142,11 +143,28 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = app_managed_listings_api.AppManagedListingsApi(api_client)
     id = "id_example" # str | 
+    create_listing_command_complete_request = CreateListingCommandCompleteRequest(
+        new_external_id="new_external_id_example",
+        platform_refund_id="platform_refund_id_example",
+        amount=3.14,
+        tracking_number="tracking_number_example",
+        carrier="carrier_example",
+        platform_message_id="platform_message_id_example",
+    ) # CreateListingCommandCompleteRequest |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # Report a command done on the marketplace. relist: newExternalId when a new id was issued; refund_order: platformRefundId + amount (required); submit_tracking: trackingNumber/carrier as the marketplace holds them; message_buyer: platformMessageId.
         api_response = api_instance.create_listing_command_complete(id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling AppManagedListingsApi->create_listing_command_complete: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Report a command done on the marketplace. relist: newExternalId when a new id was issued; refund_order: platformRefundId + amount (required); submit_tracking: trackingNumber/carrier as the marketplace holds them; message_buyer: platformMessageId.
+        api_response = api_instance.create_listing_command_complete(id, create_listing_command_complete_request=create_listing_command_complete_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling AppManagedListingsApi->create_listing_command_complete: %s\n" % e)
@@ -158,6 +176,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **create_listing_command_complete_request** | **CreateListingCommandCompleteRequest**|  | [optional]
 
 ### Return type
 
@@ -169,7 +188,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -188,7 +207,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_listing_command_fail**
-> ListListingCommandsItem create_listing_command_fail(id)
+> ListListingCommandsItem create_listing_command_fail(id, create_listing_command_fail_request)
 
 Report a command failed, with a reason the seller will see.
 
@@ -201,6 +220,7 @@ import time
 import crossly
 from crossly.api import app_managed_listings_api
 from crossly.model.listing.list_listing_commands_item import ListListingCommandsItem
+from crossly.model.listing.create_listing_command_fail_request import CreateListingCommandFailRequest
 from crossly.model.common.error import Error
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -224,11 +244,15 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = app_managed_listings_api.AppManagedListingsApi(api_client)
     id = "id_example" # str | 
+    create_listing_command_fail_request = CreateListingCommandFailRequest(
+        reason="reason_example",
+        permanent=True,
+    ) # CreateListingCommandFailRequest | 
 
     # example passing only required values which don't have defaults set
     try:
         # Report a command failed, with a reason the seller will see.
-        api_response = api_instance.create_listing_command_fail(id)
+        api_response = api_instance.create_listing_command_fail(id, create_listing_command_fail_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling AppManagedListingsApi->create_listing_command_fail: %s\n" % e)
@@ -240,6 +264,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **create_listing_command_fail_request** | **CreateListingCommandFailRequest**|  |
 
 ### Return type
 
@@ -251,7 +276,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -270,7 +295,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_listing_event**
-> CreateListingEventResponse create_listing_event(id)
+> CreateListingEventResponse create_listing_event(id, create_listing_event_request)
 
 Report a marketplace event (item.updated / ended / sold / relisted) for a listing your app manages.
 
@@ -285,6 +310,7 @@ import time
 import crossly
 from crossly.api import app_managed_listings_api
 from crossly.model.common.error import Error
+from crossly.model.listing.create_listing_event_request import CreateListingEventRequest
 from crossly.model.listing.create_listing_event_response import CreateListingEventResponse
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -308,11 +334,49 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = app_managed_listings_api.AppManagedListingsApi(api_client)
     id = "id_example" # str | 
+    create_listing_event_request = CreateListingEventRequest(
+        type="type_example",
+        changes=CreateListingEventRequestOneOfChanges(
+            title="title_example",
+            price=3.14,
+            quantity=3.14,
+            url="url_example",
+            images=[
+                "images_example",
+            ],
+        ),
+        event_id="event_id_example",
+        sequence=3.14,
+        occurred_at="occurred_at_example",
+        reason="reason_example",
+        new_external_id="new_external_id_example",
+        price=3.14,
+        quantity=3.14,
+        order=CreateListingEventRequestOneOf3Order(
+            order_id="order_id_example",
+            sale_price=3.14,
+            line_id="line_id_example",
+            line_count=3.14,
+            quantity=3.14,
+            shipping_charged=3.14,
+            platform_fee=3.14,
+            currency="currency_example",
+            sold_at="sold_at_example",
+            buyer=CreateListingEventRequestOneOf3OrderBuyer(
+                username="username_example",
+                name="name_example",
+                email="email_example",
+                address={
+                    "key": None,
+                },
+            ),
+        ),
+    ) # CreateListingEventRequest | 
 
     # example passing only required values which don't have defaults set
     try:
         # Report a marketplace event (item.updated / ended / sold / relisted) for a listing your app manages.
-        api_response = api_instance.create_listing_event(id)
+        api_response = api_instance.create_listing_event(id, create_listing_event_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling AppManagedListingsApi->create_listing_event: %s\n" % e)
@@ -324,6 +388,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **create_listing_event_request** | **CreateListingEventRequest**|  |
 
 ### Return type
 
@@ -335,7 +400,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -354,7 +419,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_listing_event2**
-> CreateListingEvent2Response create_listing_event2()
+> CreateListingEvent2Response create_listing_event2(create_listing_event2_request)
 
 Report up to 100 marketplace events keyed by platform + externalId. One bad event never fails the rest.
 
@@ -366,6 +431,7 @@ Report up to 100 marketplace events keyed by platform + externalId. One bad even
 import time
 import crossly
 from crossly.api import app_managed_listings_api
+from crossly.model.listing.create_listing_event2_request import CreateListingEvent2Request
 from crossly.model.common.error import Error
 from crossly.model.listing.create_listing_event2_response import CreateListingEvent2Response
 from pprint import pprint
@@ -389,11 +455,16 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = app_managed_listings_api.AppManagedListingsApi(api_client)
+    create_listing_event2_request = CreateListingEvent2Request(
+        events=[
+            None,
+        ],
+    ) # CreateListingEvent2Request | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Report up to 100 marketplace events keyed by platform + externalId. One bad event never fails the rest.
-        api_response = api_instance.create_listing_event2()
+        api_response = api_instance.create_listing_event2(create_listing_event2_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling AppManagedListingsApi->create_listing_event2: %s\n" % e)
@@ -401,7 +472,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_listing_event2_request** | **CreateListingEvent2Request**|  |
 
 ### Return type
 
@@ -413,7 +487,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -432,7 +506,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_listing_link**
-> CreateListingLinkResponse create_listing_link()
+> CreateListingLinkResponse create_listing_link(create_listing_link_request)
 
 Link a live marketplace listing your app already manages into Crossly (no re-listing). Idempotent.
 
@@ -447,6 +521,7 @@ import time
 import crossly
 from crossly.api import app_managed_listings_api
 from crossly.model.common.error import Error
+from crossly.model.listing.create_listing_link_request import CreateListingLinkRequest
 from crossly.model.listing.create_listing_link_response import CreateListingLinkResponse
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -469,11 +544,36 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = app_managed_listings_api.AppManagedListingsApi(api_client)
+    create_listing_link_request = CreateListingLinkRequest(
+        platform="platform_example",
+        external_id="external_id_example",
+        crossly_listing_id="crossly_listing_id_example",
+        snapshot=CreateListingLinkRequestSnapshot(
+            title="title_example",
+            price=3.14,
+            quantity=3.14,
+            status="active",
+            currency="currency_example",
+            url="url_example",
+            images=[
+                "images_example",
+            ],
+            description="description_example",
+            sku="sku_example",
+            identifiers={
+                "key": None,
+            },
+            condition="condition_example",
+            brand="brand_example",
+            category_id="category_id_example",
+        ),
+        sequence=3.14,
+    ) # CreateListingLinkRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Link a live marketplace listing your app already manages into Crossly (no re-listing). Idempotent.
-        api_response = api_instance.create_listing_link()
+        api_response = api_instance.create_listing_link(create_listing_link_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling AppManagedListingsApi->create_listing_link: %s\n" % e)
@@ -481,7 +581,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_listing_link_request** | **CreateListingLinkRequest**|  |
 
 ### Return type
 
@@ -493,7 +596,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -512,7 +615,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_listing_link_bulk**
-> CreateListingLinkBulkResponse create_listing_link_bulk()
+> CreateListingLinkBulkResponse create_listing_link_bulk(create_listing_link_bulk_request)
 
 Link up to 100 live marketplace listings. Each item succeeds or fails on its own; re-sending is safe.
 
@@ -524,6 +627,7 @@ Link up to 100 live marketplace listings. Each item succeeds or fails on its own
 import time
 import crossly
 from crossly.api import app_managed_listings_api
+from crossly.model.listing.create_listing_link_bulk_request import CreateListingLinkBulkRequest
 from crossly.model.common.error import Error
 from crossly.model.listing.create_listing_link_bulk_response import CreateListingLinkBulkResponse
 from pprint import pprint
@@ -547,11 +651,40 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = app_managed_listings_api.AppManagedListingsApi(api_client)
+    create_listing_link_bulk_request = CreateListingLinkBulkRequest(
+        items=[
+            CreateListingLinkRequest(
+                platform="platform_example",
+                external_id="external_id_example",
+                crossly_listing_id="crossly_listing_id_example",
+                snapshot=CreateListingLinkRequestSnapshot(
+                    title="title_example",
+                    price=3.14,
+                    quantity=3.14,
+                    status="active",
+                    currency="currency_example",
+                    url="url_example",
+                    images=[
+                        "images_example",
+                    ],
+                    description="description_example",
+                    sku="sku_example",
+                    identifiers={
+                        "key": None,
+                    },
+                    condition="condition_example",
+                    brand="brand_example",
+                    category_id="category_id_example",
+                ),
+                sequence=3.14,
+            ),
+        ],
+    ) # CreateListingLinkBulkRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Link up to 100 live marketplace listings. Each item succeeds or fails on its own; re-sending is safe.
-        api_response = api_instance.create_listing_link_bulk()
+        api_response = api_instance.create_listing_link_bulk(create_listing_link_bulk_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling AppManagedListingsApi->create_listing_link_bulk: %s\n" % e)
@@ -559,7 +692,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_listing_link_bulk_request** | **CreateListingLinkBulkRequest**|  |
 
 ### Return type
 
@@ -571,7 +707,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -605,6 +741,7 @@ import time
 import crossly
 from crossly.api import app_managed_listings_api
 from crossly.model.listing.create_listing_platform_reclone_response import CreateListingPlatformRecloneResponse
+from crossly.model.listing.create_listing_platform_reclone_request import CreateListingPlatformRecloneRequest
 from crossly.model.common.error import Error
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -629,11 +766,25 @@ with crossly.ApiClient(configuration) as api_client:
     api_instance = app_managed_listings_api.AppManagedListingsApi(api_client)
     id = "id_example" # str | 
     platform = "platform_example" # str | 
+    create_listing_platform_reclone_request = CreateListingPlatformRecloneRequest(
+        consent=True,
+        accept_pending_offers=True,
+        return_to="return_to_example",
+    ) # CreateListingPlatformRecloneRequest |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # End this marketplace item and relist it under Crossly. Requires consent: true.
         api_response = api_instance.create_listing_platform_reclone(id, platform)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling AppManagedListingsApi->create_listing_platform_reclone: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # End this marketplace item and relist it under Crossly. Requires consent: true.
+        api_response = api_instance.create_listing_platform_reclone(id, platform, create_listing_platform_reclone_request=create_listing_platform_reclone_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling AppManagedListingsApi->create_listing_platform_reclone: %s\n" % e)
@@ -646,6 +797,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
  **platform** | **str**|  |
+ **create_listing_platform_reclone_request** | **CreateListingPlatformRecloneRequest**|  | [optional]
 
 ### Return type
 
@@ -657,7 +809,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -858,6 +1010,7 @@ Verifies the item is on your connected account first. mode 'direct' (default) ke
 import time
 import crossly
 from crossly.api import app_managed_listings_api
+from crossly.model.order.create_order_take_over_request import CreateOrderTakeOverRequest
 from crossly.model.common.error import Error
 from crossly.model.listing.create_listing_platform_take_over_response import CreateListingPlatformTakeOverResponse
 from pprint import pprint
@@ -883,11 +1036,25 @@ with crossly.ApiClient(configuration) as api_client:
     api_instance = app_managed_listings_api.AppManagedListingsApi(api_client)
     id = "id_example" # str | 
     platform = "platform_example" # str | 
+    create_order_take_over_request = CreateOrderTakeOverRequest(
+        mode="full",
+        confirm=True,
+        return_to="return_to_example",
+    ) # CreateOrderTakeOverRequest |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # Take over an app-managed item: Crossly acts on the marketplace itself (needs your own connection).
         api_response = api_instance.create_listing_platform_take_over(id, platform)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling AppManagedListingsApi->create_listing_platform_take_over: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Take over an app-managed item: Crossly acts on the marketplace itself (needs your own connection).
+        api_response = api_instance.create_listing_platform_take_over(id, platform, create_order_take_over_request=create_order_take_over_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling AppManagedListingsApi->create_listing_platform_take_over: %s\n" % e)
@@ -900,6 +1067,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
  **platform** | **str**|  |
+ **create_order_take_over_request** | **CreateOrderTakeOverRequest**|  | [optional]
 
 ### Return type
 
@@ -911,7 +1079,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -1012,7 +1180,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_order_event**
-> CreateOrderEventResponse create_order_event()
+> CreateOrderEventResponse create_order_event(create_order_event_request)
 
 Report up to 100 order events (shipped, cancelled, refunded, delivered) keyed by platform + platformOrderId. Each completes the matching open order command. One bad event never fails the rest.
 
@@ -1026,6 +1194,7 @@ import crossly
 from crossly.api import app_managed_listings_api
 from crossly.model.order.create_order_event_response import CreateOrderEventResponse
 from crossly.model.common.error import Error
+from crossly.model.order.create_order_event_request import CreateOrderEventRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -1047,11 +1216,29 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = app_managed_listings_api.AppManagedListingsApi(api_client)
+    create_order_event_request = CreateOrderEventRequest(
+        events=[
+            CreateOrderEventRequestEvents(
+                type="order.shipped",
+                event_id="event_id_example",
+                platform="platform_example",
+                platform_order_id="platform_order_id_example",
+                occurred_at="occurred_at_example",
+                tracking=CreateOrderEventRequestEventsTracking(
+                    number="number_example",
+                    carrier="carrier_example",
+                ),
+                platform_refund_id="platform_refund_id_example",
+                amount=3.14,
+                reason="reason_example",
+            ),
+        ],
+    ) # CreateOrderEventRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Report up to 100 order events (shipped, cancelled, refunded, delivered) keyed by platform + platformOrderId. Each completes the matching open order command. One bad event never fails the rest.
-        api_response = api_instance.create_order_event()
+        api_response = api_instance.create_order_event(create_order_event_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling AppManagedListingsApi->create_order_event: %s\n" % e)
@@ -1059,7 +1246,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_order_event_request** | **CreateOrderEventRequest**|  |
 
 ### Return type
 
@@ -1071,7 +1261,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -1102,6 +1292,7 @@ Take over the app-managed item behind an order; its actions then go through your
 import time
 import crossly
 from crossly.api import app_managed_listings_api
+from crossly.model.order.create_order_take_over_request import CreateOrderTakeOverRequest
 from crossly.model.common.error import Error
 from crossly.model.order.create_order_take_over_response import CreateOrderTakeOverResponse
 from pprint import pprint
@@ -1126,11 +1317,25 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = app_managed_listings_api.AppManagedListingsApi(api_client)
     id = "id_example" # str | 
+    create_order_take_over_request = CreateOrderTakeOverRequest(
+        mode="full",
+        confirm=True,
+        return_to="return_to_example",
+    ) # CreateOrderTakeOverRequest |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # Take over the app-managed item behind an order; its actions then go through your own connection.
         api_response = api_instance.create_order_take_over(id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling AppManagedListingsApi->create_order_take_over: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Take over the app-managed item behind an order; its actions then go through your own connection.
+        api_response = api_instance.create_order_take_over(id, create_order_take_over_request=create_order_take_over_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling AppManagedListingsApi->create_order_take_over: %s\n" % e)
@@ -1142,6 +1347,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **create_order_take_over_request** | **CreateOrderTakeOverRequest**|  | [optional]
 
 ### Return type
 
@@ -1153,7 +1359,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 

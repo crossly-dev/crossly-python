@@ -56,8 +56,8 @@ class ListWorldGameMineItemFlags(ModelNormal):
 
     allowed_values = {
         ('moderation',): {
-            'UNLISTED': "unlisted",
             'OK': "ok",
+            'UNLISTED': "unlisted",
             'TAKEN_DOWN': "taken_down",
         },
     }

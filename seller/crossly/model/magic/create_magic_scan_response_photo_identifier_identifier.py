@@ -56,11 +56,11 @@ class CreateMagicScanResponsePhotoIdentifierIdentifier(ModelNormal):
 
     allowed_values = {
         ('namespace',): {
+            'DISCOGS': "discogs",
+            'TCGPLAYER': "tcgplayer",
             'GTIN': "gtin",
             'STYLE_CODE': "style_code",
             'LEGO_SET': "lego_set",
-            'TCGPLAYER': "tcgplayer",
-            'DISCOGS': "discogs",
             'ASIN': "asin",
         },
     }

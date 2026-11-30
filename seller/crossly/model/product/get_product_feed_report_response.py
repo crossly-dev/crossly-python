@@ -30,12 +30,16 @@ from crossly.exceptions import ApiAttributeError
 
 
 def lazy_import():
-    from crossly.model.product.get_product_feed_report_response_items import GetProductFeedReportResponseItems
+    from crossly.model.product.get_product_feed_issue_response_items import GetProductFeedIssueResponseItems
+    from crossly.model.product.get_product_feed_report_response_currency import GetProductFeedReportResponseCurrency
     from crossly.model.product.get_product_feed_report_response_sample import GetProductFeedReportResponseSample
     from crossly.model.product.get_product_feed_report_response_stats import GetProductFeedReportResponseStats
-    globals()['GetProductFeedReportResponseItems'] = GetProductFeedReportResponseItems
+    from crossly.model.product.get_product_feed_report_response_store import GetProductFeedReportResponseStore
+    globals()['GetProductFeedIssueResponseItems'] = GetProductFeedIssueResponseItems
+    globals()['GetProductFeedReportResponseCurrency'] = GetProductFeedReportResponseCurrency
     globals()['GetProductFeedReportResponseSample'] = GetProductFeedReportResponseSample
     globals()['GetProductFeedReportResponseStats'] = GetProductFeedReportResponseStats
+    globals()['GetProductFeedReportResponseStore'] = GetProductFeedReportResponseStore
 
 
 class GetProductFeedReportResponse(ModelNormal):
@@ -87,8 +91,10 @@ class GetProductFeedReportResponse(ModelNormal):
             'stats': (GetProductFeedReportResponseStats,),  # noqa: E501
             'scanned': (float,),  # noqa: E501
             'truncated': (bool,),  # noqa: E501
-            'items': ([GetProductFeedReportResponseItems],),  # noqa: E501
+            'items': ([GetProductFeedIssueResponseItems],),  # noqa: E501
             'sample': ([GetProductFeedReportResponseSample],),  # noqa: E501
+            'store': (GetProductFeedReportResponseStore,),  # noqa: E501
+            'currency': (GetProductFeedReportResponseCurrency,),  # noqa: E501
         }
 
     @cached_property
@@ -102,6 +108,8 @@ class GetProductFeedReportResponse(ModelNormal):
         'truncated': 'truncated',  # noqa: E501
         'items': 'items',  # noqa: E501
         'sample': 'sample',  # noqa: E501
+        'store': 'store',  # noqa: E501
+        'currency': 'currency',  # noqa: E501
     }
 
     read_only_vars = {
@@ -111,15 +119,17 @@ class GetProductFeedReportResponse(ModelNormal):
 
     @classmethod
     @convert_js_args_to_python_args
-    def _from_openapi_data(cls, stats, scanned, truncated, items, sample, *args, **kwargs):  # noqa: E501
+    def _from_openapi_data(cls, stats, scanned, truncated, items, sample, store, currency, *args, **kwargs):  # noqa: E501
         """GetProductFeedReportResponse - a model defined in OpenAPI
 
         Args:
             stats (GetProductFeedReportResponseStats):
             scanned (float): Rows scanned; equals stats.items + stats.itemsWithErrors.
             truncated (bool): True when the catalogue is bigger than the scan cap and the counts cover only the first part.
-            items ([GetProductFeedReportResponseItems]): Items with at least one issue (errors first), capped.
+            items ([GetProductFeedIssueResponseItems]): Items with at least one issue (errors first), capped.
             sample ([GetProductFeedReportResponseSample]): The first few items exactly as the channel will receive them.
+            store (GetProductFeedReportResponseStore):
+            currency (GetProductFeedReportResponseCurrency):
 
         Keyword Args:
             _check_type (bool): if True, values for parameters in openapi_types
@@ -184,6 +194,8 @@ class GetProductFeedReportResponse(ModelNormal):
         self.truncated = truncated
         self.items = items
         self.sample = sample
+        self.store = store
+        self.currency = currency
         for var_name, var_value in kwargs.items():
             if var_name not in self.attribute_map and \
                         self._configuration is not None and \
@@ -204,15 +216,17 @@ class GetProductFeedReportResponse(ModelNormal):
     ])
 
     @convert_js_args_to_python_args
-    def __init__(self, stats, scanned, truncated, items, sample, *args, **kwargs):  # noqa: E501
+    def __init__(self, stats, scanned, truncated, items, sample, store, currency, *args, **kwargs):  # noqa: E501
         """GetProductFeedReportResponse - a model defined in OpenAPI
 
         Args:
             stats (GetProductFeedReportResponseStats):
             scanned (float): Rows scanned; equals stats.items + stats.itemsWithErrors.
             truncated (bool): True when the catalogue is bigger than the scan cap and the counts cover only the first part.
-            items ([GetProductFeedReportResponseItems]): Items with at least one issue (errors first), capped.
+            items ([GetProductFeedIssueResponseItems]): Items with at least one issue (errors first), capped.
             sample ([GetProductFeedReportResponseSample]): The first few items exactly as the channel will receive them.
+            store (GetProductFeedReportResponseStore):
+            currency (GetProductFeedReportResponseCurrency):
 
         Keyword Args:
             _check_type (bool): if True, values for parameters in openapi_types
@@ -275,6 +289,8 @@ class GetProductFeedReportResponse(ModelNormal):
         self.truncated = truncated
         self.items = items
         self.sample = sample
+        self.store = store
+        self.currency = currency
         for var_name, var_value in kwargs.items():
             if var_name not in self.attribute_map and \
                         self._configuration is not None and \

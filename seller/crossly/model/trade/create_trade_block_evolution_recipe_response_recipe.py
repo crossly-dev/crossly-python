@@ -85,8 +85,8 @@ class CreateTradeBlockEvolutionRecipeResponseRecipe(ModelNormal):
             'creator_subject_id': (str,),  # noqa: E501
             'output_cosmetic_id': (str,),  # noqa: E501
             'input_a_variant_id': (str,),  # noqa: E501
-            'reviewed_at': (datetime, none_type,),  # noqa: E501
             'note': (str, none_type,),  # noqa: E501
+            'reviewed_at': (datetime, none_type,),  # noqa: E501
             'input_a_condition': (str, none_type,),  # noqa: E501
             'input_a_grade_key': (str, none_type,),  # noqa: E501
             'input_b_variant_id': (str, none_type,),  # noqa: E501
@@ -111,8 +111,8 @@ class CreateTradeBlockEvolutionRecipeResponseRecipe(ModelNormal):
         'creator_subject_id': 'creatorSubjectId',  # noqa: E501
         'output_cosmetic_id': 'outputCosmeticId',  # noqa: E501
         'input_a_variant_id': 'inputAVariantId',  # noqa: E501
-        'reviewed_at': 'reviewedAt',  # noqa: E501
         'note': 'note',  # noqa: E501
+        'reviewed_at': 'reviewedAt',  # noqa: E501
         'input_a_condition': 'inputACondition',  # noqa: E501
         'input_a_grade_key': 'inputAGradeKey',  # noqa: E501
         'input_b_variant_id': 'inputBVariantId',  # noqa: E501
@@ -174,8 +174,8 @@ class CreateTradeBlockEvolutionRecipeResponseRecipe(ModelNormal):
                                 Animal class but this time we won't travel
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
-            reviewed_at (datetime, none_type): [optional]  # noqa: E501
             note (str, none_type): [optional]  # noqa: E501
+            reviewed_at (datetime, none_type): [optional]  # noqa: E501
             input_a_condition (str, none_type): [optional]  # noqa: E501
             input_a_grade_key (str, none_type): [optional]  # noqa: E501
             input_b_variant_id (str, none_type): [optional]  # noqa: E501
@@ -285,8 +285,8 @@ class CreateTradeBlockEvolutionRecipeResponseRecipe(ModelNormal):
                                 Animal class but this time we won't travel
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
-            reviewed_at (datetime, none_type): [optional]  # noqa: E501
             note (str, none_type): [optional]  # noqa: E501
+            reviewed_at (datetime, none_type): [optional]  # noqa: E501
             input_a_condition (str, none_type): [optional]  # noqa: E501
             input_a_grade_key (str, none_type): [optional]  # noqa: E501
             input_b_variant_id (str, none_type): [optional]  # noqa: E501

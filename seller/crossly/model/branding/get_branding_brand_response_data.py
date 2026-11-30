@@ -30,8 +30,8 @@ from crossly.exceptions import ApiAttributeError
 
 
 def lazy_import():
-    from crossly.model.app.list_apps_item_docs_links import ListAppsItemDocsLinks
-    globals()['ListAppsItemDocsLinks'] = ListAppsItemDocsLinks
+    from crossly.model.common.label_url import LabelUrl
+    globals()['LabelUrl'] = LabelUrl
 
 
 class GetBrandingBrandResponseData(ModelNormal):
@@ -81,7 +81,7 @@ class GetBrandingBrandResponseData(ModelNormal):
         lazy_import()
         return {
             'brand_name': (str,),  # noqa: E501
-            'links': ([ListAppsItemDocsLinks],),  # noqa: E501
+            'links': ([LabelUrl],),  # noqa: E501
             'brand_slug': (str, none_type,),  # noqa: E501
             'logo_url': (str, none_type,),  # noqa: E501
             'banner_url': (str, none_type,),  # noqa: E501
@@ -116,7 +116,7 @@ class GetBrandingBrandResponseData(ModelNormal):
 
         Args:
             brand_name (str):
-            links ([ListAppsItemDocsLinks]):
+            links ([LabelUrl]):
 
         Keyword Args:
             _check_type (bool): if True, values for parameters in openapi_types
@@ -208,7 +208,7 @@ class GetBrandingBrandResponseData(ModelNormal):
 
         Args:
             brand_name (str):
-            links ([ListAppsItemDocsLinks]):
+            links ([LabelUrl]):
 
         Keyword Args:
             _check_type (bool): if True, values for parameters in openapi_types

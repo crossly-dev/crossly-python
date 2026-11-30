@@ -56,8 +56,8 @@ class ListVaultMarketGradingOrdersItem(ModelNormal):
 
     allowed_values = {
         ('status',): {
-            'GRADING': "grading",
             'DRAFT': "draft",
+            'GRADING': "grading",
             'CANCELLED': "cancelled",
             'PAID': "paid",
             'RECEIVED': "received",

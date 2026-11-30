@@ -81,11 +81,19 @@ class ListConnectedAppsItem(ModelNormal):
             'app_id': (str,),  # noqa: E501
             'app_name': (str,),  # noqa: E501
             'developer_email': (str,),  # noqa: E501
+            'listed': (bool,),  # noqa: E501
+            'verified': (bool,),  # noqa: E501
             'last_used_at': (datetime, none_type,),  # noqa: E501
             'app_description': (str, none_type,),  # noqa: E501
             'homepage_url': (str, none_type,),  # noqa: E501
             'developer_name': (str, none_type,),  # noqa: E501
             'rev_share_bps': (float, none_type,),  # noqa: E501
+            'publisher_name': (str, none_type,),  # noqa: E501
+            'tagline': (str, none_type,),  # noqa: E501
+            'slug': (str, none_type,),  # noqa: E501
+            'support_url': (str, none_type,),  # noqa: E501
+            'privacy_url': (str, none_type,),  # noqa: E501
+            'terms_url': (str, none_type,),  # noqa: E501
         }
 
     @cached_property
@@ -100,11 +108,19 @@ class ListConnectedAppsItem(ModelNormal):
         'app_id': 'appId',  # noqa: E501
         'app_name': 'appName',  # noqa: E501
         'developer_email': 'developerEmail',  # noqa: E501
+        'listed': 'listed',  # noqa: E501
+        'verified': 'verified',  # noqa: E501
         'last_used_at': 'lastUsedAt',  # noqa: E501
         'app_description': 'appDescription',  # noqa: E501
         'homepage_url': 'homepageUrl',  # noqa: E501
         'developer_name': 'developerName',  # noqa: E501
         'rev_share_bps': 'revShareBps',  # noqa: E501
+        'publisher_name': 'publisherName',  # noqa: E501
+        'tagline': 'tagline',  # noqa: E501
+        'slug': 'slug',  # noqa: E501
+        'support_url': 'supportUrl',  # noqa: E501
+        'privacy_url': 'privacyUrl',  # noqa: E501
+        'terms_url': 'termsUrl',  # noqa: E501
     }
 
     read_only_vars = {
@@ -114,7 +130,7 @@ class ListConnectedAppsItem(ModelNormal):
 
     @classmethod
     @convert_js_args_to_python_args
-    def _from_openapi_data(cls, grant_id, scopes, connected_at, app_id, app_name, developer_email, *args, **kwargs):  # noqa: E501
+    def _from_openapi_data(cls, grant_id, scopes, connected_at, app_id, app_name, developer_email, listed, verified, *args, **kwargs):  # noqa: E501
         """ListConnectedAppsItem - a model defined in OpenAPI
 
         Args:
@@ -124,6 +140,8 @@ class ListConnectedAppsItem(ModelNormal):
             app_id (str):
             app_name (str):
             developer_email (str):
+            listed (bool):
+            verified (bool):
 
         Keyword Args:
             _check_type (bool): if True, values for parameters in openapi_types
@@ -161,6 +179,12 @@ class ListConnectedAppsItem(ModelNormal):
             homepage_url (str, none_type): [optional]  # noqa: E501
             developer_name (str, none_type): [optional]  # noqa: E501
             rev_share_bps (float, none_type): The share of take-home THIS install agreed to (frozen at consent), not the app's current terms. Null = free.. [optional]  # noqa: E501
+            publisher_name (str, none_type): Who publishes it (spec DV2 \"by publisher\"): the store that owns the app (drizzle/1320), else its developer's display name for an app still waiting for a store.. [optional]  # noqa: E501
+            tagline (str, none_type): \"About this app\" (spec DV2): the directory profile when it is listed, else these facts in a dialog.. [optional]  # noqa: E501
+            slug (str, none_type): [optional]  # noqa: E501
+            support_url (str, none_type): [optional]  # noqa: E501
+            privacy_url (str, none_type): [optional]  # noqa: E501
+            terms_url (str, none_type): [optional]  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)
@@ -194,6 +218,8 @@ class ListConnectedAppsItem(ModelNormal):
         self.app_id = app_id
         self.app_name = app_name
         self.developer_email = developer_email
+        self.listed = listed
+        self.verified = verified
         for var_name, var_value in kwargs.items():
             if var_name not in self.attribute_map and \
                         self._configuration is not None and \
@@ -214,7 +240,7 @@ class ListConnectedAppsItem(ModelNormal):
     ])
 
     @convert_js_args_to_python_args
-    def __init__(self, grant_id, scopes, connected_at, app_id, app_name, developer_email, *args, **kwargs):  # noqa: E501
+    def __init__(self, grant_id, scopes, connected_at, app_id, app_name, developer_email, listed, verified, *args, **kwargs):  # noqa: E501
         """ListConnectedAppsItem - a model defined in OpenAPI
 
         Args:
@@ -224,6 +250,8 @@ class ListConnectedAppsItem(ModelNormal):
             app_id (str):
             app_name (str):
             developer_email (str):
+            listed (bool):
+            verified (bool):
 
         Keyword Args:
             _check_type (bool): if True, values for parameters in openapi_types
@@ -261,6 +289,12 @@ class ListConnectedAppsItem(ModelNormal):
             homepage_url (str, none_type): [optional]  # noqa: E501
             developer_name (str, none_type): [optional]  # noqa: E501
             rev_share_bps (float, none_type): The share of take-home THIS install agreed to (frozen at consent), not the app's current terms. Null = free.. [optional]  # noqa: E501
+            publisher_name (str, none_type): Who publishes it (spec DV2 \"by publisher\"): the store that owns the app (drizzle/1320), else its developer's display name for an app still waiting for a store.. [optional]  # noqa: E501
+            tagline (str, none_type): \"About this app\" (spec DV2): the directory profile when it is listed, else these facts in a dialog.. [optional]  # noqa: E501
+            slug (str, none_type): [optional]  # noqa: E501
+            support_url (str, none_type): [optional]  # noqa: E501
+            privacy_url (str, none_type): [optional]  # noqa: E501
+            terms_url (str, none_type): [optional]  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)
@@ -292,6 +326,8 @@ class ListConnectedAppsItem(ModelNormal):
         self.app_id = app_id
         self.app_name = app_name
         self.developer_email = developer_email
+        self.listed = listed
+        self.verified = verified
         for var_name, var_value in kwargs.items():
             if var_name not in self.attribute_map and \
                         self._configuration is not None and \

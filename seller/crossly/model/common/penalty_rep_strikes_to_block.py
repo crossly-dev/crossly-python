@@ -100,8 +100,8 @@ class PenaltyRepStrikesToBlock(ModelNormal):
         """PenaltyRepStrikesToBlock - a model defined in OpenAPI
 
         Args:
-            penalty_rep (float): Tenths of a star taken off the worker's reputation for a no-show.
-            strikes_to_block (float): After this many no-shows for this employer, the worker is put on the posting's blacklist. 0 = never.
+            penalty_rep (float):
+            strikes_to_block (float):
 
         Keyword Args:
             _check_type (bool): if True, values for parameters in openapi_types
@@ -187,8 +187,8 @@ class PenaltyRepStrikesToBlock(ModelNormal):
         """PenaltyRepStrikesToBlock - a model defined in OpenAPI
 
         Args:
-            penalty_rep (float): Tenths of a star taken off the worker's reputation for a no-show.
-            strikes_to_block (float): After this many no-shows for this employer, the worker is put on the posting's blacklist. 0 = never.
+            penalty_rep (float):
+            strikes_to_block (float):
 
         Keyword Args:
             _check_type (bool): if True, values for parameters in openapi_types

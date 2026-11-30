@@ -81,10 +81,10 @@ class CreateActionLogSearchTranslateResponse(ModelNormal):
                 and the value is attribute type.
         """
         return {
-            'q': (bool, date, datetime, dict, float, int, list, str, none_type,),  # noqa: E501
+            'q': (str, none_type,),  # noqa: E501
             'explanation': (str,),  # noqa: E501
             'assumptions': ([str],),  # noqa: E501
-            'error': (bool, date, datetime, dict, float, int, list, str, none_type,),  # noqa: E501
+            'error': (str, none_type,),  # noqa: E501
         }
 
     @cached_property
@@ -110,10 +110,10 @@ class CreateActionLogSearchTranslateResponse(ModelNormal):
         """CreateActionLogSearchTranslateResponse - a model defined in OpenAPI
 
         Args:
-            q (bool, date, datetime, dict, float, int, list, str, none_type): The search for the list filter `q`; null when none parsed.
+            q (str, none_type): The search for the list filter `q`; null when none parsed.
             explanation (str): What the search does, in one or two sentences.
             assumptions ([str]): Every guess that was made.
-            error (bool, date, datetime, dict, float, int, list, str, none_type): Why there is no `q`, when there is none.
+            error (str, none_type): Why there is no `q`, when there is none.
 
         Keyword Args:
             _check_type (bool): if True, values for parameters in openapi_types
@@ -201,10 +201,10 @@ class CreateActionLogSearchTranslateResponse(ModelNormal):
         """CreateActionLogSearchTranslateResponse - a model defined in OpenAPI
 
         Args:
-            q (bool, date, datetime, dict, float, int, list, str, none_type): The search for the list filter `q`; null when none parsed.
+            q (str, none_type): The search for the list filter `q`; null when none parsed.
             explanation (str): What the search does, in one or two sentences.
             assumptions ([str]): Every guess that was made.
-            error (bool, date, datetime, dict, float, int, list, str, none_type): Why there is no `q`, when there is none.
+            error (str, none_type): Why there is no `q`, when there is none.
 
         Keyword Args:
             _check_type (bool): if True, values for parameters in openapi_types

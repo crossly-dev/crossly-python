@@ -62,16 +62,16 @@ class CreateWeb3OrderResponseOrder(ModelNormal):
 
     allowed_values = {
         ('status',): {
+            'EXPIRED': "expired",
             'CANCELLED': "cancelled",
             'OPEN': "open",
-            'EXPIRED': "expired",
             'FILLED': "filled",
             'INVALID': "invalid",
         },
         ('kind',): {
+            'LISTING': "listing",
             'BUNDLE': "bundle",
             'OFFER': "offer",
-            'LISTING': "listing",
             'PRIVATE_LISTING': "private_listing",
             'COLLECTION_OFFER': "collection_offer",
             'TRAIT_OFFER': "trait_offer",
@@ -101,9 +101,9 @@ class CreateWeb3OrderResponseOrder(ModelNormal):
             'created_at': (datetime,),  # noqa: E501
             'updated_at': (datetime,),  # noqa: E501
             'status': (str,),  # noqa: E501
-            'quantity': (float,),  # noqa: E501
             'currency': (str,),  # noqa: E501
             'kind': (str,),  # noqa: E501
+            'quantity': (float,),  # noqa: E501
             'marketplace': (str,),  # noqa: E501
             'chain': (str,),  # noqa: E501
             'contract': (str,),  # noqa: E501
@@ -114,10 +114,10 @@ class CreateWeb3OrderResponseOrder(ModelNormal):
             'end_time': (datetime,),  # noqa: E501
             'signature': (str,),  # noqa: E501
             'user_id': (str, none_type,),  # noqa: E501
+            'storefront_id': (str, none_type,),  # noqa: E501
             'inventory_item_id': (str, none_type,),  # noqa: E501
             'bundle': ([CreateWeb3OrderResponseOrderBundle], none_type,),  # noqa: E501
             'last_checked_at': (datetime, none_type,),  # noqa: E501
-            'storefront_id': (str, none_type,),  # noqa: E501
             'token_id': (str, none_type,),  # noqa: E501
             'external_url': (str, none_type,),  # noqa: E501
             'wallet_id': (str, none_type,),  # noqa: E501
@@ -143,9 +143,9 @@ class CreateWeb3OrderResponseOrder(ModelNormal):
         'created_at': 'createdAt',  # noqa: E501
         'updated_at': 'updatedAt',  # noqa: E501
         'status': 'status',  # noqa: E501
-        'quantity': 'quantity',  # noqa: E501
         'currency': 'currency',  # noqa: E501
         'kind': 'kind',  # noqa: E501
+        'quantity': 'quantity',  # noqa: E501
         'marketplace': 'marketplace',  # noqa: E501
         'chain': 'chain',  # noqa: E501
         'contract': 'contract',  # noqa: E501
@@ -156,10 +156,10 @@ class CreateWeb3OrderResponseOrder(ModelNormal):
         'end_time': 'endTime',  # noqa: E501
         'signature': 'signature',  # noqa: E501
         'user_id': 'userId',  # noqa: E501
+        'storefront_id': 'storefrontId',  # noqa: E501
         'inventory_item_id': 'inventoryItemId',  # noqa: E501
         'bundle': 'bundle',  # noqa: E501
         'last_checked_at': 'lastCheckedAt',  # noqa: E501
-        'storefront_id': 'storefrontId',  # noqa: E501
         'token_id': 'tokenId',  # noqa: E501
         'external_url': 'externalUrl',  # noqa: E501
         'wallet_id': 'walletId',  # noqa: E501
@@ -182,7 +182,7 @@ class CreateWeb3OrderResponseOrder(ModelNormal):
 
     @classmethod
     @convert_js_args_to_python_args
-    def _from_openapi_data(cls, id, created_at, updated_at, status, quantity, currency, kind, marketplace, chain, contract, order_hash, maker, price_wei, start_time, end_time, signature, *args, **kwargs):  # noqa: E501
+    def _from_openapi_data(cls, id, created_at, updated_at, status, currency, kind, quantity, marketplace, chain, contract, order_hash, maker, price_wei, start_time, end_time, signature, *args, **kwargs):  # noqa: E501
         """CreateWeb3OrderResponseOrder - a model defined in OpenAPI
 
         Args:
@@ -190,9 +190,9 @@ class CreateWeb3OrderResponseOrder(ModelNormal):
             created_at (datetime):
             updated_at (datetime):
             status (str):
-            quantity (float):
             currency (str):
             kind (str):
+            quantity (float):
             marketplace (str):
             chain (str):
             contract (str):
@@ -235,10 +235,10 @@ class CreateWeb3OrderResponseOrder(ModelNormal):
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
             user_id (str, none_type): [optional]  # noqa: E501
+            storefront_id (str, none_type): [optional]  # noqa: E501
             inventory_item_id (str, none_type): [optional]  # noqa: E501
             bundle ([CreateWeb3OrderResponseOrderBundle], none_type): [optional]  # noqa: E501
             last_checked_at (datetime, none_type): [optional]  # noqa: E501
-            storefront_id (str, none_type): [optional]  # noqa: E501
             token_id (str, none_type): [optional]  # noqa: E501
             external_url (str, none_type): [optional]  # noqa: E501
             wallet_id (str, none_type): [optional]  # noqa: E501
@@ -283,9 +283,9 @@ class CreateWeb3OrderResponseOrder(ModelNormal):
         self.created_at = created_at
         self.updated_at = updated_at
         self.status = status
-        self.quantity = quantity
         self.currency = currency
         self.kind = kind
+        self.quantity = quantity
         self.marketplace = marketplace
         self.chain = chain
         self.contract = contract
@@ -315,7 +315,7 @@ class CreateWeb3OrderResponseOrder(ModelNormal):
     ])
 
     @convert_js_args_to_python_args
-    def __init__(self, id, created_at, updated_at, status, quantity, currency, kind, marketplace, chain, contract, order_hash, maker, price_wei, start_time, end_time, signature, *args, **kwargs):  # noqa: E501
+    def __init__(self, id, created_at, updated_at, status, currency, kind, quantity, marketplace, chain, contract, order_hash, maker, price_wei, start_time, end_time, signature, *args, **kwargs):  # noqa: E501
         """CreateWeb3OrderResponseOrder - a model defined in OpenAPI
 
         Args:
@@ -323,9 +323,9 @@ class CreateWeb3OrderResponseOrder(ModelNormal):
             created_at (datetime):
             updated_at (datetime):
             status (str):
-            quantity (float):
             currency (str):
             kind (str):
+            quantity (float):
             marketplace (str):
             chain (str):
             contract (str):
@@ -368,10 +368,10 @@ class CreateWeb3OrderResponseOrder(ModelNormal):
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
             user_id (str, none_type): [optional]  # noqa: E501
+            storefront_id (str, none_type): [optional]  # noqa: E501
             inventory_item_id (str, none_type): [optional]  # noqa: E501
             bundle ([CreateWeb3OrderResponseOrderBundle], none_type): [optional]  # noqa: E501
             last_checked_at (datetime, none_type): [optional]  # noqa: E501
-            storefront_id (str, none_type): [optional]  # noqa: E501
             token_id (str, none_type): [optional]  # noqa: E501
             external_url (str, none_type): [optional]  # noqa: E501
             wallet_id (str, none_type): [optional]  # noqa: E501
@@ -414,9 +414,9 @@ class CreateWeb3OrderResponseOrder(ModelNormal):
         self.created_at = created_at
         self.updated_at = updated_at
         self.status = status
-        self.quantity = quantity
         self.currency = currency
         self.kind = kind
+        self.quantity = quantity
         self.marketplace = marketplace
         self.chain = chain
         self.contract = contract

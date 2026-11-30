@@ -56,9 +56,9 @@ class ListWorldExperienceRewardTopupsItem(ModelNormal):
 
     allowed_values = {
         ('status',): {
+            'EXPIRED': "expired",
             'CANCELLED': "cancelled",
             'OPEN': "open",
-            'EXPIRED': "expired",
             'PAID': "paid",
             'REFUSED': "refused",
             'PAYING': "paying",

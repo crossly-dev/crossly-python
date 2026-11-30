@@ -80,6 +80,9 @@ from crossly.api.sandbox_api import SandboxApi
 from crossly.api.saved_views_api import SavedViewsApi
 from crossly.api.scan_api import ScanApi
 from crossly.api.search_api import SearchApi
+from crossly.api.seller_profiles_api import SellerProfilesApi
+from crossly.api.share_images_api import ShareImagesApi
+from crossly.api.sku_presets_api import SkuPresetsApi
 from crossly.api.source_sync_api import SourceSyncApi
 from crossly.api.sourcing_api import SourcingApi
 from crossly.api.stalls_api import StallsApi

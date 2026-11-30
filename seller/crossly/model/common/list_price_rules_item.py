@@ -88,6 +88,7 @@ class ListPriceRulesItem(ModelNormal):
             'enabled': (bool,),  # noqa: E501
             'rounding': (str,),  # noqa: E501
             'fx_buffer_percent': (float,),  # noqa: E501
+            'name': (str, none_type,),  # noqa: E501
             'account_slot': (float, none_type,),  # noqa: E501
             'category_prefix': (str, none_type,),  # noqa: E501
             'adjust_percent': (float, none_type,),  # noqa: E501
@@ -110,6 +111,7 @@ class ListPriceRulesItem(ModelNormal):
         'enabled': 'enabled',  # noqa: E501
         'rounding': 'rounding',  # noqa: E501
         'fx_buffer_percent': 'fxBufferPercent',  # noqa: E501
+        'name': 'name',  # noqa: E501
         'account_slot': 'accountSlot',  # noqa: E501
         'category_prefix': 'categoryPrefix',  # noqa: E501
         'adjust_percent': 'adjustPercent',  # noqa: E501
@@ -169,6 +171,7 @@ class ListPriceRulesItem(ModelNormal):
                                 Animal class but this time we won't travel
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
+            name (str, none_type): [optional]  # noqa: E501
             account_slot (float, none_type): [optional]  # noqa: E501
             category_prefix (str, none_type): [optional]  # noqa: E501
             adjust_percent (float, none_type): [optional]  # noqa: E501
@@ -273,6 +276,7 @@ class ListPriceRulesItem(ModelNormal):
                                 Animal class but this time we won't travel
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
+            name (str, none_type): [optional]  # noqa: E501
             account_slot (float, none_type): [optional]  # noqa: E501
             category_prefix (str, none_type): [optional]  # noqa: E501
             adjust_percent (float, none_type): [optional]  # noqa: E501

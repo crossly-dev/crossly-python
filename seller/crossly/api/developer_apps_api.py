@@ -23,6 +23,7 @@ from crossly.model_utils import (  # noqa: F401
 )
 from crossly.model.developer.create_developer_app_client_version_response import CreateDeveloperAppClientVersionResponse
 from crossly.model.developer.create_developer_app_conformance_run_abort_response import CreateDeveloperAppConformanceRunAbortResponse
+from crossly.model.developer.create_developer_app_response import CreateDeveloperAppResponse
 from crossly.model.common.developer_app_certification_response import DeveloperAppCertificationResponse
 from crossly.model.common.developer_app_verification_response import DeveloperAppVerificationResponse
 from crossly.model.common.error import Error
@@ -31,12 +32,18 @@ from crossly.model.developer.get_developer_app_client_version_response import Ge
 from crossly.model.developer.get_developer_app_conformance_run_response import GetDeveloperAppConformanceRunResponse
 from crossly.model.developer.get_developer_app_health_response import GetDeveloperAppHealthResponse
 from crossly.model.developer.get_developer_app_profile_response import GetDeveloperAppProfileResponse
+from crossly.model.developer.get_developer_app_response import GetDeveloperAppResponse
 from crossly.model.developer.get_developer_app_review_response import GetDeveloperAppReviewResponse
 from crossly.model.developer.get_developer_app_verification_response import GetDeveloperAppVerificationResponse
 from crossly.model.developer.list_developer_app_client_versions_response import ListDeveloperAppClientVersionsResponse
 from crossly.model.developer.list_developer_app_conformance_runs_response import ListDeveloperAppConformanceRunsResponse
+from crossly.model.developer.list_developer_apps_response import ListDeveloperAppsResponse
+from crossly.model.developer.update_developer_app_listing_request import UpdateDeveloperAppListingRequest
 from crossly.model.developer.update_developer_app_listing_response import UpdateDeveloperAppListingResponse
 from crossly.model.developer.update_developer_app_profile_response import UpdateDeveloperAppProfileResponse
+from crossly.model.developer.update_developer_app_response import UpdateDeveloperAppResponse
+from crossly.model.developer.update_developer_app_store_request import UpdateDeveloperAppStoreRequest
+from crossly.model.developer.update_developer_app_store_response import UpdateDeveloperAppStoreResponse
 
 
 class DeveloperAppsApi(object):
@@ -50,6 +57,50 @@ class DeveloperAppsApi(object):
         if api_client is None:
             api_client = ApiClient()
         self.api_client = api_client
+        self.create_developer_app_endpoint = _Endpoint(
+            settings={
+                'response_type': (CreateDeveloperAppResponse,),
+                'auth': [
+                    'PersonalAccessToken'
+                ],
+                'endpoint_path': '/v1/developer/apps',
+                'operation_id': 'create_developer_app',
+                'http_method': 'POST',
+                'servers': None,
+            },
+            params_map={
+                'all': [
+                ],
+                'required': [],
+                'nullable': [
+                ],
+                'enum': [
+                ],
+                'validation': [
+                ]
+            },
+            root_map={
+                'validations': {
+                },
+                'allowed_values': {
+                },
+                'openapi_types': {
+                },
+                'attribute_map': {
+                },
+                'location_map': {
+                },
+                'collection_format_map': {
+                }
+            },
+            headers_map={
+                'accept': [
+                    'application/json'
+                ],
+                'content_type': [],
+            },
+            api_client=api_client
+        )
         self.create_developer_app_certification_submit_endpoint = _Endpoint(
             settings={
                 'response_type': (DeveloperAppCertificationResponse,),
@@ -479,6 +530,57 @@ class DeveloperAppsApi(object):
                 'endpoint_path': '/v1/developer/apps/{appId}/verification/withdraw',
                 'operation_id': 'create_developer_app_verification_withdraw',
                 'http_method': 'POST',
+                'servers': None,
+            },
+            params_map={
+                'all': [
+                    'app_id',
+                ],
+                'required': [
+                    'app_id',
+                ],
+                'nullable': [
+                ],
+                'enum': [
+                ],
+                'validation': [
+                ]
+            },
+            root_map={
+                'validations': {
+                },
+                'allowed_values': {
+                },
+                'openapi_types': {
+                    'app_id':
+                        (str,),
+                },
+                'attribute_map': {
+                    'app_id': 'appId',
+                },
+                'location_map': {
+                    'app_id': 'path',
+                },
+                'collection_format_map': {
+                }
+            },
+            headers_map={
+                'accept': [
+                    'application/json'
+                ],
+                'content_type': [],
+            },
+            api_client=api_client
+        )
+        self.get_developer_app_endpoint = _Endpoint(
+            settings={
+                'response_type': (GetDeveloperAppResponse,),
+                'auth': [
+                    'PersonalAccessToken'
+                ],
+                'endpoint_path': '/v1/developer/apps/{appId}',
+                'operation_id': 'get_developer_app',
+                'http_method': 'GET',
                 'servers': None,
             },
             params_map={
@@ -992,6 +1094,147 @@ class DeveloperAppsApi(object):
             },
             api_client=api_client
         )
+        self.list_developer_apps_endpoint = _Endpoint(
+            settings={
+                'response_type': (ListDeveloperAppsResponse,),
+                'auth': [
+                    'PersonalAccessToken'
+                ],
+                'endpoint_path': '/v1/developer/apps',
+                'operation_id': 'list_developer_apps',
+                'http_method': 'GET',
+                'servers': None,
+            },
+            params_map={
+                'all': [
+                    'storefront_id',
+                    'q',
+                    'status',
+                    'page',
+                    'page_size',
+                ],
+                'required': [],
+                'nullable': [
+                ],
+                'enum': [
+                    'status',
+                ],
+                'validation': [
+                    'page',
+                    'page_size',
+                ]
+            },
+            root_map={
+                'validations': {
+                    ('page',): {
+
+                        'inclusive_minimum': 1,
+                    },
+                    ('page_size',): {
+
+                        'inclusive_maximum': 100,
+                        'inclusive_minimum': 1,
+                    },
+                },
+                'allowed_values': {
+                    ('status',): {
+
+                        "LIVE": "live",
+                        "IN_REVIEW": "in_review",
+                        "LISTED": "listed",
+                        "NEEDS_STORE": "needs_store",
+                        "REVOKED": "revoked",
+                        "ALL": "all"
+                    },
+                },
+                'openapi_types': {
+                    'storefront_id':
+                        (str,),
+                    'q':
+                        (str,),
+                    'status':
+                        (str,),
+                    'page':
+                        (int,),
+                    'page_size':
+                        (int,),
+                },
+                'attribute_map': {
+                    'storefront_id': 'storefrontId',
+                    'q': 'q',
+                    'status': 'status',
+                    'page': 'page',
+                    'page_size': 'pageSize',
+                },
+                'location_map': {
+                    'storefront_id': 'query',
+                    'q': 'query',
+                    'status': 'query',
+                    'page': 'query',
+                    'page_size': 'query',
+                },
+                'collection_format_map': {
+                }
+            },
+            headers_map={
+                'accept': [
+                    'application/json'
+                ],
+                'content_type': [],
+            },
+            api_client=api_client
+        )
+        self.update_developer_app_endpoint = _Endpoint(
+            settings={
+                'response_type': (UpdateDeveloperAppResponse,),
+                'auth': [
+                    'PersonalAccessToken'
+                ],
+                'endpoint_path': '/v1/developer/apps/{appId}',
+                'operation_id': 'update_developer_app',
+                'http_method': 'PATCH',
+                'servers': None,
+            },
+            params_map={
+                'all': [
+                    'app_id',
+                ],
+                'required': [
+                    'app_id',
+                ],
+                'nullable': [
+                ],
+                'enum': [
+                ],
+                'validation': [
+                ]
+            },
+            root_map={
+                'validations': {
+                },
+                'allowed_values': {
+                },
+                'openapi_types': {
+                    'app_id':
+                        (str,),
+                },
+                'attribute_map': {
+                    'app_id': 'appId',
+                },
+                'location_map': {
+                    'app_id': 'path',
+                },
+                'collection_format_map': {
+                }
+            },
+            headers_map={
+                'accept': [
+                    'application/json'
+                ],
+                'content_type': [],
+            },
+            api_client=api_client
+        )
         self.update_developer_app_certification_endpoint = _Endpoint(
             settings={
                 'response_type': (DeveloperAppCertificationResponse,),
@@ -1057,6 +1300,7 @@ class DeveloperAppsApi(object):
             params_map={
                 'all': [
                     'app_id',
+                    'update_developer_app_listing_request',
                 ],
                 'required': [
                     'app_id',
@@ -1076,12 +1320,15 @@ class DeveloperAppsApi(object):
                 'openapi_types': {
                     'app_id':
                         (str,),
+                    'update_developer_app_listing_request':
+                        (UpdateDeveloperAppListingRequest,),
                 },
                 'attribute_map': {
                     'app_id': 'appId',
                 },
                 'location_map': {
                     'app_id': 'path',
+                    'update_developer_app_listing_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -1090,7 +1337,9 @@ class DeveloperAppsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -1145,6 +1394,64 @@ class DeveloperAppsApi(object):
             },
             api_client=api_client
         )
+        self.update_developer_app_store_endpoint = _Endpoint(
+            settings={
+                'response_type': (UpdateDeveloperAppStoreResponse,),
+                'auth': [
+                    'PersonalAccessToken'
+                ],
+                'endpoint_path': '/v1/developer/apps/{appId}/store',
+                'operation_id': 'update_developer_app_store',
+                'http_method': 'PUT',
+                'servers': None,
+            },
+            params_map={
+                'all': [
+                    'app_id',
+                    'update_developer_app_store_request',
+                ],
+                'required': [
+                    'app_id',
+                    'update_developer_app_store_request',
+                ],
+                'nullable': [
+                ],
+                'enum': [
+                ],
+                'validation': [
+                ]
+            },
+            root_map={
+                'validations': {
+                },
+                'allowed_values': {
+                },
+                'openapi_types': {
+                    'app_id':
+                        (str,),
+                    'update_developer_app_store_request':
+                        (UpdateDeveloperAppStoreRequest,),
+                },
+                'attribute_map': {
+                    'app_id': 'appId',
+                },
+                'location_map': {
+                    'app_id': 'path',
+                    'update_developer_app_store_request': 'body',
+                },
+                'collection_format_map': {
+                }
+            },
+            headers_map={
+                'accept': [
+                    'application/json'
+                ],
+                'content_type': [
+                    'application/json'
+                ]
+            },
+            api_client=api_client
+        )
         self.update_developer_app_verification_endpoint = _Endpoint(
             settings={
                 'response_type': (DeveloperAppVerificationResponse,),
@@ -1196,6 +1503,78 @@ class DeveloperAppsApi(object):
             },
             api_client=api_client
         )
+
+    def create_developer_app(
+        self,
+        **kwargs
+    ):
+        """Register an OAuth app for one of your stores (storefrontId; default: the store in X-Storefront-Id, else your default store). The store is paid what the app earns. clientSecret is returned ONCE.  # noqa: E501
+
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.create_developer_app(async_req=True)
+        >>> result = thread.get()
+
+
+        Keyword Args:
+            _return_http_data_only (bool): response data without head status
+                code and headers. Default is True.
+            _preload_content (bool): if False, the urllib3.HTTPResponse object
+                will be returned without reading/decoding response data.
+                Default is True.
+            _request_timeout (int/float/tuple): timeout setting for this request. If
+                one number provided, it will be total request timeout. It can also
+                be a pair (tuple) of (connection, read) timeouts.
+                Default is None.
+            _check_input_type (bool): specifies if type checking
+                should be done one the data sent to the server.
+                Default is True.
+            _check_return_type (bool): specifies if type checking
+                should be done one the data received from the server.
+                Default is True.
+            _spec_property_naming (bool): True if the variable names in the input data
+                are serialized names, as specified in the OpenAPI document.
+                False if the variable names in the input data
+                are pythonic names, e.g. snake case (default)
+            _content_type (str/None): force body content-type.
+                Default is None and content-type will be predicted by allowed
+                content-types and body.
+            _host_index (int/None): specifies the index of the server
+                that we want to use.
+                Default is read from the configuration.
+            async_req (bool): execute request asynchronously
+
+        Returns:
+            CreateDeveloperAppResponse
+                If the method is called asynchronously, returns the request
+                thread.
+        """
+        kwargs['async_req'] = kwargs.get(
+            'async_req', False
+        )
+        kwargs['_return_http_data_only'] = kwargs.get(
+            '_return_http_data_only', True
+        )
+        kwargs['_preload_content'] = kwargs.get(
+            '_preload_content', True
+        )
+        kwargs['_request_timeout'] = kwargs.get(
+            '_request_timeout', None
+        )
+        kwargs['_check_input_type'] = kwargs.get(
+            '_check_input_type', True
+        )
+        kwargs['_check_return_type'] = kwargs.get(
+            '_check_return_type', True
+        )
+        kwargs['_spec_property_naming'] = kwargs.get(
+            '_spec_property_naming', False
+        )
+        kwargs['_content_type'] = kwargs.get(
+            '_content_type')
+        kwargs['_host_index'] = kwargs.get('_host_index')
+        return self.create_developer_app_endpoint.call_with_http_info(**kwargs)
 
     def create_developer_app_certification_submit(
         self,
@@ -1898,6 +2277,83 @@ class DeveloperAppsApi(object):
             app_id
         return self.create_developer_app_verification_withdraw_endpoint.call_with_http_info(**kwargs)
 
+    def get_developer_app(
+        self,
+        app_id,
+        **kwargs
+    ):
+        """One of your OAuth apps, with the store that owns it.  # noqa: E501
+
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.get_developer_app(app_id, async_req=True)
+        >>> result = thread.get()
+
+        Args:
+            app_id (str):
+
+        Keyword Args:
+            _return_http_data_only (bool): response data without head status
+                code and headers. Default is True.
+            _preload_content (bool): if False, the urllib3.HTTPResponse object
+                will be returned without reading/decoding response data.
+                Default is True.
+            _request_timeout (int/float/tuple): timeout setting for this request. If
+                one number provided, it will be total request timeout. It can also
+                be a pair (tuple) of (connection, read) timeouts.
+                Default is None.
+            _check_input_type (bool): specifies if type checking
+                should be done one the data sent to the server.
+                Default is True.
+            _check_return_type (bool): specifies if type checking
+                should be done one the data received from the server.
+                Default is True.
+            _spec_property_naming (bool): True if the variable names in the input data
+                are serialized names, as specified in the OpenAPI document.
+                False if the variable names in the input data
+                are pythonic names, e.g. snake case (default)
+            _content_type (str/None): force body content-type.
+                Default is None and content-type will be predicted by allowed
+                content-types and body.
+            _host_index (int/None): specifies the index of the server
+                that we want to use.
+                Default is read from the configuration.
+            async_req (bool): execute request asynchronously
+
+        Returns:
+            GetDeveloperAppResponse
+                If the method is called asynchronously, returns the request
+                thread.
+        """
+        kwargs['async_req'] = kwargs.get(
+            'async_req', False
+        )
+        kwargs['_return_http_data_only'] = kwargs.get(
+            '_return_http_data_only', True
+        )
+        kwargs['_preload_content'] = kwargs.get(
+            '_preload_content', True
+        )
+        kwargs['_request_timeout'] = kwargs.get(
+            '_request_timeout', None
+        )
+        kwargs['_check_input_type'] = kwargs.get(
+            '_check_input_type', True
+        )
+        kwargs['_check_return_type'] = kwargs.get(
+            '_check_return_type', True
+        )
+        kwargs['_spec_property_naming'] = kwargs.get(
+            '_spec_property_naming', False
+        )
+        kwargs['_content_type'] = kwargs.get(
+            '_content_type')
+        kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['app_id'] = \
+            app_id
+        return self.get_developer_app_endpoint.call_with_http_info(**kwargs)
+
     def get_developer_app_certification(
         self,
         app_id,
@@ -2599,6 +3055,160 @@ class DeveloperAppsApi(object):
             app_id
         return self.list_developer_app_conformance_runs_endpoint.call_with_http_info(**kwargs)
 
+    def list_developer_apps(
+        self,
+        **kwargs
+    ):
+        """Your stores' OAuth apps (and any of yours still waiting for a store): filter by storefrontId, status or q; page with page + pageSize. meta.stores lists the stores you may register apps for.  # noqa: E501
+
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.list_developer_apps(async_req=True)
+        >>> result = thread.get()
+
+
+        Keyword Args:
+            storefront_id (str): [optional]
+            q (str): [optional]
+            status (str): [optional]
+            page (int): [optional]
+            page_size (int): [optional]
+            _return_http_data_only (bool): response data without head status
+                code and headers. Default is True.
+            _preload_content (bool): if False, the urllib3.HTTPResponse object
+                will be returned without reading/decoding response data.
+                Default is True.
+            _request_timeout (int/float/tuple): timeout setting for this request. If
+                one number provided, it will be total request timeout. It can also
+                be a pair (tuple) of (connection, read) timeouts.
+                Default is None.
+            _check_input_type (bool): specifies if type checking
+                should be done one the data sent to the server.
+                Default is True.
+            _check_return_type (bool): specifies if type checking
+                should be done one the data received from the server.
+                Default is True.
+            _spec_property_naming (bool): True if the variable names in the input data
+                are serialized names, as specified in the OpenAPI document.
+                False if the variable names in the input data
+                are pythonic names, e.g. snake case (default)
+            _content_type (str/None): force body content-type.
+                Default is None and content-type will be predicted by allowed
+                content-types and body.
+            _host_index (int/None): specifies the index of the server
+                that we want to use.
+                Default is read from the configuration.
+            async_req (bool): execute request asynchronously
+
+        Returns:
+            ListDeveloperAppsResponse
+                If the method is called asynchronously, returns the request
+                thread.
+        """
+        kwargs['async_req'] = kwargs.get(
+            'async_req', False
+        )
+        kwargs['_return_http_data_only'] = kwargs.get(
+            '_return_http_data_only', True
+        )
+        kwargs['_preload_content'] = kwargs.get(
+            '_preload_content', True
+        )
+        kwargs['_request_timeout'] = kwargs.get(
+            '_request_timeout', None
+        )
+        kwargs['_check_input_type'] = kwargs.get(
+            '_check_input_type', True
+        )
+        kwargs['_check_return_type'] = kwargs.get(
+            '_check_return_type', True
+        )
+        kwargs['_spec_property_naming'] = kwargs.get(
+            '_spec_property_naming', False
+        )
+        kwargs['_content_type'] = kwargs.get(
+            '_content_type')
+        kwargs['_host_index'] = kwargs.get('_host_index')
+        return self.list_developer_apps_endpoint.call_with_http_info(**kwargs)
+
+    def update_developer_app(
+        self,
+        app_id,
+        **kwargs
+    ):
+        """Edit an app's name, redirect URIs, scopes and revenue share. Existing installs keep the terms they agreed to.  # noqa: E501
+
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.update_developer_app(app_id, async_req=True)
+        >>> result = thread.get()
+
+        Args:
+            app_id (str):
+
+        Keyword Args:
+            _return_http_data_only (bool): response data without head status
+                code and headers. Default is True.
+            _preload_content (bool): if False, the urllib3.HTTPResponse object
+                will be returned without reading/decoding response data.
+                Default is True.
+            _request_timeout (int/float/tuple): timeout setting for this request. If
+                one number provided, it will be total request timeout. It can also
+                be a pair (tuple) of (connection, read) timeouts.
+                Default is None.
+            _check_input_type (bool): specifies if type checking
+                should be done one the data sent to the server.
+                Default is True.
+            _check_return_type (bool): specifies if type checking
+                should be done one the data received from the server.
+                Default is True.
+            _spec_property_naming (bool): True if the variable names in the input data
+                are serialized names, as specified in the OpenAPI document.
+                False if the variable names in the input data
+                are pythonic names, e.g. snake case (default)
+            _content_type (str/None): force body content-type.
+                Default is None and content-type will be predicted by allowed
+                content-types and body.
+            _host_index (int/None): specifies the index of the server
+                that we want to use.
+                Default is read from the configuration.
+            async_req (bool): execute request asynchronously
+
+        Returns:
+            UpdateDeveloperAppResponse
+                If the method is called asynchronously, returns the request
+                thread.
+        """
+        kwargs['async_req'] = kwargs.get(
+            'async_req', False
+        )
+        kwargs['_return_http_data_only'] = kwargs.get(
+            '_return_http_data_only', True
+        )
+        kwargs['_preload_content'] = kwargs.get(
+            '_preload_content', True
+        )
+        kwargs['_request_timeout'] = kwargs.get(
+            '_request_timeout', None
+        )
+        kwargs['_check_input_type'] = kwargs.get(
+            '_check_input_type', True
+        )
+        kwargs['_check_return_type'] = kwargs.get(
+            '_check_return_type', True
+        )
+        kwargs['_spec_property_naming'] = kwargs.get(
+            '_spec_property_naming', False
+        )
+        kwargs['_content_type'] = kwargs.get(
+            '_content_type')
+        kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['app_id'] = \
+            app_id
+        return self.update_developer_app_endpoint.call_with_http_info(**kwargs)
+
     def update_developer_app_certification(
         self,
         app_id,
@@ -2693,6 +3303,7 @@ class DeveloperAppsApi(object):
             app_id (str):
 
         Keyword Args:
+            update_developer_app_listing_request (UpdateDeveloperAppListingRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -2829,6 +3440,87 @@ class DeveloperAppsApi(object):
         kwargs['app_id'] = \
             app_id
         return self.update_developer_app_profile_endpoint.call_with_http_info(**kwargs)
+
+    def update_developer_app_store(
+        self,
+        app_id,
+        update_developer_app_store_request,
+        **kwargs
+    ):
+        """Choose (or change) the store that owns an app: a store of the same business. Its unpaid earnings move with it; client id, secret, installs and webhooks don't change.  # noqa: E501
+
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.update_developer_app_store(app_id, update_developer_app_store_request, async_req=True)
+        >>> result = thread.get()
+
+        Args:
+            app_id (str):
+            update_developer_app_store_request (UpdateDeveloperAppStoreRequest):
+
+        Keyword Args:
+            _return_http_data_only (bool): response data without head status
+                code and headers. Default is True.
+            _preload_content (bool): if False, the urllib3.HTTPResponse object
+                will be returned without reading/decoding response data.
+                Default is True.
+            _request_timeout (int/float/tuple): timeout setting for this request. If
+                one number provided, it will be total request timeout. It can also
+                be a pair (tuple) of (connection, read) timeouts.
+                Default is None.
+            _check_input_type (bool): specifies if type checking
+                should be done one the data sent to the server.
+                Default is True.
+            _check_return_type (bool): specifies if type checking
+                should be done one the data received from the server.
+                Default is True.
+            _spec_property_naming (bool): True if the variable names in the input data
+                are serialized names, as specified in the OpenAPI document.
+                False if the variable names in the input data
+                are pythonic names, e.g. snake case (default)
+            _content_type (str/None): force body content-type.
+                Default is None and content-type will be predicted by allowed
+                content-types and body.
+            _host_index (int/None): specifies the index of the server
+                that we want to use.
+                Default is read from the configuration.
+            async_req (bool): execute request asynchronously
+
+        Returns:
+            UpdateDeveloperAppStoreResponse
+                If the method is called asynchronously, returns the request
+                thread.
+        """
+        kwargs['async_req'] = kwargs.get(
+            'async_req', False
+        )
+        kwargs['_return_http_data_only'] = kwargs.get(
+            '_return_http_data_only', True
+        )
+        kwargs['_preload_content'] = kwargs.get(
+            '_preload_content', True
+        )
+        kwargs['_request_timeout'] = kwargs.get(
+            '_request_timeout', None
+        )
+        kwargs['_check_input_type'] = kwargs.get(
+            '_check_input_type', True
+        )
+        kwargs['_check_return_type'] = kwargs.get(
+            '_check_return_type', True
+        )
+        kwargs['_spec_property_naming'] = kwargs.get(
+            '_spec_property_naming', False
+        )
+        kwargs['_content_type'] = kwargs.get(
+            '_content_type')
+        kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['app_id'] = \
+            app_id
+        kwargs['update_developer_app_store_request'] = \
+            update_developer_app_store_request
+        return self.update_developer_app_store_endpoint.call_with_http_info(**kwargs)
 
     def update_developer_app_verification(
         self,

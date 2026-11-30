@@ -96,6 +96,7 @@ class GetBuyerSellerLoyaltyResponseDataMember(ModelNormal):
             'tier': (GetBuyerSellerLoyaltyResponseDataMemberTier,),  # noqa: E501
             'next': (GetBuyerSellerLoyaltyResponseDataMemberNext,),  # noqa: E501
             'grace_until': (str, none_type,),  # noqa: E501
+            'id': (str, none_type,),  # noqa: E501
         }
 
     @cached_property
@@ -112,6 +113,7 @@ class GetBuyerSellerLoyaltyResponseDataMember(ModelNormal):
         'tier': 'tier',  # noqa: E501
         'next': 'next',  # noqa: E501
         'grace_until': 'graceUntil',  # noqa: E501
+        'id': 'id',  # noqa: E501
     }
 
     read_only_vars = {
@@ -165,6 +167,7 @@ class GetBuyerSellerLoyaltyResponseDataMember(ModelNormal):
             tier (GetBuyerSellerLoyaltyResponseDataMemberTier): [optional]  # noqa: E501
             next (GetBuyerSellerLoyaltyResponseDataMemberNext): [optional]  # noqa: E501
             grace_until (str, none_type): [optional]  # noqa: E501
+            id (str, none_type): [optional]  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)
@@ -261,6 +264,7 @@ class GetBuyerSellerLoyaltyResponseDataMember(ModelNormal):
             tier (GetBuyerSellerLoyaltyResponseDataMemberTier): [optional]  # noqa: E501
             next (GetBuyerSellerLoyaltyResponseDataMemberNext): [optional]  # noqa: E501
             grace_until (str, none_type): [optional]  # noqa: E501
+            id (str, none_type): [optional]  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)

@@ -30,8 +30,8 @@ from crossly.exceptions import ApiAttributeError
 
 
 def lazy_import():
-    from crossly.model.ai.get_ai_status_response_image import GetAiStatusResponseImage
-    globals()['GetAiStatusResponseImage'] = GetAiStatusResponseImage
+    from crossly.model.ai.get_ai_routing_response_image import GetAiRoutingResponseImage
+    globals()['GetAiRoutingResponseImage'] = GetAiRoutingResponseImage
 
 
 class UpdateAiImageConfigResponse(ModelNormal):
@@ -81,7 +81,7 @@ class UpdateAiImageConfigResponse(ModelNormal):
         lazy_import()
         return {
             'success': (bool,),  # noqa: E501
-            'image': (GetAiStatusResponseImage,),  # noqa: E501
+            'image': (GetAiRoutingResponseImage,),  # noqa: E501
         }
 
     @cached_property
@@ -106,7 +106,7 @@ class UpdateAiImageConfigResponse(ModelNormal):
 
         Args:
             success (bool):
-            image (GetAiStatusResponseImage):
+            image (GetAiRoutingResponseImage):
 
         Keyword Args:
             _check_type (bool): if True, values for parameters in openapi_types
@@ -193,7 +193,7 @@ class UpdateAiImageConfigResponse(ModelNormal):
 
         Args:
             success (bool):
-            image (GetAiStatusResponseImage):
+            image (GetAiRoutingResponseImage):
 
         Keyword Args:
             _check_type (bool): if True, values for parameters in openapi_types

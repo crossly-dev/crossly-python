@@ -30,16 +30,16 @@ from crossly.exceptions import ApiAttributeError
 
 
 def lazy_import():
+    from crossly.model.group.create_group_buy_request_tiers import CreateGroupBuyRequestTiers
     from crossly.model.group.get_group_buy_response_data_next import GetGroupBuyResponseDataNext
     from crossly.model.group.get_group_buy_response_data_placement import GetGroupBuyResponseDataPlacement
     from crossly.model.group.get_group_buy_response_data_progress import GetGroupBuyResponseDataProgress
-    from crossly.model.group.get_group_buy_response_data_tiers import GetGroupBuyResponseDataTiers
-    from crossly.model.group.list_group_buys_item_tiers import ListGroupBuysItemTiers
+    from crossly.model.common.min_qty_price_cents import MinQtyPriceCents
+    globals()['CreateGroupBuyRequestTiers'] = CreateGroupBuyRequestTiers
     globals()['GetGroupBuyResponseDataNext'] = GetGroupBuyResponseDataNext
     globals()['GetGroupBuyResponseDataPlacement'] = GetGroupBuyResponseDataPlacement
     globals()['GetGroupBuyResponseDataProgress'] = GetGroupBuyResponseDataProgress
-    globals()['GetGroupBuyResponseDataTiers'] = GetGroupBuyResponseDataTiers
-    globals()['ListGroupBuysItemTiers'] = ListGroupBuysItemTiers
+    globals()['MinQtyPriceCents'] = MinQtyPriceCents
 
 
 class ListGroupBuysItem(ModelNormal):
@@ -88,8 +88,8 @@ class ListGroupBuysItem(ModelNormal):
         """
         lazy_import()
         return {
-            'qty_tiers': ([GetGroupBuyResponseDataTiers],),  # noqa: E501
-            'tiers': ([ListGroupBuysItemTiers],),  # noqa: E501
+            'qty_tiers': ([MinQtyPriceCents],),  # noqa: E501
+            'tiers': ([CreateGroupBuyRequestTiers],),  # noqa: E501
             'min_buyers': (float,),  # noqa: E501
             'max_buyers': (float,),  # noqa: E501
             'joined': (float,),  # noqa: E501
@@ -185,8 +185,8 @@ class ListGroupBuysItem(ModelNormal):
         """ListGroupBuysItem - a model defined in OpenAPI
 
         Args:
-            qty_tiers ([GetGroupBuyResponseDataTiers]):
-            tiers ([ListGroupBuysItemTiers]):
+            qty_tiers ([MinQtyPriceCents]):
+            tiers ([CreateGroupBuyRequestTiers]):
             min_buyers (float):
             max_buyers (float):
             joined (float):
@@ -332,8 +332,8 @@ class ListGroupBuysItem(ModelNormal):
         """ListGroupBuysItem - a model defined in OpenAPI
 
         Args:
-            qty_tiers ([GetGroupBuyResponseDataTiers]):
-            tiers ([ListGroupBuysItemTiers]):
+            qty_tiers ([MinQtyPriceCents]):
+            tiers ([CreateGroupBuyRequestTiers]):
             min_buyers (float):
             max_buyers (float):
             joined (float):

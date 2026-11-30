@@ -83,11 +83,11 @@ class CreateBuyerCompanyApprovalResponseData(ModelNormal):
             'requester_user_id': (str,),  # noqa: E501
             'company_id': (str,),  # noqa: E501
             'expires_at': (datetime, none_type,),  # noqa: E501
-            'decided_at': (datetime, none_type,),  # noqa: E501
-            'used_at': (datetime, none_type,),  # noqa: E501
-            'po_reference': (str, none_type,),  # noqa: E501
             'note': (str, none_type,),  # noqa: E501
+            'po_reference': (str, none_type,),  # noqa: E501
+            'decided_at': (datetime, none_type,),  # noqa: E501
             'decision_note': (str, none_type,),  # noqa: E501
+            'used_at': (datetime, none_type,),  # noqa: E501
             'decided_by_user_id': (str, none_type,),  # noqa: E501
         }
 
@@ -105,11 +105,11 @@ class CreateBuyerCompanyApprovalResponseData(ModelNormal):
         'requester_user_id': 'requesterUserId',  # noqa: E501
         'company_id': 'companyId',  # noqa: E501
         'expires_at': 'expiresAt',  # noqa: E501
-        'decided_at': 'decidedAt',  # noqa: E501
-        'used_at': 'usedAt',  # noqa: E501
-        'po_reference': 'poReference',  # noqa: E501
         'note': 'note',  # noqa: E501
+        'po_reference': 'poReference',  # noqa: E501
+        'decided_at': 'decidedAt',  # noqa: E501
         'decision_note': 'decisionNote',  # noqa: E501
+        'used_at': 'usedAt',  # noqa: E501
         'decided_by_user_id': 'decidedByUserId',  # noqa: E501
     }
 
@@ -164,11 +164,11 @@ class CreateBuyerCompanyApprovalResponseData(ModelNormal):
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
             expires_at (datetime, none_type): [optional]  # noqa: E501
-            decided_at (datetime, none_type): [optional]  # noqa: E501
-            used_at (datetime, none_type): [optional]  # noqa: E501
-            po_reference (str, none_type): [optional]  # noqa: E501
             note (str, none_type): [optional]  # noqa: E501
+            po_reference (str, none_type): [optional]  # noqa: E501
+            decided_at (datetime, none_type): [optional]  # noqa: E501
             decision_note (str, none_type): [optional]  # noqa: E501
+            used_at (datetime, none_type): [optional]  # noqa: E501
             decided_by_user_id (str, none_type): [optional]  # noqa: E501
         """
 
@@ -268,11 +268,11 @@ class CreateBuyerCompanyApprovalResponseData(ModelNormal):
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
             expires_at (datetime, none_type): [optional]  # noqa: E501
-            decided_at (datetime, none_type): [optional]  # noqa: E501
-            used_at (datetime, none_type): [optional]  # noqa: E501
-            po_reference (str, none_type): [optional]  # noqa: E501
             note (str, none_type): [optional]  # noqa: E501
+            po_reference (str, none_type): [optional]  # noqa: E501
+            decided_at (datetime, none_type): [optional]  # noqa: E501
             decision_note (str, none_type): [optional]  # noqa: E501
+            used_at (datetime, none_type): [optional]  # noqa: E501
             decided_by_user_id (str, none_type): [optional]  # noqa: E501
         """
 

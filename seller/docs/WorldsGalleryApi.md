@@ -28,6 +28,7 @@ import time
 import crossly
 from crossly.api import worlds_gallery_api
 from crossly.model.common.world_experience_gallery_response import WorldExperienceGalleryResponse
+from crossly.model.world.create_world_experience_gallery_request import CreateWorldExperienceGalleryRequest
 from crossly.model.common.error import Error
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -51,11 +52,27 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = worlds_gallery_api.WorldsGalleryApi(api_client)
     experience_id = "experienceId_example" # str | 
+    create_world_experience_gallery_request = CreateWorldExperienceGalleryRequest(
+        kind="image",
+        url="url_example",
+        poster_url="poster_url_example",
+        caption="caption_example",
+        role="trailer",
+    ) # CreateWorldExperienceGalleryRequest |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # Add an uploaded screenshot or video (your own upload's publicUrl; a video may carry a poster image). Images are scanned at once; every item waits for a person and shows on the game's page once approved.
         api_response = api_instance.create_world_experience_gallery(experience_id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling WorldsGalleryApi->create_world_experience_gallery: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Add an uploaded screenshot or video (your own upload's publicUrl; a video may carry a poster image). Images are scanned at once; every item waits for a person and shows on the game's page once approved.
+        api_response = api_instance.create_world_experience_gallery(experience_id, create_world_experience_gallery_request=create_world_experience_gallery_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldsGalleryApi->create_world_experience_gallery: %s\n" % e)
@@ -67,6 +84,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **str**|  |
+ **create_world_experience_gallery_request** | **CreateWorldExperienceGalleryRequest**|  | [optional]
 
 ### Return type
 
@@ -78,7 +96,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -109,6 +127,7 @@ A presigned upload for a gallery screenshot (JPEG/PNG/WebP/GIF, ≤ 10 MB) or vi
 import time
 import crossly
 from crossly.api import worlds_gallery_api
+from crossly.model.world.create_world_experience_gallery_upload_url_request import CreateWorldExperienceGalleryUploadUrlRequest
 from crossly.model.world.create_world_experience_gallery_upload_url_response import CreateWorldExperienceGalleryUploadUrlResponse
 from crossly.model.common.error import Error
 from pprint import pprint
@@ -133,11 +152,26 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = worlds_gallery_api.WorldsGalleryApi(api_client)
     experience_id = "experienceId_example" # str | 
+    create_world_experience_gallery_upload_url_request = CreateWorldExperienceGalleryUploadUrlRequest(
+        kind="image",
+        file_name="file_name_example",
+        content_type="content_type_example",
+        content_length=3.14,
+    ) # CreateWorldExperienceGalleryUploadUrlRequest |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # A presigned upload for a gallery screenshot (JPEG/PNG/WebP/GIF, ≤ 10 MB) or video (MP4/QuickTime/WebM): PUT the file to uploadUrl with the same Content-Type and exact Content-Length, then add publicUrl to the gallery.
         api_response = api_instance.create_world_experience_gallery_upload_url(experience_id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling WorldsGalleryApi->create_world_experience_gallery_upload_url: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # A presigned upload for a gallery screenshot (JPEG/PNG/WebP/GIF, ≤ 10 MB) or video (MP4/QuickTime/WebM): PUT the file to uploadUrl with the same Content-Type and exact Content-Length, then add publicUrl to the gallery.
+        api_response = api_instance.create_world_experience_gallery_upload_url(experience_id, create_world_experience_gallery_upload_url_request=create_world_experience_gallery_upload_url_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldsGalleryApi->create_world_experience_gallery_upload_url: %s\n" % e)
@@ -149,6 +183,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **str**|  |
+ **create_world_experience_gallery_upload_url_request** | **CreateWorldExperienceGalleryUploadUrlRequest**|  | [optional]
 
 ### Return type
 
@@ -160,7 +195,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -359,6 +394,7 @@ import crossly
 from crossly.api import worlds_gallery_api
 from crossly.model.common.world_experience_gallery_response import WorldExperienceGalleryResponse
 from crossly.model.common.error import Error
+from crossly.model.world.update_world_experience_gallery_request import UpdateWorldExperienceGalleryRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -382,11 +418,23 @@ with crossly.ApiClient(configuration) as api_client:
     api_instance = worlds_gallery_api.WorldsGalleryApi(api_client)
     experience_id = "experienceId_example" # str | 
     media_id = "mediaId_example" # str | 
+    update_world_experience_gallery_request = UpdateWorldExperienceGalleryRequest(
+        caption="caption_example",
+    ) # UpdateWorldExperienceGalleryRequest |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # Change an item's caption (filtered; an approved item with a new caption goes back to review).
         api_response = api_instance.update_world_experience_gallery(experience_id, media_id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling WorldsGalleryApi->update_world_experience_gallery: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Change an item's caption (filtered; an approved item with a new caption goes back to review).
+        api_response = api_instance.update_world_experience_gallery(experience_id, media_id, update_world_experience_gallery_request=update_world_experience_gallery_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldsGalleryApi->update_world_experience_gallery: %s\n" % e)
@@ -399,6 +447,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **str**|  |
  **media_id** | **str**|  |
+ **update_world_experience_gallery_request** | **UpdateWorldExperienceGalleryRequest**|  | [optional]
 
 ### Return type
 
@@ -410,7 +459,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -442,6 +491,7 @@ import time
 import crossly
 from crossly.api import worlds_gallery_api
 from crossly.model.world.update_world_experience_gallery_role_response import UpdateWorldExperienceGalleryRoleResponse
+from crossly.model.listing.create_listing_by_id_request import CreateListingByIdRequest
 from crossly.model.common.error import Error
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -465,11 +515,25 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = worlds_gallery_api.WorldsGalleryApi(api_client)
     experience_id = "experienceId_example" # str | 
+    create_listing_by_id_request = CreateListingByIdRequest(
+        ids=[
+            "ids_example",
+        ],
+    ) # CreateListingByIdRequest |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # Set the order on the game's page: the ids you list first, the rest after in their current order.
         api_response = api_instance.update_world_experience_gallery_order(experience_id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling WorldsGalleryApi->update_world_experience_gallery_order: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Set the order on the game's page: the ids you list first, the rest after in their current order.
+        api_response = api_instance.update_world_experience_gallery_order(experience_id, create_listing_by_id_request=create_listing_by_id_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldsGalleryApi->update_world_experience_gallery_order: %s\n" % e)
@@ -481,6 +545,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **str**|  |
+ **create_listing_by_id_request** | **CreateListingByIdRequest**|  | [optional]
 
 ### Return type
 
@@ -492,7 +557,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -525,6 +590,7 @@ import crossly
 from crossly.api import worlds_gallery_api
 from crossly.model.world.update_world_experience_gallery_role_response import UpdateWorldExperienceGalleryRoleResponse
 from crossly.model.common.error import Error
+from crossly.model.world.update_world_experience_gallery_role_request import UpdateWorldExperienceGalleryRoleRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -548,11 +614,23 @@ with crossly.ApiClient(configuration) as api_client:
     api_instance = worlds_gallery_api.WorldsGalleryApi(api_client)
     experience_id = "experienceId_example" # str | 
     media_id = "mediaId_example" # str | 
+    update_world_experience_gallery_role_request = UpdateWorldExperienceGalleryRoleRequest(
+        role="trailer",
+    ) # UpdateWorldExperienceGalleryRoleRequest |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # Make an item the game's icon or thumbnail (an image), its trailer (a video), or put it back in the gallery. The previous holder of that role goes back to the gallery.
         api_response = api_instance.update_world_experience_gallery_role(experience_id, media_id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling WorldsGalleryApi->update_world_experience_gallery_role: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Make an item the game's icon or thumbnail (an image), its trailer (a video), or put it back in the gallery. The previous holder of that role goes back to the gallery.
+        api_response = api_instance.update_world_experience_gallery_role(experience_id, media_id, update_world_experience_gallery_role_request=update_world_experience_gallery_role_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldsGalleryApi->update_world_experience_gallery_role: %s\n" % e)
@@ -565,6 +643,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **str**|  |
  **media_id** | **str**|  |
+ **update_world_experience_gallery_role_request** | **UpdateWorldExperienceGalleryRoleRequest**|  | [optional]
 
 ### Return type
 
@@ -576,7 +655,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -609,6 +688,7 @@ import crossly
 from crossly.api import worlds_gallery_api
 from crossly.model.common.world_experience_gallery_response import WorldExperienceGalleryResponse
 from crossly.model.common.error import Error
+from crossly.model.world.update_world_experience_gallery_trailer_url_request import UpdateWorldExperienceGalleryTrailerUrlRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -631,11 +711,23 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = worlds_gallery_api.WorldsGalleryApi(api_client)
     experience_id = "experienceId_example" # str | 
+    update_world_experience_gallery_trailer_url_request = UpdateWorldExperienceGalleryTrailerUrlRequest(
+        url="url_example",
+    ) # UpdateWorldExperienceGalleryTrailerUrlRequest |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # Set the game's trailer to a YouTube or Vimeo video link (https; youtube.com, youtu.be, vimeo.com, player.vimeo.com only; any other host is 400 trailer_host_not_allowed). It waits for a person like any gallery item; the current trailer goes back to the gallery (an uploaded clip) or off the page (a link).
         api_response = api_instance.update_world_experience_gallery_trailer_url(experience_id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling WorldsGalleryApi->update_world_experience_gallery_trailer_url: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Set the game's trailer to a YouTube or Vimeo video link (https; youtube.com, youtu.be, vimeo.com, player.vimeo.com only; any other host is 400 trailer_host_not_allowed). It waits for a person like any gallery item; the current trailer goes back to the gallery (an uploaded clip) or off the page (a link).
+        api_response = api_instance.update_world_experience_gallery_trailer_url(experience_id, update_world_experience_gallery_trailer_url_request=update_world_experience_gallery_trailer_url_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldsGalleryApi->update_world_experience_gallery_trailer_url: %s\n" % e)
@@ -647,6 +739,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **str**|  |
+ **update_world_experience_gallery_trailer_url_request** | **UpdateWorldExperienceGalleryTrailerUrlRequest**|  | [optional]
 
 ### Return type
 
@@ -658,7 +751,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 

@@ -63,9 +63,9 @@ class GetShowroomResponseDataRoom(ModelNormal):
     allowed_values = {
         ('size',): {
             'AUTO': "auto",
+            'COMPACT': "compact",
             'STANDARD': "standard",
             'LARGE': "large",
-            'COMPACT': "compact",
             'FLAGSHIP': "flagship",
         },
     }

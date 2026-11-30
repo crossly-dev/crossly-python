@@ -56,8 +56,8 @@ class GetVaultMarketGradingOrderResponseOrderTimeline(ModelNormal):
 
     allowed_values = {
         ('key',): {
-            'GRADING': "grading",
             'DRAFT': "draft",
+            'GRADING': "grading",
             'CANCELLED': "cancelled",
             'PAID': "paid",
             'RECEIVED': "received",

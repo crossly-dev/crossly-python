@@ -62,8 +62,8 @@ class ListDeveloperAppConformanceRunsItem(ModelNormal):
 
     allowed_values = {
         ('phase',): {
-            'FAILED': "failed",
             'EXPIRED': "expired",
+            'FAILED': "failed",
             'REPORT': "report",
             'WAITING': "waiting",
             'POLICY': "policy",

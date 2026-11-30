@@ -83,6 +83,10 @@ class ListProductFeedsItemLastStatsIssues(ModelNormal):
             'missing_gtin': (float, none_type,),  # noqa: E501
             'missing_category': (float, none_type,),  # noqa: E501
             'invalid_gtin': (float, none_type,),  # noqa: E501
+            'missing_link': (float, none_type,),  # noqa: E501
+            'invalid_link': (float, none_type,),  # noqa: E501
+            'title_too_long': (float, none_type,),  # noqa: E501
+            'description_too_long': (float, none_type,),  # noqa: E501
         }
 
     @cached_property
@@ -99,6 +103,10 @@ class ListProductFeedsItemLastStatsIssues(ModelNormal):
         'missing_gtin': 'missing_gtin',  # noqa: E501
         'missing_category': 'missing_category',  # noqa: E501
         'invalid_gtin': 'invalid_gtin',  # noqa: E501
+        'missing_link': 'missing_link',  # noqa: E501
+        'invalid_link': 'invalid_link',  # noqa: E501
+        'title_too_long': 'title_too_long',  # noqa: E501
+        'description_too_long': 'description_too_long',  # noqa: E501
     }
 
     read_only_vars = {
@@ -150,6 +158,10 @@ class ListProductFeedsItemLastStatsIssues(ModelNormal):
             missing_gtin (float, none_type): [optional]  # noqa: E501
             missing_category (float, none_type): [optional]  # noqa: E501
             invalid_gtin (float, none_type): [optional]  # noqa: E501
+            missing_link (float, none_type): [optional]  # noqa: E501
+            invalid_link (float, none_type): [optional]  # noqa: E501
+            title_too_long (float, none_type): [optional]  # noqa: E501
+            description_too_long (float, none_type): [optional]  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)
@@ -239,6 +251,10 @@ class ListProductFeedsItemLastStatsIssues(ModelNormal):
             missing_gtin (float, none_type): [optional]  # noqa: E501
             missing_category (float, none_type): [optional]  # noqa: E501
             invalid_gtin (float, none_type): [optional]  # noqa: E501
+            missing_link (float, none_type): [optional]  # noqa: E501
+            invalid_link (float, none_type): [optional]  # noqa: E501
+            title_too_long (float, none_type): [optional]  # noqa: E501
+            description_too_long (float, none_type): [optional]  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)

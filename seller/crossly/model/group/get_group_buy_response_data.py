@@ -35,13 +35,13 @@ def lazy_import():
     from crossly.model.group.get_group_buy_response_data_participants import GetGroupBuyResponseDataParticipants
     from crossly.model.group.get_group_buy_response_data_placement import GetGroupBuyResponseDataPlacement
     from crossly.model.group.get_group_buy_response_data_progress import GetGroupBuyResponseDataProgress
-    from crossly.model.group.get_group_buy_response_data_tiers import GetGroupBuyResponseDataTiers
+    from crossly.model.common.min_qty_price_cents import MinQtyPriceCents
     globals()['GetGroupBuyResponseDataEvents'] = GetGroupBuyResponseDataEvents
     globals()['GetGroupBuyResponseDataNext'] = GetGroupBuyResponseDataNext
     globals()['GetGroupBuyResponseDataParticipants'] = GetGroupBuyResponseDataParticipants
     globals()['GetGroupBuyResponseDataPlacement'] = GetGroupBuyResponseDataPlacement
     globals()['GetGroupBuyResponseDataProgress'] = GetGroupBuyResponseDataProgress
-    globals()['GetGroupBuyResponseDataTiers'] = GetGroupBuyResponseDataTiers
+    globals()['MinQtyPriceCents'] = MinQtyPriceCents
 
 
 class GetGroupBuyResponseData(ModelNormal):
@@ -100,7 +100,7 @@ class GetGroupBuyResponseData(ModelNormal):
             'ends_at': (str,),  # noqa: E501
             'ms_left': (float,),  # noqa: E501
             'base_price_cents': (float,),  # noqa: E501
-            'tiers': ([GetGroupBuyResponseDataTiers],),  # noqa: E501
+            'tiers': ([MinQtyPriceCents],),  # noqa: E501
             'progress': ([GetGroupBuyResponseDataProgress],),  # noqa: E501
             'goal_qty': (float,),  # noqa: E501
             'min_qty_to_proceed': (float,),  # noqa: E501
@@ -199,7 +199,7 @@ class GetGroupBuyResponseData(ModelNormal):
             ends_at (str):
             ms_left (float):
             base_price_cents (float):
-            tiers ([GetGroupBuyResponseDataTiers]):
+            tiers ([MinQtyPriceCents]):
             progress ([GetGroupBuyResponseDataProgress]):
             goal_qty (float):
             min_qty_to_proceed (float):
@@ -347,7 +347,7 @@ class GetGroupBuyResponseData(ModelNormal):
             ends_at (str):
             ms_left (float):
             base_price_cents (float):
-            tiers ([GetGroupBuyResponseDataTiers]):
+            tiers ([MinQtyPriceCents]):
             progress ([GetGroupBuyResponseDataProgress]):
             goal_qty (float):
             min_qty_to_proceed (float):

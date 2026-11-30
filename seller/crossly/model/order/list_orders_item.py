@@ -31,10 +31,12 @@ from crossly.exceptions import ApiAttributeError
 
 def lazy_import():
     from crossly.model.order.get_order_response_app_share import GetOrderResponseAppShare
+    from crossly.model.order.get_order_response_buyer_company import GetOrderResponseBuyerCompany
     from crossly.model.order.get_order_response_line_items import GetOrderResponseLineItems
     from crossly.model.order.get_order_response_tracking_history import GetOrderResponseTrackingHistory
     from crossly.model.order.get_order_response_trade import GetOrderResponseTrade
     globals()['GetOrderResponseAppShare'] = GetOrderResponseAppShare
+    globals()['GetOrderResponseBuyerCompany'] = GetOrderResponseBuyerCompany
     globals()['GetOrderResponseLineItems'] = GetOrderResponseLineItems
     globals()['GetOrderResponseTrackingHistory'] = GetOrderResponseTrackingHistory
     globals()['GetOrderResponseTrade'] = GetOrderResponseTrade
@@ -103,6 +105,7 @@ class ListOrdersItem(ModelNormal):
             'updated_at': (datetime,),  # noqa: E501
             'app_share': (GetOrderResponseAppShare,),  # noqa: E501
             'trade': (GetOrderResponseTrade,),  # noqa: E501
+            'buyer_company': (GetOrderResponseBuyerCompany,),  # noqa: E501
             'sale_price': (float, none_type,),  # noqa: E501
             'platform_fee': (float, none_type,),  # noqa: E501
             'tax_collected': (float, none_type,),  # noqa: E501
@@ -114,6 +117,7 @@ class ListOrdersItem(ModelNormal):
             'listing_id': (str, none_type,),  # noqa: E501
             'platform_listing_id': (str, none_type,),  # noqa: E501
             'platform_order_id': (str, none_type,),  # noqa: E501
+            'order_number': (str, none_type,),  # noqa: E501
             'reported_by_app_id': (str, none_type,),  # noqa: E501
             'storefront_id': (str, none_type,),  # noqa: E501
             'buyer_username': (str, none_type,),  # noqa: E501
@@ -151,6 +155,7 @@ class ListOrdersItem(ModelNormal):
             'ship_by_alerted_at': (datetime, none_type,),  # noqa: E501
             'last_status_check_at': (datetime, none_type,),  # noqa: E501
             'last_chat_check_at': (datetime, none_type,),  # noqa: E501
+            'last_tracking_check_at': (datetime, none_type,),  # noqa: E501
             'dispute_reason': (str, none_type,),  # noqa: E501
             'dispute_platform_case_id': (str, none_type,),  # noqa: E501
             'dispute_resolved_at': (datetime, none_type,),  # noqa: E501
@@ -170,6 +175,7 @@ class ListOrdersItem(ModelNormal):
             'buyer_email': (str, none_type,),  # noqa: E501
             'source': (str, none_type,),  # noqa: E501
             'platform_confirmed_at': (datetime, none_type,),  # noqa: E501
+            'assignee_member_id': (str, none_type,),  # noqa: E501
             'deleted_at': (datetime, none_type,),  # noqa: E501
         }
 
@@ -196,6 +202,7 @@ class ListOrdersItem(ModelNormal):
         'updated_at': 'updatedAt',  # noqa: E501
         'app_share': 'appShare',  # noqa: E501
         'trade': 'trade',  # noqa: E501
+        'buyer_company': 'buyerCompany',  # noqa: E501
         'sale_price': 'salePrice',  # noqa: E501
         'platform_fee': 'platformFee',  # noqa: E501
         'tax_collected': 'taxCollected',  # noqa: E501
@@ -207,6 +214,7 @@ class ListOrdersItem(ModelNormal):
         'listing_id': 'listingId',  # noqa: E501
         'platform_listing_id': 'platformListingId',  # noqa: E501
         'platform_order_id': 'platformOrderId',  # noqa: E501
+        'order_number': 'orderNumber',  # noqa: E501
         'reported_by_app_id': 'reportedByAppId',  # noqa: E501
         'storefront_id': 'storefrontId',  # noqa: E501
         'buyer_username': 'buyerUsername',  # noqa: E501
@@ -244,6 +252,7 @@ class ListOrdersItem(ModelNormal):
         'ship_by_alerted_at': 'shipByAlertedAt',  # noqa: E501
         'last_status_check_at': 'lastStatusCheckAt',  # noqa: E501
         'last_chat_check_at': 'lastChatCheckAt',  # noqa: E501
+        'last_tracking_check_at': 'lastTrackingCheckAt',  # noqa: E501
         'dispute_reason': 'disputeReason',  # noqa: E501
         'dispute_platform_case_id': 'disputePlatformCaseId',  # noqa: E501
         'dispute_resolved_at': 'disputeResolvedAt',  # noqa: E501
@@ -263,6 +272,7 @@ class ListOrdersItem(ModelNormal):
         'buyer_email': 'buyerEmail',  # noqa: E501
         'source': 'source',  # noqa: E501
         'platform_confirmed_at': 'platformConfirmedAt',  # noqa: E501
+        'assignee_member_id': 'assigneeMemberId',  # noqa: E501
         'deleted_at': 'deletedAt',  # noqa: E501
     }
 
@@ -326,6 +336,7 @@ class ListOrdersItem(ModelNormal):
                                 _visited_composed_classes = (Animal,)
             app_share (GetOrderResponseAppShare): [optional]  # noqa: E501
             trade (GetOrderResponseTrade): [optional]  # noqa: E501
+            buyer_company (GetOrderResponseBuyerCompany): [optional]  # noqa: E501
             sale_price (float, none_type): DOLLARS (numbers, as order.created sends them). null = not known (no sale row, or details pending).. [optional]  # noqa: E501
             platform_fee (float, none_type): [optional]  # noqa: E501
             tax_collected (float, none_type): [optional]  # noqa: E501
@@ -337,6 +348,7 @@ class ListOrdersItem(ModelNormal):
             listing_id (str, none_type): [optional]  # noqa: E501
             platform_listing_id (str, none_type): [optional]  # noqa: E501
             platform_order_id (str, none_type): [optional]  # noqa: E501
+            order_number (str, none_type): 1570: a Crossly sale's readable checkout number (services/order-numbers); null elsewhere. platformOrderId = pi id.. [optional]  # noqa: E501
             reported_by_app_id (str, none_type): 1066 (order relay): the developer app that reported this order through an inbound item.sold (FK oauth_apps.id ON DELETE SET NULL in SQL). Null for every order Crossly detected itself. Read by action authority.. [optional]  # noqa: E501
             storefront_id (str, none_type): Crossly orders only: the seller's storefront this sale came from. Null for every non-crossly platform. See db/schema/storefronts.ts.. [optional]  # noqa: E501
             buyer_username (str, none_type): [optional]  # noqa: E501
@@ -374,6 +386,7 @@ class ListOrdersItem(ModelNormal):
             ship_by_alerted_at (datetime, none_type): [optional]  # noqa: E501
             last_status_check_at (datetime, none_type): Last time this order's status was reconciled against the platform. NULL = never. Drives the targeted sweeper for orders that fall off page 1 of the sold-list walk. See migration 0157.. [optional]  # noqa: E501
             last_chat_check_at (datetime, none_type): Last time this order's platform CHAT thread was pulled. NULL = never. Separate from lastStatusCheckAt because the cadences differ by an order of magnitude — a buyer question needs answering in minutes, a status reconcile can wait an hour. See migration 0158.. [optional]  # noqa: E501
+            last_tracking_check_at (datetime, none_type): Last time the shipping-tracking poller refreshed this order's tracking. NULL = never. The sweep's cursor (oldest first, NULLS FIRST) so in-transit orders past the batch size can't starve. See migration 1611.. [optional]  # noqa: E501
             dispute_reason (str, none_type): [optional]  # noqa: E501
             dispute_platform_case_id (str, none_type): [optional]  # noqa: E501
             dispute_resolved_at (datetime, none_type): [optional]  # noqa: E501
@@ -393,6 +406,7 @@ class ListOrdersItem(ModelNormal):
             buyer_email (str, none_type): [optional]  # noqa: E501
             source (str, none_type): 1074 — 'email' = the sale was found by the email monitor, not reported by the platform: the order is incomplete (no buyer address, label or confirmed fees) until the platform reports it. NULL = platform-reported.. [optional]  # noqa: E501
             platform_confirmed_at (datetime, none_type): 1074 — when the platform itself reported this email-found order (same order id). Clears the banner.. [optional]  # noqa: E501
+            assignee_member_id (str, none_type): The teammate this order is assigned to (team_members.id, migration 1613); NULL = unassigned. Written only through the work-assignment service (api-orders services/work-assignment). Hot table: nullable, no default; the partial index is built CONCURRENTLY in 1613.. [optional]  # noqa: E501
             deleted_at (datetime, none_type): Soft-delete tombstone for bulk-delete on /orders. UI list + count queries filter WHERE deleted_at IS NULL.. [optional]  # noqa: E501
         """
 
@@ -509,6 +523,7 @@ class ListOrdersItem(ModelNormal):
                                 _visited_composed_classes = (Animal,)
             app_share (GetOrderResponseAppShare): [optional]  # noqa: E501
             trade (GetOrderResponseTrade): [optional]  # noqa: E501
+            buyer_company (GetOrderResponseBuyerCompany): [optional]  # noqa: E501
             sale_price (float, none_type): DOLLARS (numbers, as order.created sends them). null = not known (no sale row, or details pending).. [optional]  # noqa: E501
             platform_fee (float, none_type): [optional]  # noqa: E501
             tax_collected (float, none_type): [optional]  # noqa: E501
@@ -520,6 +535,7 @@ class ListOrdersItem(ModelNormal):
             listing_id (str, none_type): [optional]  # noqa: E501
             platform_listing_id (str, none_type): [optional]  # noqa: E501
             platform_order_id (str, none_type): [optional]  # noqa: E501
+            order_number (str, none_type): 1570: a Crossly sale's readable checkout number (services/order-numbers); null elsewhere. platformOrderId = pi id.. [optional]  # noqa: E501
             reported_by_app_id (str, none_type): 1066 (order relay): the developer app that reported this order through an inbound item.sold (FK oauth_apps.id ON DELETE SET NULL in SQL). Null for every order Crossly detected itself. Read by action authority.. [optional]  # noqa: E501
             storefront_id (str, none_type): Crossly orders only: the seller's storefront this sale came from. Null for every non-crossly platform. See db/schema/storefronts.ts.. [optional]  # noqa: E501
             buyer_username (str, none_type): [optional]  # noqa: E501
@@ -557,6 +573,7 @@ class ListOrdersItem(ModelNormal):
             ship_by_alerted_at (datetime, none_type): [optional]  # noqa: E501
             last_status_check_at (datetime, none_type): Last time this order's status was reconciled against the platform. NULL = never. Drives the targeted sweeper for orders that fall off page 1 of the sold-list walk. See migration 0157.. [optional]  # noqa: E501
             last_chat_check_at (datetime, none_type): Last time this order's platform CHAT thread was pulled. NULL = never. Separate from lastStatusCheckAt because the cadences differ by an order of magnitude — a buyer question needs answering in minutes, a status reconcile can wait an hour. See migration 0158.. [optional]  # noqa: E501
+            last_tracking_check_at (datetime, none_type): Last time the shipping-tracking poller refreshed this order's tracking. NULL = never. The sweep's cursor (oldest first, NULLS FIRST) so in-transit orders past the batch size can't starve. See migration 1611.. [optional]  # noqa: E501
             dispute_reason (str, none_type): [optional]  # noqa: E501
             dispute_platform_case_id (str, none_type): [optional]  # noqa: E501
             dispute_resolved_at (datetime, none_type): [optional]  # noqa: E501
@@ -576,6 +593,7 @@ class ListOrdersItem(ModelNormal):
             buyer_email (str, none_type): [optional]  # noqa: E501
             source (str, none_type): 1074 — 'email' = the sale was found by the email monitor, not reported by the platform: the order is incomplete (no buyer address, label or confirmed fees) until the platform reports it. NULL = platform-reported.. [optional]  # noqa: E501
             platform_confirmed_at (datetime, none_type): 1074 — when the platform itself reported this email-found order (same order id). Clears the banner.. [optional]  # noqa: E501
+            assignee_member_id (str, none_type): The teammate this order is assigned to (team_members.id, migration 1613); NULL = unassigned. Written only through the work-assignment service (api-orders services/work-assignment). Hot table: nullable, no default; the partial index is built CONCURRENTLY in 1613.. [optional]  # noqa: E501
             deleted_at (datetime, none_type): Soft-delete tombstone for bulk-delete on /orders. UI list + count queries filter WHERE deleted_at IS NULL.. [optional]  # noqa: E501
         """
 

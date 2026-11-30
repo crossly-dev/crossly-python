@@ -30,7 +30,9 @@ from crossly.exceptions import ApiAttributeError
 
 
 def lazy_import():
+    from crossly.model.common.id_name2 import IdName2
     from crossly.model.world.list_world_decor_streets_item_decor import ListWorldDecorStreetsItemDecor
+    globals()['IdName2'] = IdName2
     globals()['ListWorldDecorStreetsItemDecor'] = ListWorldDecorStreetsItemDecor
 
 
@@ -85,6 +87,8 @@ class ListWorldDecorStreetsItem(ModelNormal):
             'platform': (bool,),  # noqa: E501
             'can_edit': (bool,),  # noqa: E501
             'decor': (ListWorldDecorStreetsItemDecor,),  # noqa: E501
+            'store_id': (str, none_type,),  # noqa: E501
+            'store': (IdName2,),  # noqa: E501
         }
 
     @cached_property
@@ -98,6 +102,8 @@ class ListWorldDecorStreetsItem(ModelNormal):
         'platform': 'platform',  # noqa: E501
         'can_edit': 'canEdit',  # noqa: E501
         'decor': 'decor',  # noqa: E501
+        'store_id': 'storeId',  # noqa: E501
+        'store': 'store',  # noqa: E501
     }
 
     read_only_vars = {
@@ -148,6 +154,8 @@ class ListWorldDecorStreetsItem(ModelNormal):
                                 Animal class but this time we won't travel
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
+            store_id (str, none_type): The store the street belongs to (s5-65; null: a platform street, or not stamped yet = the default store).. [optional]  # noqa: E501
+            store (IdName2): [optional]  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)
@@ -241,6 +249,8 @@ class ListWorldDecorStreetsItem(ModelNormal):
                                 Animal class but this time we won't travel
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
+            store_id (str, none_type): The store the street belongs to (s5-65; null: a platform street, or not stamped yet = the default store).. [optional]  # noqa: E501
+            store (IdName2): [optional]  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)

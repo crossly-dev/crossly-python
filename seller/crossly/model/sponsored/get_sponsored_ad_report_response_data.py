@@ -30,12 +30,12 @@ from crossly.exceptions import ApiAttributeError
 
 
 def lazy_import():
-    from crossly.model.common.from_to2 import FromTo2
+    from crossly.model.listing.create_listing_tag_rename_request import CreateListingTagRenameRequest
     from crossly.model.sponsored.get_sponsored_ad_report_response_data_campaigns_item import GetSponsoredAdReportResponseDataCampaignsItem
     from crossly.model.sponsored.get_sponsored_ad_report_response_data_catalogs import GetSponsoredAdReportResponseDataCatalogs
     from crossly.model.sponsored.get_sponsored_ad_report_response_data_daily import GetSponsoredAdReportResponseDataDaily
     from crossly.model.common.sponsored_ad_campaign_response_data_stats import SponsoredAdCampaignResponseDataStats
-    globals()['FromTo2'] = FromTo2
+    globals()['CreateListingTagRenameRequest'] = CreateListingTagRenameRequest
     globals()['GetSponsoredAdReportResponseDataCampaignsItem'] = GetSponsoredAdReportResponseDataCampaignsItem
     globals()['GetSponsoredAdReportResponseDataCatalogs'] = GetSponsoredAdReportResponseDataCatalogs
     globals()['GetSponsoredAdReportResponseDataDaily'] = GetSponsoredAdReportResponseDataDaily
@@ -88,7 +88,7 @@ class GetSponsoredAdReportResponseData(ModelNormal):
         """
         lazy_import()
         return {
-            'range': (FromTo2,),  # noqa: E501
+            'range': (CreateListingTagRenameRequest,),  # noqa: E501
             'totals': (SponsoredAdCampaignResponseDataStats,),  # noqa: E501
             'daily': ([GetSponsoredAdReportResponseDataDaily],),  # noqa: E501
             'campaigns': ([GetSponsoredAdReportResponseDataCampaignsItem],),  # noqa: E501
@@ -119,7 +119,7 @@ class GetSponsoredAdReportResponseData(ModelNormal):
         """GetSponsoredAdReportResponseData - a model defined in OpenAPI
 
         Args:
-            range (FromTo2):
+            range (CreateListingTagRenameRequest):
             totals (SponsoredAdCampaignResponseDataStats):
             daily ([GetSponsoredAdReportResponseDataDaily]):
             campaigns ([GetSponsoredAdReportResponseDataCampaignsItem]):
@@ -212,7 +212,7 @@ class GetSponsoredAdReportResponseData(ModelNormal):
         """GetSponsoredAdReportResponseData - a model defined in OpenAPI
 
         Args:
-            range (FromTo2):
+            range (CreateListingTagRenameRequest):
             totals (SponsoredAdCampaignResponseDataStats):
             daily ([GetSponsoredAdReportResponseDataDaily]):
             campaigns ([GetSponsoredAdReportResponseDataCampaignsItem]):

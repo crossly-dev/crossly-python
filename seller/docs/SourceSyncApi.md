@@ -354,6 +354,7 @@ import crossly
 from crossly.api import source_sync_api
 from crossly.model.source.list_source_sync_item import ListSourceSyncItem
 from crossly.model.common.error import Error
+from crossly.model.source.update_source_sync_request import UpdateSourceSyncRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -376,11 +377,32 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = source_sync_api.SourceSyncApi(api_client)
     platform = "shopify" # str | 
+    update_source_sync_request = UpdateSourceSyncRequest(
+        enabled=True,
+        source_owned_fields=[
+            UpdateSourceSyncRequestSourceOwnedFieldsItem("brand"),
+        ],
+        import_new_products=True,
+        on_source_delete="delist_everywhere",
+        auto_export_enabled=True,
+        auto_export_platforms=[
+            "auto_export_platforms_example",
+        ],
+    ) # UpdateSourceSyncRequest |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # Update a store's source-sync settings: on/off, source-owned fields, deletion handling, auto-export channels.
         api_response = api_instance.update_source_sync(platform)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling SourceSyncApi->update_source_sync: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Update a store's source-sync settings: on/off, source-owned fields, deletion handling, auto-export channels.
+        api_response = api_instance.update_source_sync(platform, update_source_sync_request=update_source_sync_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling SourceSyncApi->update_source_sync: %s\n" % e)
@@ -392,6 +414,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **platform** | **str**|  |
+ **update_source_sync_request** | **UpdateSourceSyncRequest**|  | [optional]
 
 ### Return type
 
@@ -403,7 +426,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 

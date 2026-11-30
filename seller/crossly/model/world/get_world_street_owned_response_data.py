@@ -35,6 +35,7 @@ def lazy_import():
     from crossly.model.world.get_world_street_owned_response_data_tenants_item import GetWorldStreetOwnedResponseDataTenantsItem
     from crossly.model.world.get_world_street_owned_response_data_themes import GetWorldStreetOwnedResponseDataThemes
     from crossly.model.world.get_world_street_owned_response_data_upkeep import GetWorldStreetOwnedResponseDataUpkeep
+    from crossly.model.common.id_name2 import IdName2
     from crossly.model.spatial.list_spatial_street_mine_item import ListSpatialStreetMineItem
     from crossly.model.world.list_world_decor_streets_item import ListWorldDecorStreetsItem
     from crossly.model.common.listing_id_price_cents import ListingIdPriceCents
@@ -43,6 +44,7 @@ def lazy_import():
     globals()['GetWorldStreetOwnedResponseDataTenantsItem'] = GetWorldStreetOwnedResponseDataTenantsItem
     globals()['GetWorldStreetOwnedResponseDataThemes'] = GetWorldStreetOwnedResponseDataThemes
     globals()['GetWorldStreetOwnedResponseDataUpkeep'] = GetWorldStreetOwnedResponseDataUpkeep
+    globals()['IdName2'] = IdName2
     globals()['ListSpatialStreetMineItem'] = ListSpatialStreetMineItem
     globals()['ListWorldDecorStreetsItem'] = ListWorldDecorStreetsItem
     globals()['ListingIdPriceCents'] = ListingIdPriceCents
@@ -112,6 +114,7 @@ class GetWorldStreetOwnedResponseData(ModelNormal):
             'upkeep': (GetWorldStreetOwnedResponseDataUpkeep,),  # noqa: E501
             'look': (ListWorldDecorStreetsItem,),  # noqa: E501
             'fund': (GetWorldStreetOwnedResponseDataFund,),  # noqa: E501
+            'store': (IdName2,),  # noqa: E501
             'theme': (str, none_type,),  # noqa: E501
             'listing': (ListingIdPriceCents,),  # noqa: E501
         }
@@ -133,6 +136,7 @@ class GetWorldStreetOwnedResponseData(ModelNormal):
         'upkeep': 'upkeep',  # noqa: E501
         'look': 'look',  # noqa: E501
         'fund': 'fund',  # noqa: E501
+        'store': 'store',  # noqa: E501
         'theme': 'theme',  # noqa: E501
         'listing': 'listing',  # noqa: E501
     }
@@ -191,6 +195,7 @@ class GetWorldStreetOwnedResponseData(ModelNormal):
                                 Animal class but this time we won't travel
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
+            store (IdName2): [optional]  # noqa: E501
             theme (str, none_type): [optional]  # noqa: E501
             listing (ListingIdPriceCents): [optional]  # noqa: E501
         """
@@ -298,6 +303,7 @@ class GetWorldStreetOwnedResponseData(ModelNormal):
                                 Animal class but this time we won't travel
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
+            store (IdName2): [optional]  # noqa: E501
             theme (str, none_type): [optional]  # noqa: E501
             listing (ListingIdPriceCents): [optional]  # noqa: E501
         """

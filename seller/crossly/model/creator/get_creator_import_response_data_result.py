@@ -68,6 +68,7 @@ class GetCreatorImportResponseDataResult(ModelNormal):
             'MODEL': "model",
             'DECOR': "decor",
             'INTERACTIVE': "interactive",
+            'CARD_GAME': "card_game",
         },
     }
 
@@ -90,8 +91,8 @@ class GetCreatorImportResponseDataResult(ModelNormal):
         """
         lazy_import()
         return {
-            'issues': ([GetCreatorImportResponseDataResultIssues],),  # noqa: E501
             'ok': (bool,),  # noqa: E501
+            'issues': ([GetCreatorImportResponseDataResultIssues],),  # noqa: E501
             'preview': ([GetCreatorImportResponseDataResultPreview],),  # noqa: E501
             'format': (str, none_type,),  # noqa: E501
         }
@@ -102,8 +103,8 @@ class GetCreatorImportResponseDataResult(ModelNormal):
 
 
     attribute_map = {
-        'issues': 'issues',  # noqa: E501
         'ok': 'ok',  # noqa: E501
+        'issues': 'issues',  # noqa: E501
         'preview': 'preview',  # noqa: E501
         'format': 'format',  # noqa: E501
     }
@@ -115,12 +116,12 @@ class GetCreatorImportResponseDataResult(ModelNormal):
 
     @classmethod
     @convert_js_args_to_python_args
-    def _from_openapi_data(cls, issues, ok, preview, *args, **kwargs):  # noqa: E501
+    def _from_openapi_data(cls, ok, issues, preview, *args, **kwargs):  # noqa: E501
         """GetCreatorImportResponseDataResult - a model defined in OpenAPI
 
         Args:
-            issues ([GetCreatorImportResponseDataResultIssues]):
             ok (bool):
+            issues ([GetCreatorImportResponseDataResultIssues]):
             preview ([GetCreatorImportResponseDataResultPreview]):
 
         Keyword Args:
@@ -182,8 +183,8 @@ class GetCreatorImportResponseDataResult(ModelNormal):
         self._configuration = _configuration
         self._visited_composed_classes = _visited_composed_classes + (self.__class__,)
 
-        self.issues = issues
         self.ok = ok
+        self.issues = issues
         self.preview = preview
         for var_name, var_value in kwargs.items():
             if var_name not in self.attribute_map and \
@@ -205,12 +206,12 @@ class GetCreatorImportResponseDataResult(ModelNormal):
     ])
 
     @convert_js_args_to_python_args
-    def __init__(self, issues, ok, preview, *args, **kwargs):  # noqa: E501
+    def __init__(self, ok, issues, preview, *args, **kwargs):  # noqa: E501
         """GetCreatorImportResponseDataResult - a model defined in OpenAPI
 
         Args:
-            issues ([GetCreatorImportResponseDataResultIssues]):
             ok (bool):
+            issues ([GetCreatorImportResponseDataResultIssues]):
             preview ([GetCreatorImportResponseDataResultPreview]):
 
         Keyword Args:
@@ -270,8 +271,8 @@ class GetCreatorImportResponseDataResult(ModelNormal):
         self._configuration = _configuration
         self._visited_composed_classes = _visited_composed_classes + (self.__class__,)
 
-        self.issues = issues
         self.ok = ok
+        self.issues = issues
         self.preview = preview
         for var_name, var_value in kwargs.items():
             if var_name not in self.attribute_map and \

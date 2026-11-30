@@ -59,6 +59,7 @@ class GetWorldGameMineResponseDataTabsItem(ModelSimple):
             'REWARDS': "rewards",
             'ACCESS': "access",
             'PLACES': "places",
+            'LOCALIZATION': "localization",
             'VERSIONS': "versions",
             'ASSETS': "assets",
             'SAFETY': "safety",
@@ -117,10 +118,10 @@ class GetWorldGameMineResponseDataTabsItem(ModelSimple):
         Note that value can be passed either in args or in kwargs, but not in both.
 
         Args:
-            args[0] (str):, must be one of ["settings", "overview", "details", "badges", "rewards", "access", "places", "versions", "assets", "safety", "collaborators", "monetize", "live-ops", "servers", ]  # noqa: E501
+            args[0] (str):, must be one of ["settings", "overview", "details", "badges", "rewards", "access", "places", "localization", "versions", "assets", "safety", "collaborators", "monetize", "live-ops", "servers", ]  # noqa: E501
 
         Keyword Args:
-            value (str):, must be one of ["settings", "overview", "details", "badges", "rewards", "access", "places", "versions", "assets", "safety", "collaborators", "monetize", "live-ops", "servers", ]  # noqa: E501
+            value (str):, must be one of ["settings", "overview", "details", "badges", "rewards", "access", "places", "localization", "versions", "assets", "safety", "collaborators", "monetize", "live-ops", "servers", ]  # noqa: E501
             _check_type (bool): if True, values for parameters in openapi_types
                                 will be type checked and a TypeError will be
                                 raised if the wrong type is input.
@@ -207,10 +208,10 @@ class GetWorldGameMineResponseDataTabsItem(ModelSimple):
         Note that value can be passed either in args or in kwargs, but not in both.
 
         Args:
-            args[0] (str):, must be one of ["settings", "overview", "details", "badges", "rewards", "access", "places", "versions", "assets", "safety", "collaborators", "monetize", "live-ops", "servers", ]  # noqa: E501
+            args[0] (str):, must be one of ["settings", "overview", "details", "badges", "rewards", "access", "places", "localization", "versions", "assets", "safety", "collaborators", "monetize", "live-ops", "servers", ]  # noqa: E501
 
         Keyword Args:
-            value (str):, must be one of ["settings", "overview", "details", "badges", "rewards", "access", "places", "versions", "assets", "safety", "collaborators", "monetize", "live-ops", "servers", ]  # noqa: E501
+            value (str):, must be one of ["settings", "overview", "details", "badges", "rewards", "access", "places", "localization", "versions", "assets", "safety", "collaborators", "monetize", "live-ops", "servers", ]  # noqa: E501
             _check_type (bool): if True, values for parameters in openapi_types
                                 will be type checked and a TypeError will be
                                 raised if the wrong type is input.

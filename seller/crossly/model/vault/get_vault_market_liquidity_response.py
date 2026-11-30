@@ -60,8 +60,8 @@ class GetVaultMarketLiquidityResponse(ModelNormal):
 
     allowed_values = {
         ('peer_group',): {
-            'CATEGORY': "category",
             'ALL': "all",
+            'CATEGORY': "category",
         },
         ('bucket',): {
             'None': None,

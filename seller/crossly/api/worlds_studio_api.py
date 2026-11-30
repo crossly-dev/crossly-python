@@ -21,15 +21,23 @@ from crossly.model_utils import (  # noqa: F401
     none_type,
     validate_and_convert_types
 )
+from crossly.model.world.create_world_experience_asset_mesh_check_request import CreateWorldExperienceAssetMeshCheckRequest
 from crossly.model.world.create_world_experience_asset_mesh_check_response import CreateWorldExperienceAssetMeshCheckResponse
+from crossly.model.world.create_world_experience_asset_mesh_request import CreateWorldExperienceAssetMeshRequest
 from crossly.model.world.create_world_experience_asset_mesh_response import CreateWorldExperienceAssetMeshResponse
+from crossly.model.world.create_world_experience_place_assistant_apply_request import CreateWorldExperiencePlaceAssistantApplyRequest
 from crossly.model.world.create_world_experience_place_assistant_apply_response import CreateWorldExperiencePlaceAssistantApplyResponse
+from crossly.model.world.create_world_experience_place_assistant_request import CreateWorldExperiencePlaceAssistantRequest
 from crossly.model.world.create_world_experience_place_assistant_response import CreateWorldExperiencePlaceAssistantResponse
+from crossly.model.world.create_world_experience_place_studio_edit_request import CreateWorldExperiencePlaceStudioEditRequest
 from crossly.model.world.create_world_experience_place_studio_edit_response import CreateWorldExperiencePlaceStudioEditResponse
+from crossly.model.world.create_world_experience_place_studio_insert_asset_request import CreateWorldExperiencePlaceStudioInsertAssetRequest
 from crossly.model.world.create_world_experience_place_studio_insert_asset_response import CreateWorldExperiencePlaceStudioInsertAssetResponse
 from crossly.model.world.create_world_experience_place_studio_playtest_response import CreateWorldExperiencePlaceStudioPlaytestResponse
 from crossly.model.world.create_world_experience_place_studio_playtest_stop_response import CreateWorldExperiencePlaceStudioPlaytestStopResponse
+from crossly.model.world.create_world_experience_place_studio_publish_request import CreateWorldExperiencePlaceStudioPublishRequest
 from crossly.model.world.create_world_experience_place_studio_publish_response import CreateWorldExperiencePlaceStudioPublishResponse
+from crossly.model.world.create_world_experience_place_studio_script_commit_request import CreateWorldExperiencePlaceStudioScriptCommitRequest
 from crossly.model.world.create_world_experience_place_studio_script_commit_response import CreateWorldExperiencePlaceStudioScriptCommitResponse
 from crossly.model.world.delete_world_experience_place_collab_script_response import DeleteWorldExperiencePlaceCollabScriptResponse
 from crossly.model.common.error import Error
@@ -43,6 +51,7 @@ from crossly.model.world.get_world_experience_place_studio_snapshot_response imp
 from crossly.model.world.get_world_experience_place_studio_tree_response import GetWorldExperiencePlaceStudioTreeResponse
 from crossly.model.world.get_world_studio_class_response import GetWorldStudioClassResponse
 from crossly.model.world.list_world_experience_assets_response import ListWorldExperienceAssetsResponse
+from crossly.model.world.update_world_experience_place_studio_script_request import UpdateWorldExperiencePlaceStudioScriptRequest
 from crossly.model.world.update_world_experience_place_studio_script_response import UpdateWorldExperiencePlaceStudioScriptResponse
 
 
@@ -71,6 +80,7 @@ class WorldsStudioApi(object):
             params_map={
                 'all': [
                     'experience_id',
+                    'create_world_experience_asset_mesh_request',
                 ],
                 'required': [
                     'experience_id',
@@ -90,12 +100,15 @@ class WorldsStudioApi(object):
                 'openapi_types': {
                     'experience_id':
                         (str,),
+                    'create_world_experience_asset_mesh_request':
+                        (CreateWorldExperienceAssetMeshRequest,),
                 },
                 'attribute_map': {
                     'experience_id': 'experienceId',
                 },
                 'location_map': {
                     'experience_id': 'path',
+                    'create_world_experience_asset_mesh_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -104,7 +117,9 @@ class WorldsStudioApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -122,6 +137,7 @@ class WorldsStudioApi(object):
             params_map={
                 'all': [
                     'experience_id',
+                    'create_world_experience_asset_mesh_check_request',
                 ],
                 'required': [
                     'experience_id',
@@ -141,12 +157,15 @@ class WorldsStudioApi(object):
                 'openapi_types': {
                     'experience_id':
                         (str,),
+                    'create_world_experience_asset_mesh_check_request':
+                        (CreateWorldExperienceAssetMeshCheckRequest,),
                 },
                 'attribute_map': {
                     'experience_id': 'experienceId',
                 },
                 'location_map': {
                     'experience_id': 'path',
+                    'create_world_experience_asset_mesh_check_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -155,7 +174,9 @@ class WorldsStudioApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -174,6 +195,7 @@ class WorldsStudioApi(object):
                 'all': [
                     'experience_id',
                     'place_id',
+                    'create_world_experience_place_assistant_request',
                 ],
                 'required': [
                     'experience_id',
@@ -196,6 +218,8 @@ class WorldsStudioApi(object):
                         (str,),
                     'place_id':
                         (str,),
+                    'create_world_experience_place_assistant_request':
+                        (CreateWorldExperiencePlaceAssistantRequest,),
                 },
                 'attribute_map': {
                     'experience_id': 'experienceId',
@@ -204,6 +228,7 @@ class WorldsStudioApi(object):
                 'location_map': {
                     'experience_id': 'path',
                     'place_id': 'path',
+                    'create_world_experience_place_assistant_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -212,7 +237,9 @@ class WorldsStudioApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -231,6 +258,7 @@ class WorldsStudioApi(object):
                 'all': [
                     'experience_id',
                     'place_id',
+                    'create_world_experience_place_assistant_apply_request',
                 ],
                 'required': [
                     'experience_id',
@@ -253,6 +281,8 @@ class WorldsStudioApi(object):
                         (str,),
                     'place_id':
                         (str,),
+                    'create_world_experience_place_assistant_apply_request':
+                        (CreateWorldExperiencePlaceAssistantApplyRequest,),
                 },
                 'attribute_map': {
                     'experience_id': 'experienceId',
@@ -261,6 +291,7 @@ class WorldsStudioApi(object):
                 'location_map': {
                     'experience_id': 'path',
                     'place_id': 'path',
+                    'create_world_experience_place_assistant_apply_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -269,7 +300,9 @@ class WorldsStudioApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -288,6 +321,7 @@ class WorldsStudioApi(object):
                 'all': [
                     'experience_id',
                     'place_id',
+                    'create_world_experience_place_studio_edit_request',
                 ],
                 'required': [
                     'experience_id',
@@ -310,6 +344,8 @@ class WorldsStudioApi(object):
                         (str,),
                     'place_id':
                         (str,),
+                    'create_world_experience_place_studio_edit_request':
+                        (CreateWorldExperiencePlaceStudioEditRequest,),
                 },
                 'attribute_map': {
                     'experience_id': 'experienceId',
@@ -318,6 +354,7 @@ class WorldsStudioApi(object):
                 'location_map': {
                     'experience_id': 'path',
                     'place_id': 'path',
+                    'create_world_experience_place_studio_edit_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -326,7 +363,9 @@ class WorldsStudioApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -345,6 +384,7 @@ class WorldsStudioApi(object):
                 'all': [
                     'experience_id',
                     'place_id',
+                    'create_world_experience_place_studio_insert_asset_request',
                 ],
                 'required': [
                     'experience_id',
@@ -367,6 +407,8 @@ class WorldsStudioApi(object):
                         (str,),
                     'place_id':
                         (str,),
+                    'create_world_experience_place_studio_insert_asset_request':
+                        (CreateWorldExperiencePlaceStudioInsertAssetRequest,),
                 },
                 'attribute_map': {
                     'experience_id': 'experienceId',
@@ -375,6 +417,7 @@ class WorldsStudioApi(object):
                 'location_map': {
                     'experience_id': 'path',
                     'place_id': 'path',
+                    'create_world_experience_place_studio_insert_asset_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -383,7 +426,9 @@ class WorldsStudioApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -516,6 +561,7 @@ class WorldsStudioApi(object):
                 'all': [
                     'experience_id',
                     'place_id',
+                    'create_world_experience_place_studio_publish_request',
                 ],
                 'required': [
                     'experience_id',
@@ -538,6 +584,8 @@ class WorldsStudioApi(object):
                         (str,),
                     'place_id':
                         (str,),
+                    'create_world_experience_place_studio_publish_request':
+                        (CreateWorldExperiencePlaceStudioPublishRequest,),
                 },
                 'attribute_map': {
                     'experience_id': 'experienceId',
@@ -546,6 +594,7 @@ class WorldsStudioApi(object):
                 'location_map': {
                     'experience_id': 'path',
                     'place_id': 'path',
+                    'create_world_experience_place_studio_publish_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -554,7 +603,9 @@ class WorldsStudioApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -573,6 +624,7 @@ class WorldsStudioApi(object):
                 'all': [
                     'experience_id',
                     'place_id',
+                    'create_world_experience_place_studio_script_commit_request',
                 ],
                 'required': [
                     'experience_id',
@@ -595,6 +647,8 @@ class WorldsStudioApi(object):
                         (str,),
                     'place_id':
                         (str,),
+                    'create_world_experience_place_studio_script_commit_request':
+                        (CreateWorldExperiencePlaceStudioScriptCommitRequest,),
                 },
                 'attribute_map': {
                     'experience_id': 'experienceId',
@@ -603,6 +657,7 @@ class WorldsStudioApi(object):
                 'location_map': {
                     'experience_id': 'path',
                     'place_id': 'path',
+                    'create_world_experience_place_studio_script_commit_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -611,7 +666,9 @@ class WorldsStudioApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -630,10 +687,12 @@ class WorldsStudioApi(object):
                 'all': [
                     'experience_id',
                     'place_id',
+                    'path',
                 ],
                 'required': [
                     'experience_id',
                     'place_id',
+                    'path',
                 ],
                 'nullable': [
                 ],
@@ -652,14 +711,18 @@ class WorldsStudioApi(object):
                         (str,),
                     'place_id':
                         (str,),
+                    'path':
+                        (str,),
                 },
                 'attribute_map': {
                     'experience_id': 'experienceId',
                     'place_id': 'placeId',
+                    'path': 'path',
                 },
                 'location_map': {
                     'experience_id': 'path',
                     'place_id': 'path',
+                    'path': 'query',
                 },
                 'collection_format_map': {
                 }
@@ -731,6 +794,10 @@ class WorldsStudioApi(object):
                 'all': [
                     'experience_id',
                     'place_id',
+                    'name',
+                    '_class',
+                    'tag',
+                    'limit',
                 ],
                 'required': [
                     'experience_id',
@@ -753,14 +820,30 @@ class WorldsStudioApi(object):
                         (str,),
                     'place_id':
                         (str,),
+                    'name':
+                        (str,),
+                    '_class':
+                        (str,),
+                    'tag':
+                        (str,),
+                    'limit':
+                        (float,),
                 },
                 'attribute_map': {
                     'experience_id': 'experienceId',
                     'place_id': 'placeId',
+                    'name': 'name',
+                    '_class': 'class',
+                    'tag': 'tag',
+                    'limit': 'limit',
                 },
                 'location_map': {
                     'experience_id': 'path',
                     'place_id': 'path',
+                    'name': 'query',
+                    '_class': 'query',
+                    'tag': 'query',
+                    'limit': 'query',
                 },
                 'collection_format_map': {
                 }
@@ -788,6 +871,8 @@ class WorldsStudioApi(object):
                 'all': [
                     'experience_id',
                     'place_id',
+                    'path',
+                    'id',
                 ],
                 'required': [
                     'experience_id',
@@ -810,14 +895,22 @@ class WorldsStudioApi(object):
                         (str,),
                     'place_id':
                         (str,),
+                    'path':
+                        (str,),
+                    'id':
+                        (str,),
                 },
                 'attribute_map': {
                     'experience_id': 'experienceId',
                     'place_id': 'placeId',
+                    'path': 'path',
+                    'id': 'id',
                 },
                 'location_map': {
                     'experience_id': 'path',
                     'place_id': 'path',
+                    'path': 'query',
+                    'id': 'query',
                 },
                 'collection_format_map': {
                 }
@@ -845,6 +938,11 @@ class WorldsStudioApi(object):
                 'all': [
                     'experience_id',
                     'place_id',
+                    'since',
+                    'server_id',
+                    'level',
+                    'scope',
+                    'limit',
                 ],
                 'required': [
                     'experience_id',
@@ -853,6 +951,8 @@ class WorldsStudioApi(object):
                 'nullable': [
                 ],
                 'enum': [
+                    'level',
+                    'scope',
                 ],
                 'validation': [
                 ]
@@ -861,20 +961,51 @@ class WorldsStudioApi(object):
                 'validations': {
                 },
                 'allowed_values': {
+                    ('level',): {
+
+                        "INFO": "info",
+                        "ERROR": "error",
+                        "WARN": "warn"
+                    },
+                    ('scope',): {
+
+                        "ALL": "all",
+                        "TEST": "test"
+                    },
                 },
                 'openapi_types': {
                     'experience_id':
                         (str,),
                     'place_id':
                         (str,),
+                    'since':
+                        (float,),
+                    'server_id':
+                        (str,),
+                    'level':
+                        (str,),
+                    'scope':
+                        (str,),
+                    'limit':
+                        (float,),
                 },
                 'attribute_map': {
                     'experience_id': 'experienceId',
                     'place_id': 'placeId',
+                    'since': 'since',
+                    'server_id': 'serverId',
+                    'level': 'level',
+                    'scope': 'scope',
+                    'limit': 'limit',
                 },
                 'location_map': {
                     'experience_id': 'path',
                     'place_id': 'path',
+                    'since': 'query',
+                    'server_id': 'query',
+                    'level': 'query',
+                    'scope': 'query',
+                    'limit': 'query',
                 },
                 'collection_format_map': {
                 }
@@ -959,10 +1090,12 @@ class WorldsStudioApi(object):
                 'all': [
                     'experience_id',
                     'place_id',
+                    'path',
                 ],
                 'required': [
                     'experience_id',
                     'place_id',
+                    'path',
                 ],
                 'nullable': [
                 ],
@@ -981,14 +1114,18 @@ class WorldsStudioApi(object):
                         (str,),
                     'place_id':
                         (str,),
+                    'path':
+                        (str,),
                 },
                 'attribute_map': {
                     'experience_id': 'experienceId',
                     'place_id': 'placeId',
+                    'path': 'path',
                 },
                 'location_map': {
                     'experience_id': 'path',
                     'place_id': 'path',
+                    'path': 'query',
                 },
                 'collection_format_map': {
                 }
@@ -1016,6 +1153,9 @@ class WorldsStudioApi(object):
                 'all': [
                     'experience_id',
                     'place_id',
+                    'path',
+                    'view',
+                    'labels',
                 ],
                 'required': [
                     'experience_id',
@@ -1024,6 +1164,8 @@ class WorldsStudioApi(object):
                 'nullable': [
                 ],
                 'enum': [
+                    'view',
+                    'labels',
                 ],
                 'validation': [
                 ]
@@ -1032,20 +1174,42 @@ class WorldsStudioApi(object):
                 'validations': {
                 },
                 'allowed_values': {
+                    ('view',): {
+
+                        "TOP": "top",
+                        "FRONT": "front"
+                    },
+                    ('labels',): {
+
+                        "TRUE": "true",
+                        "FALSE": "false"
+                    },
                 },
                 'openapi_types': {
                     'experience_id':
                         (str,),
                     'place_id':
                         (str,),
+                    'path':
+                        (str,),
+                    'view':
+                        (str,),
+                    'labels':
+                        (str,),
                 },
                 'attribute_map': {
                     'experience_id': 'experienceId',
                     'place_id': 'placeId',
+                    'path': 'path',
+                    'view': 'view',
+                    'labels': 'labels',
                 },
                 'location_map': {
                     'experience_id': 'path',
                     'place_id': 'path',
+                    'path': 'query',
+                    'view': 'query',
+                    'labels': 'query',
                 },
                 'collection_format_map': {
                 }
@@ -1073,6 +1237,8 @@ class WorldsStudioApi(object):
                 'all': [
                     'experience_id',
                     'place_id',
+                    'path',
+                    'depth',
                 ],
                 'required': [
                     'experience_id',
@@ -1095,14 +1261,22 @@ class WorldsStudioApi(object):
                         (str,),
                     'place_id':
                         (str,),
+                    'path':
+                        (str,),
+                    'depth':
+                        (float,),
                 },
                 'attribute_map': {
                     'experience_id': 'experienceId',
                     'place_id': 'placeId',
+                    'path': 'path',
+                    'depth': 'depth',
                 },
                 'location_map': {
                     'experience_id': 'path',
                     'place_id': 'path',
+                    'path': 'query',
+                    'depth': 'query',
                 },
                 'collection_format_map': {
                 }
@@ -1128,6 +1302,7 @@ class WorldsStudioApi(object):
             },
             params_map={
                 'all': [
+                    'name',
                 ],
                 'required': [],
                 'nullable': [
@@ -1143,10 +1318,14 @@ class WorldsStudioApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'name':
+                        (str,),
                 },
                 'attribute_map': {
+                    'name': 'name',
                 },
                 'location_map': {
+                    'name': 'query',
                 },
                 'collection_format_map': {
                 }
@@ -1173,6 +1352,7 @@ class WorldsStudioApi(object):
             params_map={
                 'all': [
                     'experience_id',
+                    'limit',
                 ],
                 'required': [
                     'experience_id',
@@ -1192,12 +1372,16 @@ class WorldsStudioApi(object):
                 'openapi_types': {
                     'experience_id':
                         (str,),
+                    'limit':
+                        (float,),
                 },
                 'attribute_map': {
                     'experience_id': 'experienceId',
+                    'limit': 'limit',
                 },
                 'location_map': {
                     'experience_id': 'path',
+                    'limit': 'query',
                 },
                 'collection_format_map': {
                 }
@@ -1225,6 +1409,7 @@ class WorldsStudioApi(object):
                 'all': [
                     'experience_id',
                     'place_id',
+                    'update_world_experience_place_studio_script_request',
                 ],
                 'required': [
                     'experience_id',
@@ -1247,6 +1432,8 @@ class WorldsStudioApi(object):
                         (str,),
                     'place_id':
                         (str,),
+                    'update_world_experience_place_studio_script_request':
+                        (UpdateWorldExperiencePlaceStudioScriptRequest,),
                 },
                 'attribute_map': {
                     'experience_id': 'experienceId',
@@ -1255,6 +1442,7 @@ class WorldsStudioApi(object):
                 'location_map': {
                     'experience_id': 'path',
                     'place_id': 'path',
+                    'update_world_experience_place_studio_script_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -1263,7 +1451,9 @@ class WorldsStudioApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -1285,6 +1475,7 @@ class WorldsStudioApi(object):
             experience_id (str):
 
         Keyword Args:
+            create_world_experience_asset_mesh_request (CreateWorldExperienceAssetMeshRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -1362,6 +1553,7 @@ class WorldsStudioApi(object):
             experience_id (str):
 
         Keyword Args:
+            create_world_experience_asset_mesh_check_request (CreateWorldExperienceAssetMeshCheckRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -1441,6 +1633,7 @@ class WorldsStudioApi(object):
             place_id (str):
 
         Keyword Args:
+            create_world_experience_place_assistant_request (CreateWorldExperiencePlaceAssistantRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -1522,6 +1715,7 @@ class WorldsStudioApi(object):
             place_id (str):
 
         Keyword Args:
+            create_world_experience_place_assistant_apply_request (CreateWorldExperiencePlaceAssistantApplyRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -1603,6 +1797,7 @@ class WorldsStudioApi(object):
             place_id (str):
 
         Keyword Args:
+            create_world_experience_place_studio_edit_request (CreateWorldExperiencePlaceStudioEditRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -1684,6 +1879,7 @@ class WorldsStudioApi(object):
             place_id (str):
 
         Keyword Args:
+            create_world_experience_place_studio_insert_asset_request (CreateWorldExperiencePlaceStudioInsertAssetRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -1927,6 +2123,7 @@ class WorldsStudioApi(object):
             place_id (str):
 
         Keyword Args:
+            create_world_experience_place_studio_publish_request (CreateWorldExperiencePlaceStudioPublishRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -2008,6 +2205,7 @@ class WorldsStudioApi(object):
             place_id (str):
 
         Keyword Args:
+            create_world_experience_place_studio_script_commit_request (CreateWorldExperiencePlaceStudioScriptCommitRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -2074,6 +2272,7 @@ class WorldsStudioApi(object):
         self,
         experience_id,
         place_id,
+        path,
         **kwargs
     ):
         """Discard your draft of a script.  # noqa: E501
@@ -2081,12 +2280,13 @@ class WorldsStudioApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.delete_world_experience_place_studio_script(experience_id, place_id, async_req=True)
+        >>> thread = api.delete_world_experience_place_studio_script(experience_id, place_id, path, async_req=True)
         >>> result = thread.get()
 
         Args:
             experience_id (str):
             place_id (str):
+            path (str):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -2149,6 +2349,8 @@ class WorldsStudioApi(object):
             experience_id
         kwargs['place_id'] = \
             place_id
+        kwargs['path'] = \
+            path
         return self.delete_world_experience_place_studio_script_endpoint.call_with_http_info(**kwargs)
 
     def get_world_assistant_status(
@@ -2242,6 +2444,10 @@ class WorldsStudioApi(object):
             place_id (str):
 
         Keyword Args:
+            name (str): [optional]
+            _class (str): [optional]
+            tag (str): [optional]
+            limit (float): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -2323,6 +2529,8 @@ class WorldsStudioApi(object):
             place_id (str):
 
         Keyword Args:
+            path (str): [optional]
+            id (str): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -2404,6 +2612,11 @@ class WorldsStudioApi(object):
             place_id (str):
 
         Keyword Args:
+            since (float): [optional]
+            server_id (str): [optional]
+            level (str): [optional]
+            scope (str): [optional]
+            limit (float): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -2551,6 +2764,7 @@ class WorldsStudioApi(object):
         self,
         experience_id,
         place_id,
+        path,
         **kwargs
     ):
         """A script's current source, your draft of it (if any, with whether someone committed since) and the lint of each.  # noqa: E501
@@ -2558,12 +2772,13 @@ class WorldsStudioApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.get_world_experience_place_studio_script(experience_id, place_id, async_req=True)
+        >>> thread = api.get_world_experience_place_studio_script(experience_id, place_id, path, async_req=True)
         >>> result = thread.get()
 
         Args:
             experience_id (str):
             place_id (str):
+            path (str):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -2626,6 +2841,8 @@ class WorldsStudioApi(object):
             experience_id
         kwargs['place_id'] = \
             place_id
+        kwargs['path'] = \
+            path
         return self.get_world_experience_place_studio_script_endpoint.call_with_http_info(**kwargs)
 
     def get_world_experience_place_studio_snapshot(
@@ -2647,6 +2864,9 @@ class WorldsStudioApi(object):
             place_id (str):
 
         Keyword Args:
+            path (str): [optional]
+            view (str): [optional]
+            labels (str): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -2728,6 +2948,8 @@ class WorldsStudioApi(object):
             place_id (str):
 
         Keyword Args:
+            path (str): [optional]
+            depth (float): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -2804,6 +3026,7 @@ class WorldsStudioApi(object):
 
 
         Keyword Args:
+            name (str): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -2879,6 +3102,7 @@ class WorldsStudioApi(object):
             experience_id (str):
 
         Keyword Args:
+            limit (float): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -2958,6 +3182,7 @@ class WorldsStudioApi(object):
             place_id (str):
 
         Keyword Args:
+            update_world_experience_place_studio_script_request (UpdateWorldExperiencePlaceStudioScriptRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object

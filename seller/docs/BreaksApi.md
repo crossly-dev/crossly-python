@@ -14,7 +14,7 @@ Method | HTTP request | Description
 
 
 # **create_break**
-> CreateBreakResponse create_break()
+> CreateBreakResponse create_break(create_break_request)
 
 Start a break on one of your listings: pick (buyers choose a spot) or random (drawn). The seed is committed now and revealed at the draw.
 
@@ -26,6 +26,7 @@ Start a break on one of your listings: pick (buyers choose a spot) or random (dr
 import time
 import crossly
 from crossly.api import breaks_api
+from crossly.model.breaks.create_break_request import CreateBreakRequest
 from crossly.model.common.error import Error
 from crossly.model.breaks.create_break_response import CreateBreakResponse
 from pprint import pprint
@@ -49,11 +50,19 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = breaks_api.BreaksApi(api_client)
+    create_break_request = CreateBreakRequest(
+        listing_slug="listing_slug_example",
+        title="title_example",
+        format="pick",
+        spots=None,
+        product="product_example",
+        stream_id="stream_id_example",
+    ) # CreateBreakRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Start a break on one of your listings: pick (buyers choose a spot) or random (drawn). The seed is committed now and revealed at the draw.
-        api_response = api_instance.create_break()
+        api_response = api_instance.create_break(create_break_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling BreaksApi->create_break: %s\n" % e)
@@ -61,7 +70,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_break_request** | **CreateBreakRequest**|  |
 
 ### Return type
 
@@ -73,7 +85,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -338,7 +350,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_break_spot_hit**
-> UpdateGroupBuyResponse create_break_spot_hit(id, spot_id)
+> UpdateGroupBuyResponse create_break_spot_hit(id, spot_id, create_break_spot_hit_request)
 
 Record what a spot pulled.
 
@@ -351,6 +363,7 @@ import time
 import crossly
 from crossly.api import breaks_api
 from crossly.model.group.update_group_buy_response import UpdateGroupBuyResponse
+from crossly.model.breaks.create_break_spot_hit_request import CreateBreakSpotHitRequest
 from crossly.model.common.error import Error
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -375,11 +388,14 @@ with crossly.ApiClient(configuration) as api_client:
     api_instance = breaks_api.BreaksApi(api_client)
     id = "id_example" # str | 
     spot_id = "spotId_example" # str | 
+    create_break_spot_hit_request = CreateBreakSpotHitRequest(
+        hits="hits_example",
+    ) # CreateBreakSpotHitRequest | 
 
     # example passing only required values which don't have defaults set
     try:
         # Record what a spot pulled.
-        api_response = api_instance.create_break_spot_hit(id, spot_id)
+        api_response = api_instance.create_break_spot_hit(id, spot_id, create_break_spot_hit_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling BreaksApi->create_break_spot_hit: %s\n" % e)
@@ -392,6 +408,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
  **spot_id** | **str**|  |
+ **create_break_spot_hit_request** | **CreateBreakSpotHitRequest**|  |
 
 ### Return type
 
@@ -403,7 +420,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 

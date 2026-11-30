@@ -30,8 +30,8 @@ from crossly.exceptions import ApiAttributeError
 
 
 def lazy_import():
-    from crossly.model.trade.create_trade_block_set_recipe_response_recipe_members import CreateTradeBlockSetRecipeResponseRecipeMembers
-    globals()['CreateTradeBlockSetRecipeResponseRecipeMembers'] = CreateTradeBlockSetRecipeResponseRecipeMembers
+    from crossly.model.trade.create_trade_block_evolution_recipe_request_input_a import CreateTradeBlockEvolutionRecipeRequestInputA
+    globals()['CreateTradeBlockEvolutionRecipeRequestInputA'] = CreateTradeBlockEvolutionRecipeRequestInputA
 
 
 class CreateTradeBlockSetRecipeResponseRecipe(ModelNormal):
@@ -86,12 +86,12 @@ class CreateTradeBlockSetRecipeResponseRecipe(ModelNormal):
             'created_at': (datetime,),  # noqa: E501
             'updated_at': (datetime,),  # noqa: E501
             'version': (float,),  # noqa: E501
-            'members': ([CreateTradeBlockSetRecipeResponseRecipeMembers],),  # noqa: E501
+            'members': ([CreateTradeBlockEvolutionRecipeRequestInputA],),  # noqa: E501
             'merchant_id': (str,),  # noqa: E501
             'creator_subject_id': (str,),  # noqa: E501
             'output_cosmetic_id': (str,),  # noqa: E501
-            'reviewed_at': (datetime, none_type,),  # noqa: E501
             'note': (str, none_type,),  # noqa: E501
+            'reviewed_at': (datetime, none_type,),  # noqa: E501
             'frozen_at': (datetime, none_type,),  # noqa: E501
         }
 
@@ -111,8 +111,8 @@ class CreateTradeBlockSetRecipeResponseRecipe(ModelNormal):
         'merchant_id': 'merchantId',  # noqa: E501
         'creator_subject_id': 'creatorSubjectId',  # noqa: E501
         'output_cosmetic_id': 'outputCosmeticId',  # noqa: E501
-        'reviewed_at': 'reviewedAt',  # noqa: E501
         'note': 'note',  # noqa: E501
+        'reviewed_at': 'reviewedAt',  # noqa: E501
         'frozen_at': 'frozenAt',  # noqa: E501
     }
 
@@ -133,7 +133,7 @@ class CreateTradeBlockSetRecipeResponseRecipe(ModelNormal):
             created_at (datetime):
             updated_at (datetime):
             version (float):
-            members ([CreateTradeBlockSetRecipeResponseRecipeMembers]):
+            members ([CreateTradeBlockEvolutionRecipeRequestInputA]):
             merchant_id (str):
             creator_subject_id (str):
             output_cosmetic_id (str):
@@ -169,8 +169,8 @@ class CreateTradeBlockSetRecipeResponseRecipe(ModelNormal):
                                 Animal class but this time we won't travel
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
-            reviewed_at (datetime, none_type): [optional]  # noqa: E501
             note (str, none_type): [optional]  # noqa: E501
+            reviewed_at (datetime, none_type): [optional]  # noqa: E501
             frozen_at (datetime, none_type): [optional]  # noqa: E501
         """
 
@@ -239,7 +239,7 @@ class CreateTradeBlockSetRecipeResponseRecipe(ModelNormal):
             created_at (datetime):
             updated_at (datetime):
             version (float):
-            members ([CreateTradeBlockSetRecipeResponseRecipeMembers]):
+            members ([CreateTradeBlockEvolutionRecipeRequestInputA]):
             merchant_id (str):
             creator_subject_id (str):
             output_cosmetic_id (str):
@@ -275,8 +275,8 @@ class CreateTradeBlockSetRecipeResponseRecipe(ModelNormal):
                                 Animal class but this time we won't travel
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
-            reviewed_at (datetime, none_type): [optional]  # noqa: E501
             note (str, none_type): [optional]  # noqa: E501
+            reviewed_at (datetime, none_type): [optional]  # noqa: E501
             frozen_at (datetime, none_type): [optional]  # noqa: E501
         """
 

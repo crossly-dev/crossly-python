@@ -56,8 +56,8 @@ class GetEventPolicyResponseDataRules(ModelNormal):
 
     allowed_values = {
         ('scope',): {
-            'PLATFORM': "platform",
             'APP': "app",
+            'PLATFORM': "platform",
             'GLOBAL': "global",
         },
         ('event',): {
@@ -74,8 +74,8 @@ class GetEventPolicyResponseDataRules(ModelNormal):
             'LISTING_ENDED': "listing_ended",
         },
         ('ownership',): {
-            'IMPORTED': "imported",
             'CROSSLY': "crossly",
+            'IMPORTED': "imported",
             'OTHER_TOOL': "other_tool",
             'APP_MANAGED': "app_managed",
             'UNTRACKED': "untracked",

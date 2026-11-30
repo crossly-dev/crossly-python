@@ -21,30 +21,57 @@ from crossly.model_utils import (  # noqa: F401
     none_type,
     validate_and_convert_types
 )
+from crossly.model.account.create_account_request import CreateAccountRequest
 from crossly.model.account.create_account_response import CreateAccountResponse
 from crossly.model.connection.create_connection_cardnexus_api_key_response import CreateConnectionCardnexusApiKeyResponse
+from crossly.model.connection.create_connection_email_check_response import CreateConnectionEmailCheckResponse
+from crossly.model.connection.create_connection_email_imap_request import CreateConnectionEmailImapRequest
 from crossly.model.connection.create_connection_email_imap_response import CreateConnectionEmailImapResponse
+from crossly.model.connection.create_connection_email_imap_test_request import CreateConnectionEmailImapTestRequest
 from crossly.model.connection.create_connection_email_imap_test_response import CreateConnectionEmailImapTestResponse
 from crossly.model.connection.create_connection_lightspeed_x_token_request import CreateConnectionLightspeedXTokenRequest
 from crossly.model.connection.create_connection_lightspeed_x_token_response import CreateConnectionLightspeedXTokenResponse
+from crossly.model.connection.create_connection_store_attach_request import CreateConnectionStoreAttachRequest
+from crossly.model.connection.create_connection_store_attach_response import CreateConnectionStoreAttachResponse
+from crossly.model.connection.create_connection_store_copy_request import CreateConnectionStoreCopyRequest
+from crossly.model.connection.create_connection_store_copy_response import CreateConnectionStoreCopyResponse
+from crossly.model.connection.create_connection_store_detach_response import CreateConnectionStoreDetachResponse
+from crossly.model.platform.create_platform_account_connect_request import CreatePlatformAccountConnectRequest
 from crossly.model.platform.create_platform_account_connect_response import CreatePlatformAccountConnectResponse
 from crossly.model.platform.create_platform_account_disconnect_response import CreatePlatformAccountDisconnectResponse
 from crossly.model.platform.create_platform_account_history_import_request import CreatePlatformAccountHistoryImportRequest
 from crossly.model.platform.create_platform_account_history_import_response import CreatePlatformAccountHistoryImportResponse
 from crossly.model.platform.create_platform_account_refresh_status_response import CreatePlatformAccountRefreshStatusResponse
+from crossly.model.connection.delete_connection_email_response import DeleteConnectionEmailResponse
+from crossly.model.connection.delete_connection_own_app_response import DeleteConnectionOwnAppResponse
 from crossly.model.common.error import Error
+from crossly.model.channel.get_channel_account_history_import_response import GetChannelAccountHistoryImportResponse
 from crossly.model.connection.get_connection_email_response import GetConnectionEmailResponse
 from crossly.model.connection.get_connection_extension_online_response import GetConnectionExtensionOnlineResponse
 from crossly.model.connection.get_connection_policy_management_option_response import GetConnectionPolicyManagementOptionResponse
+from crossly.model.connection.get_connection_store_response import GetConnectionStoreResponse
 from crossly.model.common.get_oauth_init_response import GetOauthInitResponse
 from crossly.model.platform.get_platform_limit_response import GetPlatformLimitResponse
 from crossly.model.account.list_accounts_response import ListAccountsResponse
+from crossly.model.connection.list_connection_email_emails_response import ListConnectionEmailEmailsResponse
+from crossly.model.connection.list_connection_email_response import ListConnectionEmailResponse
+from crossly.model.connection.list_connection_own_apps_response import ListConnectionOwnAppsResponse
 from crossly.model.connection.list_connection_policy_management_item import ListConnectionPolicyManagementItem
 from crossly.model.connection.list_connection_policy_management_response import ListConnectionPolicyManagementResponse
 from crossly.model.connection.list_connections_response import ListConnectionsResponse
+from crossly.model.platform.list_platforms_response import ListPlatformsResponse
 from crossly.model.common.ok_response import OkResponse
 from crossly.model.common.success_response import SuccessResponse
+from crossly.model.channel.update_channel_account_history_import_request import UpdateChannelAccountHistoryImportRequest
+from crossly.model.channel.update_channel_account_history_import_response import UpdateChannelAccountHistoryImportResponse
+from crossly.model.connection.update_connection_email_imap_request import UpdateConnectionEmailImapRequest
+from crossly.model.connection.update_connection_email_response import UpdateConnectionEmailResponse
+from crossly.model.connection.update_connection_own_app_request import UpdateConnectionOwnAppRequest
+from crossly.model.connection.update_connection_own_app_response import UpdateConnectionOwnAppResponse
+from crossly.model.connection.update_connection_policy_management_request import UpdateConnectionPolicyManagementRequest
+from crossly.model.platform.update_platform_preference_request import UpdatePlatformPreferenceRequest
 from crossly.model.platform.update_platform_preference_response import UpdatePlatformPreferenceResponse
+from crossly.model.web3.update_web3_marketplace_key_request import UpdateWeb3MarketplaceKeyRequest
 
 
 class AccountsApi(object):
@@ -71,8 +98,11 @@ class AccountsApi(object):
             },
             params_map={
                 'all': [
+                    'create_account_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_account_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -86,10 +116,13 @@ class AccountsApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_account_request':
+                        (CreateAccountRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_account_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -98,7 +131,9 @@ class AccountsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -115,8 +150,11 @@ class AccountsApi(object):
             },
             params_map={
                 'all': [
+                    'update_web3_marketplace_key_request',
                 ],
-                'required': [],
+                'required': [
+                    'update_web3_marketplace_key_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -130,10 +168,66 @@ class AccountsApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'update_web3_marketplace_key_request':
+                        (UpdateWeb3MarketplaceKeyRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'update_web3_marketplace_key_request': 'body',
+                },
+                'collection_format_map': {
+                }
+            },
+            headers_map={
+                'accept': [
+                    'application/json'
+                ],
+                'content_type': [
+                    'application/json'
+                ]
+            },
+            api_client=api_client
+        )
+        self.create_connection_email_check_endpoint = _Endpoint(
+            settings={
+                'response_type': (CreateConnectionEmailCheckResponse,),
+                'auth': [
+                    'PersonalAccessToken'
+                ],
+                'endpoint_path': '/v1/connections/email/{id}/check',
+                'operation_id': 'create_connection_email_check',
+                'http_method': 'POST',
+                'servers': None,
+            },
+            params_map={
+                'all': [
+                    'id',
+                ],
+                'required': [
+                    'id',
+                ],
+                'nullable': [
+                ],
+                'enum': [
+                ],
+                'validation': [
+                ]
+            },
+            root_map={
+                'validations': {
+                },
+                'allowed_values': {
+                },
+                'openapi_types': {
+                    'id':
+                        (str,),
+                },
+                'attribute_map': {
+                    'id': 'id',
+                },
+                'location_map': {
+                    'id': 'path',
                 },
                 'collection_format_map': {
                 }
@@ -159,8 +253,11 @@ class AccountsApi(object):
             },
             params_map={
                 'all': [
+                    'create_connection_email_imap_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_connection_email_imap_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -174,10 +271,13 @@ class AccountsApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_connection_email_imap_request':
+                        (CreateConnectionEmailImapRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_connection_email_imap_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -186,7 +286,9 @@ class AccountsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -203,8 +305,11 @@ class AccountsApi(object):
             },
             params_map={
                 'all': [
+                    'create_connection_email_imap_test_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_connection_email_imap_test_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -218,10 +323,13 @@ class AccountsApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_connection_email_imap_test_request':
+                        (CreateConnectionEmailImapTestRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_connection_email_imap_test_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -230,7 +338,9 @@ class AccountsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -286,24 +396,22 @@ class AccountsApi(object):
             },
             api_client=api_client
         )
-        self.create_connection_request_endpoint = _Endpoint(
+        self.create_connection_store_attach_endpoint = _Endpoint(
             settings={
-                'response_type': (OkResponse,),
+                'response_type': (CreateConnectionStoreAttachResponse,),
                 'auth': [
                     'PersonalAccessToken'
                 ],
-                'endpoint_path': '/v1/connections/{platform}/request',
-                'operation_id': 'create_connection_request',
+                'endpoint_path': '/v1/connections/stores/attach',
+                'operation_id': 'create_connection_store_attach',
                 'http_method': 'POST',
                 'servers': None,
             },
             params_map={
                 'all': [
-                    'platform',
+                    'create_connection_store_attach_request',
                 ],
-                'required': [
-                    'platform',
-                ],
+                'required': [],
                 'nullable': [
                 ],
                 'enum': [
@@ -317,14 +425,13 @@ class AccountsApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
-                    'platform':
-                        (str,),
+                    'create_connection_store_attach_request':
+                        (CreateConnectionStoreAttachRequest,),
                 },
                 'attribute_map': {
-                    'platform': 'platform',
                 },
                 'location_map': {
-                    'platform': 'path',
+                    'create_connection_store_attach_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -333,7 +440,109 @@ class AccountsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
+            },
+            api_client=api_client
+        )
+        self.create_connection_store_copy_endpoint = _Endpoint(
+            settings={
+                'response_type': (CreateConnectionStoreCopyResponse,),
+                'auth': [
+                    'PersonalAccessToken'
+                ],
+                'endpoint_path': '/v1/connections/stores/copy',
+                'operation_id': 'create_connection_store_copy',
+                'http_method': 'POST',
+                'servers': None,
+            },
+            params_map={
+                'all': [
+                    'create_connection_store_copy_request',
+                ],
+                'required': [],
+                'nullable': [
+                ],
+                'enum': [
+                ],
+                'validation': [
+                ]
+            },
+            root_map={
+                'validations': {
+                },
+                'allowed_values': {
+                },
+                'openapi_types': {
+                    'create_connection_store_copy_request':
+                        (CreateConnectionStoreCopyRequest,),
+                },
+                'attribute_map': {
+                },
+                'location_map': {
+                    'create_connection_store_copy_request': 'body',
+                },
+                'collection_format_map': {
+                }
+            },
+            headers_map={
+                'accept': [
+                    'application/json'
+                ],
+                'content_type': [
+                    'application/json'
+                ]
+            },
+            api_client=api_client
+        )
+        self.create_connection_store_detach_endpoint = _Endpoint(
+            settings={
+                'response_type': (CreateConnectionStoreDetachResponse,),
+                'auth': [
+                    'PersonalAccessToken'
+                ],
+                'endpoint_path': '/v1/connections/stores/detach',
+                'operation_id': 'create_connection_store_detach',
+                'http_method': 'POST',
+                'servers': None,
+            },
+            params_map={
+                'all': [
+                    'create_connection_store_attach_request',
+                ],
+                'required': [],
+                'nullable': [
+                ],
+                'enum': [
+                ],
+                'validation': [
+                ]
+            },
+            root_map={
+                'validations': {
+                },
+                'allowed_values': {
+                },
+                'openapi_types': {
+                    'create_connection_store_attach_request':
+                        (CreateConnectionStoreAttachRequest,),
+                },
+                'attribute_map': {
+                },
+                'location_map': {
+                    'create_connection_store_attach_request': 'body',
+                },
+                'collection_format_map': {
+                }
+            },
+            headers_map={
+                'accept': [
+                    'application/json'
+                ],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -351,6 +560,7 @@ class AccountsApi(object):
             params_map={
                 'all': [
                     'platform',
+                    'create_platform_account_connect_request',
                 ],
                 'required': [
                     'platform',
@@ -370,12 +580,15 @@ class AccountsApi(object):
                 'openapi_types': {
                     'platform':
                         (str,),
+                    'create_platform_account_connect_request':
+                        (CreatePlatformAccountConnectRequest,),
                 },
                 'attribute_map': {
                     'platform': 'platform',
                 },
                 'location_map': {
                     'platform': 'path',
+                    'create_platform_account_connect_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -384,7 +597,9 @@ class AccountsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -643,9 +858,60 @@ class AccountsApi(object):
             },
             api_client=api_client
         )
+        self.delete_connection_email_endpoint = _Endpoint(
+            settings={
+                'response_type': (DeleteConnectionEmailResponse,),
+                'auth': [
+                    'PersonalAccessToken'
+                ],
+                'endpoint_path': '/v1/connections/email/{id}',
+                'operation_id': 'delete_connection_email',
+                'http_method': 'DELETE',
+                'servers': None,
+            },
+            params_map={
+                'all': [
+                    'id',
+                ],
+                'required': [
+                    'id',
+                ],
+                'nullable': [
+                ],
+                'enum': [
+                ],
+                'validation': [
+                ]
+            },
+            root_map={
+                'validations': {
+                },
+                'allowed_values': {
+                },
+                'openapi_types': {
+                    'id':
+                        (str,),
+                },
+                'attribute_map': {
+                    'id': 'id',
+                },
+                'location_map': {
+                    'id': 'path',
+                },
+                'collection_format_map': {
+                }
+            },
+            headers_map={
+                'accept': [
+                    'application/json'
+                ],
+                'content_type': [],
+            },
+            api_client=api_client
+        )
         self.delete_connection_email_imap_endpoint = _Endpoint(
             settings={
-                'response_type': (SuccessResponse,),
+                'response_type': (DeleteConnectionEmailResponse,),
                 'auth': [
                     'PersonalAccessToken'
                 ],
@@ -694,21 +960,24 @@ class AccountsApi(object):
             },
             api_client=api_client
         )
-        self.get_connection_email_endpoint = _Endpoint(
+        self.delete_connection_own_app_endpoint = _Endpoint(
             settings={
-                'response_type': (GetConnectionEmailResponse,),
+                'response_type': (DeleteConnectionOwnAppResponse,),
                 'auth': [
                     'PersonalAccessToken'
                 ],
-                'endpoint_path': '/v1/connections/email',
-                'operation_id': 'get_connection_email',
-                'http_method': 'GET',
+                'endpoint_path': '/v1/connections/own-apps/{platform}',
+                'operation_id': 'delete_connection_own_app',
+                'http_method': 'DELETE',
                 'servers': None,
             },
             params_map={
                 'all': [
+                    'platform',
                 ],
-                'required': [],
+                'required': [
+                    'platform',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -722,10 +991,116 @@ class AccountsApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'platform':
+                        (str,),
                 },
                 'attribute_map': {
+                    'platform': 'platform',
                 },
                 'location_map': {
+                    'platform': 'path',
+                },
+                'collection_format_map': {
+                }
+            },
+            headers_map={
+                'accept': [
+                    'application/json'
+                ],
+                'content_type': [],
+            },
+            api_client=api_client
+        )
+        self.get_channel_account_history_import_endpoint = _Endpoint(
+            settings={
+                'response_type': (GetChannelAccountHistoryImportResponse,),
+                'auth': [
+                    'PersonalAccessToken'
+                ],
+                'endpoint_path': '/v1/channel-accounts/{accountId}/history-import',
+                'operation_id': 'get_channel_account_history_import',
+                'http_method': 'GET',
+                'servers': None,
+            },
+            params_map={
+                'all': [
+                    'account_id',
+                ],
+                'required': [
+                    'account_id',
+                ],
+                'nullable': [
+                ],
+                'enum': [
+                ],
+                'validation': [
+                ]
+            },
+            root_map={
+                'validations': {
+                },
+                'allowed_values': {
+                },
+                'openapi_types': {
+                    'account_id':
+                        (str,),
+                },
+                'attribute_map': {
+                    'account_id': 'accountId',
+                },
+                'location_map': {
+                    'account_id': 'path',
+                },
+                'collection_format_map': {
+                }
+            },
+            headers_map={
+                'accept': [
+                    'application/json'
+                ],
+                'content_type': [],
+            },
+            api_client=api_client
+        )
+        self.get_connection_email_endpoint = _Endpoint(
+            settings={
+                'response_type': (GetConnectionEmailResponse,),
+                'auth': [
+                    'PersonalAccessToken'
+                ],
+                'endpoint_path': '/v1/connections/email/{id}',
+                'operation_id': 'get_connection_email',
+                'http_method': 'GET',
+                'servers': None,
+            },
+            params_map={
+                'all': [
+                    'id',
+                ],
+                'required': [
+                    'id',
+                ],
+                'nullable': [
+                ],
+                'enum': [
+                ],
+                'validation': [
+                ]
+            },
+            root_map={
+                'validations': {
+                },
+                'allowed_values': {
+                },
+                'openapi_types': {
+                    'id':
+                        (str,),
+                },
+                'attribute_map': {
+                    'id': 'id',
+                },
+                'location_map': {
+                    'id': 'path',
                 },
                 'collection_format_map': {
                 }
@@ -827,6 +1202,50 @@ class AccountsApi(object):
                 'location_map': {
                     'connection_id': 'path',
                     'source': 'path',
+                },
+                'collection_format_map': {
+                }
+            },
+            headers_map={
+                'accept': [
+                    'application/json'
+                ],
+                'content_type': [],
+            },
+            api_client=api_client
+        )
+        self.get_connection_store_endpoint = _Endpoint(
+            settings={
+                'response_type': (GetConnectionStoreResponse,),
+                'auth': [
+                    'PersonalAccessToken'
+                ],
+                'endpoint_path': '/v1/connections/stores',
+                'operation_id': 'get_connection_store',
+                'http_method': 'GET',
+                'servers': None,
+            },
+            params_map={
+                'all': [
+                ],
+                'required': [],
+                'nullable': [
+                ],
+                'enum': [
+                ],
+                'validation': [
+                ]
+            },
+            root_map={
+                'validations': {
+                },
+                'allowed_values': {
+                },
+                'openapi_types': {
+                },
+                'attribute_map': {
+                },
+                'location_map': {
                 },
                 'collection_format_map': {
                 }
@@ -993,6 +1412,210 @@ class AccountsApi(object):
             },
             api_client=api_client
         )
+        self.list_connection_email_endpoint = _Endpoint(
+            settings={
+                'response_type': (ListConnectionEmailResponse,),
+                'auth': [
+                    'PersonalAccessToken'
+                ],
+                'endpoint_path': '/v1/connections/email',
+                'operation_id': 'list_connection_email',
+                'http_method': 'GET',
+                'servers': None,
+            },
+            params_map={
+                'all': [
+                ],
+                'required': [],
+                'nullable': [
+                ],
+                'enum': [
+                ],
+                'validation': [
+                ]
+            },
+            root_map={
+                'validations': {
+                },
+                'allowed_values': {
+                },
+                'openapi_types': {
+                },
+                'attribute_map': {
+                },
+                'location_map': {
+                },
+                'collection_format_map': {
+                }
+            },
+            headers_map={
+                'accept': [
+                    'application/json'
+                ],
+                'content_type': [],
+            },
+            api_client=api_client
+        )
+        self.list_connection_email_emails_endpoint = _Endpoint(
+            settings={
+                'response_type': (ListConnectionEmailEmailsResponse,),
+                'auth': [
+                    'PersonalAccessToken'
+                ],
+                'endpoint_path': '/v1/connections/email/{id}/emails',
+                'operation_id': 'list_connection_email_emails',
+                'http_method': 'GET',
+                'servers': None,
+            },
+            params_map={
+                'all': [
+                    'id',
+                    'q',
+                    'platform',
+                    'type',
+                    'match',
+                    '_from',
+                    'to',
+                    'cursor',
+                    'limit',
+                ],
+                'required': [
+                    'id',
+                ],
+                'nullable': [
+                ],
+                'enum': [
+                    'type',
+                    'match',
+                ],
+                'validation': [
+                    'limit',
+                ]
+            },
+            root_map={
+                'validations': {
+                    ('limit',): {
+
+                        'inclusive_maximum': 100,
+                        'inclusive_minimum': 1,
+                    },
+                },
+                'allowed_values': {
+                    ('type',): {
+
+                        "SALE": "sale",
+                        "OFFER": "offer",
+                        "SHIPPED": "shipped",
+                        "DELIST": "delist",
+                        "LABEL": "label",
+                        "MESSAGE": "message",
+                        "CANCEL": "cancel",
+                        "PAYOUT": "payout",
+                        "NOTICE": "notice"
+                    },
+                    ('match',): {
+
+                        "MATCHED": "matched",
+                        "UNMATCHED": "unmatched"
+                    },
+                },
+                'openapi_types': {
+                    'id':
+                        (str,),
+                    'q':
+                        (str,),
+                    'platform':
+                        (str,),
+                    'type':
+                        (str,),
+                    'match':
+                        (str,),
+                    '_from':
+                        (date,),
+                    'to':
+                        (date,),
+                    'cursor':
+                        (str,),
+                    'limit':
+                        (int,),
+                },
+                'attribute_map': {
+                    'id': 'id',
+                    'q': 'q',
+                    'platform': 'platform',
+                    'type': 'type',
+                    'match': 'match',
+                    '_from': 'from',
+                    'to': 'to',
+                    'cursor': 'cursor',
+                    'limit': 'limit',
+                },
+                'location_map': {
+                    'id': 'path',
+                    'q': 'query',
+                    'platform': 'query',
+                    'type': 'query',
+                    'match': 'query',
+                    '_from': 'query',
+                    'to': 'query',
+                    'cursor': 'query',
+                    'limit': 'query',
+                },
+                'collection_format_map': {
+                }
+            },
+            headers_map={
+                'accept': [
+                    'application/json'
+                ],
+                'content_type': [],
+            },
+            api_client=api_client
+        )
+        self.list_connection_own_apps_endpoint = _Endpoint(
+            settings={
+                'response_type': (ListConnectionOwnAppsResponse,),
+                'auth': [
+                    'PersonalAccessToken'
+                ],
+                'endpoint_path': '/v1/connections/own-apps',
+                'operation_id': 'list_connection_own_apps',
+                'http_method': 'GET',
+                'servers': None,
+            },
+            params_map={
+                'all': [
+                ],
+                'required': [],
+                'nullable': [
+                ],
+                'enum': [
+                ],
+                'validation': [
+                ]
+            },
+            root_map={
+                'validations': {
+                },
+                'allowed_values': {
+                },
+                'openapi_types': {
+                },
+                'attribute_map': {
+                },
+                'location_map': {
+                },
+                'collection_format_map': {
+                }
+            },
+            headers_map={
+                'accept': [
+                    'application/json'
+                ],
+                'content_type': [],
+            },
+            api_client=api_client
+        )
         self.list_connection_policy_management_endpoint = _Endpoint(
             settings={
                 'response_type': (ListConnectionPolicyManagementResponse,),
@@ -1081,23 +1704,127 @@ class AccountsApi(object):
             },
             api_client=api_client
         )
-        self.update_connection_email_imap_endpoint = _Endpoint(
+        self.list_platforms_endpoint = _Endpoint(
             settings={
-                'response_type': (SuccessResponse,),
+                'response_type': (ListPlatformsResponse,),
                 'auth': [
                     'PersonalAccessToken'
                 ],
-                'endpoint_path': '/v1/connections/email/imap/{id}',
-                'operation_id': 'update_connection_email_imap',
+                'endpoint_path': '/v1/platforms',
+                'operation_id': 'list_platforms',
+                'http_method': 'GET',
+                'servers': None,
+            },
+            params_map={
+                'all': [
+                ],
+                'required': [],
+                'nullable': [
+                ],
+                'enum': [
+                ],
+                'validation': [
+                ]
+            },
+            root_map={
+                'validations': {
+                },
+                'allowed_values': {
+                },
+                'openapi_types': {
+                },
+                'attribute_map': {
+                },
+                'location_map': {
+                },
+                'collection_format_map': {
+                }
+            },
+            headers_map={
+                'accept': [
+                    'application/json'
+                ],
+                'content_type': [],
+            },
+            api_client=api_client
+        )
+        self.update_channel_account_history_import_endpoint = _Endpoint(
+            settings={
+                'response_type': (UpdateChannelAccountHistoryImportResponse,),
+                'auth': [
+                    'PersonalAccessToken'
+                ],
+                'endpoint_path': '/v1/channel-accounts/{accountId}/history-import',
+                'operation_id': 'update_channel_account_history_import',
+                'http_method': 'PUT',
+                'servers': None,
+            },
+            params_map={
+                'all': [
+                    'account_id',
+                    'update_channel_account_history_import_request',
+                ],
+                'required': [
+                    'account_id',
+                    'update_channel_account_history_import_request',
+                ],
+                'nullable': [
+                ],
+                'enum': [
+                ],
+                'validation': [
+                ]
+            },
+            root_map={
+                'validations': {
+                },
+                'allowed_values': {
+                },
+                'openapi_types': {
+                    'account_id':
+                        (str,),
+                    'update_channel_account_history_import_request':
+                        (UpdateChannelAccountHistoryImportRequest,),
+                },
+                'attribute_map': {
+                    'account_id': 'accountId',
+                },
+                'location_map': {
+                    'account_id': 'path',
+                    'update_channel_account_history_import_request': 'body',
+                },
+                'collection_format_map': {
+                }
+            },
+            headers_map={
+                'accept': [
+                    'application/json'
+                ],
+                'content_type': [
+                    'application/json'
+                ]
+            },
+            api_client=api_client
+        )
+        self.update_connection_email_endpoint = _Endpoint(
+            settings={
+                'response_type': (UpdateConnectionEmailResponse,),
+                'auth': [
+                    'PersonalAccessToken'
+                ],
+                'endpoint_path': '/v1/connections/email/{id}',
+                'operation_id': 'update_connection_email',
                 'http_method': 'PATCH',
                 'servers': None,
             },
             params_map={
                 'all': [
                     'id',
+                    'update_connection_email_imap_request',
                 ],
                 'required': [
                     'id',
+                    'update_connection_email_imap_request',
                 ],
                 'nullable': [
                 ],
@@ -1114,12 +1841,15 @@ class AccountsApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'update_connection_email_imap_request':
+                        (UpdateConnectionEmailImapRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'update_connection_email_imap_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -1128,7 +1858,125 @@ class AccountsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
+            },
+            api_client=api_client
+        )
+        self.update_connection_email_imap_endpoint = _Endpoint(
+            settings={
+                'response_type': (UpdateConnectionEmailResponse,),
+                'auth': [
+                    'PersonalAccessToken'
+                ],
+                'endpoint_path': '/v1/connections/email/imap/{id}',
+                'operation_id': 'update_connection_email_imap',
+                'http_method': 'PATCH',
+                'servers': None,
+            },
+            params_map={
+                'all': [
+                    'id',
+                    'update_connection_email_imap_request',
+                ],
+                'required': [
+                    'id',
+                    'update_connection_email_imap_request',
+                ],
+                'nullable': [
+                ],
+                'enum': [
+                ],
+                'validation': [
+                ]
+            },
+            root_map={
+                'validations': {
+                },
+                'allowed_values': {
+                },
+                'openapi_types': {
+                    'id':
+                        (str,),
+                    'update_connection_email_imap_request':
+                        (UpdateConnectionEmailImapRequest,),
+                },
+                'attribute_map': {
+                    'id': 'id',
+                },
+                'location_map': {
+                    'id': 'path',
+                    'update_connection_email_imap_request': 'body',
+                },
+                'collection_format_map': {
+                }
+            },
+            headers_map={
+                'accept': [
+                    'application/json'
+                ],
+                'content_type': [
+                    'application/json'
+                ]
+            },
+            api_client=api_client
+        )
+        self.update_connection_own_app_endpoint = _Endpoint(
+            settings={
+                'response_type': (UpdateConnectionOwnAppResponse,),
+                'auth': [
+                    'PersonalAccessToken'
+                ],
+                'endpoint_path': '/v1/connections/own-apps/{platform}',
+                'operation_id': 'update_connection_own_app',
+                'http_method': 'PUT',
+                'servers': None,
+            },
+            params_map={
+                'all': [
+                    'platform',
+                    'update_connection_own_app_request',
+                ],
+                'required': [
+                    'platform',
+                    'update_connection_own_app_request',
+                ],
+                'nullable': [
+                ],
+                'enum': [
+                ],
+                'validation': [
+                ]
+            },
+            root_map={
+                'validations': {
+                },
+                'allowed_values': {
+                },
+                'openapi_types': {
+                    'platform':
+                        (str,),
+                    'update_connection_own_app_request':
+                        (UpdateConnectionOwnAppRequest,),
+                },
+                'attribute_map': {
+                    'platform': 'platform',
+                },
+                'location_map': {
+                    'platform': 'path',
+                    'update_connection_own_app_request': 'body',
+                },
+                'collection_format_map': {
+                }
+            },
+            headers_map={
+                'accept': [
+                    'application/json'
+                ],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -1146,9 +1994,11 @@ class AccountsApi(object):
             params_map={
                 'all': [
                     'connection_id',
+                    'update_connection_policy_management_request',
                 ],
                 'required': [
                     'connection_id',
+                    'update_connection_policy_management_request',
                 ],
                 'nullable': [
                 ],
@@ -1165,12 +2015,15 @@ class AccountsApi(object):
                 'openapi_types': {
                     'connection_id':
                         (str,),
+                    'update_connection_policy_management_request':
+                        (UpdateConnectionPolicyManagementRequest,),
                 },
                 'attribute_map': {
                     'connection_id': 'connectionId',
                 },
                 'location_map': {
                     'connection_id': 'path',
+                    'update_connection_policy_management_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -1179,7 +2032,9 @@ class AccountsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -1197,10 +2052,12 @@ class AccountsApi(object):
             params_map={
                 'all': [
                     'platform',
+                    'update_platform_preference_request',
                     'connection_id',
                 ],
                 'required': [
                     'platform',
+                    'update_platform_preference_request',
                 ],
                 'nullable': [
                 ],
@@ -1217,6 +2074,8 @@ class AccountsApi(object):
                 'openapi_types': {
                     'platform':
                         (str,),
+                    'update_platform_preference_request':
+                        (UpdatePlatformPreferenceRequest,),
                     'connection_id':
                         (str,),
                 },
@@ -1226,6 +2085,7 @@ class AccountsApi(object):
                 },
                 'location_map': {
                     'platform': 'path',
+                    'update_platform_preference_request': 'body',
                     'connection_id': 'query',
                 },
                 'collection_format_map': {
@@ -1235,13 +2095,16 @@ class AccountsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
 
     def create_account(
         self,
+        create_account_request,
         **kwargs
     ):
         """Connect a new platform account (kicks off OAuth or extension handshake).  # noqa: E501
@@ -1249,9 +2112,11 @@ class AccountsApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_account(async_req=True)
+        >>> thread = api.create_account(create_account_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_account_request (CreateAccountRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -1310,10 +2175,13 @@ class AccountsApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_account_request'] = \
+            create_account_request
         return self.create_account_endpoint.call_with_http_info(**kwargs)
 
     def create_connection_cardnexus_api_key(
         self,
+        update_web3_marketplace_key_request,
         **kwargs
     ):
         """Connect CardNexus with a personal API key (validated live before it is stored).  # noqa: E501
@@ -1321,9 +2189,11 @@ class AccountsApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_connection_cardnexus_api_key(async_req=True)
+        >>> thread = api.create_connection_cardnexus_api_key(update_web3_marketplace_key_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            update_web3_marketplace_key_request (UpdateWeb3MarketplaceKeyRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -1382,20 +2252,102 @@ class AccountsApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['update_web3_marketplace_key_request'] = \
+            update_web3_marketplace_key_request
         return self.create_connection_cardnexus_api_key_endpoint.call_with_http_info(**kwargs)
 
-    def create_connection_email_imap(
+    def create_connection_email_check(
         self,
+        id,
         **kwargs
     ):
-        """Add an IMAP mailbox connection.  # noqa: E501
+        """Check an email connection now: sign in to it live (IMAP login, or a working Gmail / Outlook token) and, when that works and it is not paused, scan it straight away. data.ok false carries a plain reason.  # noqa: E501
 
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_connection_email_imap(async_req=True)
+        >>> thread = api.create_connection_email_check(id, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            id (str):
+
+        Keyword Args:
+            _return_http_data_only (bool): response data without head status
+                code and headers. Default is True.
+            _preload_content (bool): if False, the urllib3.HTTPResponse object
+                will be returned without reading/decoding response data.
+                Default is True.
+            _request_timeout (int/float/tuple): timeout setting for this request. If
+                one number provided, it will be total request timeout. It can also
+                be a pair (tuple) of (connection, read) timeouts.
+                Default is None.
+            _check_input_type (bool): specifies if type checking
+                should be done one the data sent to the server.
+                Default is True.
+            _check_return_type (bool): specifies if type checking
+                should be done one the data received from the server.
+                Default is True.
+            _spec_property_naming (bool): True if the variable names in the input data
+                are serialized names, as specified in the OpenAPI document.
+                False if the variable names in the input data
+                are pythonic names, e.g. snake case (default)
+            _content_type (str/None): force body content-type.
+                Default is None and content-type will be predicted by allowed
+                content-types and body.
+            _host_index (int/None): specifies the index of the server
+                that we want to use.
+                Default is read from the configuration.
+            async_req (bool): execute request asynchronously
+
+        Returns:
+            CreateConnectionEmailCheckResponse
+                If the method is called asynchronously, returns the request
+                thread.
+        """
+        kwargs['async_req'] = kwargs.get(
+            'async_req', False
+        )
+        kwargs['_return_http_data_only'] = kwargs.get(
+            '_return_http_data_only', True
+        )
+        kwargs['_preload_content'] = kwargs.get(
+            '_preload_content', True
+        )
+        kwargs['_request_timeout'] = kwargs.get(
+            '_request_timeout', None
+        )
+        kwargs['_check_input_type'] = kwargs.get(
+            '_check_input_type', True
+        )
+        kwargs['_check_return_type'] = kwargs.get(
+            '_check_return_type', True
+        )
+        kwargs['_spec_property_naming'] = kwargs.get(
+            '_spec_property_naming', False
+        )
+        kwargs['_content_type'] = kwargs.get(
+            '_content_type')
+        kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['id'] = \
+            id
+        return self.create_connection_email_check_endpoint.call_with_http_info(**kwargs)
+
+    def create_connection_email_imap(
+        self,
+        create_connection_email_imap_request,
+        **kwargs
+    ):
+        """Add an IMAP mailbox. The sign-in is verified before it is saved; most providers need an app password. watchedPlatforms picks the marketplaces it is read for (null = all).  # noqa: E501
+
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.create_connection_email_imap(create_connection_email_imap_request, async_req=True)
+        >>> result = thread.get()
+
+        Args:
+            create_connection_email_imap_request (CreateConnectionEmailImapRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -1454,20 +2406,25 @@ class AccountsApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_connection_email_imap_request'] = \
+            create_connection_email_imap_request
         return self.create_connection_email_imap_endpoint.call_with_http_info(**kwargs)
 
     def create_connection_email_imap_test(
         self,
+        create_connection_email_imap_test_request,
         **kwargs
     ):
-        """Validate IMAP credentials without persisting.  # noqa: E501
+        """Check IMAP credentials without saving them. A failure is a 400 with a plain reason.  # noqa: E501
 
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_connection_email_imap_test(async_req=True)
+        >>> thread = api.create_connection_email_imap_test(create_connection_email_imap_test_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_connection_email_imap_test_request (CreateConnectionEmailImapTestRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -1526,6 +2483,8 @@ class AccountsApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_connection_email_imap_test_request'] = \
+            create_connection_email_imap_test_request
         return self.create_connection_email_imap_test_endpoint.call_with_http_info(**kwargs)
 
     def create_connection_lightspeed_x_token(
@@ -1605,23 +2564,21 @@ class AccountsApi(object):
             create_connection_lightspeed_x_token_request
         return self.create_connection_lightspeed_x_token_endpoint.call_with_http_info(**kwargs)
 
-    def create_connection_request(
+    def create_connection_store_attach(
         self,
-        platform,
         **kwargs
     ):
-        """Express interest in a request_only platform.  # noqa: E501
+        """Let this store (X-Storefront-Id) use one of your marketplace accounts.  # noqa: E501
 
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_connection_request(platform, async_req=True)
+        >>> thread = api.create_connection_store_attach(async_req=True)
         >>> result = thread.get()
 
-        Args:
-            platform (str):
 
         Keyword Args:
+            create_connection_store_attach_request (CreateConnectionStoreAttachRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -1650,7 +2607,7 @@ class AccountsApi(object):
             async_req (bool): execute request asynchronously
 
         Returns:
-            OkResponse
+            CreateConnectionStoreAttachResponse
                 If the method is called asynchronously, returns the request
                 thread.
         """
@@ -1678,9 +2635,153 @@ class AccountsApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
-        kwargs['platform'] = \
-            platform
-        return self.create_connection_request_endpoint.call_with_http_info(**kwargs)
+        return self.create_connection_store_attach_endpoint.call_with_http_info(**kwargs)
+
+    def create_connection_store_copy(
+        self,
+        **kwargs
+    ):
+        """Let several of your stores use a marketplace account at once.  # noqa: E501
+
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.create_connection_store_copy(async_req=True)
+        >>> result = thread.get()
+
+
+        Keyword Args:
+            create_connection_store_copy_request (CreateConnectionStoreCopyRequest): [optional]
+            _return_http_data_only (bool): response data without head status
+                code and headers. Default is True.
+            _preload_content (bool): if False, the urllib3.HTTPResponse object
+                will be returned without reading/decoding response data.
+                Default is True.
+            _request_timeout (int/float/tuple): timeout setting for this request. If
+                one number provided, it will be total request timeout. It can also
+                be a pair (tuple) of (connection, read) timeouts.
+                Default is None.
+            _check_input_type (bool): specifies if type checking
+                should be done one the data sent to the server.
+                Default is True.
+            _check_return_type (bool): specifies if type checking
+                should be done one the data received from the server.
+                Default is True.
+            _spec_property_naming (bool): True if the variable names in the input data
+                are serialized names, as specified in the OpenAPI document.
+                False if the variable names in the input data
+                are pythonic names, e.g. snake case (default)
+            _content_type (str/None): force body content-type.
+                Default is None and content-type will be predicted by allowed
+                content-types and body.
+            _host_index (int/None): specifies the index of the server
+                that we want to use.
+                Default is read from the configuration.
+            async_req (bool): execute request asynchronously
+
+        Returns:
+            CreateConnectionStoreCopyResponse
+                If the method is called asynchronously, returns the request
+                thread.
+        """
+        kwargs['async_req'] = kwargs.get(
+            'async_req', False
+        )
+        kwargs['_return_http_data_only'] = kwargs.get(
+            '_return_http_data_only', True
+        )
+        kwargs['_preload_content'] = kwargs.get(
+            '_preload_content', True
+        )
+        kwargs['_request_timeout'] = kwargs.get(
+            '_request_timeout', None
+        )
+        kwargs['_check_input_type'] = kwargs.get(
+            '_check_input_type', True
+        )
+        kwargs['_check_return_type'] = kwargs.get(
+            '_check_return_type', True
+        )
+        kwargs['_spec_property_naming'] = kwargs.get(
+            '_spec_property_naming', False
+        )
+        kwargs['_content_type'] = kwargs.get(
+            '_content_type')
+        kwargs['_host_index'] = kwargs.get('_host_index')
+        return self.create_connection_store_copy_endpoint.call_with_http_info(**kwargs)
+
+    def create_connection_store_detach(
+        self,
+        **kwargs
+    ):
+        """Stop this store using a marketplace account. The account stays connected for your other stores.  # noqa: E501
+
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.create_connection_store_detach(async_req=True)
+        >>> result = thread.get()
+
+
+        Keyword Args:
+            create_connection_store_attach_request (CreateConnectionStoreAttachRequest): [optional]
+            _return_http_data_only (bool): response data without head status
+                code and headers. Default is True.
+            _preload_content (bool): if False, the urllib3.HTTPResponse object
+                will be returned without reading/decoding response data.
+                Default is True.
+            _request_timeout (int/float/tuple): timeout setting for this request. If
+                one number provided, it will be total request timeout. It can also
+                be a pair (tuple) of (connection, read) timeouts.
+                Default is None.
+            _check_input_type (bool): specifies if type checking
+                should be done one the data sent to the server.
+                Default is True.
+            _check_return_type (bool): specifies if type checking
+                should be done one the data received from the server.
+                Default is True.
+            _spec_property_naming (bool): True if the variable names in the input data
+                are serialized names, as specified in the OpenAPI document.
+                False if the variable names in the input data
+                are pythonic names, e.g. snake case (default)
+            _content_type (str/None): force body content-type.
+                Default is None and content-type will be predicted by allowed
+                content-types and body.
+            _host_index (int/None): specifies the index of the server
+                that we want to use.
+                Default is read from the configuration.
+            async_req (bool): execute request asynchronously
+
+        Returns:
+            CreateConnectionStoreDetachResponse
+                If the method is called asynchronously, returns the request
+                thread.
+        """
+        kwargs['async_req'] = kwargs.get(
+            'async_req', False
+        )
+        kwargs['_return_http_data_only'] = kwargs.get(
+            '_return_http_data_only', True
+        )
+        kwargs['_preload_content'] = kwargs.get(
+            '_preload_content', True
+        )
+        kwargs['_request_timeout'] = kwargs.get(
+            '_request_timeout', None
+        )
+        kwargs['_check_input_type'] = kwargs.get(
+            '_check_input_type', True
+        )
+        kwargs['_check_return_type'] = kwargs.get(
+            '_check_return_type', True
+        )
+        kwargs['_spec_property_naming'] = kwargs.get(
+            '_spec_property_naming', False
+        )
+        kwargs['_content_type'] = kwargs.get(
+            '_content_type')
+        kwargs['_host_index'] = kwargs.get('_host_index')
+        return self.create_connection_store_detach_endpoint.call_with_http_info(**kwargs)
 
     def create_platform_account_connect(
         self,
@@ -1699,6 +2800,7 @@ class AccountsApi(object):
             platform (str):
 
         Keyword Args:
+            create_platform_account_connect_request (CreatePlatformAccountConnectRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -1842,7 +2944,7 @@ class AccountsApi(object):
         create_platform_account_history_import_request,
         **kwargs
     ):
-        """Set how far back to backfill order history + active listings for a platform, and run it now.  # noqa: E501
+        """Set how far back to backfill order history + active listings for a platform account (or every pending account of the platform), and run it now.  # noqa: E501
 
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
@@ -2143,12 +3245,89 @@ class AccountsApi(object):
             id
         return self.delete_connection_by_id_endpoint.call_with_http_info(**kwargs)
 
+    def delete_connection_email(
+        self,
+        id,
+        **kwargs
+    ):
+        """Disconnect an email connection.  # noqa: E501
+
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.delete_connection_email(id, async_req=True)
+        >>> result = thread.get()
+
+        Args:
+            id (str):
+
+        Keyword Args:
+            _return_http_data_only (bool): response data without head status
+                code and headers. Default is True.
+            _preload_content (bool): if False, the urllib3.HTTPResponse object
+                will be returned without reading/decoding response data.
+                Default is True.
+            _request_timeout (int/float/tuple): timeout setting for this request. If
+                one number provided, it will be total request timeout. It can also
+                be a pair (tuple) of (connection, read) timeouts.
+                Default is None.
+            _check_input_type (bool): specifies if type checking
+                should be done one the data sent to the server.
+                Default is True.
+            _check_return_type (bool): specifies if type checking
+                should be done one the data received from the server.
+                Default is True.
+            _spec_property_naming (bool): True if the variable names in the input data
+                are serialized names, as specified in the OpenAPI document.
+                False if the variable names in the input data
+                are pythonic names, e.g. snake case (default)
+            _content_type (str/None): force body content-type.
+                Default is None and content-type will be predicted by allowed
+                content-types and body.
+            _host_index (int/None): specifies the index of the server
+                that we want to use.
+                Default is read from the configuration.
+            async_req (bool): execute request asynchronously
+
+        Returns:
+            DeleteConnectionEmailResponse
+                If the method is called asynchronously, returns the request
+                thread.
+        """
+        kwargs['async_req'] = kwargs.get(
+            'async_req', False
+        )
+        kwargs['_return_http_data_only'] = kwargs.get(
+            '_return_http_data_only', True
+        )
+        kwargs['_preload_content'] = kwargs.get(
+            '_preload_content', True
+        )
+        kwargs['_request_timeout'] = kwargs.get(
+            '_request_timeout', None
+        )
+        kwargs['_check_input_type'] = kwargs.get(
+            '_check_input_type', True
+        )
+        kwargs['_check_return_type'] = kwargs.get(
+            '_check_return_type', True
+        )
+        kwargs['_spec_property_naming'] = kwargs.get(
+            '_spec_property_naming', False
+        )
+        kwargs['_content_type'] = kwargs.get(
+            '_content_type')
+        kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['id'] = \
+            id
+        return self.delete_connection_email_endpoint.call_with_http_info(**kwargs)
+
     def delete_connection_email_imap(
         self,
         id,
         **kwargs
     ):
-        """Remove an IMAP mailbox connection.  # noqa: E501
+        """Disconnect an email connection.  # noqa: E501
 
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
@@ -2188,7 +3367,7 @@ class AccountsApi(object):
             async_req (bool): execute request asynchronously
 
         Returns:
-            SuccessResponse
+            DeleteConnectionEmailResponse
                 If the method is called asynchronously, returns the request
                 thread.
         """
@@ -2220,18 +3399,175 @@ class AccountsApi(object):
             id
         return self.delete_connection_email_imap_endpoint.call_with_http_info(**kwargs)
 
-    def get_connection_email(
+    def delete_connection_own_app(
         self,
+        platform,
         **kwargs
     ):
-        """List IMAP and email-OAuth connections.  # noqa: E501
+        """Remove your own developer app for a marketplace; the connections it authorized are switched off.  # noqa: E501
 
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.get_connection_email(async_req=True)
+        >>> thread = api.delete_connection_own_app(platform, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            platform (str):
+
+        Keyword Args:
+            _return_http_data_only (bool): response data without head status
+                code and headers. Default is True.
+            _preload_content (bool): if False, the urllib3.HTTPResponse object
+                will be returned without reading/decoding response data.
+                Default is True.
+            _request_timeout (int/float/tuple): timeout setting for this request. If
+                one number provided, it will be total request timeout. It can also
+                be a pair (tuple) of (connection, read) timeouts.
+                Default is None.
+            _check_input_type (bool): specifies if type checking
+                should be done one the data sent to the server.
+                Default is True.
+            _check_return_type (bool): specifies if type checking
+                should be done one the data received from the server.
+                Default is True.
+            _spec_property_naming (bool): True if the variable names in the input data
+                are serialized names, as specified in the OpenAPI document.
+                False if the variable names in the input data
+                are pythonic names, e.g. snake case (default)
+            _content_type (str/None): force body content-type.
+                Default is None and content-type will be predicted by allowed
+                content-types and body.
+            _host_index (int/None): specifies the index of the server
+                that we want to use.
+                Default is read from the configuration.
+            async_req (bool): execute request asynchronously
+
+        Returns:
+            DeleteConnectionOwnAppResponse
+                If the method is called asynchronously, returns the request
+                thread.
+        """
+        kwargs['async_req'] = kwargs.get(
+            'async_req', False
+        )
+        kwargs['_return_http_data_only'] = kwargs.get(
+            '_return_http_data_only', True
+        )
+        kwargs['_preload_content'] = kwargs.get(
+            '_preload_content', True
+        )
+        kwargs['_request_timeout'] = kwargs.get(
+            '_request_timeout', None
+        )
+        kwargs['_check_input_type'] = kwargs.get(
+            '_check_input_type', True
+        )
+        kwargs['_check_return_type'] = kwargs.get(
+            '_check_return_type', True
+        )
+        kwargs['_spec_property_naming'] = kwargs.get(
+            '_spec_property_naming', False
+        )
+        kwargs['_content_type'] = kwargs.get(
+            '_content_type')
+        kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['platform'] = \
+            platform
+        return self.delete_connection_own_app_endpoint.call_with_http_info(**kwargs)
+
+    def get_channel_account_history_import(
+        self,
+        account_id,
+        **kwargs
+    ):
+        """Get one platform account's order-history import window (how far back its past sales and active listings import): days null = All time, 0 = None, N = the last N days; chosen=false = never chosen.  # noqa: E501
+
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.get_channel_account_history_import(account_id, async_req=True)
+        >>> result = thread.get()
+
+        Args:
+            account_id (str):
+
+        Keyword Args:
+            _return_http_data_only (bool): response data without head status
+                code and headers. Default is True.
+            _preload_content (bool): if False, the urllib3.HTTPResponse object
+                will be returned without reading/decoding response data.
+                Default is True.
+            _request_timeout (int/float/tuple): timeout setting for this request. If
+                one number provided, it will be total request timeout. It can also
+                be a pair (tuple) of (connection, read) timeouts.
+                Default is None.
+            _check_input_type (bool): specifies if type checking
+                should be done one the data sent to the server.
+                Default is True.
+            _check_return_type (bool): specifies if type checking
+                should be done one the data received from the server.
+                Default is True.
+            _spec_property_naming (bool): True if the variable names in the input data
+                are serialized names, as specified in the OpenAPI document.
+                False if the variable names in the input data
+                are pythonic names, e.g. snake case (default)
+            _content_type (str/None): force body content-type.
+                Default is None and content-type will be predicted by allowed
+                content-types and body.
+            _host_index (int/None): specifies the index of the server
+                that we want to use.
+                Default is read from the configuration.
+            async_req (bool): execute request asynchronously
+
+        Returns:
+            GetChannelAccountHistoryImportResponse
+                If the method is called asynchronously, returns the request
+                thread.
+        """
+        kwargs['async_req'] = kwargs.get(
+            'async_req', False
+        )
+        kwargs['_return_http_data_only'] = kwargs.get(
+            '_return_http_data_only', True
+        )
+        kwargs['_preload_content'] = kwargs.get(
+            '_preload_content', True
+        )
+        kwargs['_request_timeout'] = kwargs.get(
+            '_request_timeout', None
+        )
+        kwargs['_check_input_type'] = kwargs.get(
+            '_check_input_type', True
+        )
+        kwargs['_check_return_type'] = kwargs.get(
+            '_check_return_type', True
+        )
+        kwargs['_spec_property_naming'] = kwargs.get(
+            '_spec_property_naming', False
+        )
+        kwargs['_content_type'] = kwargs.get(
+            '_content_type')
+        kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['account_id'] = \
+            account_id
+        return self.get_channel_account_history_import_endpoint.call_with_http_info(**kwargs)
+
+    def get_connection_email(
+        self,
+        id,
+        **kwargs
+    ):
+        """One email connection: health, last scan, the marketplaces it watches and its 7-day counts.  # noqa: E501
+
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.get_connection_email(id, async_req=True)
+        >>> result = thread.get()
+
+        Args:
+            id (str):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -2290,6 +3626,8 @@ class AccountsApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['id'] = \
+            id
         return self.get_connection_email_endpoint.call_with_http_info(**kwargs)
 
     def get_connection_extension_online(
@@ -2446,6 +3784,78 @@ class AccountsApi(object):
             source
         return self.get_connection_policy_management_option_endpoint.call_with_http_info(**kwargs)
 
+    def get_connection_store(
+        self,
+        **kwargs
+    ):
+        """Your stores and which marketplace accounts each may use (its default per platform, and the store each account was connected from).  # noqa: E501
+
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.get_connection_store(async_req=True)
+        >>> result = thread.get()
+
+
+        Keyword Args:
+            _return_http_data_only (bool): response data without head status
+                code and headers. Default is True.
+            _preload_content (bool): if False, the urllib3.HTTPResponse object
+                will be returned without reading/decoding response data.
+                Default is True.
+            _request_timeout (int/float/tuple): timeout setting for this request. If
+                one number provided, it will be total request timeout. It can also
+                be a pair (tuple) of (connection, read) timeouts.
+                Default is None.
+            _check_input_type (bool): specifies if type checking
+                should be done one the data sent to the server.
+                Default is True.
+            _check_return_type (bool): specifies if type checking
+                should be done one the data received from the server.
+                Default is True.
+            _spec_property_naming (bool): True if the variable names in the input data
+                are serialized names, as specified in the OpenAPI document.
+                False if the variable names in the input data
+                are pythonic names, e.g. snake case (default)
+            _content_type (str/None): force body content-type.
+                Default is None and content-type will be predicted by allowed
+                content-types and body.
+            _host_index (int/None): specifies the index of the server
+                that we want to use.
+                Default is read from the configuration.
+            async_req (bool): execute request asynchronously
+
+        Returns:
+            GetConnectionStoreResponse
+                If the method is called asynchronously, returns the request
+                thread.
+        """
+        kwargs['async_req'] = kwargs.get(
+            'async_req', False
+        )
+        kwargs['_return_http_data_only'] = kwargs.get(
+            '_return_http_data_only', True
+        )
+        kwargs['_preload_content'] = kwargs.get(
+            '_preload_content', True
+        )
+        kwargs['_request_timeout'] = kwargs.get(
+            '_request_timeout', None
+        )
+        kwargs['_check_input_type'] = kwargs.get(
+            '_check_input_type', True
+        )
+        kwargs['_check_return_type'] = kwargs.get(
+            '_check_return_type', True
+        )
+        kwargs['_spec_property_naming'] = kwargs.get(
+            '_spec_property_naming', False
+        )
+        kwargs['_content_type'] = kwargs.get(
+            '_content_type')
+        kwargs['_host_index'] = kwargs.get('_host_index')
+        return self.get_connection_store_endpoint.call_with_http_info(**kwargs)
+
     def get_oauth_init(
         self,
         platform,
@@ -2453,7 +3863,7 @@ class AccountsApi(object):
     ):
         """Return the OAuth authorize URL for an API-track platform.  # noqa: E501
 
-        Most platforms return `{ url }` (Shopify, Etsy, Amazon and the other marketplaces Atlas Connections connects: the URL Atlas returns for this seller). Bonanza adds `{ oneShot: true }`. WooCommerce requires `?siteUrl=...`. Walmart returns `{ status: \"request_only\", requestUrl, message }` instead of a URL because per-seller OAuth needs Solution Provider approval.  # noqa: E501
+        Most platforms return `{ url }` (Shopify, Etsy, Amazon and the other marketplaces Atlas Connections connects: the URL Atlas returns for this seller). Bonanza adds `{ oneShot: true }`. WooCommerce requires `?siteUrl=...`. Walmart (and CardNexus before its approval link) returns `{ status: \"own_credentials\", connectWith, docsUrl, message }`: connect with your own keys. An own_app marketplace (GET /api/v1/platforms) needs your app saved first (PUT /api/v1/connections/own-apps/:platform), else 400 own_app_required.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
@@ -2671,6 +4081,235 @@ class AccountsApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         return self.list_accounts_endpoint.call_with_http_info(**kwargs)
 
+    def list_connection_email(
+        self,
+        **kwargs
+    ):
+        """List email connections (mailboxes Crossly reads marketplace email from).  # noqa: E501
+
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.list_connection_email(async_req=True)
+        >>> result = thread.get()
+
+
+        Keyword Args:
+            _return_http_data_only (bool): response data without head status
+                code and headers. Default is True.
+            _preload_content (bool): if False, the urllib3.HTTPResponse object
+                will be returned without reading/decoding response data.
+                Default is True.
+            _request_timeout (int/float/tuple): timeout setting for this request. If
+                one number provided, it will be total request timeout. It can also
+                be a pair (tuple) of (connection, read) timeouts.
+                Default is None.
+            _check_input_type (bool): specifies if type checking
+                should be done one the data sent to the server.
+                Default is True.
+            _check_return_type (bool): specifies if type checking
+                should be done one the data received from the server.
+                Default is True.
+            _spec_property_naming (bool): True if the variable names in the input data
+                are serialized names, as specified in the OpenAPI document.
+                False if the variable names in the input data
+                are pythonic names, e.g. snake case (default)
+            _content_type (str/None): force body content-type.
+                Default is None and content-type will be predicted by allowed
+                content-types and body.
+            _host_index (int/None): specifies the index of the server
+                that we want to use.
+                Default is read from the configuration.
+            async_req (bool): execute request asynchronously
+
+        Returns:
+            ListConnectionEmailResponse
+                If the method is called asynchronously, returns the request
+                thread.
+        """
+        kwargs['async_req'] = kwargs.get(
+            'async_req', False
+        )
+        kwargs['_return_http_data_only'] = kwargs.get(
+            '_return_http_data_only', True
+        )
+        kwargs['_preload_content'] = kwargs.get(
+            '_preload_content', True
+        )
+        kwargs['_request_timeout'] = kwargs.get(
+            '_request_timeout', None
+        )
+        kwargs['_check_input_type'] = kwargs.get(
+            '_check_input_type', True
+        )
+        kwargs['_check_return_type'] = kwargs.get(
+            '_check_return_type', True
+        )
+        kwargs['_spec_property_naming'] = kwargs.get(
+            '_spec_property_naming', False
+        )
+        kwargs['_content_type'] = kwargs.get(
+            '_content_type')
+        kwargs['_host_index'] = kwargs.get('_host_index')
+        return self.list_connection_email_endpoint.call_with_http_info(**kwargs)
+
+    def list_connection_email_emails(
+        self,
+        id,
+        **kwargs
+    ):
+        """An email connection's inbox: the marketplace emails Crossly picked up from it and what it did with each, newest first. Filter by platform, type, matched/unmatched and date; page with next_cursor.  # noqa: E501
+
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.list_connection_email_emails(id, async_req=True)
+        >>> result = thread.get()
+
+        Args:
+            id (str):
+
+        Keyword Args:
+            q (str): [optional]
+            platform (str): [optional]
+            type (str): [optional]
+            match (str): [optional]
+            _from (date): [optional]
+            to (date): [optional]
+            cursor (str): [optional]
+            limit (int): [optional] if omitted the server will use the default value of 25
+            _return_http_data_only (bool): response data without head status
+                code and headers. Default is True.
+            _preload_content (bool): if False, the urllib3.HTTPResponse object
+                will be returned without reading/decoding response data.
+                Default is True.
+            _request_timeout (int/float/tuple): timeout setting for this request. If
+                one number provided, it will be total request timeout. It can also
+                be a pair (tuple) of (connection, read) timeouts.
+                Default is None.
+            _check_input_type (bool): specifies if type checking
+                should be done one the data sent to the server.
+                Default is True.
+            _check_return_type (bool): specifies if type checking
+                should be done one the data received from the server.
+                Default is True.
+            _spec_property_naming (bool): True if the variable names in the input data
+                are serialized names, as specified in the OpenAPI document.
+                False if the variable names in the input data
+                are pythonic names, e.g. snake case (default)
+            _content_type (str/None): force body content-type.
+                Default is None and content-type will be predicted by allowed
+                content-types and body.
+            _host_index (int/None): specifies the index of the server
+                that we want to use.
+                Default is read from the configuration.
+            async_req (bool): execute request asynchronously
+
+        Returns:
+            ListConnectionEmailEmailsResponse
+                If the method is called asynchronously, returns the request
+                thread.
+        """
+        kwargs['async_req'] = kwargs.get(
+            'async_req', False
+        )
+        kwargs['_return_http_data_only'] = kwargs.get(
+            '_return_http_data_only', True
+        )
+        kwargs['_preload_content'] = kwargs.get(
+            '_preload_content', True
+        )
+        kwargs['_request_timeout'] = kwargs.get(
+            '_request_timeout', None
+        )
+        kwargs['_check_input_type'] = kwargs.get(
+            '_check_input_type', True
+        )
+        kwargs['_check_return_type'] = kwargs.get(
+            '_check_return_type', True
+        )
+        kwargs['_spec_property_naming'] = kwargs.get(
+            '_spec_property_naming', False
+        )
+        kwargs['_content_type'] = kwargs.get(
+            '_content_type')
+        kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['id'] = \
+            id
+        return self.list_connection_email_emails_endpoint.call_with_http_info(**kwargs)
+
+    def list_connection_own_apps(
+        self,
+        **kwargs
+    ):
+        """List the marketplaces you can connect with your own developer app, and what you've saved.  # noqa: E501
+
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.list_connection_own_apps(async_req=True)
+        >>> result = thread.get()
+
+
+        Keyword Args:
+            _return_http_data_only (bool): response data without head status
+                code and headers. Default is True.
+            _preload_content (bool): if False, the urllib3.HTTPResponse object
+                will be returned without reading/decoding response data.
+                Default is True.
+            _request_timeout (int/float/tuple): timeout setting for this request. If
+                one number provided, it will be total request timeout. It can also
+                be a pair (tuple) of (connection, read) timeouts.
+                Default is None.
+            _check_input_type (bool): specifies if type checking
+                should be done one the data sent to the server.
+                Default is True.
+            _check_return_type (bool): specifies if type checking
+                should be done one the data received from the server.
+                Default is True.
+            _spec_property_naming (bool): True if the variable names in the input data
+                are serialized names, as specified in the OpenAPI document.
+                False if the variable names in the input data
+                are pythonic names, e.g. snake case (default)
+            _content_type (str/None): force body content-type.
+                Default is None and content-type will be predicted by allowed
+                content-types and body.
+            _host_index (int/None): specifies the index of the server
+                that we want to use.
+                Default is read from the configuration.
+            async_req (bool): execute request asynchronously
+
+        Returns:
+            ListConnectionOwnAppsResponse
+                If the method is called asynchronously, returns the request
+                thread.
+        """
+        kwargs['async_req'] = kwargs.get(
+            'async_req', False
+        )
+        kwargs['_return_http_data_only'] = kwargs.get(
+            '_return_http_data_only', True
+        )
+        kwargs['_preload_content'] = kwargs.get(
+            '_preload_content', True
+        )
+        kwargs['_request_timeout'] = kwargs.get(
+            '_request_timeout', None
+        )
+        kwargs['_check_input_type'] = kwargs.get(
+            '_check_input_type', True
+        )
+        kwargs['_check_return_type'] = kwargs.get(
+            '_check_return_type', True
+        )
+        kwargs['_spec_property_naming'] = kwargs.get(
+            '_spec_property_naming', False
+        )
+        kwargs['_content_type'] = kwargs.get(
+            '_content_type')
+        kwargs['_host_index'] = kwargs.get('_host_index')
+        return self.list_connection_own_apps_endpoint.call_with_http_info(**kwargs)
+
     def list_connection_policy_management(
         self,
         **kwargs
@@ -2748,7 +4387,7 @@ class AccountsApi(object):
         self,
         **kwargs
     ):
-        """List OAuth-connected API platforms.  # noqa: E501
+        """List OAuth-connected API platforms, each flagged with whether this store (X-Storefront-Id) uses it.  # noqa: E501
 
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
@@ -2816,21 +4455,18 @@ class AccountsApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         return self.list_connections_endpoint.call_with_http_info(**kwargs)
 
-    def update_connection_email_imap(
+    def list_platforms(
         self,
-        id,
         **kwargs
     ):
-        """Edit an IMAP mailbox connection.  # noqa: E501
+        """List marketplaces with their availability (connect, own_app, coming_soon) and capability chips.  # noqa: E501
 
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.update_connection_email_imap(id, async_req=True)
+        >>> thread = api.list_platforms(async_req=True)
         >>> result = thread.get()
 
-        Args:
-            id (str):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -2861,7 +4497,165 @@ class AccountsApi(object):
             async_req (bool): execute request asynchronously
 
         Returns:
-            SuccessResponse
+            ListPlatformsResponse
+                If the method is called asynchronously, returns the request
+                thread.
+        """
+        kwargs['async_req'] = kwargs.get(
+            'async_req', False
+        )
+        kwargs['_return_http_data_only'] = kwargs.get(
+            '_return_http_data_only', True
+        )
+        kwargs['_preload_content'] = kwargs.get(
+            '_preload_content', True
+        )
+        kwargs['_request_timeout'] = kwargs.get(
+            '_request_timeout', None
+        )
+        kwargs['_check_input_type'] = kwargs.get(
+            '_check_input_type', True
+        )
+        kwargs['_check_return_type'] = kwargs.get(
+            '_check_return_type', True
+        )
+        kwargs['_spec_property_naming'] = kwargs.get(
+            '_spec_property_naming', False
+        )
+        kwargs['_content_type'] = kwargs.get(
+            '_content_type')
+        kwargs['_host_index'] = kwargs.get('_host_index')
+        return self.list_platforms_endpoint.call_with_http_info(**kwargs)
+
+    def update_channel_account_history_import(
+        self,
+        account_id,
+        update_channel_account_history_import_request,
+        **kwargs
+    ):
+        """Set one platform account's order-history import window (how far back its past sales and active listings import). Runs the one-time backfill now when the account has not had it yet.  # noqa: E501
+
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.update_channel_account_history_import(account_id, update_channel_account_history_import_request, async_req=True)
+        >>> result = thread.get()
+
+        Args:
+            account_id (str):
+            update_channel_account_history_import_request (UpdateChannelAccountHistoryImportRequest):
+
+        Keyword Args:
+            _return_http_data_only (bool): response data without head status
+                code and headers. Default is True.
+            _preload_content (bool): if False, the urllib3.HTTPResponse object
+                will be returned without reading/decoding response data.
+                Default is True.
+            _request_timeout (int/float/tuple): timeout setting for this request. If
+                one number provided, it will be total request timeout. It can also
+                be a pair (tuple) of (connection, read) timeouts.
+                Default is None.
+            _check_input_type (bool): specifies if type checking
+                should be done one the data sent to the server.
+                Default is True.
+            _check_return_type (bool): specifies if type checking
+                should be done one the data received from the server.
+                Default is True.
+            _spec_property_naming (bool): True if the variable names in the input data
+                are serialized names, as specified in the OpenAPI document.
+                False if the variable names in the input data
+                are pythonic names, e.g. snake case (default)
+            _content_type (str/None): force body content-type.
+                Default is None and content-type will be predicted by allowed
+                content-types and body.
+            _host_index (int/None): specifies the index of the server
+                that we want to use.
+                Default is read from the configuration.
+            async_req (bool): execute request asynchronously
+
+        Returns:
+            UpdateChannelAccountHistoryImportResponse
+                If the method is called asynchronously, returns the request
+                thread.
+        """
+        kwargs['async_req'] = kwargs.get(
+            'async_req', False
+        )
+        kwargs['_return_http_data_only'] = kwargs.get(
+            '_return_http_data_only', True
+        )
+        kwargs['_preload_content'] = kwargs.get(
+            '_preload_content', True
+        )
+        kwargs['_request_timeout'] = kwargs.get(
+            '_request_timeout', None
+        )
+        kwargs['_check_input_type'] = kwargs.get(
+            '_check_input_type', True
+        )
+        kwargs['_check_return_type'] = kwargs.get(
+            '_check_return_type', True
+        )
+        kwargs['_spec_property_naming'] = kwargs.get(
+            '_spec_property_naming', False
+        )
+        kwargs['_content_type'] = kwargs.get(
+            '_content_type')
+        kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['account_id'] = \
+            account_id
+        kwargs['update_channel_account_history_import_request'] = \
+            update_channel_account_history_import_request
+        return self.update_channel_account_history_import_endpoint.call_with_http_info(**kwargs)
+
+    def update_connection_email(
+        self,
+        id,
+        update_connection_email_imap_request,
+        **kwargs
+    ):
+        """Change an email connection: label, watchedPlatforms (null = every marketplace), isActive (false pauses it), or an IMAP server / username / password (the sign-in is verified first).  # noqa: E501
+
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.update_connection_email(id, update_connection_email_imap_request, async_req=True)
+        >>> result = thread.get()
+
+        Args:
+            id (str):
+            update_connection_email_imap_request (UpdateConnectionEmailImapRequest):
+
+        Keyword Args:
+            _return_http_data_only (bool): response data without head status
+                code and headers. Default is True.
+            _preload_content (bool): if False, the urllib3.HTTPResponse object
+                will be returned without reading/decoding response data.
+                Default is True.
+            _request_timeout (int/float/tuple): timeout setting for this request. If
+                one number provided, it will be total request timeout. It can also
+                be a pair (tuple) of (connection, read) timeouts.
+                Default is None.
+            _check_input_type (bool): specifies if type checking
+                should be done one the data sent to the server.
+                Default is True.
+            _check_return_type (bool): specifies if type checking
+                should be done one the data received from the server.
+                Default is True.
+            _spec_property_naming (bool): True if the variable names in the input data
+                are serialized names, as specified in the OpenAPI document.
+                False if the variable names in the input data
+                are pythonic names, e.g. snake case (default)
+            _content_type (str/None): force body content-type.
+                Default is None and content-type will be predicted by allowed
+                content-types and body.
+            _host_index (int/None): specifies the index of the server
+                that we want to use.
+                Default is read from the configuration.
+            async_req (bool): execute request asynchronously
+
+        Returns:
+            UpdateConnectionEmailResponse
                 If the method is called asynchronously, returns the request
                 thread.
         """
@@ -2891,11 +4685,176 @@ class AccountsApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['id'] = \
             id
+        kwargs['update_connection_email_imap_request'] = \
+            update_connection_email_imap_request
+        return self.update_connection_email_endpoint.call_with_http_info(**kwargs)
+
+    def update_connection_email_imap(
+        self,
+        id,
+        update_connection_email_imap_request,
+        **kwargs
+    ):
+        """Change an email connection: label, watchedPlatforms (null = every marketplace), isActive (false pauses it), or an IMAP server / username / password (the sign-in is verified first).  # noqa: E501
+
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.update_connection_email_imap(id, update_connection_email_imap_request, async_req=True)
+        >>> result = thread.get()
+
+        Args:
+            id (str):
+            update_connection_email_imap_request (UpdateConnectionEmailImapRequest):
+
+        Keyword Args:
+            _return_http_data_only (bool): response data without head status
+                code and headers. Default is True.
+            _preload_content (bool): if False, the urllib3.HTTPResponse object
+                will be returned without reading/decoding response data.
+                Default is True.
+            _request_timeout (int/float/tuple): timeout setting for this request. If
+                one number provided, it will be total request timeout. It can also
+                be a pair (tuple) of (connection, read) timeouts.
+                Default is None.
+            _check_input_type (bool): specifies if type checking
+                should be done one the data sent to the server.
+                Default is True.
+            _check_return_type (bool): specifies if type checking
+                should be done one the data received from the server.
+                Default is True.
+            _spec_property_naming (bool): True if the variable names in the input data
+                are serialized names, as specified in the OpenAPI document.
+                False if the variable names in the input data
+                are pythonic names, e.g. snake case (default)
+            _content_type (str/None): force body content-type.
+                Default is None and content-type will be predicted by allowed
+                content-types and body.
+            _host_index (int/None): specifies the index of the server
+                that we want to use.
+                Default is read from the configuration.
+            async_req (bool): execute request asynchronously
+
+        Returns:
+            UpdateConnectionEmailResponse
+                If the method is called asynchronously, returns the request
+                thread.
+        """
+        kwargs['async_req'] = kwargs.get(
+            'async_req', False
+        )
+        kwargs['_return_http_data_only'] = kwargs.get(
+            '_return_http_data_only', True
+        )
+        kwargs['_preload_content'] = kwargs.get(
+            '_preload_content', True
+        )
+        kwargs['_request_timeout'] = kwargs.get(
+            '_request_timeout', None
+        )
+        kwargs['_check_input_type'] = kwargs.get(
+            '_check_input_type', True
+        )
+        kwargs['_check_return_type'] = kwargs.get(
+            '_check_return_type', True
+        )
+        kwargs['_spec_property_naming'] = kwargs.get(
+            '_spec_property_naming', False
+        )
+        kwargs['_content_type'] = kwargs.get(
+            '_content_type')
+        kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['id'] = \
+            id
+        kwargs['update_connection_email_imap_request'] = \
+            update_connection_email_imap_request
         return self.update_connection_email_imap_endpoint.call_with_http_info(**kwargs)
+
+    def update_connection_own_app(
+        self,
+        platform,
+        update_connection_own_app_request,
+        **kwargs
+    ):
+        """Save your own developer app for a marketplace (client id, secret and any required parameters).  # noqa: E501
+
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.update_connection_own_app(platform, update_connection_own_app_request, async_req=True)
+        >>> result = thread.get()
+
+        Args:
+            platform (str):
+            update_connection_own_app_request (UpdateConnectionOwnAppRequest):
+
+        Keyword Args:
+            _return_http_data_only (bool): response data without head status
+                code and headers. Default is True.
+            _preload_content (bool): if False, the urllib3.HTTPResponse object
+                will be returned without reading/decoding response data.
+                Default is True.
+            _request_timeout (int/float/tuple): timeout setting for this request. If
+                one number provided, it will be total request timeout. It can also
+                be a pair (tuple) of (connection, read) timeouts.
+                Default is None.
+            _check_input_type (bool): specifies if type checking
+                should be done one the data sent to the server.
+                Default is True.
+            _check_return_type (bool): specifies if type checking
+                should be done one the data received from the server.
+                Default is True.
+            _spec_property_naming (bool): True if the variable names in the input data
+                are serialized names, as specified in the OpenAPI document.
+                False if the variable names in the input data
+                are pythonic names, e.g. snake case (default)
+            _content_type (str/None): force body content-type.
+                Default is None and content-type will be predicted by allowed
+                content-types and body.
+            _host_index (int/None): specifies the index of the server
+                that we want to use.
+                Default is read from the configuration.
+            async_req (bool): execute request asynchronously
+
+        Returns:
+            UpdateConnectionOwnAppResponse
+                If the method is called asynchronously, returns the request
+                thread.
+        """
+        kwargs['async_req'] = kwargs.get(
+            'async_req', False
+        )
+        kwargs['_return_http_data_only'] = kwargs.get(
+            '_return_http_data_only', True
+        )
+        kwargs['_preload_content'] = kwargs.get(
+            '_preload_content', True
+        )
+        kwargs['_request_timeout'] = kwargs.get(
+            '_request_timeout', None
+        )
+        kwargs['_check_input_type'] = kwargs.get(
+            '_check_input_type', True
+        )
+        kwargs['_check_return_type'] = kwargs.get(
+            '_check_return_type', True
+        )
+        kwargs['_spec_property_naming'] = kwargs.get(
+            '_spec_property_naming', False
+        )
+        kwargs['_content_type'] = kwargs.get(
+            '_content_type')
+        kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['platform'] = \
+            platform
+        kwargs['update_connection_own_app_request'] = \
+            update_connection_own_app_request
+        return self.update_connection_own_app_endpoint.call_with_http_info(**kwargs)
 
     def update_connection_policy_management(
         self,
         connection_id,
+        update_connection_policy_management_request,
         **kwargs
     ):
         """Turn Crossly policy management on or off for one eBay or Etsy account.  # noqa: E501
@@ -2904,11 +4863,12 @@ class AccountsApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.update_connection_policy_management(connection_id, async_req=True)
+        >>> thread = api.update_connection_policy_management(connection_id, update_connection_policy_management_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             connection_id (str):
+            update_connection_policy_management_request (UpdateConnectionPolicyManagementRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -2969,11 +4929,14 @@ class AccountsApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['connection_id'] = \
             connection_id
+        kwargs['update_connection_policy_management_request'] = \
+            update_connection_policy_management_request
         return self.update_connection_policy_management_endpoint.call_with_http_info(**kwargs)
 
     def update_platform_preference(
         self,
         platform,
+        update_platform_preference_request,
         **kwargs
     ):
         """Update per-platform connection preferences.  # noqa: E501
@@ -2981,11 +4944,12 @@ class AccountsApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.update_platform_preference(platform, async_req=True)
+        >>> thread = api.update_platform_preference(platform, update_platform_preference_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             platform (str):
+            update_platform_preference_request (UpdatePlatformPreferenceRequest):
 
         Keyword Args:
             connection_id (str): [optional]
@@ -3047,5 +5011,7 @@ class AccountsApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['platform'] = \
             platform
+        kwargs['update_platform_preference_request'] = \
+            update_platform_preference_request
         return self.update_platform_preference_endpoint.call_with_http_info(**kwargs)
 

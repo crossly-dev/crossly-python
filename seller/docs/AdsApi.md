@@ -44,7 +44,7 @@ Method | HTTP request | Description
 
 
 # **create_ad_offsite_campaign**
-> CreateAdOffsiteCampaignResponse create_ad_offsite_campaign()
+> CreateAdOffsiteCampaignResponse create_ad_offsite_campaign(create_ad_offsite_campaign_request)
 
 Launch an offsite campaign for an item.
 
@@ -58,6 +58,7 @@ Creative is built from the structured fields you pass — title, condition as yo
 import time
 import crossly
 from crossly.api import ads_api
+from crossly.model.ad.create_ad_offsite_campaign_request import CreateAdOffsiteCampaignRequest
 from crossly.model.common.error import Error
 from crossly.model.ad.create_ad_offsite_campaign_response import CreateAdOffsiteCampaignResponse
 from pprint import pprint
@@ -81,11 +82,22 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = ads_api.AdsApi(api_client)
+    create_ad_offsite_campaign_request = CreateAdOffsiteCampaignRequest(
+        network="google",
+        category="category_example",
+        title="title_example",
+        price_cents=3.14,
+        landing_url="landing_url_example",
+        daily_budget_cents=3.14,
+        listing_id="listing_id_example",
+        condition="condition_example",
+        image_url="image_url_example",
+    ) # CreateAdOffsiteCampaignRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Launch an offsite campaign for an item.
-        api_response = api_instance.create_ad_offsite_campaign()
+        api_response = api_instance.create_ad_offsite_campaign(create_ad_offsite_campaign_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling AdsApi->create_ad_offsite_campaign: %s\n" % e)
@@ -93,7 +105,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_ad_offsite_campaign_request** | **CreateAdOffsiteCampaignRequest**|  |
 
 ### Return type
 
@@ -105,7 +120,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -204,7 +219,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_listing_ad_bulk_add**
-> CreateListingAdBulkAddResponse create_listing_ad_bulk_add()
+> CreateListingAdBulkAddResponse create_listing_ad_bulk_add(create_listing_ad_bulk_add_request)
 
 Add listings to a campaign by master listing id: each listing's live row on `platform` joins campaignId (a Crossly campaign uuid, or the marketplace's campaign id). A listing not live there is its own failed result.
 
@@ -218,6 +233,7 @@ import crossly
 from crossly.api import ads_api
 from crossly.model.listing.create_listing_ad_bulk_add_response import CreateListingAdBulkAddResponse
 from crossly.model.common.error import Error
+from crossly.model.listing.create_listing_ad_bulk_add_request import CreateListingAdBulkAddRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -239,11 +255,20 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = ads_api.AdsApi(api_client)
+    create_listing_ad_bulk_add_request = CreateListingAdBulkAddRequest(
+        platform="platform_example",
+        campaign_id="campaign_id_example",
+        listing_ids=[
+            "listing_ids_example",
+        ],
+        rate_pct=3.14,
+        bid_cents=3.14,
+    ) # CreateListingAdBulkAddRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Add listings to a campaign by master listing id: each listing's live row on `platform` joins campaignId (a Crossly campaign uuid, or the marketplace's campaign id). A listing not live there is its own failed result.
-        api_response = api_instance.create_listing_ad_bulk_add()
+        api_response = api_instance.create_listing_ad_bulk_add(create_listing_ad_bulk_add_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling AdsApi->create_listing_ad_bulk_add: %s\n" % e)
@@ -251,7 +276,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_listing_ad_bulk_add_request** | **CreateListingAdBulkAddRequest**|  |
 
 ### Return type
 
@@ -263,7 +291,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -282,7 +310,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_listing_ad_campaign**
-> CreateListingAdCampaignResponse create_listing_ad_campaign(platform)
+> CreateListingAdCampaignResponse create_listing_ad_campaign(platform, create_listing_ad_campaign_request)
 
 Create a campaign on the marketplace: program (promoted_listing_rate = eBay General, a % of the sale; cpc_campaign = eBay Priority, a daily budget), name, ratePct or dailyBudgetCents, startsAt/endsAt, and the program fields. Idempotency-Key supported.
 
@@ -295,6 +323,7 @@ import time
 import crossly
 from crossly.api import ads_api
 from crossly.model.common.error import Error
+from crossly.model.listing.create_listing_ad_campaign_request import CreateListingAdCampaignRequest
 from crossly.model.listing.create_listing_ad_campaign_response import CreateListingAdCampaignResponse
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -318,11 +347,22 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = ads_api.AdsApi(api_client)
     platform = "platform_example" # str | 
+    create_listing_ad_campaign_request = CreateListingAdCampaignRequest(
+        program="promoted_listing_rate",
+        name="name_example",
+        rate_pct=3.14,
+        daily_budget_cents=3.14,
+        starts_at="starts_at_example",
+        ends_at="ends_at_example",
+        fields={
+            "key": None,
+        },
+    ) # CreateListingAdCampaignRequest | 
 
     # example passing only required values which don't have defaults set
     try:
         # Create a campaign on the marketplace: program (promoted_listing_rate = eBay General, a % of the sale; cpc_campaign = eBay Priority, a daily budget), name, ratePct or dailyBudgetCents, startsAt/endsAt, and the program fields. Idempotency-Key supported.
-        api_response = api_instance.create_listing_ad_campaign(platform)
+        api_response = api_instance.create_listing_ad_campaign(platform, create_listing_ad_campaign_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling AdsApi->create_listing_ad_campaign: %s\n" % e)
@@ -334,6 +374,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **platform** | **str**|  |
+ **create_listing_ad_campaign_request** | **CreateListingAdCampaignRequest**|  |
 
 ### Return type
 
@@ -345,7 +386,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -364,7 +405,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_listing_ad_campaign_listing**
-> CreateListingAdCampaignListingResponse create_listing_ad_campaign_listing(platform, campaign_id)
+> CreateListingAdCampaignListingResponse create_listing_ad_campaign_listing(platform, campaign_id, create_listing_ad_campaign_listing_request)
 
 Promote listings in a marketplace campaign. platformListingIds are Crossly platform-listing ids on that marketplace; ratePct sets the ad rate (eBay General). One result per listing.
 
@@ -378,6 +419,7 @@ import crossly
 from crossly.api import ads_api
 from crossly.model.listing.create_listing_ad_campaign_listing_response import CreateListingAdCampaignListingResponse
 from crossly.model.common.error import Error
+from crossly.model.listing.create_listing_ad_campaign_listing_request import CreateListingAdCampaignListingRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -401,11 +443,17 @@ with crossly.ApiClient(configuration) as api_client:
     api_instance = ads_api.AdsApi(api_client)
     platform = "platform_example" # str | 
     campaign_id = "campaignId_example" # str | 
+    create_listing_ad_campaign_listing_request = CreateListingAdCampaignListingRequest(
+        platform_listing_ids=[
+            "platform_listing_ids_example",
+        ],
+        rate_pct=3.14,
+    ) # CreateListingAdCampaignListingRequest | 
 
     # example passing only required values which don't have defaults set
     try:
         # Promote listings in a marketplace campaign. platformListingIds are Crossly platform-listing ids on that marketplace; ratePct sets the ad rate (eBay General). One result per listing.
-        api_response = api_instance.create_listing_ad_campaign_listing(platform, campaign_id)
+        api_response = api_instance.create_listing_ad_campaign_listing(platform, campaign_id, create_listing_ad_campaign_listing_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling AdsApi->create_listing_ad_campaign_listing: %s\n" % e)
@@ -418,6 +466,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **platform** | **str**|  |
  **campaign_id** | **str**|  |
+ **create_listing_ad_campaign_listing_request** | **CreateListingAdCampaignListingRequest**|  |
 
 ### Return type
 
@@ -429,7 +478,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -448,7 +497,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_listing_ad_campaign_listing_remove**
-> CreateListingAdCampaignListingResponse create_listing_ad_campaign_listing_remove(platform, campaign_id)
+> CreateListingAdCampaignListingResponse create_listing_ad_campaign_listing_remove(platform, campaign_id, update_live_stream_lineup_request)
 
 Stop promoting listings in a marketplace campaign. One result per listing.
 
@@ -461,6 +510,7 @@ import time
 import crossly
 from crossly.api import ads_api
 from crossly.model.listing.create_listing_ad_campaign_listing_response import CreateListingAdCampaignListingResponse
+from crossly.model.live.update_live_stream_lineup_request import UpdateLiveStreamLineupRequest
 from crossly.model.common.error import Error
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -485,11 +535,16 @@ with crossly.ApiClient(configuration) as api_client:
     api_instance = ads_api.AdsApi(api_client)
     platform = "platform_example" # str | 
     campaign_id = "campaignId_example" # str | 
+    update_live_stream_lineup_request = UpdateLiveStreamLineupRequest(
+        platform_listing_ids=[
+            "platform_listing_ids_example",
+        ],
+    ) # UpdateLiveStreamLineupRequest | 
 
     # example passing only required values which don't have defaults set
     try:
         # Stop promoting listings in a marketplace campaign. One result per listing.
-        api_response = api_instance.create_listing_ad_campaign_listing_remove(platform, campaign_id)
+        api_response = api_instance.create_listing_ad_campaign_listing_remove(platform, campaign_id, update_live_stream_lineup_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling AdsApi->create_listing_ad_campaign_listing_remove: %s\n" % e)
@@ -502,6 +557,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **platform** | **str**|  |
  **campaign_id** | **str**|  |
+ **update_live_stream_lineup_request** | **UpdateLiveStreamLineupRequest**|  |
 
 ### Return type
 
@@ -513,7 +569,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -532,7 +588,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_sponsored_ad_billing_topup_link**
-> CreateSponsoredAdBillingTopupLinkResponse create_sponsored_ad_billing_topup_link()
+> CreateSponsoredAdBillingTopupLinkResponse create_sponsored_ad_billing_topup_link(create_sponsored_ad_billing_topup_link_request)
 
 A Stripe Checkout link that adds amountCents ($5–$10,000) to the ad balance when the seller pays it. Nothing is charged until they do. Use an Idempotency-Key to get the same link back on a retry.
 
@@ -546,6 +602,7 @@ import crossly
 from crossly.api import ads_api
 from crossly.model.common.error import Error
 from crossly.model.sponsored.create_sponsored_ad_billing_topup_link_response import CreateSponsoredAdBillingTopupLinkResponse
+from crossly.model.sponsored.create_sponsored_ad_billing_topup_link_request import CreateSponsoredAdBillingTopupLinkRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -567,11 +624,15 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = ads_api.AdsApi(api_client)
+    create_sponsored_ad_billing_topup_link_request = CreateSponsoredAdBillingTopupLinkRequest(
+        amount_cents=3.14,
+        return_url="return_url_example",
+    ) # CreateSponsoredAdBillingTopupLinkRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # A Stripe Checkout link that adds amountCents ($5–$10,000) to the ad balance when the seller pays it. Nothing is charged until they do. Use an Idempotency-Key to get the same link back on a retry.
-        api_response = api_instance.create_sponsored_ad_billing_topup_link()
+        api_response = api_instance.create_sponsored_ad_billing_topup_link(create_sponsored_ad_billing_topup_link_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling AdsApi->create_sponsored_ad_billing_topup_link: %s\n" % e)
@@ -579,7 +640,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_sponsored_ad_billing_topup_link_request** | **CreateSponsoredAdBillingTopupLinkRequest**|  |
 
 ### Return type
 
@@ -591,7 +655,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -610,7 +674,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_sponsored_ad_boost_remove**
-> CreateSponsoredAdBoostRemoveResponse create_sponsored_ad_boost_remove()
+> CreateSponsoredAdBoostRemoveResponse create_sponsored_ad_boost_remove(update_live_stream_lineup_request)
 
 Stop boosting listings in bulk.
 
@@ -622,6 +686,7 @@ Stop boosting listings in bulk.
 import time
 import crossly
 from crossly.api import ads_api
+from crossly.model.live.update_live_stream_lineup_request import UpdateLiveStreamLineupRequest
 from crossly.model.common.error import Error
 from crossly.model.sponsored.create_sponsored_ad_boost_remove_response import CreateSponsoredAdBoostRemoveResponse
 from pprint import pprint
@@ -645,11 +710,16 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = ads_api.AdsApi(api_client)
+    update_live_stream_lineup_request = UpdateLiveStreamLineupRequest(
+        platform_listing_ids=[
+            "platform_listing_ids_example",
+        ],
+    ) # UpdateLiveStreamLineupRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Stop boosting listings in bulk.
-        api_response = api_instance.create_sponsored_ad_boost_remove()
+        api_response = api_instance.create_sponsored_ad_boost_remove(update_live_stream_lineup_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling AdsApi->create_sponsored_ad_boost_remove: %s\n" % e)
@@ -657,7 +727,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **update_live_stream_lineup_request** | **UpdateLiveStreamLineupRequest**|  |
 
 ### Return type
 
@@ -669,7 +742,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -1010,7 +1083,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **get_ad_offsite_eligibility**
-> GetAdOffsiteEligibilityResponse get_ad_offsite_eligibility()
+> GetAdOffsiteEligibilityResponse get_ad_offsite_eligibility(network, category)
 
 Whether an item can run offsite, and why not.
 
@@ -1047,11 +1120,13 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = ads_api.AdsApi(api_client)
+    network = "google" # str | 
+    category = "category_example" # str | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Whether an item can run offsite, and why not.
-        api_response = api_instance.get_ad_offsite_eligibility()
+        api_response = api_instance.get_ad_offsite_eligibility(network, category)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling AdsApi->get_ad_offsite_eligibility: %s\n" % e)
@@ -1059,7 +1134,11 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **network** | **str**|  |
+ **category** | **str**|  |
 
 ### Return type
 
@@ -1287,11 +1366,13 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = ads_api.AdsApi(api_client)
+    refresh = "true" # str |  (optional)
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
+    # and optional values
     try:
         # What pays for your ads: headroom across the billing rails (ad balance and/or CBX), unbilled click spend, settlement charges, daily spend, Boost fees and CBX ad-credit grants; funds is the full funds summary (same as /v1/sponsored-ads/funds). refresh=true re-reads the balance.
-        api_response = api_instance.get_sponsored_ad_billing()
+        api_response = api_instance.get_sponsored_ad_billing(refresh=refresh)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling AdsApi->get_sponsored_ad_billing: %s\n" % e)
@@ -1299,7 +1380,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **refresh** | **str**|  | [optional]
 
 ### Return type
 
@@ -1610,11 +1694,22 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = ads_api.AdsApi(api_client)
     id = "id_example" # str | 
+    _from = "from_example" # str |  (optional)
+    to = "to_example" # str |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # One campaign: settings, its listings (bid, suggested bid, live, per-listing stats) and keywords. A catalog boost (targetType wholesale_catalog) has `catalogs`: per boosted catalog impressions, clicks, spend, attributed trade orders and revenue, CTR and ROAS.
         api_response = api_instance.get_sponsored_ad_campaign(id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling AdsApi->get_sponsored_ad_campaign: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # One campaign: settings, its listings (bid, suggested bid, live, per-listing stats) and keywords. A catalog boost (targetType wholesale_catalog) has `catalogs`: per boosted catalog impressions, clicks, spend, attributed trade orders and revenue, CTR and ROAS.
+        api_response = api_instance.get_sponsored_ad_campaign(id, _from=_from, to=to)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling AdsApi->get_sponsored_ad_campaign: %s\n" % e)
@@ -1626,6 +1721,8 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **_from** | **str**|  | [optional]
+ **to** | **str**|  | [optional]
 
 ### Return type
 
@@ -1691,11 +1788,13 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = ads_api.AdsApi(api_client)
+    refresh = "true" # str |  (optional)
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
+    # and optional values
     try:
         # What can pay for clicks now: the billing rails in effect (ad balance and/or CBX), the ad balance and ad credit, CBX headroom, unbilled clicks, available cents, auto top-up, the saved payment method and the refundable balance. refresh=true re-reads CBX.
-        api_response = api_instance.get_sponsored_ad_fund()
+        api_response = api_instance.get_sponsored_ad_fund(refresh=refresh)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling AdsApi->get_sponsored_ad_fund: %s\n" % e)
@@ -1703,7 +1802,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **refresh** | **str**|  | [optional]
 
 ### Return type
 
@@ -1769,11 +1871,14 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = ads_api.AdsApi(api_client)
+    _from = "from_example" # str |  (optional)
+    to = "to_example" # str |  (optional)
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
+    # and optional values
     try:
         # Sponsored report for a range: totals (spend, impressions, clicks, CTR, average CPC, attributed orders and revenue, ROAS), a zero-filled daily series, per-campaign rows (targetType listings | wholesale_catalog) and `catalogs`, one row per boosted catalog. Listing orders are Crossly purchases of the advertised listing within 7 days of a click by the same buyer; catalog orders are trade orders with that seller within 7 days of a catalog click by the same buyer. Catalog impressions count once per viewer per day.
-        api_response = api_instance.get_sponsored_ad_report()
+        api_response = api_instance.get_sponsored_ad_report(_from=_from, to=to)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling AdsApi->get_sponsored_ad_report: %s\n" % e)
@@ -1781,7 +1886,11 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **_from** | **str**|  | [optional]
+ **to** | **str**|  | [optional]
 
 ### Return type
 
@@ -1926,11 +2035,21 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = ads_api.AdsApi(api_client)
     platform = "platform_example" # str | 
+    refresh = "0" # str |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # Your ad campaigns on one marketplace (cached up to 15 minutes; refresh=true asks the marketplace now).
         api_response = api_instance.list_listing_ad_campaigns(platform)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling AdsApi->list_listing_ad_campaigns: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Your ad campaigns on one marketplace (cached up to 15 minutes; refresh=true asks the marketplace now).
+        api_response = api_instance.list_listing_ad_campaigns(platform, refresh=refresh)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling AdsApi->list_listing_ad_campaigns: %s\n" % e)
@@ -1942,6 +2061,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **platform** | **str**|  |
+ **refresh** | **str**|  | [optional]
 
 ### Return type
 
@@ -2085,11 +2205,15 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = ads_api.AdsApi(api_client)
+    kind = "topup" # str |  (optional)
+    before = "before_example" # str |  (optional)
+    limit = 3.14 # float |  (optional)
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
+    # and optional values
     try:
         # Billing history newest first: top-ups (status, receipt number), click charges (how each was paid: ad balance, credit, CBX, written off), credits, refunds and Boost fees. kind filters; before (ISO time) pages; limit ≤ 100.
-        api_response = api_instance.list_sponsored_ad_billing_history()
+        api_response = api_instance.list_sponsored_ad_billing_history(kind=kind, before=before, limit=limit)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling AdsApi->list_sponsored_ad_billing_history: %s\n" % e)
@@ -2097,7 +2221,12 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **kind** | **str**|  | [optional]
+ **before** | **str**|  | [optional]
+ **limit** | **float**|  | [optional]
 
 ### Return type
 
@@ -2319,11 +2448,14 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = ads_api.AdsApi(api_client)
+    _from = "from_example" # str |  (optional)
+    to = "to_example" # str |  (optional)
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
+    # and optional values
     try:
         # Your Sponsored Listings campaigns with status, pacing (spent today, daily cap reached), budgets, bids, placements and stats for the range (from/to, YYYY-MM-DD; default last 30 days).
-        api_response = api_instance.list_sponsored_ad_campaigns()
+        api_response = api_instance.list_sponsored_ad_campaigns(_from=_from, to=to)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling AdsApi->list_sponsored_ad_campaigns: %s\n" % e)
@@ -2331,7 +2463,11 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **_from** | **str**|  | [optional]
+ **to** | **str**|  | [optional]
 
 ### Return type
 
@@ -2397,11 +2533,14 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = ads_api.AdsApi(api_client)
+    _from = "from_example" # str |  (optional)
+    to = "to_example" # str |  (optional)
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
+    # and optional values
     try:
         # Per-listing ad performance across campaigns for a range, plus suggestions: live listings with views but few sales that are not sponsored yet, with a suggested bid.
-        api_response = api_instance.list_sponsored_ad_listings()
+        api_response = api_instance.list_sponsored_ad_listings(_from=_from, to=to)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling AdsApi->list_sponsored_ad_listings: %s\n" % e)
@@ -2409,7 +2548,11 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **_from** | **str**|  | [optional]
+ **to** | **str**|  | [optional]
 
 ### Return type
 
@@ -2440,7 +2583,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **update_ad_offsite**
-> UpdateAdOffsiteResponse update_ad_offsite()
+> UpdateAdOffsiteResponse update_ad_offsite(update_ad_offsite_request)
 
 Turn offsite ads on or off. Yours alone to set.
 
@@ -2456,6 +2599,7 @@ import crossly
 from crossly.api import ads_api
 from crossly.model.ad.update_ad_offsite_response import UpdateAdOffsiteResponse
 from crossly.model.common.error import Error
+from crossly.model.ad.update_ad_offsite_request import UpdateAdOffsiteRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -2477,11 +2621,20 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = ads_api.AdsApi(api_client)
+    update_ad_offsite_request = UpdateAdOffsiteRequest(
+        enabled=True,
+        max_offsite_share_bps=3.14,
+        min_return_bps=3.14,
+        return_window_days=3.14,
+        allowed_networks=[
+            "allowed_networks_example",
+        ],
+    ) # UpdateAdOffsiteRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Turn offsite ads on or off. Yours alone to set.
-        api_response = api_instance.update_ad_offsite()
+        api_response = api_instance.update_ad_offsite(update_ad_offsite_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling AdsApi->update_ad_offsite: %s\n" % e)
@@ -2489,7 +2642,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **update_ad_offsite_request** | **UpdateAdOffsiteRequest**|  |
 
 ### Return type
 
@@ -2501,7 +2657,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -2520,7 +2676,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **update_listing_ad_campaign**
-> CreateListingAdCampaignResponse update_listing_ad_campaign(platform, campaign_id)
+> CreateListingAdCampaignResponse update_listing_ad_campaign(platform, campaign_id, update_listing_ad_campaign_request)
 
 Change a marketplace campaign: name, dailyBudgetCents, endsAt (null clears), status paused | running | ended.
 
@@ -2534,6 +2690,7 @@ import crossly
 from crossly.api import ads_api
 from crossly.model.common.error import Error
 from crossly.model.listing.create_listing_ad_campaign_response import CreateListingAdCampaignResponse
+from crossly.model.listing.update_listing_ad_campaign_request import UpdateListingAdCampaignRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -2557,11 +2714,17 @@ with crossly.ApiClient(configuration) as api_client:
     api_instance = ads_api.AdsApi(api_client)
     platform = "platform_example" # str | 
     campaign_id = "campaignId_example" # str | 
+    update_listing_ad_campaign_request = UpdateListingAdCampaignRequest(
+        name="name_example",
+        daily_budget_cents=3.14,
+        ends_at="ends_at_example",
+        status="paused",
+    ) # UpdateListingAdCampaignRequest | 
 
     # example passing only required values which don't have defaults set
     try:
         # Change a marketplace campaign: name, dailyBudgetCents, endsAt (null clears), status paused | running | ended.
-        api_response = api_instance.update_listing_ad_campaign(platform, campaign_id)
+        api_response = api_instance.update_listing_ad_campaign(platform, campaign_id, update_listing_ad_campaign_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling AdsApi->update_listing_ad_campaign: %s\n" % e)
@@ -2574,6 +2737,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **platform** | **str**|  |
  **campaign_id** | **str**|  |
+ **update_listing_ad_campaign_request** | **UpdateListingAdCampaignRequest**|  |
 
 ### Return type
 
@@ -2585,7 +2749,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -2604,7 +2768,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **update_listing_ad_listing_rate**
-> UpdateListingAdListingRateResponse update_listing_ad_listing_rate(platform, platform_listing_id)
+> UpdateListingAdListingRateResponse update_listing_ad_listing_rate(platform, platform_listing_id, update_listing_ad_listing_rate_request)
 
 Change one promoted listing's ad rate (percent of the sale) in the campaign it is in.
 
@@ -2616,6 +2780,7 @@ Change one promoted listing's ad rate (percent of the sale) in the campaign it i
 import time
 import crossly
 from crossly.api import ads_api
+from crossly.model.listing.update_listing_ad_listing_rate_request import UpdateListingAdListingRateRequest
 from crossly.model.common.error import Error
 from crossly.model.listing.update_listing_ad_listing_rate_response import UpdateListingAdListingRateResponse
 from pprint import pprint
@@ -2641,11 +2806,14 @@ with crossly.ApiClient(configuration) as api_client:
     api_instance = ads_api.AdsApi(api_client)
     platform = "platform_example" # str | 
     platform_listing_id = "platformListingId_example" # str | 
+    update_listing_ad_listing_rate_request = UpdateListingAdListingRateRequest(
+        rate_pct=3.14,
+    ) # UpdateListingAdListingRateRequest | 
 
     # example passing only required values which don't have defaults set
     try:
         # Change one promoted listing's ad rate (percent of the sale) in the campaign it is in.
-        api_response = api_instance.update_listing_ad_listing_rate(platform, platform_listing_id)
+        api_response = api_instance.update_listing_ad_listing_rate(platform, platform_listing_id, update_listing_ad_listing_rate_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling AdsApi->update_listing_ad_listing_rate: %s\n" % e)
@@ -2658,6 +2826,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **platform** | **str**|  |
  **platform_listing_id** | **str**|  |
+ **update_listing_ad_listing_rate_request** | **UpdateListingAdListingRateRequest**|  |
 
 ### Return type
 
@@ -2669,7 +2838,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -2688,7 +2857,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **update_sponsored_ad_billing_auto_topup**
-> SponsoredAdResponse update_sponsored_ad_billing_auto_topup()
+> SponsoredAdResponse update_sponsored_ad_billing_auto_topup(update_sponsored_ad_billing_auto_topup_request)
 
 Auto top-up: enabled, thresholdCents (top up when the ad balance drops below it), amountCents (how much). Needs a saved payment method (the first top-up saves it).
 
@@ -2702,6 +2871,7 @@ import crossly
 from crossly.api import ads_api
 from crossly.model.common.sponsored_ad_response import SponsoredAdResponse
 from crossly.model.common.error import Error
+from crossly.model.sponsored.update_sponsored_ad_billing_auto_topup_request import UpdateSponsoredAdBillingAutoTopupRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -2723,11 +2893,16 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = ads_api.AdsApi(api_client)
+    update_sponsored_ad_billing_auto_topup_request = UpdateSponsoredAdBillingAutoTopupRequest(
+        enabled=True,
+        threshold_cents=3.14,
+        amount_cents=3.14,
+    ) # UpdateSponsoredAdBillingAutoTopupRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Auto top-up: enabled, thresholdCents (top up when the ad balance drops below it), amountCents (how much). Needs a saved payment method (the first top-up saves it).
-        api_response = api_instance.update_sponsored_ad_billing_auto_topup()
+        api_response = api_instance.update_sponsored_ad_billing_auto_topup(update_sponsored_ad_billing_auto_topup_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling AdsApi->update_sponsored_ad_billing_auto_topup: %s\n" % e)
@@ -2735,7 +2910,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **update_sponsored_ad_billing_auto_topup_request** | **UpdateSponsoredAdBillingAutoTopupRequest**|  |
 
 ### Return type
 
@@ -2747,7 +2925,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -2766,7 +2944,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **update_sponsored_ad_boost**
-> UpdateSponsoredAdBoostResponse update_sponsored_ad_boost()
+> UpdateSponsoredAdBoostResponse update_sponsored_ad_boost(update_sponsored_ad_boost_request)
 
 Boost listings in bulk (platformListingIds, upliftBps 100–2000 = 1–20%), or change their rate. Your own live Crossly listings only.
 
@@ -2778,6 +2956,7 @@ Boost listings in bulk (platformListingIds, upliftBps 100–2000 = 1–20%), or 
 import time
 import crossly
 from crossly.api import ads_api
+from crossly.model.sponsored.update_sponsored_ad_boost_request import UpdateSponsoredAdBoostRequest
 from crossly.model.sponsored.update_sponsored_ad_boost_response import UpdateSponsoredAdBoostResponse
 from crossly.model.common.error import Error
 from pprint import pprint
@@ -2801,11 +2980,17 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = ads_api.AdsApi(api_client)
+    update_sponsored_ad_boost_request = UpdateSponsoredAdBoostRequest(
+        platform_listing_ids=[
+            "platform_listing_ids_example",
+        ],
+        uplift_bps=3.14,
+    ) # UpdateSponsoredAdBoostRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Boost listings in bulk (platformListingIds, upliftBps 100–2000 = 1–20%), or change their rate. Your own live Crossly listings only.
-        api_response = api_instance.update_sponsored_ad_boost()
+        api_response = api_instance.update_sponsored_ad_boost(update_sponsored_ad_boost_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling AdsApi->update_sponsored_ad_boost: %s\n" % e)
@@ -2813,7 +2998,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **update_sponsored_ad_boost_request** | **UpdateSponsoredAdBoostRequest**|  |
 
 ### Return type
 
@@ -2825,7 +3013,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 

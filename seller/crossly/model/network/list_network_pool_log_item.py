@@ -81,9 +81,9 @@ class ListNetworkPoolLogItem(ModelNormal):
             'target_user_id': (str,),  # noqa: E501
             'engager_user_id': (str,),  # noqa: E501
             'performed_at': (datetime,),  # noqa: E501
-            'rule_id': (str, none_type,),  # noqa: E501
             'target_listing_id': (str, none_type,),  # noqa: E501
             'target_platform_listing_id': (str, none_type,),  # noqa: E501
+            'rule_id': (str, none_type,),  # noqa: E501
         }
 
     @cached_property
@@ -98,9 +98,9 @@ class ListNetworkPoolLogItem(ModelNormal):
         'target_user_id': 'targetUserId',  # noqa: E501
         'engager_user_id': 'engagerUserId',  # noqa: E501
         'performed_at': 'performedAt',  # noqa: E501
-        'rule_id': 'ruleId',  # noqa: E501
         'target_listing_id': 'targetListingId',  # noqa: E501
         'target_platform_listing_id': 'targetPlatformListingId',  # noqa: E501
+        'rule_id': 'ruleId',  # noqa: E501
     }
 
     read_only_vars = {
@@ -152,9 +152,9 @@ class ListNetworkPoolLogItem(ModelNormal):
                                 Animal class but this time we won't travel
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
-            rule_id (str, none_type): [optional]  # noqa: E501
             target_listing_id (str, none_type): [optional]  # noqa: E501
             target_platform_listing_id (str, none_type): [optional]  # noqa: E501
+            rule_id (str, none_type): [optional]  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)
@@ -250,9 +250,9 @@ class ListNetworkPoolLogItem(ModelNormal):
                                 Animal class but this time we won't travel
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
-            rule_id (str, none_type): [optional]  # noqa: E501
             target_listing_id (str, none_type): [optional]  # noqa: E501
             target_platform_listing_id (str, none_type): [optional]  # noqa: E501
+            rule_id (str, none_type): [optional]  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)

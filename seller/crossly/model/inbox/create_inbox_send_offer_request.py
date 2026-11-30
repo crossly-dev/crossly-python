@@ -58,6 +58,9 @@ class CreateInboxSendOfferRequest(ModelNormal):
     }
 
     validations = {
+        ('amount',): {
+            'exclusive_minimum''inclusive_minimum': 0,
+        },
         ('note',): {
             'max_length': 1000,
         },

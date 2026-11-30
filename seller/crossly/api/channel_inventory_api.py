@@ -22,8 +22,9 @@ from crossly.model_utils import (  # noqa: F401
     validate_and_convert_types
 )
 from crossly.model.common.error import Error
-from crossly.model.channel.list_channel_inventory_item import ListChannelInventoryItem
-from crossly.model.channel.list_channel_inventory_response import ListChannelInventoryResponse
+from crossly.model.channel.list_channel_accounts_item import ListChannelAccountsItem
+from crossly.model.channel.list_channel_accounts_response import ListChannelAccountsResponse
+from crossly.model.channel.update_channel_inventory_request import UpdateChannelInventoryRequest
 
 
 class ChannelInventoryApi(object):
@@ -37,9 +38,60 @@ class ChannelInventoryApi(object):
         if api_client is None:
             api_client = ApiClient()
         self.api_client = api_client
+        self.delete_channel_account_setting_endpoint = _Endpoint(
+            settings={
+                'response_type': (ListChannelAccountsItem,),
+                'auth': [
+                    'PersonalAccessToken'
+                ],
+                'endpoint_path': '/v1/channel-accounts/{accountId}/settings',
+                'operation_id': 'delete_channel_account_setting',
+                'http_method': 'DELETE',
+                'servers': None,
+            },
+            params_map={
+                'all': [
+                    'account_id',
+                ],
+                'required': [
+                    'account_id',
+                ],
+                'nullable': [
+                ],
+                'enum': [
+                ],
+                'validation': [
+                ]
+            },
+            root_map={
+                'validations': {
+                },
+                'allowed_values': {
+                },
+                'openapi_types': {
+                    'account_id':
+                        (str,),
+                },
+                'attribute_map': {
+                    'account_id': 'accountId',
+                },
+                'location_map': {
+                    'account_id': 'path',
+                },
+                'collection_format_map': {
+                }
+            },
+            headers_map={
+                'accept': [
+                    'application/json'
+                ],
+                'content_type': [],
+            },
+            api_client=api_client
+        )
         self.delete_channel_inventory_endpoint = _Endpoint(
             settings={
-                'response_type': (ListChannelInventoryItem,),
+                'response_type': (ListChannelAccountsItem,),
                 'auth': [
                     'PersonalAccessToken'
                 ],
@@ -99,9 +151,60 @@ class ChannelInventoryApi(object):
             },
             api_client=api_client
         )
+        self.get_channel_account_setting_endpoint = _Endpoint(
+            settings={
+                'response_type': (ListChannelAccountsItem,),
+                'auth': [
+                    'PersonalAccessToken'
+                ],
+                'endpoint_path': '/v1/channel-accounts/{accountId}/settings',
+                'operation_id': 'get_channel_account_setting',
+                'http_method': 'GET',
+                'servers': None,
+            },
+            params_map={
+                'all': [
+                    'account_id',
+                ],
+                'required': [
+                    'account_id',
+                ],
+                'nullable': [
+                ],
+                'enum': [
+                ],
+                'validation': [
+                ]
+            },
+            root_map={
+                'validations': {
+                },
+                'allowed_values': {
+                },
+                'openapi_types': {
+                    'account_id':
+                        (str,),
+                },
+                'attribute_map': {
+                    'account_id': 'accountId',
+                },
+                'location_map': {
+                    'account_id': 'path',
+                },
+                'collection_format_map': {
+                }
+            },
+            headers_map={
+                'accept': [
+                    'application/json'
+                ],
+                'content_type': [],
+            },
+            api_client=api_client
+        )
         self.get_channel_inventory_endpoint = _Endpoint(
             settings={
-                'response_type': (ListChannelInventoryItem,),
+                'response_type': (ListChannelAccountsItem,),
                 'auth': [
                     'PersonalAccessToken'
                 ],
@@ -161,9 +264,53 @@ class ChannelInventoryApi(object):
             },
             api_client=api_client
         )
+        self.list_channel_accounts_endpoint = _Endpoint(
+            settings={
+                'response_type': (ListChannelAccountsResponse,),
+                'auth': [
+                    'PersonalAccessToken'
+                ],
+                'endpoint_path': '/v1/channel-accounts',
+                'operation_id': 'list_channel_accounts',
+                'http_method': 'GET',
+                'servers': None,
+            },
+            params_map={
+                'all': [
+                ],
+                'required': [],
+                'nullable': [
+                ],
+                'enum': [
+                ],
+                'validation': [
+                ]
+            },
+            root_map={
+                'validations': {
+                },
+                'allowed_values': {
+                },
+                'openapi_types': {
+                },
+                'attribute_map': {
+                },
+                'location_map': {
+                },
+                'collection_format_map': {
+                }
+            },
+            headers_map={
+                'accept': [
+                    'application/json'
+                ],
+                'content_type': [],
+            },
+            api_client=api_client
+        )
         self.list_channel_inventory_endpoint = _Endpoint(
             settings={
-                'response_type': (ListChannelInventoryResponse,),
+                'response_type': (ListChannelAccountsResponse,),
                 'auth': [
                     'PersonalAccessToken'
                 ],
@@ -205,9 +352,67 @@ class ChannelInventoryApi(object):
             },
             api_client=api_client
         )
+        self.update_channel_account_setting_endpoint = _Endpoint(
+            settings={
+                'response_type': (ListChannelAccountsItem,),
+                'auth': [
+                    'PersonalAccessToken'
+                ],
+                'endpoint_path': '/v1/channel-accounts/{accountId}/settings',
+                'operation_id': 'update_channel_account_setting',
+                'http_method': 'PUT',
+                'servers': None,
+            },
+            params_map={
+                'all': [
+                    'account_id',
+                    'update_channel_inventory_request',
+                ],
+                'required': [
+                    'account_id',
+                    'update_channel_inventory_request',
+                ],
+                'nullable': [
+                ],
+                'enum': [
+                ],
+                'validation': [
+                ]
+            },
+            root_map={
+                'validations': {
+                },
+                'allowed_values': {
+                },
+                'openapi_types': {
+                    'account_id':
+                        (str,),
+                    'update_channel_inventory_request':
+                        (UpdateChannelInventoryRequest,),
+                },
+                'attribute_map': {
+                    'account_id': 'accountId',
+                },
+                'location_map': {
+                    'account_id': 'path',
+                    'update_channel_inventory_request': 'body',
+                },
+                'collection_format_map': {
+                }
+            },
+            headers_map={
+                'accept': [
+                    'application/json'
+                ],
+                'content_type': [
+                    'application/json'
+                ]
+            },
+            api_client=api_client
+        )
         self.update_channel_inventory_endpoint = _Endpoint(
             settings={
-                'response_type': (ListChannelInventoryItem,),
+                'response_type': (ListChannelAccountsItem,),
                 'auth': [
                     'PersonalAccessToken'
                 ],
@@ -220,10 +425,12 @@ class ChannelInventoryApi(object):
                 'all': [
                     'platform',
                     'slot',
+                    'update_channel_inventory_request',
                 ],
                 'required': [
                     'platform',
                     'slot',
+                    'update_channel_inventory_request',
                 ],
                 'nullable': [
                 ],
@@ -247,6 +454,8 @@ class ChannelInventoryApi(object):
                         (str,),
                     'slot':
                         (int,),
+                    'update_channel_inventory_request':
+                        (UpdateChannelInventoryRequest,),
                 },
                 'attribute_map': {
                     'platform': 'platform',
@@ -255,6 +464,7 @@ class ChannelInventoryApi(object):
                 'location_map': {
                     'platform': 'path',
                     'slot': 'path',
+                    'update_channel_inventory_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -263,10 +473,89 @@ class ChannelInventoryApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
+
+    def delete_channel_account_setting(
+        self,
+        account_id,
+        **kwargs
+    ):
+        """Reset a platform account's settings in the store to the defaults (no cap, no buffer, sync on, end on sell-out, republish automatically).  # noqa: E501
+
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.delete_channel_account_setting(account_id, async_req=True)
+        >>> result = thread.get()
+
+        Args:
+            account_id (str):
+
+        Keyword Args:
+            _return_http_data_only (bool): response data without head status
+                code and headers. Default is True.
+            _preload_content (bool): if False, the urllib3.HTTPResponse object
+                will be returned without reading/decoding response data.
+                Default is True.
+            _request_timeout (int/float/tuple): timeout setting for this request. If
+                one number provided, it will be total request timeout. It can also
+                be a pair (tuple) of (connection, read) timeouts.
+                Default is None.
+            _check_input_type (bool): specifies if type checking
+                should be done one the data sent to the server.
+                Default is True.
+            _check_return_type (bool): specifies if type checking
+                should be done one the data received from the server.
+                Default is True.
+            _spec_property_naming (bool): True if the variable names in the input data
+                are serialized names, as specified in the OpenAPI document.
+                False if the variable names in the input data
+                are pythonic names, e.g. snake case (default)
+            _content_type (str/None): force body content-type.
+                Default is None and content-type will be predicted by allowed
+                content-types and body.
+            _host_index (int/None): specifies the index of the server
+                that we want to use.
+                Default is read from the configuration.
+            async_req (bool): execute request asynchronously
+
+        Returns:
+            ListChannelAccountsItem
+                If the method is called asynchronously, returns the request
+                thread.
+        """
+        kwargs['async_req'] = kwargs.get(
+            'async_req', False
+        )
+        kwargs['_return_http_data_only'] = kwargs.get(
+            '_return_http_data_only', True
+        )
+        kwargs['_preload_content'] = kwargs.get(
+            '_preload_content', True
+        )
+        kwargs['_request_timeout'] = kwargs.get(
+            '_request_timeout', None
+        )
+        kwargs['_check_input_type'] = kwargs.get(
+            '_check_input_type', True
+        )
+        kwargs['_check_return_type'] = kwargs.get(
+            '_check_return_type', True
+        )
+        kwargs['_spec_property_naming'] = kwargs.get(
+            '_spec_property_naming', False
+        )
+        kwargs['_content_type'] = kwargs.get(
+            '_content_type')
+        kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['account_id'] = \
+            account_id
+        return self.delete_channel_account_setting_endpoint.call_with_http_info(**kwargs)
 
     def delete_channel_inventory(
         self,
@@ -274,7 +563,7 @@ class ChannelInventoryApi(object):
         slot,
         **kwargs
     ):
-        """Reset a channel's inventory controls to the default (no cap, no buffer, sync on, end on sell-out).  # noqa: E501
+        """Deprecated alias of DELETE /api/v1/channel-accounts/:accountId/settings (removed next release).  # noqa: E501
 
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
@@ -315,7 +604,7 @@ class ChannelInventoryApi(object):
             async_req (bool): execute request asynchronously
 
         Returns:
-            ListChannelInventoryItem
+            ListChannelAccountsItem
                 If the method is called asynchronously, returns the request
                 thread.
         """
@@ -349,13 +638,90 @@ class ChannelInventoryApi(object):
             slot
         return self.delete_channel_inventory_endpoint.call_with_http_info(**kwargs)
 
+    def get_channel_account_setting(
+        self,
+        account_id,
+        **kwargs
+    ):
+        """Get one platform account's inventory and restock settings in the store.  # noqa: E501
+
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.get_channel_account_setting(account_id, async_req=True)
+        >>> result = thread.get()
+
+        Args:
+            account_id (str):
+
+        Keyword Args:
+            _return_http_data_only (bool): response data without head status
+                code and headers. Default is True.
+            _preload_content (bool): if False, the urllib3.HTTPResponse object
+                will be returned without reading/decoding response data.
+                Default is True.
+            _request_timeout (int/float/tuple): timeout setting for this request. If
+                one number provided, it will be total request timeout. It can also
+                be a pair (tuple) of (connection, read) timeouts.
+                Default is None.
+            _check_input_type (bool): specifies if type checking
+                should be done one the data sent to the server.
+                Default is True.
+            _check_return_type (bool): specifies if type checking
+                should be done one the data received from the server.
+                Default is True.
+            _spec_property_naming (bool): True if the variable names in the input data
+                are serialized names, as specified in the OpenAPI document.
+                False if the variable names in the input data
+                are pythonic names, e.g. snake case (default)
+            _content_type (str/None): force body content-type.
+                Default is None and content-type will be predicted by allowed
+                content-types and body.
+            _host_index (int/None): specifies the index of the server
+                that we want to use.
+                Default is read from the configuration.
+            async_req (bool): execute request asynchronously
+
+        Returns:
+            ListChannelAccountsItem
+                If the method is called asynchronously, returns the request
+                thread.
+        """
+        kwargs['async_req'] = kwargs.get(
+            'async_req', False
+        )
+        kwargs['_return_http_data_only'] = kwargs.get(
+            '_return_http_data_only', True
+        )
+        kwargs['_preload_content'] = kwargs.get(
+            '_preload_content', True
+        )
+        kwargs['_request_timeout'] = kwargs.get(
+            '_request_timeout', None
+        )
+        kwargs['_check_input_type'] = kwargs.get(
+            '_check_input_type', True
+        )
+        kwargs['_check_return_type'] = kwargs.get(
+            '_check_return_type', True
+        )
+        kwargs['_spec_property_naming'] = kwargs.get(
+            '_spec_property_naming', False
+        )
+        kwargs['_content_type'] = kwargs.get(
+            '_content_type')
+        kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['account_id'] = \
+            account_id
+        return self.get_channel_account_setting_endpoint.call_with_http_info(**kwargs)
+
     def get_channel_inventory(
         self,
         platform,
         slot,
         **kwargs
     ):
-        """Get one channel's inventory controls.  # noqa: E501
+        """Deprecated alias of GET /api/v1/channel-accounts/:accountId/settings (removed next release).  # noqa: E501
 
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
@@ -396,7 +762,7 @@ class ChannelInventoryApi(object):
             async_req (bool): execute request asynchronously
 
         Returns:
-            ListChannelInventoryItem
+            ListChannelAccountsItem
                 If the method is called asynchronously, returns the request
                 thread.
         """
@@ -430,11 +796,83 @@ class ChannelInventoryApi(object):
             slot
         return self.get_channel_inventory_endpoint.call_with_http_info(**kwargs)
 
+    def list_channel_accounts(
+        self,
+        **kwargs
+    ):
+        """List every platform account of the store with its inventory and restock settings.  # noqa: E501
+
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.list_channel_accounts(async_req=True)
+        >>> result = thread.get()
+
+
+        Keyword Args:
+            _return_http_data_only (bool): response data without head status
+                code and headers. Default is True.
+            _preload_content (bool): if False, the urllib3.HTTPResponse object
+                will be returned without reading/decoding response data.
+                Default is True.
+            _request_timeout (int/float/tuple): timeout setting for this request. If
+                one number provided, it will be total request timeout. It can also
+                be a pair (tuple) of (connection, read) timeouts.
+                Default is None.
+            _check_input_type (bool): specifies if type checking
+                should be done one the data sent to the server.
+                Default is True.
+            _check_return_type (bool): specifies if type checking
+                should be done one the data received from the server.
+                Default is True.
+            _spec_property_naming (bool): True if the variable names in the input data
+                are serialized names, as specified in the OpenAPI document.
+                False if the variable names in the input data
+                are pythonic names, e.g. snake case (default)
+            _content_type (str/None): force body content-type.
+                Default is None and content-type will be predicted by allowed
+                content-types and body.
+            _host_index (int/None): specifies the index of the server
+                that we want to use.
+                Default is read from the configuration.
+            async_req (bool): execute request asynchronously
+
+        Returns:
+            ListChannelAccountsResponse
+                If the method is called asynchronously, returns the request
+                thread.
+        """
+        kwargs['async_req'] = kwargs.get(
+            'async_req', False
+        )
+        kwargs['_return_http_data_only'] = kwargs.get(
+            '_return_http_data_only', True
+        )
+        kwargs['_preload_content'] = kwargs.get(
+            '_preload_content', True
+        )
+        kwargs['_request_timeout'] = kwargs.get(
+            '_request_timeout', None
+        )
+        kwargs['_check_input_type'] = kwargs.get(
+            '_check_input_type', True
+        )
+        kwargs['_check_return_type'] = kwargs.get(
+            '_check_return_type', True
+        )
+        kwargs['_spec_property_naming'] = kwargs.get(
+            '_spec_property_naming', False
+        )
+        kwargs['_content_type'] = kwargs.get(
+            '_content_type')
+        kwargs['_host_index'] = kwargs.get('_host_index')
+        return self.list_channel_accounts_endpoint.call_with_http_info(**kwargs)
+
     def list_channel_inventory(
         self,
         **kwargs
     ):
-        """List every sales channel with its inventory controls (cap, buffer, sync, out-of-stock action, exclusions).  # noqa: E501
+        """Deprecated alias of GET /api/v1/channel-accounts (removed next release).  # noqa: E501
 
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
@@ -472,7 +910,7 @@ class ChannelInventoryApi(object):
             async_req (bool): execute request asynchronously
 
         Returns:
-            ListChannelInventoryResponse
+            ListChannelAccountsResponse
                 If the method is called asynchronously, returns the request
                 thread.
         """
@@ -502,23 +940,23 @@ class ChannelInventoryApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         return self.list_channel_inventory_endpoint.call_with_http_info(**kwargs)
 
-    def update_channel_inventory(
+    def update_channel_account_setting(
         self,
-        platform,
-        slot,
+        account_id,
+        update_channel_inventory_request,
         **kwargs
     ):
-        """Set a channel's quantity cap, buffer, sync toggle, out-of-stock action and exclusion lists (merge write).  # noqa: E501
+        """Set a platform account's quantity cap, buffer, sync toggle, out-of-stock action, exclusions and restock auto-republish in the store (merge write).  # noqa: E501
 
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.update_channel_inventory(platform, slot, async_req=True)
+        >>> thread = api.update_channel_account_setting(account_id, update_channel_inventory_request, async_req=True)
         >>> result = thread.get()
 
         Args:
-            platform (str):
-            slot (int):
+            account_id (str):
+            update_channel_inventory_request (UpdateChannelInventoryRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -549,7 +987,90 @@ class ChannelInventoryApi(object):
             async_req (bool): execute request asynchronously
 
         Returns:
-            ListChannelInventoryItem
+            ListChannelAccountsItem
+                If the method is called asynchronously, returns the request
+                thread.
+        """
+        kwargs['async_req'] = kwargs.get(
+            'async_req', False
+        )
+        kwargs['_return_http_data_only'] = kwargs.get(
+            '_return_http_data_only', True
+        )
+        kwargs['_preload_content'] = kwargs.get(
+            '_preload_content', True
+        )
+        kwargs['_request_timeout'] = kwargs.get(
+            '_request_timeout', None
+        )
+        kwargs['_check_input_type'] = kwargs.get(
+            '_check_input_type', True
+        )
+        kwargs['_check_return_type'] = kwargs.get(
+            '_check_return_type', True
+        )
+        kwargs['_spec_property_naming'] = kwargs.get(
+            '_spec_property_naming', False
+        )
+        kwargs['_content_type'] = kwargs.get(
+            '_content_type')
+        kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['account_id'] = \
+            account_id
+        kwargs['update_channel_inventory_request'] = \
+            update_channel_inventory_request
+        return self.update_channel_account_setting_endpoint.call_with_http_info(**kwargs)
+
+    def update_channel_inventory(
+        self,
+        platform,
+        slot,
+        update_channel_inventory_request,
+        **kwargs
+    ):
+        """Deprecated alias of PUT /api/v1/channel-accounts/:accountId/settings (removed next release).  # noqa: E501
+
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.update_channel_inventory(platform, slot, update_channel_inventory_request, async_req=True)
+        >>> result = thread.get()
+
+        Args:
+            platform (str):
+            slot (int):
+            update_channel_inventory_request (UpdateChannelInventoryRequest):
+
+        Keyword Args:
+            _return_http_data_only (bool): response data without head status
+                code and headers. Default is True.
+            _preload_content (bool): if False, the urllib3.HTTPResponse object
+                will be returned without reading/decoding response data.
+                Default is True.
+            _request_timeout (int/float/tuple): timeout setting for this request. If
+                one number provided, it will be total request timeout. It can also
+                be a pair (tuple) of (connection, read) timeouts.
+                Default is None.
+            _check_input_type (bool): specifies if type checking
+                should be done one the data sent to the server.
+                Default is True.
+            _check_return_type (bool): specifies if type checking
+                should be done one the data received from the server.
+                Default is True.
+            _spec_property_naming (bool): True if the variable names in the input data
+                are serialized names, as specified in the OpenAPI document.
+                False if the variable names in the input data
+                are pythonic names, e.g. snake case (default)
+            _content_type (str/None): force body content-type.
+                Default is None and content-type will be predicted by allowed
+                content-types and body.
+            _host_index (int/None): specifies the index of the server
+                that we want to use.
+                Default is read from the configuration.
+            async_req (bool): execute request asynchronously
+
+        Returns:
+            ListChannelAccountsItem
                 If the method is called asynchronously, returns the request
                 thread.
         """
@@ -581,5 +1102,7 @@ class ChannelInventoryApi(object):
             platform
         kwargs['slot'] = \
             slot
+        kwargs['update_channel_inventory_request'] = \
+            update_channel_inventory_request
         return self.update_channel_inventory_endpoint.call_with_http_info(**kwargs)
 

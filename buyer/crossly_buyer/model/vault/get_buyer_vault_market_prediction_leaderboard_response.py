@@ -60,9 +60,9 @@ class GetBuyerVaultMarketPredictionLeaderboardResponse(ModelNormal):
 
     allowed_values = {
         ('period',): {
+            'ALL': "all",
             'WEEK': "week",
             'MONTH': "month",
-            'ALL': "all",
         },
         ('metric',): {
             'PNL': "pnl",

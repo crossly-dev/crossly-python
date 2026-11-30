@@ -317,7 +317,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_workflow_chain**
-> IdResponse create_workflow_chain()
+> IdResponse create_workflow_chain(create_workflow_chain_request)
 
 Create a multi-step workflow chain.
 
@@ -331,6 +331,7 @@ Deprecated: workflow chains are workflows now. Use /v1/workflows.
 import time
 import crossly
 from crossly.api import workflows_api
+from crossly.model.workflow.create_workflow_chain_request import CreateWorkflowChainRequest
 from crossly.model.common.id_response import IdResponse
 from crossly.model.common.error import Error
 from pprint import pprint
@@ -354,11 +355,29 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = workflows_api.WorkflowsApi(api_client)
+    create_workflow_chain_request = CreateWorkflowChainRequest(
+        name="name_example",
+        trigger_id="trigger_id_example",
+        steps=[
+            CreateWorkflowChainRequestSteps(
+                step_type="action",
+                action_id="action_id_example",
+                action_config={
+                    "key": None,
+                },
+                wait_ms=3.14,
+            ),
+        ],
+        trigger_config={
+            "key": None,
+        },
+        is_active=True,
+    ) # CreateWorkflowChainRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Create a multi-step workflow chain.
-        api_response = api_instance.create_workflow_chain()
+        api_response = api_instance.create_workflow_chain(create_workflow_chain_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorkflowsApi->create_workflow_chain: %s\n" % e)
@@ -366,7 +385,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_workflow_chain_request** | **CreateWorkflowChainRequest**|  |
 
 ### Return type
 
@@ -378,7 +400,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -835,7 +857,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_workflow_import**
-> CreateWorkflowImportResponse create_workflow_import(request_body)
+> CreateWorkflowImportResponse create_workflow_import()
 
 Import a crossly.workflow export document (or { document, name }) as a new, paused workflow. Integration and workflow references are cleared (they belong to the exporting account) and listed in stripped.
 
@@ -848,6 +870,7 @@ import time
 import crossly
 from crossly.api import workflows_api
 from crossly.model.workflow.create_workflow_import_response import CreateWorkflowImportResponse
+from crossly.model.workflow.create_workflow_import_request import CreateWorkflowImportRequest
 from crossly.model.common.error import Error
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -870,14 +893,34 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = workflows_api.WorkflowsApi(api_client)
-    request_body = {
-        "key": None,
-    } # {str: (bool, date, datetime, dict, float, int, list, str, none_type)} | 
+    create_workflow_import_request = CreateWorkflowImportRequest(
+        graph=None,
+        format="crossly.workflow",
+        export_version=3.14,
+        name="name_example",
+        description="description_example",
+        tags=[
+            "tags_example",
+        ],
+        template_id="template_id_example",
+        document=CreateWorkflowImportRequestOneOf(
+            graph=None,
+            format="crossly.workflow",
+            export_version=3.14,
+            name="name_example",
+            description="description_example",
+            tags=[
+                "tags_example",
+            ],
+            template_id="template_id_example",
+        ),
+    ) # CreateWorkflowImportRequest |  (optional)
 
     # example passing only required values which don't have defaults set
+    # and optional values
     try:
         # Import a crossly.workflow export document (or { document, name }) as a new, paused workflow. Integration and workflow references are cleared (they belong to the exporting account) and listed in stripped.
-        api_response = api_instance.create_workflow_import(request_body)
+        api_response = api_instance.create_workflow_import(create_workflow_import_request=create_workflow_import_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorkflowsApi->create_workflow_import: %s\n" % e)
@@ -888,7 +931,7 @@ with crossly.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **request_body** | **{str: (bool, date, datetime, dict, float, int, list, str, none_type)}**|  |
+ **create_workflow_import_request** | **CreateWorkflowImportRequest**|  | [optional]
 
 ### Return type
 
@@ -1660,6 +1703,7 @@ Restore an earlier version's graph as a new version. Pass version (the current o
 import time
 import crossly
 from crossly.api import workflows_api
+from crossly.model.workflow.create_workflow_version_restore_request import CreateWorkflowVersionRestoreRequest
 from crossly.model.common.workflow_response import WorkflowResponse
 from crossly.model.common.error import Error
 from pprint import pprint
@@ -1685,11 +1729,23 @@ with crossly.ApiClient(configuration) as api_client:
     api_instance = workflows_api.WorkflowsApi(api_client)
     id = "id_example" # str | Workflow id.
     v = 1 # int | The version number to restore.
+    create_workflow_version_restore_request = CreateWorkflowVersionRestoreRequest(
+        version=3.14,
+    ) # CreateWorkflowVersionRestoreRequest |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # Restore an earlier version's graph as a new version. Pass version (the current one you read) to refuse the restore when someone saved meanwhile (409). Body optional: { version?: integer }.
         api_response = api_instance.create_workflow_version_restore(id, v)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling WorkflowsApi->create_workflow_version_restore: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Restore an earlier version's graph as a new version. Pass version (the current one you read) to refuse the restore when someone saved meanwhile (409). Body optional: { version?: integer }.
+        api_response = api_instance.create_workflow_version_restore(id, v, create_workflow_version_restore_request=create_workflow_version_restore_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorkflowsApi->create_workflow_version_restore: %s\n" % e)
@@ -1702,6 +1758,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**| Workflow id. |
  **v** | **int**| The version number to restore. |
+ **create_workflow_version_restore_request** | **CreateWorkflowVersionRestoreRequest**|  | [optional]
 
 ### Return type
 
@@ -1713,7 +1770,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -3288,7 +3345,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **update_workflow_chain**
-> OkResponse update_workflow_chain(id)
+> OkResponse update_workflow_chain(id, create_workflow_chain_request)
 
 Replace a workflow chain wholesale.
 
@@ -3302,6 +3359,7 @@ Deprecated: workflow chains are workflows now. Use /v1/workflows.
 import time
 import crossly
 from crossly.api import workflows_api
+from crossly.model.workflow.create_workflow_chain_request import CreateWorkflowChainRequest
 from crossly.model.common.ok_response import OkResponse
 from crossly.model.common.error import Error
 from pprint import pprint
@@ -3326,11 +3384,29 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = workflows_api.WorkflowsApi(api_client)
     id = "id_example" # str | 
+    create_workflow_chain_request = CreateWorkflowChainRequest(
+        name="name_example",
+        trigger_id="trigger_id_example",
+        steps=[
+            CreateWorkflowChainRequestSteps(
+                step_type="action",
+                action_id="action_id_example",
+                action_config={
+                    "key": None,
+                },
+                wait_ms=3.14,
+            ),
+        ],
+        trigger_config={
+            "key": None,
+        },
+        is_active=True,
+    ) # CreateWorkflowChainRequest | 
 
     # example passing only required values which don't have defaults set
     try:
         # Replace a workflow chain wholesale.
-        api_response = api_instance.update_workflow_chain(id)
+        api_response = api_instance.update_workflow_chain(id, create_workflow_chain_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorkflowsApi->update_workflow_chain: %s\n" % e)
@@ -3342,6 +3418,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **create_workflow_chain_request** | **CreateWorkflowChainRequest**|  |
 
 ### Return type
 
@@ -3353,7 +3430,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 

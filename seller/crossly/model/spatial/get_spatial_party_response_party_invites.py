@@ -56,11 +56,11 @@ class GetSpatialPartyResponsePartyInvites(ModelNormal):
 
     allowed_values = {
         ('status',): {
+            'EXPIRED': "expired",
             'PENDING': "pending",
             'CANCELLED': "cancelled",
             'ACCEPTED': "accepted",
             'DECLINED': "declined",
-            'EXPIRED': "expired",
         },
     }
 

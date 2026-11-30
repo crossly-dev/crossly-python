@@ -26,6 +26,7 @@ Add a badge (at most 100 per game). name 1-50 characters, description up to 1000
 import time
 import crossly
 from crossly.api import worlds_badges_api
+from crossly.model.world.create_world_experience_badge_request import CreateWorldExperienceBadgeRequest
 from crossly.model.common.error import Error
 from crossly.model.world.create_world_experience_badge_response import CreateWorldExperienceBadgeResponse
 from pprint import pprint
@@ -50,11 +51,26 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = worlds_badges_api.WorldsBadgesApi(api_client)
     experience_id = "experienceId_example" # str | 
+    create_world_experience_badge_request = CreateWorldExperienceBadgeRequest(
+        name="name_example",
+        description="description_example",
+        icon_sha256="icon_sha256_example",
+        enabled=True,
+    ) # CreateWorldExperienceBadgeRequest |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # Add a badge (at most 100 per game). name 1-50 characters, description up to 1000, iconSha256 = the sha256 a png upload answered (POST /v1/world/interactive/assets, kind png); a new icon is shown once a person approved it.
         api_response = api_instance.create_world_experience_badge(experience_id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling WorldsBadgesApi->create_world_experience_badge: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Add a badge (at most 100 per game). name 1-50 characters, description up to 1000, iconSha256 = the sha256 a png upload answered (POST /v1/world/interactive/assets, kind png); a new icon is shown once a person approved it.
+        api_response = api_instance.create_world_experience_badge(experience_id, create_world_experience_badge_request=create_world_experience_badge_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldsBadgesApi->create_world_experience_badge: %s\n" % e)
@@ -66,6 +82,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **str**|  |
+ **create_world_experience_badge_request** | **CreateWorldExperienceBadgeRequest**|  | [optional]
 
 ### Return type
 
@@ -77,7 +94,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -433,6 +450,7 @@ import time
 import crossly
 from crossly.api import worlds_badges_api
 from crossly.model.world.update_world_badge_profile_response import UpdateWorldBadgeProfileResponse
+from crossly.model.world.update_world_badge_profile_request import UpdateWorldBadgeProfileRequest
 from crossly.model.common.error import Error
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -455,11 +473,15 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = worlds_badges_api.WorldsBadgesApi(api_client)
+    update_world_badge_profile_request = UpdateWorldBadgeProfileRequest(
+        show=True,
+    ) # UpdateWorldBadgeProfileRequest |  (optional)
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
+    # and optional values
     try:
         # Show (or hide) the game badges you hold on your person page. Off by default.
-        api_response = api_instance.update_world_badge_profile()
+        api_response = api_instance.update_world_badge_profile(update_world_badge_profile_request=update_world_badge_profile_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldsBadgesApi->update_world_badge_profile: %s\n" % e)
@@ -467,7 +489,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **update_world_badge_profile_request** | **UpdateWorldBadgeProfileRequest**|  | [optional]
 
 ### Return type
 
@@ -479,7 +504,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -512,6 +537,7 @@ import crossly
 from crossly.api import worlds_badges_api
 from crossly.model.common.error import Error
 from crossly.model.world.create_world_experience_badge_response import CreateWorldExperienceBadgeResponse
+from crossly.model.world.update_world_experience_badge_request import UpdateWorldExperienceBadgeRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -535,11 +561,26 @@ with crossly.ApiClient(configuration) as api_client:
     api_instance = worlds_badges_api.WorldsBadgesApi(api_client)
     experience_id = "experienceId_example" # str | 
     badge_id = "badgeId_example" # str | 
+    update_world_experience_badge_request = UpdateWorldExperienceBadgeRequest(
+        name="name_example",
+        description="description_example",
+        icon_sha256="icon_sha256_example",
+        enabled=True,
+    ) # UpdateWorldExperienceBadgeRequest |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # Edit a badge: name, description, icon (null removes it), enabled. Badges are never deleted (players keep what they earned); turn one off to hide it and stop AwardBadge.
         api_response = api_instance.update_world_experience_badge(experience_id, badge_id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling WorldsBadgesApi->update_world_experience_badge: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Edit a badge: name, description, icon (null removes it), enabled. Badges are never deleted (players keep what they earned); turn one off to hide it and stop AwardBadge.
+        api_response = api_instance.update_world_experience_badge(experience_id, badge_id, update_world_experience_badge_request=update_world_experience_badge_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldsBadgesApi->update_world_experience_badge: %s\n" % e)
@@ -552,6 +593,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **str**|  |
  **badge_id** | **str**|  |
+ **update_world_experience_badge_request** | **UpdateWorldExperienceBadgeRequest**|  | [optional]
 
 ### Return type
 
@@ -563,7 +605,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 

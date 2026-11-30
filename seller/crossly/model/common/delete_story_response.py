@@ -30,8 +30,8 @@ from crossly.exceptions import ApiAttributeError
 
 
 def lazy_import():
-    from crossly.model.common.delete_story_response_data import DeleteStoryResponseData
-    globals()['DeleteStoryResponseData'] = DeleteStoryResponseData
+    from crossly.model.sku.delete_sku_preset_response import DeleteSkuPresetResponse
+    globals()['DeleteSkuPresetResponse'] = DeleteSkuPresetResponse
 
 
 class DeleteStoryResponse(ModelNormal):
@@ -80,7 +80,7 @@ class DeleteStoryResponse(ModelNormal):
         """
         lazy_import()
         return {
-            'data': (DeleteStoryResponseData,),  # noqa: E501
+            'data': (DeleteSkuPresetResponse,),  # noqa: E501
         }
 
     @cached_property
@@ -103,7 +103,7 @@ class DeleteStoryResponse(ModelNormal):
         """DeleteStoryResponse - a model defined in OpenAPI
 
         Args:
-            data (DeleteStoryResponseData):
+            data (DeleteSkuPresetResponse):
 
         Keyword Args:
             _check_type (bool): if True, values for parameters in openapi_types
@@ -188,7 +188,7 @@ class DeleteStoryResponse(ModelNormal):
         """DeleteStoryResponse - a model defined in OpenAPI
 
         Args:
-            data (DeleteStoryResponseData):
+            data (DeleteSkuPresetResponse):
 
         Keyword Args:
             _check_type (bool): if True, values for parameters in openapi_types

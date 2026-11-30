@@ -89,8 +89,8 @@ class DiscountCodeResponseData(ModelNormal):
             'name': (str, none_type,),  # noqa: E501
             'expires_at': (datetime, none_type,),  # noqa: E501
             'storefront_id': (str, none_type,),  # noqa: E501
-            'batch_id': (str, none_type,),  # noqa: E501
             'kind': (str, none_type,),  # noqa: E501
+            'batch_id': (str, none_type,),  # noqa: E501
             'seller_user_id': (str, none_type,),  # noqa: E501
             'starts_at': (datetime, none_type,),  # noqa: E501
             'percent_off_bps': (float, none_type,),  # noqa: E501
@@ -121,8 +121,8 @@ class DiscountCodeResponseData(ModelNormal):
         'name': 'name',  # noqa: E501
         'expires_at': 'expiresAt',  # noqa: E501
         'storefront_id': 'storefrontId',  # noqa: E501
-        'batch_id': 'batchId',  # noqa: E501
         'kind': 'kind',  # noqa: E501
+        'batch_id': 'batchId',  # noqa: E501
         'seller_user_id': 'sellerUserId',  # noqa: E501
         'starts_at': 'startsAt',  # noqa: E501
         'percent_off_bps': 'percentOffBps',  # noqa: E501
@@ -190,8 +190,8 @@ class DiscountCodeResponseData(ModelNormal):
             name (str, none_type): [optional]  # noqa: E501
             expires_at (datetime, none_type): [optional]  # noqa: E501
             storefront_id (str, none_type): [optional]  # noqa: E501
-            batch_id (str, none_type): [optional]  # noqa: E501
             kind (str, none_type): [optional]  # noqa: E501
+            batch_id (str, none_type): [optional]  # noqa: E501
             seller_user_id (str, none_type): [optional]  # noqa: E501
             starts_at (datetime, none_type): [optional]  # noqa: E501
             percent_off_bps (float, none_type): [optional]  # noqa: E501
@@ -308,8 +308,8 @@ class DiscountCodeResponseData(ModelNormal):
             name (str, none_type): [optional]  # noqa: E501
             expires_at (datetime, none_type): [optional]  # noqa: E501
             storefront_id (str, none_type): [optional]  # noqa: E501
-            batch_id (str, none_type): [optional]  # noqa: E501
             kind (str, none_type): [optional]  # noqa: E501
+            batch_id (str, none_type): [optional]  # noqa: E501
             seller_user_id (str, none_type): [optional]  # noqa: E501
             starts_at (datetime, none_type): [optional]  # noqa: E501
             percent_off_bps (float, none_type): [optional]  # noqa: E501

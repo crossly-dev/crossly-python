@@ -15,7 +15,7 @@ Method | HTTP request | Description
 
 
 # **create_product_set**
-> ListProductSetsItem create_product_set()
+> ListProductSetsItem create_product_set(create_product_set_request)
 
 Create a product set (filters, explicit picks, or both).
 
@@ -27,6 +27,7 @@ Create a product set (filters, explicit picks, or both).
 import time
 import crossly
 from crossly.api import product_sets_api
+from crossly.model.product.create_product_set_request import CreateProductSetRequest
 from crossly.model.product.list_product_sets_item import ListProductSetsItem
 from crossly.model.common.error import Error
 from pprint import pprint
@@ -50,11 +51,47 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = product_sets_api.ProductSetsApi(api_client)
+    create_product_set_request = CreateProductSetRequest(
+        name="name_example",
+        description="description_example",
+        filters=CreateProductSetRequestFilters(
+            search="search_example",
+            statuses=[
+                CreateProductSetRequestFiltersStatusesItem("active"),
+            ],
+            categories=[
+                "categories_example",
+            ],
+            brands=[
+                "brands_example",
+            ],
+            tags=[
+                "tags_example",
+            ],
+            tags_match="all",
+            min_price=3.14,
+            max_price=3.14,
+            listed_on=[
+                "listed_on_example",
+            ],
+            not_listed_on=[
+                "not_listed_on_example",
+            ],
+            stock="in_stock",
+            min_quantity=3.14,
+            max_quantity=3.14,
+            min_age_days=3.14,
+            max_age_days=3.14,
+        ),
+        listing_ids=[
+            "listing_ids_example",
+        ],
+    ) # CreateProductSetRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Create a product set (filters, explicit picks, or both).
-        api_response = api_instance.create_product_set()
+        api_response = api_instance.create_product_set(create_product_set_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling ProductSetsApi->create_product_set: %s\n" % e)
@@ -62,7 +99,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_product_set_request** | **CreateProductSetRequest**|  |
 
 ### Return type
 
@@ -74,7 +114,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -93,7 +133,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_product_set_bulk**
-> CreateProductSetBulkResponse create_product_set_bulk(id)
+> CreateProductSetBulkResponse create_product_set_bulk(id, create_product_set_bulk_request)
 
 Run a bulk action (delist / relist / check-status) against the set's current members.
 
@@ -105,6 +145,7 @@ Run a bulk action (delist / relist / check-status) against the set's current mem
 import time
 import crossly
 from crossly.api import product_sets_api
+from crossly.model.product.create_product_set_bulk_request import CreateProductSetBulkRequest
 from crossly.model.common.error import Error
 from crossly.model.product.create_product_set_bulk_response import CreateProductSetBulkResponse
 from pprint import pprint
@@ -129,11 +170,18 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = product_sets_api.ProductSetsApi(api_client)
     id = "id_example" # str | 
+    create_product_set_bulk_request = CreateProductSetBulkRequest(
+        action="delist",
+        platforms=[
+            "platforms_example",
+        ],
+        confirm_over_free_quota=True,
+    ) # CreateProductSetBulkRequest | 
 
     # example passing only required values which don't have defaults set
     try:
         # Run a bulk action (delist / relist / check-status) against the set's current members.
-        api_response = api_instance.create_product_set_bulk(id)
+        api_response = api_instance.create_product_set_bulk(id, create_product_set_bulk_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling ProductSetsApi->create_product_set_bulk: %s\n" % e)
@@ -145,6 +193,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **create_product_set_bulk_request** | **CreateProductSetBulkRequest**|  |
 
 ### Return type
 
@@ -156,7 +205,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -175,7 +224,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_product_set_member**
-> ListProductSetsItem create_product_set_member(id)
+> ListProductSetsItem create_product_set_member(id, create_product_set_member_request)
 
 Add / exclude / remove explicit picks for a set.
 
@@ -189,6 +238,7 @@ import crossly
 from crossly.api import product_sets_api
 from crossly.model.product.list_product_sets_item import ListProductSetsItem
 from crossly.model.common.error import Error
+from crossly.model.product.create_product_set_member_request import CreateProductSetMemberRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -211,11 +261,22 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = product_sets_api.ProductSetsApi(api_client)
     id = "id_example" # str | 
+    create_product_set_member_request = CreateProductSetMemberRequest(
+        add=[
+            "add_example",
+        ],
+        exclude=[
+            "exclude_example",
+        ],
+        remove=[
+            "remove_example",
+        ],
+    ) # CreateProductSetMemberRequest | 
 
     # example passing only required values which don't have defaults set
     try:
         # Add / exclude / remove explicit picks for a set.
-        api_response = api_instance.create_product_set_member(id)
+        api_response = api_instance.create_product_set_member(id, create_product_set_member_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling ProductSetsApi->create_product_set_member: %s\n" % e)
@@ -227,6 +288,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **create_product_set_member_request** | **CreateProductSetMemberRequest**|  |
 
 ### Return type
 
@@ -238,7 +300,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -594,7 +656,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **update_product_set**
-> ListProductSetsItem update_product_set(id)
+> ListProductSetsItem update_product_set(id, update_product_set_request)
 
 Update a set: rename, description, or replace its filters.
 
@@ -608,6 +670,7 @@ import crossly
 from crossly.api import product_sets_api
 from crossly.model.product.list_product_sets_item import ListProductSetsItem
 from crossly.model.common.error import Error
+from crossly.model.product.update_product_set_request import UpdateProductSetRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -630,11 +693,44 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = product_sets_api.ProductSetsApi(api_client)
     id = "id_example" # str | 
+    update_product_set_request = UpdateProductSetRequest(
+        name="name_example",
+        description="description_example",
+        filters=CreateProductSetRequestFilters(
+            search="search_example",
+            statuses=[
+                CreateProductSetRequestFiltersStatusesItem("active"),
+            ],
+            categories=[
+                "categories_example",
+            ],
+            brands=[
+                "brands_example",
+            ],
+            tags=[
+                "tags_example",
+            ],
+            tags_match="all",
+            min_price=3.14,
+            max_price=3.14,
+            listed_on=[
+                "listed_on_example",
+            ],
+            not_listed_on=[
+                "not_listed_on_example",
+            ],
+            stock="in_stock",
+            min_quantity=3.14,
+            max_quantity=3.14,
+            min_age_days=3.14,
+            max_age_days=3.14,
+        ),
+    ) # UpdateProductSetRequest | 
 
     # example passing only required values which don't have defaults set
     try:
         # Update a set: rename, description, or replace its filters.
-        api_response = api_instance.update_product_set(id)
+        api_response = api_instance.update_product_set(id, update_product_set_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling ProductSetsApi->update_product_set: %s\n" % e)
@@ -646,6 +742,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **update_product_set_request** | **UpdateProductSetRequest**|  |
 
 ### Return type
 
@@ -657,7 +754,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 

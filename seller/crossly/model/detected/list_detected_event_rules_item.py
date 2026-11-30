@@ -72,8 +72,8 @@ class ListDetectedEventRulesItem(ModelNormal):
         ('source',): {
             'None': None,
             'DEFAULT': "default",
-            'SELLER': "seller",
             'LEGACY': "legacy",
+            'SELLER': "seller",
         },
     }
 

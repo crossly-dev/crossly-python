@@ -287,6 +287,7 @@ import time
 import crossly
 from crossly.api import worlds_team_api
 from crossly.model.world.create_world_experience_collaborator_response import CreateWorldExperienceCollaboratorResponse
+from crossly.model.world.create_world_experience_collaborator_request import CreateWorldExperienceCollaboratorRequest
 from crossly.model.common.error import Error
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -310,11 +311,24 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = worlds_team_api.WorldsTeamApi(api_client)
     experience_id = "experienceId_example" # str | 
+    create_world_experience_collaborator_request = CreateWorldExperienceCollaboratorRequest(
+        handle="handle_example",
+        role="admin",
+    ) # CreateWorldExperienceCollaboratorRequest |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # Invite a Crossly handle with a role. Owner or admin; only the owner makes admins. Counts against the owner's plan cap.
         api_response = api_instance.create_world_experience_collaborator(experience_id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling WorldsTeamApi->create_world_experience_collaborator: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Invite a Crossly handle with a role. Owner or admin; only the owner makes admins. Counts against the owner's plan cap.
+        api_response = api_instance.create_world_experience_collaborator(experience_id, create_world_experience_collaborator_request=create_world_experience_collaborator_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldsTeamApi->create_world_experience_collaborator: %s\n" % e)
@@ -326,6 +340,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **str**|  |
+ **create_world_experience_collaborator_request** | **CreateWorldExperienceCollaboratorRequest**|  | [optional]
 
 ### Return type
 
@@ -337,7 +352,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -370,6 +385,7 @@ import crossly
 from crossly.api import worlds_team_api
 from crossly.model.world.create_world_experience_place_collab_op_response import CreateWorldExperiencePlaceCollabOpResponse
 from crossly.model.common.error import Error
+from crossly.model.world.create_world_experience_place_collab_op_request import CreateWorldExperiencePlaceCollabOpRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -393,11 +409,27 @@ with crossly.ApiClient(configuration) as api_client:
     api_instance = worlds_team_api.WorldsTeamApi(api_client)
     experience_id = "experienceId_example" # str | 
     place_id = "placeId_example" # str | 
+    create_world_experience_place_collab_op_request = CreateWorldExperiencePlaceCollabOpRequest(
+        ops=[
+            None,
+        ],
+        batch="batch_example",
+        base_seq=3.14,
+    ) # CreateWorldExperiencePlaceCollabOpRequest |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # Apply a batch of ops (insert, delete, move, prop, attr, name, tags, world) in server order. Each op is checked against your role; a retried batch id is answered, not re-applied.
         api_response = api_instance.create_world_experience_place_collab_op(experience_id, place_id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling WorldsTeamApi->create_world_experience_place_collab_op: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Apply a batch of ops (insert, delete, move, prop, attr, name, tags, world) in server order. Each op is checked against your role; a retried batch id is answered, not re-applied.
+        api_response = api_instance.create_world_experience_place_collab_op(experience_id, place_id, create_world_experience_place_collab_op_request=create_world_experience_place_collab_op_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldsTeamApi->create_world_experience_place_collab_op: %s\n" % e)
@@ -410,6 +442,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **str**|  |
  **place_id** | **str**|  |
+ **create_world_experience_place_collab_op_request** | **CreateWorldExperiencePlaceCollabOpRequest**|  | [optional]
 
 ### Return type
 
@@ -421,7 +454,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -538,6 +571,7 @@ import crossly
 from crossly.api import worlds_team_api
 from crossly.model.common.error import Error
 from crossly.model.world.create_world_experience_place_collab_script_commit_response import CreateWorldExperiencePlaceCollabScriptCommitResponse
+from crossly.model.world.create_world_experience_place_collab_script_commit_request import CreateWorldExperiencePlaceCollabScriptCommitRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -562,11 +596,24 @@ with crossly.ApiClient(configuration) as api_client:
     experience_id = "experienceId_example" # str | 
     place_id = "placeId_example" # str | 
     node_id = "nodeId_example" # str | 
+    create_world_experience_place_collab_script_commit_request = CreateWorldExperiencePlaceCollabScriptCommitRequest(
+        source="source_example",
+        base_source="base_source_example",
+    ) # CreateWorldExperiencePlaceCollabScriptCommitRequest |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # Commit your draft with a three-way merge. 409 merge_conflict carries the merged text with conflict blocks and the current source.
         api_response = api_instance.create_world_experience_place_collab_script_commit(experience_id, place_id, node_id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling WorldsTeamApi->create_world_experience_place_collab_script_commit: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Commit your draft with a three-way merge. 409 merge_conflict carries the merged text with conflict blocks and the current source.
+        api_response = api_instance.create_world_experience_place_collab_script_commit(experience_id, place_id, node_id, create_world_experience_place_collab_script_commit_request=create_world_experience_place_collab_script_commit_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldsTeamApi->create_world_experience_place_collab_script_commit: %s\n" % e)
@@ -580,6 +627,7 @@ Name | Type | Description  | Notes
  **experience_id** | **str**|  |
  **place_id** | **str**|  |
  **node_id** | **str**|  |
+ **create_world_experience_place_collab_script_commit_request** | **CreateWorldExperiencePlaceCollabScriptCommitRequest**|  | [optional]
 
 ### Return type
 
@@ -591,7 +639,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -864,7 +912,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **get_world_experience_place_collab_op**
-> GetWorldExperiencePlaceCollabOpResponse get_world_experience_place_collab_op(experience_id, place_id)
+> GetWorldExperiencePlaceCollabOpResponse get_world_experience_place_collab_op(experience_id, place_id, since)
 
 Ops after a sequence number, grouped by batch. 409 resync when they are no longer kept: reload the session.
 
@@ -901,11 +949,12 @@ with crossly.ApiClient(configuration) as api_client:
     api_instance = worlds_team_api.WorldsTeamApi(api_client)
     experience_id = "experienceId_example" # str | 
     place_id = "placeId_example" # str | 
+    since = 3.14 # float | 
 
     # example passing only required values which don't have defaults set
     try:
         # Ops after a sequence number, grouped by batch. 409 resync when they are no longer kept: reload the session.
-        api_response = api_instance.get_world_experience_place_collab_op(experience_id, place_id)
+        api_response = api_instance.get_world_experience_place_collab_op(experience_id, place_id, since)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldsTeamApi->get_world_experience_place_collab_op: %s\n" % e)
@@ -918,6 +967,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **str**|  |
  **place_id** | **str**|  |
+ **since** | **float**|  |
 
 ### Return type
 
@@ -1226,11 +1276,23 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = worlds_team_api.WorldsTeamApi(api_client)
     experience_id = "experienceId_example" # str | 
+    cursor = "cursor_example" # str |  (optional)
+    limit = 3.14 # float |  (optional)
+    place_id = "placeId_example" # str |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # Activity history, newest first: who changed what, when, from where (studio, api, mcp, cli); instance changes are revertible.
         api_response = api_instance.list_world_experience_activity(experience_id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling WorldsTeamApi->list_world_experience_activity: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Activity history, newest first: who changed what, when, from where (studio, api, mcp, cli); instance changes are revertible.
+        api_response = api_instance.list_world_experience_activity(experience_id, cursor=cursor, limit=limit, place_id=place_id)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldsTeamApi->list_world_experience_activity: %s\n" % e)
@@ -1242,6 +1304,9 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **str**|  |
+ **cursor** | **str**|  | [optional]
+ **limit** | **float**|  | [optional]
+ **place_id** | **str**|  | [optional]
 
 ### Return type
 
@@ -1370,6 +1435,7 @@ import crossly
 from crossly.api import worlds_team_api
 from crossly.model.world.create_world_experience_collaborator_response import CreateWorldExperienceCollaboratorResponse
 from crossly.model.common.error import Error
+from crossly.model.world.update_world_experience_collaborator_request import UpdateWorldExperienceCollaboratorRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -1393,11 +1459,23 @@ with crossly.ApiClient(configuration) as api_client:
     api_instance = worlds_team_api.WorldsTeamApi(api_client)
     experience_id = "experienceId_example" # str | 
     user_id = "userId_example" # str | 
+    update_world_experience_collaborator_request = UpdateWorldExperienceCollaboratorRequest(
+        role="admin",
+    ) # UpdateWorldExperienceCollaboratorRequest |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # Change a collaborator's role.
         api_response = api_instance.update_world_experience_collaborator(experience_id, user_id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling WorldsTeamApi->update_world_experience_collaborator: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Change a collaborator's role.
+        api_response = api_instance.update_world_experience_collaborator(experience_id, user_id, update_world_experience_collaborator_request=update_world_experience_collaborator_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldsTeamApi->update_world_experience_collaborator: %s\n" % e)
@@ -1410,6 +1488,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **str**|  |
  **user_id** | **str**|  |
+ **update_world_experience_collaborator_request** | **UpdateWorldExperienceCollaboratorRequest**|  | [optional]
 
 ### Return type
 
@@ -1421,7 +1500,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -1454,6 +1533,7 @@ import crossly
 from crossly.api import worlds_team_api
 from crossly.model.world.update_world_experience_place_collab_script_response import UpdateWorldExperiencePlaceCollabScriptResponse
 from crossly.model.common.error import Error
+from crossly.model.world.update_world_interactive_design_draft_request import UpdateWorldInteractiveDesignDraftRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -1478,11 +1558,23 @@ with crossly.ApiClient(configuration) as api_client:
     experience_id = "experienceId_example" # str | 
     place_id = "placeId_example" # str | 
     node_id = "nodeId_example" # str | 
+    update_world_interactive_design_draft_request = UpdateWorldInteractiveDesignDraftRequest(
+        source="source_example",
+    ) # UpdateWorldInteractiveDesignDraftRequest |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # Save your own draft of a script (needs edit scripts).
         api_response = api_instance.update_world_experience_place_collab_script(experience_id, place_id, node_id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling WorldsTeamApi->update_world_experience_place_collab_script: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Save your own draft of a script (needs edit scripts).
+        api_response = api_instance.update_world_experience_place_collab_script(experience_id, place_id, node_id, update_world_interactive_design_draft_request=update_world_interactive_design_draft_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldsTeamApi->update_world_experience_place_collab_script: %s\n" % e)
@@ -1496,6 +1588,7 @@ Name | Type | Description  | Notes
  **experience_id** | **str**|  |
  **place_id** | **str**|  |
  **node_id** | **str**|  |
+ **update_world_interactive_design_draft_request** | **UpdateWorldInteractiveDesignDraftRequest**|  | [optional]
 
 ### Return type
 
@@ -1507,7 +1600,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -1540,6 +1633,7 @@ import crossly
 from crossly.api import worlds_team_api
 from crossly.model.world.get_world_experience_split_response import GetWorldExperienceSplitResponse
 from crossly.model.common.error import Error
+from crossly.model.world.update_world_experience_split_request import UpdateWorldExperienceSplitRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -1562,11 +1656,28 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = worlds_team_api.WorldsTeamApi(api_client)
     experience_id = "experienceId_example" # str | 
+    update_world_experience_split_request = UpdateWorldExperienceSplitRequest(
+        shares=[
+            UpdateWorldExperienceSplitRequestShares(
+                user_id="user_id_example",
+                bps=3.14,
+            ),
+        ],
+    ) # UpdateWorldExperienceSplitRequest |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # Owner only: split the creator share (70% of net) in basis points summing to 10000. Takes effect the 1st of next month; every party is notified. The 70% total never changes.
         api_response = api_instance.update_world_experience_split(experience_id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling WorldsTeamApi->update_world_experience_split: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Owner only: split the creator share (70% of net) in basis points summing to 10000. Takes effect the 1st of next month; every party is notified. The 70% total never changes.
+        api_response = api_instance.update_world_experience_split(experience_id, update_world_experience_split_request=update_world_experience_split_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldsTeamApi->update_world_experience_split: %s\n" % e)
@@ -1578,6 +1689,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **str**|  |
+ **update_world_experience_split_request** | **UpdateWorldExperienceSplitRequest**|  | [optional]
 
 ### Return type
 
@@ -1589,7 +1701,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 

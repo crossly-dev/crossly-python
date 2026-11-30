@@ -267,6 +267,7 @@ class AnalyticsApi(object):
             },
             params_map={
                 'all': [
+                    'year',
                 ],
                 'required': [],
                 'nullable': [
@@ -282,10 +283,14 @@ class AnalyticsApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'year':
+                        (float,),
                 },
                 'attribute_map': {
+                    'year': 'year',
                 },
                 'location_map': {
+                    'year': 'query',
                 },
                 'collection_format_map': {
                 }
@@ -442,11 +447,17 @@ class AnalyticsApi(object):
             },
             params_map={
                 'all': [
+                    'range',
+                    'start_date',
+                    'end_date',
+                    'labels',
+                    'tz',
                 ],
                 'required': [],
                 'nullable': [
                 ],
                 'enum': [
+                    'range',
                 ],
                 'validation': [
                 ]
@@ -455,12 +466,40 @@ class AnalyticsApi(object):
                 'validations': {
                 },
                 'allowed_values': {
+                    ('range',): {
+
+                        "CUSTOM": "custom",
+                        "7D": "7d",
+                        "30D": "30d",
+                        "90D": "90d",
+                        "1Y": "1y"
+                    },
                 },
                 'openapi_types': {
+                    'range':
+                        (str,),
+                    'start_date':
+                        (str,),
+                    'end_date':
+                        (str,),
+                    'labels':
+                        (str,),
+                    'tz':
+                        (str,),
                 },
                 'attribute_map': {
+                    'range': 'range',
+                    'start_date': 'startDate',
+                    'end_date': 'endDate',
+                    'labels': 'labels',
+                    'tz': 'tz',
                 },
                 'location_map': {
+                    'range': 'query',
+                    'start_date': 'query',
+                    'end_date': 'query',
+                    'labels': 'query',
+                    'tz': 'query',
                 },
                 'collection_format_map': {
                 }
@@ -745,11 +784,17 @@ class AnalyticsApi(object):
             },
             params_map={
                 'all': [
+                    'page',
+                    'limit',
+                    'sort_by',
+                    'sort_order',
                 ],
                 'required': [],
                 'nullable': [
                 ],
                 'enum': [
+                    'sort_by',
+                    'sort_order',
                 ],
                 'validation': [
                 ]
@@ -758,12 +803,44 @@ class AnalyticsApi(object):
                 'validations': {
                 },
                 'allowed_values': {
+                    ('sort_by',): {
+
+                        "PLATFORM": "platform",
+                        "NETPROFIT": "netProfit",
+                        "COSTOFGOODS": "costOfGoods",
+                        "SALEPRICE": "salePrice",
+                        "DETECTEDAT": "detectedAt",
+                        "ITEMTITLE": "itemTitle",
+                        "DAYSTOSELL": "daysToSell",
+                        "MARGIN": "margin"
+                    },
+                    ('sort_order',): {
+
+                        "ASC": "asc",
+                        "DESC": "desc"
+                    },
                 },
                 'openapi_types': {
+                    'page':
+                        (float,),
+                    'limit':
+                        (float,),
+                    'sort_by':
+                        (str,),
+                    'sort_order':
+                        (str,),
                 },
                 'attribute_map': {
+                    'page': 'page',
+                    'limit': 'limit',
+                    'sort_by': 'sortBy',
+                    'sort_order': 'sortOrder',
                 },
                 'location_map': {
+                    'page': 'query',
+                    'limit': 'query',
+                    'sort_by': 'query',
+                    'sort_order': 'query',
                 },
                 'collection_format_map': {
                 }
@@ -2433,6 +2510,7 @@ class AnalyticsApi(object):
 
 
         Keyword Args:
+            year (float): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -2659,6 +2737,11 @@ class AnalyticsApi(object):
 
 
         Keyword Args:
+            range (str): [optional]
+            start_date (str): [optional]
+            end_date (str): [optional]
+            labels (str): [optional]
+            tz (str): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -2967,6 +3050,10 @@ class AnalyticsApi(object):
 
 
         Keyword Args:
+            page (float): [optional]
+            limit (float): [optional]
+            sort_by (str): [optional]
+            sort_order (str): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object

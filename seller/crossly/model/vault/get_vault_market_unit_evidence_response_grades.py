@@ -56,8 +56,8 @@ class GetVaultMarketUnitEvidenceResponseGrades(ModelNormal):
 
     allowed_values = {
         ('source',): {
-            'DEPOSIT': "deposit",
             'OWNER': "owner",
+            'DEPOSIT': "deposit",
             'OPS': "ops",
             'GRADE_TO_VAULT': "grade_to_vault",
             'VAULT_GRADING': "vault_grading",

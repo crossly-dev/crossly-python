@@ -22,7 +22,10 @@ from crossly.model_utils import (  # noqa: F401
     validate_and_convert_types
 )
 from crossly.model.world.create_world_earning_payout_account_onboard_response import CreateWorldEarningPayoutAccountOnboardResponse
+from crossly.model.world.create_world_experience_drop_table_request import CreateWorldExperienceDropTableRequest
 from crossly.model.world.create_world_experience_drop_table_response import CreateWorldExperienceDropTableResponse
+from crossly.model.world.create_world_experience_product_request import CreateWorldExperienceProductRequest
+from crossly.model.world.create_world_experience_purchase_request import CreateWorldExperiencePurchaseRequest
 from crossly.model.world.create_world_experience_purchase_response import CreateWorldExperiencePurchaseResponse
 from crossly.model.world.create_world_experience_receipt_ack_response import CreateWorldExperienceReceiptAckResponse
 from crossly.model.world.create_world_me_receipt_refund_response import CreateWorldMeReceiptRefundResponse
@@ -43,6 +46,7 @@ from crossly.model.world.list_world_experience_drop_tables_response import ListW
 from crossly.model.world.list_world_experience_products_response import ListWorldExperienceProductsResponse
 from crossly.model.world.list_world_experience_receipts_response import ListWorldExperienceReceiptsResponse
 from crossly.model.world.list_world_me_subscriptions_response import ListWorldMeSubscriptionsResponse
+from crossly.model.world.update_world_experience_product_request import UpdateWorldExperienceProductRequest
 from crossly.model.common.world_experience_product_response import WorldExperienceProductResponse
 
 
@@ -115,6 +119,7 @@ class WorldsMoneyApi(object):
             params_map={
                 'all': [
                     'experience_id',
+                    'create_world_experience_drop_table_request',
                 ],
                 'required': [
                     'experience_id',
@@ -134,12 +139,15 @@ class WorldsMoneyApi(object):
                 'openapi_types': {
                     'experience_id':
                         (str,),
+                    'create_world_experience_drop_table_request':
+                        (CreateWorldExperienceDropTableRequest,),
                 },
                 'attribute_map': {
                     'experience_id': 'experienceId',
                 },
                 'location_map': {
                     'experience_id': 'path',
+                    'create_world_experience_drop_table_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -148,7 +156,9 @@ class WorldsMoneyApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -166,6 +176,7 @@ class WorldsMoneyApi(object):
             params_map={
                 'all': [
                     'experience_id',
+                    'create_world_experience_product_request',
                 ],
                 'required': [
                     'experience_id',
@@ -185,12 +196,15 @@ class WorldsMoneyApi(object):
                 'openapi_types': {
                     'experience_id':
                         (str,),
+                    'create_world_experience_product_request':
+                        (CreateWorldExperienceProductRequest,),
                 },
                 'attribute_map': {
                     'experience_id': 'experienceId',
                 },
                 'location_map': {
                     'experience_id': 'path',
+                    'create_world_experience_product_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -199,7 +213,9 @@ class WorldsMoneyApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -274,6 +290,7 @@ class WorldsMoneyApi(object):
             params_map={
                 'all': [
                     'experience_id',
+                    'create_world_experience_purchase_request',
                 ],
                 'required': [
                     'experience_id',
@@ -293,12 +310,15 @@ class WorldsMoneyApi(object):
                 'openapi_types': {
                     'experience_id':
                         (str,),
+                    'create_world_experience_purchase_request':
+                        (CreateWorldExperiencePurchaseRequest,),
                 },
                 'attribute_map': {
                     'experience_id': 'experienceId',
                 },
                 'location_map': {
                     'experience_id': 'path',
+                    'create_world_experience_purchase_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -307,7 +327,9 @@ class WorldsMoneyApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -914,6 +936,8 @@ class WorldsMoneyApi(object):
             },
             params_map={
                 'all': [
+                    'cursor',
+                    'limit',
                 ],
                 'required': [],
                 'nullable': [
@@ -929,10 +953,18 @@ class WorldsMoneyApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'cursor':
+                        (str,),
+                    'limit':
+                        (float,),
                 },
                 'attribute_map': {
+                    'cursor': 'cursor',
+                    'limit': 'limit',
                 },
                 'location_map': {
+                    'cursor': 'query',
+                    'limit': 'query',
                 },
                 'collection_format_map': {
                 }
@@ -1105,6 +1137,9 @@ class WorldsMoneyApi(object):
             params_map={
                 'all': [
                     'experience_id',
+                    'cursor',
+                    'limit',
+                    'since',
                 ],
                 'required': [
                     'experience_id',
@@ -1124,12 +1159,24 @@ class WorldsMoneyApi(object):
                 'openapi_types': {
                     'experience_id':
                         (str,),
+                    'cursor':
+                        (str,),
+                    'limit':
+                        (float,),
+                    'since':
+                        (str,),
                 },
                 'attribute_map': {
                     'experience_id': 'experienceId',
+                    'cursor': 'cursor',
+                    'limit': 'limit',
+                    'since': 'since',
                 },
                 'location_map': {
                     'experience_id': 'path',
+                    'cursor': 'query',
+                    'limit': 'query',
+                    'since': 'query',
                 },
                 'collection_format_map': {
                 }
@@ -1201,6 +1248,7 @@ class WorldsMoneyApi(object):
                 'all': [
                     'experience_id',
                     'product_id',
+                    'update_world_experience_product_request',
                 ],
                 'required': [
                     'experience_id',
@@ -1223,6 +1271,8 @@ class WorldsMoneyApi(object):
                         (str,),
                     'product_id':
                         (str,),
+                    'update_world_experience_product_request':
+                        (UpdateWorldExperienceProductRequest,),
                 },
                 'attribute_map': {
                     'experience_id': 'experienceId',
@@ -1231,6 +1281,7 @@ class WorldsMoneyApi(object):
                 'location_map': {
                     'experience_id': 'path',
                     'product_id': 'path',
+                    'update_world_experience_product_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -1239,7 +1290,9 @@ class WorldsMoneyApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -1333,6 +1386,7 @@ class WorldsMoneyApi(object):
             experience_id (str):
 
         Keyword Args:
+            create_world_experience_drop_table_request (CreateWorldExperienceDropTableRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -1410,6 +1464,7 @@ class WorldsMoneyApi(object):
             experience_id (str):
 
         Keyword Args:
+            create_world_experience_product_request (CreateWorldExperienceProductRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -1568,6 +1623,7 @@ class WorldsMoneyApi(object):
             experience_id (str):
 
         Keyword Args:
+            create_world_experience_purchase_request (CreateWorldExperiencePurchaseRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -2550,6 +2606,8 @@ class WorldsMoneyApi(object):
 
 
         Keyword Args:
+            cursor (str): [optional]
+            limit (float): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -2851,6 +2909,9 @@ class WorldsMoneyApi(object):
             experience_id (str):
 
         Keyword Args:
+            cursor (str): [optional]
+            limit (float): [optional]
+            since (str): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -3002,6 +3063,7 @@ class WorldsMoneyApi(object):
             product_id (str):
 
         Keyword Args:
+            update_world_experience_product_request (UpdateWorldExperienceProductRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object

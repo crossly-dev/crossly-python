@@ -21,17 +21,17 @@ from crossly.model_utils import (  # noqa: F401
     none_type,
     validate_and_convert_types
 )
-from crossly.model.common.create_mileage_response import CreateMileageResponse
+from crossly.model.mileage.create_mileage_request import CreateMileageRequest
+from crossly.model.mileage.create_mileage_response import CreateMileageResponse
 from crossly.model.common.error import Error
-from crossly.model.book.get_book_tax_profile_response import GetBookTaxProfileResponse
-from crossly.model.common.get_mileage_summary_response import GetMileageSummaryResponse
-from crossly.model.order.get_order_sales_tax_response import GetOrderSalesTaxResponse
+from crossly.model.mileage.get_mileage_summary_response import GetMileageSummaryResponse
 from crossly.model.tax.get_tax_sales_tax_response import GetTaxSalesTaxResponse
 from crossly.model.tax.get_tax_schedule_c_response import GetTaxScheduleCResponse
-from crossly.model.common.list_mileage_response import ListMileageResponse
+from crossly.model.mileage.list_mileage_response import ListMileageResponse
 from crossly.model.tax.list_tax_crossly_collects_response import ListTaxCrosslyCollectsResponse
 from crossly.model.tax.list_tax_sales_tax_not_collected_response import ListTaxSalesTaxNotCollectedResponse
 from crossly.model.common.ok_response import OkResponse
+from crossly.model.mileage.update_mileage_request import UpdateMileageRequest
 
 
 class TaxApi(object):
@@ -58,8 +58,11 @@ class TaxApi(object):
             },
             params_map={
                 'all': [
+                    'create_mileage_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_mileage_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -73,10 +76,13 @@ class TaxApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_mileage_request':
+                        (CreateMileageRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_mileage_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -85,7 +91,9 @@ class TaxApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -140,50 +148,6 @@ class TaxApi(object):
             },
             api_client=api_client
         )
-        self.get_book_tax_profile_endpoint = _Endpoint(
-            settings={
-                'response_type': (GetBookTaxProfileResponse,),
-                'auth': [
-                    'PersonalAccessToken'
-                ],
-                'endpoint_path': '/v1/books/tax-profile',
-                'operation_id': 'get_book_tax_profile',
-                'http_method': 'GET',
-                'servers': None,
-            },
-            params_map={
-                'all': [
-                ],
-                'required': [],
-                'nullable': [
-                ],
-                'enum': [
-                ],
-                'validation': [
-                ]
-            },
-            root_map={
-                'validations': {
-                },
-                'allowed_values': {
-                },
-                'openapi_types': {
-                },
-                'attribute_map': {
-                },
-                'location_map': {
-                },
-                'collection_format_map': {
-                }
-            },
-            headers_map={
-                'accept': [
-                    'application/json'
-                ],
-                'content_type': [],
-            },
-            api_client=api_client
-        )
         self.get_mileage_summary_endpoint = _Endpoint(
             settings={
                 'response_type': (GetMileageSummaryResponse,),
@@ -221,57 +185,6 @@ class TaxApi(object):
                 },
                 'location_map': {
                     'year': 'query',
-                },
-                'collection_format_map': {
-                }
-            },
-            headers_map={
-                'accept': [
-                    'application/json'
-                ],
-                'content_type': [],
-            },
-            api_client=api_client
-        )
-        self.get_order_sales_tax_endpoint = _Endpoint(
-            settings={
-                'response_type': (GetOrderSalesTaxResponse,),
-                'auth': [
-                    'PersonalAccessToken'
-                ],
-                'endpoint_path': '/v1/orders/{id}/sales-tax',
-                'operation_id': 'get_order_sales_tax',
-                'http_method': 'GET',
-                'servers': None,
-            },
-            params_map={
-                'all': [
-                    'id',
-                ],
-                'required': [
-                    'id',
-                ],
-                'nullable': [
-                ],
-                'enum': [
-                ],
-                'validation': [
-                ]
-            },
-            root_map={
-                'validations': {
-                },
-                'allowed_values': {
-                },
-                'openapi_types': {
-                    'id':
-                        (str,),
-                },
-                'attribute_map': {
-                    'id': 'id',
-                },
-                'location_map': {
-                    'id': 'path',
                 },
                 'collection_format_map': {
                 }
@@ -351,6 +264,7 @@ class TaxApi(object):
             },
             params_map={
                 'all': [
+                    'year',
                 ],
                 'required': [],
                 'nullable': [
@@ -366,10 +280,14 @@ class TaxApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'year':
+                        (float,),
                 },
                 'attribute_map': {
+                    'year': 'year',
                 },
                 'location_map': {
+                    'year': 'query',
                 },
                 'collection_format_map': {
                 }
@@ -580,50 +498,6 @@ class TaxApi(object):
             },
             api_client=api_client
         )
-        self.update_book_tax_profile_endpoint = _Endpoint(
-            settings={
-                'response_type': (GetBookTaxProfileResponse,),
-                'auth': [
-                    'PersonalAccessToken'
-                ],
-                'endpoint_path': '/v1/books/tax-profile',
-                'operation_id': 'update_book_tax_profile',
-                'http_method': 'PUT',
-                'servers': None,
-            },
-            params_map={
-                'all': [
-                ],
-                'required': [],
-                'nullable': [
-                ],
-                'enum': [
-                ],
-                'validation': [
-                ]
-            },
-            root_map={
-                'validations': {
-                },
-                'allowed_values': {
-                },
-                'openapi_types': {
-                },
-                'attribute_map': {
-                },
-                'location_map': {
-                },
-                'collection_format_map': {
-                }
-            },
-            headers_map={
-                'accept': [
-                    'application/json'
-                ],
-                'content_type': [],
-            },
-            api_client=api_client
-        )
         self.update_mileage_endpoint = _Endpoint(
             settings={
                 'response_type': (CreateMileageResponse,),
@@ -638,9 +512,11 @@ class TaxApi(object):
             params_map={
                 'all': [
                     'id',
+                    'update_mileage_request',
                 ],
                 'required': [
                     'id',
+                    'update_mileage_request',
                 ],
                 'nullable': [
                 ],
@@ -657,12 +533,15 @@ class TaxApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'update_mileage_request':
+                        (UpdateMileageRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'update_mileage_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -671,13 +550,16 @@ class TaxApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
 
     def create_mileage(
         self,
+        create_mileage_request,
         **kwargs
     ):
         """Create a mileage entry.  # noqa: E501
@@ -685,9 +567,11 @@ class TaxApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_mileage(async_req=True)
+        >>> thread = api.create_mileage(create_mileage_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_mileage_request (CreateMileageRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -746,6 +630,8 @@ class TaxApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_mileage_request'] = \
+            create_mileage_request
         return self.create_mileage_endpoint.call_with_http_info(**kwargs)
 
     def delete_mileage(
@@ -825,78 +711,6 @@ class TaxApi(object):
             id
         return self.delete_mileage_endpoint.call_with_http_info(**kwargs)
 
-    def get_book_tax_profile(
-        self,
-        **kwargs
-    ):
-        """Your tax profile: time zone for books boundaries, filing status, state, set-aside and rate assumptions, accounting method, and business name, EIN and address.  # noqa: E501
-
-        This method makes a synchronous HTTP request by default. To make an
-        asynchronous HTTP request, please pass async_req=True
-
-        >>> thread = api.get_book_tax_profile(async_req=True)
-        >>> result = thread.get()
-
-
-        Keyword Args:
-            _return_http_data_only (bool): response data without head status
-                code and headers. Default is True.
-            _preload_content (bool): if False, the urllib3.HTTPResponse object
-                will be returned without reading/decoding response data.
-                Default is True.
-            _request_timeout (int/float/tuple): timeout setting for this request. If
-                one number provided, it will be total request timeout. It can also
-                be a pair (tuple) of (connection, read) timeouts.
-                Default is None.
-            _check_input_type (bool): specifies if type checking
-                should be done one the data sent to the server.
-                Default is True.
-            _check_return_type (bool): specifies if type checking
-                should be done one the data received from the server.
-                Default is True.
-            _spec_property_naming (bool): True if the variable names in the input data
-                are serialized names, as specified in the OpenAPI document.
-                False if the variable names in the input data
-                are pythonic names, e.g. snake case (default)
-            _content_type (str/None): force body content-type.
-                Default is None and content-type will be predicted by allowed
-                content-types and body.
-            _host_index (int/None): specifies the index of the server
-                that we want to use.
-                Default is read from the configuration.
-            async_req (bool): execute request asynchronously
-
-        Returns:
-            GetBookTaxProfileResponse
-                If the method is called asynchronously, returns the request
-                thread.
-        """
-        kwargs['async_req'] = kwargs.get(
-            'async_req', False
-        )
-        kwargs['_return_http_data_only'] = kwargs.get(
-            '_return_http_data_only', True
-        )
-        kwargs['_preload_content'] = kwargs.get(
-            '_preload_content', True
-        )
-        kwargs['_request_timeout'] = kwargs.get(
-            '_request_timeout', None
-        )
-        kwargs['_check_input_type'] = kwargs.get(
-            '_check_input_type', True
-        )
-        kwargs['_check_return_type'] = kwargs.get(
-            '_check_return_type', True
-        )
-        kwargs['_spec_property_naming'] = kwargs.get(
-            '_spec_property_naming', False
-        )
-        kwargs['_content_type'] = kwargs.get(
-            '_content_type')
-        kwargs['_host_index'] = kwargs.get('_host_index')
-        return self.get_book_tax_profile_endpoint.call_with_http_info(**kwargs)
-
     def get_mileage_summary(
         self,
         **kwargs
@@ -969,83 +783,6 @@ class TaxApi(object):
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
         return self.get_mileage_summary_endpoint.call_with_http_info(**kwargs)
-
-    def get_order_sales_tax(
-        self,
-        id,
-        **kwargs
-    ):
-        """Who collected sales tax on one Crossly marketplace order, where, and the seller notice.  # noqa: E501
-
-        This method makes a synchronous HTTP request by default. To make an
-        asynchronous HTTP request, please pass async_req=True
-
-        >>> thread = api.get_order_sales_tax(id, async_req=True)
-        >>> result = thread.get()
-
-        Args:
-            id (str):
-
-        Keyword Args:
-            _return_http_data_only (bool): response data without head status
-                code and headers. Default is True.
-            _preload_content (bool): if False, the urllib3.HTTPResponse object
-                will be returned without reading/decoding response data.
-                Default is True.
-            _request_timeout (int/float/tuple): timeout setting for this request. If
-                one number provided, it will be total request timeout. It can also
-                be a pair (tuple) of (connection, read) timeouts.
-                Default is None.
-            _check_input_type (bool): specifies if type checking
-                should be done one the data sent to the server.
-                Default is True.
-            _check_return_type (bool): specifies if type checking
-                should be done one the data received from the server.
-                Default is True.
-            _spec_property_naming (bool): True if the variable names in the input data
-                are serialized names, as specified in the OpenAPI document.
-                False if the variable names in the input data
-                are pythonic names, e.g. snake case (default)
-            _content_type (str/None): force body content-type.
-                Default is None and content-type will be predicted by allowed
-                content-types and body.
-            _host_index (int/None): specifies the index of the server
-                that we want to use.
-                Default is read from the configuration.
-            async_req (bool): execute request asynchronously
-
-        Returns:
-            GetOrderSalesTaxResponse
-                If the method is called asynchronously, returns the request
-                thread.
-        """
-        kwargs['async_req'] = kwargs.get(
-            'async_req', False
-        )
-        kwargs['_return_http_data_only'] = kwargs.get(
-            '_return_http_data_only', True
-        )
-        kwargs['_preload_content'] = kwargs.get(
-            '_preload_content', True
-        )
-        kwargs['_request_timeout'] = kwargs.get(
-            '_request_timeout', None
-        )
-        kwargs['_check_input_type'] = kwargs.get(
-            '_check_input_type', True
-        )
-        kwargs['_check_return_type'] = kwargs.get(
-            '_check_return_type', True
-        )
-        kwargs['_spec_property_naming'] = kwargs.get(
-            '_spec_property_naming', False
-        )
-        kwargs['_content_type'] = kwargs.get(
-            '_content_type')
-        kwargs['_host_index'] = kwargs.get('_host_index')
-        kwargs['id'] = \
-            id
-        return self.get_order_sales_tax_endpoint.call_with_http_info(**kwargs)
 
     def get_tax_sales_tax(
         self,
@@ -1135,6 +872,7 @@ class TaxApi(object):
 
 
         Keyword Args:
+            year (float): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -1418,81 +1156,10 @@ class TaxApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         return self.list_tax_sales_tax_not_collected_endpoint.call_with_http_info(**kwargs)
 
-    def update_book_tax_profile(
-        self,
-        **kwargs
-    ):
-        """Update your tax profile: time zone, filing status, state, set-aside and rate assumptions (basis points), accounting method, business name, EIN and address. Fields left out are unchanged.  # noqa: E501
-
-        This method makes a synchronous HTTP request by default. To make an
-        asynchronous HTTP request, please pass async_req=True
-
-        >>> thread = api.update_book_tax_profile(async_req=True)
-        >>> result = thread.get()
-
-
-        Keyword Args:
-            _return_http_data_only (bool): response data without head status
-                code and headers. Default is True.
-            _preload_content (bool): if False, the urllib3.HTTPResponse object
-                will be returned without reading/decoding response data.
-                Default is True.
-            _request_timeout (int/float/tuple): timeout setting for this request. If
-                one number provided, it will be total request timeout. It can also
-                be a pair (tuple) of (connection, read) timeouts.
-                Default is None.
-            _check_input_type (bool): specifies if type checking
-                should be done one the data sent to the server.
-                Default is True.
-            _check_return_type (bool): specifies if type checking
-                should be done one the data received from the server.
-                Default is True.
-            _spec_property_naming (bool): True if the variable names in the input data
-                are serialized names, as specified in the OpenAPI document.
-                False if the variable names in the input data
-                are pythonic names, e.g. snake case (default)
-            _content_type (str/None): force body content-type.
-                Default is None and content-type will be predicted by allowed
-                content-types and body.
-            _host_index (int/None): specifies the index of the server
-                that we want to use.
-                Default is read from the configuration.
-            async_req (bool): execute request asynchronously
-
-        Returns:
-            GetBookTaxProfileResponse
-                If the method is called asynchronously, returns the request
-                thread.
-        """
-        kwargs['async_req'] = kwargs.get(
-            'async_req', False
-        )
-        kwargs['_return_http_data_only'] = kwargs.get(
-            '_return_http_data_only', True
-        )
-        kwargs['_preload_content'] = kwargs.get(
-            '_preload_content', True
-        )
-        kwargs['_request_timeout'] = kwargs.get(
-            '_request_timeout', None
-        )
-        kwargs['_check_input_type'] = kwargs.get(
-            '_check_input_type', True
-        )
-        kwargs['_check_return_type'] = kwargs.get(
-            '_check_return_type', True
-        )
-        kwargs['_spec_property_naming'] = kwargs.get(
-            '_spec_property_naming', False
-        )
-        kwargs['_content_type'] = kwargs.get(
-            '_content_type')
-        kwargs['_host_index'] = kwargs.get('_host_index')
-        return self.update_book_tax_profile_endpoint.call_with_http_info(**kwargs)
-
     def update_mileage(
         self,
         id,
+        update_mileage_request,
         **kwargs
     ):
         """Update a mileage entry.  # noqa: E501
@@ -1500,11 +1167,12 @@ class TaxApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.update_mileage(id, async_req=True)
+        >>> thread = api.update_mileage(id, update_mileage_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             id (str):
+            update_mileage_request (UpdateMileageRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -1565,5 +1233,7 @@ class TaxApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['id'] = \
             id
+        kwargs['update_mileage_request'] = \
+            update_mileage_request
         return self.update_mileage_endpoint.call_with_http_info(**kwargs)
 

@@ -60,9 +60,9 @@ class ListWorldExperienceActivityItem(ModelNormal):
 
     allowed_values = {
         ('via',): {
+            'API': "api",
             'SYSTEM': "system",
             'PACKAGE': "package",
-            'API': "api",
             'STUDIO': "studio",
             'ASSISTANT': "assistant",
             'MCP': "mcp",

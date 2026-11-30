@@ -57,10 +57,10 @@ class CreateInboxSendOfferResponseMessage(ModelNormal):
     allowed_values = {
         ('offer_status',): {
             'None': None,
+            'EXPIRED': "expired",
             'PENDING': "pending",
             'ACCEPTED': "accepted",
             'DECLINED': "declined",
-            'EXPIRED': "expired",
             'VOIDED': "voided",
         },
         ('delivery_status',): {

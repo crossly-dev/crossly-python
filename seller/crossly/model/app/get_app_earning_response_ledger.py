@@ -83,6 +83,7 @@ class GetAppEarningResponseLedger(ModelNormal):
             'basis_cents': (float, none_type,),  # noqa: E501
             'bps': (float, none_type,),  # noqa: E501
             'sale_id': (str, none_type,),  # noqa: E501
+            'storefront_id': (str, none_type,),  # noqa: E501
         }
 
     @cached_property
@@ -99,6 +100,7 @@ class GetAppEarningResponseLedger(ModelNormal):
         'basis_cents': 'basisCents',  # noqa: E501
         'bps': 'bps',  # noqa: E501
         'sale_id': 'saleId',  # noqa: E501
+        'storefront_id': 'storefrontId',  # noqa: E501
     }
 
     read_only_vars = {
@@ -152,6 +154,7 @@ class GetAppEarningResponseLedger(ModelNormal):
             basis_cents (float, none_type): [optional]  # noqa: E501
             bps (float, none_type): [optional]  # noqa: E501
             sale_id (str, none_type): [optional]  # noqa: E501
+            storefront_id (str, none_type): The store the row belongs to (drizzle/1320); null while the app waits for a store.. [optional]  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)
@@ -248,6 +251,7 @@ class GetAppEarningResponseLedger(ModelNormal):
             basis_cents (float, none_type): [optional]  # noqa: E501
             bps (float, none_type): [optional]  # noqa: E501
             sale_id (str, none_type): [optional]  # noqa: E501
+            storefront_id (str, none_type): The store the row belongs to (drizzle/1320); null while the app waits for a store.. [optional]  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)

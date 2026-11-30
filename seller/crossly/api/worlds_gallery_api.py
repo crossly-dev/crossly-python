@@ -21,11 +21,17 @@ from crossly.model_utils import (  # noqa: F401
     none_type,
     validate_and_convert_types
 )
+from crossly.model.listing.create_listing_by_id_request import CreateListingByIdRequest
+from crossly.model.world.create_world_experience_gallery_request import CreateWorldExperienceGalleryRequest
+from crossly.model.world.create_world_experience_gallery_upload_url_request import CreateWorldExperienceGalleryUploadUrlRequest
 from crossly.model.world.create_world_experience_gallery_upload_url_response import CreateWorldExperienceGalleryUploadUrlResponse
 from crossly.model.spatial.delete_spatial_scene_grant_response import DeleteSpatialSceneGrantResponse
 from crossly.model.common.error import Error
 from crossly.model.world.get_world_experience_gallery_response import GetWorldExperienceGalleryResponse
+from crossly.model.world.update_world_experience_gallery_request import UpdateWorldExperienceGalleryRequest
+from crossly.model.world.update_world_experience_gallery_role_request import UpdateWorldExperienceGalleryRoleRequest
 from crossly.model.world.update_world_experience_gallery_role_response import UpdateWorldExperienceGalleryRoleResponse
+from crossly.model.world.update_world_experience_gallery_trailer_url_request import UpdateWorldExperienceGalleryTrailerUrlRequest
 from crossly.model.common.world_experience_gallery_response import WorldExperienceGalleryResponse
 
 
@@ -54,6 +60,7 @@ class WorldsGalleryApi(object):
             params_map={
                 'all': [
                     'experience_id',
+                    'create_world_experience_gallery_request',
                 ],
                 'required': [
                     'experience_id',
@@ -73,12 +80,15 @@ class WorldsGalleryApi(object):
                 'openapi_types': {
                     'experience_id':
                         (str,),
+                    'create_world_experience_gallery_request':
+                        (CreateWorldExperienceGalleryRequest,),
                 },
                 'attribute_map': {
                     'experience_id': 'experienceId',
                 },
                 'location_map': {
                     'experience_id': 'path',
+                    'create_world_experience_gallery_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -87,7 +97,9 @@ class WorldsGalleryApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -105,6 +117,7 @@ class WorldsGalleryApi(object):
             params_map={
                 'all': [
                     'experience_id',
+                    'create_world_experience_gallery_upload_url_request',
                 ],
                 'required': [
                     'experience_id',
@@ -124,12 +137,15 @@ class WorldsGalleryApi(object):
                 'openapi_types': {
                     'experience_id':
                         (str,),
+                    'create_world_experience_gallery_upload_url_request':
+                        (CreateWorldExperienceGalleryUploadUrlRequest,),
                 },
                 'attribute_map': {
                     'experience_id': 'experienceId',
                 },
                 'location_map': {
                     'experience_id': 'path',
+                    'create_world_experience_gallery_upload_url_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -138,7 +154,9 @@ class WorldsGalleryApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -265,6 +283,7 @@ class WorldsGalleryApi(object):
                 'all': [
                     'experience_id',
                     'media_id',
+                    'update_world_experience_gallery_request',
                 ],
                 'required': [
                     'experience_id',
@@ -287,6 +306,8 @@ class WorldsGalleryApi(object):
                         (str,),
                     'media_id':
                         (str,),
+                    'update_world_experience_gallery_request':
+                        (UpdateWorldExperienceGalleryRequest,),
                 },
                 'attribute_map': {
                     'experience_id': 'experienceId',
@@ -295,6 +316,7 @@ class WorldsGalleryApi(object):
                 'location_map': {
                     'experience_id': 'path',
                     'media_id': 'path',
+                    'update_world_experience_gallery_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -303,7 +325,9 @@ class WorldsGalleryApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -321,6 +345,7 @@ class WorldsGalleryApi(object):
             params_map={
                 'all': [
                     'experience_id',
+                    'create_listing_by_id_request',
                 ],
                 'required': [
                     'experience_id',
@@ -340,12 +365,15 @@ class WorldsGalleryApi(object):
                 'openapi_types': {
                     'experience_id':
                         (str,),
+                    'create_listing_by_id_request':
+                        (CreateListingByIdRequest,),
                 },
                 'attribute_map': {
                     'experience_id': 'experienceId',
                 },
                 'location_map': {
                     'experience_id': 'path',
+                    'create_listing_by_id_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -354,7 +382,9 @@ class WorldsGalleryApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -373,6 +403,7 @@ class WorldsGalleryApi(object):
                 'all': [
                     'experience_id',
                     'media_id',
+                    'update_world_experience_gallery_role_request',
                 ],
                 'required': [
                     'experience_id',
@@ -395,6 +426,8 @@ class WorldsGalleryApi(object):
                         (str,),
                     'media_id':
                         (str,),
+                    'update_world_experience_gallery_role_request':
+                        (UpdateWorldExperienceGalleryRoleRequest,),
                 },
                 'attribute_map': {
                     'experience_id': 'experienceId',
@@ -403,6 +436,7 @@ class WorldsGalleryApi(object):
                 'location_map': {
                     'experience_id': 'path',
                     'media_id': 'path',
+                    'update_world_experience_gallery_role_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -411,7 +445,9 @@ class WorldsGalleryApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -429,6 +465,7 @@ class WorldsGalleryApi(object):
             params_map={
                 'all': [
                     'experience_id',
+                    'update_world_experience_gallery_trailer_url_request',
                 ],
                 'required': [
                     'experience_id',
@@ -448,12 +485,15 @@ class WorldsGalleryApi(object):
                 'openapi_types': {
                     'experience_id':
                         (str,),
+                    'update_world_experience_gallery_trailer_url_request':
+                        (UpdateWorldExperienceGalleryTrailerUrlRequest,),
                 },
                 'attribute_map': {
                     'experience_id': 'experienceId',
                 },
                 'location_map': {
                     'experience_id': 'path',
+                    'update_world_experience_gallery_trailer_url_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -462,7 +502,9 @@ class WorldsGalleryApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -484,6 +526,7 @@ class WorldsGalleryApi(object):
             experience_id (str):
 
         Keyword Args:
+            create_world_experience_gallery_request (CreateWorldExperienceGalleryRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -561,6 +604,7 @@ class WorldsGalleryApi(object):
             experience_id (str):
 
         Keyword Args:
+            create_world_experience_gallery_upload_url_request (CreateWorldExperienceGalleryUploadUrlRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -798,6 +842,7 @@ class WorldsGalleryApi(object):
             media_id (str):
 
         Keyword Args:
+            update_world_experience_gallery_request (UpdateWorldExperienceGalleryRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -877,6 +922,7 @@ class WorldsGalleryApi(object):
             experience_id (str):
 
         Keyword Args:
+            create_listing_by_id_request (CreateListingByIdRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -956,6 +1002,7 @@ class WorldsGalleryApi(object):
             media_id (str):
 
         Keyword Args:
+            update_world_experience_gallery_role_request (UpdateWorldExperienceGalleryRoleRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -1035,6 +1082,7 @@ class WorldsGalleryApi(object):
             experience_id (str):
 
         Keyword Args:
+            update_world_experience_gallery_trailer_url_request (UpdateWorldExperienceGalleryTrailerUrlRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object

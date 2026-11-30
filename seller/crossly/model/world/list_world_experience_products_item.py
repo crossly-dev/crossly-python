@@ -57,8 +57,8 @@ class ListWorldExperienceProductsItem(ModelNormal):
     allowed_values = {
         ('kind',): {
             'PRODUCT': "product",
-            'SUBSCRIPTION': "subscription",
             'PASS': "pass",
+            'SUBSCRIPTION': "subscription",
             'PRIVATE_SERVER': "private_server",
             'PAID_ACCESS': "paid_access",
         },

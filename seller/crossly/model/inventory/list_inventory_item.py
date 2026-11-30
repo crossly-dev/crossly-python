@@ -96,6 +96,7 @@ class ListInventoryItem(ModelNormal):
             'user_id': (str,),  # noqa: E501
             'status': (str,),  # noqa: E501
             'source': (str,),  # noqa: E501
+            'images': ([str],),  # noqa: E501
             'quantity': (float,),  # noqa: E501
             'quantity_available': (float,),  # noqa: E501
             'quantity_reserved': (float,),  # noqa: E501
@@ -103,13 +104,13 @@ class ListInventoryItem(ModelNormal):
             'quantity_sold': (float,),  # noqa: E501
             'color': ([str],),  # noqa: E501
             'default_title': (str,),  # noqa: E501
-            'images': ([str],),  # noqa: E501
             'tags': ([str],),  # noqa: E501
             'labels': ([str],),  # noqa: E501
             'include_tax_in_landed': (bool,),  # noqa: E501
             'floor_is_net': (bool,),  # noqa: E501
             'brand': (str, none_type,),  # noqa: E501
             'notes': (str, none_type,),  # noqa: E501
+            'storefront_id': (str, none_type,),  # noqa: E501
             'sku': (str, none_type,),  # noqa: E501
             'original_price': (str, none_type,),  # noqa: E501
             'condition': (str, none_type,),  # noqa: E501
@@ -143,7 +144,9 @@ class ListInventoryItem(ModelNormal):
             'dimension_lin': (str, none_type,),  # noqa: E501
             'dimension_win': (str, none_type,),  # noqa: E501
             'dimension_hin': (str, none_type,),  # noqa: E501
+            'parcel_source': (str, none_type,),  # noqa: E501
             'allowance_app_id': (str, none_type,),  # noqa: E501
+            'assignee_member_id': (str, none_type,),  # noqa: E501
             'category': (MainSub,),  # noqa: E501
         }
 
@@ -159,6 +162,7 @@ class ListInventoryItem(ModelNormal):
         'user_id': 'userId',  # noqa: E501
         'status': 'status',  # noqa: E501
         'source': 'source',  # noqa: E501
+        'images': 'images',  # noqa: E501
         'quantity': 'quantity',  # noqa: E501
         'quantity_available': 'quantityAvailable',  # noqa: E501
         'quantity_reserved': 'quantityReserved',  # noqa: E501
@@ -166,13 +170,13 @@ class ListInventoryItem(ModelNormal):
         'quantity_sold': 'quantitySold',  # noqa: E501
         'color': 'color',  # noqa: E501
         'default_title': 'defaultTitle',  # noqa: E501
-        'images': 'images',  # noqa: E501
         'tags': 'tags',  # noqa: E501
         'labels': 'labels',  # noqa: E501
         'include_tax_in_landed': 'includeTaxInLanded',  # noqa: E501
         'floor_is_net': 'floorIsNet',  # noqa: E501
         'brand': 'brand',  # noqa: E501
         'notes': 'notes',  # noqa: E501
+        'storefront_id': 'storefrontId',  # noqa: E501
         'sku': 'sku',  # noqa: E501
         'original_price': 'originalPrice',  # noqa: E501
         'condition': 'condition',  # noqa: E501
@@ -206,7 +210,9 @@ class ListInventoryItem(ModelNormal):
         'dimension_lin': 'dimensionLIn',  # noqa: E501
         'dimension_win': 'dimensionWIn',  # noqa: E501
         'dimension_hin': 'dimensionHIn',  # noqa: E501
+        'parcel_source': 'parcelSource',  # noqa: E501
         'allowance_app_id': 'allowanceAppId',  # noqa: E501
+        'assignee_member_id': 'assigneeMemberId',  # noqa: E501
         'category': 'category',  # noqa: E501
     }
 
@@ -217,7 +223,7 @@ class ListInventoryItem(ModelNormal):
 
     @classmethod
     @convert_js_args_to_python_args
-    def _from_openapi_data(cls, id, created_at, updated_at, user_id, status, source, quantity, quantity_available, quantity_reserved, wholesale_reserve, quantity_sold, color, default_title, images, tags, labels, include_tax_in_landed, floor_is_net, *args, **kwargs):  # noqa: E501
+    def _from_openapi_data(cls, id, created_at, updated_at, user_id, status, source, images, quantity, quantity_available, quantity_reserved, wholesale_reserve, quantity_sold, color, default_title, tags, labels, include_tax_in_landed, floor_is_net, *args, **kwargs):  # noqa: E501
         """ListInventoryItem - a model defined in OpenAPI
 
         Args:
@@ -227,6 +233,7 @@ class ListInventoryItem(ModelNormal):
             user_id (str):
             status (str):
             source (str):
+            images ([str]):
             quantity (float):
             quantity_available (float):
             quantity_reserved (float):
@@ -234,7 +241,6 @@ class ListInventoryItem(ModelNormal):
             quantity_sold (float):
             color ([str]):
             default_title (str):
-            images ([str]):
             tags ([str]):
             labels ([str]):
             include_tax_in_landed (bool):
@@ -273,6 +279,7 @@ class ListInventoryItem(ModelNormal):
                                 _visited_composed_classes = (Animal,)
             brand (str, none_type): [optional]  # noqa: E501
             notes (str, none_type): [optional]  # noqa: E501
+            storefront_id (str, none_type): [optional]  # noqa: E501
             sku (str, none_type): [optional]  # noqa: E501
             original_price (str, none_type): [optional]  # noqa: E501
             condition (str, none_type): [optional]  # noqa: E501
@@ -306,7 +313,9 @@ class ListInventoryItem(ModelNormal):
             dimension_lin (str, none_type): [optional]  # noqa: E501
             dimension_win (str, none_type): [optional]  # noqa: E501
             dimension_hin (str, none_type): [optional]  # noqa: E501
+            parcel_source (str, none_type): [optional]  # noqa: E501
             allowance_app_id (str, none_type): [optional]  # noqa: E501
+            assignee_member_id (str, none_type): [optional]  # noqa: E501
             category (MainSub): [optional]  # noqa: E501
         """
 
@@ -341,6 +350,7 @@ class ListInventoryItem(ModelNormal):
         self.user_id = user_id
         self.status = status
         self.source = source
+        self.images = images
         self.quantity = quantity
         self.quantity_available = quantity_available
         self.quantity_reserved = quantity_reserved
@@ -348,7 +358,6 @@ class ListInventoryItem(ModelNormal):
         self.quantity_sold = quantity_sold
         self.color = color
         self.default_title = default_title
-        self.images = images
         self.tags = tags
         self.labels = labels
         self.include_tax_in_landed = include_tax_in_landed
@@ -373,7 +382,7 @@ class ListInventoryItem(ModelNormal):
     ])
 
     @convert_js_args_to_python_args
-    def __init__(self, id, created_at, updated_at, user_id, status, source, quantity, quantity_available, quantity_reserved, wholesale_reserve, quantity_sold, color, default_title, images, tags, labels, include_tax_in_landed, floor_is_net, *args, **kwargs):  # noqa: E501
+    def __init__(self, id, created_at, updated_at, user_id, status, source, images, quantity, quantity_available, quantity_reserved, wholesale_reserve, quantity_sold, color, default_title, tags, labels, include_tax_in_landed, floor_is_net, *args, **kwargs):  # noqa: E501
         """ListInventoryItem - a model defined in OpenAPI
 
         Args:
@@ -383,6 +392,7 @@ class ListInventoryItem(ModelNormal):
             user_id (str):
             status (str):
             source (str):
+            images ([str]):
             quantity (float):
             quantity_available (float):
             quantity_reserved (float):
@@ -390,7 +400,6 @@ class ListInventoryItem(ModelNormal):
             quantity_sold (float):
             color ([str]):
             default_title (str):
-            images ([str]):
             tags ([str]):
             labels ([str]):
             include_tax_in_landed (bool):
@@ -429,6 +438,7 @@ class ListInventoryItem(ModelNormal):
                                 _visited_composed_classes = (Animal,)
             brand (str, none_type): [optional]  # noqa: E501
             notes (str, none_type): [optional]  # noqa: E501
+            storefront_id (str, none_type): [optional]  # noqa: E501
             sku (str, none_type): [optional]  # noqa: E501
             original_price (str, none_type): [optional]  # noqa: E501
             condition (str, none_type): [optional]  # noqa: E501
@@ -462,7 +472,9 @@ class ListInventoryItem(ModelNormal):
             dimension_lin (str, none_type): [optional]  # noqa: E501
             dimension_win (str, none_type): [optional]  # noqa: E501
             dimension_hin (str, none_type): [optional]  # noqa: E501
+            parcel_source (str, none_type): [optional]  # noqa: E501
             allowance_app_id (str, none_type): [optional]  # noqa: E501
+            assignee_member_id (str, none_type): [optional]  # noqa: E501
             category (MainSub): [optional]  # noqa: E501
         """
 
@@ -495,6 +507,7 @@ class ListInventoryItem(ModelNormal):
         self.user_id = user_id
         self.status = status
         self.source = source
+        self.images = images
         self.quantity = quantity
         self.quantity_available = quantity_available
         self.quantity_reserved = quantity_reserved
@@ -502,7 +515,6 @@ class ListInventoryItem(ModelNormal):
         self.quantity_sold = quantity_sold
         self.color = color
         self.default_title = default_title
-        self.images = images
         self.tags = tags
         self.labels = labels
         self.include_tax_in_landed = include_tax_in_landed

@@ -8,6 +8,7 @@ Method | HTTP request | Description
 [**create_automatic_discount_preview**](DiscountsApi.md#create_automatic_discount_preview) | **POST** /v1/automatic-discounts/preview | Preview a hypothetical cart of your listings against your automatic discounts (or an unsaved draft): what each line gets.
 [**create_discount_code**](DiscountsApi.md#create_discount_code) | **POST** /v1/discount-codes | Create a discount code: percent, fixed, free shipping, buy X get Y, spend tiers or a set price, with requirements, item scope, limits (total, per buyer, per day, budget, regions), schedule and stacking.
 [**create_discount_code_generate**](DiscountsApi.md#create_discount_code_generate) | **POST** /v1/discount-codes/{id}/generate | Generate up to 5,000 unique single-use codes with this code’s rules (their uses count toward its limits).
+[**create_discount_code_pause_all**](DiscountsApi.md#create_discount_code_pause_all) | **POST** /v1/discount-codes/pause-all | Pause every active discount code of the store at once (paused: true), or resume every paused one (paused: false). Archived codes are left alone; returns how many changed.
 [**create_discount_code_status**](DiscountsApi.md#create_discount_code_status) | **POST** /v1/discount-codes/{id}/status | Pause, resume (active) or archive a discount code.
 [**create_discount_holder**](DiscountsApi.md#create_discount_holder) | **POST** /v1/discounts/holders | Create a Collection holders deal in the store (X-Storefront-Id; default store when omitted).
 [**delete_automatic_discount**](DiscountsApi.md#delete_automatic_discount) | **DELETE** /v1/automatic-discounts/{id} | Delete an automatic discount.
@@ -25,7 +26,7 @@ Method | HTTP request | Description
 
 
 # **create_automatic_discount**
-> CreateAutomaticDiscountResponse create_automatic_discount()
+> CreateAutomaticDiscountResponse create_automatic_discount(create_automatic_discount_request)
 
 Create an automatic discount.
 
@@ -37,6 +38,7 @@ Create an automatic discount.
 import time
 import crossly
 from crossly.api import discounts_api
+from crossly.model.automatic.create_automatic_discount_request import CreateAutomaticDiscountRequest
 from crossly.model.automatic.create_automatic_discount_response import CreateAutomaticDiscountResponse
 from crossly.model.common.error import Error
 from pprint import pprint
@@ -60,11 +62,81 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = discounts_api.DiscountsApi(api_client)
+    create_automatic_discount_request = CreateAutomaticDiscountRequest(
+        name="name_example",
+        kind="quantity",
+        tiers=[
+            MinQtyPercentBps(
+                min_qty=3.14,
+                percent_bps=3.14,
+            ),
+        ],
+        applies_to=CreateAutomaticDiscountRequestAppliesTo(
+            mode="all",
+            listing_ids=[
+                "listing_ids_example",
+            ],
+            categories=[
+                "categories_example",
+            ],
+            tags=[
+                "tags_example",
+            ],
+            brands=[
+                "brands_example",
+            ],
+            conditions=[
+                "conditions_example",
+            ],
+            collection_ids=[
+                "collection_ids_example",
+            ],
+            catalog_ids=[
+                "catalog_ids_example",
+            ],
+            price_min_cents=3.14,
+            price_max_cents=3.14,
+        ),
+        exclusions=CreateAutomaticDiscountRequestExclusions(
+            sale_items=True,
+            listing_ids=[
+                "listing_ids_example",
+            ],
+            tags=[
+                "tags_example",
+            ],
+        ),
+        channels=[
+            CreateAutomaticDiscountRequestChannelsItem("storefront"),
+        ],
+        schedule=CreateAutomaticDiscountRequestSchedule(
+            starts_at="starts_at_example",
+            ends_at="ends_at_example",
+            windows=[
+                CreateAutomaticDiscountRequestScheduleWindows(
+                    start_minute=3.14,
+                    end_minute=3.14,
+                    days=[
+                        3.14,
+                    ],
+                ),
+            ],
+            time_zone="store",
+            store_time_zone="store_time_zone_example",
+        ),
+        stacking=CreateAutomaticDiscountRequestStacking(
+            with_automatic=True,
+            with_loyalty=True,
+            with_other_codes=True,
+            priority=3.14,
+        ),
+        active=True,
+    ) # CreateAutomaticDiscountRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Create an automatic discount.
-        api_response = api_instance.create_automatic_discount()
+        api_response = api_instance.create_automatic_discount(create_automatic_discount_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling DiscountsApi->create_automatic_discount: %s\n" % e)
@@ -72,7 +144,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_automatic_discount_request** | **CreateAutomaticDiscountRequest**|  |
 
 ### Return type
 
@@ -84,7 +159,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -103,7 +178,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_automatic_discount_preview**
-> CreateAutomaticDiscountPreviewResponse create_automatic_discount_preview()
+> CreateAutomaticDiscountPreviewResponse create_automatic_discount_preview(create_automatic_discount_preview_request)
 
 Preview a hypothetical cart of your listings against your automatic discounts (or an unsaved draft): what each line gets.
 
@@ -115,6 +190,7 @@ Preview a hypothetical cart of your listings against your automatic discounts (o
 import time
 import crossly
 from crossly.api import discounts_api
+from crossly.model.automatic.create_automatic_discount_preview_request import CreateAutomaticDiscountPreviewRequest
 from crossly.model.common.error import Error
 from crossly.model.automatic.create_automatic_discount_preview_response import CreateAutomaticDiscountPreviewResponse
 from pprint import pprint
@@ -138,11 +214,86 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = discounts_api.DiscountsApi(api_client)
+    create_automatic_discount_preview_request = CreateAutomaticDiscountPreviewRequest(
+        cart=[
+            CreateAutomaticDiscountPreviewRequestCart(
+                platform_listing_id="platform_listing_id_example",
+                quantity=3.14,
+                unit_price_cents=3.14,
+            ),
+        ],
+        draft=CreateAutomaticDiscountPreviewRequestDraft(
+            name="name_example",
+            kind="quantity",
+            tiers=[
+                MinQtyPercentBps(
+                    min_qty=3.14,
+                    percent_bps=3.14,
+                ),
+            ],
+            applies_to=CreateAutomaticDiscountRequestAppliesTo(
+                mode="all",
+                listing_ids=[
+                    "listing_ids_example",
+                ],
+                categories=[
+                    "categories_example",
+                ],
+                tags=[
+                    "tags_example",
+                ],
+                brands=[
+                    "brands_example",
+                ],
+                conditions=[
+                    "conditions_example",
+                ],
+                collection_ids=[
+                    "collection_ids_example",
+                ],
+                catalog_ids=[
+                    "catalog_ids_example",
+                ],
+                price_min_cents=3.14,
+                price_max_cents=3.14,
+            ),
+            exclusions=CreateAutomaticDiscountRequestExclusions(
+                sale_items=True,
+                listing_ids=[
+                    "listing_ids_example",
+                ],
+                tags=[
+                    "tags_example",
+                ],
+            ),
+            channels=[
+                CreateAutomaticDiscountPreviewRequestDraftChannelsItem("storefront"),
+            ],
+            schedule=CreateDiscountCodeRequestRulesSchedule(
+                starts_at="starts_at_example",
+                ends_at="ends_at_example",
+                windows=[
+                    {
+                        "key": None,
+                    },
+                ],
+                time_zone="store",
+                store_time_zone="store_time_zone_example",
+            ),
+            stacking=CreateAutomaticDiscountRequestStacking(
+                with_automatic=True,
+                with_loyalty=True,
+                with_other_codes=True,
+                priority=3.14,
+            ),
+            active=True,
+        ),
+    ) # CreateAutomaticDiscountPreviewRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Preview a hypothetical cart of your listings against your automatic discounts (or an unsaved draft): what each line gets.
-        api_response = api_instance.create_automatic_discount_preview()
+        api_response = api_instance.create_automatic_discount_preview(create_automatic_discount_preview_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling DiscountsApi->create_automatic_discount_preview: %s\n" % e)
@@ -150,7 +301,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_automatic_discount_preview_request** | **CreateAutomaticDiscountPreviewRequest**|  |
 
 ### Return type
 
@@ -162,7 +316,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -181,7 +335,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_discount_code**
-> DiscountCodeResponse create_discount_code()
+> DiscountCodeResponse create_discount_code(create_discount_code_request)
 
 Create a discount code: percent, fixed, free shipping, buy X get Y, spend tiers or a set price, with requirements, item scope, limits (total, per buyer, per day, budget, regions), schedule and stacking.
 
@@ -195,6 +349,7 @@ import crossly
 from crossly.api import discounts_api
 from crossly.model.common.discount_code_response import DiscountCodeResponse
 from crossly.model.common.error import Error
+from crossly.model.discount.create_discount_code_request import CreateDiscountCodeRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -216,11 +371,149 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = discounts_api.DiscountsApi(api_client)
+    create_discount_code_request = CreateDiscountCodeRequest(
+        code="code_example",
+        kind="fixed",
+        name="name_example",
+        rules=CreateDiscountCodeRequestRules(
+            value=CreateDiscountCodeRequestRulesValue(
+                percent_bps=3.14,
+                amount_cents=3.14,
+                max_discount_cents=3.14,
+                rounding="none",
+            ),
+            bxgy=CreateDiscountCodeRequestRulesBxgy(
+                buy_qty=3.14,
+                get_qty=3.14,
+                target="same",
+                get_listing_ids=[
+                    "get_listing_ids_example",
+                ],
+                reward="free",
+                reward_bps=3.14,
+                max_applications=3.14,
+            ),
+            spend_tiers=[
+                CreateDiscountCodeRequestRulesSpendTiers(
+                    min_subtotal_cents=3.14,
+                    off_cents=3.14,
+                ),
+            ],
+            fixed_price_set=CreateDiscountCodeRequestRulesFixedPriceSet(
+                qty=3.14,
+                price_cents=3.14,
+            ),
+            requirements=CreateDiscountCodeRequestRulesRequirements(
+                min_subtotal_cents=3.14,
+                min_item_count=3.14,
+                first_order_only=True,
+                returning_only=True,
+                must_follow_store=True,
+                loyalty_tier_min_id="loyalty_tier_min_id_example",
+                verified_trade_buyer=True,
+                channel="retail",
+            ),
+            applies_to=CreateAutomaticDiscountRequestAppliesTo(
+                mode="all",
+                listing_ids=[
+                    "listing_ids_example",
+                ],
+                categories=[
+                    "categories_example",
+                ],
+                tags=[
+                    "tags_example",
+                ],
+                brands=[
+                    "brands_example",
+                ],
+                conditions=[
+                    "conditions_example",
+                ],
+                collection_ids=[
+                    "collection_ids_example",
+                ],
+                catalog_ids=[
+                    "catalog_ids_example",
+                ],
+                price_min_cents=3.14,
+                price_max_cents=3.14,
+            ),
+            exclusions=CreateAutomaticDiscountRequestExclusions(
+                sale_items=True,
+                listing_ids=[
+                    "listing_ids_example",
+                ],
+                tags=[
+                    "tags_example",
+                ],
+            ),
+            limits=CreateDiscountCodeRequestRulesLimits(
+                total_uses=3.14,
+                uses_per_buyer=3.14,
+                uses_per_day=3.14,
+                budget_cents=3.14,
+                one_per_order=True,
+                regions=CreateDiscountCodeRequestRulesLimitsRegions(
+                    allow_countries=[
+                        "allow_countries_example",
+                    ],
+                    block_countries=[
+                        "block_countries_example",
+                    ],
+                    allow_states=[
+                        "allow_states_example",
+                    ],
+                    block_states=[
+                        "block_states_example",
+                    ],
+                    allow_postal_prefixes=[
+                        "allow_postal_prefixes_example",
+                    ],
+                    block_postal_prefixes=[
+                        "block_postal_prefixes_example",
+                    ],
+                    caps=[
+                        {
+                            "key": None,
+                        },
+                    ],
+                ),
+            ),
+            schedule=CreateDiscountCodeRequestRulesSchedule(
+                starts_at="starts_at_example",
+                ends_at="ends_at_example",
+                windows=[
+                    {
+                        "key": None,
+                    },
+                ],
+                time_zone="store",
+                store_time_zone="store_time_zone_example",
+            ),
+            stacking=CreateAutomaticDiscountRequestStacking(
+                with_automatic=True,
+                with_loyalty=True,
+                with_other_codes=True,
+                priority=3.14,
+            ),
+            delivery="code",
+            channels=[
+                CreateDiscountCodeRequestRulesChannelsItem("storefront"),
+            ],
+            display=CreateDiscountCodeRequestRulesDisplay(
+                badge=True,
+                banner=True,
+                banner_text="banner_text_example",
+                hidden=True,
+            ),
+        ),
+    ) # CreateDiscountCodeRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Create a discount code: percent, fixed, free shipping, buy X get Y, spend tiers or a set price, with requirements, item scope, limits (total, per buyer, per day, budget, regions), schedule and stacking.
-        api_response = api_instance.create_discount_code()
+        api_response = api_instance.create_discount_code(create_discount_code_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling DiscountsApi->create_discount_code: %s\n" % e)
@@ -228,7 +521,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_discount_code_request** | **CreateDiscountCodeRequest**|  |
 
 ### Return type
 
@@ -240,7 +536,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -259,7 +555,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_discount_code_generate**
-> CreateDiscountCodeGenerateResponse create_discount_code_generate(id)
+> CreateDiscountCodeGenerateResponse create_discount_code_generate(id, create_discount_code_generate_request)
 
 Generate up to 5,000 unique single-use codes with this code’s rules (their uses count toward its limits).
 
@@ -272,6 +568,7 @@ import time
 import crossly
 from crossly.api import discounts_api
 from crossly.model.common.error import Error
+from crossly.model.discount.create_discount_code_generate_request import CreateDiscountCodeGenerateRequest
 from crossly.model.discount.create_discount_code_generate_response import CreateDiscountCodeGenerateResponse
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -295,11 +592,16 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = discounts_api.DiscountsApi(api_client)
     id = "id_example" # str | 
+    create_discount_code_generate_request = CreateDiscountCodeGenerateRequest(
+        count=3.14,
+        prefix="prefix_example",
+        length=3.14,
+    ) # CreateDiscountCodeGenerateRequest | 
 
     # example passing only required values which don't have defaults set
     try:
         # Generate up to 5,000 unique single-use codes with this code’s rules (their uses count toward its limits).
-        api_response = api_instance.create_discount_code_generate(id)
+        api_response = api_instance.create_discount_code_generate(id, create_discount_code_generate_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling DiscountsApi->create_discount_code_generate: %s\n" % e)
@@ -311,6 +613,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **create_discount_code_generate_request** | **CreateDiscountCodeGenerateRequest**|  |
 
 ### Return type
 
@@ -322,7 +625,92 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**400** | Error |  -  |
+**401** | Error |  -  |
+**403** | Error |  -  |
+**404** | Error |  -  |
+**429** | Error |  -  |
+**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **create_discount_code_pause_all**
+> CreateDiscountCodePauseAllResponse create_discount_code_pause_all(create_discount_code_pause_all_request)
+
+Pause every active discount code of the store at once (paused: true), or resume every paused one (paused: false). Archived codes are left alone; returns how many changed.
+
+### Example
+
+* Bearer Authentication (PersonalAccessToken):
+
+```python
+import time
+import crossly
+from crossly.api import discounts_api
+from crossly.model.discount.create_discount_code_pause_all_response import CreateDiscountCodePauseAllResponse
+from crossly.model.common.error import Error
+from crossly.model.discount.create_discount_code_pause_all_request import CreateDiscountCodePauseAllRequest
+from pprint import pprint
+# Defining the host is optional and defaults to https://crossly.net/api
+# See configuration.py for a list of all supported configuration parameters.
+configuration = crossly.Configuration(
+    host = "https://crossly.net/api"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure Bearer authorization: PersonalAccessToken
+configuration = crossly.Configuration(
+    access_token = 'YOUR_BEARER_TOKEN'
+)
+
+# Enter a context with an instance of the API client
+with crossly.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = discounts_api.DiscountsApi(api_client)
+    create_discount_code_pause_all_request = CreateDiscountCodePauseAllRequest(
+        paused=True,
+    ) # CreateDiscountCodePauseAllRequest | 
+
+    # example passing only required values which don't have defaults set
+    try:
+        # Pause every active discount code of the store at once (paused: true), or resume every paused one (paused: false). Archived codes are left alone; returns how many changed.
+        api_response = api_instance.create_discount_code_pause_all(create_discount_code_pause_all_request)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling DiscountsApi->create_discount_code_pause_all: %s\n" % e)
+```
+
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_discount_code_pause_all_request** | **CreateDiscountCodePauseAllRequest**|  |
+
+### Return type
+
+**CreateDiscountCodePauseAllResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -341,7 +729,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_discount_code_status**
-> DiscountCodeResponse create_discount_code_status(id)
+> DiscountCodeResponse create_discount_code_status(id, create_discount_code_status_request)
 
 Pause, resume (active) or archive a discount code.
 
@@ -354,6 +742,7 @@ import time
 import crossly
 from crossly.api import discounts_api
 from crossly.model.common.discount_code_response import DiscountCodeResponse
+from crossly.model.discount.create_discount_code_status_request import CreateDiscountCodeStatusRequest
 from crossly.model.common.error import Error
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -377,11 +766,14 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = discounts_api.DiscountsApi(api_client)
     id = "id_example" # str | 
+    create_discount_code_status_request = CreateDiscountCodeStatusRequest(
+        status="active",
+    ) # CreateDiscountCodeStatusRequest | 
 
     # example passing only required values which don't have defaults set
     try:
         # Pause, resume (active) or archive a discount code.
-        api_response = api_instance.create_discount_code_status(id)
+        api_response = api_instance.create_discount_code_status(id, create_discount_code_status_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling DiscountsApi->create_discount_code_status: %s\n" % e)
@@ -393,6 +785,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **create_discount_code_status_request** | **CreateDiscountCodeStatusRequest**|  |
 
 ### Return type
 
@@ -404,7 +797,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -1025,11 +1418,22 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = discounts_api.DiscountsApi(api_client)
     id = "id_example" # str | 
+    limit = 3.14 # float |  (optional)
+    offset = 3.14 # float |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # A code’s usage history: orders, masked buyers, region, channel and the amount given, newest first.
         api_response = api_instance.list_discount_code_redemptions(id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling DiscountsApi->list_discount_code_redemptions: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # A code’s usage history: orders, masked buyers, region, channel and the amount given, newest first.
+        api_response = api_instance.list_discount_code_redemptions(id, limit=limit, offset=offset)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling DiscountsApi->list_discount_code_redemptions: %s\n" % e)
@@ -1041,6 +1445,8 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **limit** | **float**|  | [optional]
+ **offset** | **float**|  | [optional]
 
 ### Return type
 
@@ -1106,11 +1512,13 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = discounts_api.DiscountsApi(api_client)
+    archived = "true" # str |  (optional)
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
+    # and optional values
     try:
         # Your discount codes: kind, status (active, scheduled, paused, expired, exhausted, archived), every rule, and usage.
-        api_response = api_instance.list_discount_codes()
+        api_response = api_instance.list_discount_codes(archived=archived)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling DiscountsApi->list_discount_codes: %s\n" % e)
@@ -1118,7 +1526,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **archived** | **str**|  | [optional]
 
 ### Return type
 
@@ -1227,7 +1638,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **update_automatic_discount**
-> CreateAutomaticDiscountResponse update_automatic_discount(id)
+> CreateAutomaticDiscountResponse update_automatic_discount(id, create_automatic_discount_request)
 
 Replace an automatic discount.
 
@@ -1239,6 +1650,7 @@ Replace an automatic discount.
 import time
 import crossly
 from crossly.api import discounts_api
+from crossly.model.automatic.create_automatic_discount_request import CreateAutomaticDiscountRequest
 from crossly.model.automatic.create_automatic_discount_response import CreateAutomaticDiscountResponse
 from crossly.model.common.error import Error
 from pprint import pprint
@@ -1263,11 +1675,81 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = discounts_api.DiscountsApi(api_client)
     id = "id_example" # str | 
+    create_automatic_discount_request = CreateAutomaticDiscountRequest(
+        name="name_example",
+        kind="quantity",
+        tiers=[
+            MinQtyPercentBps(
+                min_qty=3.14,
+                percent_bps=3.14,
+            ),
+        ],
+        applies_to=CreateAutomaticDiscountRequestAppliesTo(
+            mode="all",
+            listing_ids=[
+                "listing_ids_example",
+            ],
+            categories=[
+                "categories_example",
+            ],
+            tags=[
+                "tags_example",
+            ],
+            brands=[
+                "brands_example",
+            ],
+            conditions=[
+                "conditions_example",
+            ],
+            collection_ids=[
+                "collection_ids_example",
+            ],
+            catalog_ids=[
+                "catalog_ids_example",
+            ],
+            price_min_cents=3.14,
+            price_max_cents=3.14,
+        ),
+        exclusions=CreateAutomaticDiscountRequestExclusions(
+            sale_items=True,
+            listing_ids=[
+                "listing_ids_example",
+            ],
+            tags=[
+                "tags_example",
+            ],
+        ),
+        channels=[
+            CreateAutomaticDiscountRequestChannelsItem("storefront"),
+        ],
+        schedule=CreateAutomaticDiscountRequestSchedule(
+            starts_at="starts_at_example",
+            ends_at="ends_at_example",
+            windows=[
+                CreateAutomaticDiscountRequestScheduleWindows(
+                    start_minute=3.14,
+                    end_minute=3.14,
+                    days=[
+                        3.14,
+                    ],
+                ),
+            ],
+            time_zone="store",
+            store_time_zone="store_time_zone_example",
+        ),
+        stacking=CreateAutomaticDiscountRequestStacking(
+            with_automatic=True,
+            with_loyalty=True,
+            with_other_codes=True,
+            priority=3.14,
+        ),
+        active=True,
+    ) # CreateAutomaticDiscountRequest | 
 
     # example passing only required values which don't have defaults set
     try:
         # Replace an automatic discount.
-        api_response = api_instance.update_automatic_discount(id)
+        api_response = api_instance.update_automatic_discount(id, create_automatic_discount_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling DiscountsApi->update_automatic_discount: %s\n" % e)
@@ -1279,6 +1761,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **create_automatic_discount_request** | **CreateAutomaticDiscountRequest**|  |
 
 ### Return type
 
@@ -1290,7 +1773,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -1309,7 +1792,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **update_discount_code**
-> DiscountCodeResponse update_discount_code(id)
+> DiscountCodeResponse update_discount_code(id, update_discount_code_request)
 
 Update a discount code. The code itself can be renamed only until it is first used.
 
@@ -1322,6 +1805,7 @@ import time
 import crossly
 from crossly.api import discounts_api
 from crossly.model.common.discount_code_response import DiscountCodeResponse
+from crossly.model.discount.update_discount_code_request import UpdateDiscountCodeRequest
 from crossly.model.common.error import Error
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -1345,11 +1829,149 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = discounts_api.DiscountsApi(api_client)
     id = "id_example" # str | 
+    update_discount_code_request = UpdateDiscountCodeRequest(
+        code="code_example",
+        name="name_example",
+        kind="fixed",
+        rules=CreateDiscountCodeRequestRules(
+            value=CreateDiscountCodeRequestRulesValue(
+                percent_bps=3.14,
+                amount_cents=3.14,
+                max_discount_cents=3.14,
+                rounding="none",
+            ),
+            bxgy=CreateDiscountCodeRequestRulesBxgy(
+                buy_qty=3.14,
+                get_qty=3.14,
+                target="same",
+                get_listing_ids=[
+                    "get_listing_ids_example",
+                ],
+                reward="free",
+                reward_bps=3.14,
+                max_applications=3.14,
+            ),
+            spend_tiers=[
+                CreateDiscountCodeRequestRulesSpendTiers(
+                    min_subtotal_cents=3.14,
+                    off_cents=3.14,
+                ),
+            ],
+            fixed_price_set=CreateDiscountCodeRequestRulesFixedPriceSet(
+                qty=3.14,
+                price_cents=3.14,
+            ),
+            requirements=CreateDiscountCodeRequestRulesRequirements(
+                min_subtotal_cents=3.14,
+                min_item_count=3.14,
+                first_order_only=True,
+                returning_only=True,
+                must_follow_store=True,
+                loyalty_tier_min_id="loyalty_tier_min_id_example",
+                verified_trade_buyer=True,
+                channel="retail",
+            ),
+            applies_to=CreateAutomaticDiscountRequestAppliesTo(
+                mode="all",
+                listing_ids=[
+                    "listing_ids_example",
+                ],
+                categories=[
+                    "categories_example",
+                ],
+                tags=[
+                    "tags_example",
+                ],
+                brands=[
+                    "brands_example",
+                ],
+                conditions=[
+                    "conditions_example",
+                ],
+                collection_ids=[
+                    "collection_ids_example",
+                ],
+                catalog_ids=[
+                    "catalog_ids_example",
+                ],
+                price_min_cents=3.14,
+                price_max_cents=3.14,
+            ),
+            exclusions=CreateAutomaticDiscountRequestExclusions(
+                sale_items=True,
+                listing_ids=[
+                    "listing_ids_example",
+                ],
+                tags=[
+                    "tags_example",
+                ],
+            ),
+            limits=CreateDiscountCodeRequestRulesLimits(
+                total_uses=3.14,
+                uses_per_buyer=3.14,
+                uses_per_day=3.14,
+                budget_cents=3.14,
+                one_per_order=True,
+                regions=CreateDiscountCodeRequestRulesLimitsRegions(
+                    allow_countries=[
+                        "allow_countries_example",
+                    ],
+                    block_countries=[
+                        "block_countries_example",
+                    ],
+                    allow_states=[
+                        "allow_states_example",
+                    ],
+                    block_states=[
+                        "block_states_example",
+                    ],
+                    allow_postal_prefixes=[
+                        "allow_postal_prefixes_example",
+                    ],
+                    block_postal_prefixes=[
+                        "block_postal_prefixes_example",
+                    ],
+                    caps=[
+                        {
+                            "key": None,
+                        },
+                    ],
+                ),
+            ),
+            schedule=CreateDiscountCodeRequestRulesSchedule(
+                starts_at="starts_at_example",
+                ends_at="ends_at_example",
+                windows=[
+                    {
+                        "key": None,
+                    },
+                ],
+                time_zone="store",
+                store_time_zone="store_time_zone_example",
+            ),
+            stacking=CreateAutomaticDiscountRequestStacking(
+                with_automatic=True,
+                with_loyalty=True,
+                with_other_codes=True,
+                priority=3.14,
+            ),
+            delivery="code",
+            channels=[
+                CreateDiscountCodeRequestRulesChannelsItem("storefront"),
+            ],
+            display=CreateDiscountCodeRequestRulesDisplay(
+                badge=True,
+                banner=True,
+                banner_text="banner_text_example",
+                hidden=True,
+            ),
+        ),
+    ) # UpdateDiscountCodeRequest | 
 
     # example passing only required values which don't have defaults set
     try:
         # Update a discount code. The code itself can be renamed only until it is first used.
-        api_response = api_instance.update_discount_code(id)
+        api_response = api_instance.update_discount_code(id, update_discount_code_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling DiscountsApi->update_discount_code: %s\n" % e)
@@ -1361,6 +1983,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **update_discount_code_request** | **UpdateDiscountCodeRequest**|  |
 
 ### Return type
 
@@ -1372,7 +1995,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 

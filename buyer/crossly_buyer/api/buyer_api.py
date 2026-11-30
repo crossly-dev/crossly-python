@@ -40,20 +40,27 @@ from crossly_buyer.model.auction.create_buyer_auction_bid_response import Create
 from crossly_buyer.model.auction.create_buyer_auction_pay_response import CreateBuyerAuctionPayResponse
 from crossly_buyer.model.auction.create_buyer_auction_retract_request import CreateBuyerAuctionRetractRequest
 from crossly_buyer.model.auction.create_buyer_auction_retract_response import CreateBuyerAuctionRetractResponse
-from crossly_buyer.model.common.create_buyer_board_response import CreateBuyerBoardResponse
+from crossly_buyer.model.board.create_buyer_board_item_request import CreateBuyerBoardItemRequest
+from crossly_buyer.model.board.create_buyer_board_request import CreateBuyerBoardRequest
+from crossly_buyer.model.board.create_buyer_board_response import CreateBuyerBoardResponse
 from crossly_buyer.model.breaks.create_buyer_break_spot_hold_response import CreateBuyerBreakSpotHoldResponse
 from crossly_buyer.model.cart.create_buyer_cart_item_request import CreateBuyerCartItemRequest
 from crossly_buyer.model.cart.create_buyer_cart_item_response import CreateBuyerCartItemResponse
+from crossly_buyer.model.cart.create_buyer_cart_optimizer_request import CreateBuyerCartOptimizerRequest
 from crossly_buyer.model.cart.create_buyer_cart_optimizer_response import CreateBuyerCartOptimizerResponse
+from crossly_buyer.model.cart.create_buyer_cart_quote_request import CreateBuyerCartQuoteRequest
 from crossly_buyer.model.cart.create_buyer_cart_quote_response import CreateBuyerCartQuoteResponse
 from crossly_buyer.model.cases.create_buyer_case_counter_request import CreateBuyerCaseCounterRequest
 from crossly_buyer.model.cases.create_buyer_case_message_request import CreateBuyerCaseMessageRequest
 from crossly_buyer.model.cases.create_buyer_case_respond_request import CreateBuyerCaseRespondRequest
 from crossly_buyer.model.catalog.create_buyer_catalog_listing_rental_quote_response import CreateBuyerCatalogListingRentalQuoteResponse
+from crossly_buyer.model.catalog.create_buyer_catalog_listing_rental_request import CreateBuyerCatalogListingRentalRequest
 from crossly_buyer.model.catalog.create_buyer_catalog_listing_rental_response import CreateBuyerCatalogListingRentalResponse
+from crossly_buyer.model.catalog.create_buyer_catalog_listing_video_request_request import CreateBuyerCatalogListingVideoRequestRequest
 from crossly_buyer.model.catalog.create_buyer_catalog_listing_video_request_response import CreateBuyerCatalogListingVideoRequestResponse
 from crossly_buyer.model.common.create_buyer_company_approval_response import CreateBuyerCompanyApprovalResponse
 from crossly_buyer.model.common.create_buyer_conversation_join_response import CreateBuyerConversationJoinResponse
+from crossly_buyer.model.event.create_buyer_event_rsvp_request import CreateBuyerEventRsvpRequest
 from crossly_buyer.model.event.create_buyer_event_rsvp_response import CreateBuyerEventRsvpResponse
 from crossly_buyer.model.feedback.create_buyer_feedback_request import CreateBuyerFeedbackRequest
 from crossly_buyer.model.feedback.create_buyer_feedback_response import CreateBuyerFeedbackResponse
@@ -64,8 +71,11 @@ from crossly_buyer.model.gift.create_buyer_gift_card_redeem_response import Crea
 from crossly_buyer.model.gift.create_buyer_gift_card_request import CreateBuyerGiftCardRequest
 from crossly_buyer.model.gift.create_buyer_gift_card_response import CreateBuyerGiftCardResponse
 from crossly_buyer.model.common.create_buyer_group_buy_join_response import CreateBuyerGroupBuyJoinResponse
+from crossly_buyer.model.common.create_buyer_layaway_pay_request import CreateBuyerLayawayPayRequest
 from crossly_buyer.model.listing.create_buyer_listing_split_response import CreateBuyerListingSplitResponse
+from crossly_buyer.model.listing.create_buyer_listing_try_on_request import CreateBuyerListingTryOnRequest
 from crossly_buyer.model.listing.create_buyer_listing_try_on_response import CreateBuyerListingTryOnResponse
+from crossly_buyer.model.loyalty.create_buyer_loyalty_reward_redeem_response import CreateBuyerLoyaltyRewardRedeemResponse
 from crossly_buyer.model.common.create_buyer_market_bid_response import CreateBuyerMarketBidResponse
 from crossly_buyer.model.offer.create_buyer_offer_request import CreateBuyerOfferRequest
 from crossly_buyer.model.offer.create_buyer_offer_respond_request import CreateBuyerOfferRespondRequest
@@ -76,22 +86,34 @@ from crossly_buyer.model.order.create_buyer_order_inr_request import CreateBuyer
 from crossly_buyer.model.order.create_buyer_order_inr_response import CreateBuyerOrderInrResponse
 from crossly_buyer.model.order.create_buyer_order_received_response import CreateBuyerOrderReceivedResponse
 from crossly_buyer.model.order.create_buyer_order_tip_response import CreateBuyerOrderTipResponse
+from crossly_buyer.model.pack.create_buyer_pack_fairness_rotate_request import CreateBuyerPackFairnessRotateRequest
+from crossly_buyer.model.pack.create_buyer_pack_open_request import CreateBuyerPackOpenRequest
 from crossly_buyer.model.pack.create_buyer_pack_open_response import CreateBuyerPackOpenResponse
 from crossly_buyer.model.pack.create_buyer_pack_opening_sell_back_response import CreateBuyerPackOpeningSellBackResponse
+from crossly_buyer.model.passport.create_buyer_passport_claim_request import CreateBuyerPassportClaimRequest
 from crossly_buyer.model.common.create_buyer_protection_plan_cancel_response import CreateBuyerProtectionPlanCancelResponse
+from crossly_buyer.model.purchase.create_buyer_purchase_fit_request import CreateBuyerPurchaseFitRequest
+from crossly_buyer.model.registry.create_buyer_registry_gift_thanked_request import CreateBuyerRegistryGiftThankedRequest
 from crossly_buyer.model.registry.create_buyer_registry_gift_thanked_response import CreateBuyerRegistryGiftThankedResponse
+from crossly_buyer.model.registry.create_buyer_registry_request import CreateBuyerRegistryRequest
 from crossly_buyer.model.registry.create_buyer_registry_response import CreateBuyerRegistryResponse
+from crossly_buyer.model.rental.create_buyer_rental_arrival_photo_request import CreateBuyerRentalArrivalPhotoRequest
 from crossly_buyer.model.rental.create_buyer_rental_buyout_response import CreateBuyerRentalBuyoutResponse
+from crossly_buyer.model.rental.create_buyer_rental_claim_response_request import CreateBuyerRentalClaimResponseRequest
 from crossly_buyer.model.rental.create_buyer_rental_extension_pay_response import CreateBuyerRentalExtensionPayResponse
+from crossly_buyer.model.rental.create_buyer_rental_extension_request import CreateBuyerRentalExtensionRequest
 from crossly_buyer.model.rental.create_buyer_rental_extension_response import CreateBuyerRentalExtensionResponse
 from crossly_buyer.model.rental.create_buyer_rental_identity_start_response import CreateBuyerRentalIdentityStartResponse
+from crossly_buyer.model.rental.create_buyer_rental_return_shipped_request import CreateBuyerRentalReturnShippedRequest
 from crossly_buyer.model.seller.create_buyer_seller_club_join_response import CreateBuyerSellerClubJoinResponse
 from crossly_buyer.model.seller.create_buyer_seller_report_request import CreateBuyerSellerReportRequest
 from crossly_buyer.model.common.create_buyer_store_report_response import CreateBuyerStoreReportResponse
 from crossly_buyer.model.together.create_buyer_together_response import CreateBuyerTogetherResponse
 from crossly_buyer.model.total.create_buyer_total_request_request import CreateBuyerTotalRequestRequest
 from crossly_buyer.model.total.create_buyer_total_request_response import CreateBuyerTotalRequestResponse
+from crossly_buyer.model.vault.create_buyer_vault_list_request import CreateBuyerVaultListRequest
 from crossly_buyer.model.vault.create_buyer_vault_list_response import CreateBuyerVaultListResponse
+from crossly_buyer.model.vault.create_buyer_vault_withdraw_request import CreateBuyerVaultWithdrawRequest
 from crossly_buyer.model.vault.create_buyer_vault_withdraw_response import CreateBuyerVaultWithdrawResponse
 from crossly_buyer.model.wholesale.create_buyer_wholesale_catalog_apply_response import CreateBuyerWholesaleCatalogApplyResponse
 from crossly_buyer.model.wholesale.create_buyer_wholesale_freight_request_response import CreateBuyerWholesaleFreightRequestResponse
@@ -116,7 +138,7 @@ from crossly_buyer.model.cases.get_buyer_case_response import GetBuyerCaseRespon
 from crossly_buyer.model.catalog.get_buyer_catalog_listing_my_size_response import GetBuyerCatalogListingMySizeResponse
 from crossly_buyer.model.catalog.get_buyer_catalog_listing_price_response import GetBuyerCatalogListingPriceResponse
 from crossly_buyer.model.catalog.get_buyer_catalog_listing_rental_response import GetBuyerCatalogListingRentalResponse
-from crossly_buyer.model.common.get_buyer_checkout_usdc_response import GetBuyerCheckoutUsdcResponse
+from crossly_buyer.model.checkout.get_buyer_checkout_usdc_response import GetBuyerCheckoutUsdcResponse
 from crossly_buyer.model.collection.get_buyer_collection_offer_response import GetBuyerCollectionOfferResponse
 from crossly_buyer.model.collection.get_buyer_collection_set_response import GetBuyerCollectionSetResponse
 from crossly_buyer.model.creation.get_buyer_creation_response import GetBuyerCreationResponse
@@ -124,6 +146,8 @@ from crossly_buyer.model.common.get_buyer_creator_response import GetBuyerCreato
 from crossly_buyer.model.event.get_buyer_event_response import GetBuyerEventResponse
 from crossly_buyer.model.common.get_buyer_fit_vocabulary_response import GetBuyerFitVocabularyResponse
 from crossly_buyer.model.gift.get_buyer_gift_finder_option_response import GetBuyerGiftFinderOptionResponse
+from crossly_buyer.model.common.get_buyer_group_buy_share_link_response import GetBuyerGroupBuyShareLinkResponse
+from crossly_buyer.model.home.get_buyer_home_pet_response import GetBuyerHomePetResponse
 from crossly_buyer.model.home.get_buyer_home_placeable_response import GetBuyerHomePlaceableResponse
 from crossly_buyer.model.common.get_buyer_impact_response import GetBuyerImpactResponse
 from crossly_buyer.model.listing.get_buyer_listing_audio_summary_response import GetBuyerListingAudioSummaryResponse
@@ -137,6 +161,7 @@ from crossly_buyer.model.listing.get_buyer_listing_resale_value_response import 
 from crossly_buyer.model.listing.get_buyer_listing_subscribe_offer_response import GetBuyerListingSubscribeOfferResponse
 from crossly_buyer.model.listing.get_buyer_listing_try_on_response import GetBuyerListingTryOnResponse
 from crossly_buyer.model.live.get_buyer_live_stream_auction_response import GetBuyerLiveStreamAuctionResponse
+from crossly_buyer.model.loyalty.get_buyer_loyalty_reward_response import GetBuyerLoyaltyRewardResponse
 from crossly_buyer.model.common.get_buyer_market_purchase_option_response import GetBuyerMarketPurchaseOptionResponse
 from crossly_buyer.model.order.get_buyer_order_eligibility_response import GetBuyerOrderEligibilityResponse
 from crossly_buyer.model.order.get_buyer_order_export_response import GetBuyerOrderExportResponse
@@ -185,7 +210,7 @@ from crossly_buyer.model.wholesale.get_buyer_wholesale_reorder_response import G
 from crossly_buyer.model.activity.list_buyer_activity_response import ListBuyerActivityResponse
 from crossly_buyer.model.auction.list_buyer_auction_bids_response import ListBuyerAuctionBidsResponse
 from crossly_buyer.model.auction.list_buyer_auctions_response import ListBuyerAuctionsResponse
-from crossly_buyer.model.common.list_buyer_boards_response import ListBuyerBoardsResponse
+from crossly_buyer.model.board.list_buyer_boards_response import ListBuyerBoardsResponse
 from crossly_buyer.model.cart.list_buyer_cart_response import ListBuyerCartResponse
 from crossly_buyer.model.cases.list_buyer_cases_response import ListBuyerCasesResponse
 from crossly_buyer.model.common.list_buyer_cashback_response import ListBuyerCashbackResponse
@@ -209,7 +234,8 @@ from crossly_buyer.model.listing.list_buyer_listing_quick_questions_response imp
 from crossly_buyer.model.listing.list_buyer_listing_seller_reviews_response import ListBuyerListingSellerReviewsResponse
 from crossly_buyer.model.live.list_buyer_live_shipments_response import ListBuyerLiveShipmentsResponse
 from crossly_buyer.model.live.list_buyer_live_stream_lineup_response import ListBuyerLiveStreamLineupResponse
-from crossly_buyer.model.common.list_buyer_loyalty_response import ListBuyerLoyaltyResponse
+from crossly_buyer.model.loyalty.list_buyer_loyalty_points_response import ListBuyerLoyaltyPointsResponse
+from crossly_buyer.model.loyalty.list_buyer_loyalty_response import ListBuyerLoyaltyResponse
 from crossly_buyer.model.offer.list_buyer_offers_response import ListBuyerOffersResponse
 from crossly_buyer.model.order.list_buyer_orders_response import ListBuyerOrdersResponse
 from crossly_buyer.model.pack.list_buyer_pack_openings_response import ListBuyerPackOpeningsResponse
@@ -252,11 +278,20 @@ from crossly_buyer.model.wholesale.list_buyer_wholesale_prebooks_response import
 from crossly_buyer.model.wishlist.list_buyer_wishlist_items_response import ListBuyerWishlistItemsResponse
 from crossly_buyer.model.wishlist.list_buyer_wishlist_members_response import ListBuyerWishlistMembersResponse
 from crossly_buyer.model.wishlist.list_buyer_wishlists_response import ListBuyerWishlistsResponse
+from crossly_buyer.model.board.update_buyer_board_layout_request import UpdateBuyerBoardLayoutRequest
+from crossly_buyer.model.board.update_buyer_board_request import UpdateBuyerBoardRequest
+from crossly_buyer.model.collection.update_buyer_collection_set_leaderboard_request import UpdateBuyerCollectionSetLeaderboardRequest
 from crossly_buyer.model.collection.update_buyer_collection_set_leaderboard_response import UpdateBuyerCollectionSetLeaderboardResponse
 from crossly_buyer.model.creation.update_buyer_creation_review_request import UpdateBuyerCreationReviewRequest
 from crossly_buyer.model.creation.update_buyer_creation_review_response import UpdateBuyerCreationReviewResponse
 from crossly_buyer.model.feedback.update_buyer_feedback_request import UpdateBuyerFeedbackRequest
+from crossly_buyer.model.home.update_buyer_home_builder_request import UpdateBuyerHomeBuilderRequest
+from crossly_buyer.model.home.update_buyer_home_layout_request import UpdateBuyerHomeLayoutRequest
+from crossly_buyer.model.home.update_buyer_home_pet_active_request import UpdateBuyerHomePetActiveRequest
+from crossly_buyer.model.home.update_buyer_home_pet_active_response import UpdateBuyerHomePetActiveResponse
+from crossly_buyer.model.home.update_buyer_home_request import UpdateBuyerHomeRequest
 from crossly_buyer.model.common.update_buyer_payment_method_default_response import UpdateBuyerPaymentMethodDefaultResponse
+from crossly_buyer.model.registry.update_buyer_registry_item_request import UpdateBuyerRegistryItemRequest
 from crossly_buyer.model.registry.update_buyer_registry_item_response import UpdateBuyerRegistryItemResponse
 from crossly_buyer.model.wholesale.update_buyer_wholesale_cart_po_response import UpdateBuyerWholesaleCartPoResponse
 from crossly_buyer.model.wishlist.update_buyer_wishlist_request import UpdateBuyerWishlistRequest
@@ -506,8 +541,11 @@ class BuyerApi(object):
             },
             params_map={
                 'all': [
+                    'create_buyer_board_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_buyer_board_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -521,10 +559,13 @@ class BuyerApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_buyer_board_request':
+                        (CreateBuyerBoardRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_buyer_board_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -533,7 +574,9 @@ class BuyerApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -551,9 +594,11 @@ class BuyerApi(object):
             params_map={
                 'all': [
                     'id',
+                    'create_buyer_board_item_request',
                 ],
                 'required': [
                     'id',
+                    'create_buyer_board_item_request',
                 ],
                 'nullable': [
                 ],
@@ -570,12 +615,15 @@ class BuyerApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'create_buyer_board_item_request':
+                        (CreateBuyerBoardItemRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'create_buyer_board_item_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -584,7 +632,9 @@ class BuyerApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -812,8 +862,11 @@ class BuyerApi(object):
             },
             params_map={
                 'all': [
+                    'create_buyer_cart_optimizer_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_buyer_cart_optimizer_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -827,10 +880,13 @@ class BuyerApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_buyer_cart_optimizer_request':
+                        (CreateBuyerCartOptimizerRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_buyer_cart_optimizer_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -839,7 +895,9 @@ class BuyerApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -856,6 +914,7 @@ class BuyerApi(object):
             },
             params_map={
                 'all': [
+                    'create_buyer_cart_quote_request',
                 ],
                 'required': [],
                 'nullable': [
@@ -871,10 +930,13 @@ class BuyerApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_buyer_cart_quote_request':
+                        (CreateBuyerCartQuoteRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_buyer_cart_quote_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -883,7 +945,9 @@ class BuyerApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -1228,9 +1292,11 @@ class BuyerApi(object):
             params_map={
                 'all': [
                     'slug',
+                    'create_buyer_catalog_listing_rental_request',
                 ],
                 'required': [
                     'slug',
+                    'create_buyer_catalog_listing_rental_request',
                 ],
                 'nullable': [
                 ],
@@ -1247,12 +1313,15 @@ class BuyerApi(object):
                 'openapi_types': {
                     'slug':
                         (str,),
+                    'create_buyer_catalog_listing_rental_request':
+                        (CreateBuyerCatalogListingRentalRequest,),
                 },
                 'attribute_map': {
                     'slug': 'slug',
                 },
                 'location_map': {
                     'slug': 'path',
+                    'create_buyer_catalog_listing_rental_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -1261,7 +1330,9 @@ class BuyerApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -1279,9 +1350,11 @@ class BuyerApi(object):
             params_map={
                 'all': [
                     'slug',
+                    'create_buyer_catalog_listing_rental_request',
                 ],
                 'required': [
                     'slug',
+                    'create_buyer_catalog_listing_rental_request',
                 ],
                 'nullable': [
                 ],
@@ -1298,12 +1371,15 @@ class BuyerApi(object):
                 'openapi_types': {
                     'slug':
                         (str,),
+                    'create_buyer_catalog_listing_rental_request':
+                        (CreateBuyerCatalogListingRentalRequest,),
                 },
                 'attribute_map': {
                     'slug': 'slug',
                 },
                 'location_map': {
                     'slug': 'path',
+                    'create_buyer_catalog_listing_rental_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -1312,7 +1388,9 @@ class BuyerApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -1330,6 +1408,7 @@ class BuyerApi(object):
             params_map={
                 'all': [
                     'slug',
+                    'create_buyer_catalog_listing_video_request_request',
                 ],
                 'required': [
                     'slug',
@@ -1349,12 +1428,15 @@ class BuyerApi(object):
                 'openapi_types': {
                     'slug':
                         (str,),
+                    'create_buyer_catalog_listing_video_request_request':
+                        (CreateBuyerCatalogListingVideoRequestRequest,),
                 },
                 'attribute_map': {
                     'slug': 'slug',
                 },
                 'location_map': {
                     'slug': 'path',
+                    'create_buyer_catalog_listing_video_request_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -1363,7 +1445,9 @@ class BuyerApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -1666,6 +1750,7 @@ class BuyerApi(object):
             params_map={
                 'all': [
                     'slug',
+                    'create_buyer_event_rsvp_request',
                 ],
                 'required': [
                     'slug',
@@ -1685,12 +1770,15 @@ class BuyerApi(object):
                 'openapi_types': {
                     'slug':
                         (str,),
+                    'create_buyer_event_rsvp_request':
+                        (CreateBuyerEventRsvpRequest,),
                 },
                 'attribute_map': {
                     'slug': 'slug',
                 },
                 'location_map': {
                     'slug': 'path',
+                    'create_buyer_event_rsvp_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -1699,7 +1787,9 @@ class BuyerApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -2217,6 +2307,7 @@ class BuyerApi(object):
             params_map={
                 'all': [
                     'id',
+                    'create_buyer_layaway_pay_request',
                 ],
                 'required': [
                     'id',
@@ -2236,12 +2327,15 @@ class BuyerApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'create_buyer_layaway_pay_request':
+                        (CreateBuyerLayawayPayRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'create_buyer_layaway_pay_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -2250,7 +2344,9 @@ class BuyerApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -2421,9 +2517,11 @@ class BuyerApi(object):
             params_map={
                 'all': [
                     'slug',
+                    'create_buyer_listing_try_on_request',
                 ],
                 'required': [
                     'slug',
+                    'create_buyer_listing_try_on_request',
                 ],
                 'nullable': [
                 ],
@@ -2440,12 +2538,74 @@ class BuyerApi(object):
                 'openapi_types': {
                     'slug':
                         (str,),
+                    'create_buyer_listing_try_on_request':
+                        (CreateBuyerListingTryOnRequest,),
                 },
                 'attribute_map': {
                     'slug': 'slug',
                 },
                 'location_map': {
                     'slug': 'path',
+                    'create_buyer_listing_try_on_request': 'body',
+                },
+                'collection_format_map': {
+                }
+            },
+            headers_map={
+                'accept': [
+                    'application/json'
+                ],
+                'content_type': [
+                    'application/json'
+                ]
+            },
+            api_client=api_client
+        )
+        self.create_buyer_loyalty_reward_redeem_endpoint = _Endpoint(
+            settings={
+                'response_type': (CreateBuyerLoyaltyRewardRedeemResponse,),
+                'auth': [
+                    'BuyerOAuth'
+                ],
+                'endpoint_path': '/v1/buyer/loyalty/{clubId}/rewards/{rewardId}/redeem',
+                'operation_id': 'create_buyer_loyalty_reward_redeem',
+                'http_method': 'POST',
+                'servers': None,
+            },
+            params_map={
+                'all': [
+                    'club_id',
+                    'reward_id',
+                ],
+                'required': [
+                    'club_id',
+                    'reward_id',
+                ],
+                'nullable': [
+                ],
+                'enum': [
+                ],
+                'validation': [
+                ]
+            },
+            root_map={
+                'validations': {
+                },
+                'allowed_values': {
+                },
+                'openapi_types': {
+                    'club_id':
+                        (str,),
+                    'reward_id':
+                        (str,),
+                },
+                'attribute_map': {
+                    'club_id': 'clubId',
+                    'reward_id': 'rewardId',
+                },
+                'location_map': {
+                    'club_id': 'path',
+                    'reward_id': 'path',
                 },
                 'collection_format_map': {
                 }
@@ -2880,6 +3040,7 @@ class BuyerApi(object):
             },
             params_map={
                 'all': [
+                    'create_buyer_pack_fairness_rotate_request',
                 ],
                 'required': [],
                 'nullable': [
@@ -2895,10 +3056,13 @@ class BuyerApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_buyer_pack_fairness_rotate_request':
+                        (CreateBuyerPackFairnessRotateRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_buyer_pack_fairness_rotate_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -2907,7 +3071,9 @@ class BuyerApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -2925,9 +3091,11 @@ class BuyerApi(object):
             params_map={
                 'all': [
                     'slug',
+                    'create_buyer_pack_open_request',
                 ],
                 'required': [
                     'slug',
+                    'create_buyer_pack_open_request',
                 ],
                 'nullable': [
                 ],
@@ -2944,12 +3112,15 @@ class BuyerApi(object):
                 'openapi_types': {
                     'slug':
                         (str,),
+                    'create_buyer_pack_open_request':
+                        (CreateBuyerPackOpenRequest,),
                 },
                 'attribute_map': {
                     'slug': 'slug',
                 },
                 'location_map': {
                     'slug': 'path',
+                    'create_buyer_pack_open_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -2958,7 +3129,9 @@ class BuyerApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -3027,6 +3200,7 @@ class BuyerApi(object):
             params_map={
                 'all': [
                     'code',
+                    'create_buyer_passport_claim_request',
                 ],
                 'required': [
                     'code',
@@ -3046,12 +3220,15 @@ class BuyerApi(object):
                 'openapi_types': {
                     'code':
                         (str,),
+                    'create_buyer_passport_claim_request':
+                        (CreateBuyerPassportClaimRequest,),
                 },
                 'attribute_map': {
                     'code': 'code',
                 },
                 'location_map': {
                     'code': 'path',
+                    'create_buyer_passport_claim_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -3060,7 +3237,9 @@ class BuyerApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -3129,9 +3308,11 @@ class BuyerApi(object):
             params_map={
                 'all': [
                     'id',
+                    'create_buyer_purchase_fit_request',
                 ],
                 'required': [
                     'id',
+                    'create_buyer_purchase_fit_request',
                 ],
                 'nullable': [
                 ],
@@ -3148,12 +3329,15 @@ class BuyerApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'create_buyer_purchase_fit_request':
+                        (CreateBuyerPurchaseFitRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'create_buyer_purchase_fit_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -3162,7 +3346,9 @@ class BuyerApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -3230,6 +3416,7 @@ class BuyerApi(object):
             },
             params_map={
                 'all': [
+                    'create_buyer_registry_request',
                 ],
                 'required': [],
                 'nullable': [
@@ -3245,10 +3432,13 @@ class BuyerApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_buyer_registry_request':
+                        (CreateBuyerRegistryRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_buyer_registry_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -3257,7 +3447,9 @@ class BuyerApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -3276,10 +3468,12 @@ class BuyerApi(object):
                 'all': [
                     'id',
                     'gift_id',
+                    'create_buyer_registry_gift_thanked_request',
                 ],
                 'required': [
                     'id',
                     'gift_id',
+                    'create_buyer_registry_gift_thanked_request',
                 ],
                 'nullable': [
                 ],
@@ -3298,6 +3492,8 @@ class BuyerApi(object):
                         (str,),
                     'gift_id':
                         (str,),
+                    'create_buyer_registry_gift_thanked_request':
+                        (CreateBuyerRegistryGiftThankedRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
@@ -3306,6 +3502,7 @@ class BuyerApi(object):
                 'location_map': {
                     'id': 'path',
                     'gift_id': 'path',
+                    'create_buyer_registry_gift_thanked_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -3314,7 +3511,9 @@ class BuyerApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -3332,9 +3531,11 @@ class BuyerApi(object):
             params_map={
                 'all': [
                     'id',
+                    'create_buyer_rental_arrival_photo_request',
                 ],
                 'required': [
                     'id',
+                    'create_buyer_rental_arrival_photo_request',
                 ],
                 'nullable': [
                 ],
@@ -3351,12 +3552,15 @@ class BuyerApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'create_buyer_rental_arrival_photo_request':
+                        (CreateBuyerRentalArrivalPhotoRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'create_buyer_rental_arrival_photo_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -3365,7 +3569,9 @@ class BuyerApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -3485,9 +3691,11 @@ class BuyerApi(object):
             params_map={
                 'all': [
                     'id',
+                    'create_buyer_rental_claim_response_request',
                 ],
                 'required': [
                     'id',
+                    'create_buyer_rental_claim_response_request',
                 ],
                 'nullable': [
                 ],
@@ -3504,12 +3712,15 @@ class BuyerApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'create_buyer_rental_claim_response_request':
+                        (CreateBuyerRentalClaimResponseRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'create_buyer_rental_claim_response_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -3518,7 +3729,9 @@ class BuyerApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -3587,9 +3800,11 @@ class BuyerApi(object):
             params_map={
                 'all': [
                     'id',
+                    'create_buyer_rental_extension_request',
                 ],
                 'required': [
                     'id',
+                    'create_buyer_rental_extension_request',
                 ],
                 'nullable': [
                 ],
@@ -3606,12 +3821,15 @@ class BuyerApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'create_buyer_rental_extension_request':
+                        (CreateBuyerRentalExtensionRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'create_buyer_rental_extension_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -3620,7 +3838,9 @@ class BuyerApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -3739,6 +3959,7 @@ class BuyerApi(object):
             params_map={
                 'all': [
                     'id',
+                    'create_buyer_rental_return_shipped_request',
                 ],
                 'required': [
                     'id',
@@ -3758,12 +3979,15 @@ class BuyerApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'create_buyer_rental_return_shipped_request':
+                        (CreateBuyerRentalReturnShippedRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'create_buyer_rental_return_shipped_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -3772,7 +3996,9 @@ class BuyerApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -4518,9 +4744,11 @@ class BuyerApi(object):
             params_map={
                 'all': [
                     'id',
+                    'create_buyer_vault_list_request',
                 ],
                 'required': [
                     'id',
+                    'create_buyer_vault_list_request',
                 ],
                 'nullable': [
                 ],
@@ -4537,12 +4765,15 @@ class BuyerApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'create_buyer_vault_list_request':
+                        (CreateBuyerVaultListRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'create_buyer_vault_list_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -4551,7 +4782,9 @@ class BuyerApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -4620,6 +4853,7 @@ class BuyerApi(object):
             params_map={
                 'all': [
                     'id',
+                    'create_buyer_vault_withdraw_request',
                 ],
                 'required': [
                     'id',
@@ -4639,12 +4873,15 @@ class BuyerApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'create_buyer_vault_withdraw_request':
+                        (CreateBuyerVaultWithdrawRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'create_buyer_vault_withdraw_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -4653,7 +4890,9 @@ class BuyerApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -7591,6 +7830,57 @@ class BuyerApi(object):
             },
             api_client=api_client
         )
+        self.get_buyer_group_buy_share_link_endpoint = _Endpoint(
+            settings={
+                'response_type': (GetBuyerGroupBuyShareLinkResponse,),
+                'auth': [
+                    'BuyerOAuth'
+                ],
+                'endpoint_path': '/v1/buyer/group-buys/{id}/share-link',
+                'operation_id': 'get_buyer_group_buy_share_link',
+                'http_method': 'GET',
+                'servers': None,
+            },
+            params_map={
+                'all': [
+                    'id',
+                ],
+                'required': [
+                    'id',
+                ],
+                'nullable': [
+                ],
+                'enum': [
+                ],
+                'validation': [
+                ]
+            },
+            root_map={
+                'validations': {
+                },
+                'allowed_values': {
+                },
+                'openapi_types': {
+                    'id':
+                        (str,),
+                },
+                'attribute_map': {
+                    'id': 'id',
+                },
+                'location_map': {
+                    'id': 'path',
+                },
+                'collection_format_map': {
+                }
+            },
+            headers_map={
+                'accept': [
+                    'application/json'
+                ],
+                'content_type': [],
+            },
+            api_client=api_client
+        )
         self.get_buyer_home_endpoint = _Endpoint(
             settings={
                 'response_type': (BuyerHomeResponse,),
@@ -7599,6 +7889,50 @@ class BuyerApi(object):
                 ],
                 'endpoint_path': '/v1/buyer/home',
                 'operation_id': 'get_buyer_home',
+                'http_method': 'GET',
+                'servers': None,
+            },
+            params_map={
+                'all': [
+                ],
+                'required': [],
+                'nullable': [
+                ],
+                'enum': [
+                ],
+                'validation': [
+                ]
+            },
+            root_map={
+                'validations': {
+                },
+                'allowed_values': {
+                },
+                'openapi_types': {
+                },
+                'attribute_map': {
+                },
+                'location_map': {
+                },
+                'collection_format_map': {
+                }
+            },
+            headers_map={
+                'accept': [
+                    'application/json'
+                ],
+                'content_type': [],
+            },
+            api_client=api_client
+        )
+        self.get_buyer_home_pet_endpoint = _Endpoint(
+            settings={
+                'response_type': (GetBuyerHomePetResponse,),
+                'auth': [
+                    'BuyerOAuth'
+                ],
+                'endpoint_path': '/v1/buyer/home/pets',
+                'operation_id': 'get_buyer_home_pet',
                 'http_method': 'GET',
                 'servers': None,
             },
@@ -8335,21 +8669,24 @@ class BuyerApi(object):
             },
             api_client=api_client
         )
-        self.get_buyer_market_purchase_option_endpoint = _Endpoint(
+        self.get_buyer_loyalty_reward_endpoint = _Endpoint(
             settings={
-                'response_type': (GetBuyerMarketPurchaseOptionResponse,),
+                'response_type': (GetBuyerLoyaltyRewardResponse,),
                 'auth': [
                     'BuyerOAuth'
                 ],
-                'endpoint_path': '/v1/buyer/market/purchase-options',
-                'operation_id': 'get_buyer_market_purchase_option',
+                'endpoint_path': '/v1/buyer/loyalty/{clubId}/rewards',
+                'operation_id': 'get_buyer_loyalty_reward',
                 'http_method': 'GET',
                 'servers': None,
             },
             params_map={
                 'all': [
+                    'club_id',
                 ],
-                'required': [],
+                'required': [
+                    'club_id',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -8363,10 +8700,77 @@ class BuyerApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'club_id':
+                        (str,),
                 },
                 'attribute_map': {
+                    'club_id': 'clubId',
                 },
                 'location_map': {
+                    'club_id': 'path',
+                },
+                'collection_format_map': {
+                }
+            },
+            headers_map={
+                'accept': [
+                    'application/json'
+                ],
+                'content_type': [],
+            },
+            api_client=api_client
+        )
+        self.get_buyer_market_purchase_option_endpoint = _Endpoint(
+            settings={
+                'response_type': (GetBuyerMarketPurchaseOptionResponse,),
+                'auth': [
+                    'BuyerOAuth'
+                ],
+                'endpoint_path': '/v1/buyer/market/purchase-options',
+                'operation_id': 'get_buyer_market_purchase_option',
+                'http_method': 'GET',
+                'servers': None,
+            },
+            params_map={
+                'all': [
+                    'variant_id',
+                    'condition',
+                ],
+                'required': [
+                    'variant_id',
+                ],
+                'nullable': [
+                ],
+                'enum': [
+                    'condition',
+                ],
+                'validation': [
+                ]
+            },
+            root_map={
+                'validations': {
+                },
+                'allowed_values': {
+                    ('condition',): {
+
+                        "DS": "DS",
+                        "VNDS": "VNDS",
+                        "USED": "Used"
+                    },
+                },
+                'openapi_types': {
+                    'variant_id':
+                        (str,),
+                    'condition':
+                        (str,),
+                },
+                'attribute_map': {
+                    'variant_id': 'variantId',
+                    'condition': 'condition',
+                },
+                'location_map': {
+                    'variant_id': 'query',
+                    'condition': 'query',
                 },
                 'collection_format_map': {
                 }
@@ -8695,6 +9099,7 @@ class BuyerApi(object):
             params_map={
                 'all': [
                     'code',
+                    'uid',
                 ],
                 'required': [
                     'code',
@@ -8714,12 +9119,16 @@ class BuyerApi(object):
                 'openapi_types': {
                     'code':
                         (str,),
+                    'uid':
+                        (str,),
                 },
                 'attribute_map': {
                     'code': 'code',
+                    'uid': 'uid',
                 },
                 'location_map': {
                     'code': 'path',
+                    'uid': 'query',
                 },
                 'collection_format_map': {
                 }
@@ -12075,11 +12484,17 @@ class BuyerApi(object):
             },
             params_map={
                 'all': [
+                    'target_type',
+                    'target_id',
                 ],
-                'required': [],
+                'required': [
+                    'target_type',
+                    'target_id',
+                ],
                 'nullable': [
                 ],
                 'enum': [
+                    'target_type',
                 ],
                 'validation': [
                 ]
@@ -12088,12 +12503,26 @@ class BuyerApi(object):
                 'validations': {
                 },
                 'allowed_values': {
+                    ('target_type',): {
+
+                        "STORY": "story",
+                        "COLLECTION": "collection",
+                        "STORY_V1": "story_v1"
+                    },
                 },
                 'openapi_types': {
+                    'target_type':
+                        (str,),
+                    'target_id':
+                        (str,),
                 },
                 'attribute_map': {
+                    'target_type': 'targetType',
+                    'target_id': 'targetId',
                 },
                 'location_map': {
+                    'target_type': 'query',
+                    'target_id': 'query',
                 },
                 'collection_format_map': {
                 }
@@ -12467,6 +12896,57 @@ class BuyerApi(object):
                 'attribute_map': {
                 },
                 'location_map': {
+                },
+                'collection_format_map': {
+                }
+            },
+            headers_map={
+                'accept': [
+                    'application/json'
+                ],
+                'content_type': [],
+            },
+            api_client=api_client
+        )
+        self.list_buyer_loyalty_points_endpoint = _Endpoint(
+            settings={
+                'response_type': (ListBuyerLoyaltyPointsResponse,),
+                'auth': [
+                    'BuyerOAuth'
+                ],
+                'endpoint_path': '/v1/buyer/loyalty/{clubId}/points',
+                'operation_id': 'list_buyer_loyalty_points',
+                'http_method': 'GET',
+                'servers': None,
+            },
+            params_map={
+                'all': [
+                    'club_id',
+                ],
+                'required': [
+                    'club_id',
+                ],
+                'nullable': [
+                ],
+                'enum': [
+                ],
+                'validation': [
+                ]
+            },
+            root_map={
+                'validations': {
+                },
+                'allowed_values': {
+                },
+                'openapi_types': {
+                    'club_id':
+                        (str,),
+                },
+                'attribute_map': {
+                    'club_id': 'clubId',
+                },
+                'location_map': {
+                    'club_id': 'path',
                 },
                 'collection_format_map': {
                 }
@@ -13110,6 +13590,7 @@ class BuyerApi(object):
             },
             params_map={
                 'all': [
+                    'q',
                 ],
                 'required': [],
                 'nullable': [
@@ -13125,10 +13606,14 @@ class BuyerApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'q':
+                        (str,),
                 },
                 'attribute_map': {
+                    'q': 'q',
                 },
                 'location_map': {
+                    'q': 'query',
                 },
                 'collection_format_map': {
                 }
@@ -13331,6 +13816,14 @@ class BuyerApi(object):
             params_map={
                 'all': [
                     'slug',
+                    'tag',
+                    'category',
+                    'sub',
+                    'q',
+                    'sort',
+                    'f',
+                    'limit',
+                    'offset',
                 ],
                 'required': [
                     'slug',
@@ -13338,6 +13831,7 @@ class BuyerApi(object):
                 'nullable': [
                 ],
                 'enum': [
+                    'sort',
                 ],
                 'validation': [
                 ]
@@ -13346,16 +13840,56 @@ class BuyerApi(object):
                 'validations': {
                 },
                 'allowed_values': {
+                    ('sort',): {
+
+                        "TITLE": "title",
+                        "NEWEST": "newest",
+                        "POPULAR": "popular",
+                        "PRICE_ASC": "price_asc",
+                        "PRICE_DESC": "price_desc"
+                    },
                 },
                 'openapi_types': {
                     'slug':
                         (str,),
+                    'tag':
+                        (str,),
+                    'category':
+                        (str,),
+                    'sub':
+                        (str,),
+                    'q':
+                        (str,),
+                    'sort':
+                        (str,),
+                    'f':
+                        (str,),
+                    'limit':
+                        (float,),
+                    'offset':
+                        (float,),
                 },
                 'attribute_map': {
                     'slug': 'slug',
+                    'tag': 'tag',
+                    'category': 'category',
+                    'sub': 'sub',
+                    'q': 'q',
+                    'sort': 'sort',
+                    'f': 'f',
+                    'limit': 'limit',
+                    'offset': 'offset',
                 },
                 'location_map': {
                     'slug': 'path',
+                    'tag': 'query',
+                    'category': 'query',
+                    'sub': 'query',
+                    'q': 'query',
+                    'sort': 'query',
+                    'f': 'query',
+                    'limit': 'query',
+                    'offset': 'query',
                 },
                 'collection_format_map': {
                 }
@@ -14892,9 +15426,11 @@ class BuyerApi(object):
             params_map={
                 'all': [
                     'id',
+                    'update_buyer_board_request',
                 ],
                 'required': [
                     'id',
+                    'update_buyer_board_request',
                 ],
                 'nullable': [
                 ],
@@ -14911,12 +15447,15 @@ class BuyerApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'update_buyer_board_request':
+                        (UpdateBuyerBoardRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'update_buyer_board_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -14925,7 +15464,9 @@ class BuyerApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -14943,9 +15484,11 @@ class BuyerApi(object):
             params_map={
                 'all': [
                     'id',
+                    'update_buyer_board_layout_request',
                 ],
                 'required': [
                     'id',
+                    'update_buyer_board_layout_request',
                 ],
                 'nullable': [
                 ],
@@ -14962,12 +15505,15 @@ class BuyerApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'update_buyer_board_layout_request':
+                        (UpdateBuyerBoardLayoutRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'update_buyer_board_layout_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -14976,7 +15522,9 @@ class BuyerApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -14993,8 +15541,11 @@ class BuyerApi(object):
             },
             params_map={
                 'all': [
+                    'update_buyer_collection_set_leaderboard_request',
                 ],
-                'required': [],
+                'required': [
+                    'update_buyer_collection_set_leaderboard_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -15008,10 +15559,13 @@ class BuyerApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'update_buyer_collection_set_leaderboard_request':
+                        (UpdateBuyerCollectionSetLeaderboardRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'update_buyer_collection_set_leaderboard_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -15020,7 +15574,9 @@ class BuyerApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -15306,6 +15862,7 @@ class BuyerApi(object):
             },
             params_map={
                 'all': [
+                    'update_buyer_home_request',
                 ],
                 'required': [],
                 'nullable': [
@@ -15321,10 +15878,13 @@ class BuyerApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'update_buyer_home_request':
+                        (UpdateBuyerHomeRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'update_buyer_home_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -15333,7 +15893,9 @@ class BuyerApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -15350,6 +15912,7 @@ class BuyerApi(object):
             },
             params_map={
                 'all': [
+                    'update_buyer_home_builder_request',
                 ],
                 'required': [],
                 'nullable': [
@@ -15365,10 +15928,13 @@ class BuyerApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'update_buyer_home_builder_request':
+                        (UpdateBuyerHomeBuilderRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'update_buyer_home_builder_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -15377,7 +15943,9 @@ class BuyerApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -15394,6 +15962,7 @@ class BuyerApi(object):
             },
             params_map={
                 'all': [
+                    'update_buyer_home_layout_request',
                 ],
                 'required': [],
                 'nullable': [
@@ -15409,10 +15978,13 @@ class BuyerApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'update_buyer_home_layout_request':
+                        (UpdateBuyerHomeLayoutRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'update_buyer_home_layout_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -15421,7 +15993,59 @@ class BuyerApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
+            },
+            api_client=api_client
+        )
+        self.update_buyer_home_pet_active_endpoint = _Endpoint(
+            settings={
+                'response_type': (UpdateBuyerHomePetActiveResponse,),
+                'auth': [
+                    'BuyerOAuth'
+                ],
+                'endpoint_path': '/v1/buyer/home/pets/active',
+                'operation_id': 'update_buyer_home_pet_active',
+                'http_method': 'PUT',
+                'servers': None,
+            },
+            params_map={
+                'all': [
+                    'update_buyer_home_pet_active_request',
+                ],
+                'required': [],
+                'nullable': [
+                ],
+                'enum': [
+                ],
+                'validation': [
+                ]
+            },
+            root_map={
+                'validations': {
+                },
+                'allowed_values': {
+                },
+                'openapi_types': {
+                    'update_buyer_home_pet_active_request':
+                        (UpdateBuyerHomePetActiveRequest,),
+                },
+                'attribute_map': {
+                },
+                'location_map': {
+                    'update_buyer_home_pet_active_request': 'body',
+                },
+                'collection_format_map': {
+                }
+            },
+            headers_map={
+                'accept': [
+                    'application/json'
+                ],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -15592,6 +16216,7 @@ class BuyerApi(object):
             params_map={
                 'all': [
                     'id',
+                    'create_buyer_registry_request',
                 ],
                 'required': [
                     'id',
@@ -15611,12 +16236,15 @@ class BuyerApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'create_buyer_registry_request':
+                        (CreateBuyerRegistryRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'create_buyer_registry_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -15625,7 +16253,9 @@ class BuyerApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -15644,10 +16274,12 @@ class BuyerApi(object):
                 'all': [
                     'id',
                     'platform_listing_id',
+                    'update_buyer_registry_item_request',
                 ],
                 'required': [
                     'id',
                     'platform_listing_id',
+                    'update_buyer_registry_item_request',
                 ],
                 'nullable': [
                 ],
@@ -15666,6 +16298,8 @@ class BuyerApi(object):
                         (str,),
                     'platform_listing_id':
                         (str,),
+                    'update_buyer_registry_item_request':
+                        (UpdateBuyerRegistryItemRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
@@ -15674,6 +16308,7 @@ class BuyerApi(object):
                 'location_map': {
                     'id': 'path',
                     'platform_listing_id': 'path',
+                    'update_buyer_registry_item_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -15682,7 +16317,9 @@ class BuyerApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -16213,6 +16850,7 @@ class BuyerApi(object):
 
     def create_buyer_board(
         self,
+        create_buyer_board_request,
         **kwargs
     ):
         """Create an outfit board.  # noqa: E501
@@ -16220,9 +16858,11 @@ class BuyerApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_buyer_board(async_req=True)
+        >>> thread = api.create_buyer_board(create_buyer_board_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_buyer_board_request (CreateBuyerBoardRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -16281,11 +16921,14 @@ class BuyerApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_buyer_board_request'] = \
+            create_buyer_board_request
         return self.create_buyer_board_endpoint.call_with_http_info(**kwargs)
 
     def create_buyer_board_item(
         self,
         id,
+        create_buyer_board_item_request,
         **kwargs
     ):
         """Add a listing (by slug) to a board, at the next free spot.  # noqa: E501
@@ -16293,11 +16936,12 @@ class BuyerApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_buyer_board_item(id, async_req=True)
+        >>> thread = api.create_buyer_board_item(id, create_buyer_board_item_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             id (str):
+            create_buyer_board_item_request (CreateBuyerBoardItemRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -16358,6 +17002,8 @@ class BuyerApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['id'] = \
             id
+        kwargs['create_buyer_board_item_request'] = \
+            create_buyer_board_item_request
         return self.create_buyer_board_item_endpoint.call_with_http_info(**kwargs)
 
     def create_buyer_break_spot_hold(
@@ -16675,6 +17321,7 @@ class BuyerApi(object):
 
     def create_buyer_cart_optimizer(
         self,
+        create_buyer_cart_optimizer_request,
         **kwargs
     ):
         """Cart optimizer: send a shopping list (one item per line, \"2 Charizard Base Set\") and get the cheapest delivered basket across sellers — one pick per line, items + each seller’s shipping with free-shipping thresholds applied. fewestPackages prefers fewer sellers. Nothing is added to the cart.  # noqa: E501
@@ -16682,9 +17329,11 @@ class BuyerApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_buyer_cart_optimizer(async_req=True)
+        >>> thread = api.create_buyer_cart_optimizer(create_buyer_cart_optimizer_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_buyer_cart_optimizer_request (CreateBuyerCartOptimizerRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -16743,6 +17392,8 @@ class BuyerApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_buyer_cart_optimizer_request'] = \
+            create_buyer_cart_optimizer_request
         return self.create_buyer_cart_optimizer_endpoint.call_with_http_info(**kwargs)
 
     def create_buyer_cart_quote(
@@ -16760,6 +17411,7 @@ class BuyerApi(object):
 
 
         Keyword Args:
+            create_buyer_cart_quote_request (CreateBuyerCartQuoteRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -17300,6 +17952,7 @@ class BuyerApi(object):
     def create_buyer_catalog_listing_rental(
         self,
         slug,
+        create_buyer_catalog_listing_rental_request,
         **kwargs
     ):
         """Book a rental. Returns a Stripe PaymentIntent client secret for rent + shipping both ways + deposit; the dates are held 30 minutes for payment. Crossly buys both labels; the deposit comes back after the item does.  # noqa: E501
@@ -17307,11 +17960,12 @@ class BuyerApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_buyer_catalog_listing_rental(slug, async_req=True)
+        >>> thread = api.create_buyer_catalog_listing_rental(slug, create_buyer_catalog_listing_rental_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             slug (str):
+            create_buyer_catalog_listing_rental_request (CreateBuyerCatalogListingRentalRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -17372,11 +18026,14 @@ class BuyerApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['slug'] = \
             slug
+        kwargs['create_buyer_catalog_listing_rental_request'] = \
+            create_buyer_catalog_listing_rental_request
         return self.create_buyer_catalog_listing_rental_endpoint.call_with_http_info(**kwargs)
 
     def create_buyer_catalog_listing_rental_quote(
         self,
         slug,
+        create_buyer_catalog_listing_rental_request,
         **kwargs
     ):
         """Price a rental: rent (the cheaper of by-the-day and by-the-week), both shipping legs once a ship-to is given, and the deposit. `problem` says why the dates can’t be booked.  # noqa: E501
@@ -17384,11 +18041,12 @@ class BuyerApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_buyer_catalog_listing_rental_quote(slug, async_req=True)
+        >>> thread = api.create_buyer_catalog_listing_rental_quote(slug, create_buyer_catalog_listing_rental_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             slug (str):
+            create_buyer_catalog_listing_rental_request (CreateBuyerCatalogListingRentalRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -17449,6 +18107,8 @@ class BuyerApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['slug'] = \
             slug
+        kwargs['create_buyer_catalog_listing_rental_request'] = \
+            create_buyer_catalog_listing_rental_request
         return self.create_buyer_catalog_listing_rental_quote_endpoint.call_with_http_info(**kwargs)
 
     def create_buyer_catalog_listing_video_request(
@@ -17468,6 +18128,7 @@ class BuyerApi(object):
             slug (str):
 
         Keyword Args:
+            create_buyer_catalog_listing_video_request_request (CreateBuyerCatalogListingVideoRequestRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -17992,6 +18653,7 @@ class BuyerApi(object):
             slug (str):
 
         Keyword Args:
+            create_buyer_event_rsvp_request (CreateBuyerEventRsvpRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -18832,6 +19494,7 @@ class BuyerApi(object):
             id (str):
 
         Keyword Args:
+            create_buyer_layaway_pay_request (CreateBuyerLayawayPayRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -19126,6 +19789,7 @@ class BuyerApi(object):
     def create_buyer_listing_try_on(
         self,
         slug,
+        create_buyer_listing_try_on_request,
         **kwargs
     ):
         """Render an AI try-on of this listing on the buyer’s own photo (base64 `photo`, or `reuseLastPhoto`). `confirmSelfAdult` must be true: the photo is of the buyer and they are 18+. Wearables only; capped per day; 503 naming TRYON_API_KEY when no image model is configured.  # noqa: E501
@@ -19133,11 +19797,12 @@ class BuyerApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_buyer_listing_try_on(slug, async_req=True)
+        >>> thread = api.create_buyer_listing_try_on(slug, create_buyer_listing_try_on_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             slug (str):
+            create_buyer_listing_try_on_request (CreateBuyerListingTryOnRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -19198,7 +19863,90 @@ class BuyerApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['slug'] = \
             slug
+        kwargs['create_buyer_listing_try_on_request'] = \
+            create_buyer_listing_try_on_request
         return self.create_buyer_listing_try_on_endpoint.call_with_http_info(**kwargs)
+
+    def create_buyer_loyalty_reward_redeem(
+        self,
+        club_id,
+        reward_id,
+        **kwargs
+    ):
+        """Spend points on a reward (Idempotency-Key required: a retry answers the same redemption). A price reward answers a single-use code.  # noqa: E501
+
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.create_buyer_loyalty_reward_redeem(club_id, reward_id, async_req=True)
+        >>> result = thread.get()
+
+        Args:
+            club_id (str):
+            reward_id (str):
+
+        Keyword Args:
+            _return_http_data_only (bool): response data without head status
+                code and headers. Default is True.
+            _preload_content (bool): if False, the urllib3.HTTPResponse object
+                will be returned without reading/decoding response data.
+                Default is True.
+            _request_timeout (int/float/tuple): timeout setting for this request. If
+                one number provided, it will be total request timeout. It can also
+                be a pair (tuple) of (connection, read) timeouts.
+                Default is None.
+            _check_input_type (bool): specifies if type checking
+                should be done one the data sent to the server.
+                Default is True.
+            _check_return_type (bool): specifies if type checking
+                should be done one the data received from the server.
+                Default is True.
+            _spec_property_naming (bool): True if the variable names in the input data
+                are serialized names, as specified in the OpenAPI document.
+                False if the variable names in the input data
+                are pythonic names, e.g. snake case (default)
+            _content_type (str/None): force body content-type.
+                Default is None and content-type will be predicted by allowed
+                content-types and body.
+            _host_index (int/None): specifies the index of the server
+                that we want to use.
+                Default is read from the configuration.
+            async_req (bool): execute request asynchronously
+
+        Returns:
+            CreateBuyerLoyaltyRewardRedeemResponse
+                If the method is called asynchronously, returns the request
+                thread.
+        """
+        kwargs['async_req'] = kwargs.get(
+            'async_req', False
+        )
+        kwargs['_return_http_data_only'] = kwargs.get(
+            '_return_http_data_only', True
+        )
+        kwargs['_preload_content'] = kwargs.get(
+            '_preload_content', True
+        )
+        kwargs['_request_timeout'] = kwargs.get(
+            '_request_timeout', None
+        )
+        kwargs['_check_input_type'] = kwargs.get(
+            '_check_input_type', True
+        )
+        kwargs['_check_return_type'] = kwargs.get(
+            '_check_return_type', True
+        )
+        kwargs['_spec_property_naming'] = kwargs.get(
+            '_spec_property_naming', False
+        )
+        kwargs['_content_type'] = kwargs.get(
+            '_content_type')
+        kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['club_id'] = \
+            club_id
+        kwargs['reward_id'] = \
+            reward_id
+        return self.create_buyer_loyalty_reward_redeem_endpoint.call_with_http_info(**kwargs)
 
     def create_buyer_market_bid(
         self,
@@ -19833,6 +20581,7 @@ class BuyerApi(object):
 
 
         Keyword Args:
+            create_buyer_pack_fairness_rotate_request (CreateBuyerPackFairnessRotateRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -19894,6 +20643,7 @@ class BuyerApi(object):
     def create_buyer_pack_open(
         self,
         slug,
+        create_buyer_pack_open_request,
         **kwargs
     ):
         """Open a pack. SPENDS MONEY: charges the pack price to your saved card, then pulls one real item by the published odds (provably fair: see /buyer/packs/fairness) into your Crossly vault. confirmAdult must be true. Checked against this key’s spending controls; send an Idempotency-Key.  # noqa: E501
@@ -19901,11 +20651,12 @@ class BuyerApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_buyer_pack_open(slug, async_req=True)
+        >>> thread = api.create_buyer_pack_open(slug, create_buyer_pack_open_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             slug (str):
+            create_buyer_pack_open_request (CreateBuyerPackOpenRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -19966,6 +20717,8 @@ class BuyerApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['slug'] = \
             slug
+        kwargs['create_buyer_pack_open_request'] = \
+            create_buyer_pack_open_request
         return self.create_buyer_pack_open_endpoint.call_with_http_info(**kwargs)
 
     def create_buyer_pack_opening_sell_back(
@@ -20062,6 +20815,7 @@ class BuyerApi(object):
             code (str):
 
         Keyword Args:
+            create_buyer_passport_claim_request (CreateBuyerPassportClaimRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -20202,6 +20956,7 @@ class BuyerApi(object):
     def create_buyer_purchase_fit(
         self,
         id,
+        create_buyer_purchase_fit_request,
         **kwargs
     ):
         """Say how a delivered purchase fit: true_to_size, small or large. It teaches your size memory and, pooled with other buyers, how the brand runs.  # noqa: E501
@@ -20209,11 +20964,12 @@ class BuyerApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_buyer_purchase_fit(id, async_req=True)
+        >>> thread = api.create_buyer_purchase_fit(id, create_buyer_purchase_fit_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             id (str):
+            create_buyer_purchase_fit_request (CreateBuyerPurchaseFitRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -20274,6 +21030,8 @@ class BuyerApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['id'] = \
             id
+        kwargs['create_buyer_purchase_fit_request'] = \
+            create_buyer_purchase_fit_request
         return self.create_buyer_purchase_fit_endpoint.call_with_http_info(**kwargs)
 
     def create_buyer_purchase_return(
@@ -20367,6 +21125,7 @@ class BuyerApi(object):
 
 
         Keyword Args:
+            create_buyer_registry_request (CreateBuyerRegistryRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -20429,6 +21188,7 @@ class BuyerApi(object):
         self,
         id,
         gift_id,
+        create_buyer_registry_gift_thanked_request,
         **kwargs
     ):
         """Tick a gift as thanked (or untick it).  # noqa: E501
@@ -20436,12 +21196,13 @@ class BuyerApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_buyer_registry_gift_thanked(id, gift_id, async_req=True)
+        >>> thread = api.create_buyer_registry_gift_thanked(id, gift_id, create_buyer_registry_gift_thanked_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             id (str):
             gift_id (str):
+            create_buyer_registry_gift_thanked_request (CreateBuyerRegistryGiftThankedRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -20504,11 +21265,14 @@ class BuyerApi(object):
             id
         kwargs['gift_id'] = \
             gift_id
+        kwargs['create_buyer_registry_gift_thanked_request'] = \
+            create_buyer_registry_gift_thanked_request
         return self.create_buyer_registry_gift_thanked_endpoint.call_with_http_info(**kwargs)
 
     def create_buyer_rental_arrival_photo(
         self,
         id,
+        create_buyer_rental_arrival_photo_request,
         **kwargs
     ):
         """Photograph a rental on arrival (URLs you uploaded): your side of the condition record.  # noqa: E501
@@ -20516,11 +21280,12 @@ class BuyerApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_buyer_rental_arrival_photo(id, async_req=True)
+        >>> thread = api.create_buyer_rental_arrival_photo(id, create_buyer_rental_arrival_photo_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             id (str):
+            create_buyer_rental_arrival_photo_request (CreateBuyerRentalArrivalPhotoRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -20581,6 +21346,8 @@ class BuyerApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['id'] = \
             id
+        kwargs['create_buyer_rental_arrival_photo_request'] = \
+            create_buyer_rental_arrival_photo_request
         return self.create_buyer_rental_arrival_photo_endpoint.call_with_http_info(**kwargs)
 
     def create_buyer_rental_buyout(
@@ -20740,6 +21507,7 @@ class BuyerApi(object):
     def create_buyer_rental_claim_response(
         self,
         id,
+        create_buyer_rental_claim_response_request,
         **kwargs
     ):
         """Answer a deposit claim: accept (the claim is paid, the rest refunded) or dispute (Crossly decides).  # noqa: E501
@@ -20747,11 +21515,12 @@ class BuyerApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_buyer_rental_claim_response(id, async_req=True)
+        >>> thread = api.create_buyer_rental_claim_response(id, create_buyer_rental_claim_response_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             id (str):
+            create_buyer_rental_claim_response_request (CreateBuyerRentalClaimResponseRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -20812,6 +21581,8 @@ class BuyerApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['id'] = \
             id
+        kwargs['create_buyer_rental_claim_response_request'] = \
+            create_buyer_rental_claim_response_request
         return self.create_buyer_rental_claim_response_endpoint.call_with_http_info(**kwargs)
 
     def create_buyer_rental_delivered(
@@ -20894,6 +21665,7 @@ class BuyerApi(object):
     def create_buyer_rental_extension(
         self,
         id,
+        create_buyer_rental_extension_request,
         **kwargs
     ):
         """Ask for more days. Auto-approved extensions return a clientSecret to pay with Stripe.  # noqa: E501
@@ -20901,11 +21673,12 @@ class BuyerApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_buyer_rental_extension(id, async_req=True)
+        >>> thread = api.create_buyer_rental_extension(id, create_buyer_rental_extension_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             id (str):
+            create_buyer_rental_extension_request (CreateBuyerRentalExtensionRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -20966,6 +21739,8 @@ class BuyerApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['id'] = \
             id
+        kwargs['create_buyer_rental_extension_request'] = \
+            create_buyer_rental_extension_request
         return self.create_buyer_rental_extension_endpoint.call_with_http_info(**kwargs)
 
     def create_buyer_rental_extension_pay(
@@ -21138,6 +21913,7 @@ class BuyerApi(object):
             id (str):
 
         Keyword Args:
+            create_buyer_rental_return_shipped_request (CreateBuyerRentalReturnShippedRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -22289,6 +23065,7 @@ class BuyerApi(object):
     def create_buyer_vault_list(
         self,
         id,
+        create_buyer_vault_list_request,
         **kwargs
     ):
         """Sell a vault item on the market at your price. It is already authenticated, so when it sells nothing ships in: the buyer keeps it vaulted or it ships straight to them.  # noqa: E501
@@ -22296,11 +23073,12 @@ class BuyerApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_buyer_vault_list(id, async_req=True)
+        >>> thread = api.create_buyer_vault_list(id, create_buyer_vault_list_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             id (str):
+            create_buyer_vault_list_request (CreateBuyerVaultListRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -22361,6 +23139,8 @@ class BuyerApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['id'] = \
             id
+        kwargs['create_buyer_vault_list_request'] = \
+            create_buyer_vault_list_request
         return self.create_buyer_vault_list_endpoint.call_with_http_info(**kwargs)
 
     def create_buyer_vault_unlist(
@@ -22457,6 +23237,7 @@ class BuyerApi(object):
             id (str):
 
         Keyword Args:
+            create_buyer_vault_withdraw_request (CreateBuyerVaultWithdrawRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -26154,7 +26935,7 @@ class BuyerApi(object):
         slug,
         **kwargs
     ):
-        """Whether a listing is for rent: day and week rates, the refundable deposit, length limits, the turnaround buffer, and the dates already booked. null when it is not for rent.  # noqa: E501
+        """Whether a listing is for rent: day and week rates, the refundable deposit, length limits, the turnaround buffer, the dates already booked, and `policy`: the store return and payment policies the rental inherits (return line, protections, arrival photos, claim window, accepted methods). null when it is not for rent.  # noqa: E501
 
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
@@ -26911,6 +27692,83 @@ class BuyerApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         return self.get_buyer_gift_finder_option_endpoint.call_with_http_info(**kwargs)
 
+    def get_buyer_group_buy_share_link(
+        self,
+        id,
+        **kwargs
+    ):
+        """Share a group buy: { url (the pool with your refer-a-friend code), text (how many more units unlock the next price), imageUrl (its share card), refCode, next }. A friend who buys through it earns your refer-a-friend credit.  # noqa: E501
+
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.get_buyer_group_buy_share_link(id, async_req=True)
+        >>> result = thread.get()
+
+        Args:
+            id (str):
+
+        Keyword Args:
+            _return_http_data_only (bool): response data without head status
+                code and headers. Default is True.
+            _preload_content (bool): if False, the urllib3.HTTPResponse object
+                will be returned without reading/decoding response data.
+                Default is True.
+            _request_timeout (int/float/tuple): timeout setting for this request. If
+                one number provided, it will be total request timeout. It can also
+                be a pair (tuple) of (connection, read) timeouts.
+                Default is None.
+            _check_input_type (bool): specifies if type checking
+                should be done one the data sent to the server.
+                Default is True.
+            _check_return_type (bool): specifies if type checking
+                should be done one the data received from the server.
+                Default is True.
+            _spec_property_naming (bool): True if the variable names in the input data
+                are serialized names, as specified in the OpenAPI document.
+                False if the variable names in the input data
+                are pythonic names, e.g. snake case (default)
+            _content_type (str/None): force body content-type.
+                Default is None and content-type will be predicted by allowed
+                content-types and body.
+            _host_index (int/None): specifies the index of the server
+                that we want to use.
+                Default is read from the configuration.
+            async_req (bool): execute request asynchronously
+
+        Returns:
+            GetBuyerGroupBuyShareLinkResponse
+                If the method is called asynchronously, returns the request
+                thread.
+        """
+        kwargs['async_req'] = kwargs.get(
+            'async_req', False
+        )
+        kwargs['_return_http_data_only'] = kwargs.get(
+            '_return_http_data_only', True
+        )
+        kwargs['_preload_content'] = kwargs.get(
+            '_preload_content', True
+        )
+        kwargs['_request_timeout'] = kwargs.get(
+            '_request_timeout', None
+        )
+        kwargs['_check_input_type'] = kwargs.get(
+            '_check_input_type', True
+        )
+        kwargs['_check_return_type'] = kwargs.get(
+            '_check_return_type', True
+        )
+        kwargs['_spec_property_naming'] = kwargs.get(
+            '_spec_property_naming', False
+        )
+        kwargs['_content_type'] = kwargs.get(
+            '_content_type')
+        kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['id'] = \
+            id
+        return self.get_buyer_group_buy_share_link_endpoint.call_with_http_info(**kwargs)
+
     def get_buyer_home(
         self,
         **kwargs
@@ -26982,6 +27840,78 @@ class BuyerApi(object):
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
         return self.get_buyer_home_endpoint.call_with_http_info(**kwargs)
+
+    def get_buyer_home_pet(
+        self,
+        **kwargs
+    ):
+        """Your companion pets in Crossly World: every pet, whether it is yours, how to earn it, and the one walking with you. Earned through quests and reputation, never sold.  # noqa: E501
+
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.get_buyer_home_pet(async_req=True)
+        >>> result = thread.get()
+
+
+        Keyword Args:
+            _return_http_data_only (bool): response data without head status
+                code and headers. Default is True.
+            _preload_content (bool): if False, the urllib3.HTTPResponse object
+                will be returned without reading/decoding response data.
+                Default is True.
+            _request_timeout (int/float/tuple): timeout setting for this request. If
+                one number provided, it will be total request timeout. It can also
+                be a pair (tuple) of (connection, read) timeouts.
+                Default is None.
+            _check_input_type (bool): specifies if type checking
+                should be done one the data sent to the server.
+                Default is True.
+            _check_return_type (bool): specifies if type checking
+                should be done one the data received from the server.
+                Default is True.
+            _spec_property_naming (bool): True if the variable names in the input data
+                are serialized names, as specified in the OpenAPI document.
+                False if the variable names in the input data
+                are pythonic names, e.g. snake case (default)
+            _content_type (str/None): force body content-type.
+                Default is None and content-type will be predicted by allowed
+                content-types and body.
+            _host_index (int/None): specifies the index of the server
+                that we want to use.
+                Default is read from the configuration.
+            async_req (bool): execute request asynchronously
+
+        Returns:
+            GetBuyerHomePetResponse
+                If the method is called asynchronously, returns the request
+                thread.
+        """
+        kwargs['async_req'] = kwargs.get(
+            'async_req', False
+        )
+        kwargs['_return_http_data_only'] = kwargs.get(
+            '_return_http_data_only', True
+        )
+        kwargs['_preload_content'] = kwargs.get(
+            '_preload_content', True
+        )
+        kwargs['_request_timeout'] = kwargs.get(
+            '_request_timeout', None
+        )
+        kwargs['_check_input_type'] = kwargs.get(
+            '_check_input_type', True
+        )
+        kwargs['_check_return_type'] = kwargs.get(
+            '_check_return_type', True
+        )
+        kwargs['_spec_property_naming'] = kwargs.get(
+            '_spec_property_naming', False
+        )
+        kwargs['_content_type'] = kwargs.get(
+            '_content_type')
+        kwargs['_host_index'] = kwargs.get('_host_index')
+        return self.get_buyer_home_pet_endpoint.call_with_http_info(**kwargs)
 
     def get_buyer_home_placeable(
         self,
@@ -28051,8 +28981,86 @@ class BuyerApi(object):
             id
         return self.get_buyer_live_stream_auction_endpoint.call_with_http_info(**kwargs)
 
+    def get_buyer_loyalty_reward(
+        self,
+        club_id,
+        **kwargs
+    ):
+        """A club’s rewards shelf: what each reward costs in points, whether you can redeem it (and why not), stock left, and what you already redeemed.  # noqa: E501
+
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.get_buyer_loyalty_reward(club_id, async_req=True)
+        >>> result = thread.get()
+
+        Args:
+            club_id (str):
+
+        Keyword Args:
+            _return_http_data_only (bool): response data without head status
+                code and headers. Default is True.
+            _preload_content (bool): if False, the urllib3.HTTPResponse object
+                will be returned without reading/decoding response data.
+                Default is True.
+            _request_timeout (int/float/tuple): timeout setting for this request. If
+                one number provided, it will be total request timeout. It can also
+                be a pair (tuple) of (connection, read) timeouts.
+                Default is None.
+            _check_input_type (bool): specifies if type checking
+                should be done one the data sent to the server.
+                Default is True.
+            _check_return_type (bool): specifies if type checking
+                should be done one the data received from the server.
+                Default is True.
+            _spec_property_naming (bool): True if the variable names in the input data
+                are serialized names, as specified in the OpenAPI document.
+                False if the variable names in the input data
+                are pythonic names, e.g. snake case (default)
+            _content_type (str/None): force body content-type.
+                Default is None and content-type will be predicted by allowed
+                content-types and body.
+            _host_index (int/None): specifies the index of the server
+                that we want to use.
+                Default is read from the configuration.
+            async_req (bool): execute request asynchronously
+
+        Returns:
+            GetBuyerLoyaltyRewardResponse
+                If the method is called asynchronously, returns the request
+                thread.
+        """
+        kwargs['async_req'] = kwargs.get(
+            'async_req', False
+        )
+        kwargs['_return_http_data_only'] = kwargs.get(
+            '_return_http_data_only', True
+        )
+        kwargs['_preload_content'] = kwargs.get(
+            '_preload_content', True
+        )
+        kwargs['_request_timeout'] = kwargs.get(
+            '_request_timeout', None
+        )
+        kwargs['_check_input_type'] = kwargs.get(
+            '_check_input_type', True
+        )
+        kwargs['_check_return_type'] = kwargs.get(
+            '_check_return_type', True
+        )
+        kwargs['_spec_property_naming'] = kwargs.get(
+            '_spec_property_naming', False
+        )
+        kwargs['_content_type'] = kwargs.get(
+            '_content_type')
+        kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['club_id'] = \
+            club_id
+        return self.get_buyer_loyalty_reward_endpoint.call_with_http_info(**kwargs)
+
     def get_buyer_market_purchase_option(
         self,
+        variant_id,
         **kwargs
     ):
         """Before you bid or buy: whether the lowest ask is vault stock (keep it vaulted, or pay fastShipCents to rush it), and the grading runs a raw card can go straight to (pass gradeWith on the bid).  # noqa: E501
@@ -28060,11 +29068,14 @@ class BuyerApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.get_buyer_market_purchase_option(async_req=True)
+        >>> thread = api.get_buyer_market_purchase_option(variant_id, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            variant_id (str):
 
         Keyword Args:
+            condition (str): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -28121,6 +29132,8 @@ class BuyerApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['variant_id'] = \
+            variant_id
         return self.get_buyer_market_purchase_option_endpoint.call_with_http_info(**kwargs)
 
     def get_buyer_order_eligibility(
@@ -28596,6 +29609,7 @@ class BuyerApi(object):
             code (str):
 
         Keyword Args:
+            uid (str): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -33803,6 +34817,8 @@ class BuyerApi(object):
 
     def list_buyer_hotspots(
         self,
+        target_type,
+        target_id,
         **kwargs
     ):
         """Shop-the-look tags on a story or lookbook photo: each tagged listing and where it sits on the image (x, y as fractions).  # noqa: E501
@@ -33810,9 +34826,12 @@ class BuyerApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.list_buyer_hotspots(async_req=True)
+        >>> thread = api.list_buyer_hotspots(target_type, target_id, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            target_type (str):
+            target_id (str):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -33871,6 +34890,10 @@ class BuyerApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['target_type'] = \
+            target_type
+        kwargs['target_id'] = \
+            target_id
         return self.list_buyer_hotspots_endpoint.call_with_http_info(**kwargs)
 
     def list_buyer_hunts(
@@ -34463,6 +35486,83 @@ class BuyerApi(object):
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
         return self.list_buyer_loyalty_endpoint.call_with_http_info(**kwargs)
+
+    def list_buyer_loyalty_points(
+        self,
+        club_id,
+        **kwargs
+    ):
+        """Your points history at a club: purchases, hunts, event check-ins, photo reviews, group buys and rewards you redeemed.  # noqa: E501
+
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.list_buyer_loyalty_points(club_id, async_req=True)
+        >>> result = thread.get()
+
+        Args:
+            club_id (str):
+
+        Keyword Args:
+            _return_http_data_only (bool): response data without head status
+                code and headers. Default is True.
+            _preload_content (bool): if False, the urllib3.HTTPResponse object
+                will be returned without reading/decoding response data.
+                Default is True.
+            _request_timeout (int/float/tuple): timeout setting for this request. If
+                one number provided, it will be total request timeout. It can also
+                be a pair (tuple) of (connection, read) timeouts.
+                Default is None.
+            _check_input_type (bool): specifies if type checking
+                should be done one the data sent to the server.
+                Default is True.
+            _check_return_type (bool): specifies if type checking
+                should be done one the data received from the server.
+                Default is True.
+            _spec_property_naming (bool): True if the variable names in the input data
+                are serialized names, as specified in the OpenAPI document.
+                False if the variable names in the input data
+                are pythonic names, e.g. snake case (default)
+            _content_type (str/None): force body content-type.
+                Default is None and content-type will be predicted by allowed
+                content-types and body.
+            _host_index (int/None): specifies the index of the server
+                that we want to use.
+                Default is read from the configuration.
+            async_req (bool): execute request asynchronously
+
+        Returns:
+            ListBuyerLoyaltyPointsResponse
+                If the method is called asynchronously, returns the request
+                thread.
+        """
+        kwargs['async_req'] = kwargs.get(
+            'async_req', False
+        )
+        kwargs['_return_http_data_only'] = kwargs.get(
+            '_return_http_data_only', True
+        )
+        kwargs['_preload_content'] = kwargs.get(
+            '_preload_content', True
+        )
+        kwargs['_request_timeout'] = kwargs.get(
+            '_request_timeout', None
+        )
+        kwargs['_check_input_type'] = kwargs.get(
+            '_check_input_type', True
+        )
+        kwargs['_check_return_type'] = kwargs.get(
+            '_check_return_type', True
+        )
+        kwargs['_spec_property_naming'] = kwargs.get(
+            '_spec_property_naming', False
+        )
+        kwargs['_content_type'] = kwargs.get(
+            '_content_type')
+        kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['club_id'] = \
+            club_id
+        return self.list_buyer_loyalty_points_endpoint.call_with_http_info(**kwargs)
 
     def list_buyer_market_bids(
         self,
@@ -35429,6 +36529,7 @@ class BuyerApi(object):
 
 
         Keyword Args:
+            q (str): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -35792,6 +36893,14 @@ class BuyerApi(object):
             slug (str):
 
         Keyword Args:
+            tag (str): [optional]
+            category (str): [optional]
+            sub (str): [optional]
+            q (str): [optional]
+            sort (str): [optional]
+            f (str): [optional]
+            limit (float): [optional]
+            offset (float): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -38314,6 +39423,7 @@ class BuyerApi(object):
     def update_buyer_board(
         self,
         id,
+        update_buyer_board_request,
         **kwargs
     ):
         """Rename a board, change its description, or make it public / private.  # noqa: E501
@@ -38321,11 +39431,12 @@ class BuyerApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.update_buyer_board(id, async_req=True)
+        >>> thread = api.update_buyer_board(id, update_buyer_board_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             id (str):
+            update_buyer_board_request (UpdateBuyerBoardRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -38386,11 +39497,14 @@ class BuyerApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['id'] = \
             id
+        kwargs['update_buyer_board_request'] = \
+            update_buyer_board_request
         return self.update_buyer_board_endpoint.call_with_http_info(**kwargs)
 
     def update_buyer_board_layout(
         self,
         id,
+        update_buyer_board_layout_request,
         **kwargs
     ):
         """Replace a board’s layout: items by platform listing id or slug, with x, y, w (0–1) and z. At most 40.  # noqa: E501
@@ -38398,11 +39512,12 @@ class BuyerApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.update_buyer_board_layout(id, async_req=True)
+        >>> thread = api.update_buyer_board_layout(id, update_buyer_board_layout_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             id (str):
+            update_buyer_board_layout_request (UpdateBuyerBoardLayoutRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -38463,10 +39578,13 @@ class BuyerApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['id'] = \
             id
+        kwargs['update_buyer_board_layout_request'] = \
+            update_buyer_board_layout_request
         return self.update_buyer_board_layout_endpoint.call_with_http_info(**kwargs)
 
     def update_buyer_collection_set_leaderboard(
         self,
+        update_buyer_collection_set_leaderboard_request,
         **kwargs
     ):
         """Show or hide yourself (by your public handle) on set leaderboards.  # noqa: E501
@@ -38474,9 +39592,11 @@ class BuyerApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.update_buyer_collection_set_leaderboard(async_req=True)
+        >>> thread = api.update_buyer_collection_set_leaderboard(update_buyer_collection_set_leaderboard_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            update_buyer_collection_set_leaderboard_request (UpdateBuyerCollectionSetLeaderboardRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -38535,6 +39655,8 @@ class BuyerApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['update_buyer_collection_set_leaderboard_request'] = \
+            update_buyer_collection_set_leaderboard_request
         return self.update_buyer_collection_set_leaderboard_endpoint.call_with_http_info(**kwargs)
 
     def update_buyer_company(
@@ -38940,6 +40062,7 @@ class BuyerApi(object):
 
 
         Keyword Args:
+            update_buyer_home_request (UpdateBuyerHomeRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -39012,6 +40135,7 @@ class BuyerApi(object):
 
 
         Keyword Args:
+            update_buyer_home_builder_request (UpdateBuyerHomeBuilderRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -39084,6 +40208,7 @@ class BuyerApi(object):
 
 
         Keyword Args:
+            update_buyer_home_layout_request (UpdateBuyerHomeLayoutRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -39141,6 +40266,79 @@ class BuyerApi(object):
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
         return self.update_buyer_home_layout_endpoint.call_with_http_info(**kwargs)
+
+    def update_buyer_home_pet_active(
+        self,
+        **kwargs
+    ):
+        """Walk one of your pets with you in the world, or none (kind: null). Only a pet you have earned.  # noqa: E501
+
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.update_buyer_home_pet_active(async_req=True)
+        >>> result = thread.get()
+
+
+        Keyword Args:
+            update_buyer_home_pet_active_request (UpdateBuyerHomePetActiveRequest): [optional]
+            _return_http_data_only (bool): response data without head status
+                code and headers. Default is True.
+            _preload_content (bool): if False, the urllib3.HTTPResponse object
+                will be returned without reading/decoding response data.
+                Default is True.
+            _request_timeout (int/float/tuple): timeout setting for this request. If
+                one number provided, it will be total request timeout. It can also
+                be a pair (tuple) of (connection, read) timeouts.
+                Default is None.
+            _check_input_type (bool): specifies if type checking
+                should be done one the data sent to the server.
+                Default is True.
+            _check_return_type (bool): specifies if type checking
+                should be done one the data received from the server.
+                Default is True.
+            _spec_property_naming (bool): True if the variable names in the input data
+                are serialized names, as specified in the OpenAPI document.
+                False if the variable names in the input data
+                are pythonic names, e.g. snake case (default)
+            _content_type (str/None): force body content-type.
+                Default is None and content-type will be predicted by allowed
+                content-types and body.
+            _host_index (int/None): specifies the index of the server
+                that we want to use.
+                Default is read from the configuration.
+            async_req (bool): execute request asynchronously
+
+        Returns:
+            UpdateBuyerHomePetActiveResponse
+                If the method is called asynchronously, returns the request
+                thread.
+        """
+        kwargs['async_req'] = kwargs.get(
+            'async_req', False
+        )
+        kwargs['_return_http_data_only'] = kwargs.get(
+            '_return_http_data_only', True
+        )
+        kwargs['_preload_content'] = kwargs.get(
+            '_preload_content', True
+        )
+        kwargs['_request_timeout'] = kwargs.get(
+            '_request_timeout', None
+        )
+        kwargs['_check_input_type'] = kwargs.get(
+            '_check_input_type', True
+        )
+        kwargs['_check_return_type'] = kwargs.get(
+            '_check_return_type', True
+        )
+        kwargs['_spec_property_naming'] = kwargs.get(
+            '_spec_property_naming', False
+        )
+        kwargs['_content_type'] = kwargs.get(
+            '_content_type')
+        kwargs['_host_index'] = kwargs.get('_host_index')
+        return self.update_buyer_home_pet_active_endpoint.call_with_http_info(**kwargs)
 
     def update_buyer_hunt(
         self,
@@ -39391,6 +40589,7 @@ class BuyerApi(object):
             id (str):
 
         Keyword Args:
+            create_buyer_registry_request (CreateBuyerRegistryRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -39455,6 +40654,7 @@ class BuyerApi(object):
         self,
         id,
         platform_listing_id,
+        update_buyer_registry_item_request,
         **kwargs
     ):
         """How many of an item you want (1–50).  # noqa: E501
@@ -39462,12 +40662,13 @@ class BuyerApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.update_buyer_registry_item(id, platform_listing_id, async_req=True)
+        >>> thread = api.update_buyer_registry_item(id, platform_listing_id, update_buyer_registry_item_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             id (str):
             platform_listing_id (str):
+            update_buyer_registry_item_request (UpdateBuyerRegistryItemRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -39530,6 +40731,8 @@ class BuyerApi(object):
             id
         kwargs['platform_listing_id'] = \
             platform_listing_id
+        kwargs['update_buyer_registry_item_request'] = \
+            update_buyer_registry_item_request
         return self.update_buyer_registry_item_endpoint.call_with_http_info(**kwargs)
 
     def update_buyer_subscription(

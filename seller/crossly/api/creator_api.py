@@ -21,8 +21,10 @@ from crossly.model_utils import (  # noqa: F401
     none_type,
     validate_and_convert_types
 )
+from crossly.model.creator.create_creator_experience_key_request import CreateCreatorExperienceKeyRequest
 from crossly.model.creator.create_creator_experience_key_response import CreateCreatorExperienceKeyResponse
 from crossly.model.creator.create_creator_experience_key_response_n201 import CreateCreatorExperienceKeyResponseN201
+from crossly.model.creator.create_creator_experience_key_rotate_request import CreateCreatorExperienceKeyRotateRequest
 from crossly.model.creator.create_creator_experience_key_rotate_response import CreateCreatorExperienceKeyRotateResponse
 from crossly.model.creator.create_creator_experience_key_rotate_response_n201 import CreateCreatorExperienceKeyRotateResponseN201
 from crossly.model.creator.delete_creator_experience_key_response import DeleteCreatorExperienceKeyResponse
@@ -55,6 +57,7 @@ class CreatorApi(object):
             },
             params_map={
                 'all': [
+                    'create_creator_experience_key_request',
                 ],
                 'required': [],
                 'nullable': [
@@ -70,10 +73,13 @@ class CreatorApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_creator_experience_key_request':
+                        (CreateCreatorExperienceKeyRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_creator_experience_key_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -82,7 +88,9 @@ class CreatorApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -100,6 +108,7 @@ class CreatorApi(object):
             params_map={
                 'all': [
                     'id',
+                    'create_creator_experience_key_rotate_request',
                 ],
                 'required': [
                     'id',
@@ -119,12 +128,15 @@ class CreatorApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'create_creator_experience_key_rotate_request':
+                        (CreateCreatorExperienceKeyRotateRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'create_creator_experience_key_rotate_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -133,7 +145,9 @@ class CreatorApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -245,11 +259,14 @@ class CreatorApi(object):
             },
             params_map={
                 'all': [
+                    'include_revoked',
+                    'experience_id',
                 ],
                 'required': [],
                 'nullable': [
                 ],
                 'enum': [
+                    'include_revoked',
                 ],
                 'validation': [
                 ]
@@ -258,12 +275,25 @@ class CreatorApi(object):
                 'validations': {
                 },
                 'allowed_values': {
+                    ('include_revoked',): {
+
+                        "TRUE": "true",
+                        "FALSE": "false"
+                    },
                 },
                 'openapi_types': {
+                    'include_revoked':
+                        (str,),
+                    'experience_id':
+                        (str,),
                 },
                 'attribute_map': {
+                    'include_revoked': 'includeRevoked',
+                    'experience_id': 'experienceId',
                 },
                 'location_map': {
+                    'include_revoked': 'query',
+                    'experience_id': 'query',
                 },
                 'collection_format_map': {
                 }
@@ -291,6 +321,7 @@ class CreatorApi(object):
 
 
         Keyword Args:
+            create_creator_experience_key_request (CreateCreatorExperienceKeyRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -366,6 +397,7 @@ class CreatorApi(object):
             id (str):
 
         Keyword Args:
+            create_creator_experience_key_rotate_request (CreateCreatorExperienceKeyRotateRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -589,6 +621,8 @@ class CreatorApi(object):
 
 
         Keyword Args:
+            include_revoked (str): [optional]
+            experience_id (str): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object

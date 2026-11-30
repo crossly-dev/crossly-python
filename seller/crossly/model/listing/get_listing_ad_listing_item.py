@@ -56,9 +56,9 @@ class GetListingAdListingItem(ModelNormal):
 
     allowed_values = {
         ('status',): {
-            'PENDING': "pending",
             'LIVE': "live",
             'PAUSED': "paused",
+            'PENDING': "pending",
             'FAILED': "failed",
             'ENDED': "ended",
             'REJECTED': "rejected",

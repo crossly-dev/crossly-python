@@ -30,10 +30,10 @@ from crossly.exceptions import ApiAttributeError
 
 
 def lazy_import():
+    from crossly.model.common.amount_currency import AmountCurrency
     from crossly.model.email.list_email_events_item_candidates import ListEmailEventsItemCandidates
-    from crossly.model.email.list_email_events_item_price import ListEmailEventsItemPrice
+    globals()['AmountCurrency'] = AmountCurrency
     globals()['ListEmailEventsItemCandidates'] = ListEmailEventsItemCandidates
-    globals()['ListEmailEventsItemPrice'] = ListEmailEventsItemPrice
 
 
 class ListEmailEventsItem(ModelNormal):
@@ -88,8 +88,9 @@ class ListEmailEventsItem(ModelNormal):
             'platform': (str, none_type,),  # noqa: E501
             'event': (str, none_type,),  # noqa: E501
             'title': (str, none_type,),  # noqa: E501
-            'price': (ListEmailEventsItemPrice,),  # noqa: E501
+            'price': (AmountCurrency,),  # noqa: E501
             'detail': (str, none_type,),  # noqa: E501
+            'detected_event_id': (str, none_type,),  # noqa: E501
         }
 
     @cached_property
@@ -106,6 +107,7 @@ class ListEmailEventsItem(ModelNormal):
         'title': 'title',  # noqa: E501
         'price': 'price',  # noqa: E501
         'detail': 'detail',  # noqa: E501
+        'detected_event_id': 'detectedEventId',  # noqa: E501
     }
 
     read_only_vars = {
@@ -157,8 +159,9 @@ class ListEmailEventsItem(ModelNormal):
             platform (str, none_type): [optional]  # noqa: E501
             event (str, none_type): [optional]  # noqa: E501
             title (str, none_type): What the email said, for the card line (\"Possible sale on Grailed: <title>, $15\").. [optional]  # noqa: E501
-            price (ListEmailEventsItemPrice): [optional]  # noqa: E501
+            price (AmountCurrency): [optional]  # noqa: E501
             detail (str, none_type): [optional]  # noqa: E501
+            detected_event_id (str, none_type): The detected event the email was reported as (email_events.detected_event_id): the card's \"Open in History\".. [optional]  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)
@@ -251,8 +254,9 @@ class ListEmailEventsItem(ModelNormal):
             platform (str, none_type): [optional]  # noqa: E501
             event (str, none_type): [optional]  # noqa: E501
             title (str, none_type): What the email said, for the card line (\"Possible sale on Grailed: <title>, $15\").. [optional]  # noqa: E501
-            price (ListEmailEventsItemPrice): [optional]  # noqa: E501
+            price (AmountCurrency): [optional]  # noqa: E501
             detail (str, none_type): [optional]  # noqa: E501
+            detected_event_id (str, none_type): The detected event the email was reported as (email_events.detected_event_id): the card's \"Open in History\".. [optional]  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)

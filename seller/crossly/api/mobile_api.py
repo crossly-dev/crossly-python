@@ -21,6 +21,7 @@ from crossly.model_utils import (  # noqa: F401
     none_type,
     validate_and_convert_types
 )
+from crossly.model.common.create_mobile_push_token_request import CreateMobilePushTokenRequest
 from crossly.model.common.delete_mobile_push_token_response import DeleteMobilePushTokenResponse
 from crossly.model.common.error import Error
 from crossly.model.common.list_mobile_push_tokens_response import ListMobilePushTokensResponse
@@ -95,8 +96,11 @@ class MobileApi(object):
             },
             params_map={
                 'all': [
+                    'create_mobile_push_token_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_mobile_push_token_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -110,10 +114,13 @@ class MobileApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_mobile_push_token_request':
+                        (CreateMobilePushTokenRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_mobile_push_token_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -122,7 +129,9 @@ class MobileApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -289,6 +298,7 @@ class MobileApi(object):
 
     def create_mobile_push_token(
         self,
+        create_mobile_push_token_request,
         **kwargs
     ):
         """Register an Expo push token for this user.  # noqa: E501
@@ -296,9 +306,11 @@ class MobileApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_mobile_push_token(async_req=True)
+        >>> thread = api.create_mobile_push_token(create_mobile_push_token_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_mobile_push_token_request (CreateMobilePushTokenRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -357,6 +369,8 @@ class MobileApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_mobile_push_token_request'] = \
+            create_mobile_push_token_request
         return self.create_mobile_push_token_endpoint.call_with_http_info(**kwargs)
 
     def delete_mobile_push_token(

@@ -95,7 +95,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_sandbox_simulate_inventory**
-> CreateInboxConversationBulkResponse create_sandbox_simulate_inventory()
+> CreateInboxConversationBulkResponse create_sandbox_simulate_inventory(create_sandbox_simulate_inventory_request)
 
 Change stock (set, increase or decrease); the new quantity is pushed to every channel.
 
@@ -107,6 +107,7 @@ Change stock (set, increase or decrease); the new quantity is pushed to every ch
 import time
 import crossly
 from crossly.api import sandbox_api
+from crossly.model.sandbox.create_sandbox_simulate_inventory_request import CreateSandboxSimulateInventoryRequest
 from crossly.model.inbox.create_inbox_conversation_bulk_response import CreateInboxConversationBulkResponse
 from crossly.model.common.error import Error
 from pprint import pprint
@@ -130,11 +131,17 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = sandbox_api.SandboxApi(api_client)
+    create_sandbox_simulate_inventory_request = CreateSandboxSimulateInventoryRequest(
+        mode="set",
+        value=3.14,
+        inventory_item_id="inventory_item_id_example",
+        sku="sku_example",
+    ) # CreateSandboxSimulateInventoryRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Change stock (set, increase or decrease); the new quantity is pushed to every channel.
-        api_response = api_instance.create_sandbox_simulate_inventory()
+        api_response = api_instance.create_sandbox_simulate_inventory(create_sandbox_simulate_inventory_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling SandboxApi->create_sandbox_simulate_inventory: %s\n" % e)
@@ -142,7 +149,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_sandbox_simulate_inventory_request** | **CreateSandboxSimulateInventoryRequest**|  |
 
 ### Return type
 
@@ -154,7 +164,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -173,7 +183,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_sandbox_simulate_listing_sold_out**
-> CreateSandboxSimulateListingSoldOutResponse create_sandbox_simulate_listing_sold_out()
+> CreateSandboxSimulateListingSoldOutResponse create_sandbox_simulate_listing_sold_out(create_sandbox_simulate_listing_sold_out_request)
 
 A listing sells out on a marketplace with no order (stock moves, other channels delist).
 
@@ -187,6 +197,7 @@ import crossly
 from crossly.api import sandbox_api
 from crossly.model.common.error import Error
 from crossly.model.sandbox.create_sandbox_simulate_listing_sold_out_response import CreateSandboxSimulateListingSoldOutResponse
+from crossly.model.sandbox.create_sandbox_simulate_listing_sold_out_request import CreateSandboxSimulateListingSoldOutRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -208,11 +219,15 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = sandbox_api.SandboxApi(api_client)
+    create_sandbox_simulate_listing_sold_out_request = CreateSandboxSimulateListingSoldOutRequest(
+        listing_id="listing_id_example",
+        platform="platform_example",
+    ) # CreateSandboxSimulateListingSoldOutRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # A listing sells out on a marketplace with no order (stock moves, other channels delist).
-        api_response = api_instance.create_sandbox_simulate_listing_sold_out()
+        api_response = api_instance.create_sandbox_simulate_listing_sold_out(create_sandbox_simulate_listing_sold_out_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling SandboxApi->create_sandbox_simulate_listing_sold_out: %s\n" % e)
@@ -220,7 +235,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_sandbox_simulate_listing_sold_out_request** | **CreateSandboxSimulateListingSoldOutRequest**|  |
 
 ### Return type
 
@@ -232,7 +250,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -251,7 +269,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_sandbox_simulate_order**
-> CreateSandboxSimulateOrderResponse create_sandbox_simulate_order()
+> CreateSandboxSimulateOrderResponse create_sandbox_simulate_order(create_sandbox_simulate_order_request)
 
 Simulate a sale through the real sale pipeline (order.created, sale.detected, stock and cross-channel updates).
 
@@ -264,6 +282,7 @@ import time
 import crossly
 from crossly.api import sandbox_api
 from crossly.model.common.error import Error
+from crossly.model.sandbox.create_sandbox_simulate_order_request import CreateSandboxSimulateOrderRequest
 from crossly.model.sandbox.create_sandbox_simulate_order_response import CreateSandboxSimulateOrderResponse
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -286,11 +305,38 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = sandbox_api.SandboxApi(api_client)
+    create_sandbox_simulate_order_request = CreateSandboxSimulateOrderRequest(
+        lines=[
+            CreateSandboxSimulateOrderRequestLines(
+                listing_id="listing_id_example",
+                sku="sku_example",
+                quantity=3.14,
+                unit_price=3.14,
+            ),
+        ],
+        platform="platform_example",
+        address="inline",
+        buyer=CreateSandboxSimulateOrderRequestBuyer(
+            username="username_example",
+            email="email_example",
+            address=CreateSandboxSimulateOrderAddressRequestAddress(
+                name="name_example",
+                line1="line1_example",
+                city="city_example",
+                state="state_example",
+                zip="zip_example",
+                country="country_example",
+                line2="line2_example",
+                phone="phone_example",
+            ),
+        ),
+        shipping_charged=3.14,
+    ) # CreateSandboxSimulateOrderRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Simulate a sale through the real sale pipeline (order.created, sale.detected, stock and cross-channel updates).
-        api_response = api_instance.create_sandbox_simulate_order()
+        api_response = api_instance.create_sandbox_simulate_order(create_sandbox_simulate_order_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling SandboxApi->create_sandbox_simulate_order: %s\n" % e)
@@ -298,7 +344,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_sandbox_simulate_order_request** | **CreateSandboxSimulateOrderRequest**|  |
 
 ### Return type
 
@@ -310,7 +359,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -329,7 +378,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_sandbox_simulate_order_address**
-> CreateSandboxSimulateOrderAddressResponse create_sandbox_simulate_order_address()
+> CreateSandboxSimulateOrderAddressResponse create_sandbox_simulate_order_address(create_sandbox_simulate_order_address_request)
 
 The buyer address of an order simulated with address \"delayed\" arrives now (order.address_available).
 
@@ -341,6 +390,7 @@ The buyer address of an order simulated with address \"delayed\" arrives now (or
 import time
 import crossly
 from crossly.api import sandbox_api
+from crossly.model.sandbox.create_sandbox_simulate_order_address_request import CreateSandboxSimulateOrderAddressRequest
 from crossly.model.common.error import Error
 from crossly.model.sandbox.create_sandbox_simulate_order_address_response import CreateSandboxSimulateOrderAddressResponse
 from pprint import pprint
@@ -364,11 +414,24 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = sandbox_api.SandboxApi(api_client)
+    create_sandbox_simulate_order_address_request = CreateSandboxSimulateOrderAddressRequest(
+        order_id="order_id_example",
+        address=CreateSandboxSimulateOrderAddressRequestAddress(
+            name="name_example",
+            line1="line1_example",
+            city="city_example",
+            state="state_example",
+            zip="zip_example",
+            country="country_example",
+            line2="line2_example",
+            phone="phone_example",
+        ),
+    ) # CreateSandboxSimulateOrderAddressRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # The buyer address of an order simulated with address \"delayed\" arrives now (order.address_available).
-        api_response = api_instance.create_sandbox_simulate_order_address()
+        api_response = api_instance.create_sandbox_simulate_order_address(create_sandbox_simulate_order_address_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling SandboxApi->create_sandbox_simulate_order_address: %s\n" % e)
@@ -376,7 +439,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_sandbox_simulate_order_address_request** | **CreateSandboxSimulateOrderAddressRequest**|  |
 
 ### Return type
 
@@ -388,7 +454,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -407,7 +473,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_sandbox_simulate_order_cancelled**
-> CreateSandboxSimulateOrderCancelledResponse create_sandbox_simulate_order_cancelled()
+> CreateSandboxSimulateOrderCancelledResponse create_sandbox_simulate_order_cancelled(order_id_reason_request)
 
 The buyer or the marketplace cancels an order (order.cancelled).
 
@@ -421,6 +487,7 @@ import crossly
 from crossly.api import sandbox_api
 from crossly.model.sandbox.create_sandbox_simulate_order_cancelled_response import CreateSandboxSimulateOrderCancelledResponse
 from crossly.model.common.error import Error
+from crossly.model.common.order_id_reason_request import OrderIdReasonRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -442,11 +509,15 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = sandbox_api.SandboxApi(api_client)
+    order_id_reason_request = OrderIdReasonRequest(
+        order_id="order_id_example",
+        reason="reason_example",
+    ) # OrderIdReasonRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # The buyer or the marketplace cancels an order (order.cancelled).
-        api_response = api_instance.create_sandbox_simulate_order_cancelled()
+        api_response = api_instance.create_sandbox_simulate_order_cancelled(order_id_reason_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling SandboxApi->create_sandbox_simulate_order_cancelled: %s\n" % e)
@@ -454,7 +525,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **order_id_reason_request** | **OrderIdReasonRequest**|  |
 
 ### Return type
 
@@ -466,7 +540,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -485,7 +559,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_sandbox_simulate_order_delivered**
-> CreateSandboxSimulateOrderDeliveredResponse create_sandbox_simulate_order_delivered()
+> CreateSandboxSimulateOrderDeliveredResponse create_sandbox_simulate_order_delivered(order_id_reason_request)
 
 The carrier delivers a shipped order (order.delivered).
 
@@ -498,6 +572,7 @@ import time
 import crossly
 from crossly.api import sandbox_api
 from crossly.model.common.error import Error
+from crossly.model.common.order_id_reason_request import OrderIdReasonRequest
 from crossly.model.sandbox.create_sandbox_simulate_order_delivered_response import CreateSandboxSimulateOrderDeliveredResponse
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -520,11 +595,15 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = sandbox_api.SandboxApi(api_client)
+    order_id_reason_request = OrderIdReasonRequest(
+        order_id="order_id_example",
+        reason="reason_example",
+    ) # OrderIdReasonRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # The carrier delivers a shipped order (order.delivered).
-        api_response = api_instance.create_sandbox_simulate_order_delivered()
+        api_response = api_instance.create_sandbox_simulate_order_delivered(order_id_reason_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling SandboxApi->create_sandbox_simulate_order_delivered: %s\n" % e)
@@ -532,7 +611,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **order_id_reason_request** | **OrderIdReasonRequest**|  |
 
 ### Return type
 
@@ -544,7 +626,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -563,7 +645,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_sandbox_simulate_refund**
-> CreateSandboxSimulateRefundResponse create_sandbox_simulate_refund()
+> CreateSandboxSimulateRefundResponse create_sandbox_simulate_refund(create_sandbox_simulate_refund_request)
 
 Refund an order in full or in part (refund.issued).
 
@@ -577,6 +659,7 @@ import crossly
 from crossly.api import sandbox_api
 from crossly.model.sandbox.create_sandbox_simulate_refund_response import CreateSandboxSimulateRefundResponse
 from crossly.model.common.error import Error
+from crossly.model.sandbox.create_sandbox_simulate_refund_request import CreateSandboxSimulateRefundRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -598,11 +681,16 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = sandbox_api.SandboxApi(api_client)
+    create_sandbox_simulate_refund_request = CreateSandboxSimulateRefundRequest(
+        order_id="order_id_example",
+        reason="reason_example",
+        amount=3.14,
+    ) # CreateSandboxSimulateRefundRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Refund an order in full or in part (refund.issued).
-        api_response = api_instance.create_sandbox_simulate_refund()
+        api_response = api_instance.create_sandbox_simulate_refund(create_sandbox_simulate_refund_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling SandboxApi->create_sandbox_simulate_refund: %s\n" % e)
@@ -610,7 +698,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_sandbox_simulate_refund_request** | **CreateSandboxSimulateRefundRequest**|  |
 
 ### Return type
 
@@ -622,7 +713,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -754,11 +845,13 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = sandbox_api.SandboxApi(api_client)
+    limit = 3.14 # float |  (optional)
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
+    # and optional values
     try:
         # The simulated marketplaces' call log: verb, channel, outcome, latency.
-        api_response = api_instance.list_sandbox_events()
+        api_response = api_instance.list_sandbox_events(limit=limit)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling SandboxApi->list_sandbox_events: %s\n" % e)
@@ -766,7 +859,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **limit** | **float**|  | [optional]
 
 ### Return type
 

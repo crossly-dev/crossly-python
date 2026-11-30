@@ -7,11 +7,11 @@ Method | HTTP request | Description
 [**create_pat**](PATApi.md#create_pat) | **POST** /v1/pat | Mint a new PAT. Full token returned ONCE — store it on the client.
 [**delete_pat**](PATApi.md#delete_pat) | **DELETE** /v1/pat/{id} | Revoke a PAT by id.
 [**get_pat_scope**](PATApi.md#get_pat_scope) | **GET** /v1/pat/scopes | List the canonical scope catalog.
-[**list_pat**](PATApi.md#list_pat) | **GET** /v1/pat | List the caller&#39;s PATs (preview only).
+[**list_pat**](PATApi.md#list_pat) | **GET** /v1/pat | List the caller&#39;s PATs (preview only). Optional: q (name or prefix), scope, lastUsed (7d|30d|90d|never|stale), status (active|expired|revoked|all), page, pageSize.
 
 
 # **create_pat**
-> CreatePatResponse create_pat()
+> CreatePatResponse create_pat(create_pat_request)
 
 Mint a new PAT. Full token returned ONCE — store it on the client.
 
@@ -25,6 +25,7 @@ import crossly
 from crossly.api import pat_api
 from crossly.model.common.create_pat_response import CreatePatResponse
 from crossly.model.common.error import Error
+from crossly.model.common.create_pat_request import CreatePatRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -46,11 +47,19 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = pat_api.PATApi(api_client)
+    create_pat_request = CreatePatRequest(
+        name="name_example",
+        scopes=[
+            "scopes_example",
+        ],
+        environment="live",
+        expires_at="expires_at_example",
+    ) # CreatePatRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Mint a new PAT. Full token returned ONCE — store it on the client.
-        api_response = api_instance.create_pat()
+        api_response = api_instance.create_pat(create_pat_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling PATApi->create_pat: %s\n" % e)
@@ -58,7 +67,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_pat_request** | **CreatePatRequest**|  |
 
 ### Return type
 
@@ -70,7 +82,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -251,7 +263,7 @@ This endpoint does not need any parameter.
 # **list_pat**
 > ListPatResponse list_pat()
 
-List the caller's PATs (preview only).
+List the caller's PATs (preview only). Optional: q (name or prefix), scope, lastUsed (7d|30d|90d|never|stale), status (active|expired|revoked|all), page, pageSize.
 
 ### Example
 
@@ -287,7 +299,7 @@ with crossly.ApiClient(configuration) as api_client:
 
     # example, this endpoint has no required or optional parameters
     try:
-        # List the caller's PATs (preview only).
+        # List the caller's PATs (preview only). Optional: q (name or prefix), scope, lastUsed (7d|30d|90d|never|stale), status (active|expired|revoked|all), page, pageSize.
         api_response = api_instance.list_pat()
         pprint(api_response)
     except crossly.ApiException as e:

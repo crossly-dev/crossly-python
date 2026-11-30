@@ -69,8 +69,8 @@ class ListVaultMarketAgentDraftsItem(ModelNormal):
             'CUSTODIAN': "custodian",
         },
         ('status',): {
-            'CANCELLED': "cancelled",
             'EXPIRED': "expired",
+            'CANCELLED': "cancelled",
             'DRAFTED': "drafted",
             'REJECTED': "rejected",
             'PLACING': "placing",

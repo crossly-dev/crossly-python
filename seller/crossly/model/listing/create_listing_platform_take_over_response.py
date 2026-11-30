@@ -65,8 +65,8 @@ class CreateListingPlatformTakeOverResponse(ModelNormal):
         },
         ('ebay_model',): {
             'None': None,
-            'TRADING': "trading",
             'UNKNOWN': "unknown",
+            'TRADING': "trading",
             'INVENTORY_OWN': "inventory_own",
             'INVENTORY_FOREIGN': "inventory_foreign",
         },

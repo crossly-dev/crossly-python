@@ -19,7 +19,7 @@ Method | HTTP request | Description
 
 
 # **create_tcg_creator_game**
-> CreateTcgCreatorGameResponse create_tcg_creator_game()
+> CreateTcgCreatorGameResponse create_tcg_creator_game(create_tcg_creator_game_request)
 
 Submit a card-game package version for review: game.json, cards.json, rules/game.js, thumb.png, art/*.png as { path, base64 }. Checked, conformance-run, art quarantined, then reviewed by a person.
 
@@ -32,6 +32,7 @@ import time
 import crossly
 from crossly.api import tcg_creators_api
 from crossly.model.common.error import Error
+from crossly.model.tcg.create_tcg_creator_game_request import CreateTcgCreatorGameRequest
 from crossly.model.tcg.create_tcg_creator_game_response import CreateTcgCreatorGameResponse
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -54,11 +55,19 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = tcg_creators_api.TCGCreatorsApi(api_client)
+    create_tcg_creator_game_request = CreateTcgCreatorGameRequest(
+        files=[
+            PathBase64(
+                path="path_example",
+                base64="base64_example",
+            ),
+        ],
+    ) # CreateTcgCreatorGameRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Submit a card-game package version for review: game.json, cards.json, rules/game.js, thumb.png, art/*.png as { path, base64 }. Checked, conformance-run, art quarantined, then reviewed by a person.
-        api_response = api_instance.create_tcg_creator_game()
+        api_response = api_instance.create_tcg_creator_game(create_tcg_creator_game_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling TCGCreatorsApi->create_tcg_creator_game: %s\n" % e)
@@ -66,7 +75,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_tcg_creator_game_request** | **CreateTcgCreatorGameRequest**|  |
 
 ### Return type
 
@@ -78,7 +90,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -97,7 +109,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_tcg_creator_game_check**
-> CreateTcgCreatorGameCheckResponse create_tcg_creator_game_check()
+> CreateTcgCreatorGameCheckResponse create_tcg_creator_game_check(create_tcg_creator_game_request)
 
 Check a card-game package exactly as a submission is checked -- the static report and bot games played against your rules in the sandbox -- storing nothing. Files as { path, base64 }.
 
@@ -111,6 +123,7 @@ import crossly
 from crossly.api import tcg_creators_api
 from crossly.model.tcg.create_tcg_creator_game_check_response import CreateTcgCreatorGameCheckResponse
 from crossly.model.common.error import Error
+from crossly.model.tcg.create_tcg_creator_game_request import CreateTcgCreatorGameRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -132,11 +145,19 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = tcg_creators_api.TCGCreatorsApi(api_client)
+    create_tcg_creator_game_request = CreateTcgCreatorGameRequest(
+        files=[
+            PathBase64(
+                path="path_example",
+                base64="base64_example",
+            ),
+        ],
+    ) # CreateTcgCreatorGameRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Check a card-game package exactly as a submission is checked -- the static report and bot games played against your rules in the sandbox -- storing nothing. Files as { path, base64 }.
-        api_response = api_instance.create_tcg_creator_game_check()
+        api_response = api_instance.create_tcg_creator_game_check(create_tcg_creator_game_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling TCGCreatorsApi->create_tcg_creator_game_check: %s\n" % e)
@@ -144,7 +165,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_tcg_creator_game_request** | **CreateTcgCreatorGameRequest**|  |
 
 ### Return type
 
@@ -156,7 +180,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -273,6 +297,7 @@ import crossly
 from crossly.api import tcg_creators_api
 from crossly.model.tcg.create_tcg_starter_response import CreateTcgStarterResponse
 from crossly.model.common.error import Error
+from crossly.model.tcg.create_tcg_creator_game_starter_request import CreateTcgCreatorGameStarterRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -295,11 +320,23 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = tcg_creators_api.TCGCreatorsApi(api_client)
     id = "id_example" # str | 
+    create_tcg_creator_game_starter_request = CreateTcgCreatorGameStarterRequest(
+        key="key_example",
+    ) # CreateTcgCreatorGameStarterRequest |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # Claim a creator game's free starter deck by its key (once per account; account-bound, never tradeable).
         api_response = api_instance.create_tcg_creator_game_starter(id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling TCGCreatorsApi->create_tcg_creator_game_starter: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Claim a creator game's free starter deck by its key (once per account; account-bound, never tradeable).
+        api_response = api_instance.create_tcg_creator_game_starter(id, create_tcg_creator_game_starter_request=create_tcg_creator_game_starter_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling TCGCreatorsApi->create_tcg_creator_game_starter: %s\n" % e)
@@ -311,6 +348,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **create_tcg_creator_game_starter_request** | **CreateTcgCreatorGameStarterRequest**|  | [optional]
 
 ### Return type
 
@@ -322,7 +360,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 

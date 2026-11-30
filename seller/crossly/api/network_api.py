@@ -27,6 +27,7 @@ from crossly.model.network.get_network_pool_response import GetNetworkPoolRespon
 from crossly.model.network.get_network_pool_size_response import GetNetworkPoolSizeResponse
 from crossly.model.network.list_network_pool_log_response import ListNetworkPoolLogResponse
 from crossly.model.common.ok_response import OkResponse
+from crossly.model.network.update_network_pool_request import UpdateNetworkPoolRequest
 
 
 class NetworkApi(object):
@@ -284,8 +285,11 @@ class NetworkApi(object):
             },
             params_map={
                 'all': [
+                    'update_network_pool_request',
                 ],
-                'required': [],
+                'required': [
+                    'update_network_pool_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -299,10 +303,13 @@ class NetworkApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'update_network_pool_request':
+                        (UpdateNetworkPoolRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'update_network_pool_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -311,7 +318,9 @@ class NetworkApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -679,6 +688,7 @@ class NetworkApi(object):
 
     def update_network_pool(
         self,
+        update_network_pool_request,
         **kwargs
     ):
         """Update per-action toggles + platforms on pool membership.  # noqa: E501
@@ -686,9 +696,11 @@ class NetworkApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.update_network_pool(async_req=True)
+        >>> thread = api.update_network_pool(update_network_pool_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            update_network_pool_request (UpdateNetworkPoolRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -747,5 +759,7 @@ class NetworkApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['update_network_pool_request'] = \
+            update_network_pool_request
         return self.update_network_pool_endpoint.call_with_http_info(**kwargs)
 

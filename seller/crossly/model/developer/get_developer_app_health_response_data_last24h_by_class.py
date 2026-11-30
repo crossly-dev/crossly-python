@@ -77,8 +77,8 @@ class GetDeveloperAppHealthResponseDataLast24hByClass(ModelNormal):
         return {
             '_2xx': (float,),  # noqa: E501
             '_3xx': (float,),  # noqa: E501
-            '_4xx': (float,),  # noqa: E501
             '_5xx': (float,),  # noqa: E501
+            '_4xx': (float,),  # noqa: E501
         }
 
     @cached_property
@@ -89,8 +89,8 @@ class GetDeveloperAppHealthResponseDataLast24hByClass(ModelNormal):
     attribute_map = {
         '_2xx': '2xx',  # noqa: E501
         '_3xx': '3xx',  # noqa: E501
-        '_4xx': '4xx',  # noqa: E501
         '_5xx': '5xx',  # noqa: E501
+        '_4xx': '4xx',  # noqa: E501
     }
 
     read_only_vars = {
@@ -100,14 +100,14 @@ class GetDeveloperAppHealthResponseDataLast24hByClass(ModelNormal):
 
     @classmethod
     @convert_js_args_to_python_args
-    def _from_openapi_data(cls, _2xx, _3xx, _4xx, _5xx, *args, **kwargs):  # noqa: E501
+    def _from_openapi_data(cls, _2xx, _3xx, _5xx, _4xx, *args, **kwargs):  # noqa: E501
         """GetDeveloperAppHealthResponseDataLast24hByClass - a model defined in OpenAPI
 
         Args:
             _2xx (float):
             _3xx (float):
-            _4xx (float):
             _5xx (float):
+            _4xx (float):
 
         Keyword Args:
             _check_type (bool): if True, values for parameters in openapi_types
@@ -169,8 +169,8 @@ class GetDeveloperAppHealthResponseDataLast24hByClass(ModelNormal):
 
         self._2xx = _2xx
         self._3xx = _3xx
-        self._4xx = _4xx
         self._5xx = _5xx
+        self._4xx = _4xx
         for var_name, var_value in kwargs.items():
             if var_name not in self.attribute_map and \
                         self._configuration is not None and \
@@ -191,14 +191,14 @@ class GetDeveloperAppHealthResponseDataLast24hByClass(ModelNormal):
     ])
 
     @convert_js_args_to_python_args
-    def __init__(self, _2xx, _3xx, _4xx, _5xx, *args, **kwargs):  # noqa: E501
+    def __init__(self, _2xx, _3xx, _5xx, _4xx, *args, **kwargs):  # noqa: E501
         """GetDeveloperAppHealthResponseDataLast24hByClass - a model defined in OpenAPI
 
         Args:
             _2xx (float):
             _3xx (float):
-            _4xx (float):
             _5xx (float):
+            _4xx (float):
 
         Keyword Args:
             _check_type (bool): if True, values for parameters in openapi_types
@@ -258,8 +258,8 @@ class GetDeveloperAppHealthResponseDataLast24hByClass(ModelNormal):
 
         self._2xx = _2xx
         self._3xx = _3xx
-        self._4xx = _4xx
         self._5xx = _5xx
+        self._4xx = _4xx
         for var_name, var_value in kwargs.items():
             if var_name not in self.attribute_map and \
                         self._configuration is not None and \

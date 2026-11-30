@@ -108,8 +108,8 @@ class GetWholesaleOverviewResponseDataProfile(ModelNormal):
             'logo_url': (str, none_type,),  # noqa: E501
             'banner_url': (str, none_type,),  # noqa: E501
             'return_policy': (str, none_type,),  # noqa: E501
-            'return_preset_id': (str, none_type,),  # noqa: E501
             'shipping_preset_id': (str, none_type,),  # noqa: E501
+            'return_preset_id': (str, none_type,),  # noqa: E501
             'payment_preset_id': (str, none_type,),  # noqa: E501
             'ships_from_region': (str, none_type,),  # noqa: E501
             'directory_blurb': (str, none_type,),  # noqa: E501
@@ -156,8 +156,8 @@ class GetWholesaleOverviewResponseDataProfile(ModelNormal):
         'logo_url': 'logoUrl',  # noqa: E501
         'banner_url': 'bannerUrl',  # noqa: E501
         'return_policy': 'returnPolicy',  # noqa: E501
-        'return_preset_id': 'returnPresetId',  # noqa: E501
         'shipping_preset_id': 'shippingPresetId',  # noqa: E501
+        'return_preset_id': 'returnPresetId',  # noqa: E501
         'payment_preset_id': 'paymentPresetId',  # noqa: E501
         'ships_from_region': 'shipsFromRegion',  # noqa: E501
         'directory_blurb': 'directoryBlurb',  # noqa: E501
@@ -241,8 +241,8 @@ class GetWholesaleOverviewResponseDataProfile(ModelNormal):
             logo_url (str, none_type): [optional]  # noqa: E501
             banner_url (str, none_type): [optional]  # noqa: E501
             return_policy (str, none_type): [optional]  # noqa: E501
-            return_preset_id (str, none_type): [optional]  # noqa: E501
             shipping_preset_id (str, none_type): [optional]  # noqa: E501
+            return_preset_id (str, none_type): [optional]  # noqa: E501
             payment_preset_id (str, none_type): [optional]  # noqa: E501
             ships_from_region (str, none_type): [optional]  # noqa: E501
             directory_blurb (str, none_type): [optional]  # noqa: E501
@@ -378,8 +378,8 @@ class GetWholesaleOverviewResponseDataProfile(ModelNormal):
             logo_url (str, none_type): [optional]  # noqa: E501
             banner_url (str, none_type): [optional]  # noqa: E501
             return_policy (str, none_type): [optional]  # noqa: E501
-            return_preset_id (str, none_type): [optional]  # noqa: E501
             shipping_preset_id (str, none_type): [optional]  # noqa: E501
+            return_preset_id (str, none_type): [optional]  # noqa: E501
             payment_preset_id (str, none_type): [optional]  # noqa: E501
             ships_from_region (str, none_type): [optional]  # noqa: E501
             directory_blurb (str, none_type): [optional]  # noqa: E501

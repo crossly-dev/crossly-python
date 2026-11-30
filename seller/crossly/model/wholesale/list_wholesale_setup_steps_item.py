@@ -59,16 +59,16 @@ class ListWholesaleSetupStepsItem(ModelNormal):
             'LIVE': "live",
             'CATALOG': "catalog",
             'RETURNS': "returns",
+            'PROFILE': "profile",
             'VISIBILITY': "visibility",
             'PAYMENT': "payment",
             'SHIPS_FROM': "ships_from",
-            'PROFILE': "profile",
         },
         ('tab',): {
             'INVOICES': "invoices",
+            'PROFILE': "profile",
             'BUYERS': "buyers",
             'CATALOGS': "catalogs",
-            'PROFILE': "profile",
         },
     }
 

@@ -30,8 +30,8 @@ from crossly.exceptions import ApiAttributeError
 
 
 def lazy_import():
-    from crossly.model.world.create_world_space_role_response_data import CreateWorldSpaceRoleResponseData
-    globals()['CreateWorldSpaceRoleResponseData'] = CreateWorldSpaceRoleResponseData
+    from crossly.model.world.create_world_space_role_request import CreateWorldSpaceRoleRequest
+    globals()['CreateWorldSpaceRoleRequest'] = CreateWorldSpaceRoleRequest
 
 
 class CreateWorldSpaceRoleResponse(ModelNormal):
@@ -80,7 +80,7 @@ class CreateWorldSpaceRoleResponse(ModelNormal):
         """
         lazy_import()
         return {
-            'data': (CreateWorldSpaceRoleResponseData,),  # noqa: E501
+            'data': (CreateWorldSpaceRoleRequest,),  # noqa: E501
         }
 
     @cached_property
@@ -103,7 +103,7 @@ class CreateWorldSpaceRoleResponse(ModelNormal):
         """CreateWorldSpaceRoleResponse - a model defined in OpenAPI
 
         Args:
-            data (CreateWorldSpaceRoleResponseData):
+            data (CreateWorldSpaceRoleRequest):
 
         Keyword Args:
             _check_type (bool): if True, values for parameters in openapi_types
@@ -188,7 +188,7 @@ class CreateWorldSpaceRoleResponse(ModelNormal):
         """CreateWorldSpaceRoleResponse - a model defined in OpenAPI
 
         Args:
-            data (CreateWorldSpaceRoleResponseData):
+            data (CreateWorldSpaceRoleRequest):
 
         Keyword Args:
             _check_type (bool): if True, values for parameters in openapi_types

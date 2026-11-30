@@ -23,15 +23,21 @@ from crossly.model_utils import (  # noqa: F401
 )
 from crossly.model.inbox.create_inbox_conversation_bulk_response import CreateInboxConversationBulkResponse
 from crossly.model.sandbox.create_sandbox_reset_response import CreateSandboxResetResponse
+from crossly.model.sandbox.create_sandbox_simulate_inventory_request import CreateSandboxSimulateInventoryRequest
+from crossly.model.sandbox.create_sandbox_simulate_listing_sold_out_request import CreateSandboxSimulateListingSoldOutRequest
 from crossly.model.sandbox.create_sandbox_simulate_listing_sold_out_response import CreateSandboxSimulateListingSoldOutResponse
+from crossly.model.sandbox.create_sandbox_simulate_order_address_request import CreateSandboxSimulateOrderAddressRequest
 from crossly.model.sandbox.create_sandbox_simulate_order_address_response import CreateSandboxSimulateOrderAddressResponse
 from crossly.model.sandbox.create_sandbox_simulate_order_cancelled_response import CreateSandboxSimulateOrderCancelledResponse
 from crossly.model.sandbox.create_sandbox_simulate_order_delivered_response import CreateSandboxSimulateOrderDeliveredResponse
+from crossly.model.sandbox.create_sandbox_simulate_order_request import CreateSandboxSimulateOrderRequest
 from crossly.model.sandbox.create_sandbox_simulate_order_response import CreateSandboxSimulateOrderResponse
+from crossly.model.sandbox.create_sandbox_simulate_refund_request import CreateSandboxSimulateRefundRequest
 from crossly.model.sandbox.create_sandbox_simulate_refund_response import CreateSandboxSimulateRefundResponse
 from crossly.model.common.error import Error
 from crossly.model.sandbox.get_sandbox_response import GetSandboxResponse
 from crossly.model.sandbox.list_sandbox_events_response import ListSandboxEventsResponse
+from crossly.model.common.order_id_reason_request import OrderIdReasonRequest
 
 
 class SandboxApi(object):
@@ -102,8 +108,11 @@ class SandboxApi(object):
             },
             params_map={
                 'all': [
+                    'create_sandbox_simulate_inventory_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_sandbox_simulate_inventory_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -117,10 +126,13 @@ class SandboxApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_sandbox_simulate_inventory_request':
+                        (CreateSandboxSimulateInventoryRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_sandbox_simulate_inventory_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -129,7 +141,9 @@ class SandboxApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -146,8 +160,11 @@ class SandboxApi(object):
             },
             params_map={
                 'all': [
+                    'create_sandbox_simulate_listing_sold_out_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_sandbox_simulate_listing_sold_out_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -161,10 +178,13 @@ class SandboxApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_sandbox_simulate_listing_sold_out_request':
+                        (CreateSandboxSimulateListingSoldOutRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_sandbox_simulate_listing_sold_out_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -173,7 +193,9 @@ class SandboxApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -190,8 +212,11 @@ class SandboxApi(object):
             },
             params_map={
                 'all': [
+                    'create_sandbox_simulate_order_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_sandbox_simulate_order_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -205,10 +230,13 @@ class SandboxApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_sandbox_simulate_order_request':
+                        (CreateSandboxSimulateOrderRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_sandbox_simulate_order_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -217,7 +245,9 @@ class SandboxApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -234,8 +264,11 @@ class SandboxApi(object):
             },
             params_map={
                 'all': [
+                    'create_sandbox_simulate_order_address_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_sandbox_simulate_order_address_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -249,10 +282,13 @@ class SandboxApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_sandbox_simulate_order_address_request':
+                        (CreateSandboxSimulateOrderAddressRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_sandbox_simulate_order_address_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -261,7 +297,9 @@ class SandboxApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -278,8 +316,11 @@ class SandboxApi(object):
             },
             params_map={
                 'all': [
+                    'order_id_reason_request',
                 ],
-                'required': [],
+                'required': [
+                    'order_id_reason_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -293,10 +334,13 @@ class SandboxApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'order_id_reason_request':
+                        (OrderIdReasonRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'order_id_reason_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -305,7 +349,9 @@ class SandboxApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -322,8 +368,11 @@ class SandboxApi(object):
             },
             params_map={
                 'all': [
+                    'order_id_reason_request',
                 ],
-                'required': [],
+                'required': [
+                    'order_id_reason_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -337,10 +386,13 @@ class SandboxApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'order_id_reason_request':
+                        (OrderIdReasonRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'order_id_reason_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -349,7 +401,9 @@ class SandboxApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -366,8 +420,11 @@ class SandboxApi(object):
             },
             params_map={
                 'all': [
+                    'create_sandbox_simulate_refund_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_sandbox_simulate_refund_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -381,10 +438,13 @@ class SandboxApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_sandbox_simulate_refund_request':
+                        (CreateSandboxSimulateRefundRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_sandbox_simulate_refund_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -393,7 +453,9 @@ class SandboxApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -454,6 +516,7 @@ class SandboxApi(object):
             },
             params_map={
                 'all': [
+                    'limit',
                 ],
                 'required': [],
                 'nullable': [
@@ -469,10 +532,14 @@ class SandboxApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'limit':
+                        (float,),
                 },
                 'attribute_map': {
+                    'limit': 'limit',
                 },
                 'location_map': {
+                    'limit': 'query',
                 },
                 'collection_format_map': {
                 }
@@ -560,6 +627,7 @@ class SandboxApi(object):
 
     def create_sandbox_simulate_inventory(
         self,
+        create_sandbox_simulate_inventory_request,
         **kwargs
     ):
         """Change stock (set, increase or decrease); the new quantity is pushed to every channel.  # noqa: E501
@@ -567,9 +635,11 @@ class SandboxApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_sandbox_simulate_inventory(async_req=True)
+        >>> thread = api.create_sandbox_simulate_inventory(create_sandbox_simulate_inventory_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_sandbox_simulate_inventory_request (CreateSandboxSimulateInventoryRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -628,10 +698,13 @@ class SandboxApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_sandbox_simulate_inventory_request'] = \
+            create_sandbox_simulate_inventory_request
         return self.create_sandbox_simulate_inventory_endpoint.call_with_http_info(**kwargs)
 
     def create_sandbox_simulate_listing_sold_out(
         self,
+        create_sandbox_simulate_listing_sold_out_request,
         **kwargs
     ):
         """A listing sells out on a marketplace with no order (stock moves, other channels delist).  # noqa: E501
@@ -639,9 +712,11 @@ class SandboxApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_sandbox_simulate_listing_sold_out(async_req=True)
+        >>> thread = api.create_sandbox_simulate_listing_sold_out(create_sandbox_simulate_listing_sold_out_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_sandbox_simulate_listing_sold_out_request (CreateSandboxSimulateListingSoldOutRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -700,10 +775,13 @@ class SandboxApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_sandbox_simulate_listing_sold_out_request'] = \
+            create_sandbox_simulate_listing_sold_out_request
         return self.create_sandbox_simulate_listing_sold_out_endpoint.call_with_http_info(**kwargs)
 
     def create_sandbox_simulate_order(
         self,
+        create_sandbox_simulate_order_request,
         **kwargs
     ):
         """Simulate a sale through the real sale pipeline (order.created, sale.detected, stock and cross-channel updates).  # noqa: E501
@@ -711,9 +789,11 @@ class SandboxApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_sandbox_simulate_order(async_req=True)
+        >>> thread = api.create_sandbox_simulate_order(create_sandbox_simulate_order_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_sandbox_simulate_order_request (CreateSandboxSimulateOrderRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -772,10 +852,13 @@ class SandboxApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_sandbox_simulate_order_request'] = \
+            create_sandbox_simulate_order_request
         return self.create_sandbox_simulate_order_endpoint.call_with_http_info(**kwargs)
 
     def create_sandbox_simulate_order_address(
         self,
+        create_sandbox_simulate_order_address_request,
         **kwargs
     ):
         """The buyer address of an order simulated with address \"delayed\" arrives now (order.address_available).  # noqa: E501
@@ -783,9 +866,11 @@ class SandboxApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_sandbox_simulate_order_address(async_req=True)
+        >>> thread = api.create_sandbox_simulate_order_address(create_sandbox_simulate_order_address_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_sandbox_simulate_order_address_request (CreateSandboxSimulateOrderAddressRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -844,10 +929,13 @@ class SandboxApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_sandbox_simulate_order_address_request'] = \
+            create_sandbox_simulate_order_address_request
         return self.create_sandbox_simulate_order_address_endpoint.call_with_http_info(**kwargs)
 
     def create_sandbox_simulate_order_cancelled(
         self,
+        order_id_reason_request,
         **kwargs
     ):
         """The buyer or the marketplace cancels an order (order.cancelled).  # noqa: E501
@@ -855,9 +943,11 @@ class SandboxApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_sandbox_simulate_order_cancelled(async_req=True)
+        >>> thread = api.create_sandbox_simulate_order_cancelled(order_id_reason_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            order_id_reason_request (OrderIdReasonRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -916,10 +1006,13 @@ class SandboxApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['order_id_reason_request'] = \
+            order_id_reason_request
         return self.create_sandbox_simulate_order_cancelled_endpoint.call_with_http_info(**kwargs)
 
     def create_sandbox_simulate_order_delivered(
         self,
+        order_id_reason_request,
         **kwargs
     ):
         """The carrier delivers a shipped order (order.delivered).  # noqa: E501
@@ -927,9 +1020,11 @@ class SandboxApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_sandbox_simulate_order_delivered(async_req=True)
+        >>> thread = api.create_sandbox_simulate_order_delivered(order_id_reason_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            order_id_reason_request (OrderIdReasonRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -988,10 +1083,13 @@ class SandboxApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['order_id_reason_request'] = \
+            order_id_reason_request
         return self.create_sandbox_simulate_order_delivered_endpoint.call_with_http_info(**kwargs)
 
     def create_sandbox_simulate_refund(
         self,
+        create_sandbox_simulate_refund_request,
         **kwargs
     ):
         """Refund an order in full or in part (refund.issued).  # noqa: E501
@@ -999,9 +1097,11 @@ class SandboxApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_sandbox_simulate_refund(async_req=True)
+        >>> thread = api.create_sandbox_simulate_refund(create_sandbox_simulate_refund_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_sandbox_simulate_refund_request (CreateSandboxSimulateRefundRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -1060,6 +1160,8 @@ class SandboxApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_sandbox_simulate_refund_request'] = \
+            create_sandbox_simulate_refund_request
         return self.create_sandbox_simulate_refund_endpoint.call_with_http_info(**kwargs)
 
     def get_sandbox(
@@ -1148,6 +1250,7 @@ class SandboxApi(object):
 
 
         Keyword Args:
+            limit (float): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object

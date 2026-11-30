@@ -91,6 +91,7 @@ class GetStorefrontOnboardingResponseStorefront(ModelNormal):
             'slug': (str,),  # noqa: E501
             'name_auto': (bool,),  # noqa: E501
             'onboarded_at': (datetime, none_type,),  # noqa: E501
+            'currency': (str, none_type,),  # noqa: E501
         }
 
     @cached_property
@@ -109,6 +110,7 @@ class GetStorefrontOnboardingResponseStorefront(ModelNormal):
         'slug': 'slug',  # noqa: E501
         'name_auto': 'nameAuto',  # noqa: E501
         'onboarded_at': 'onboardedAt',  # noqa: E501
+        'currency': 'currency',  # noqa: E501
     }
 
     read_only_vars = {
@@ -164,6 +166,7 @@ class GetStorefrontOnboardingResponseStorefront(ModelNormal):
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
             onboarded_at (datetime, none_type): [optional]  # noqa: E501
+            currency (str, none_type): [optional]  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)
@@ -266,6 +269,7 @@ class GetStorefrontOnboardingResponseStorefront(ModelNormal):
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
             onboarded_at (datetime, none_type): [optional]  # noqa: E501
+            currency (str, none_type): [optional]  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)

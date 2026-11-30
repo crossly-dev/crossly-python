@@ -66,8 +66,8 @@ class GetWorldSearchResponseDataResults(ModelNormal):
         ('genre',): {
             'SHOPPING': "shopping",
             'OTHER': "other",
-            'STRATEGY': "strategy",
             'SOCIAL': "social",
+            'STRATEGY': "strategy",
             'HANGOUT': "hangout",
             'SIMULATION': "simulation",
             'OBBY': "obby",

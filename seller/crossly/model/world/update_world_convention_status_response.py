@@ -30,8 +30,8 @@ from crossly.exceptions import ApiAttributeError
 
 
 def lazy_import():
-    from crossly.model.world.update_world_convention_status_response_data import UpdateWorldConventionStatusResponseData
-    globals()['UpdateWorldConventionStatusResponseData'] = UpdateWorldConventionStatusResponseData
+    from crossly.model.world.update_world_convention_status_request import UpdateWorldConventionStatusRequest
+    globals()['UpdateWorldConventionStatusRequest'] = UpdateWorldConventionStatusRequest
 
 
 class UpdateWorldConventionStatusResponse(ModelNormal):
@@ -80,7 +80,7 @@ class UpdateWorldConventionStatusResponse(ModelNormal):
         """
         lazy_import()
         return {
-            'data': (UpdateWorldConventionStatusResponseData,),  # noqa: E501
+            'data': (UpdateWorldConventionStatusRequest,),  # noqa: E501
         }
 
     @cached_property
@@ -103,7 +103,7 @@ class UpdateWorldConventionStatusResponse(ModelNormal):
         """UpdateWorldConventionStatusResponse - a model defined in OpenAPI
 
         Args:
-            data (UpdateWorldConventionStatusResponseData):
+            data (UpdateWorldConventionStatusRequest):
 
         Keyword Args:
             _check_type (bool): if True, values for parameters in openapi_types
@@ -188,7 +188,7 @@ class UpdateWorldConventionStatusResponse(ModelNormal):
         """UpdateWorldConventionStatusResponse - a model defined in OpenAPI
 
         Args:
-            data (UpdateWorldConventionStatusResponseData):
+            data (UpdateWorldConventionStatusRequest):
 
         Keyword Args:
             _check_type (bool): if True, values for parameters in openapi_types

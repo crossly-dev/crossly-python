@@ -72,7 +72,7 @@ Method | HTTP request | Description
 
 
 # **create_cbx_accrual**
-> CreateCbxAccrualResponse create_cbx_accrual()
+> CreateCbxAccrualResponse create_cbx_accrual(create_cbx_accrual_request)
 
 Record cashback a user earned, in cents.
 
@@ -88,6 +88,7 @@ import crossly
 from crossly.api import cbx_api
 from crossly.model.cbx.create_cbx_accrual_response import CreateCbxAccrualResponse
 from crossly.model.common.error import Error
+from crossly.model.cbx.create_cbx_accrual_request import CreateCbxAccrualRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -109,11 +110,18 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = cbx_api.CBXApi(api_client)
+    create_cbx_accrual_request = CreateCbxAccrualRequest(
+        subject_id="subject_id_example",
+        cents=3.14,
+        source_external_id="source_external_id_example",
+        source_kind="campaign",
+        maturation_days=3.14,
+    ) # CreateCbxAccrualRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Record cashback a user earned, in cents.
-        api_response = api_instance.create_cbx_accrual()
+        api_response = api_instance.create_cbx_accrual(create_cbx_accrual_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling CBXApi->create_cbx_accrual: %s\n" % e)
@@ -121,7 +129,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_cbx_accrual_request** | **CreateCbxAccrualRequest**|  |
 
 ### Return type
 
@@ -133,7 +144,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -152,7 +163,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_cbx_accrual_purchase**
-> CreateCbxAccrualPurchaseResponse create_cbx_accrual_purchase()
+> CreateCbxAccrualPurchaseResponse create_cbx_accrual_purchase(create_cbx_accrual_purchase_request)
 
 Accrue cashback for an order at the resolved rate.
 
@@ -168,6 +179,7 @@ import crossly
 from crossly.api import cbx_api
 from crossly.model.cbx.create_cbx_accrual_purchase_response import CreateCbxAccrualPurchaseResponse
 from crossly.model.common.error import Error
+from crossly.model.cbx.create_cbx_accrual_purchase_request import CreateCbxAccrualPurchaseRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -189,11 +201,22 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = cbx_api.CBXApi(api_client)
+    create_cbx_accrual_purchase_request = CreateCbxAccrualPurchaseRequest(
+        subject_id="subject_id_example",
+        paid_cents=3.14,
+        external_id="external_id_example",
+        tier_slug="tier_slug_example",
+        target=CreateCbxAccrualPurchaseRequestTarget(
+            category="category_example",
+            sku="sku_example",
+            collection="collection_example",
+        ),
+    ) # CreateCbxAccrualPurchaseRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Accrue cashback for an order at the resolved rate.
-        api_response = api_instance.create_cbx_accrual_purchase()
+        api_response = api_instance.create_cbx_accrual_purchase(create_cbx_accrual_purchase_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling CBXApi->create_cbx_accrual_purchase: %s\n" % e)
@@ -201,7 +224,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_cbx_accrual_purchase_request** | **CreateCbxAccrualPurchaseRequest**|  |
 
 ### Return type
 
@@ -213,7 +239,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -232,7 +258,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_cbx_accrual_reverse**
-> CreateCbxSpendReverseResponse create_cbx_accrual_reverse(accrual_id)
+> CreateCbxSpendReverseResponse create_cbx_accrual_reverse(accrual_id, reason_request)
 
 Claw back a pending accrual — a refund, a cancellation, fraud.
 
@@ -247,6 +273,7 @@ import time
 import crossly
 from crossly.api import cbx_api
 from crossly.model.cbx.create_cbx_spend_reverse_response import CreateCbxSpendReverseResponse
+from crossly.model.common.reason_request import ReasonRequest
 from crossly.model.common.error import Error
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -270,11 +297,14 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = cbx_api.CBXApi(api_client)
     accrual_id = "accrualId_example" # str | 
+    reason_request = ReasonRequest(
+        reason="reason_example",
+    ) # ReasonRequest | 
 
     # example passing only required values which don't have defaults set
     try:
         # Claw back a pending accrual — a refund, a cancellation, fraud.
-        api_response = api_instance.create_cbx_accrual_reverse(accrual_id)
+        api_response = api_instance.create_cbx_accrual_reverse(accrual_id, reason_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling CBXApi->create_cbx_accrual_reverse: %s\n" % e)
@@ -286,6 +316,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **accrual_id** | **str**|  |
+ **reason_request** | **ReasonRequest**|  |
 
 ### Return type
 
@@ -297,7 +328,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -316,7 +347,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_cbx_ad_credit_purchase**
-> CreateCbxAdCreditPurchaseResponse create_cbx_ad_credit_purchase()
+> CreateCbxAdCreditPurchaseResponse create_cbx_ad_credit_purchase(create_cbx_ad_credit_purchase_request)
 
 Claim ad credit against a CBX transfer you sent.
 
@@ -332,6 +363,7 @@ import crossly
 from crossly.api import cbx_api
 from crossly.model.common.error import Error
 from crossly.model.cbx.create_cbx_ad_credit_purchase_response import CreateCbxAdCreditPurchaseResponse
+from crossly.model.cbx.create_cbx_ad_credit_purchase_request import CreateCbxAdCreditPurchaseRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -353,11 +385,14 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = cbx_api.CBXApi(api_client)
+    create_cbx_ad_credit_purchase_request = CreateCbxAdCreditPurchaseRequest(
+        tx_sig="tx_sig_example",
+    ) # CreateCbxAdCreditPurchaseRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Claim ad credit against a CBX transfer you sent.
-        api_response = api_instance.create_cbx_ad_credit_purchase()
+        api_response = api_instance.create_cbx_ad_credit_purchase(create_cbx_ad_credit_purchase_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling CBXApi->create_cbx_ad_credit_purchase: %s\n" % e)
@@ -365,7 +400,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_cbx_ad_credit_purchase_request** | **CreateCbxAdCreditPurchaseRequest**|  |
 
 ### Return type
 
@@ -377,7 +415,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -396,7 +434,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_cbx_ad_credit_quote**
-> CreateCbxAdCreditQuoteResponse create_cbx_ad_credit_quote()
+> CreateCbxAdCreditQuoteResponse create_cbx_ad_credit_quote(create_cbx_subject_stake_request)
 
 What a given number of tokens buys in ad credit.
 
@@ -411,6 +449,7 @@ import time
 import crossly
 from crossly.api import cbx_api
 from crossly.model.cbx.create_cbx_ad_credit_quote_response import CreateCbxAdCreditQuoteResponse
+from crossly.model.cbx.create_cbx_subject_stake_request import CreateCbxSubjectStakeRequest
 from crossly.model.common.error import Error
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -433,11 +472,14 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = cbx_api.CBXApi(api_client)
+    create_cbx_subject_stake_request = CreateCbxSubjectStakeRequest(
+        base_units=None,
+    ) # CreateCbxSubjectStakeRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # What a given number of tokens buys in ad credit.
-        api_response = api_instance.create_cbx_ad_credit_quote()
+        api_response = api_instance.create_cbx_ad_credit_quote(create_cbx_subject_stake_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling CBXApi->create_cbx_ad_credit_quote: %s\n" % e)
@@ -445,7 +487,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_cbx_subject_stake_request** | **CreateCbxSubjectStakeRequest**|  |
 
 ### Return type
 
@@ -457,7 +502,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -476,7 +521,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_cbx_ad_credit_spend**
-> CreateCbxAdCreditSpendResponse create_cbx_ad_credit_spend()
+> CreateCbxAdCreditSpendResponse create_cbx_ad_credit_spend(create_cbx_ad_credit_spend_request)
 
 Consume credit for a billing period.
 
@@ -490,6 +535,7 @@ Spends what the balance covers and reports the rest as `shortfallCents` — the 
 import time
 import crossly
 from crossly.api import cbx_api
+from crossly.model.cbx.create_cbx_ad_credit_spend_request import CreateCbxAdCreditSpendRequest
 from crossly.model.common.error import Error
 from crossly.model.cbx.create_cbx_ad_credit_spend_response import CreateCbxAdCreditSpendResponse
 from pprint import pprint
@@ -513,11 +559,16 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = cbx_api.CBXApi(api_client)
+    create_cbx_ad_credit_spend_request = CreateCbxAdCreditSpendRequest(
+        cents=3.14,
+        external_id="external_id_example",
+        memo="memo_example",
+    ) # CreateCbxAdCreditSpendRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Consume credit for a billing period.
-        api_response = api_instance.create_cbx_ad_credit_spend()
+        api_response = api_instance.create_cbx_ad_credit_spend(create_cbx_ad_credit_spend_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling CBXApi->create_cbx_ad_credit_spend: %s\n" % e)
@@ -525,7 +576,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_cbx_ad_credit_spend_request** | **CreateCbxAdCreditSpendRequest**|  |
 
 ### Return type
 
@@ -537,7 +591,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -556,7 +610,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_cbx_boost**
-> CreateCbxBoostResponse create_cbx_boost()
+> CreateCbxBoostResponse create_cbx_boost(create_cbx_boost_request)
 
 Fund elevated cashback on matching items.
 
@@ -571,6 +625,7 @@ import time
 import crossly
 from crossly.api import cbx_api
 from crossly.model.cbx.create_cbx_boost_response import CreateCbxBoostResponse
+from crossly.model.cbx.create_cbx_boost_request import CreateCbxBoostRequest
 from crossly.model.common.error import Error
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -593,11 +648,20 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = cbx_api.CBXApi(api_client)
+    create_cbx_boost_request = CreateCbxBoostRequest(
+        name="name_example",
+        boosted_rate_bps=3.14,
+        budget_cents=3.14,
+        starts_at="starts_at_example",
+        ends_at="ends_at_example",
+        target_kind="all",
+        target_value="target_value_example",
+    ) # CreateCbxBoostRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Fund elevated cashback on matching items.
-        api_response = api_instance.create_cbx_boost()
+        api_response = api_instance.create_cbx_boost(create_cbx_boost_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling CBXApi->create_cbx_boost: %s\n" % e)
@@ -605,7 +669,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_cbx_boost_request** | **CreateCbxBoostRequest**|  |
 
 ### Return type
 
@@ -617,7 +684,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -720,7 +787,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_cbx_campaign**
-> CreateCbxCampaignResponse create_cbx_campaign()
+> CreateCbxCampaignResponse create_cbx_campaign(create_cbx_campaign_request)
 
 Create a campaign in draft.
 
@@ -735,6 +802,7 @@ import time
 import crossly
 from crossly.api import cbx_api
 from crossly.model.cbx.create_cbx_campaign_response import CreateCbxCampaignResponse
+from crossly.model.cbx.create_cbx_campaign_request import CreateCbxCampaignRequest
 from crossly.model.common.error import Error
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -757,11 +825,29 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = cbx_api.CBXApi(api_client)
+    create_cbx_campaign_request = CreateCbxCampaignRequest(
+        name="name_example",
+        budget_base_units=None,
+        window_start="window_start_example",
+        window_end="window_end_example",
+        weighting=CreateCbxCampaignRequestWeighting(
+            metric="accruals_count",
+            mode="equal",
+            cap_per_subject=3.14,
+        ),
+        sponsor_account_id="sponsor_account_id_example",
+        eligibility=CreateCbxCampaignRequestEligibility(
+            min_metric=CreateCbxCampaignRequestEligibilityMinMetric(
+                metric="accruals_count",
+                value=3.14,
+            ),
+        ),
+    ) # CreateCbxCampaignRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Create a campaign in draft.
-        api_response = api_instance.create_cbx_campaign()
+        api_response = api_instance.create_cbx_campaign(create_cbx_campaign_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling CBXApi->create_cbx_campaign: %s\n" % e)
@@ -769,7 +855,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_cbx_campaign_request** | **CreateCbxCampaignRequest**|  |
 
 ### Return type
 
@@ -781,7 +870,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -882,7 +971,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_cbx_campaign_execute_by_campaign_id**
-> CreateCbxCampaignExecuteByCampaignIdResponse create_cbx_campaign_execute_by_campaign_id(campaign_id)
+> CreateCbxCampaignExecuteByCampaignIdResponse create_cbx_campaign_execute_by_campaign_id(campaign_id, create_cbx_campaign_execute_by_campaign_id_request)
 
 Pay an approved campaign.
 
@@ -896,6 +985,7 @@ Recomputes the list and refuses if the hash no longer matches the approved one. 
 import time
 import crossly
 from crossly.api import cbx_api
+from crossly.model.cbx.create_cbx_campaign_execute_by_campaign_id_request import CreateCbxCampaignExecuteByCampaignIdRequest
 from crossly.model.common.error import Error
 from crossly.model.cbx.create_cbx_campaign_execute_by_campaign_id_response import CreateCbxCampaignExecuteByCampaignIdResponse
 from pprint import pprint
@@ -920,11 +1010,14 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = cbx_api.CBXApi(api_client)
     campaign_id = "campaignId_example" # str | 
+    create_cbx_campaign_execute_by_campaign_id_request = CreateCbxCampaignExecuteByCampaignIdRequest(
+        execution_key="execution_key_example",
+    ) # CreateCbxCampaignExecuteByCampaignIdRequest | 
 
     # example passing only required values which don't have defaults set
     try:
         # Pay an approved campaign.
-        api_response = api_instance.create_cbx_campaign_execute_by_campaign_id(campaign_id)
+        api_response = api_instance.create_cbx_campaign_execute_by_campaign_id(campaign_id, create_cbx_campaign_execute_by_campaign_id_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling CBXApi->create_cbx_campaign_execute_by_campaign_id: %s\n" % e)
@@ -936,6 +1029,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **campaign_id** | **str**|  |
+ **create_cbx_campaign_execute_by_campaign_id_request** | **CreateCbxCampaignExecuteByCampaignIdRequest**|  |
 
 ### Return type
 
@@ -947,7 +1041,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -1050,7 +1144,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_cbx_claim**
-> CreateCbxClaimResponse create_cbx_claim()
+> CreateCbxClaimResponse create_cbx_claim(create_cbx_claim_request)
 
 Reserve a claim. Debits the balance and queues the transfer.
 
@@ -1066,6 +1160,7 @@ import crossly
 from crossly.api import cbx_api
 from crossly.model.common.error import Error
 from crossly.model.cbx.create_cbx_claim_response import CreateCbxClaimResponse
+from crossly.model.cbx.create_cbx_claim_request import CreateCbxClaimRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -1087,11 +1182,18 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = cbx_api.CBXApi(api_client)
+    create_cbx_claim_request = CreateCbxClaimRequest(
+        subject_id="subject_id_example",
+        base_units=None,
+        cents_per_token=3.14,
+        idempotency_key="idempotency_key_example",
+        network_cost_cents=3.14,
+    ) # CreateCbxClaimRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Reserve a claim. Debits the balance and queues the transfer.
-        api_response = api_instance.create_cbx_claim()
+        api_response = api_instance.create_cbx_claim(create_cbx_claim_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling CBXApi->create_cbx_claim: %s\n" % e)
@@ -1099,7 +1201,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_cbx_claim_request** | **CreateCbxClaimRequest**|  |
 
 ### Return type
 
@@ -1111,7 +1216,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -1130,7 +1235,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_cbx_claim_quote**
-> CreateCbxClaimQuoteResponse create_cbx_claim_quote()
+> CreateCbxClaimQuoteResponse create_cbx_claim_quote(create_cbx_claim_quote_request)
 
 What a claim would cost, without committing to it.
 
@@ -1144,6 +1249,7 @@ Every fee at cost, so a confirm screen can show the breakdown before the user ag
 import time
 import crossly
 from crossly.api import cbx_api
+from crossly.model.cbx.create_cbx_claim_quote_request import CreateCbxClaimQuoteRequest
 from crossly.model.common.error import Error
 from crossly.model.cbx.create_cbx_claim_quote_response import CreateCbxClaimQuoteResponse
 from pprint import pprint
@@ -1167,11 +1273,17 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = cbx_api.CBXApi(api_client)
+    create_cbx_claim_quote_request = CreateCbxClaimQuoteRequest(
+        subject_id="subject_id_example",
+        base_units=None,
+        cents_per_token=3.14,
+        network_cost_cents=3.14,
+    ) # CreateCbxClaimQuoteRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # What a claim would cost, without committing to it.
-        api_response = api_instance.create_cbx_claim_quote()
+        api_response = api_instance.create_cbx_claim_quote(create_cbx_claim_quote_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling CBXApi->create_cbx_claim_quote: %s\n" % e)
@@ -1179,7 +1291,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_cbx_claim_quote_request** | **CreateCbxClaimQuoteRequest**|  |
 
 ### Return type
 
@@ -1191,7 +1306,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -1294,7 +1409,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_cbx_credit_draw**
-> CreateCbxCreditDrawResponse create_cbx_credit_draw()
+> CreateCbxCreditDrawResponse create_cbx_credit_draw(create_cbx_credit_draw_request)
 
 Draw against a line, receiving grant credit.
 
@@ -1308,6 +1423,7 @@ The advance lands as GRANT balance: in-platform only, so it cannot be withdrawn,
 import time
 import crossly
 from crossly.api import cbx_api
+from crossly.model.cbx.create_cbx_credit_draw_request import CreateCbxCreditDrawRequest
 from crossly.model.cbx.create_cbx_credit_draw_response import CreateCbxCreditDrawResponse
 from crossly.model.common.error import Error
 from pprint import pprint
@@ -1331,11 +1447,17 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = cbx_api.CBXApi(api_client)
+    create_cbx_credit_draw_request = CreateCbxCreditDrawRequest(
+        seller_user_id="seller_user_id_example",
+        cents=3.14,
+        channel="supplier_order",
+        external_id="external_id_example",
+    ) # CreateCbxCreditDrawRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Draw against a line, receiving grant credit.
-        api_response = api_instance.create_cbx_credit_draw()
+        api_response = api_instance.create_cbx_credit_draw(create_cbx_credit_draw_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling CBXApi->create_cbx_credit_draw: %s\n" % e)
@@ -1343,7 +1465,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_cbx_credit_draw_request** | **CreateCbxCreditDrawRequest**|  |
 
 ### Return type
 
@@ -1355,7 +1480,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -1374,7 +1499,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_cbx_credit_freeze**
-> CreateCbxCreditFreezeResponse create_cbx_credit_freeze()
+> CreateCbxCreditFreezeResponse create_cbx_credit_freeze(create_cbx_credit_freeze_request)
 
 Stop new draws. Leaves the drawn balance on its terms.
 
@@ -1390,6 +1515,7 @@ import crossly
 from crossly.api import cbx_api
 from crossly.model.cbx.create_cbx_credit_freeze_response import CreateCbxCreditFreezeResponse
 from crossly.model.common.error import Error
+from crossly.model.cbx.create_cbx_credit_freeze_request import CreateCbxCreditFreezeRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -1411,11 +1537,15 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = cbx_api.CBXApi(api_client)
+    create_cbx_credit_freeze_request = CreateCbxCreditFreezeRequest(
+        seller_user_id="seller_user_id_example",
+        reason="reason_example",
+    ) # CreateCbxCreditFreezeRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Stop new draws. Leaves the drawn balance on its terms.
-        api_response = api_instance.create_cbx_credit_freeze()
+        api_response = api_instance.create_cbx_credit_freeze(create_cbx_credit_freeze_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling CBXApi->create_cbx_credit_freeze: %s\n" % e)
@@ -1423,7 +1553,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_cbx_credit_freeze_request** | **CreateCbxCreditFreezeRequest**|  |
 
 ### Return type
 
@@ -1435,7 +1568,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -1534,7 +1667,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_cbx_credit_repay**
-> CreateCbxCreditRepayResponse create_cbx_credit_repay()
+> CreateCbxCreditRepayResponse create_cbx_credit_repay(create_cbx_credit_repay_request)
 
 Apply a repayment to a line.
 
@@ -1550,6 +1683,7 @@ import crossly
 from crossly.api import cbx_api
 from crossly.model.cbx.create_cbx_credit_repay_response import CreateCbxCreditRepayResponse
 from crossly.model.common.error import Error
+from crossly.model.cbx.create_cbx_credit_repay_request import CreateCbxCreditRepayRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -1571,11 +1705,18 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = cbx_api.CBXApi(api_client)
+    create_cbx_credit_repay_request = CreateCbxCreditRepayRequest(
+        seller_user_id="seller_user_id_example",
+        cents=3.14,
+        kind="repay_payout",
+        external_id="external_id_example",
+        purchase_id="purchase_id_example",
+    ) # CreateCbxCreditRepayRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Apply a repayment to a line.
-        api_response = api_instance.create_cbx_credit_repay()
+        api_response = api_instance.create_cbx_credit_repay(create_cbx_credit_repay_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling CBXApi->create_cbx_credit_repay: %s\n" % e)
@@ -1583,7 +1724,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_cbx_credit_repay_request** | **CreateCbxCreditRepayRequest**|  |
 
 ### Return type
 
@@ -1595,7 +1739,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -1614,7 +1758,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_cbx_disbursement_rule**
-> CreateCbxDisbursementRuleResponse create_cbx_disbursement_rule()
+> CreateCbxDisbursementRuleResponse create_cbx_disbursement_rule(create_cbx_disbursement_rule_request)
 
 Fire a distribution when the events pool crosses a threshold.
 
@@ -1629,6 +1773,7 @@ import time
 import crossly
 from crossly.api import cbx_api
 from crossly.model.cbx.create_cbx_disbursement_rule_response import CreateCbxDisbursementRuleResponse
+from crossly.model.cbx.create_cbx_disbursement_rule_request import CreateCbxDisbursementRuleRequest
 from crossly.model.common.error import Error
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -1651,11 +1796,21 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = cbx_api.CBXApi(api_client)
+    create_cbx_disbursement_rule_request = CreateCbxDisbursementRuleRequest(
+        name="name_example",
+        threshold_base_units=None,
+        distribute_bps=3.14,
+        check_cadence_hours=3.14,
+        require_coverage_bps=3.14,
+        metric="metric_example",
+        lookback_days=3.14,
+        max_recipients=3.14,
+    ) # CreateCbxDisbursementRuleRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Fire a distribution when the events pool crosses a threshold.
-        api_response = api_instance.create_cbx_disbursement_rule()
+        api_response = api_instance.create_cbx_disbursement_rule(create_cbx_disbursement_rule_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling CBXApi->create_cbx_disbursement_rule: %s\n" % e)
@@ -1663,7 +1818,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_cbx_disbursement_rule_request** | **CreateCbxDisbursementRuleRequest**|  |
 
 ### Return type
 
@@ -1675,7 +1833,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -1860,7 +2018,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_cbx_earn_tier**
-> CreateCbxEarnTierResponse create_cbx_earn_tier()
+> CreateCbxEarnTierResponse create_cbx_earn_tier(create_cbx_earn_tier_request)
 
 Define an earn term.
 
@@ -1876,6 +2034,7 @@ import crossly
 from crossly.api import cbx_api
 from crossly.model.cbx.create_cbx_earn_tier_response import CreateCbxEarnTierResponse
 from crossly.model.common.error import Error
+from crossly.model.cbx.create_cbx_earn_tier_request import CreateCbxEarnTierRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -1897,11 +2056,18 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = cbx_api.CBXApi(api_client)
+    create_cbx_earn_tier_request = CreateCbxEarnTierRequest(
+        slug="slug_example",
+        label="label_example",
+        maturation_days=3.14,
+        earn_rate_bps=3.14,
+        is_default=True,
+    ) # CreateCbxEarnTierRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Define an earn term.
-        api_response = api_instance.create_cbx_earn_tier()
+        api_response = api_instance.create_cbx_earn_tier(create_cbx_earn_tier_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling CBXApi->create_cbx_earn_tier: %s\n" % e)
@@ -1909,7 +2075,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_cbx_earn_tier_request** | **CreateCbxEarnTierRequest**|  |
 
 ### Return type
 
@@ -1921,7 +2090,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -1940,7 +2109,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_cbx_rate_quote**
-> CreateCbxRateQuoteResponse create_cbx_rate_quote()
+> CreateCbxRateQuoteResponse create_cbx_rate_quote(create_cbx_rate_quote_request)
 
 What would this order earn, and why.
 
@@ -1954,6 +2123,7 @@ Resolve the rate without accruing anything, so a checkout can show the real numb
 import time
 import crossly
 from crossly.api import cbx_api
+from crossly.model.cbx.create_cbx_rate_quote_request import CreateCbxRateQuoteRequest
 from crossly.model.cbx.create_cbx_rate_quote_response import CreateCbxRateQuoteResponse
 from crossly.model.common.error import Error
 from pprint import pprint
@@ -1977,11 +2147,21 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = cbx_api.CBXApi(api_client)
+    create_cbx_rate_quote_request = CreateCbxRateQuoteRequest(
+        subject_id="subject_id_example",
+        paid_cents=3.14,
+        tier_slug="tier_slug_example",
+        target=CreateCbxAccrualPurchaseRequestTarget(
+            category="category_example",
+            sku="sku_example",
+            collection="collection_example",
+        ),
+    ) # CreateCbxRateQuoteRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # What would this order earn, and why.
-        api_response = api_instance.create_cbx_rate_quote()
+        api_response = api_instance.create_cbx_rate_quote(create_cbx_rate_quote_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling CBXApi->create_cbx_rate_quote: %s\n" % e)
@@ -1989,7 +2169,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_cbx_rate_quote_request** | **CreateCbxRateQuoteRequest**|  |
 
 ### Return type
 
@@ -2001,7 +2184,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -2020,7 +2203,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_cbx_redemption**
-> CreateCbxRedemptionResponse create_cbx_redemption()
+> CreateCbxRedemptionResponse create_cbx_redemption(create_cbx_redemption_request)
 
 Pay for a service in CBX.
 
@@ -2034,6 +2217,7 @@ Idempotent on (serviceKind, externalId) rather than externalId alone: a grading 
 import time
 import crossly
 from crossly.api import cbx_api
+from crossly.model.cbx.create_cbx_redemption_request import CreateCbxRedemptionRequest
 from crossly.model.common.error import Error
 from crossly.model.cbx.create_cbx_redemption_response import CreateCbxRedemptionResponse
 from pprint import pprint
@@ -2057,11 +2241,17 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = cbx_api.CBXApi(api_client)
+    create_cbx_redemption_request = CreateCbxRedemptionRequest(
+        service_kind="service_kind_example",
+        list_price_cents=3.14,
+        subject_id="subject_id_example",
+        external_id="external_id_example",
+    ) # CreateCbxRedemptionRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Pay for a service in CBX.
-        api_response = api_instance.create_cbx_redemption()
+        api_response = api_instance.create_cbx_redemption(create_cbx_redemption_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling CBXApi->create_cbx_redemption: %s\n" % e)
@@ -2069,7 +2259,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_cbx_redemption_request** | **CreateCbxRedemptionRequest**|  |
 
 ### Return type
 
@@ -2081,7 +2274,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -2100,7 +2293,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_cbx_redemption_quote**
-> CreateCbxRedemptionQuoteResponse create_cbx_redemption_quote()
+> CreateCbxRedemptionQuoteResponse create_cbx_redemption_quote(create_cbx_redemption_quote_request)
 
 What a service costs in tokens right now.
 
@@ -2116,6 +2309,7 @@ import crossly
 from crossly.api import cbx_api
 from crossly.model.common.error import Error
 from crossly.model.cbx.create_cbx_redemption_quote_response import CreateCbxRedemptionQuoteResponse
+from crossly.model.cbx.create_cbx_redemption_quote_request import CreateCbxRedemptionQuoteRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -2137,11 +2331,15 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = cbx_api.CBXApi(api_client)
+    create_cbx_redemption_quote_request = CreateCbxRedemptionQuoteRequest(
+        service_kind="service_kind_example",
+        list_price_cents=3.14,
+    ) # CreateCbxRedemptionQuoteRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # What a service costs in tokens right now.
-        api_response = api_instance.create_cbx_redemption_quote()
+        api_response = api_instance.create_cbx_redemption_quote(create_cbx_redemption_quote_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling CBXApi->create_cbx_redemption_quote: %s\n" % e)
@@ -2149,7 +2347,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_cbx_redemption_quote_request** | **CreateCbxRedemptionQuoteRequest**|  |
 
 ### Return type
 
@@ -2161,7 +2362,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -2180,7 +2381,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_cbx_reserve**
-> CreateCbxReserveResponse create_cbx_reserve()
+> CreateCbxReserveResponse create_cbx_reserve(create_cbx_reserve_request)
 
 Register your reserve after granting the payout allowance. Verified on chain: mint, delegate and allowance are read from the token account.
 
@@ -2192,6 +2393,7 @@ Register your reserve after granting the payout allowance. Verified on chain: mi
 import time
 import crossly
 from crossly.api import cbx_api
+from crossly.model.cbx.create_cbx_reserve_request import CreateCbxReserveRequest
 from crossly.model.common.error import Error
 from crossly.model.cbx.create_cbx_reserve_response import CreateCbxReserveResponse
 from pprint import pprint
@@ -2215,11 +2417,15 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = cbx_api.CBXApi(api_client)
+    create_cbx_reserve_request = CreateCbxReserveRequest(
+        reserve_token_account="reserve_token_account_example",
+        approve_tx_sig="approve_tx_sig_example",
+    ) # CreateCbxReserveRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Register your reserve after granting the payout allowance. Verified on chain: mint, delegate and allowance are read from the token account.
-        api_response = api_instance.create_cbx_reserve()
+        api_response = api_instance.create_cbx_reserve(create_cbx_reserve_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling CBXApi->create_cbx_reserve: %s\n" % e)
@@ -2227,7 +2433,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_cbx_reserve_request** | **CreateCbxReserveRequest**|  |
 
 ### Return type
 
@@ -2239,7 +2448,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -2274,6 +2483,7 @@ import crossly
 from crossly.api import cbx_api
 from crossly.model.common.error import Error
 from crossly.model.cbx.create_cbx_revenue_sweep_response import CreateCbxRevenueSweepResponse
+from crossly.model.cbx.create_cbx_revenue_sweep_request import CreateCbxRevenueSweepRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -2295,11 +2505,16 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = cbx_api.CBXApi(api_client)
+    create_cbx_revenue_sweep_request = CreateCbxRevenueSweepRequest(
+        max_base_units=None,
+        dry_run=True,
+    ) # CreateCbxRevenueSweepRequest |  (optional)
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
+    # and optional values
     try:
         # Move accrued revenue from the reserve to your revenue wallet.
-        api_response = api_instance.create_cbx_revenue_sweep()
+        api_response = api_instance.create_cbx_revenue_sweep(create_cbx_revenue_sweep_request=create_cbx_revenue_sweep_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling CBXApi->create_cbx_revenue_sweep: %s\n" % e)
@@ -2307,7 +2522,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_cbx_revenue_sweep_request** | **CreateCbxRevenueSweepRequest**|  | [optional]
 
 ### Return type
 
@@ -2319,7 +2537,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -2338,7 +2556,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_cbx_spend**
-> CreateCbxSpendResponse create_cbx_spend()
+> CreateCbxSpendResponse create_cbx_spend(create_cbx_spend_request)
 
 Redeem a user's CBX against an order.
 
@@ -2353,6 +2571,7 @@ import time
 import crossly
 from crossly.api import cbx_api
 from crossly.model.cbx.create_cbx_spend_response import CreateCbxSpendResponse
+from crossly.model.cbx.create_cbx_spend_request import CreateCbxSpendRequest
 from crossly.model.common.error import Error
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -2375,11 +2594,18 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = cbx_api.CBXApi(api_client)
+    create_cbx_spend_request = CreateCbxSpendRequest(
+        subject_id="subject_id_example",
+        base_units=None,
+        crossly_fee_cents_on_order=3.14,
+        external_id="external_id_example",
+        cents_per_token=3.14,
+    ) # CreateCbxSpendRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Redeem a user's CBX against an order.
-        api_response = api_instance.create_cbx_spend()
+        api_response = api_instance.create_cbx_spend(create_cbx_spend_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling CBXApi->create_cbx_spend: %s\n" % e)
@@ -2387,7 +2613,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_cbx_spend_request** | **CreateCbxSpendRequest**|  |
 
 ### Return type
 
@@ -2399,7 +2628,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -2418,7 +2647,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_cbx_spend_reverse**
-> CreateCbxSpendReverseResponse create_cbx_spend_reverse(external_id)
+> CreateCbxSpendReverseResponse create_cbx_spend_reverse(external_id, reason_request)
 
 Refund a spend — give the tokens back and claw the skim back.
 
@@ -2433,6 +2662,7 @@ import time
 import crossly
 from crossly.api import cbx_api
 from crossly.model.cbx.create_cbx_spend_reverse_response import CreateCbxSpendReverseResponse
+from crossly.model.common.reason_request import ReasonRequest
 from crossly.model.common.error import Error
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -2456,11 +2686,14 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = cbx_api.CBXApi(api_client)
     external_id = "externalId_example" # str | 
+    reason_request = ReasonRequest(
+        reason="reason_example",
+    ) # ReasonRequest | 
 
     # example passing only required values which don't have defaults set
     try:
         # Refund a spend — give the tokens back and claw the skim back.
-        api_response = api_instance.create_cbx_spend_reverse(external_id)
+        api_response = api_instance.create_cbx_spend_reverse(external_id, reason_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling CBXApi->create_cbx_spend_reverse: %s\n" % e)
@@ -2472,6 +2705,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **external_id** | **str**|  |
+ **reason_request** | **ReasonRequest**|  |
 
 ### Return type
 
@@ -2483,7 +2717,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -2502,7 +2736,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_cbx_stake_tier**
-> CreateCbxStakeTierResponse create_cbx_stake_tier()
+> CreateCbxStakeTierResponse create_cbx_stake_tier(create_cbx_stake_tier_request)
 
 Define a staking tier.
 
@@ -2518,6 +2752,7 @@ import crossly
 from crossly.api import cbx_api
 from crossly.model.common.error import Error
 from crossly.model.cbx.create_cbx_stake_tier_response import CreateCbxStakeTierResponse
+from crossly.model.cbx.create_cbx_stake_tier_request import CreateCbxStakeTierRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -2539,11 +2774,19 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = cbx_api.CBXApi(api_client)
+    create_cbx_stake_tier_request = CreateCbxStakeTierRequest(
+        slug="slug_example",
+        label="label_example",
+        min_base_units=None,
+        fee_discount_bps=3.14,
+        earn_boost_bps=3.14,
+        cooldown_days=3.14,
+    ) # CreateCbxStakeTierRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Define a staking tier.
-        api_response = api_instance.create_cbx_stake_tier()
+        api_response = api_instance.create_cbx_stake_tier(create_cbx_stake_tier_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling CBXApi->create_cbx_stake_tier: %s\n" % e)
@@ -2551,7 +2794,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_cbx_stake_tier_request** | **CreateCbxStakeTierRequest**|  |
 
 ### Return type
 
@@ -2563,7 +2809,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -2582,7 +2828,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_cbx_subject**
-> CreateCbxSubjectResponse create_cbx_subject()
+> CreateCbxSubjectResponse create_cbx_subject(create_cbx_subject_request)
 
 Map one of your user ids to a CBX subject.
 
@@ -2596,6 +2842,7 @@ Idempotent. Call it whenever you need a subject id; repeated calls with the same
 import time
 import crossly
 from crossly.api import cbx_api
+from crossly.model.cbx.create_cbx_subject_request import CreateCbxSubjectRequest
 from crossly.model.cbx.create_cbx_subject_response import CreateCbxSubjectResponse
 from crossly.model.common.error import Error
 from pprint import pprint
@@ -2619,11 +2866,14 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = cbx_api.CBXApi(api_client)
+    create_cbx_subject_request = CreateCbxSubjectRequest(
+        external_user_id="external_user_id_example",
+    ) # CreateCbxSubjectRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Map one of your user ids to a CBX subject.
-        api_response = api_instance.create_cbx_subject()
+        api_response = api_instance.create_cbx_subject(create_cbx_subject_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling CBXApi->create_cbx_subject: %s\n" % e)
@@ -2631,7 +2881,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_cbx_subject_request** | **CreateCbxSubjectRequest**|  |
 
 ### Return type
 
@@ -2643,7 +2896,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -2662,7 +2915,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_cbx_subject_grant**
-> CreateCbxSubjectGrantResponse create_cbx_subject_grant(subject_id)
+> CreateCbxSubjectGrantResponse create_cbx_subject_grant(subject_id, create_cbx_subject_grant_request)
 
 Issue grant credit — in-platform, non-withdrawable.
 
@@ -2676,6 +2929,7 @@ Requires a funding `batchId` for every kind except `grant_makegood`. Grant credi
 import time
 import crossly
 from crossly.api import cbx_api
+from crossly.model.cbx.create_cbx_subject_grant_request import CreateCbxSubjectGrantRequest
 from crossly.model.cbx.create_cbx_subject_grant_response import CreateCbxSubjectGrantResponse
 from crossly.model.common.error import Error
 from pprint import pprint
@@ -2700,11 +2954,19 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = cbx_api.CBXApi(api_client)
     subject_id = "subjectId_example" # str | 
+    create_cbx_subject_grant_request = CreateCbxSubjectGrantRequest(
+        base_units=None,
+        kind="grant_ad_credit",
+        expires_at="expires_at_example",
+        batch_id="batch_id_example",
+        external_id="external_id_example",
+        memo="memo_example",
+    ) # CreateCbxSubjectGrantRequest | 
 
     # example passing only required values which don't have defaults set
     try:
         # Issue grant credit — in-platform, non-withdrawable.
-        api_response = api_instance.create_cbx_subject_grant(subject_id)
+        api_response = api_instance.create_cbx_subject_grant(subject_id, create_cbx_subject_grant_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling CBXApi->create_cbx_subject_grant: %s\n" % e)
@@ -2716,6 +2978,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **subject_id** | **str**|  |
+ **create_cbx_subject_grant_request** | **CreateCbxSubjectGrantRequest**|  |
 
 ### Return type
 
@@ -2727,7 +2990,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -2746,7 +3009,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_cbx_subject_spend_plan**
-> CreateCbxSubjectSpendPlanResponse create_cbx_subject_spend_plan(subject_id)
+> CreateCbxSubjectSpendPlanResponse create_cbx_subject_spend_plan(subject_id, create_cbx_subject_spend_plan_request)
 
 Which balances would pay for a spend, and in what order.
 
@@ -2761,6 +3024,7 @@ import time
 import crossly
 from crossly.api import cbx_api
 from crossly.model.cbx.create_cbx_subject_spend_plan_response import CreateCbxSubjectSpendPlanResponse
+from crossly.model.cbx.create_cbx_subject_spend_plan_request import CreateCbxSubjectSpendPlanRequest
 from crossly.model.common.error import Error
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -2784,11 +3048,15 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = cbx_api.CBXApi(api_client)
     subject_id = "subjectId_example" # str | 
+    create_cbx_subject_spend_plan_request = CreateCbxSubjectSpendPlanRequest(
+        base_units=None,
+        exclude_connected=True,
+    ) # CreateCbxSubjectSpendPlanRequest | 
 
     # example passing only required values which don't have defaults set
     try:
         # Which balances would pay for a spend, and in what order.
-        api_response = api_instance.create_cbx_subject_spend_plan(subject_id)
+        api_response = api_instance.create_cbx_subject_spend_plan(subject_id, create_cbx_subject_spend_plan_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling CBXApi->create_cbx_subject_spend_plan: %s\n" % e)
@@ -2800,6 +3068,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **subject_id** | **str**|  |
+ **create_cbx_subject_spend_plan_request** | **CreateCbxSubjectSpendPlanRequest**|  |
 
 ### Return type
 
@@ -2811,7 +3080,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -2830,7 +3099,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_cbx_subject_stake**
-> CreateCbxSubjectStakeResponse create_cbx_subject_stake(subject_id)
+> CreateCbxSubjectStakeResponse create_cbx_subject_stake(subject_id, create_cbx_subject_stake_request)
 
 Lock a subject's tokens for a tier.
 
@@ -2844,6 +3113,7 @@ Refuses an amount that clears no tier — locking tokens for no benefit is never
 import time
 import crossly
 from crossly.api import cbx_api
+from crossly.model.cbx.create_cbx_subject_stake_request import CreateCbxSubjectStakeRequest
 from crossly.model.common.error import Error
 from crossly.model.cbx.create_cbx_subject_stake_response import CreateCbxSubjectStakeResponse
 from pprint import pprint
@@ -2868,11 +3138,14 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = cbx_api.CBXApi(api_client)
     subject_id = "subjectId_example" # str | 
+    create_cbx_subject_stake_request = CreateCbxSubjectStakeRequest(
+        base_units=None,
+    ) # CreateCbxSubjectStakeRequest | 
 
     # example passing only required values which don't have defaults set
     try:
         # Lock a subject's tokens for a tier.
-        api_response = api_instance.create_cbx_subject_stake(subject_id)
+        api_response = api_instance.create_cbx_subject_stake(subject_id, create_cbx_subject_stake_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling CBXApi->create_cbx_subject_stake: %s\n" % e)
@@ -2884,6 +3157,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **subject_id** | **str**|  |
+ **create_cbx_subject_stake_request** | **CreateCbxSubjectStakeRequest**|  |
 
 ### Return type
 
@@ -2895,7 +3169,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -2998,7 +3272,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_cbx_wallet_challenge**
-> CreateCbxWalletChallengeResponse create_cbx_wallet_challenge()
+> CreateCbxWalletChallengeResponse create_cbx_wallet_challenge(create_cbx_wallet_challenge_request)
 
 Start wallet verification. Returns a message for the user to sign.
 
@@ -3012,6 +3286,7 @@ Present the returned `message` verbatim to the user's wallet for signing. It bin
 import time
 import crossly
 from crossly.api import cbx_api
+from crossly.model.cbx.create_cbx_wallet_challenge_request import CreateCbxWalletChallengeRequest
 from crossly.model.common.error import Error
 from crossly.model.cbx.create_cbx_wallet_challenge_response import CreateCbxWalletChallengeResponse
 from pprint import pprint
@@ -3035,11 +3310,15 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = cbx_api.CBXApi(api_client)
+    create_cbx_wallet_challenge_request = CreateCbxWalletChallengeRequest(
+        subject_id="subject_id_example",
+        address="address_example",
+    ) # CreateCbxWalletChallengeRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Start wallet verification. Returns a message for the user to sign.
-        api_response = api_instance.create_cbx_wallet_challenge()
+        api_response = api_instance.create_cbx_wallet_challenge(create_cbx_wallet_challenge_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling CBXApi->create_cbx_wallet_challenge: %s\n" % e)
@@ -3047,7 +3326,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_cbx_wallet_challenge_request** | **CreateCbxWalletChallengeRequest**|  |
 
 ### Return type
 
@@ -3059,7 +3341,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -3078,7 +3360,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_cbx_wallet_payment_confirm**
-> CreateCbxWalletPaymentConfirmResponse create_cbx_wallet_payment_confirm()
+> CreateCbxWalletPaymentConfirmResponse create_cbx_wallet_payment_confirm(create_cbx_wallet_payment_confirm_request)
 
 Present the signature. Returns a ship / do-not-ship decision.
 
@@ -3093,6 +3375,7 @@ import time
 import crossly
 from crossly.api import cbx_api
 from crossly.model.cbx.create_cbx_wallet_payment_confirm_response import CreateCbxWalletPaymentConfirmResponse
+from crossly.model.cbx.create_cbx_wallet_payment_confirm_request import CreateCbxWalletPaymentConfirmRequest
 from crossly.model.common.error import Error
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -3115,11 +3398,17 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = cbx_api.CBXApi(api_client)
+    create_cbx_wallet_payment_confirm_request = CreateCbxWalletPaymentConfirmRequest(
+        external_id="external_id_example",
+        tx_sig="tx_sig_example",
+        subject_id="subject_id_example",
+        value_cents=3.14,
+    ) # CreateCbxWalletPaymentConfirmRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Present the signature. Returns a ship / do-not-ship decision.
-        api_response = api_instance.create_cbx_wallet_payment_confirm()
+        api_response = api_instance.create_cbx_wallet_payment_confirm(create_cbx_wallet_payment_confirm_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling CBXApi->create_cbx_wallet_payment_confirm: %s\n" % e)
@@ -3127,7 +3416,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_cbx_wallet_payment_confirm_request** | **CreateCbxWalletPaymentConfirmRequest**|  |
 
 ### Return type
 
@@ -3139,7 +3431,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -3158,7 +3450,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_cbx_wallet_payment_quote**
-> CreateCbxWalletPaymentQuoteResponse create_cbx_wallet_payment_quote()
+> CreateCbxWalletPaymentQuoteResponse create_cbx_wallet_payment_quote(create_cbx_wallet_payment_quote_request)
 
 Build a transfer for the buyer to sign themselves.
 
@@ -3174,6 +3466,7 @@ import crossly
 from crossly.api import cbx_api
 from crossly.model.cbx.create_cbx_wallet_payment_quote_response import CreateCbxWalletPaymentQuoteResponse
 from crossly.model.common.error import Error
+from crossly.model.cbx.create_cbx_wallet_payment_quote_request import CreateCbxWalletPaymentQuoteRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -3195,11 +3488,15 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = cbx_api.CBXApi(api_client)
+    create_cbx_wallet_payment_quote_request = CreateCbxWalletPaymentQuoteRequest(
+        payer_address="payer_address_example",
+        value_cents=3.14,
+    ) # CreateCbxWalletPaymentQuoteRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Build a transfer for the buyer to sign themselves.
-        api_response = api_instance.create_cbx_wallet_payment_quote()
+        api_response = api_instance.create_cbx_wallet_payment_quote(create_cbx_wallet_payment_quote_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling CBXApi->create_cbx_wallet_payment_quote: %s\n" % e)
@@ -3207,7 +3504,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_cbx_wallet_payment_quote_request** | **CreateCbxWalletPaymentQuoteRequest**|  |
 
 ### Return type
 
@@ -3219,7 +3519,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -3238,7 +3538,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_cbx_wallet_payment_resolve**
-> CreateCbxWalletPaymentResolveResponse create_cbx_wallet_payment_resolve(payment_id)
+> CreateCbxWalletPaymentResolveResponse create_cbx_wallet_payment_resolve(payment_id, create_cbx_wallet_payment_resolve_request)
 
 A human decides on a held payment.
 
@@ -3252,6 +3552,7 @@ Only moves a payment OUT of `review`, never between the other two. A refusal tha
 import time
 import crossly
 from crossly.api import cbx_api
+from crossly.model.cbx.create_cbx_wallet_payment_resolve_request import CreateCbxWalletPaymentResolveRequest
 from crossly.model.cbx.create_cbx_wallet_payment_resolve_response import CreateCbxWalletPaymentResolveResponse
 from crossly.model.common.error import Error
 from pprint import pprint
@@ -3276,11 +3577,16 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = cbx_api.CBXApi(api_client)
     payment_id = "paymentId_example" # str | 
+    create_cbx_wallet_payment_resolve_request = CreateCbxWalletPaymentResolveRequest(
+        decision="release",
+        note="note_example",
+        reviewed_by="reviewed_by_example",
+    ) # CreateCbxWalletPaymentResolveRequest | 
 
     # example passing only required values which don't have defaults set
     try:
         # A human decides on a held payment.
-        api_response = api_instance.create_cbx_wallet_payment_resolve(payment_id)
+        api_response = api_instance.create_cbx_wallet_payment_resolve(payment_id, create_cbx_wallet_payment_resolve_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling CBXApi->create_cbx_wallet_payment_resolve: %s\n" % e)
@@ -3292,6 +3598,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **payment_id** | **str**|  |
+ **create_cbx_wallet_payment_resolve_request** | **CreateCbxWalletPaymentResolveRequest**|  |
 
 ### Return type
 
@@ -3303,7 +3610,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -3322,7 +3629,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_cbx_wallet_verify**
-> CreateCbxWalletVerifyResponse create_cbx_wallet_verify()
+> CreateCbxWalletVerifyResponse create_cbx_wallet_verify(create_cbx_wallet_verify_request)
 
 Complete wallet verification with the user's signature.
 
@@ -3337,6 +3644,7 @@ import time
 import crossly
 from crossly.api import cbx_api
 from crossly.model.common.error import Error
+from crossly.model.cbx.create_cbx_wallet_verify_request import CreateCbxWalletVerifyRequest
 from crossly.model.cbx.create_cbx_wallet_verify_response import CreateCbxWalletVerifyResponse
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -3359,11 +3667,16 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = cbx_api.CBXApi(api_client)
+    create_cbx_wallet_verify_request = CreateCbxWalletVerifyRequest(
+        subject_id="subject_id_example",
+        wallet_id="wallet_id_example",
+        signature="signature_example",
+    ) # CreateCbxWalletVerifyRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Complete wallet verification with the user's signature.
-        api_response = api_instance.create_cbx_wallet_verify()
+        api_response = api_instance.create_cbx_wallet_verify(create_cbx_wallet_verify_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling CBXApi->create_cbx_wallet_verify: %s\n" % e)
@@ -3371,7 +3684,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_cbx_wallet_verify_request** | **CreateCbxWalletVerifyRequest**|  |
 
 ### Return type
 
@@ -3383,7 +3699,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 

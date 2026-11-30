@@ -62,8 +62,8 @@ class GetVaultMarketOptionContractBookResponse(ModelNormal):
 
     allowed_values = {
         ('status',): {
-            'OPEN': "open",
             'EXPIRED': "expired",
+            'OPEN': "open",
             'DELISTED': "delisted",
             'SETTLED': "settled",
             'FROZEN': "frozen",

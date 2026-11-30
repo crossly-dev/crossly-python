@@ -25,7 +25,10 @@ from crossly.model.action.create_action_log_export_request import CreateActionLo
 from crossly.model.action.create_action_log_search_translate_request import CreateActionLogSearchTranslateRequest
 from crossly.model.action.create_action_log_search_translate_response import CreateActionLogSearchTranslateResponse
 from crossly.model.detected.create_detected_event_event_confirm_request import CreateDetectedEventEventConfirmRequest
-from crossly.model.detected.create_detected_event_event_undo_response import CreateDetectedEventEventUndoResponse
+from crossly.model.detected.create_detected_event_event_dismiss_request import CreateDetectedEventEventDismissRequest
+from crossly.model.detected.create_detected_event_event_reject_request import CreateDetectedEventEventRejectRequest
+from crossly.model.detected.create_detected_event_rule_copy_request import CreateDetectedEventRuleCopyRequest
+from crossly.model.detected.create_detected_event_rule_copy_response import CreateDetectedEventRuleCopyResponse
 from crossly.model.detected.create_detected_event_rule_place_request import CreateDetectedEventRulePlaceRequest
 from crossly.model.detected.create_detected_event_rule_place_response import CreateDetectedEventRulePlaceResponse
 from crossly.model.detected.create_detected_event_rule_reorder_request import CreateDetectedEventRuleReorderRequest
@@ -37,15 +40,22 @@ from crossly.model.detected.create_detected_event_simulate_impact_request import
 from crossly.model.detected.create_detected_event_simulate_impact_response import CreateDetectedEventSimulateImpactResponse
 from crossly.model.detected.create_detected_event_simulate_request import CreateDetectedEventSimulateRequest
 from crossly.model.detected.create_detected_event_simulate_response import CreateDetectedEventSimulateResponse
+from crossly.model.detected.create_detected_event_starting_point_preview_response import CreateDetectedEventStartingPointPreviewResponse
 from crossly.model.email.create_email_event_confirm_request import CreateEmailEventConfirmRequest
 from crossly.model.email.create_email_event_confirm_response import CreateEmailEventConfirmResponse
 from crossly.model.event.create_event_policy_decision_confirm_response import CreateEventPolicyDecisionConfirmResponse
 from crossly.model.common.delete_story_response import DeleteStoryResponse
+from crossly.model.common.detected_event_event_response import DetectedEventEventResponse
 from crossly.model.common.error import Error
 from crossly.model.action.get_action_log_export_download_response import GetActionLogExportDownloadResponse
 from crossly.model.action.get_action_log_export_response import GetActionLogExportResponse
 from crossly.model.action.get_action_log_facet_response import GetActionLogFacetResponse
 from crossly.model.detected.get_detected_event_event_response import GetDetectedEventEventResponse
+from crossly.model.detected.get_detected_event_overview_response import GetDetectedEventOverviewResponse
+from crossly.model.detected.get_detected_event_rule_response import GetDetectedEventRuleResponse
+from crossly.model.detected.get_detected_event_starting_point_response import GetDetectedEventStartingPointResponse
+from crossly.model.email.get_email_event_preview_response import GetEmailEventPreviewResponse
+from crossly.model.email.get_email_event_response import GetEmailEventResponse
 from crossly.model.event.get_event_policy_response import GetEventPolicyResponse
 from crossly.model.common.id_status_response import IdStatusResponse
 from crossly.model.action.list_action_log_calls_response import ListActionLogCallsResponse
@@ -54,8 +64,10 @@ from crossly.model.action.list_action_log_item import ListActionLogItem
 from crossly.model.action.list_action_log_response import ListActionLogResponse
 from crossly.model.detected.list_detected_event_events_response import ListDetectedEventEventsResponse
 from crossly.model.detected.list_detected_event_rules_response import ListDetectedEventRulesResponse
+from crossly.model.detected.list_detected_event_situations_response import ListDetectedEventSituationsResponse
 from crossly.model.email.list_email_events_response import ListEmailEventsResponse
 from crossly.model.event.list_event_policy_decisions_response import ListEventPolicyDecisionsResponse
+from crossly.model.detected.update_detected_event_starting_point_request import UpdateDetectedEventStartingPointRequest
 from crossly.model.event.update_event_policy_rule_request import UpdateEventPolicyRuleRequest
 from crossly.model.event.update_event_policy_rule_response import UpdateEventPolicyRuleResponse
 
@@ -177,7 +189,7 @@ class ActivityApi(object):
         )
         self.create_detected_event_event_confirm_endpoint = _Endpoint(
             settings={
-                'response_type': (CreateDetectedEventEventUndoResponse,),
+                'response_type': (DetectedEventEventResponse,),
                 'auth': [
                     'PersonalAccessToken'
                 ],
@@ -233,9 +245,125 @@ class ActivityApi(object):
             },
             api_client=api_client
         )
+        self.create_detected_event_event_dismiss_endpoint = _Endpoint(
+            settings={
+                'response_type': (DetectedEventEventResponse,),
+                'auth': [
+                    'PersonalAccessToken'
+                ],
+                'endpoint_path': '/v1/detected-events/events/{id}/dismiss',
+                'operation_id': 'create_detected_event_event_dismiss',
+                'http_method': 'POST',
+                'servers': None,
+            },
+            params_map={
+                'all': [
+                    'id',
+                    'create_detected_event_event_dismiss_request',
+                ],
+                'required': [
+                    'id',
+                    'create_detected_event_event_dismiss_request',
+                ],
+                'nullable': [
+                ],
+                'enum': [
+                ],
+                'validation': [
+                ]
+            },
+            root_map={
+                'validations': {
+                },
+                'allowed_values': {
+                },
+                'openapi_types': {
+                    'id':
+                        (str,),
+                    'create_detected_event_event_dismiss_request':
+                        (CreateDetectedEventEventDismissRequest,),
+                },
+                'attribute_map': {
+                    'id': 'id',
+                },
+                'location_map': {
+                    'id': 'path',
+                    'create_detected_event_event_dismiss_request': 'body',
+                },
+                'collection_format_map': {
+                }
+            },
+            headers_map={
+                'accept': [
+                    'application/json'
+                ],
+                'content_type': [
+                    'application/json'
+                ]
+            },
+            api_client=api_client
+        )
+        self.create_detected_event_event_reject_endpoint = _Endpoint(
+            settings={
+                'response_type': (DetectedEventEventResponse,),
+                'auth': [
+                    'PersonalAccessToken'
+                ],
+                'endpoint_path': '/v1/detected-events/events/{id}/reject',
+                'operation_id': 'create_detected_event_event_reject',
+                'http_method': 'POST',
+                'servers': None,
+            },
+            params_map={
+                'all': [
+                    'id',
+                    'create_detected_event_event_reject_request',
+                ],
+                'required': [
+                    'id',
+                    'create_detected_event_event_reject_request',
+                ],
+                'nullable': [
+                ],
+                'enum': [
+                ],
+                'validation': [
+                ]
+            },
+            root_map={
+                'validations': {
+                },
+                'allowed_values': {
+                },
+                'openapi_types': {
+                    'id':
+                        (str,),
+                    'create_detected_event_event_reject_request':
+                        (CreateDetectedEventEventRejectRequest,),
+                },
+                'attribute_map': {
+                    'id': 'id',
+                },
+                'location_map': {
+                    'id': 'path',
+                    'create_detected_event_event_reject_request': 'body',
+                },
+                'collection_format_map': {
+                }
+            },
+            headers_map={
+                'accept': [
+                    'application/json'
+                ],
+                'content_type': [
+                    'application/json'
+                ]
+            },
+            api_client=api_client
+        )
         self.create_detected_event_event_undo_endpoint = _Endpoint(
             settings={
-                'response_type': (CreateDetectedEventEventUndoResponse,),
+                'response_type': (DetectedEventEventResponse,),
                 'auth': [
                     'PersonalAccessToken'
                 ],
@@ -322,6 +450,64 @@ class ActivityApi(object):
                 },
                 'location_map': {
                     'create_detected_event_rule_request': 'body',
+                },
+                'collection_format_map': {
+                }
+            },
+            headers_map={
+                'accept': [
+                    'application/json'
+                ],
+                'content_type': [
+                    'application/json'
+                ]
+            },
+            api_client=api_client
+        )
+        self.create_detected_event_rule_copy_endpoint = _Endpoint(
+            settings={
+                'response_type': (CreateDetectedEventRuleCopyResponse,),
+                'auth': [
+                    'PersonalAccessToken'
+                ],
+                'endpoint_path': '/v1/detected-events/rules/{ref}/copy',
+                'operation_id': 'create_detected_event_rule_copy',
+                'http_method': 'POST',
+                'servers': None,
+            },
+            params_map={
+                'all': [
+                    'ref',
+                    'create_detected_event_rule_copy_request',
+                ],
+                'required': [
+                    'ref',
+                    'create_detected_event_rule_copy_request',
+                ],
+                'nullable': [
+                ],
+                'enum': [
+                ],
+                'validation': [
+                ]
+            },
+            root_map={
+                'validations': {
+                },
+                'allowed_values': {
+                },
+                'openapi_types': {
+                    'ref':
+                        (str,),
+                    'create_detected_event_rule_copy_request':
+                        (CreateDetectedEventRuleCopyRequest,),
+                },
+                'attribute_map': {
+                    'ref': 'ref',
+                },
+                'location_map': {
+                    'ref': 'path',
+                    'create_detected_event_rule_copy_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -596,6 +782,58 @@ class ActivityApi(object):
             },
             api_client=api_client
         )
+        self.create_detected_event_starting_point_preview_endpoint = _Endpoint(
+            settings={
+                'response_type': (CreateDetectedEventStartingPointPreviewResponse,),
+                'auth': [
+                    'PersonalAccessToken'
+                ],
+                'endpoint_path': '/v1/detected-events/starting-point/preview',
+                'operation_id': 'create_detected_event_starting_point_preview',
+                'http_method': 'POST',
+                'servers': None,
+            },
+            params_map={
+                'all': [
+                    'update_detected_event_starting_point_request',
+                ],
+                'required': [
+                    'update_detected_event_starting_point_request',
+                ],
+                'nullable': [
+                ],
+                'enum': [
+                ],
+                'validation': [
+                ]
+            },
+            root_map={
+                'validations': {
+                },
+                'allowed_values': {
+                },
+                'openapi_types': {
+                    'update_detected_event_starting_point_request':
+                        (UpdateDetectedEventStartingPointRequest,),
+                },
+                'attribute_map': {
+                },
+                'location_map': {
+                    'update_detected_event_starting_point_request': 'body',
+                },
+                'collection_format_map': {
+                }
+            },
+            headers_map={
+                'accept': [
+                    'application/json'
+                ],
+                'content_type': [
+                    'application/json'
+                ]
+            },
+            api_client=api_client
+        )
         self.create_email_event_confirm_endpoint = _Endpoint(
             settings={
                 'response_type': (CreateEmailEventConfirmResponse,),
@@ -662,6 +900,57 @@ class ActivityApi(object):
                 ],
                 'endpoint_path': '/v1/email-events/{id}/dismiss',
                 'operation_id': 'create_email_event_dismiss',
+                'http_method': 'POST',
+                'servers': None,
+            },
+            params_map={
+                'all': [
+                    'id',
+                ],
+                'required': [
+                    'id',
+                ],
+                'nullable': [
+                ],
+                'enum': [
+                ],
+                'validation': [
+                ]
+            },
+            root_map={
+                'validations': {
+                },
+                'allowed_values': {
+                },
+                'openapi_types': {
+                    'id':
+                        (str,),
+                },
+                'attribute_map': {
+                    'id': 'id',
+                },
+                'location_map': {
+                    'id': 'path',
+                },
+                'collection_format_map': {
+                }
+            },
+            headers_map={
+                'accept': [
+                    'application/json'
+                ],
+                'content_type': [],
+            },
+            api_client=api_client
+        )
+        self.create_email_event_reprocess_endpoint = _Endpoint(
+            settings={
+                'response_type': (GetEmailEventResponse,),
+                'auth': [
+                    'PersonalAccessToken'
+                ],
+                'endpoint_path': '/v1/email-events/{id}/reprocess',
+                'operation_id': 'create_email_event_reprocess',
                 'http_method': 'POST',
                 'servers': None,
             },
@@ -1063,6 +1352,247 @@ class ActivityApi(object):
                 ],
                 'endpoint_path': '/v1/detected-events/events/{id}',
                 'operation_id': 'get_detected_event_event',
+                'http_method': 'GET',
+                'servers': None,
+            },
+            params_map={
+                'all': [
+                    'id',
+                ],
+                'required': [
+                    'id',
+                ],
+                'nullable': [
+                ],
+                'enum': [
+                ],
+                'validation': [
+                ]
+            },
+            root_map={
+                'validations': {
+                },
+                'allowed_values': {
+                },
+                'openapi_types': {
+                    'id':
+                        (str,),
+                },
+                'attribute_map': {
+                    'id': 'id',
+                },
+                'location_map': {
+                    'id': 'path',
+                },
+                'collection_format_map': {
+                }
+            },
+            headers_map={
+                'accept': [
+                    'application/json'
+                ],
+                'content_type': [],
+            },
+            api_client=api_client
+        )
+        self.get_detected_event_overview_endpoint = _Endpoint(
+            settings={
+                'response_type': (GetDetectedEventOverviewResponse,),
+                'auth': [
+                    'PersonalAccessToken'
+                ],
+                'endpoint_path': '/v1/detected-events/overview',
+                'operation_id': 'get_detected_event_overview',
+                'http_method': 'GET',
+                'servers': None,
+            },
+            params_map={
+                'all': [
+                ],
+                'required': [],
+                'nullable': [
+                ],
+                'enum': [
+                ],
+                'validation': [
+                ]
+            },
+            root_map={
+                'validations': {
+                },
+                'allowed_values': {
+                },
+                'openapi_types': {
+                },
+                'attribute_map': {
+                },
+                'location_map': {
+                },
+                'collection_format_map': {
+                }
+            },
+            headers_map={
+                'accept': [
+                    'application/json'
+                ],
+                'content_type': [],
+            },
+            api_client=api_client
+        )
+        self.get_detected_event_rule_endpoint = _Endpoint(
+            settings={
+                'response_type': (GetDetectedEventRuleResponse,),
+                'auth': [
+                    'PersonalAccessToken'
+                ],
+                'endpoint_path': '/v1/detected-events/rules/{ref}',
+                'operation_id': 'get_detected_event_rule',
+                'http_method': 'GET',
+                'servers': None,
+            },
+            params_map={
+                'all': [
+                    'ref',
+                ],
+                'required': [
+                    'ref',
+                ],
+                'nullable': [
+                ],
+                'enum': [
+                ],
+                'validation': [
+                ]
+            },
+            root_map={
+                'validations': {
+                },
+                'allowed_values': {
+                },
+                'openapi_types': {
+                    'ref':
+                        (str,),
+                },
+                'attribute_map': {
+                    'ref': 'ref',
+                },
+                'location_map': {
+                    'ref': 'path',
+                },
+                'collection_format_map': {
+                }
+            },
+            headers_map={
+                'accept': [
+                    'application/json'
+                ],
+                'content_type': [],
+            },
+            api_client=api_client
+        )
+        self.get_detected_event_starting_point_endpoint = _Endpoint(
+            settings={
+                'response_type': (GetDetectedEventStartingPointResponse,),
+                'auth': [
+                    'PersonalAccessToken'
+                ],
+                'endpoint_path': '/v1/detected-events/starting-point',
+                'operation_id': 'get_detected_event_starting_point',
+                'http_method': 'GET',
+                'servers': None,
+            },
+            params_map={
+                'all': [
+                ],
+                'required': [],
+                'nullable': [
+                ],
+                'enum': [
+                ],
+                'validation': [
+                ]
+            },
+            root_map={
+                'validations': {
+                },
+                'allowed_values': {
+                },
+                'openapi_types': {
+                },
+                'attribute_map': {
+                },
+                'location_map': {
+                },
+                'collection_format_map': {
+                }
+            },
+            headers_map={
+                'accept': [
+                    'application/json'
+                ],
+                'content_type': [],
+            },
+            api_client=api_client
+        )
+        self.get_email_event_endpoint = _Endpoint(
+            settings={
+                'response_type': (GetEmailEventResponse,),
+                'auth': [
+                    'PersonalAccessToken'
+                ],
+                'endpoint_path': '/v1/email-events/{id}',
+                'operation_id': 'get_email_event',
+                'http_method': 'GET',
+                'servers': None,
+            },
+            params_map={
+                'all': [
+                    'id',
+                ],
+                'required': [
+                    'id',
+                ],
+                'nullable': [
+                ],
+                'enum': [
+                ],
+                'validation': [
+                ]
+            },
+            root_map={
+                'validations': {
+                },
+                'allowed_values': {
+                },
+                'openapi_types': {
+                    'id':
+                        (str,),
+                },
+                'attribute_map': {
+                    'id': 'id',
+                },
+                'location_map': {
+                    'id': 'path',
+                },
+                'collection_format_map': {
+                }
+            },
+            headers_map={
+                'accept': [
+                    'application/json'
+                ],
+                'content_type': [],
+            },
+            api_client=api_client
+        )
+        self.get_email_event_preview_endpoint = _Endpoint(
+            settings={
+                'response_type': (GetEmailEventPreviewResponse,),
+                'auth': [
+                    'PersonalAccessToken'
+                ],
+                'endpoint_path': '/v1/email-events/{id}/preview',
+                'operation_id': 'get_email_event_preview',
                 'http_method': 'GET',
                 'servers': None,
             },
@@ -1524,6 +2054,12 @@ class ActivityApi(object):
                     'platforms',
                     'accounts',
                     'statuses',
+                    'channels',
+                    'item_id',
+                    'listing_id',
+                    'order_id',
+                    'rule_id',
+                    'ownership',
                     'since',
                     'cursor',
                     'limit',
@@ -1556,6 +2092,18 @@ class ActivityApi(object):
                         (str,),
                     'statuses':
                         (str,),
+                    'channels':
+                        (str,),
+                    'item_id':
+                        (str,),
+                    'listing_id':
+                        (str,),
+                    'order_id':
+                        (str,),
+                    'rule_id':
+                        (str,),
+                    'ownership':
+                        (str,),
                     'since':
                         (datetime,),
                     'cursor':
@@ -1568,6 +2116,12 @@ class ActivityApi(object):
                     'platforms': 'platforms',
                     'accounts': 'accounts',
                     'statuses': 'statuses',
+                    'channels': 'channels',
+                    'item_id': 'itemId',
+                    'listing_id': 'listingId',
+                    'order_id': 'orderId',
+                    'rule_id': 'ruleId',
+                    'ownership': 'ownership',
                     'since': 'since',
                     'cursor': 'cursor',
                     'limit': 'limit',
@@ -1577,6 +2131,12 @@ class ActivityApi(object):
                     'platforms': 'query',
                     'accounts': 'query',
                     'statuses': 'query',
+                    'channels': 'query',
+                    'item_id': 'query',
+                    'listing_id': 'query',
+                    'order_id': 'query',
+                    'rule_id': 'query',
+                    'ownership': 'query',
                     'since': 'query',
                     'cursor': 'query',
                     'limit': 'query',
@@ -1600,6 +2160,50 @@ class ActivityApi(object):
                 ],
                 'endpoint_path': '/v1/detected-events/rules',
                 'operation_id': 'list_detected_event_rules',
+                'http_method': 'GET',
+                'servers': None,
+            },
+            params_map={
+                'all': [
+                ],
+                'required': [],
+                'nullable': [
+                ],
+                'enum': [
+                ],
+                'validation': [
+                ]
+            },
+            root_map={
+                'validations': {
+                },
+                'allowed_values': {
+                },
+                'openapi_types': {
+                },
+                'attribute_map': {
+                },
+                'location_map': {
+                },
+                'collection_format_map': {
+                }
+            },
+            headers_map={
+                'accept': [
+                    'application/json'
+                ],
+                'content_type': [],
+            },
+            api_client=api_client
+        )
+        self.list_detected_event_situations_endpoint = _Endpoint(
+            settings={
+                'response_type': (ListDetectedEventSituationsResponse,),
+                'auth': [
+                    'PersonalAccessToken'
+                ],
+                'endpoint_path': '/v1/detected-events/situations',
+                'operation_id': 'list_detected_event_situations',
                 'http_method': 'GET',
                 'servers': None,
             },
@@ -1846,6 +2450,58 @@ class ActivityApi(object):
                 'location_map': {
                     'id': 'path',
                     'create_detected_event_rule_request': 'body',
+                },
+                'collection_format_map': {
+                }
+            },
+            headers_map={
+                'accept': [
+                    'application/json'
+                ],
+                'content_type': [
+                    'application/json'
+                ]
+            },
+            api_client=api_client
+        )
+        self.update_detected_event_starting_point_endpoint = _Endpoint(
+            settings={
+                'response_type': (GetDetectedEventStartingPointResponse,),
+                'auth': [
+                    'PersonalAccessToken'
+                ],
+                'endpoint_path': '/v1/detected-events/starting-point',
+                'operation_id': 'update_detected_event_starting_point',
+                'http_method': 'PUT',
+                'servers': None,
+            },
+            params_map={
+                'all': [
+                    'update_detected_event_starting_point_request',
+                ],
+                'required': [
+                    'update_detected_event_starting_point_request',
+                ],
+                'nullable': [
+                ],
+                'enum': [
+                ],
+                'validation': [
+                ]
+            },
+            root_map={
+                'validations': {
+                },
+                'allowed_values': {
+                },
+                'openapi_types': {
+                    'update_detected_event_starting_point_request':
+                        (UpdateDetectedEventStartingPointRequest,),
+                },
+                'attribute_map': {
+                },
+                'location_map': {
+                    'update_detected_event_starting_point_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -2114,7 +2770,7 @@ class ActivityApi(object):
             async_req (bool): execute request asynchronously
 
         Returns:
-            CreateDetectedEventEventUndoResponse
+            DetectedEventEventResponse
                 If the method is called asynchronously, returns the request
                 thread.
         """
@@ -2147,6 +2803,168 @@ class ActivityApi(object):
         kwargs['create_detected_event_event_confirm_request'] = \
             create_detected_event_event_confirm_request
         return self.create_detected_event_event_confirm_endpoint.call_with_http_info(**kwargs)
+
+    def create_detected_event_event_dismiss(
+        self,
+        id,
+        create_detected_event_event_dismiss_request,
+        **kwargs
+    ):
+        """Close an open ask without acting (status dismissed): nothing runs and nothing is recorded for the event. reason is kept with it. Returns the event. 409 ask_not_open when the event is not waiting.  # noqa: E501
+
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.create_detected_event_event_dismiss(id, create_detected_event_event_dismiss_request, async_req=True)
+        >>> result = thread.get()
+
+        Args:
+            id (str):
+            create_detected_event_event_dismiss_request (CreateDetectedEventEventDismissRequest):
+
+        Keyword Args:
+            _return_http_data_only (bool): response data without head status
+                code and headers. Default is True.
+            _preload_content (bool): if False, the urllib3.HTTPResponse object
+                will be returned without reading/decoding response data.
+                Default is True.
+            _request_timeout (int/float/tuple): timeout setting for this request. If
+                one number provided, it will be total request timeout. It can also
+                be a pair (tuple) of (connection, read) timeouts.
+                Default is None.
+            _check_input_type (bool): specifies if type checking
+                should be done one the data sent to the server.
+                Default is True.
+            _check_return_type (bool): specifies if type checking
+                should be done one the data received from the server.
+                Default is True.
+            _spec_property_naming (bool): True if the variable names in the input data
+                are serialized names, as specified in the OpenAPI document.
+                False if the variable names in the input data
+                are pythonic names, e.g. snake case (default)
+            _content_type (str/None): force body content-type.
+                Default is None and content-type will be predicted by allowed
+                content-types and body.
+            _host_index (int/None): specifies the index of the server
+                that we want to use.
+                Default is read from the configuration.
+            async_req (bool): execute request asynchronously
+
+        Returns:
+            DetectedEventEventResponse
+                If the method is called asynchronously, returns the request
+                thread.
+        """
+        kwargs['async_req'] = kwargs.get(
+            'async_req', False
+        )
+        kwargs['_return_http_data_only'] = kwargs.get(
+            '_return_http_data_only', True
+        )
+        kwargs['_preload_content'] = kwargs.get(
+            '_preload_content', True
+        )
+        kwargs['_request_timeout'] = kwargs.get(
+            '_request_timeout', None
+        )
+        kwargs['_check_input_type'] = kwargs.get(
+            '_check_input_type', True
+        )
+        kwargs['_check_return_type'] = kwargs.get(
+            '_check_return_type', True
+        )
+        kwargs['_spec_property_naming'] = kwargs.get(
+            '_spec_property_naming', False
+        )
+        kwargs['_content_type'] = kwargs.get(
+            '_content_type')
+        kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['id'] = \
+            id
+        kwargs['create_detected_event_event_dismiss_request'] = \
+            create_detected_event_event_dismiss_request
+        return self.create_detected_event_event_dismiss_endpoint.call_with_http_info(**kwargs)
+
+    def create_detected_event_event_reject(
+        self,
+        id,
+        create_detected_event_event_reject_request,
+        **kwargs
+    ):
+        """\"Not this item\": drop the suggested match of an open ask (itemId: just that candidate; omitted: every candidate). The ask stays open with the remaining candidates, or asks which item it is. Returns the event.  # noqa: E501
+
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.create_detected_event_event_reject(id, create_detected_event_event_reject_request, async_req=True)
+        >>> result = thread.get()
+
+        Args:
+            id (str):
+            create_detected_event_event_reject_request (CreateDetectedEventEventRejectRequest):
+
+        Keyword Args:
+            _return_http_data_only (bool): response data without head status
+                code and headers. Default is True.
+            _preload_content (bool): if False, the urllib3.HTTPResponse object
+                will be returned without reading/decoding response data.
+                Default is True.
+            _request_timeout (int/float/tuple): timeout setting for this request. If
+                one number provided, it will be total request timeout. It can also
+                be a pair (tuple) of (connection, read) timeouts.
+                Default is None.
+            _check_input_type (bool): specifies if type checking
+                should be done one the data sent to the server.
+                Default is True.
+            _check_return_type (bool): specifies if type checking
+                should be done one the data received from the server.
+                Default is True.
+            _spec_property_naming (bool): True if the variable names in the input data
+                are serialized names, as specified in the OpenAPI document.
+                False if the variable names in the input data
+                are pythonic names, e.g. snake case (default)
+            _content_type (str/None): force body content-type.
+                Default is None and content-type will be predicted by allowed
+                content-types and body.
+            _host_index (int/None): specifies the index of the server
+                that we want to use.
+                Default is read from the configuration.
+            async_req (bool): execute request asynchronously
+
+        Returns:
+            DetectedEventEventResponse
+                If the method is called asynchronously, returns the request
+                thread.
+        """
+        kwargs['async_req'] = kwargs.get(
+            'async_req', False
+        )
+        kwargs['_return_http_data_only'] = kwargs.get(
+            '_return_http_data_only', True
+        )
+        kwargs['_preload_content'] = kwargs.get(
+            '_preload_content', True
+        )
+        kwargs['_request_timeout'] = kwargs.get(
+            '_request_timeout', None
+        )
+        kwargs['_check_input_type'] = kwargs.get(
+            '_check_input_type', True
+        )
+        kwargs['_check_return_type'] = kwargs.get(
+            '_check_return_type', True
+        )
+        kwargs['_spec_property_naming'] = kwargs.get(
+            '_spec_property_naming', False
+        )
+        kwargs['_content_type'] = kwargs.get(
+            '_content_type')
+        kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['id'] = \
+            id
+        kwargs['create_detected_event_event_reject_request'] = \
+            create_detected_event_event_reject_request
+        return self.create_detected_event_event_reject_endpoint.call_with_http_info(**kwargs)
 
     def create_detected_event_event_undo(
         self,
@@ -2193,7 +3011,7 @@ class ActivityApi(object):
             async_req (bool): execute request asynchronously
 
         Returns:
-            CreateDetectedEventEventUndoResponse
+            DetectedEventEventResponse
                 If the method is called asynchronously, returns the request
                 thread.
         """
@@ -2301,6 +3119,87 @@ class ActivityApi(object):
         kwargs['create_detected_event_rule_request'] = \
             create_detected_event_rule_request
         return self.create_detected_event_rule_endpoint.call_with_http_info(**kwargs)
+
+    def create_detected_event_rule_copy(
+        self,
+        ref,
+        create_detected_event_rule_copy_request,
+        **kwargs
+    ):
+        """Copy one rule (a stored id, or default.<key> for the store's effective rule of a situation) into other stores of yours, at the same relative position. A target store that already has its own rule for that situation keeps it unless overwrite is true. Returns what was copied (and whether it replaced a rule) and what was skipped, and why.  # noqa: E501
+
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.create_detected_event_rule_copy(ref, create_detected_event_rule_copy_request, async_req=True)
+        >>> result = thread.get()
+
+        Args:
+            ref (str): A rule id, or default.<key> (default:<key> works).
+            create_detected_event_rule_copy_request (CreateDetectedEventRuleCopyRequest):
+
+        Keyword Args:
+            _return_http_data_only (bool): response data without head status
+                code and headers. Default is True.
+            _preload_content (bool): if False, the urllib3.HTTPResponse object
+                will be returned without reading/decoding response data.
+                Default is True.
+            _request_timeout (int/float/tuple): timeout setting for this request. If
+                one number provided, it will be total request timeout. It can also
+                be a pair (tuple) of (connection, read) timeouts.
+                Default is None.
+            _check_input_type (bool): specifies if type checking
+                should be done one the data sent to the server.
+                Default is True.
+            _check_return_type (bool): specifies if type checking
+                should be done one the data received from the server.
+                Default is True.
+            _spec_property_naming (bool): True if the variable names in the input data
+                are serialized names, as specified in the OpenAPI document.
+                False if the variable names in the input data
+                are pythonic names, e.g. snake case (default)
+            _content_type (str/None): force body content-type.
+                Default is None and content-type will be predicted by allowed
+                content-types and body.
+            _host_index (int/None): specifies the index of the server
+                that we want to use.
+                Default is read from the configuration.
+            async_req (bool): execute request asynchronously
+
+        Returns:
+            CreateDetectedEventRuleCopyResponse
+                If the method is called asynchronously, returns the request
+                thread.
+        """
+        kwargs['async_req'] = kwargs.get(
+            'async_req', False
+        )
+        kwargs['_return_http_data_only'] = kwargs.get(
+            '_return_http_data_only', True
+        )
+        kwargs['_preload_content'] = kwargs.get(
+            '_preload_content', True
+        )
+        kwargs['_request_timeout'] = kwargs.get(
+            '_request_timeout', None
+        )
+        kwargs['_check_input_type'] = kwargs.get(
+            '_check_input_type', True
+        )
+        kwargs['_check_return_type'] = kwargs.get(
+            '_check_return_type', True
+        )
+        kwargs['_spec_property_naming'] = kwargs.get(
+            '_spec_property_naming', False
+        )
+        kwargs['_content_type'] = kwargs.get(
+            '_content_type')
+        kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['ref'] = \
+            ref
+        kwargs['create_detected_event_rule_copy_request'] = \
+            create_detected_event_rule_copy_request
+        return self.create_detected_event_rule_copy_endpoint.call_with_http_info(**kwargs)
 
     def create_detected_event_rule_place(
         self,
@@ -2687,6 +3586,83 @@ class ActivityApi(object):
             create_detected_event_simulate_impact_request
         return self.create_detected_event_simulate_impact_endpoint.call_with_http_info(**kwargs)
 
+    def create_detected_event_starting_point_preview(
+        self,
+        update_detected_event_starting_point_request,
+        **kwargs
+    ):
+        """What applying a starting point would change, nothing saved: per situation its title, the outcome now and after, and whether it would overwrite a default you edited by hand (those are kept: a starting point only rewrites untouched defaults, never your own rules).  # noqa: E501
+
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.create_detected_event_starting_point_preview(update_detected_event_starting_point_request, async_req=True)
+        >>> result = thread.get()
+
+        Args:
+            update_detected_event_starting_point_request (UpdateDetectedEventStartingPointRequest):
+
+        Keyword Args:
+            _return_http_data_only (bool): response data without head status
+                code and headers. Default is True.
+            _preload_content (bool): if False, the urllib3.HTTPResponse object
+                will be returned without reading/decoding response data.
+                Default is True.
+            _request_timeout (int/float/tuple): timeout setting for this request. If
+                one number provided, it will be total request timeout. It can also
+                be a pair (tuple) of (connection, read) timeouts.
+                Default is None.
+            _check_input_type (bool): specifies if type checking
+                should be done one the data sent to the server.
+                Default is True.
+            _check_return_type (bool): specifies if type checking
+                should be done one the data received from the server.
+                Default is True.
+            _spec_property_naming (bool): True if the variable names in the input data
+                are serialized names, as specified in the OpenAPI document.
+                False if the variable names in the input data
+                are pythonic names, e.g. snake case (default)
+            _content_type (str/None): force body content-type.
+                Default is None and content-type will be predicted by allowed
+                content-types and body.
+            _host_index (int/None): specifies the index of the server
+                that we want to use.
+                Default is read from the configuration.
+            async_req (bool): execute request asynchronously
+
+        Returns:
+            CreateDetectedEventStartingPointPreviewResponse
+                If the method is called asynchronously, returns the request
+                thread.
+        """
+        kwargs['async_req'] = kwargs.get(
+            'async_req', False
+        )
+        kwargs['_return_http_data_only'] = kwargs.get(
+            '_return_http_data_only', True
+        )
+        kwargs['_preload_content'] = kwargs.get(
+            '_preload_content', True
+        )
+        kwargs['_request_timeout'] = kwargs.get(
+            '_request_timeout', None
+        )
+        kwargs['_check_input_type'] = kwargs.get(
+            '_check_input_type', True
+        )
+        kwargs['_check_return_type'] = kwargs.get(
+            '_check_return_type', True
+        )
+        kwargs['_spec_property_naming'] = kwargs.get(
+            '_spec_property_naming', False
+        )
+        kwargs['_content_type'] = kwargs.get(
+            '_content_type')
+        kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['update_detected_event_starting_point_request'] = \
+            update_detected_event_starting_point_request
+        return self.create_detected_event_starting_point_preview_endpoint.call_with_http_info(**kwargs)
+
     def create_email_event_confirm(
         self,
         id,
@@ -2844,6 +3820,83 @@ class ActivityApi(object):
         kwargs['id'] = \
             id
         return self.create_email_event_dismiss_endpoint.call_with_http_info(**kwargs)
+
+    def create_email_event_reprocess(
+        self,
+        id,
+        **kwargs
+    ):
+        """Re-process a marketplace email with the current templates (one Crossly did not recognise, could not finish, or ignored). Refused (409) for an email that already changed something, or once its 30-day copy is gone.  # noqa: E501
+
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.create_email_event_reprocess(id, async_req=True)
+        >>> result = thread.get()
+
+        Args:
+            id (str):
+
+        Keyword Args:
+            _return_http_data_only (bool): response data without head status
+                code and headers. Default is True.
+            _preload_content (bool): if False, the urllib3.HTTPResponse object
+                will be returned without reading/decoding response data.
+                Default is True.
+            _request_timeout (int/float/tuple): timeout setting for this request. If
+                one number provided, it will be total request timeout. It can also
+                be a pair (tuple) of (connection, read) timeouts.
+                Default is None.
+            _check_input_type (bool): specifies if type checking
+                should be done one the data sent to the server.
+                Default is True.
+            _check_return_type (bool): specifies if type checking
+                should be done one the data received from the server.
+                Default is True.
+            _spec_property_naming (bool): True if the variable names in the input data
+                are serialized names, as specified in the OpenAPI document.
+                False if the variable names in the input data
+                are pythonic names, e.g. snake case (default)
+            _content_type (str/None): force body content-type.
+                Default is None and content-type will be predicted by allowed
+                content-types and body.
+            _host_index (int/None): specifies the index of the server
+                that we want to use.
+                Default is read from the configuration.
+            async_req (bool): execute request asynchronously
+
+        Returns:
+            GetEmailEventResponse
+                If the method is called asynchronously, returns the request
+                thread.
+        """
+        kwargs['async_req'] = kwargs.get(
+            'async_req', False
+        )
+        kwargs['_return_http_data_only'] = kwargs.get(
+            '_return_http_data_only', True
+        )
+        kwargs['_preload_content'] = kwargs.get(
+            '_preload_content', True
+        )
+        kwargs['_request_timeout'] = kwargs.get(
+            '_request_timeout', None
+        )
+        kwargs['_check_input_type'] = kwargs.get(
+            '_check_input_type', True
+        )
+        kwargs['_check_return_type'] = kwargs.get(
+            '_check_return_type', True
+        )
+        kwargs['_spec_property_naming'] = kwargs.get(
+            '_spec_property_naming', False
+        )
+        kwargs['_content_type'] = kwargs.get(
+            '_content_type')
+        kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['id'] = \
+            id
+        return self.create_email_event_reprocess_endpoint.call_with_http_info(**kwargs)
 
     def create_event_policy_decision_confirm(
         self,
@@ -3456,6 +4509,381 @@ class ActivityApi(object):
             id
         return self.get_detected_event_event_endpoint.call_with_http_info(**kwargs)
 
+    def get_detected_event_overview(
+        self,
+        **kwargs
+    ):
+        """What Crossly does today in each situation for the store, computed from the store's real rules the way the engine decides: per situation its topic, title, the outcome in words, the rule ref that decides it, whether it differs from the recommended default, and narrower rules (one marketplace, account or app) that decide it differently there. Also the headline situations per topic, the starting point (hands_on / balanced / hands_off / custom), how many rules are your own and how many events wait for you. The store is X-Storefront-Id (omitted: the default store).  # noqa: E501
+
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.get_detected_event_overview(async_req=True)
+        >>> result = thread.get()
+
+
+        Keyword Args:
+            _return_http_data_only (bool): response data without head status
+                code and headers. Default is True.
+            _preload_content (bool): if False, the urllib3.HTTPResponse object
+                will be returned without reading/decoding response data.
+                Default is True.
+            _request_timeout (int/float/tuple): timeout setting for this request. If
+                one number provided, it will be total request timeout. It can also
+                be a pair (tuple) of (connection, read) timeouts.
+                Default is None.
+            _check_input_type (bool): specifies if type checking
+                should be done one the data sent to the server.
+                Default is True.
+            _check_return_type (bool): specifies if type checking
+                should be done one the data received from the server.
+                Default is True.
+            _spec_property_naming (bool): True if the variable names in the input data
+                are serialized names, as specified in the OpenAPI document.
+                False if the variable names in the input data
+                are pythonic names, e.g. snake case (default)
+            _content_type (str/None): force body content-type.
+                Default is None and content-type will be predicted by allowed
+                content-types and body.
+            _host_index (int/None): specifies the index of the server
+                that we want to use.
+                Default is read from the configuration.
+            async_req (bool): execute request asynchronously
+
+        Returns:
+            GetDetectedEventOverviewResponse
+                If the method is called asynchronously, returns the request
+                thread.
+        """
+        kwargs['async_req'] = kwargs.get(
+            'async_req', False
+        )
+        kwargs['_return_http_data_only'] = kwargs.get(
+            '_return_http_data_only', True
+        )
+        kwargs['_preload_content'] = kwargs.get(
+            '_preload_content', True
+        )
+        kwargs['_request_timeout'] = kwargs.get(
+            '_request_timeout', None
+        )
+        kwargs['_check_input_type'] = kwargs.get(
+            '_check_input_type', True
+        )
+        kwargs['_check_return_type'] = kwargs.get(
+            '_check_return_type', True
+        )
+        kwargs['_spec_property_naming'] = kwargs.get(
+            '_spec_property_naming', False
+        )
+        kwargs['_content_type'] = kwargs.get(
+            '_content_type')
+        kwargs['_host_index'] = kwargs.get('_host_index')
+        return self.get_detected_event_overview_endpoint.call_with_http_info(**kwargs)
+
+    def get_detected_event_rule(
+        self,
+        ref,
+        **kwargs
+    ):
+        """One detection rule by its ref: a stored rule's id, or default.<key> for a situation (the store's effective rule for it: your edit when there is one, else the shipped default). Returns the rule, the situation it decides (topic, title, why it is the default), the choice cards offered for that situation (each a complete rule body, the recommended one first) and which card the rule is (custom when none). A retired key (order.notify, account) opens the key it was split into. 404 when the ref names nothing.  # noqa: E501
+
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.get_detected_event_rule(ref, async_req=True)
+        >>> result = thread.get()
+
+        Args:
+            ref (str): A stored rule id (uuid), or default.<key> for a situation default (default:<key> also works).
+
+        Keyword Args:
+            _return_http_data_only (bool): response data without head status
+                code and headers. Default is True.
+            _preload_content (bool): if False, the urllib3.HTTPResponse object
+                will be returned without reading/decoding response data.
+                Default is True.
+            _request_timeout (int/float/tuple): timeout setting for this request. If
+                one number provided, it will be total request timeout. It can also
+                be a pair (tuple) of (connection, read) timeouts.
+                Default is None.
+            _check_input_type (bool): specifies if type checking
+                should be done one the data sent to the server.
+                Default is True.
+            _check_return_type (bool): specifies if type checking
+                should be done one the data received from the server.
+                Default is True.
+            _spec_property_naming (bool): True if the variable names in the input data
+                are serialized names, as specified in the OpenAPI document.
+                False if the variable names in the input data
+                are pythonic names, e.g. snake case (default)
+            _content_type (str/None): force body content-type.
+                Default is None and content-type will be predicted by allowed
+                content-types and body.
+            _host_index (int/None): specifies the index of the server
+                that we want to use.
+                Default is read from the configuration.
+            async_req (bool): execute request asynchronously
+
+        Returns:
+            GetDetectedEventRuleResponse
+                If the method is called asynchronously, returns the request
+                thread.
+        """
+        kwargs['async_req'] = kwargs.get(
+            'async_req', False
+        )
+        kwargs['_return_http_data_only'] = kwargs.get(
+            '_return_http_data_only', True
+        )
+        kwargs['_preload_content'] = kwargs.get(
+            '_preload_content', True
+        )
+        kwargs['_request_timeout'] = kwargs.get(
+            '_request_timeout', None
+        )
+        kwargs['_check_input_type'] = kwargs.get(
+            '_check_input_type', True
+        )
+        kwargs['_check_return_type'] = kwargs.get(
+            '_check_return_type', True
+        )
+        kwargs['_spec_property_naming'] = kwargs.get(
+            '_spec_property_naming', False
+        )
+        kwargs['_content_type'] = kwargs.get(
+            '_content_type')
+        kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['ref'] = \
+            ref
+        return self.get_detected_event_rule_endpoint.call_with_http_info(**kwargs)
+
+    def get_detected_event_starting_point(
+        self,
+        **kwargs
+    ):
+        """The store's starting point: hands_on, balanced (recommended), hands_off, or custom once a default was edited by hand. Preview a change with POST starting-point/preview, apply it with PUT starting-point.  # noqa: E501
+
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.get_detected_event_starting_point(async_req=True)
+        >>> result = thread.get()
+
+
+        Keyword Args:
+            _return_http_data_only (bool): response data without head status
+                code and headers. Default is True.
+            _preload_content (bool): if False, the urllib3.HTTPResponse object
+                will be returned without reading/decoding response data.
+                Default is True.
+            _request_timeout (int/float/tuple): timeout setting for this request. If
+                one number provided, it will be total request timeout. It can also
+                be a pair (tuple) of (connection, read) timeouts.
+                Default is None.
+            _check_input_type (bool): specifies if type checking
+                should be done one the data sent to the server.
+                Default is True.
+            _check_return_type (bool): specifies if type checking
+                should be done one the data received from the server.
+                Default is True.
+            _spec_property_naming (bool): True if the variable names in the input data
+                are serialized names, as specified in the OpenAPI document.
+                False if the variable names in the input data
+                are pythonic names, e.g. snake case (default)
+            _content_type (str/None): force body content-type.
+                Default is None and content-type will be predicted by allowed
+                content-types and body.
+            _host_index (int/None): specifies the index of the server
+                that we want to use.
+                Default is read from the configuration.
+            async_req (bool): execute request asynchronously
+
+        Returns:
+            GetDetectedEventStartingPointResponse
+                If the method is called asynchronously, returns the request
+                thread.
+        """
+        kwargs['async_req'] = kwargs.get(
+            'async_req', False
+        )
+        kwargs['_return_http_data_only'] = kwargs.get(
+            '_return_http_data_only', True
+        )
+        kwargs['_preload_content'] = kwargs.get(
+            '_preload_content', True
+        )
+        kwargs['_request_timeout'] = kwargs.get(
+            '_request_timeout', None
+        )
+        kwargs['_check_input_type'] = kwargs.get(
+            '_check_input_type', True
+        )
+        kwargs['_check_return_type'] = kwargs.get(
+            '_check_return_type', True
+        )
+        kwargs['_spec_property_naming'] = kwargs.get(
+            '_spec_property_naming', False
+        )
+        kwargs['_content_type'] = kwargs.get(
+            '_content_type')
+        kwargs['_host_index'] = kwargs.get('_host_index')
+        return self.get_detected_event_starting_point_endpoint.call_with_http_info(**kwargs)
+
+    def get_email_event(
+        self,
+        id,
+        **kwargs
+    ):
+        """One marketplace email Crossly read: what it did with it (outcome), the fields the template extracted, and the mailbox it came from.  # noqa: E501
+
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.get_email_event(id, async_req=True)
+        >>> result = thread.get()
+
+        Args:
+            id (str):
+
+        Keyword Args:
+            _return_http_data_only (bool): response data without head status
+                code and headers. Default is True.
+            _preload_content (bool): if False, the urllib3.HTTPResponse object
+                will be returned without reading/decoding response data.
+                Default is True.
+            _request_timeout (int/float/tuple): timeout setting for this request. If
+                one number provided, it will be total request timeout. It can also
+                be a pair (tuple) of (connection, read) timeouts.
+                Default is None.
+            _check_input_type (bool): specifies if type checking
+                should be done one the data sent to the server.
+                Default is True.
+            _check_return_type (bool): specifies if type checking
+                should be done one the data received from the server.
+                Default is True.
+            _spec_property_naming (bool): True if the variable names in the input data
+                are serialized names, as specified in the OpenAPI document.
+                False if the variable names in the input data
+                are pythonic names, e.g. snake case (default)
+            _content_type (str/None): force body content-type.
+                Default is None and content-type will be predicted by allowed
+                content-types and body.
+            _host_index (int/None): specifies the index of the server
+                that we want to use.
+                Default is read from the configuration.
+            async_req (bool): execute request asynchronously
+
+        Returns:
+            GetEmailEventResponse
+                If the method is called asynchronously, returns the request
+                thread.
+        """
+        kwargs['async_req'] = kwargs.get(
+            'async_req', False
+        )
+        kwargs['_return_http_data_only'] = kwargs.get(
+            '_return_http_data_only', True
+        )
+        kwargs['_preload_content'] = kwargs.get(
+            '_preload_content', True
+        )
+        kwargs['_request_timeout'] = kwargs.get(
+            '_request_timeout', None
+        )
+        kwargs['_check_input_type'] = kwargs.get(
+            '_check_input_type', True
+        )
+        kwargs['_check_return_type'] = kwargs.get(
+            '_check_return_type', True
+        )
+        kwargs['_spec_property_naming'] = kwargs.get(
+            '_spec_property_naming', False
+        )
+        kwargs['_content_type'] = kwargs.get(
+            '_content_type')
+        kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['id'] = \
+            id
+        return self.get_email_event_endpoint.call_with_http_info(**kwargs)
+
+    def get_email_event_preview(
+        self,
+        id,
+        **kwargs
+    ):
+        """A marketplace email's sanitized preview: text only, buyer address lines hidden, links without their query. Crossly keeps each email 30 days; after that this is a 409.  # noqa: E501
+
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.get_email_event_preview(id, async_req=True)
+        >>> result = thread.get()
+
+        Args:
+            id (str):
+
+        Keyword Args:
+            _return_http_data_only (bool): response data without head status
+                code and headers. Default is True.
+            _preload_content (bool): if False, the urllib3.HTTPResponse object
+                will be returned without reading/decoding response data.
+                Default is True.
+            _request_timeout (int/float/tuple): timeout setting for this request. If
+                one number provided, it will be total request timeout. It can also
+                be a pair (tuple) of (connection, read) timeouts.
+                Default is None.
+            _check_input_type (bool): specifies if type checking
+                should be done one the data sent to the server.
+                Default is True.
+            _check_return_type (bool): specifies if type checking
+                should be done one the data received from the server.
+                Default is True.
+            _spec_property_naming (bool): True if the variable names in the input data
+                are serialized names, as specified in the OpenAPI document.
+                False if the variable names in the input data
+                are pythonic names, e.g. snake case (default)
+            _content_type (str/None): force body content-type.
+                Default is None and content-type will be predicted by allowed
+                content-types and body.
+            _host_index (int/None): specifies the index of the server
+                that we want to use.
+                Default is read from the configuration.
+            async_req (bool): execute request asynchronously
+
+        Returns:
+            GetEmailEventPreviewResponse
+                If the method is called asynchronously, returns the request
+                thread.
+        """
+        kwargs['async_req'] = kwargs.get(
+            'async_req', False
+        )
+        kwargs['_return_http_data_only'] = kwargs.get(
+            '_return_http_data_only', True
+        )
+        kwargs['_preload_content'] = kwargs.get(
+            '_preload_content', True
+        )
+        kwargs['_request_timeout'] = kwargs.get(
+            '_request_timeout', None
+        )
+        kwargs['_check_input_type'] = kwargs.get(
+            '_check_input_type', True
+        )
+        kwargs['_check_return_type'] = kwargs.get(
+            '_check_return_type', True
+        )
+        kwargs['_spec_property_naming'] = kwargs.get(
+            '_spec_property_naming', False
+        )
+        kwargs['_content_type'] = kwargs.get(
+            '_content_type')
+        kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['id'] = \
+            id
+        return self.get_email_event_preview_endpoint.call_with_http_info(**kwargs)
+
     def get_event_policy(
         self,
         **kwargs
@@ -3783,7 +5211,7 @@ class ActivityApi(object):
         self,
         **kwargs
     ):
-        """Every event Crossly detected (sales, order changes, listing changes, offers, messages, account notices), newest first: all its axes, the rule that decided it, its corroborating reports, the plan per target and how each action went, with canConfirm (an open ask) and canUndo. Cursor-paged; filter by kinds, platforms statuses and accounts (comma-separated) and since (ISO time).  # noqa: E501
+        """Every event Crossly detected (sales, order changes, listing changes, offers, messages, account notices), newest first: all its axes, the rule that decided it, its corroborating reports, the plan per target and how each action went, with canConfirm (an open ask) and canUndo. Cursor-paged; filter by kinds, platforms, statuses, accounts and channels (comma-separated), one item, listing, order or deciding rule, and since (ISO time). statuses=asked is what waits for you; dismissed is an ask closed without acting. Rows from before the rules update carry legacy: true and have no actions. Per store: X-Storefront-Id (omitted: the default store, which also keeps events recorded before stores existed).  # noqa: E501
 
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
@@ -3796,7 +5224,13 @@ class ActivityApi(object):
             kinds (str): [optional]
             platforms (str): [optional]
             accounts (str): Comma-separated platform account ids (scope.account).. [optional]
-            statuses (str): Comma-separated: acted, held, asked, confirmed, ignored, undone, failed, received, corrected. [optional]
+            statuses (str): Comma-separated: acted, held, asked, confirmed, ignored, undone, failed, received, corrected, dismissed. [optional]
+            channels (str): Comma-separated, how it was reported: platform_webhook, platform_poll, cookie_poll, health_probe, listing_discovery, app_push, email, extension, manual. [optional]
+            item_id (str): Only events about this inventory item.. [optional]
+            listing_id (str): Only events about this platform listing.. [optional]
+            order_id (str): Only events about this order.. [optional]
+            rule_id (str): Only events this rule decided (a rule id, or default:<key>).. [optional]
+            ownership (str): Comma-separated, who manages the item (crossly, imported, app_managed, other_tool, untracked).. [optional]
             since (datetime): [optional]
             cursor (str): [optional]
             limit (int): [optional]
@@ -3929,6 +5363,78 @@ class ActivityApi(object):
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
         return self.list_detected_event_rules_endpoint.call_with_http_info(**kwargs)
+
+    def list_detected_event_situations(
+        self,
+        **kwargs
+    ):
+        """Every situation Crossly decides (a sale of an item in Crossly, a sale not in Crossly with no match, a return opened, a connection lost…), grouped by topic (sales, orders, listings, buyers, account): its title, whether it is a headline row of the Overview, why the default is what it is, its rule ref (default.<key>) and the choice cards offered for it. To pick a card, PUT its body to the rule default:<key>. The same catalog for every seller; GET overview says what each does today.  # noqa: E501
+
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.list_detected_event_situations(async_req=True)
+        >>> result = thread.get()
+
+
+        Keyword Args:
+            _return_http_data_only (bool): response data without head status
+                code and headers. Default is True.
+            _preload_content (bool): if False, the urllib3.HTTPResponse object
+                will be returned without reading/decoding response data.
+                Default is True.
+            _request_timeout (int/float/tuple): timeout setting for this request. If
+                one number provided, it will be total request timeout. It can also
+                be a pair (tuple) of (connection, read) timeouts.
+                Default is None.
+            _check_input_type (bool): specifies if type checking
+                should be done one the data sent to the server.
+                Default is True.
+            _check_return_type (bool): specifies if type checking
+                should be done one the data received from the server.
+                Default is True.
+            _spec_property_naming (bool): True if the variable names in the input data
+                are serialized names, as specified in the OpenAPI document.
+                False if the variable names in the input data
+                are pythonic names, e.g. snake case (default)
+            _content_type (str/None): force body content-type.
+                Default is None and content-type will be predicted by allowed
+                content-types and body.
+            _host_index (int/None): specifies the index of the server
+                that we want to use.
+                Default is read from the configuration.
+            async_req (bool): execute request asynchronously
+
+        Returns:
+            ListDetectedEventSituationsResponse
+                If the method is called asynchronously, returns the request
+                thread.
+        """
+        kwargs['async_req'] = kwargs.get(
+            'async_req', False
+        )
+        kwargs['_return_http_data_only'] = kwargs.get(
+            '_return_http_data_only', True
+        )
+        kwargs['_preload_content'] = kwargs.get(
+            '_preload_content', True
+        )
+        kwargs['_request_timeout'] = kwargs.get(
+            '_request_timeout', None
+        )
+        kwargs['_check_input_type'] = kwargs.get(
+            '_check_input_type', True
+        )
+        kwargs['_check_return_type'] = kwargs.get(
+            '_check_return_type', True
+        )
+        kwargs['_spec_property_naming'] = kwargs.get(
+            '_spec_property_naming', False
+        )
+        kwargs['_content_type'] = kwargs.get(
+            '_content_type')
+        kwargs['_host_index'] = kwargs.get('_host_index')
+        return self.list_detected_event_situations_endpoint.call_with_http_info(**kwargs)
 
     def list_email_events(
         self,
@@ -4161,6 +5667,83 @@ class ActivityApi(object):
         kwargs['create_detected_event_rule_request'] = \
             create_detected_event_rule_request
         return self.update_detected_event_rule_endpoint.call_with_http_info(**kwargs)
+
+    def update_detected_event_starting_point(
+        self,
+        update_detected_event_starting_point_request,
+        **kwargs
+    ):
+        """Apply a starting point to the store: rewrites the store's untouched default rules as ordinary rules (balanced removes them, so the shipped defaults apply). Defaults you edited and your own rules stay as they are; starting points do not stack. Logged to Activity. Returns the starting point now in effect.  # noqa: E501
+
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.update_detected_event_starting_point(update_detected_event_starting_point_request, async_req=True)
+        >>> result = thread.get()
+
+        Args:
+            update_detected_event_starting_point_request (UpdateDetectedEventStartingPointRequest):
+
+        Keyword Args:
+            _return_http_data_only (bool): response data without head status
+                code and headers. Default is True.
+            _preload_content (bool): if False, the urllib3.HTTPResponse object
+                will be returned without reading/decoding response data.
+                Default is True.
+            _request_timeout (int/float/tuple): timeout setting for this request. If
+                one number provided, it will be total request timeout. It can also
+                be a pair (tuple) of (connection, read) timeouts.
+                Default is None.
+            _check_input_type (bool): specifies if type checking
+                should be done one the data sent to the server.
+                Default is True.
+            _check_return_type (bool): specifies if type checking
+                should be done one the data received from the server.
+                Default is True.
+            _spec_property_naming (bool): True if the variable names in the input data
+                are serialized names, as specified in the OpenAPI document.
+                False if the variable names in the input data
+                are pythonic names, e.g. snake case (default)
+            _content_type (str/None): force body content-type.
+                Default is None and content-type will be predicted by allowed
+                content-types and body.
+            _host_index (int/None): specifies the index of the server
+                that we want to use.
+                Default is read from the configuration.
+            async_req (bool): execute request asynchronously
+
+        Returns:
+            GetDetectedEventStartingPointResponse
+                If the method is called asynchronously, returns the request
+                thread.
+        """
+        kwargs['async_req'] = kwargs.get(
+            'async_req', False
+        )
+        kwargs['_return_http_data_only'] = kwargs.get(
+            '_return_http_data_only', True
+        )
+        kwargs['_preload_content'] = kwargs.get(
+            '_preload_content', True
+        )
+        kwargs['_request_timeout'] = kwargs.get(
+            '_request_timeout', None
+        )
+        kwargs['_check_input_type'] = kwargs.get(
+            '_check_input_type', True
+        )
+        kwargs['_check_return_type'] = kwargs.get(
+            '_check_return_type', True
+        )
+        kwargs['_spec_property_naming'] = kwargs.get(
+            '_spec_property_naming', False
+        )
+        kwargs['_content_type'] = kwargs.get(
+            '_content_type')
+        kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['update_detected_event_starting_point_request'] = \
+            update_detected_event_starting_point_request
+        return self.update_detected_event_starting_point_endpoint.call_with_http_info(**kwargs)
 
     def update_event_policy_rule(
         self,

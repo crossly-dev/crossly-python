@@ -30,8 +30,8 @@ from crossly.exceptions import ApiAttributeError
 
 
 def lazy_import():
-    from crossly.model.world.create_world_space_event_rsvp_response_data import CreateWorldSpaceEventRsvpResponseData
-    globals()['CreateWorldSpaceEventRsvpResponseData'] = CreateWorldSpaceEventRsvpResponseData
+    from crossly.model.world.create_world_space_event_rsvp_request import CreateWorldSpaceEventRsvpRequest
+    globals()['CreateWorldSpaceEventRsvpRequest'] = CreateWorldSpaceEventRsvpRequest
 
 
 class CreateWorldSpaceEventRsvpResponse(ModelNormal):
@@ -80,7 +80,7 @@ class CreateWorldSpaceEventRsvpResponse(ModelNormal):
         """
         lazy_import()
         return {
-            'data': (CreateWorldSpaceEventRsvpResponseData,),  # noqa: E501
+            'data': (CreateWorldSpaceEventRsvpRequest,),  # noqa: E501
         }
 
     @cached_property
@@ -103,7 +103,7 @@ class CreateWorldSpaceEventRsvpResponse(ModelNormal):
         """CreateWorldSpaceEventRsvpResponse - a model defined in OpenAPI
 
         Args:
-            data (CreateWorldSpaceEventRsvpResponseData):
+            data (CreateWorldSpaceEventRsvpRequest):
 
         Keyword Args:
             _check_type (bool): if True, values for parameters in openapi_types
@@ -188,7 +188,7 @@ class CreateWorldSpaceEventRsvpResponse(ModelNormal):
         """CreateWorldSpaceEventRsvpResponse - a model defined in OpenAPI
 
         Args:
-            data (CreateWorldSpaceEventRsvpResponseData):
+            data (CreateWorldSpaceEventRsvpRequest):
 
         Keyword Args:
             _check_type (bool): if True, values for parameters in openapi_types

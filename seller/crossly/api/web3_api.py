@@ -21,36 +21,65 @@ from crossly.model_utils import (  # noqa: F401
     none_type,
     validate_and_convert_types
 )
+from crossly.model.web3.create_web3_alert_request import CreateWeb3AlertRequest
+from crossly.model.web3.create_web3_auction_request import CreateWeb3AuctionRequest
 from crossly.model.web3.create_web3_auction_response import CreateWeb3AuctionResponse
+from crossly.model.web3.create_web3_creator_claim_request import CreateWeb3CreatorClaimRequest
 from crossly.model.web3.create_web3_creator_claim_response import CreateWeb3CreatorClaimResponse
+from crossly.model.web3.create_web3_crosslist_request import CreateWeb3CrosslistRequest
 from crossly.model.web3.create_web3_crosslist_response import CreateWeb3CrosslistResponse
 from crossly.model.web3.create_web3_drop_remind_response import CreateWeb3DropRemindResponse
+from crossly.model.web3.create_web3_favorite_request import CreateWeb3FavoriteRequest
 from crossly.model.web3.create_web3_favorite_response import CreateWeb3FavoriteResponse
 from crossly.model.web3.create_web3_launch_airdrop_response import CreateWeb3LaunchAirdropResponse
 from crossly.model.web3.create_web3_launch_art_response import CreateWeb3LaunchArtResponse
 from crossly.model.web3.create_web3_launch_follow_creator_response import CreateWeb3LaunchFollowCreatorResponse
+from crossly.model.web3.create_web3_launch_request import CreateWeb3LaunchRequest
 from crossly.model.web3.create_web3_launch_reveal_response import CreateWeb3LaunchRevealResponse
+from crossly.model.web3.create_web3_order_fulfillment_batch_request import CreateWeb3OrderFulfillmentBatchRequest
 from crossly.model.web3.create_web3_order_fulfillment_batch_response import CreateWeb3OrderFulfillmentBatchResponse
+from crossly.model.web3.create_web3_order_request import CreateWeb3OrderRequest
 from crossly.model.web3.create_web3_order_response import CreateWeb3OrderResponse
+from crossly.model.web3.create_web3_phygital_redeem_request import CreateWeb3PhygitalRedeemRequest
 from crossly.model.web3.create_web3_phygital_redeem_response import CreateWeb3PhygitalRedeemResponse
+from crossly.model.web3.create_web3_phygital_redemption_ship_request import CreateWeb3PhygitalRedemptionShipRequest
+from crossly.model.web3.create_web3_phygital_request import CreateWeb3PhygitalRequest
 from crossly.model.web3.create_web3_phygital_response import CreateWeb3PhygitalResponse
+from crossly.model.web3.create_web3_rarible_draft_request import CreateWeb3RaribleDraftRequest
 from crossly.model.web3.create_web3_rarible_draft_response import CreateWeb3RaribleDraftResponse
+from crossly.model.web3.create_web3_rarible_listing_request import CreateWeb3RaribleListingRequest
+from crossly.model.web3.create_web3_solana_list_tx_request import CreateWeb3SolanaListTxRequest
 from crossly.model.web3.create_web3_solana_list_tx_response import CreateWeb3SolanaListTxResponse
+from crossly.model.web3.create_web3_solana_listing_request import CreateWeb3SolanaListingRequest
+from crossly.model.web3.create_web3_solana_offer_accept_tx_request import CreateWeb3SolanaOfferAcceptTxRequest
+from crossly.model.web3.create_web3_solana_offer_cancel_tx_request import CreateWeb3SolanaOfferCancelTxRequest
+from crossly.model.web3.create_web3_solana_offer_confirm_request import CreateWeb3SolanaOfferConfirmRequest
 from crossly.model.web3.create_web3_solana_offer_confirm_response import CreateWeb3SolanaOfferConfirmResponse
+from crossly.model.web3.create_web3_solana_offer_request import CreateWeb3SolanaOfferRequest
+from crossly.model.web3.create_web3_solana_offer_tx_request import CreateWeb3SolanaOfferTxRequest
 from crossly.model.web3.create_web3_solana_offer_tx_response import CreateWeb3SolanaOfferTxResponse
+from crossly.model.web3.create_web3_solana_order_buy_tx_request import CreateWeb3SolanaOrderBuyTxRequest
 from crossly.model.web3.create_web3_solana_order_buy_tx_response import CreateWeb3SolanaOrderBuyTxResponse
+from crossly.model.web3.create_web3_solana_order_confirm_request import CreateWeb3SolanaOrderConfirmRequest
 from crossly.model.web3.create_web3_solana_tensor_bid_confirm_response import CreateWeb3SolanaTensorBidConfirmResponse
 from crossly.model.web3.create_web3_solana_tensor_bid_place_tx_response import CreateWeb3SolanaTensorBidPlaceTxResponse
 from crossly.model.web3.create_web3_staking_stake_response import CreateWeb3StakingStakeResponse
 from crossly.model.web3.create_web3_staking_unstake_response import CreateWeb3StakingUnstakeResponse
+from crossly.model.web3.create_web3_store_wallet_import_request import CreateWeb3StoreWalletImportRequest
+from crossly.model.web3.create_web3_store_wallet_request import CreateWeb3StoreWalletRequest
 from crossly.model.web3.create_web3_store_wallet_response import CreateWeb3StoreWalletResponse
 from crossly.model.web3.create_web3_store_wallet_sync_response import CreateWeb3StoreWalletSyncResponse
+from crossly.model.web3.create_web3_store_wallet_verify_request import CreateWeb3StoreWalletVerifyRequest
 from crossly.model.web3.create_web3_token_refresh_response import CreateWeb3TokenRefreshResponse
+from crossly.model.web3.create_web3_transaction_request import CreateWeb3TransactionRequest
 from crossly.model.web3.create_web3_transaction_response import CreateWeb3TransactionResponse
+from crossly.model.web3.create_web3_wallet_challenge_request import CreateWeb3WalletChallengeRequest
 from crossly.model.web3.create_web3_wallet_challenge_response import CreateWeb3WalletChallengeResponse
 from crossly.model.web3.create_web3_wallet_import_response import CreateWeb3WalletImportResponse
 from crossly.model.web3.create_web3_wallet_sync_response import CreateWeb3WalletSyncResponse
+from crossly.model.web3.create_web3_wallet_verify_request import CreateWeb3WalletVerifyRequest
 from crossly.model.web3.create_web3_wallet_verify_response import CreateWeb3WalletVerifyResponse
+from crossly.model.common.enabled_request import EnabledRequest
 from crossly.model.common.error import Error
 from crossly.model.web3.get_web3_auction_response import GetWeb3AuctionResponse
 from crossly.model.web3.get_web3_balance_response import GetWeb3BalanceResponse
@@ -109,14 +138,18 @@ from crossly.model.web3.list_web3_sales_response import ListWeb3SalesResponse
 from crossly.model.web3.list_web3_search_response import ListWeb3SearchResponse
 from crossly.model.web3.list_web3_search_tokens_response import ListWeb3SearchTokensResponse
 from crossly.model.web3.list_web3_store_wallet_balances_response import ListWeb3StoreWalletBalancesResponse
+from crossly.model.web3.list_web3_store_wallet_marketplaces_response import ListWeb3StoreWalletMarketplacesResponse
 from crossly.model.web3.list_web3_store_wallets_response import ListWeb3StoreWalletsResponse
 from crossly.model.web3.list_web3_wallets_response import ListWeb3WalletsResponse
 from crossly.model.web3.list_web3_watchlist_response import ListWeb3WatchlistResponse
 from crossly.model.common.ok_response import OkResponse
 from crossly.model.common.order_hash_response import OrderHashResponse
+from crossly.model.web3.update_web3_holder_perk_request import UpdateWeb3HolderPerkRequest
 from crossly.model.web3.update_web3_holder_perk_response import UpdateWeb3HolderPerkResponse
 from crossly.model.web3.update_web3_launch_allowlist_response import UpdateWeb3LaunchAllowlistResponse
 from crossly.model.web3.update_web3_launch_response import UpdateWeb3LaunchResponse
+from crossly.model.web3.update_web3_marketplace_key_request import UpdateWeb3MarketplaceKeyRequest
+from crossly.model.web3.update_web3_store_wallet_request import UpdateWeb3StoreWalletRequest
 from crossly.model.web3.update_web3_store_wallet_response import UpdateWeb3StoreWalletResponse
 from crossly.model.web3.update_web3_wallet_response import UpdateWeb3WalletResponse
 
@@ -145,8 +178,11 @@ class Web3Api(object):
             },
             params_map={
                 'all': [
+                    'create_web3_alert_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_web3_alert_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -160,10 +196,13 @@ class Web3Api(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_web3_alert_request':
+                        (CreateWeb3AlertRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_web3_alert_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -172,7 +211,9 @@ class Web3Api(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -189,8 +230,11 @@ class Web3Api(object):
             },
             params_map={
                 'all': [
+                    'create_web3_auction_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_web3_auction_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -204,10 +248,13 @@ class Web3Api(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_web3_auction_request':
+                        (CreateWeb3AuctionRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_web3_auction_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -216,7 +263,9 @@ class Web3Api(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -284,8 +333,11 @@ class Web3Api(object):
             },
             params_map={
                 'all': [
+                    'create_web3_creator_claim_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_web3_creator_claim_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -299,10 +351,13 @@ class Web3Api(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_web3_creator_claim_request':
+                        (CreateWeb3CreatorClaimRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_web3_creator_claim_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -311,7 +366,9 @@ class Web3Api(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -328,8 +385,11 @@ class Web3Api(object):
             },
             params_map={
                 'all': [
+                    'create_web3_crosslist_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_web3_crosslist_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -343,10 +403,13 @@ class Web3Api(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_web3_crosslist_request':
+                        (CreateWeb3CrosslistRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_web3_crosslist_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -355,7 +418,9 @@ class Web3Api(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -423,8 +488,11 @@ class Web3Api(object):
             },
             params_map={
                 'all': [
+                    'create_web3_favorite_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_web3_favorite_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -438,10 +506,13 @@ class Web3Api(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_web3_favorite_request':
+                        (CreateWeb3FavoriteRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_web3_favorite_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -450,7 +521,9 @@ class Web3Api(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -467,8 +540,11 @@ class Web3Api(object):
             },
             params_map={
                 'all': [
+                    'create_web3_launch_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_web3_launch_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -482,10 +558,13 @@ class Web3Api(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_web3_launch_request':
+                        (CreateWeb3LaunchRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_web3_launch_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -494,7 +573,9 @@ class Web3Api(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -766,8 +847,11 @@ class Web3Api(object):
             },
             params_map={
                 'all': [
+                    'create_web3_order_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_web3_order_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -781,10 +865,13 @@ class Web3Api(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_web3_order_request':
+                        (CreateWeb3OrderRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_web3_order_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -793,7 +880,9 @@ class Web3Api(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -867,8 +956,11 @@ class Web3Api(object):
             },
             params_map={
                 'all': [
+                    'create_web3_order_fulfillment_batch_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_web3_order_fulfillment_batch_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -882,10 +974,13 @@ class Web3Api(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_web3_order_fulfillment_batch_request':
+                        (CreateWeb3OrderFulfillmentBatchRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_web3_order_fulfillment_batch_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -894,7 +989,9 @@ class Web3Api(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -911,8 +1008,11 @@ class Web3Api(object):
             },
             params_map={
                 'all': [
+                    'create_web3_phygital_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_web3_phygital_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -926,10 +1026,13 @@ class Web3Api(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_web3_phygital_request':
+                        (CreateWeb3PhygitalRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_web3_phygital_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -938,7 +1041,9 @@ class Web3Api(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -956,9 +1061,11 @@ class Web3Api(object):
             params_map={
                 'all': [
                     'id',
+                    'create_web3_phygital_redeem_request',
                 ],
                 'required': [
                     'id',
+                    'create_web3_phygital_redeem_request',
                 ],
                 'nullable': [
                 ],
@@ -975,12 +1082,15 @@ class Web3Api(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'create_web3_phygital_redeem_request':
+                        (CreateWeb3PhygitalRedeemRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'create_web3_phygital_redeem_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -989,7 +1099,9 @@ class Web3Api(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -1007,9 +1119,11 @@ class Web3Api(object):
             params_map={
                 'all': [
                     'id',
+                    'create_web3_phygital_redemption_ship_request',
                 ],
                 'required': [
                     'id',
+                    'create_web3_phygital_redemption_ship_request',
                 ],
                 'nullable': [
                 ],
@@ -1026,12 +1140,15 @@ class Web3Api(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'create_web3_phygital_redemption_ship_request':
+                        (CreateWeb3PhygitalRedemptionShipRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'create_web3_phygital_redemption_ship_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -1040,7 +1157,9 @@ class Web3Api(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -1057,8 +1176,11 @@ class Web3Api(object):
             },
             params_map={
                 'all': [
+                    'create_web3_rarible_draft_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_web3_rarible_draft_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -1072,10 +1194,13 @@ class Web3Api(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_web3_rarible_draft_request':
+                        (CreateWeb3RaribleDraftRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_web3_rarible_draft_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -1084,7 +1209,9 @@ class Web3Api(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -1101,8 +1228,11 @@ class Web3Api(object):
             },
             params_map={
                 'all': [
+                    'create_web3_rarible_listing_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_web3_rarible_listing_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -1116,10 +1246,13 @@ class Web3Api(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_web3_rarible_listing_request':
+                        (CreateWeb3RaribleListingRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_web3_rarible_listing_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -1128,7 +1261,9 @@ class Web3Api(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -1146,9 +1281,11 @@ class Web3Api(object):
             params_map={
                 'all': [
                     'marketplace',
+                    'create_web3_solana_list_tx_request',
                 ],
                 'required': [
                     'marketplace',
+                    'create_web3_solana_list_tx_request',
                 ],
                 'nullable': [
                 ],
@@ -1172,12 +1309,15 @@ class Web3Api(object):
                 'openapi_types': {
                     'marketplace':
                         (str,),
+                    'create_web3_solana_list_tx_request':
+                        (CreateWeb3SolanaListTxRequest,),
                 },
                 'attribute_map': {
                     'marketplace': 'marketplace',
                 },
                 'location_map': {
                     'marketplace': 'path',
+                    'create_web3_solana_list_tx_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -1186,7 +1326,9 @@ class Web3Api(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -1204,9 +1346,11 @@ class Web3Api(object):
             params_map={
                 'all': [
                     'marketplace',
+                    'create_web3_solana_listing_request',
                 ],
                 'required': [
                     'marketplace',
+                    'create_web3_solana_listing_request',
                 ],
                 'nullable': [
                 ],
@@ -1230,12 +1374,15 @@ class Web3Api(object):
                 'openapi_types': {
                     'marketplace':
                         (str,),
+                    'create_web3_solana_listing_request':
+                        (CreateWeb3SolanaListingRequest,),
                 },
                 'attribute_map': {
                     'marketplace': 'marketplace',
                 },
                 'location_map': {
                     'marketplace': 'path',
+                    'create_web3_solana_listing_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -1244,7 +1391,9 @@ class Web3Api(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -1261,8 +1410,11 @@ class Web3Api(object):
             },
             params_map={
                 'all': [
+                    'create_web3_solana_offer_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_web3_solana_offer_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -1276,10 +1428,13 @@ class Web3Api(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_web3_solana_offer_request':
+                        (CreateWeb3SolanaOfferRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_web3_solana_offer_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -1288,7 +1443,9 @@ class Web3Api(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -1306,9 +1463,11 @@ class Web3Api(object):
             params_map={
                 'all': [
                     'hash',
+                    'create_web3_solana_offer_accept_tx_request',
                 ],
                 'required': [
                     'hash',
+                    'create_web3_solana_offer_accept_tx_request',
                 ],
                 'nullable': [
                 ],
@@ -1325,12 +1484,15 @@ class Web3Api(object):
                 'openapi_types': {
                     'hash':
                         (str,),
+                    'create_web3_solana_offer_accept_tx_request':
+                        (CreateWeb3SolanaOfferAcceptTxRequest,),
                 },
                 'attribute_map': {
                     'hash': 'hash',
                 },
                 'location_map': {
                     'hash': 'path',
+                    'create_web3_solana_offer_accept_tx_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -1339,7 +1501,9 @@ class Web3Api(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -1357,9 +1521,11 @@ class Web3Api(object):
             params_map={
                 'all': [
                     'hash',
+                    'create_web3_solana_offer_cancel_tx_request',
                 ],
                 'required': [
                     'hash',
+                    'create_web3_solana_offer_cancel_tx_request',
                 ],
                 'nullable': [
                 ],
@@ -1376,12 +1542,15 @@ class Web3Api(object):
                 'openapi_types': {
                     'hash':
                         (str,),
+                    'create_web3_solana_offer_cancel_tx_request':
+                        (CreateWeb3SolanaOfferCancelTxRequest,),
                 },
                 'attribute_map': {
                     'hash': 'hash',
                 },
                 'location_map': {
                     'hash': 'path',
+                    'create_web3_solana_offer_cancel_tx_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -1390,7 +1559,9 @@ class Web3Api(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -1408,9 +1579,11 @@ class Web3Api(object):
             params_map={
                 'all': [
                     'hash',
+                    'create_web3_solana_offer_confirm_request',
                 ],
                 'required': [
                     'hash',
+                    'create_web3_solana_offer_confirm_request',
                 ],
                 'nullable': [
                 ],
@@ -1427,12 +1600,15 @@ class Web3Api(object):
                 'openapi_types': {
                     'hash':
                         (str,),
+                    'create_web3_solana_offer_confirm_request':
+                        (CreateWeb3SolanaOfferConfirmRequest,),
                 },
                 'attribute_map': {
                     'hash': 'hash',
                 },
                 'location_map': {
                     'hash': 'path',
+                    'create_web3_solana_offer_confirm_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -1441,7 +1617,9 @@ class Web3Api(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -1458,8 +1636,11 @@ class Web3Api(object):
             },
             params_map={
                 'all': [
+                    'create_web3_solana_offer_tx_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_web3_solana_offer_tx_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -1473,10 +1654,13 @@ class Web3Api(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_web3_solana_offer_tx_request':
+                        (CreateWeb3SolanaOfferTxRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_web3_solana_offer_tx_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -1485,7 +1669,9 @@ class Web3Api(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -1503,9 +1689,11 @@ class Web3Api(object):
             params_map={
                 'all': [
                     'hash',
+                    'create_web3_solana_order_buy_tx_request',
                 ],
                 'required': [
                     'hash',
+                    'create_web3_solana_order_buy_tx_request',
                 ],
                 'nullable': [
                 ],
@@ -1522,12 +1710,15 @@ class Web3Api(object):
                 'openapi_types': {
                     'hash':
                         (str,),
+                    'create_web3_solana_order_buy_tx_request':
+                        (CreateWeb3SolanaOrderBuyTxRequest,),
                 },
                 'attribute_map': {
                     'hash': 'hash',
                 },
                 'location_map': {
                     'hash': 'path',
+                    'create_web3_solana_order_buy_tx_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -1536,7 +1727,9 @@ class Web3Api(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -1554,9 +1747,11 @@ class Web3Api(object):
             params_map={
                 'all': [
                     'hash',
+                    'create_web3_solana_order_confirm_request',
                 ],
                 'required': [
                     'hash',
+                    'create_web3_solana_order_confirm_request',
                 ],
                 'nullable': [
                 ],
@@ -1573,12 +1768,15 @@ class Web3Api(object):
                 'openapi_types': {
                     'hash':
                         (str,),
+                    'create_web3_solana_order_confirm_request':
+                        (CreateWeb3SolanaOrderConfirmRequest,),
                 },
                 'attribute_map': {
                     'hash': 'hash',
                 },
                 'location_map': {
                     'hash': 'path',
+                    'create_web3_solana_order_confirm_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -1587,7 +1785,9 @@ class Web3Api(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -1605,9 +1805,11 @@ class Web3Api(object):
             params_map={
                 'all': [
                     'hash',
+                    'create_web3_solana_offer_cancel_tx_request',
                 ],
                 'required': [
                     'hash',
+                    'create_web3_solana_offer_cancel_tx_request',
                 ],
                 'nullable': [
                 ],
@@ -1624,12 +1826,15 @@ class Web3Api(object):
                 'openapi_types': {
                     'hash':
                         (str,),
+                    'create_web3_solana_offer_cancel_tx_request':
+                        (CreateWeb3SolanaOfferCancelTxRequest,),
                 },
                 'attribute_map': {
                     'hash': 'hash',
                 },
                 'location_map': {
                     'hash': 'path',
+                    'create_web3_solana_offer_cancel_tx_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -1638,7 +1843,9 @@ class Web3Api(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -1919,8 +2126,11 @@ class Web3Api(object):
             },
             params_map={
                 'all': [
+                    'create_web3_store_wallet_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_web3_store_wallet_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -1934,10 +2144,13 @@ class Web3Api(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_web3_store_wallet_request':
+                        (CreateWeb3StoreWalletRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_web3_store_wallet_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -1946,7 +2159,9 @@ class Web3Api(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -1963,8 +2178,11 @@ class Web3Api(object):
             },
             params_map={
                 'all': [
+                    'create_web3_wallet_challenge_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_web3_wallet_challenge_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -1978,10 +2196,13 @@ class Web3Api(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_web3_wallet_challenge_request':
+                        (CreateWeb3WalletChallengeRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_web3_wallet_challenge_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -1990,7 +2211,9 @@ class Web3Api(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -2008,9 +2231,11 @@ class Web3Api(object):
             params_map={
                 'all': [
                     'wallet_id',
+                    'create_web3_store_wallet_import_request',
                 ],
                 'required': [
                     'wallet_id',
+                    'create_web3_store_wallet_import_request',
                 ],
                 'nullable': [
                 ],
@@ -2027,12 +2252,15 @@ class Web3Api(object):
                 'openapi_types': {
                     'wallet_id':
                         (str,),
+                    'create_web3_store_wallet_import_request':
+                        (CreateWeb3StoreWalletImportRequest,),
                 },
                 'attribute_map': {
                     'wallet_id': 'walletId',
                 },
                 'location_map': {
                     'wallet_id': 'path',
+                    'create_web3_store_wallet_import_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -2041,7 +2269,9 @@ class Web3Api(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -2109,8 +2339,11 @@ class Web3Api(object):
             },
             params_map={
                 'all': [
+                    'create_web3_store_wallet_verify_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_web3_store_wallet_verify_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -2124,10 +2357,13 @@ class Web3Api(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_web3_store_wallet_verify_request':
+                        (CreateWeb3StoreWalletVerifyRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_web3_store_wallet_verify_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -2136,7 +2372,9 @@ class Web3Api(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -2216,8 +2454,11 @@ class Web3Api(object):
             },
             params_map={
                 'all': [
+                    'create_web3_transaction_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_web3_transaction_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -2231,10 +2472,13 @@ class Web3Api(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_web3_transaction_request':
+                        (CreateWeb3TransactionRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_web3_transaction_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -2243,7 +2487,9 @@ class Web3Api(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -2260,8 +2506,11 @@ class Web3Api(object):
             },
             params_map={
                 'all': [
+                    'create_web3_wallet_challenge_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_web3_wallet_challenge_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -2275,10 +2524,13 @@ class Web3Api(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_web3_wallet_challenge_request':
+                        (CreateWeb3WalletChallengeRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_web3_wallet_challenge_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -2287,7 +2539,9 @@ class Web3Api(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -2406,8 +2660,11 @@ class Web3Api(object):
             },
             params_map={
                 'all': [
+                    'create_web3_wallet_verify_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_web3_wallet_verify_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -2421,10 +2678,13 @@ class Web3Api(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_web3_wallet_verify_request':
+                        (CreateWeb3WalletVerifyRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_web3_wallet_verify_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -2433,7 +2693,9 @@ class Web3Api(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -2973,11 +3235,15 @@ class Web3Api(object):
             },
             params_map={
                 'all': [
+                    'chain',
+                    'category',
                 ],
                 'required': [],
                 'nullable': [
                 ],
                 'enum': [
+                    'chain',
+                    'category',
                 ],
                 'validation': [
                 ]
@@ -2986,12 +3252,42 @@ class Web3Api(object):
                 'validations': {
                 },
                 'allowed_values': {
+                    ('chain',): {
+
+                        "ETHEREUM": "ethereum",
+                        "BASE": "base",
+                        "POLYGON": "polygon",
+                        "ARBITRUM": "arbitrum",
+                        "OPTIMISM": "optimism",
+                        "SOLANA": "solana"
+                    },
+                    ('category',): {
+
+                        "PFPS": "pfps",
+                        "ART": "art",
+                        "GAMING": "gaming",
+                        "MEMBERSHIPS": "memberships",
+                        "MUSIC": "music",
+                        "PHOTOGRAPHY": "photography",
+                        "SPORTS-COLLECTIBLES": "sports-collectibles",
+                        "PHYSICAL-COLLECTIBLES": "physical-collectibles",
+                        "VIRTUAL-WORLDS": "virtual-worlds",
+                        "DOMAINS": "domains"
+                    },
                 },
                 'openapi_types': {
+                    'chain':
+                        (str,),
+                    'category':
+                        (str,),
                 },
                 'attribute_map': {
+                    'chain': 'chain',
+                    'category': 'category',
                 },
                 'location_map': {
+                    'chain': 'query',
+                    'category': 'query',
                 },
                 'collection_format_map': {
                 }
@@ -3190,6 +3486,13 @@ class Web3Api(object):
                 'all': [
                     'chain',
                     'contract',
+                    'offset',
+                    'limit',
+                    'q',
+                    'sort',
+                    'trait',
+                    'listed',
+                    'page_key',
                 ],
                 'required': [
                     'chain',
@@ -3198,6 +3501,7 @@ class Web3Api(object):
                 'nullable': [
                 ],
                 'enum': [
+                    'sort',
                 ],
                 'validation': [
                 ]
@@ -3206,20 +3510,54 @@ class Web3Api(object):
                 'validations': {
                 },
                 'allowed_values': {
+                    ('sort',): {
+
+                        "ID": "id",
+                        "PRICE": "price",
+                        "RARITY": "rarity"
+                    },
                 },
                 'openapi_types': {
                     'chain':
                         (str,),
                     'contract':
                         (str,),
+                    'offset':
+                        (float,),
+                    'limit':
+                        (float,),
+                    'q':
+                        (str,),
+                    'sort':
+                        (str,),
+                    'trait':
+                        (str,),
+                    'listed':
+                        (bool,),
+                    'page_key':
+                        (str,),
                 },
                 'attribute_map': {
                     'chain': 'chain',
                     'contract': 'contract',
+                    'offset': 'offset',
+                    'limit': 'limit',
+                    'q': 'q',
+                    'sort': 'sort',
+                    'trait': 'trait',
+                    'listed': 'listed',
+                    'page_key': 'pageKey',
                 },
                 'location_map': {
                     'chain': 'path',
                     'contract': 'path',
+                    'offset': 'query',
+                    'limit': 'query',
+                    'q': 'query',
+                    'sort': 'query',
+                    'trait': 'query',
+                    'listed': 'query',
+                    'page_key': 'query',
                 },
                 'collection_format_map': {
                 }
@@ -3304,10 +3642,14 @@ class Web3Api(object):
                 'all': [
                     'chain',
                     'contract',
+                    'type',
+                    'value',
                 ],
                 'required': [
                     'chain',
                     'contract',
+                    'type',
+                    'value',
                 ],
                 'nullable': [
                 ],
@@ -3326,14 +3668,22 @@ class Web3Api(object):
                         (str,),
                     'contract':
                         (str,),
+                    'type':
+                        (str,),
+                    'value':
+                        (str,),
                 },
                 'attribute_map': {
                     'chain': 'chain',
                     'contract': 'contract',
+                    'type': 'type',
+                    'value': 'value',
                 },
                 'location_map': {
                     'chain': 'path',
                     'contract': 'path',
+                    'type': 'query',
+                    'value': 'query',
                 },
                 'collection_format_map': {
                 }
@@ -3460,11 +3810,19 @@ class Web3Api(object):
             },
             params_map={
                 'all': [
+                    'chain',
+                    'contract',
+                    'token_id',
                 ],
-                'required': [],
+                'required': [
+                    'chain',
+                    'contract',
+                    'token_id',
+                ],
                 'nullable': [
                 ],
                 'enum': [
+                    'chain',
                 ],
                 'validation': [
                 ]
@@ -3473,12 +3831,33 @@ class Web3Api(object):
                 'validations': {
                 },
                 'allowed_values': {
+                    ('chain',): {
+
+                        "ETHEREUM": "ethereum",
+                        "BASE": "base",
+                        "POLYGON": "polygon",
+                        "ARBITRUM": "arbitrum",
+                        "OPTIMISM": "optimism",
+                        "SOLANA": "solana"
+                    },
                 },
                 'openapi_types': {
+                    'chain':
+                        (str,),
+                    'contract':
+                        (str,),
+                    'token_id':
+                        (str,),
                 },
                 'attribute_map': {
+                    'chain': 'chain',
+                    'contract': 'contract',
+                    'token_id': 'tokenId',
                 },
                 'location_map': {
+                    'chain': 'query',
+                    'contract': 'query',
+                    'token_id': 'query',
                 },
                 'collection_format_map': {
                 }
@@ -3805,6 +4184,7 @@ class Web3Api(object):
                 'all': [
                     'chain',
                     'hash',
+                    'token_id',
                 ],
                 'required': [
                     'chain',
@@ -3827,14 +4207,18 @@ class Web3Api(object):
                         (str,),
                     'hash':
                         (str,),
+                    'token_id':
+                        (str,),
                 },
                 'attribute_map': {
                     'chain': 'chain',
                     'hash': 'hash',
+                    'token_id': 'tokenId',
                 },
                 'location_map': {
                     'chain': 'path',
                     'hash': 'path',
+                    'token_id': 'query',
                 },
                 'collection_format_map': {
                 }
@@ -4011,8 +4395,11 @@ class Web3Api(object):
             },
             params_map={
                 'all': [
+                    'year',
                 ],
-                'required': [],
+                'required': [
+                    'year',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -4026,10 +4413,14 @@ class Web3Api(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'year':
+                        (float,),
                 },
                 'attribute_map': {
+                    'year': 'year',
                 },
                 'location_map': {
+                    'year': 'query',
                 },
                 'collection_format_map': {
                 }
@@ -4467,11 +4858,16 @@ class Web3Api(object):
             },
             params_map={
                 'all': [
+                    'chain',
+                    'contract',
+                    'token_id',
+                    'limit',
                 ],
                 'required': [],
                 'nullable': [
                 ],
                 'enum': [
+                    'chain',
                 ],
                 'validation': [
                 ]
@@ -4480,12 +4876,37 @@ class Web3Api(object):
                 'validations': {
                 },
                 'allowed_values': {
+                    ('chain',): {
+
+                        "ETHEREUM": "ethereum",
+                        "BASE": "base",
+                        "POLYGON": "polygon",
+                        "ARBITRUM": "arbitrum",
+                        "OPTIMISM": "optimism",
+                        "SOLANA": "solana"
+                    },
                 },
                 'openapi_types': {
+                    'chain':
+                        (str,),
+                    'contract':
+                        (str,),
+                    'token_id':
+                        (str,),
+                    'limit':
+                        (float,),
                 },
                 'attribute_map': {
+                    'chain': 'chain',
+                    'contract': 'contract',
+                    'token_id': 'tokenId',
+                    'limit': 'limit',
                 },
                 'location_map': {
+                    'chain': 'query',
+                    'contract': 'query',
+                    'token_id': 'query',
+                    'limit': 'query',
                 },
                 'collection_format_map': {
                 }
@@ -4599,11 +5020,14 @@ class Web3Api(object):
             },
             params_map={
                 'all': [
+                    'chain',
+                    'limit',
                 ],
                 'required': [],
                 'nullable': [
                 ],
                 'enum': [
+                    'chain',
                 ],
                 'validation': [
                 ]
@@ -4612,12 +5036,29 @@ class Web3Api(object):
                 'validations': {
                 },
                 'allowed_values': {
+                    ('chain',): {
+
+                        "ETHEREUM": "ethereum",
+                        "BASE": "base",
+                        "POLYGON": "polygon",
+                        "ARBITRUM": "arbitrum",
+                        "OPTIMISM": "optimism",
+                        "SOLANA": "solana"
+                    },
                 },
                 'openapi_types': {
+                    'chain':
+                        (str,),
+                    'limit':
+                        (float,),
                 },
                 'attribute_map': {
+                    'chain': 'chain',
+                    'limit': 'limit',
                 },
                 'location_map': {
+                    'chain': 'query',
+                    'limit': 'query',
                 },
                 'collection_format_map': {
                 }
@@ -4643,11 +5084,24 @@ class Web3Api(object):
             },
             params_map={
                 'all': [
+                    'chain',
+                    'category',
+                    'q',
+                    'sort',
+                    'listed',
+                    'verified',
+                    'floor_min',
+                    'floor_max',
+                    'limit',
+                    'offset',
                 ],
                 'required': [],
                 'nullable': [
                 ],
                 'enum': [
+                    'chain',
+                    'category',
+                    'sort',
                 ],
                 'validation': [
                 ]
@@ -4656,12 +5110,82 @@ class Web3Api(object):
                 'validations': {
                 },
                 'allowed_values': {
+                    ('chain',): {
+
+                        "ETHEREUM": "ethereum",
+                        "BASE": "base",
+                        "POLYGON": "polygon",
+                        "ARBITRUM": "arbitrum",
+                        "OPTIMISM": "optimism",
+                        "SOLANA": "solana"
+                    },
+                    ('category',): {
+
+                        "PFPS": "pfps",
+                        "ART": "art",
+                        "GAMING": "gaming",
+                        "MEMBERSHIPS": "memberships",
+                        "MUSIC": "music",
+                        "PHOTOGRAPHY": "photography",
+                        "SPORTS-COLLECTIBLES": "sports-collectibles",
+                        "PHYSICAL-COLLECTIBLES": "physical-collectibles",
+                        "VIRTUAL-WORLDS": "virtual-worlds",
+                        "DOMAINS": "domains"
+                    },
+                    ('sort',): {
+
+                        "NAME": "name",
+                        "NEW": "new",
+                        "HOT": "hot",
+                        "FLOOR": "floor",
+                        "VOLUME": "volume"
+                    },
                 },
                 'openapi_types': {
+                    'chain':
+                        (str,),
+                    'category':
+                        (str,),
+                    'q':
+                        (str,),
+                    'sort':
+                        (str,),
+                    'listed':
+                        (bool,),
+                    'verified':
+                        (bool,),
+                    'floor_min':
+                        (str,),
+                    'floor_max':
+                        (str,),
+                    'limit':
+                        (float,),
+                    'offset':
+                        (float,),
                 },
                 'attribute_map': {
+                    'chain': 'chain',
+                    'category': 'category',
+                    'q': 'q',
+                    'sort': 'sort',
+                    'listed': 'listed',
+                    'verified': 'verified',
+                    'floor_min': 'floorMin',
+                    'floor_max': 'floorMax',
+                    'limit': 'limit',
+                    'offset': 'offset',
                 },
                 'location_map': {
+                    'chain': 'query',
+                    'category': 'query',
+                    'q': 'query',
+                    'sort': 'query',
+                    'listed': 'query',
+                    'verified': 'query',
+                    'floor_min': 'query',
+                    'floor_max': 'query',
+                    'limit': 'query',
+                    'offset': 'query',
                 },
                 'collection_format_map': {
                 }
@@ -4687,11 +5211,16 @@ class Web3Api(object):
             },
             params_map={
                 'all': [
+                    'chain',
+                    'category',
+                    'limit',
                 ],
                 'required': [],
                 'nullable': [
                 ],
                 'enum': [
+                    'chain',
+                    'category',
                 ],
                 'validation': [
                 ]
@@ -4700,12 +5229,46 @@ class Web3Api(object):
                 'validations': {
                 },
                 'allowed_values': {
+                    ('chain',): {
+
+                        "ETHEREUM": "ethereum",
+                        "BASE": "base",
+                        "POLYGON": "polygon",
+                        "ARBITRUM": "arbitrum",
+                        "OPTIMISM": "optimism",
+                        "SOLANA": "solana"
+                    },
+                    ('category',): {
+
+                        "PFPS": "pfps",
+                        "ART": "art",
+                        "GAMING": "gaming",
+                        "MEMBERSHIPS": "memberships",
+                        "MUSIC": "music",
+                        "PHOTOGRAPHY": "photography",
+                        "SPORTS-COLLECTIBLES": "sports-collectibles",
+                        "PHYSICAL-COLLECTIBLES": "physical-collectibles",
+                        "VIRTUAL-WORLDS": "virtual-worlds",
+                        "DOMAINS": "domains"
+                    },
                 },
                 'openapi_types': {
+                    'chain':
+                        (str,),
+                    'category':
+                        (str,),
+                    'limit':
+                        (float,),
                 },
                 'attribute_map': {
+                    'chain': 'chain',
+                    'category': 'category',
+                    'limit': 'limit',
                 },
                 'location_map': {
+                    'chain': 'query',
+                    'category': 'query',
+                    'limit': 'query',
                 },
                 'collection_format_map': {
                 }
@@ -4731,11 +5294,15 @@ class Web3Api(object):
             },
             params_map={
                 'all': [
+                    'chain',
+                    'contract',
+                    'limit',
                 ],
                 'required': [],
                 'nullable': [
                 ],
                 'enum': [
+                    'chain',
                 ],
                 'validation': [
                 ]
@@ -4744,12 +5311,33 @@ class Web3Api(object):
                 'validations': {
                 },
                 'allowed_values': {
+                    ('chain',): {
+
+                        "ETHEREUM": "ethereum",
+                        "BASE": "base",
+                        "POLYGON": "polygon",
+                        "ARBITRUM": "arbitrum",
+                        "OPTIMISM": "optimism",
+                        "SOLANA": "solana"
+                    },
                 },
                 'openapi_types': {
+                    'chain':
+                        (str,),
+                    'contract':
+                        (str,),
+                    'limit':
+                        (float,),
                 },
                 'attribute_map': {
+                    'chain': 'chain',
+                    'contract': 'contract',
+                    'limit': 'limit',
                 },
                 'location_map': {
+                    'chain': 'query',
+                    'contract': 'query',
+                    'limit': 'query',
                 },
                 'collection_format_map': {
                 }
@@ -4777,6 +5365,7 @@ class Web3Api(object):
                 'all': [
                     'chain',
                     'contract',
+                    'days',
                 ],
                 'required': [
                     'chain',
@@ -4799,14 +5388,18 @@ class Web3Api(object):
                         (str,),
                     'contract':
                         (str,),
+                    'days':
+                        (float,),
                 },
                 'attribute_map': {
                     'chain': 'chain',
                     'contract': 'contract',
+                    'days': 'days',
                 },
                 'location_map': {
                     'chain': 'path',
                     'contract': 'path',
+                    'days': 'query',
                 },
                 'collection_format_map': {
                 }
@@ -4832,11 +5425,14 @@ class Web3Api(object):
             },
             params_map={
                 'all': [
+                    'chain',
+                    'limit',
                 ],
                 'required': [],
                 'nullable': [
                 ],
                 'enum': [
+                    'chain',
                 ],
                 'validation': [
                 ]
@@ -4845,12 +5441,29 @@ class Web3Api(object):
                 'validations': {
                 },
                 'allowed_values': {
+                    ('chain',): {
+
+                        "ETHEREUM": "ethereum",
+                        "BASE": "base",
+                        "POLYGON": "polygon",
+                        "ARBITRUM": "arbitrum",
+                        "OPTIMISM": "optimism",
+                        "SOLANA": "solana"
+                    },
                 },
                 'openapi_types': {
+                    'chain':
+                        (str,),
+                    'limit':
+                        (float,),
                 },
                 'attribute_map': {
+                    'chain': 'chain',
+                    'limit': 'limit',
                 },
                 'location_map': {
+                    'chain': 'query',
+                    'limit': 'query',
                 },
                 'collection_format_map': {
                 }
@@ -5103,11 +5716,18 @@ class Web3Api(object):
             },
             params_map={
                 'all': [
+                    'chain',
+                    'contract',
+                    'sort',
+                    'page',
+                    'limit',
                 ],
                 'required': [],
                 'nullable': [
                 ],
                 'enum': [
+                    'chain',
+                    'sort',
                 ],
                 'validation': [
                 ]
@@ -5116,12 +5736,47 @@ class Web3Api(object):
                 'validations': {
                 },
                 'allowed_values': {
+                    ('chain',): {
+
+                        "ETHEREUM": "ethereum",
+                        "BASE": "base",
+                        "POLYGON": "polygon",
+                        "ARBITRUM": "arbitrum",
+                        "OPTIMISM": "optimism",
+                        "SOLANA": "solana"
+                    },
+                    ('sort',): {
+
+                        "PRICE_ASC": "price_asc",
+                        "PRICE_DESC": "price_desc",
+                        "RECENT": "recent"
+                    },
                 },
                 'openapi_types': {
+                    'chain':
+                        (str,),
+                    'contract':
+                        (str,),
+                    'sort':
+                        (str,),
+                    'page':
+                        (float,),
+                    'limit':
+                        (float,),
                 },
                 'attribute_map': {
+                    'chain': 'chain',
+                    'contract': 'contract',
+                    'sort': 'sort',
+                    'page': 'page',
+                    'limit': 'limit',
                 },
                 'location_map': {
+                    'chain': 'query',
+                    'contract': 'query',
+                    'sort': 'query',
+                    'page': 'query',
+                    'limit': 'query',
                 },
                 'collection_format_map': {
                 }
@@ -5364,11 +6019,18 @@ class Web3Api(object):
             },
             params_map={
                 'all': [
+                    'window',
+                    'chain',
+                    'category',
+                    'limit',
                 ],
                 'required': [],
                 'nullable': [
                 ],
                 'enum': [
+                    'window',
+                    'chain',
+                    'category',
                 ],
                 'validation': [
                 ]
@@ -5377,12 +6039,56 @@ class Web3Api(object):
                 'validations': {
                 },
                 'allowed_values': {
+                    ('window',): {
+
+                        "7D": "7d",
+                        "30D": "30d",
+                        "24H": "24h"
+                    },
+                    ('chain',): {
+
+                        "ETHEREUM": "ethereum",
+                        "BASE": "base",
+                        "POLYGON": "polygon",
+                        "ARBITRUM": "arbitrum",
+                        "OPTIMISM": "optimism",
+                        "SOLANA": "solana"
+                    },
+                    ('category',): {
+
+                        "PFPS": "pfps",
+                        "ART": "art",
+                        "GAMING": "gaming",
+                        "MEMBERSHIPS": "memberships",
+                        "MUSIC": "music",
+                        "PHOTOGRAPHY": "photography",
+                        "SPORTS-COLLECTIBLES": "sports-collectibles",
+                        "PHYSICAL-COLLECTIBLES": "physical-collectibles",
+                        "VIRTUAL-WORLDS": "virtual-worlds",
+                        "DOMAINS": "domains"
+                    },
                 },
                 'openapi_types': {
+                    'window':
+                        (str,),
+                    'chain':
+                        (str,),
+                    'category':
+                        (str,),
+                    'limit':
+                        (float,),
                 },
                 'attribute_map': {
+                    'window': 'window',
+                    'chain': 'chain',
+                    'category': 'category',
+                    'limit': 'limit',
                 },
                 'location_map': {
+                    'window': 'query',
+                    'chain': 'query',
+                    'category': 'query',
+                    'limit': 'query',
                 },
                 'collection_format_map': {
                 }
@@ -5452,11 +6158,17 @@ class Web3Api(object):
             },
             params_map={
                 'all': [
+                    'chain',
+                    'category',
+                    'limit',
+                    'before',
                 ],
                 'required': [],
                 'nullable': [
                 ],
                 'enum': [
+                    'chain',
+                    'category',
                 ],
                 'validation': [
                 ]
@@ -5465,12 +6177,50 @@ class Web3Api(object):
                 'validations': {
                 },
                 'allowed_values': {
+                    ('chain',): {
+
+                        "ETHEREUM": "ethereum",
+                        "BASE": "base",
+                        "POLYGON": "polygon",
+                        "ARBITRUM": "arbitrum",
+                        "OPTIMISM": "optimism",
+                        "SOLANA": "solana"
+                    },
+                    ('category',): {
+
+                        "PFPS": "pfps",
+                        "ART": "art",
+                        "GAMING": "gaming",
+                        "MEMBERSHIPS": "memberships",
+                        "MUSIC": "music",
+                        "PHOTOGRAPHY": "photography",
+                        "SPORTS-COLLECTIBLES": "sports-collectibles",
+                        "PHYSICAL-COLLECTIBLES": "physical-collectibles",
+                        "VIRTUAL-WORLDS": "virtual-worlds",
+                        "DOMAINS": "domains"
+                    },
                 },
                 'openapi_types': {
+                    'chain':
+                        (str,),
+                    'category':
+                        (str,),
+                    'limit':
+                        (float,),
+                    'before':
+                        (str,),
                 },
                 'attribute_map': {
+                    'chain': 'chain',
+                    'category': 'category',
+                    'limit': 'limit',
+                    'before': 'before',
                 },
                 'location_map': {
+                    'chain': 'query',
+                    'category': 'query',
+                    'limit': 'query',
+                    'before': 'query',
                 },
                 'collection_format_map': {
                 }
@@ -5496,8 +6246,11 @@ class Web3Api(object):
             },
             params_map={
                 'all': [
+                    'q',
                 ],
-                'required': [],
+                'required': [
+                    'q',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -5511,10 +6264,14 @@ class Web3Api(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'q':
+                        (str,),
                 },
                 'attribute_map': {
+                    'q': 'q',
                 },
                 'location_map': {
+                    'q': 'query',
                 },
                 'collection_format_map': {
                 }
@@ -5535,6 +6292,57 @@ class Web3Api(object):
                 ],
                 'endpoint_path': '/v1/web3/search/tokens',
                 'operation_id': 'list_web3_search_tokens',
+                'http_method': 'GET',
+                'servers': None,
+            },
+            params_map={
+                'all': [
+                    'q',
+                ],
+                'required': [
+                    'q',
+                ],
+                'nullable': [
+                ],
+                'enum': [
+                ],
+                'validation': [
+                ]
+            },
+            root_map={
+                'validations': {
+                },
+                'allowed_values': {
+                },
+                'openapi_types': {
+                    'q':
+                        (str,),
+                },
+                'attribute_map': {
+                    'q': 'q',
+                },
+                'location_map': {
+                    'q': 'query',
+                },
+                'collection_format_map': {
+                }
+            },
+            headers_map={
+                'accept': [
+                    'application/json'
+                ],
+                'content_type': [],
+            },
+            api_client=api_client
+        )
+        self.list_web3_store_wallet_balances_endpoint = _Endpoint(
+            settings={
+                'response_type': (ListWeb3StoreWalletBalancesResponse,),
+                'auth': [
+                    'PersonalAccessToken'
+                ],
+                'endpoint_path': '/v1/web3/store-wallets/balances',
+                'operation_id': 'list_web3_store_wallet_balances',
                 'http_method': 'GET',
                 'servers': None,
             },
@@ -5571,14 +6379,14 @@ class Web3Api(object):
             },
             api_client=api_client
         )
-        self.list_web3_store_wallet_balances_endpoint = _Endpoint(
+        self.list_web3_store_wallet_marketplaces_endpoint = _Endpoint(
             settings={
-                'response_type': (ListWeb3StoreWalletBalancesResponse,),
+                'response_type': (ListWeb3StoreWalletMarketplacesResponse,),
                 'auth': [
                     'PersonalAccessToken'
                 ],
-                'endpoint_path': '/v1/web3/store-wallets/balances',
-                'operation_id': 'list_web3_store_wallet_balances',
+                'endpoint_path': '/v1/web3/store-wallets/marketplaces',
+                'operation_id': 'list_web3_store_wallet_marketplaces',
                 'http_method': 'GET',
                 'servers': None,
             },
@@ -5760,8 +6568,11 @@ class Web3Api(object):
             },
             params_map={
                 'all': [
+                    'update_web3_holder_perk_request',
                 ],
-                'required': [],
+                'required': [
+                    'update_web3_holder_perk_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -5775,10 +6586,13 @@ class Web3Api(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'update_web3_holder_perk_request':
+                        (UpdateWeb3HolderPerkRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'update_web3_holder_perk_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -5787,7 +6601,9 @@ class Web3Api(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -5958,9 +6774,11 @@ class Web3Api(object):
             params_map={
                 'all': [
                     'marketplace',
+                    'update_web3_marketplace_key_request',
                 ],
                 'required': [
                     'marketplace',
+                    'update_web3_marketplace_key_request',
                 ],
                 'nullable': [
                 ],
@@ -5985,12 +6803,15 @@ class Web3Api(object):
                 'openapi_types': {
                     'marketplace':
                         (str,),
+                    'update_web3_marketplace_key_request':
+                        (UpdateWeb3MarketplaceKeyRequest,),
                 },
                 'attribute_map': {
                     'marketplace': 'marketplace',
                 },
                 'location_map': {
                     'marketplace': 'path',
+                    'update_web3_marketplace_key_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -5999,7 +6820,9 @@ class Web3Api(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -6017,9 +6840,11 @@ class Web3Api(object):
             params_map={
                 'all': [
                     'wallet_id',
+                    'update_web3_store_wallet_request',
                 ],
                 'required': [
                     'wallet_id',
+                    'update_web3_store_wallet_request',
                 ],
                 'nullable': [
                 ],
@@ -6036,12 +6861,15 @@ class Web3Api(object):
                 'openapi_types': {
                     'wallet_id':
                         (str,),
+                    'update_web3_store_wallet_request':
+                        (UpdateWeb3StoreWalletRequest,),
                 },
                 'attribute_map': {
                     'wallet_id': 'walletId',
                 },
                 'location_map': {
                     'wallet_id': 'path',
+                    'update_web3_store_wallet_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -6050,7 +6878,9 @@ class Web3Api(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -6102,6 +6932,78 @@ class Web3Api(object):
                     'application/json'
                 ],
                 'content_type': [],
+            },
+            api_client=api_client
+        )
+        self.update_web3_store_wallet_marketplace_endpoint = _Endpoint(
+            settings={
+                'response_type': (UpdateWeb3StoreWalletResponse,),
+                'auth': [
+                    'PersonalAccessToken'
+                ],
+                'endpoint_path': '/v1/web3/store-wallets/{walletId}/marketplaces/{marketplace}',
+                'operation_id': 'update_web3_store_wallet_marketplace',
+                'http_method': 'PUT',
+                'servers': None,
+            },
+            params_map={
+                'all': [
+                    'wallet_id',
+                    'marketplace',
+                    'enabled_request',
+                ],
+                'required': [
+                    'wallet_id',
+                    'marketplace',
+                    'enabled_request',
+                ],
+                'nullable': [
+                ],
+                'enum': [
+                    'marketplace',
+                ],
+                'validation': [
+                ]
+            },
+            root_map={
+                'validations': {
+                },
+                'allowed_values': {
+                    ('marketplace',): {
+
+                        "OPENSEA": "opensea",
+                        "RARIBLE": "rarible",
+                        "MAGIC_EDEN": "magic_eden",
+                        "TENSOR": "tensor"
+                    },
+                },
+                'openapi_types': {
+                    'wallet_id':
+                        (str,),
+                    'marketplace':
+                        (str,),
+                    'enabled_request':
+                        (EnabledRequest,),
+                },
+                'attribute_map': {
+                    'wallet_id': 'walletId',
+                    'marketplace': 'marketplace',
+                },
+                'location_map': {
+                    'wallet_id': 'path',
+                    'marketplace': 'path',
+                    'enabled_request': 'body',
+                },
+                'collection_format_map': {
+                }
+            },
+            headers_map={
+                'accept': [
+                    'application/json'
+                ],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -6159,6 +7061,7 @@ class Web3Api(object):
 
     def create_web3_alert(
         self,
+        create_web3_alert_request,
         **kwargs
     ):
         """Set a price alert on a token, or on a whole collection without tokenId: you are notified when one is listed at or below `price` (the chain's native coin). Setting it again moves the price.  # noqa: E501
@@ -6166,9 +7069,11 @@ class Web3Api(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_web3_alert(async_req=True)
+        >>> thread = api.create_web3_alert(create_web3_alert_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_web3_alert_request (CreateWeb3AlertRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -6227,10 +7132,13 @@ class Web3Api(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_web3_alert_request'] = \
+            create_web3_alert_request
         return self.create_web3_alert_endpoint.call_with_http_info(**kwargs)
 
     def create_web3_auction(
         self,
+        create_web3_auction_request,
         **kwargs
     ):
         """Start an English auction on a token in your linked wallet: `reserve` is the opening bid in the chain's native coin, `hours` its length (1–720). Bids must rise 5%; a late bid extends the end by 10 minutes.  # noqa: E501
@@ -6238,9 +7146,11 @@ class Web3Api(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_web3_auction(async_req=True)
+        >>> thread = api.create_web3_auction(create_web3_auction_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_web3_auction_request (CreateWeb3AuctionRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -6299,6 +7209,8 @@ class Web3Api(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_web3_auction_request'] = \
+            create_web3_auction_request
         return self.create_web3_auction_endpoint.call_with_http_info(**kwargs)
 
     def create_web3_auction_cancel(
@@ -6380,6 +7292,7 @@ class Web3Api(object):
 
     def create_web3_creator_claim(
         self,
+        create_web3_creator_claim_request,
         **kwargs
     ):
         """Claim an EVM collection as its creator: its owner() must be one of your verified wallets. Returns `{ chain, contract }`.  # noqa: E501
@@ -6387,9 +7300,11 @@ class Web3Api(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_web3_creator_claim(async_req=True)
+        >>> thread = api.create_web3_creator_claim(create_web3_creator_claim_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_web3_creator_claim_request (CreateWeb3CreatorClaimRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -6448,10 +7363,13 @@ class Web3Api(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_web3_creator_claim_request'] = \
+            create_web3_creator_claim_request
         return self.create_web3_creator_claim_endpoint.call_with_http_info(**kwargs)
 
     def create_web3_crosslist(
         self,
+        create_web3_crosslist_request,
         **kwargs
     ):
         """Submit signed Seaport listings for several marketplaces at once (crossly, opensea); results per marketplace.  # noqa: E501
@@ -6459,9 +7377,11 @@ class Web3Api(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_web3_crosslist(async_req=True)
+        >>> thread = api.create_web3_crosslist(create_web3_crosslist_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_web3_crosslist_request (CreateWeb3CrosslistRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -6520,6 +7440,8 @@ class Web3Api(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_web3_crosslist_request'] = \
+            create_web3_crosslist_request
         return self.create_web3_crosslist_endpoint.call_with_http_info(**kwargs)
 
     def create_web3_drop_remind(
@@ -6601,6 +7523,7 @@ class Web3Api(object):
 
     def create_web3_favorite(
         self,
+        create_web3_favorite_request,
         **kwargs
     ):
         """Favourite an NFT, or unfavourite it if it already is. Returns `{ favorited }`.  # noqa: E501
@@ -6608,9 +7531,11 @@ class Web3Api(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_web3_favorite(async_req=True)
+        >>> thread = api.create_web3_favorite(create_web3_favorite_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_web3_favorite_request (CreateWeb3FavoriteRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -6669,10 +7594,13 @@ class Web3Api(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_web3_favorite_request'] = \
+            create_web3_favorite_request
         return self.create_web3_favorite_endpoint.call_with_http_info(**kwargs)
 
     def create_web3_launch(
         self,
+        create_web3_launch_request,
         **kwargs
     ):
         """Draft a launchpad collection: name, symbol, supply, mint price (wei of the chain’s native currency), schedule, optional holder phase and royalty. Crossly takes 5% of each mint inside the contract.  # noqa: E501
@@ -6680,9 +7608,11 @@ class Web3Api(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_web3_launch(async_req=True)
+        >>> thread = api.create_web3_launch(create_web3_launch_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_web3_launch_request (CreateWeb3LaunchRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -6741,6 +7671,8 @@ class Web3Api(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_web3_launch_request'] = \
+            create_web3_launch_request
         return self.create_web3_launch_endpoint.call_with_http_info(**kwargs)
 
     def create_web3_launch_airdrop(
@@ -7130,6 +8062,7 @@ class Web3Api(object):
 
     def create_web3_order(
         self,
+        create_web3_order_request,
         **kwargs
     ):
         """Place a signed Seaport 1.6 order (listing, offer or collection offer) in the Crossly book.  # noqa: E501
@@ -7137,9 +8070,11 @@ class Web3Api(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_web3_order(async_req=True)
+        >>> thread = api.create_web3_order(create_web3_order_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_web3_order_request (CreateWeb3OrderRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -7198,6 +8133,8 @@ class Web3Api(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_web3_order_request'] = \
+            create_web3_order_request
         return self.create_web3_order_endpoint.call_with_http_info(**kwargs)
 
     def create_web3_order_cancel(
@@ -7283,6 +8220,7 @@ class Web3Api(object):
 
     def create_web3_order_fulfillment_batch(
         self,
+        create_web3_order_fulfillment_batch_request,
         **kwargs
     ):
         """Fulfilments for sweeping several listings in one Seaport transaction; unfillable ones are skipped with a reason.  # noqa: E501
@@ -7290,9 +8228,11 @@ class Web3Api(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_web3_order_fulfillment_batch(async_req=True)
+        >>> thread = api.create_web3_order_fulfillment_batch(create_web3_order_fulfillment_batch_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_web3_order_fulfillment_batch_request (CreateWeb3OrderFulfillmentBatchRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -7351,10 +8291,13 @@ class Web3Api(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_web3_order_fulfillment_batch_request'] = \
+            create_web3_order_fulfillment_batch_request
         return self.create_web3_order_fulfillment_batch_endpoint.call_with_http_info(**kwargs)
 
     def create_web3_phygital(
         self,
+        create_web3_phygital_request,
         **kwargs
     ):
         """Make an NFT you hold redeemable for one of your physical inventory items.  # noqa: E501
@@ -7362,9 +8305,11 @@ class Web3Api(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_web3_phygital(async_req=True)
+        >>> thread = api.create_web3_phygital(create_web3_phygital_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_web3_phygital_request (CreateWeb3PhygitalRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -7423,11 +8368,14 @@ class Web3Api(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_web3_phygital_request'] = \
+            create_web3_phygital_request
         return self.create_web3_phygital_endpoint.call_with_http_info(**kwargs)
 
     def create_web3_phygital_redeem(
         self,
         id,
+        create_web3_phygital_redeem_request,
         **kwargs
     ):
         """Redeem a phygital you hold (checked on-chain) for its physical item, with a shipping address. Once per phygital.  # noqa: E501
@@ -7435,11 +8383,12 @@ class Web3Api(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_web3_phygital_redeem(id, async_req=True)
+        >>> thread = api.create_web3_phygital_redeem(id, create_web3_phygital_redeem_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             id (str):
+            create_web3_phygital_redeem_request (CreateWeb3PhygitalRedeemRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -7500,11 +8449,14 @@ class Web3Api(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['id'] = \
             id
+        kwargs['create_web3_phygital_redeem_request'] = \
+            create_web3_phygital_redeem_request
         return self.create_web3_phygital_redeem_endpoint.call_with_http_info(**kwargs)
 
     def create_web3_phygital_redemption_ship(
         self,
         id,
+        create_web3_phygital_redemption_ship_request,
         **kwargs
     ):
         """Mark a redemption shipped with its carrier and tracking number; the redeemer is notified.  # noqa: E501
@@ -7512,11 +8464,12 @@ class Web3Api(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_web3_phygital_redemption_ship(id, async_req=True)
+        >>> thread = api.create_web3_phygital_redemption_ship(id, create_web3_phygital_redemption_ship_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             id (str):
+            create_web3_phygital_redemption_ship_request (CreateWeb3PhygitalRedemptionShipRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -7577,10 +8530,13 @@ class Web3Api(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['id'] = \
             id
+        kwargs['create_web3_phygital_redemption_ship_request'] = \
+            create_web3_phygital_redemption_ship_request
         return self.create_web3_phygital_redemption_ship_endpoint.call_with_http_info(**kwargs)
 
     def create_web3_rarible_draft(
         self,
+        create_web3_rarible_draft_request,
         **kwargs
     ):
         """Draft a Rarible V2 listing for an NFT in your linked wallet: the EIP-712 order to sign and whether Rarible's transfer proxy is approved.  # noqa: E501
@@ -7588,9 +8544,11 @@ class Web3Api(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_web3_rarible_draft(async_req=True)
+        >>> thread = api.create_web3_rarible_draft(create_web3_rarible_draft_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_web3_rarible_draft_request (CreateWeb3RaribleDraftRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -7649,10 +8607,13 @@ class Web3Api(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_web3_rarible_draft_request'] = \
+            create_web3_rarible_draft_request
         return self.create_web3_rarible_draft_endpoint.call_with_http_info(**kwargs)
 
     def create_web3_rarible_listing(
         self,
+        create_web3_rarible_listing_request,
         **kwargs
     ):
         """Submit a signed Rarible V2 listing: the signature is verified, then the order is posted to Rarible and recorded.  # noqa: E501
@@ -7660,9 +8621,11 @@ class Web3Api(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_web3_rarible_listing(async_req=True)
+        >>> thread = api.create_web3_rarible_listing(create_web3_rarible_listing_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_web3_rarible_listing_request (CreateWeb3RaribleListingRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -7721,11 +8684,14 @@ class Web3Api(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_web3_rarible_listing_request'] = \
+            create_web3_rarible_listing_request
         return self.create_web3_rarible_listing_endpoint.call_with_http_info(**kwargs)
 
     def create_web3_solana_list_tx(
         self,
         marketplace,
+        create_web3_solana_list_tx_request,
         **kwargs
     ):
         """Build an unsigned listing transaction on the Crossly book, Tensor or Magic Eden for a Solana NFT in your linked wallet.  # noqa: E501
@@ -7733,11 +8699,12 @@ class Web3Api(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_web3_solana_list_tx(marketplace, async_req=True)
+        >>> thread = api.create_web3_solana_list_tx(marketplace, create_web3_solana_list_tx_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             marketplace (str):
+            create_web3_solana_list_tx_request (CreateWeb3SolanaListTxRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -7798,11 +8765,14 @@ class Web3Api(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['marketplace'] = \
             marketplace
+        kwargs['create_web3_solana_list_tx_request'] = \
+            create_web3_solana_list_tx_request
         return self.create_web3_solana_list_tx_endpoint.call_with_http_info(**kwargs)
 
     def create_web3_solana_listing(
         self,
         marketplace,
+        create_web3_solana_listing_request,
         **kwargs
     ):
         """Record a Crossly-book, Tensor or Magic Eden listing your wallet sent (read back from the chain first).  # noqa: E501
@@ -7810,11 +8780,12 @@ class Web3Api(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_web3_solana_listing(marketplace, async_req=True)
+        >>> thread = api.create_web3_solana_listing(marketplace, create_web3_solana_listing_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             marketplace (str):
+            create_web3_solana_listing_request (CreateWeb3SolanaListingRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -7875,10 +8846,13 @@ class Web3Api(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['marketplace'] = \
             marketplace
+        kwargs['create_web3_solana_listing_request'] = \
+            create_web3_solana_listing_request
         return self.create_web3_solana_listing_endpoint.call_with_http_info(**kwargs)
 
     def create_web3_solana_offer(
         self,
+        create_web3_solana_offer_request,
         **kwargs
     ):
         """Record a sent bid; it is recorded only once its trade state exists on chain.  # noqa: E501
@@ -7886,9 +8860,11 @@ class Web3Api(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_web3_solana_offer(async_req=True)
+        >>> thread = api.create_web3_solana_offer(create_web3_solana_offer_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_web3_solana_offer_request (CreateWeb3SolanaOfferRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -7947,11 +8923,14 @@ class Web3Api(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_web3_solana_offer_request'] = \
+            create_web3_solana_offer_request
         return self.create_web3_solana_offer_endpoint.call_with_http_info(**kwargs)
 
     def create_web3_solana_offer_accept_tx(
         self,
         hash,
+        create_web3_solana_offer_accept_tx_request,
         **kwargs
     ):
         """Build the sale into a bid from your linked wallet that holds the NFT (sell + execute_sale, one transaction).  # noqa: E501
@@ -7959,11 +8938,12 @@ class Web3Api(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_web3_solana_offer_accept_tx(hash, async_req=True)
+        >>> thread = api.create_web3_solana_offer_accept_tx(hash, create_web3_solana_offer_accept_tx_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             hash (str):
+            create_web3_solana_offer_accept_tx_request (CreateWeb3SolanaOfferAcceptTxRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -8024,11 +9004,14 @@ class Web3Api(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['hash'] = \
             hash
+        kwargs['create_web3_solana_offer_accept_tx_request'] = \
+            create_web3_solana_offer_accept_tx_request
         return self.create_web3_solana_offer_accept_tx_endpoint.call_with_http_info(**kwargs)
 
     def create_web3_solana_offer_cancel_tx(
         self,
         hash,
+        create_web3_solana_offer_cancel_tx_request,
         **kwargs
     ):
         """Build the cancel of your bid: the SOL your other bids do not need comes back.  # noqa: E501
@@ -8036,11 +9019,12 @@ class Web3Api(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_web3_solana_offer_cancel_tx(hash, async_req=True)
+        >>> thread = api.create_web3_solana_offer_cancel_tx(hash, create_web3_solana_offer_cancel_tx_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             hash (str):
+            create_web3_solana_offer_cancel_tx_request (CreateWeb3SolanaOfferCancelTxRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -8101,11 +9085,14 @@ class Web3Api(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['hash'] = \
             hash
+        kwargs['create_web3_solana_offer_cancel_tx_request'] = \
+            create_web3_solana_offer_cancel_tx_request
         return self.create_web3_solana_offer_cancel_tx_endpoint.call_with_http_info(**kwargs)
 
     def create_web3_solana_offer_confirm(
         self,
         hash,
+        create_web3_solana_offer_confirm_request,
         **kwargs
     ):
         """Apply a sent accept or cancel once the chain shows the bid closed.  # noqa: E501
@@ -8113,11 +9100,12 @@ class Web3Api(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_web3_solana_offer_confirm(hash, async_req=True)
+        >>> thread = api.create_web3_solana_offer_confirm(hash, create_web3_solana_offer_confirm_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             hash (str):
+            create_web3_solana_offer_confirm_request (CreateWeb3SolanaOfferConfirmRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -8178,10 +9166,13 @@ class Web3Api(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['hash'] = \
             hash
+        kwargs['create_web3_solana_offer_confirm_request'] = \
+            create_web3_solana_offer_confirm_request
         return self.create_web3_solana_offer_confirm_endpoint.call_with_http_info(**kwargs)
 
     def create_web3_solana_offer_tx(
         self,
+        create_web3_solana_offer_tx_request,
         **kwargs
     ):
         """Build a bid on a Solana NFT on Crossly's book for your linked wallet to sign; the SOL goes into your Auction House escrow.  # noqa: E501
@@ -8189,9 +9180,11 @@ class Web3Api(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_web3_solana_offer_tx(async_req=True)
+        >>> thread = api.create_web3_solana_offer_tx(create_web3_solana_offer_tx_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_web3_solana_offer_tx_request (CreateWeb3SolanaOfferTxRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -8250,11 +9243,14 @@ class Web3Api(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_web3_solana_offer_tx_request'] = \
+            create_web3_solana_offer_tx_request
         return self.create_web3_solana_offer_tx_endpoint.call_with_http_info(**kwargs)
 
     def create_web3_solana_order_buy_tx(
         self,
         hash,
+        create_web3_solana_order_buy_tx_request,
         **kwargs
     ):
         """Build the unsigned transaction that buys a Solana listing (price capped at the listed price).  # noqa: E501
@@ -8262,11 +9258,12 @@ class Web3Api(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_web3_solana_order_buy_tx(hash, async_req=True)
+        >>> thread = api.create_web3_solana_order_buy_tx(hash, create_web3_solana_order_buy_tx_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             hash (str):
+            create_web3_solana_order_buy_tx_request (CreateWeb3SolanaOrderBuyTxRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -8327,11 +9324,14 @@ class Web3Api(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['hash'] = \
             hash
+        kwargs['create_web3_solana_order_buy_tx_request'] = \
+            create_web3_solana_order_buy_tx_request
         return self.create_web3_solana_order_buy_tx_endpoint.call_with_http_info(**kwargs)
 
     def create_web3_solana_order_confirm(
         self,
         hash,
+        create_web3_solana_order_confirm_request,
         **kwargs
     ):
         """Apply a sent Solana buy or delist to the book (the transaction is read back from the chain).  # noqa: E501
@@ -8339,11 +9339,12 @@ class Web3Api(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_web3_solana_order_confirm(hash, async_req=True)
+        >>> thread = api.create_web3_solana_order_confirm(hash, create_web3_solana_order_confirm_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             hash (str):
+            create_web3_solana_order_confirm_request (CreateWeb3SolanaOrderConfirmRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -8404,11 +9405,14 @@ class Web3Api(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['hash'] = \
             hash
+        kwargs['create_web3_solana_order_confirm_request'] = \
+            create_web3_solana_order_confirm_request
         return self.create_web3_solana_order_confirm_endpoint.call_with_http_info(**kwargs)
 
     def create_web3_solana_order_delist_tx(
         self,
         hash,
+        create_web3_solana_offer_cancel_tx_request,
         **kwargs
     ):
         """Build the unsigned transaction that takes your Solana listing down.  # noqa: E501
@@ -8416,11 +9420,12 @@ class Web3Api(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_web3_solana_order_delist_tx(hash, async_req=True)
+        >>> thread = api.create_web3_solana_order_delist_tx(hash, create_web3_solana_offer_cancel_tx_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             hash (str):
+            create_web3_solana_offer_cancel_tx_request (CreateWeb3SolanaOfferCancelTxRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -8481,6 +9486,8 @@ class Web3Api(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['hash'] = \
             hash
+        kwargs['create_web3_solana_offer_cancel_tx_request'] = \
+            create_web3_solana_offer_cancel_tx_request
         return self.create_web3_solana_order_delist_tx_endpoint.call_with_http_info(**kwargs)
 
     def create_web3_solana_tensor_bid_accept_tx(
@@ -8917,6 +9924,7 @@ class Web3Api(object):
 
     def create_web3_store_wallet(
         self,
+        create_web3_store_wallet_request,
         **kwargs
     ):
         """Link one of your verified wallets to the store so it sells NFTs from it and is paid into it.  # noqa: E501
@@ -8924,9 +9932,11 @@ class Web3Api(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_web3_store_wallet(async_req=True)
+        >>> thread = api.create_web3_store_wallet(create_web3_store_wallet_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_web3_store_wallet_request (CreateWeb3StoreWalletRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -8985,10 +9995,13 @@ class Web3Api(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_web3_store_wallet_request'] = \
+            create_web3_store_wallet_request
         return self.create_web3_store_wallet_endpoint.call_with_http_info(**kwargs)
 
     def create_web3_store_wallet_challenge(
         self,
+        create_web3_wallet_challenge_request,
         **kwargs
     ):
         """Start adding a selling wallet to the store: the message the wallet signs.  # noqa: E501
@@ -8996,9 +10009,11 @@ class Web3Api(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_web3_store_wallet_challenge(async_req=True)
+        >>> thread = api.create_web3_store_wallet_challenge(create_web3_wallet_challenge_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_web3_wallet_challenge_request (CreateWeb3WalletChallengeRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -9057,11 +10072,14 @@ class Web3Api(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_web3_wallet_challenge_request'] = \
+            create_web3_wallet_challenge_request
         return self.create_web3_store_wallet_challenge_endpoint.call_with_http_info(**kwargs)
 
     def create_web3_store_wallet_import(
         self,
         wallet_id,
+        create_web3_store_wallet_import_request,
         **kwargs
     ):
         """Add picked NFTs (`tokens: [{ chain, contract, tokenId }]`) from a store wallet to inventory.  # noqa: E501
@@ -9069,11 +10087,12 @@ class Web3Api(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_web3_store_wallet_import(wallet_id, async_req=True)
+        >>> thread = api.create_web3_store_wallet_import(wallet_id, create_web3_store_wallet_import_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             wallet_id (str):
+            create_web3_store_wallet_import_request (CreateWeb3StoreWalletImportRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -9134,6 +10153,8 @@ class Web3Api(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['wallet_id'] = \
             wallet_id
+        kwargs['create_web3_store_wallet_import_request'] = \
+            create_web3_store_wallet_import_request
         return self.create_web3_store_wallet_import_endpoint.call_with_http_info(**kwargs)
 
     def create_web3_store_wallet_sync(
@@ -9215,6 +10236,7 @@ class Web3Api(object):
 
     def create_web3_store_wallet_verify(
         self,
+        create_web3_store_wallet_verify_request,
         **kwargs
     ):
         """Finish adding a selling wallet: verify its signature and link it to the store.  # noqa: E501
@@ -9222,9 +10244,11 @@ class Web3Api(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_web3_store_wallet_verify(async_req=True)
+        >>> thread = api.create_web3_store_wallet_verify(create_web3_store_wallet_verify_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_web3_store_wallet_verify_request (CreateWeb3StoreWalletVerifyRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -9283,6 +10307,8 @@ class Web3Api(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_web3_store_wallet_verify_request'] = \
+            create_web3_store_wallet_verify_request
         return self.create_web3_store_wallet_verify_endpoint.call_with_http_info(**kwargs)
 
     def create_web3_token_refresh(
@@ -9372,6 +10398,7 @@ class Web3Api(object):
 
     def create_web3_transaction(
         self,
+        create_web3_transaction_request,
         **kwargs
     ):
         """Apply a Seaport transaction's fills and cancels to the Crossly book (read from the receipt).  # noqa: E501
@@ -9379,9 +10406,11 @@ class Web3Api(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_web3_transaction(async_req=True)
+        >>> thread = api.create_web3_transaction(create_web3_transaction_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_web3_transaction_request (CreateWeb3TransactionRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -9440,10 +10469,13 @@ class Web3Api(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_web3_transaction_request'] = \
+            create_web3_transaction_request
         return self.create_web3_transaction_endpoint.call_with_http_info(**kwargs)
 
     def create_web3_wallet_challenge(
         self,
+        create_web3_wallet_challenge_request,
         **kwargs
     ):
         """Start linking a wallet: returns the message the wallet must sign.  # noqa: E501
@@ -9451,9 +10483,11 @@ class Web3Api(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_web3_wallet_challenge(async_req=True)
+        >>> thread = api.create_web3_wallet_challenge(create_web3_wallet_challenge_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_web3_wallet_challenge_request (CreateWeb3WalletChallengeRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -9512,6 +10546,8 @@ class Web3Api(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_web3_wallet_challenge_request'] = \
+            create_web3_wallet_challenge_request
         return self.create_web3_wallet_challenge_endpoint.call_with_http_info(**kwargs)
 
     def create_web3_wallet_import(
@@ -9670,6 +10706,7 @@ class Web3Api(object):
 
     def create_web3_wallet_verify(
         self,
+        create_web3_wallet_verify_request,
         **kwargs
     ):
         """Finish linking a wallet with its signature over the challenge message.  # noqa: E501
@@ -9677,9 +10714,11 @@ class Web3Api(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_web3_wallet_verify(async_req=True)
+        >>> thread = api.create_web3_wallet_verify(create_web3_wallet_verify_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_web3_wallet_verify_request (CreateWeb3WalletVerifyRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -9738,6 +10777,8 @@ class Web3Api(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_web3_wallet_verify_request'] = \
+            create_web3_wallet_verify_request
         return self.create_web3_wallet_verify_endpoint.call_with_http_info(**kwargs)
 
     def delete_web3_alert(
@@ -10528,6 +11569,8 @@ class Web3Api(object):
 
 
         Keyword Args:
+            chain (str): [optional]
+            category (str): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -10848,6 +11891,13 @@ class Web3Api(object):
             contract (str):
 
         Keyword Args:
+            offset (float): [optional]
+            limit (float): [optional]
+            q (str): [optional]
+            sort (str): [optional]
+            trait (str): [optional]
+            listed (bool): [optional]
+            page_key (str): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -10995,6 +12045,8 @@ class Web3Api(object):
         self,
         chain,
         contract,
+        type,
+        value,
         **kwargs
     ):
         """Token ids in a collection with one trait — what a trait offer commits to.  # noqa: E501
@@ -11002,12 +12054,14 @@ class Web3Api(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.get_web3_collection_trait_token(chain, contract, async_req=True)
+        >>> thread = api.get_web3_collection_trait_token(chain, contract, type, value, async_req=True)
         >>> result = thread.get()
 
         Args:
             chain (str):
             contract (str):
+            type (str):
+            value (str):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -11070,6 +12124,10 @@ class Web3Api(object):
             chain
         kwargs['contract'] = \
             contract
+        kwargs['type'] = \
+            type
+        kwargs['value'] = \
+            value
         return self.get_web3_collection_trait_token_endpoint.call_with_http_info(**kwargs)
 
     def get_web3_collector(
@@ -11227,6 +12285,9 @@ class Web3Api(object):
 
     def get_web3_crosslist_quote(
         self,
+        chain,
+        contract,
+        token_id,
         **kwargs
     ):
         """Each marketplace's terms for listing a token: Crossly fee, OpenSea required fees and zone, Tensor availability.  # noqa: E501
@@ -11234,9 +12295,13 @@ class Web3Api(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.get_web3_crosslist_quote(async_req=True)
+        >>> thread = api.get_web3_crosslist_quote(chain, contract, token_id, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            chain (str):
+            contract (str):
+            token_id (str):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -11295,6 +12360,12 @@ class Web3Api(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['chain'] = \
+            chain
+        kwargs['contract'] = \
+            contract
+        kwargs['token_id'] = \
+            token_id
         return self.get_web3_crosslist_quote_endpoint.call_with_http_info(**kwargs)
 
     def get_web3_featured(
@@ -11773,6 +12844,7 @@ class Web3Api(object):
             hash (str):
 
         Keyword Args:
+            token_id (str): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -12066,6 +13138,7 @@ class Web3Api(object):
 
     def get_web3_portfolio_tax(
         self,
+        year,
         **kwargs
     ):
         """One calendar year of NFT disposals from your linked wallets as CSV text: acquired, sold, proceeds, cost basis, gain (coin and USD).  # noqa: E501
@@ -12073,9 +13146,11 @@ class Web3Api(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.get_web3_portfolio_tax(async_req=True)
+        >>> thread = api.get_web3_portfolio_tax(year, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            year (float):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -12134,6 +13209,8 @@ class Web3Api(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['year'] = \
+            year
         return self.get_web3_portfolio_tax_endpoint.call_with_http_info(**kwargs)
 
     def get_web3_profile(
@@ -12769,6 +13846,10 @@ class Web3Api(object):
 
 
         Keyword Args:
+            chain (str): [optional]
+            contract (str): [optional]
+            token_id (str): [optional]
+            limit (float): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -12985,6 +14066,8 @@ class Web3Api(object):
 
 
         Keyword Args:
+            chain (str): [optional]
+            limit (float): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -13057,6 +14140,16 @@ class Web3Api(object):
 
 
         Keyword Args:
+            chain (str): [optional]
+            category (str): [optional]
+            q (str): [optional]
+            sort (str): [optional]
+            listed (bool): [optional]
+            verified (bool): [optional]
+            floor_min (str): Floor range in the chosen chain's native coin, e.g. 0.5 (ETH); ignored without a chain.. [optional]
+            floor_max (str): [optional]
+            limit (float): [optional]
+            offset (float): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -13129,6 +14222,9 @@ class Web3Api(object):
 
 
         Keyword Args:
+            chain (str): [optional]
+            category (str): [optional]
+            limit (float): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -13201,6 +14297,9 @@ class Web3Api(object):
 
 
         Keyword Args:
+            chain (str): [optional]
+            contract (str): [optional]
+            limit (float): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -13278,6 +14377,7 @@ class Web3Api(object):
             contract (str):
 
         Keyword Args:
+            days (float): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -13354,6 +14454,8 @@ class Web3Api(object):
 
 
         Keyword Args:
+            chain (str): [optional]
+            limit (float): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -13791,6 +14893,11 @@ class Web3Api(object):
 
 
         Keyword Args:
+            chain (str): [optional]
+            contract (str): [optional]
+            sort (str): [optional]
+            page (float): [optional]
+            limit (float): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -14155,6 +15262,10 @@ class Web3Api(object):
 
 
         Keyword Args:
+            window (str): [optional]
+            chain (str): [optional]
+            category (str): [optional]
+            limit (float): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -14299,6 +15410,10 @@ class Web3Api(object):
 
 
         Keyword Args:
+            chain (str): [optional]
+            category (str): [optional]
+            limit (float): [optional]
+            before (str): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -14359,6 +15474,7 @@ class Web3Api(object):
 
     def list_web3_search(
         self,
+        q,
         **kwargs
     ):
         """Find collections by contract address (every chain) or by name.  # noqa: E501
@@ -14366,9 +15482,11 @@ class Web3Api(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.list_web3_search(async_req=True)
+        >>> thread = api.list_web3_search(q, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            q (str):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -14427,10 +15545,13 @@ class Web3Api(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['q'] = \
+            q
         return self.list_web3_search_endpoint.call_with_http_info(**kwargs)
 
     def list_web3_search_tokens(
         self,
+        q,
         **kwargs
     ):
         """Find tokens by collection name and number: 'pudgy 42', 'Bored Ape #1234'.  # noqa: E501
@@ -14438,9 +15559,11 @@ class Web3Api(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.list_web3_search_tokens(async_req=True)
+        >>> thread = api.list_web3_search_tokens(q, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            q (str):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -14499,6 +15622,8 @@ class Web3Api(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['q'] = \
+            q
         return self.list_web3_search_tokens_endpoint.call_with_http_info(**kwargs)
 
     def list_web3_store_wallet_balances(
@@ -14572,6 +15697,78 @@ class Web3Api(object):
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
         return self.list_web3_store_wallet_balances_endpoint.call_with_http_info(**kwargs)
+
+    def list_web3_store_wallet_marketplaces(
+        self,
+        **kwargs
+    ):
+        """Each NFT marketplace's status for this store: Live only with a usable API key AND a verified store wallet of its network switched on for it. `keyMode` is `crossly` (Crossly's key, nothing to set up) or `own_key` (connect your own key).  # noqa: E501
+
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.list_web3_store_wallet_marketplaces(async_req=True)
+        >>> result = thread.get()
+
+
+        Keyword Args:
+            _return_http_data_only (bool): response data without head status
+                code and headers. Default is True.
+            _preload_content (bool): if False, the urllib3.HTTPResponse object
+                will be returned without reading/decoding response data.
+                Default is True.
+            _request_timeout (int/float/tuple): timeout setting for this request. If
+                one number provided, it will be total request timeout. It can also
+                be a pair (tuple) of (connection, read) timeouts.
+                Default is None.
+            _check_input_type (bool): specifies if type checking
+                should be done one the data sent to the server.
+                Default is True.
+            _check_return_type (bool): specifies if type checking
+                should be done one the data received from the server.
+                Default is True.
+            _spec_property_naming (bool): True if the variable names in the input data
+                are serialized names, as specified in the OpenAPI document.
+                False if the variable names in the input data
+                are pythonic names, e.g. snake case (default)
+            _content_type (str/None): force body content-type.
+                Default is None and content-type will be predicted by allowed
+                content-types and body.
+            _host_index (int/None): specifies the index of the server
+                that we want to use.
+                Default is read from the configuration.
+            async_req (bool): execute request asynchronously
+
+        Returns:
+            ListWeb3StoreWalletMarketplacesResponse
+                If the method is called asynchronously, returns the request
+                thread.
+        """
+        kwargs['async_req'] = kwargs.get(
+            'async_req', False
+        )
+        kwargs['_return_http_data_only'] = kwargs.get(
+            '_return_http_data_only', True
+        )
+        kwargs['_preload_content'] = kwargs.get(
+            '_preload_content', True
+        )
+        kwargs['_request_timeout'] = kwargs.get(
+            '_request_timeout', None
+        )
+        kwargs['_check_input_type'] = kwargs.get(
+            '_check_input_type', True
+        )
+        kwargs['_check_return_type'] = kwargs.get(
+            '_check_return_type', True
+        )
+        kwargs['_spec_property_naming'] = kwargs.get(
+            '_spec_property_naming', False
+        )
+        kwargs['_content_type'] = kwargs.get(
+            '_content_type')
+        kwargs['_host_index'] = kwargs.get('_host_index')
+        return self.list_web3_store_wallet_marketplaces_endpoint.call_with_http_info(**kwargs)
 
     def list_web3_store_wallets(
         self,
@@ -14791,6 +15988,7 @@ class Web3Api(object):
 
     def update_web3_holder_perk(
         self,
+        update_web3_holder_perk_request,
         **kwargs
     ):
         """DEPRECATED: use /api/v1/discounts/holders. Set the percent off (100–5000 bps) holders of a collection get in your store (the key’s store, else the default); one per collection.  # noqa: E501
@@ -14798,9 +15996,11 @@ class Web3Api(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.update_web3_holder_perk(async_req=True)
+        >>> thread = api.update_web3_holder_perk(update_web3_holder_perk_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            update_web3_holder_perk_request (UpdateWeb3HolderPerkRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -14859,6 +16059,8 @@ class Web3Api(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['update_web3_holder_perk_request'] = \
+            update_web3_holder_perk_request
         return self.update_web3_holder_perk_endpoint.call_with_http_info(**kwargs)
 
     def update_web3_launch(
@@ -15095,6 +16297,7 @@ class Web3Api(object):
     def update_web3_marketplace_key(
         self,
         marketplace,
+        update_web3_marketplace_key_request,
         **kwargs
     ):
         """Save your own API key for a marketplace (checked against the marketplace first where it can be); stored encrypted.  # noqa: E501
@@ -15102,11 +16305,12 @@ class Web3Api(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.update_web3_marketplace_key(marketplace, async_req=True)
+        >>> thread = api.update_web3_marketplace_key(marketplace, update_web3_marketplace_key_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             marketplace (str):
+            update_web3_marketplace_key_request (UpdateWeb3MarketplaceKeyRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -15167,11 +16371,14 @@ class Web3Api(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['marketplace'] = \
             marketplace
+        kwargs['update_web3_marketplace_key_request'] = \
+            update_web3_marketplace_key_request
         return self.update_web3_marketplace_key_endpoint.call_with_http_info(**kwargs)
 
     def update_web3_store_wallet(
         self,
         wallet_id,
+        update_web3_store_wallet_request,
         **kwargs
     ):
         """Turn on or off whether syncing this store wallet adds new NFTs to the store’s inventory (X-Storefront-Id).  # noqa: E501
@@ -15179,11 +16386,12 @@ class Web3Api(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.update_web3_store_wallet(wallet_id, async_req=True)
+        >>> thread = api.update_web3_store_wallet(wallet_id, update_web3_store_wallet_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             wallet_id (str):
+            update_web3_store_wallet_request (UpdateWeb3StoreWalletRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -15244,6 +16452,8 @@ class Web3Api(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['wallet_id'] = \
             wallet_id
+        kwargs['update_web3_store_wallet_request'] = \
+            update_web3_store_wallet_request
         return self.update_web3_store_wallet_endpoint.call_with_http_info(**kwargs)
 
     def update_web3_store_wallet_default(
@@ -15322,6 +16532,91 @@ class Web3Api(object):
         kwargs['wallet_id'] = \
             wallet_id
         return self.update_web3_store_wallet_default_endpoint.call_with_http_info(**kwargs)
+
+    def update_web3_store_wallet_marketplace(
+        self,
+        wallet_id,
+        marketplace,
+        enabled_request,
+        **kwargs
+    ):
+        """Switch one NFT marketplace (opensea, rarible on EVM; magic_eden, tensor on Solana) on or off for a store wallet: `{ enabled }`.  # noqa: E501
+
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.update_web3_store_wallet_marketplace(wallet_id, marketplace, enabled_request, async_req=True)
+        >>> result = thread.get()
+
+        Args:
+            wallet_id (str):
+            marketplace (str):
+            enabled_request (EnabledRequest):
+
+        Keyword Args:
+            _return_http_data_only (bool): response data without head status
+                code and headers. Default is True.
+            _preload_content (bool): if False, the urllib3.HTTPResponse object
+                will be returned without reading/decoding response data.
+                Default is True.
+            _request_timeout (int/float/tuple): timeout setting for this request. If
+                one number provided, it will be total request timeout. It can also
+                be a pair (tuple) of (connection, read) timeouts.
+                Default is None.
+            _check_input_type (bool): specifies if type checking
+                should be done one the data sent to the server.
+                Default is True.
+            _check_return_type (bool): specifies if type checking
+                should be done one the data received from the server.
+                Default is True.
+            _spec_property_naming (bool): True if the variable names in the input data
+                are serialized names, as specified in the OpenAPI document.
+                False if the variable names in the input data
+                are pythonic names, e.g. snake case (default)
+            _content_type (str/None): force body content-type.
+                Default is None and content-type will be predicted by allowed
+                content-types and body.
+            _host_index (int/None): specifies the index of the server
+                that we want to use.
+                Default is read from the configuration.
+            async_req (bool): execute request asynchronously
+
+        Returns:
+            UpdateWeb3StoreWalletResponse
+                If the method is called asynchronously, returns the request
+                thread.
+        """
+        kwargs['async_req'] = kwargs.get(
+            'async_req', False
+        )
+        kwargs['_return_http_data_only'] = kwargs.get(
+            '_return_http_data_only', True
+        )
+        kwargs['_preload_content'] = kwargs.get(
+            '_preload_content', True
+        )
+        kwargs['_request_timeout'] = kwargs.get(
+            '_request_timeout', None
+        )
+        kwargs['_check_input_type'] = kwargs.get(
+            '_check_input_type', True
+        )
+        kwargs['_check_return_type'] = kwargs.get(
+            '_check_return_type', True
+        )
+        kwargs['_spec_property_naming'] = kwargs.get(
+            '_spec_property_naming', False
+        )
+        kwargs['_content_type'] = kwargs.get(
+            '_content_type')
+        kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['wallet_id'] = \
+            wallet_id
+        kwargs['marketplace'] = \
+            marketplace
+        kwargs['enabled_request'] = \
+            enabled_request
+        return self.update_web3_store_wallet_marketplace_endpoint.call_with_http_info(**kwargs)
 
     def update_web3_wallet(
         self,

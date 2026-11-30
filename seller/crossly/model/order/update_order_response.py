@@ -95,13 +95,15 @@ class UpdateOrderResponse(ModelNormal):
             'arrival_condition_photos': ([str],),  # noqa: E501
             'fulfillment_method': (str,),  # noqa: E501
             'notes': (str, none_type,),  # noqa: E501
+            'storefront_id': (str, none_type,),  # noqa: E501
             'source': (str, none_type,),  # noqa: E501
+            'assignee_member_id': (str, none_type,),  # noqa: E501
             'inventory_item_id': (str, none_type,),  # noqa: E501
             'listing_id': (str, none_type,),  # noqa: E501
             'platform_listing_id': (str, none_type,),  # noqa: E501
-            'storefront_id': (str, none_type,),  # noqa: E501
             'handling_time_days': (float, none_type,),  # noqa: E501
             'platform_order_id': (str, none_type,),  # noqa: E501
+            'order_number': (str, none_type,),  # noqa: E501
             'reported_by_app_id': (str, none_type,),  # noqa: E501
             'buyer_username': (str, none_type,),  # noqa: E501
             'pickup_point': ({str: (bool, date, datetime, dict, float, int, list, str, none_type)}, none_type,),  # noqa: E501
@@ -137,6 +139,7 @@ class UpdateOrderResponse(ModelNormal):
             'ship_by_alerted_at': (datetime, none_type,),  # noqa: E501
             'last_status_check_at': (datetime, none_type,),  # noqa: E501
             'last_chat_check_at': (datetime, none_type,),  # noqa: E501
+            'last_tracking_check_at': (datetime, none_type,),  # noqa: E501
             'dispute_reason': (str, none_type,),  # noqa: E501
             'dispute_platform_case_id': (str, none_type,),  # noqa: E501
             'dispute_resolved_at': (datetime, none_type,),  # noqa: E501
@@ -178,13 +181,15 @@ class UpdateOrderResponse(ModelNormal):
         'arrival_condition_photos': 'arrivalConditionPhotos',  # noqa: E501
         'fulfillment_method': 'fulfillmentMethod',  # noqa: E501
         'notes': 'notes',  # noqa: E501
+        'storefront_id': 'storefrontId',  # noqa: E501
         'source': 'source',  # noqa: E501
+        'assignee_member_id': 'assigneeMemberId',  # noqa: E501
         'inventory_item_id': 'inventoryItemId',  # noqa: E501
         'listing_id': 'listingId',  # noqa: E501
         'platform_listing_id': 'platformListingId',  # noqa: E501
-        'storefront_id': 'storefrontId',  # noqa: E501
         'handling_time_days': 'handlingTimeDays',  # noqa: E501
         'platform_order_id': 'platformOrderId',  # noqa: E501
+        'order_number': 'orderNumber',  # noqa: E501
         'reported_by_app_id': 'reportedByAppId',  # noqa: E501
         'buyer_username': 'buyerUsername',  # noqa: E501
         'pickup_point': 'pickupPoint',  # noqa: E501
@@ -220,6 +225,7 @@ class UpdateOrderResponse(ModelNormal):
         'ship_by_alerted_at': 'shipByAlertedAt',  # noqa: E501
         'last_status_check_at': 'lastStatusCheckAt',  # noqa: E501
         'last_chat_check_at': 'lastChatCheckAt',  # noqa: E501
+        'last_tracking_check_at': 'lastTrackingCheckAt',  # noqa: E501
         'dispute_reason': 'disputeReason',  # noqa: E501
         'dispute_platform_case_id': 'disputePlatformCaseId',  # noqa: E501
         'dispute_resolved_at': 'disputeResolvedAt',  # noqa: E501
@@ -298,13 +304,15 @@ class UpdateOrderResponse(ModelNormal):
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
             notes (str, none_type): [optional]  # noqa: E501
+            storefront_id (str, none_type): [optional]  # noqa: E501
             source (str, none_type): [optional]  # noqa: E501
+            assignee_member_id (str, none_type): [optional]  # noqa: E501
             inventory_item_id (str, none_type): [optional]  # noqa: E501
             listing_id (str, none_type): [optional]  # noqa: E501
             platform_listing_id (str, none_type): [optional]  # noqa: E501
-            storefront_id (str, none_type): [optional]  # noqa: E501
             handling_time_days (float, none_type): [optional]  # noqa: E501
             platform_order_id (str, none_type): [optional]  # noqa: E501
+            order_number (str, none_type): [optional]  # noqa: E501
             reported_by_app_id (str, none_type): [optional]  # noqa: E501
             buyer_username (str, none_type): [optional]  # noqa: E501
             pickup_point ({str: (bool, date, datetime, dict, float, int, list, str, none_type)}, none_type): [optional]  # noqa: E501
@@ -340,6 +348,7 @@ class UpdateOrderResponse(ModelNormal):
             ship_by_alerted_at (datetime, none_type): [optional]  # noqa: E501
             last_status_check_at (datetime, none_type): [optional]  # noqa: E501
             last_chat_check_at (datetime, none_type): [optional]  # noqa: E501
+            last_tracking_check_at (datetime, none_type): [optional]  # noqa: E501
             dispute_reason (str, none_type): [optional]  # noqa: E501
             dispute_platform_case_id (str, none_type): [optional]  # noqa: E501
             dispute_resolved_at (datetime, none_type): [optional]  # noqa: E501
@@ -470,13 +479,15 @@ class UpdateOrderResponse(ModelNormal):
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
             notes (str, none_type): [optional]  # noqa: E501
+            storefront_id (str, none_type): [optional]  # noqa: E501
             source (str, none_type): [optional]  # noqa: E501
+            assignee_member_id (str, none_type): [optional]  # noqa: E501
             inventory_item_id (str, none_type): [optional]  # noqa: E501
             listing_id (str, none_type): [optional]  # noqa: E501
             platform_listing_id (str, none_type): [optional]  # noqa: E501
-            storefront_id (str, none_type): [optional]  # noqa: E501
             handling_time_days (float, none_type): [optional]  # noqa: E501
             platform_order_id (str, none_type): [optional]  # noqa: E501
+            order_number (str, none_type): [optional]  # noqa: E501
             reported_by_app_id (str, none_type): [optional]  # noqa: E501
             buyer_username (str, none_type): [optional]  # noqa: E501
             pickup_point ({str: (bool, date, datetime, dict, float, int, list, str, none_type)}, none_type): [optional]  # noqa: E501
@@ -512,6 +523,7 @@ class UpdateOrderResponse(ModelNormal):
             ship_by_alerted_at (datetime, none_type): [optional]  # noqa: E501
             last_status_check_at (datetime, none_type): [optional]  # noqa: E501
             last_chat_check_at (datetime, none_type): [optional]  # noqa: E501
+            last_tracking_check_at (datetime, none_type): [optional]  # noqa: E501
             dispute_reason (str, none_type): [optional]  # noqa: E501
             dispute_platform_case_id (str, none_type): [optional]  # noqa: E501
             dispute_resolved_at (datetime, none_type): [optional]  # noqa: E501

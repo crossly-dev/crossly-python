@@ -57,8 +57,8 @@ class StorefrontResponse3DataDraftFooter(ModelNormal):
     allowed_values = {
         ('layout',): {
             'COLUMNS': "columns",
-            'MINIMAL': "minimal",
             'CENTERED': "centered",
+            'MINIMAL': "minimal",
         },
     }
 

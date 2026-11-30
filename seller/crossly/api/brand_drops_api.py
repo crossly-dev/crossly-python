@@ -22,10 +22,13 @@ from crossly.model_utils import (  # noqa: F401
     validate_and_convert_types
 )
 from crossly.model.common.brand_drop_response import BrandDropResponse
+from crossly.model.brand.create_brand_drop_request import CreateBrandDropRequest
 from crossly.model.common.error import Error
 from crossly.model.brand.get_brand_drop_partner_response import GetBrandDropPartnerResponse
 from crossly.model.brand.list_brand_drop_listings_response import ListBrandDropListingsResponse
 from crossly.model.brand.list_brand_drops_response import ListBrandDropsResponse
+from crossly.model.brand.update_brand_drop_listing_request import UpdateBrandDropListingRequest
+from crossly.model.brand.update_brand_drop_request import UpdateBrandDropRequest
 
 
 class BrandDropsApi(object):
@@ -52,8 +55,11 @@ class BrandDropsApi(object):
             },
             params_map={
                 'all': [
+                    'create_brand_drop_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_brand_drop_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -67,10 +73,13 @@ class BrandDropsApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_brand_drop_request':
+                        (CreateBrandDropRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_brand_drop_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -79,7 +88,9 @@ class BrandDropsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -242,11 +253,14 @@ class BrandDropsApi(object):
             },
             params_map={
                 'all': [
+                    'status',
+                    'limit',
                 ],
                 'required': [],
                 'nullable': [
                 ],
                 'enum': [
+                    'status',
                 ],
                 'validation': [
                 ]
@@ -255,12 +269,30 @@ class BrandDropsApi(object):
                 'validations': {
                 },
                 'allowed_values': {
+                    ('status',): {
+
+                        "DRAFT": "draft",
+                        "LIVE": "live",
+                        "CANCELLED": "cancelled",
+                        "SCHEDULED": "scheduled",
+                        "ENDED": "ended",
+                        "SOLD_OUT": "sold_out",
+                        "PENDING_REVIEW": "pending_review"
+                    },
                 },
                 'openapi_types': {
+                    'status':
+                        (str,),
+                    'limit':
+                        (float,),
                 },
                 'attribute_map': {
+                    'status': 'status',
+                    'limit': 'limit',
                 },
                 'location_map': {
+                    'status': 'query',
+                    'limit': 'query',
                 },
                 'collection_format_map': {
                 }
@@ -287,6 +319,7 @@ class BrandDropsApi(object):
             params_map={
                 'all': [
                     'id',
+                    'update_brand_drop_request',
                 ],
                 'required': [
                     'id',
@@ -306,12 +339,15 @@ class BrandDropsApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'update_brand_drop_request':
+                        (UpdateBrandDropRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'update_brand_drop_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -320,7 +356,9 @@ class BrandDropsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -338,9 +376,11 @@ class BrandDropsApi(object):
             params_map={
                 'all': [
                     'id',
+                    'update_brand_drop_listing_request',
                 ],
                 'required': [
                     'id',
+                    'update_brand_drop_listing_request',
                 ],
                 'nullable': [
                 ],
@@ -357,12 +397,15 @@ class BrandDropsApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'update_brand_drop_listing_request':
+                        (UpdateBrandDropListingRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'update_brand_drop_listing_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -371,13 +414,16 @@ class BrandDropsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
 
     def create_brand_drop(
         self,
+        create_brand_drop_request,
         **kwargs
     ):
         """Create a brand drop as a draft (name, dropAt in the future, optional description, cover image and Crossly platform-listing ids). Approved partners only (403 drop_partner_required); counts against your monthly allowance (403 drop_quota_exhausted).  # noqa: E501
@@ -385,9 +431,11 @@ class BrandDropsApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_brand_drop(async_req=True)
+        >>> thread = api.create_brand_drop(create_brand_drop_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_brand_drop_request (CreateBrandDropRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -446,6 +494,8 @@ class BrandDropsApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_brand_drop_request'] = \
+            create_brand_drop_request
         return self.create_brand_drop_endpoint.call_with_http_info(**kwargs)
 
     def get_brand_drop(
@@ -688,6 +738,8 @@ class BrandDropsApi(object):
 
 
         Keyword Args:
+            status (str): [optional]
+            limit (float): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -763,6 +815,7 @@ class BrandDropsApi(object):
             id (str):
 
         Keyword Args:
+            update_brand_drop_request (UpdateBrandDropRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -826,6 +879,7 @@ class BrandDropsApi(object):
     def update_brand_drop_listing(
         self,
         id,
+        update_brand_drop_listing_request,
         **kwargs
     ):
         """Replace the listings a brand drop releases, by master listing id (up to 100). Each must already be listed on Crossly — otherwise 400 listing_not_on_crossly naming them. Not allowed once the drop is live or finished.  # noqa: E501
@@ -833,11 +887,12 @@ class BrandDropsApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.update_brand_drop_listing(id, async_req=True)
+        >>> thread = api.update_brand_drop_listing(id, update_brand_drop_listing_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             id (str):
+            update_brand_drop_listing_request (UpdateBrandDropListingRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -898,5 +953,7 @@ class BrandDropsApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['id'] = \
             id
+        kwargs['update_brand_drop_listing_request'] = \
+            update_brand_drop_listing_request
         return self.update_brand_drop_listing_endpoint.call_with_http_info(**kwargs)
 

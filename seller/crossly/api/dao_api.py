@@ -22,14 +22,20 @@ from crossly.model_utils import (  # noqa: F401
     validate_and_convert_types
 )
 from crossly.model.dao.create_dao_proposal_finalise_response import CreateDaoProposalFinaliseResponse
+from crossly.model.dao.create_dao_proposal_open_request import CreateDaoProposalOpenRequest
 from crossly.model.dao.create_dao_proposal_open_response import CreateDaoProposalOpenResponse
+from crossly.model.dao.create_dao_proposal_request import CreateDaoProposalRequest
 from crossly.model.dao.create_dao_proposal_response import CreateDaoProposalResponse
+from crossly.model.dao.create_dao_proposal_veto_request import CreateDaoProposalVetoRequest
 from crossly.model.dao.create_dao_proposal_veto_response import CreateDaoProposalVetoResponse
+from crossly.model.dao.create_dao_proposal_vote_request import CreateDaoProposalVoteRequest
 from crossly.model.dao.create_dao_proposal_vote_response import CreateDaoProposalVoteResponse
 from crossly.model.dao.delete_dao_proposal_response import DeleteDaoProposalResponse
 from crossly.model.common.error import Error
 from crossly.model.dao.get_dao_proposal_tally_response import GetDaoProposalTallyResponse
+from crossly.model.dao.get_dao_subject_participation_response import GetDaoSubjectParticipationResponse
 from crossly.model.dao.list_dao_proposals_response import ListDaoProposalsResponse
+from crossly.model.common.subject_id_request import SubjectIdRequest
 
 
 class DAOApi(object):
@@ -56,8 +62,11 @@ class DAOApi(object):
             },
             params_map={
                 'all': [
+                    'create_dao_proposal_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_dao_proposal_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -71,10 +80,13 @@ class DAOApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_dao_proposal_request':
+                        (CreateDaoProposalRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_dao_proposal_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -83,7 +95,9 @@ class DAOApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -152,9 +166,11 @@ class DAOApi(object):
             params_map={
                 'all': [
                     'id',
+                    'create_dao_proposal_open_request',
                 ],
                 'required': [
                     'id',
+                    'create_dao_proposal_open_request',
                 ],
                 'nullable': [
                 ],
@@ -171,12 +187,15 @@ class DAOApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'create_dao_proposal_open_request':
+                        (CreateDaoProposalOpenRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'create_dao_proposal_open_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -185,7 +204,9 @@ class DAOApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -203,9 +224,11 @@ class DAOApi(object):
             params_map={
                 'all': [
                     'id',
+                    'create_dao_proposal_veto_request',
                 ],
                 'required': [
                     'id',
+                    'create_dao_proposal_veto_request',
                 ],
                 'nullable': [
                 ],
@@ -222,12 +245,15 @@ class DAOApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'create_dao_proposal_veto_request':
+                        (CreateDaoProposalVetoRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'create_dao_proposal_veto_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -236,7 +262,9 @@ class DAOApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -254,9 +282,11 @@ class DAOApi(object):
             params_map={
                 'all': [
                     'id',
+                    'create_dao_proposal_vote_request',
                 ],
                 'required': [
                     'id',
+                    'create_dao_proposal_vote_request',
                 ],
                 'nullable': [
                 ],
@@ -273,12 +303,15 @@ class DAOApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'create_dao_proposal_vote_request':
+                        (CreateDaoProposalVoteRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'create_dao_proposal_vote_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -287,7 +320,9 @@ class DAOApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -305,6 +340,7 @@ class DAOApi(object):
             params_map={
                 'all': [
                     'id',
+                    'subject_id_request',
                 ],
                 'required': [
                     'id',
@@ -324,12 +360,15 @@ class DAOApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'subject_id_request':
+                        (SubjectIdRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'subject_id_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -338,7 +377,9 @@ class DAOApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -393,21 +434,24 @@ class DAOApi(object):
             },
             api_client=api_client
         )
-        self.list_dao_proposals_endpoint = _Endpoint(
+        self.get_dao_subject_participation_endpoint = _Endpoint(
             settings={
-                'response_type': (ListDaoProposalsResponse,),
+                'response_type': (GetDaoSubjectParticipationResponse,),
                 'auth': [
                     'PersonalAccessToken'
                 ],
-                'endpoint_path': '/v1/dao/proposals',
-                'operation_id': 'list_dao_proposals',
+                'endpoint_path': '/v1/dao/subjects/{subjectId}/participation',
+                'operation_id': 'get_dao_subject_participation',
                 'http_method': 'GET',
                 'servers': None,
             },
             params_map={
                 'all': [
+                    'subject_id',
                 ],
-                'required': [],
+                'required': [
+                    'subject_id',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -421,10 +465,79 @@ class DAOApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'subject_id':
+                        (str,),
                 },
                 'attribute_map': {
+                    'subject_id': 'subjectId',
                 },
                 'location_map': {
+                    'subject_id': 'path',
+                },
+                'collection_format_map': {
+                }
+            },
+            headers_map={
+                'accept': [
+                    'application/json'
+                ],
+                'content_type': [],
+            },
+            api_client=api_client
+        )
+        self.list_dao_proposals_endpoint = _Endpoint(
+            settings={
+                'response_type': (ListDaoProposalsResponse,),
+                'auth': [
+                    'PersonalAccessToken'
+                ],
+                'endpoint_path': '/v1/dao/proposals',
+                'operation_id': 'list_dao_proposals',
+                'http_method': 'GET',
+                'servers': None,
+            },
+            params_map={
+                'all': [
+                    'status',
+                    'limit',
+                ],
+                'required': [],
+                'nullable': [
+                ],
+                'enum': [
+                    'status',
+                ],
+                'validation': [
+                ]
+            },
+            root_map={
+                'validations': {
+                },
+                'allowed_values': {
+                    ('status',): {
+
+                        "EXPIRED": "expired",
+                        "DRAFT": "draft",
+                        "OPEN": "open",
+                        "REJECTED": "rejected",
+                        "PASSED": "passed",
+                        "VETOED": "vetoed",
+                        "EXECUTED": "executed"
+                    },
+                },
+                'openapi_types': {
+                    'status':
+                        (str,),
+                    'limit':
+                        (float,),
+                },
+                'attribute_map': {
+                    'status': 'status',
+                    'limit': 'limit',
+                },
+                'location_map': {
+                    'status': 'query',
+                    'limit': 'query',
                 },
                 'collection_format_map': {
                 }
@@ -440,6 +553,7 @@ class DAOApi(object):
 
     def create_dao_proposal(
         self,
+        create_dao_proposal_request,
         **kwargs
     ):
         """Raise a proposal. Starts as a draft.  # noqa: E501
@@ -448,9 +562,11 @@ class DAOApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_dao_proposal(async_req=True)
+        >>> thread = api.create_dao_proposal(create_dao_proposal_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_dao_proposal_request (CreateDaoProposalRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -509,6 +625,8 @@ class DAOApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_dao_proposal_request'] = \
+            create_dao_proposal_request
         return self.create_dao_proposal_endpoint.call_with_http_info(**kwargs)
 
     def create_dao_proposal_finalise(
@@ -592,6 +710,7 @@ class DAOApi(object):
     def create_dao_proposal_open(
         self,
         id,
+        create_dao_proposal_open_request,
         **kwargs
     ):
         """Put your draft to a vote. Snapshots voting power.  # noqa: E501
@@ -600,11 +719,12 @@ class DAOApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_dao_proposal_open(id, async_req=True)
+        >>> thread = api.create_dao_proposal_open(id, create_dao_proposal_open_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             id (str):
+            create_dao_proposal_open_request (CreateDaoProposalOpenRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -665,11 +785,14 @@ class DAOApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['id'] = \
             id
+        kwargs['create_dao_proposal_open_request'] = \
+            create_dao_proposal_open_request
         return self.create_dao_proposal_open_endpoint.call_with_http_info(**kwargs)
 
     def create_dao_proposal_veto(
         self,
         id,
+        create_dao_proposal_veto_request,
         **kwargs
     ):
         """Operator block. There is no matching power to PASS.  # noqa: E501
@@ -678,11 +801,12 @@ class DAOApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_dao_proposal_veto(id, async_req=True)
+        >>> thread = api.create_dao_proposal_veto(id, create_dao_proposal_veto_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             id (str):
+            create_dao_proposal_veto_request (CreateDaoProposalVetoRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -743,11 +867,14 @@ class DAOApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['id'] = \
             id
+        kwargs['create_dao_proposal_veto_request'] = \
+            create_dao_proposal_veto_request
         return self.create_dao_proposal_veto_endpoint.call_with_http_info(**kwargs)
 
     def create_dao_proposal_vote(
         self,
         id,
+        create_dao_proposal_vote_request,
         **kwargs
     ):
         """Cast or change a vote while the window is open.  # noqa: E501
@@ -756,11 +883,12 @@ class DAOApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_dao_proposal_vote(id, async_req=True)
+        >>> thread = api.create_dao_proposal_vote(id, create_dao_proposal_vote_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             id (str):
+            create_dao_proposal_vote_request (CreateDaoProposalVoteRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -821,6 +949,8 @@ class DAOApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['id'] = \
             id
+        kwargs['create_dao_proposal_vote_request'] = \
+            create_dao_proposal_vote_request
         return self.create_dao_proposal_vote_endpoint.call_with_http_info(**kwargs)
 
     def delete_dao_proposal(
@@ -841,6 +971,7 @@ class DAOApi(object):
             id (str):
 
         Keyword Args:
+            subject_id_request (SubjectIdRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -979,6 +1110,84 @@ class DAOApi(object):
             id
         return self.get_dao_proposal_tally_endpoint.call_with_http_info(**kwargs)
 
+    def get_dao_subject_participation(
+        self,
+        subject_id,
+        **kwargs
+    ):
+        """One holder's participation: votes, voting power over time, share.  # noqa: E501
+
+        Every vote the subject cast (with the frozen weight it carried), the voting power snapshotted for it at each proposal open (oldest first) with that proposal total, and the latest snapshot share of the total in bps. Amounts are strings of base units. Read-only; the subject must belong to the calling merchant.  # noqa: E501
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.get_dao_subject_participation(subject_id, async_req=True)
+        >>> result = thread.get()
+
+        Args:
+            subject_id (str):
+
+        Keyword Args:
+            _return_http_data_only (bool): response data without head status
+                code and headers. Default is True.
+            _preload_content (bool): if False, the urllib3.HTTPResponse object
+                will be returned without reading/decoding response data.
+                Default is True.
+            _request_timeout (int/float/tuple): timeout setting for this request. If
+                one number provided, it will be total request timeout. It can also
+                be a pair (tuple) of (connection, read) timeouts.
+                Default is None.
+            _check_input_type (bool): specifies if type checking
+                should be done one the data sent to the server.
+                Default is True.
+            _check_return_type (bool): specifies if type checking
+                should be done one the data received from the server.
+                Default is True.
+            _spec_property_naming (bool): True if the variable names in the input data
+                are serialized names, as specified in the OpenAPI document.
+                False if the variable names in the input data
+                are pythonic names, e.g. snake case (default)
+            _content_type (str/None): force body content-type.
+                Default is None and content-type will be predicted by allowed
+                content-types and body.
+            _host_index (int/None): specifies the index of the server
+                that we want to use.
+                Default is read from the configuration.
+            async_req (bool): execute request asynchronously
+
+        Returns:
+            GetDaoSubjectParticipationResponse
+                If the method is called asynchronously, returns the request
+                thread.
+        """
+        kwargs['async_req'] = kwargs.get(
+            'async_req', False
+        )
+        kwargs['_return_http_data_only'] = kwargs.get(
+            '_return_http_data_only', True
+        )
+        kwargs['_preload_content'] = kwargs.get(
+            '_preload_content', True
+        )
+        kwargs['_request_timeout'] = kwargs.get(
+            '_request_timeout', None
+        )
+        kwargs['_check_input_type'] = kwargs.get(
+            '_check_input_type', True
+        )
+        kwargs['_check_return_type'] = kwargs.get(
+            '_check_return_type', True
+        )
+        kwargs['_spec_property_naming'] = kwargs.get(
+            '_spec_property_naming', False
+        )
+        kwargs['_content_type'] = kwargs.get(
+            '_content_type')
+        kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['subject_id'] = \
+            subject_id
+        return self.get_dao_subject_participation_endpoint.call_with_http_info(**kwargs)
+
     def list_dao_proposals(
         self,
         **kwargs
@@ -994,6 +1203,8 @@ class DAOApi(object):
 
 
         Keyword Args:
+            status (str): [optional]
+            limit (float): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object

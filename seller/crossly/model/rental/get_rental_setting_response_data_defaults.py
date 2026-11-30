@@ -38,6 +38,7 @@ def lazy_import():
     from crossly.model.rental.get_rental_setting_response_data_defaults_last_minute import GetRentalSettingResponseDataDefaultsLastMinute
     from crossly.model.rental.get_rental_setting_response_data_defaults_late_escalation import GetRentalSettingResponseDataDefaultsLateEscalation
     from crossly.model.rental.get_rental_setting_response_data_defaults_length_discounts import GetRentalSettingResponseDataDefaultsLengthDiscounts
+    from crossly.model.rental.get_rental_setting_response_data_defaults_photos_back import GetRentalSettingResponseDataDefaultsPhotosBack
     from crossly.model.rental.get_rental_setting_response_data_defaults_photos_out import GetRentalSettingResponseDataDefaultsPhotosOut
     from crossly.model.rental.get_rental_setting_response_data_defaults_pickup import GetRentalSettingResponseDataDefaultsPickup
     from crossly.model.rental.get_rental_setting_response_data_defaults_seasonal import GetRentalSettingResponseDataDefaultsSeasonal
@@ -50,6 +51,7 @@ def lazy_import():
     globals()['GetRentalSettingResponseDataDefaultsLastMinute'] = GetRentalSettingResponseDataDefaultsLastMinute
     globals()['GetRentalSettingResponseDataDefaultsLateEscalation'] = GetRentalSettingResponseDataDefaultsLateEscalation
     globals()['GetRentalSettingResponseDataDefaultsLengthDiscounts'] = GetRentalSettingResponseDataDefaultsLengthDiscounts
+    globals()['GetRentalSettingResponseDataDefaultsPhotosBack'] = GetRentalSettingResponseDataDefaultsPhotosBack
     globals()['GetRentalSettingResponseDataDefaultsPhotosOut'] = GetRentalSettingResponseDataDefaultsPhotosOut
     globals()['GetRentalSettingResponseDataDefaultsPickup'] = GetRentalSettingResponseDataDefaultsPickup
     globals()['GetRentalSettingResponseDataDefaultsSeasonal'] = GetRentalSettingResponseDataDefaultsSeasonal
@@ -99,8 +101,8 @@ class GetRentalSettingResponseDataDefaults(ModelNormal):
         },
         ('approval',): {
             'None': None,
-            'APPROVAL': "approval",
             'INSTANT': "instant",
+            'APPROVAL': "approval",
         },
     }
 
@@ -160,6 +162,7 @@ class GetRentalSettingResponseDataDefaults(ModelNormal):
             'photos_out': (GetRentalSettingResponseDataDefaultsPhotosOut,),  # noqa: E501
             'photos_arrival': (bool, none_type,),  # noqa: E501
             'photos_return': (bool, none_type,),  # noqa: E501
+            'photos_back': (GetRentalSettingResponseDataDefaultsPhotosBack,),  # noqa: E501
             'checklist': ([str], none_type,),  # noqa: E501
             'extensions': (GetRentalSettingResponseDataDefaultsExtensions,),  # noqa: E501
             'buyout': (GetRentalSettingResponseDataDefaultsBuyout,),  # noqa: E501
@@ -211,6 +214,7 @@ class GetRentalSettingResponseDataDefaults(ModelNormal):
         'photos_out': 'photosOut',  # noqa: E501
         'photos_arrival': 'photosArrival',  # noqa: E501
         'photos_return': 'photosReturn',  # noqa: E501
+        'photos_back': 'photosBack',  # noqa: E501
         'checklist': 'checklist',  # noqa: E501
         'extensions': 'extensions',  # noqa: E501
         'buyout': 'buyout',  # noqa: E501
@@ -297,6 +301,7 @@ class GetRentalSettingResponseDataDefaults(ModelNormal):
             photos_out (GetRentalSettingResponseDataDefaultsPhotosOut): [optional]  # noqa: E501
             photos_arrival (bool, none_type): [optional]  # noqa: E501
             photos_return (bool, none_type): [optional]  # noqa: E501
+            photos_back (GetRentalSettingResponseDataDefaultsPhotosBack): [optional]  # noqa: E501
             checklist ([str], none_type): A checklist the seller ticks at inspection (e.g. \"lens cap\", \"strap\").. [optional]  # noqa: E501
             extensions (GetRentalSettingResponseDataDefaultsExtensions): [optional]  # noqa: E501
             buyout (GetRentalSettingResponseDataDefaultsBuyout): [optional]  # noqa: E501
@@ -421,6 +426,7 @@ class GetRentalSettingResponseDataDefaults(ModelNormal):
             photos_out (GetRentalSettingResponseDataDefaultsPhotosOut): [optional]  # noqa: E501
             photos_arrival (bool, none_type): [optional]  # noqa: E501
             photos_return (bool, none_type): [optional]  # noqa: E501
+            photos_back (GetRentalSettingResponseDataDefaultsPhotosBack): [optional]  # noqa: E501
             checklist ([str], none_type): A checklist the seller ticks at inspection (e.g. \"lens cap\", \"strap\").. [optional]  # noqa: E501
             extensions (GetRentalSettingResponseDataDefaultsExtensions): [optional]  # noqa: E501
             buyout (GetRentalSettingResponseDataDefaultsBuyout): [optional]  # noqa: E501

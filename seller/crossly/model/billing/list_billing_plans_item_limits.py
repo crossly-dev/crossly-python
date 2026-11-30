@@ -78,10 +78,12 @@ class ListBillingPlansItemLimits(ModelNormal):
             'email_sale_detection': (bool,),  # noqa: E501
             'bulk_actions': (bool,),  # noqa: E501
             'team_mode': (bool,),  # noqa: E501
+            'included_accounts': (float,),  # noqa: E501
             'items_per_month': (float, none_type,),  # noqa: E501
             'crossposts_per_month': (float, none_type,),  # noqa: E501
             'automation_rules': (float, none_type,),  # noqa: E501
             'ai_enhancements': (float, none_type,),  # noqa: E501
+            'vision_calls_per_month': (float, none_type,),  # noqa: E501
         }
 
     @cached_property
@@ -93,10 +95,12 @@ class ListBillingPlansItemLimits(ModelNormal):
         'email_sale_detection': 'emailSaleDetection',  # noqa: E501
         'bulk_actions': 'bulkActions',  # noqa: E501
         'team_mode': 'teamMode',  # noqa: E501
+        'included_accounts': 'includedAccounts',  # noqa: E501
         'items_per_month': 'itemsPerMonth',  # noqa: E501
         'crossposts_per_month': 'crosspostsPerMonth',  # noqa: E501
         'automation_rules': 'automationRules',  # noqa: E501
         'ai_enhancements': 'aiEnhancements',  # noqa: E501
+        'vision_calls_per_month': 'visionCallsPerMonth',  # noqa: E501
     }
 
     read_only_vars = {
@@ -106,13 +110,14 @@ class ListBillingPlansItemLimits(ModelNormal):
 
     @classmethod
     @convert_js_args_to_python_args
-    def _from_openapi_data(cls, email_sale_detection, bulk_actions, team_mode, *args, **kwargs):  # noqa: E501
+    def _from_openapi_data(cls, email_sale_detection, bulk_actions, team_mode, included_accounts, *args, **kwargs):  # noqa: E501
         """ListBillingPlansItemLimits - a model defined in OpenAPI
 
         Args:
             email_sale_detection (bool):
             bulk_actions (bool):
             team_mode (bool):
+            included_accounts (float): Connection addresses (region slots) included before the extra-account add-on.
 
         Keyword Args:
             _check_type (bool): if True, values for parameters in openapi_types
@@ -149,6 +154,7 @@ class ListBillingPlansItemLimits(ModelNormal):
             crossposts_per_month (float, none_type): [optional]  # noqa: E501
             automation_rules (float, none_type): [optional]  # noqa: E501
             ai_enhancements (float, none_type): [optional]  # noqa: E501
+            vision_calls_per_month (float, none_type): Magic List photo identifications a month.. [optional]  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)
@@ -179,6 +185,7 @@ class ListBillingPlansItemLimits(ModelNormal):
         self.email_sale_detection = email_sale_detection
         self.bulk_actions = bulk_actions
         self.team_mode = team_mode
+        self.included_accounts = included_accounts
         for var_name, var_value in kwargs.items():
             if var_name not in self.attribute_map and \
                         self._configuration is not None and \
@@ -199,13 +206,14 @@ class ListBillingPlansItemLimits(ModelNormal):
     ])
 
     @convert_js_args_to_python_args
-    def __init__(self, email_sale_detection, bulk_actions, team_mode, *args, **kwargs):  # noqa: E501
+    def __init__(self, email_sale_detection, bulk_actions, team_mode, included_accounts, *args, **kwargs):  # noqa: E501
         """ListBillingPlansItemLimits - a model defined in OpenAPI
 
         Args:
             email_sale_detection (bool):
             bulk_actions (bool):
             team_mode (bool):
+            included_accounts (float): Connection addresses (region slots) included before the extra-account add-on.
 
         Keyword Args:
             _check_type (bool): if True, values for parameters in openapi_types
@@ -242,6 +250,7 @@ class ListBillingPlansItemLimits(ModelNormal):
             crossposts_per_month (float, none_type): [optional]  # noqa: E501
             automation_rules (float, none_type): [optional]  # noqa: E501
             ai_enhancements (float, none_type): [optional]  # noqa: E501
+            vision_calls_per_month (float, none_type): Magic List photo identifications a month.. [optional]  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)
@@ -270,6 +279,7 @@ class ListBillingPlansItemLimits(ModelNormal):
         self.email_sale_detection = email_sale_detection
         self.bulk_actions = bulk_actions
         self.team_mode = team_mode
+        self.included_accounts = included_accounts
         for var_name, var_value in kwargs.items():
             if var_name not in self.attribute_map and \
                         self._configuration is not None and \

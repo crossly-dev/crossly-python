@@ -23,7 +23,9 @@ from crossly.model_utils import (  # noqa: F401
 )
 from crossly.model.tcg.create_tcg_creator_game_check_response import CreateTcgCreatorGameCheckResponse
 from crossly.model.tcg.create_tcg_creator_game_pack_open_response import CreateTcgCreatorGamePackOpenResponse
+from crossly.model.tcg.create_tcg_creator_game_request import CreateTcgCreatorGameRequest
 from crossly.model.tcg.create_tcg_creator_game_response import CreateTcgCreatorGameResponse
+from crossly.model.tcg.create_tcg_creator_game_starter_request import CreateTcgCreatorGameStarterRequest
 from crossly.model.tcg.create_tcg_starter_response import CreateTcgStarterResponse
 from crossly.model.common.error import Error
 from crossly.model.tcg.get_tcg_creator_game_collection_response import GetTcgCreatorGameCollectionResponse
@@ -59,8 +61,11 @@ class TCGCreatorsApi(object):
             },
             params_map={
                 'all': [
+                    'create_tcg_creator_game_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_tcg_creator_game_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -74,10 +79,13 @@ class TCGCreatorsApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_tcg_creator_game_request':
+                        (CreateTcgCreatorGameRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_tcg_creator_game_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -86,7 +94,9 @@ class TCGCreatorsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -103,8 +113,11 @@ class TCGCreatorsApi(object):
             },
             params_map={
                 'all': [
+                    'create_tcg_creator_game_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_tcg_creator_game_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -118,10 +131,13 @@ class TCGCreatorsApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_tcg_creator_game_request':
+                        (CreateTcgCreatorGameRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_tcg_creator_game_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -130,7 +146,9 @@ class TCGCreatorsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -205,6 +223,7 @@ class TCGCreatorsApi(object):
             params_map={
                 'all': [
                     'id',
+                    'create_tcg_creator_game_starter_request',
                 ],
                 'required': [
                     'id',
@@ -224,12 +243,15 @@ class TCGCreatorsApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'create_tcg_creator_game_starter_request':
+                        (CreateTcgCreatorGameStarterRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'create_tcg_creator_game_starter_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -238,7 +260,9 @@ class TCGCreatorsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -645,6 +669,7 @@ class TCGCreatorsApi(object):
 
     def create_tcg_creator_game(
         self,
+        create_tcg_creator_game_request,
         **kwargs
     ):
         """Submit a card-game package version for review: game.json, cards.json, rules/game.js, thumb.png, art/*.png as { path, base64 }. Checked, conformance-run, art quarantined, then reviewed by a person.  # noqa: E501
@@ -652,9 +677,11 @@ class TCGCreatorsApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_tcg_creator_game(async_req=True)
+        >>> thread = api.create_tcg_creator_game(create_tcg_creator_game_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_tcg_creator_game_request (CreateTcgCreatorGameRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -713,10 +740,13 @@ class TCGCreatorsApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_tcg_creator_game_request'] = \
+            create_tcg_creator_game_request
         return self.create_tcg_creator_game_endpoint.call_with_http_info(**kwargs)
 
     def create_tcg_creator_game_check(
         self,
+        create_tcg_creator_game_request,
         **kwargs
     ):
         """Check a card-game package exactly as a submission is checked -- the static report and bot games played against your rules in the sandbox -- storing nothing. Files as { path, base64 }.  # noqa: E501
@@ -724,9 +754,11 @@ class TCGCreatorsApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_tcg_creator_game_check(async_req=True)
+        >>> thread = api.create_tcg_creator_game_check(create_tcg_creator_game_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_tcg_creator_game_request (CreateTcgCreatorGameRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -785,6 +817,8 @@ class TCGCreatorsApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_tcg_creator_game_request'] = \
+            create_tcg_creator_game_request
         return self.create_tcg_creator_game_check_endpoint.call_with_http_info(**kwargs)
 
     def create_tcg_creator_game_pack_open(
@@ -885,6 +919,7 @@ class TCGCreatorsApi(object):
             id (str):
 
         Keyword Args:
+            create_tcg_creator_game_starter_request (CreateTcgCreatorGameStarterRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object

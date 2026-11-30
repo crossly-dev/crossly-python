@@ -21,10 +21,17 @@ from crossly.model_utils import (  # noqa: F401
     none_type,
     validate_and_convert_types
 )
+from crossly.model.production.create_production_candidate_accept_request import CreateProductionCandidateAcceptRequest
 from crossly.model.production.create_production_candidate_accept_response import CreateProductionCandidateAcceptResponse
+from crossly.model.production.create_production_candidate_vote_request import CreateProductionCandidateVoteRequest
 from crossly.model.production.create_production_candidate_vote_response import CreateProductionCandidateVoteResponse
+from crossly.model.production.create_production_design_brief_request import CreateProductionDesignBriefRequest
+from crossly.model.production.create_production_design_consent_request import CreateProductionDesignConsentRequest
+from crossly.model.production.create_production_design_spec_request import CreateProductionDesignSpecRequest
 from crossly.model.production.create_production_design_spec_response import CreateProductionDesignSpecResponse
+from crossly.model.production.create_production_estimate_request import CreateProductionEstimateRequest
 from crossly.model.production.create_production_estimate_response import CreateProductionEstimateResponse
+from crossly.model.production.create_production_run_purchase_request import CreateProductionRunPurchaseRequest
 from crossly.model.production.create_production_run_purchase_response import CreateProductionRunPurchaseResponse
 from crossly.model.common.create_receipt_relist_response import CreateReceiptRelistResponse
 from crossly.model.common.error import Error
@@ -38,6 +45,7 @@ from crossly.model.production.get_production_po_reconcile_response import GetPro
 from crossly.model.production.get_production_po_response import GetProductionPoResponse
 from crossly.model.production.get_production_run_response import GetProductionRunResponse
 from crossly.model.shop.get_shop_listing_provenance_response import GetShopListingProvenanceResponse
+from crossly.model.production.update_production_po_request import UpdateProductionPoRequest
 from crossly.model.production.update_production_po_response import UpdateProductionPoResponse
 
 
@@ -66,9 +74,11 @@ class ProductionApi(object):
             params_map={
                 'all': [
                     'id',
+                    'create_production_candidate_accept_request',
                 ],
                 'required': [
                     'id',
+                    'create_production_candidate_accept_request',
                 ],
                 'nullable': [
                 ],
@@ -85,12 +95,15 @@ class ProductionApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'create_production_candidate_accept_request':
+                        (CreateProductionCandidateAcceptRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'create_production_candidate_accept_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -99,7 +112,9 @@ class ProductionApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -168,6 +183,7 @@ class ProductionApi(object):
             params_map={
                 'all': [
                     'id',
+                    'create_production_candidate_vote_request',
                 ],
                 'required': [
                     'id',
@@ -187,12 +203,15 @@ class ProductionApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'create_production_candidate_vote_request':
+                        (CreateProductionCandidateVoteRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'create_production_candidate_vote_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -201,7 +220,9 @@ class ProductionApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -219,9 +240,11 @@ class ProductionApi(object):
             params_map={
                 'all': [
                     'cosmetic_id',
+                    'create_production_design_brief_request',
                 ],
                 'required': [
                     'cosmetic_id',
+                    'create_production_design_brief_request',
                 ],
                 'nullable': [
                 ],
@@ -238,12 +261,15 @@ class ProductionApi(object):
                 'openapi_types': {
                     'cosmetic_id':
                         (str,),
+                    'create_production_design_brief_request':
+                        (CreateProductionDesignBriefRequest,),
                 },
                 'attribute_map': {
                     'cosmetic_id': 'cosmeticId',
                 },
                 'location_map': {
                     'cosmetic_id': 'path',
+                    'create_production_design_brief_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -252,7 +278,9 @@ class ProductionApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -270,9 +298,11 @@ class ProductionApi(object):
             params_map={
                 'all': [
                     'cosmetic_id',
+                    'create_production_design_consent_request',
                 ],
                 'required': [
                     'cosmetic_id',
+                    'create_production_design_consent_request',
                 ],
                 'nullable': [
                 ],
@@ -289,12 +319,15 @@ class ProductionApi(object):
                 'openapi_types': {
                     'cosmetic_id':
                         (str,),
+                    'create_production_design_consent_request':
+                        (CreateProductionDesignConsentRequest,),
                 },
                 'attribute_map': {
                     'cosmetic_id': 'cosmeticId',
                 },
                 'location_map': {
                     'cosmetic_id': 'path',
+                    'create_production_design_consent_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -303,7 +336,9 @@ class ProductionApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -321,9 +356,11 @@ class ProductionApi(object):
             params_map={
                 'all': [
                     'cosmetic_id',
+                    'create_production_design_spec_request',
                 ],
                 'required': [
                     'cosmetic_id',
+                    'create_production_design_spec_request',
                 ],
                 'nullable': [
                 ],
@@ -340,12 +377,15 @@ class ProductionApi(object):
                 'openapi_types': {
                     'cosmetic_id':
                         (str,),
+                    'create_production_design_spec_request':
+                        (CreateProductionDesignSpecRequest,),
                 },
                 'attribute_map': {
                     'cosmetic_id': 'cosmeticId',
                 },
                 'location_map': {
                     'cosmetic_id': 'path',
+                    'create_production_design_spec_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -354,7 +394,9 @@ class ProductionApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -371,8 +413,11 @@ class ProductionApi(object):
             },
             params_map={
                 'all': [
+                    'create_production_estimate_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_production_estimate_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -386,10 +431,13 @@ class ProductionApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_production_estimate_request':
+                        (CreateProductionEstimateRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_production_estimate_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -398,7 +446,9 @@ class ProductionApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -416,6 +466,7 @@ class ProductionApi(object):
             params_map={
                 'all': [
                     'id',
+                    'create_production_run_purchase_request',
                 ],
                 'required': [
                     'id',
@@ -435,12 +486,15 @@ class ProductionApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'create_production_run_purchase_request':
+                        (CreateProductionRunPurchaseRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'create_production_run_purchase_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -449,7 +503,9 @@ class ProductionApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -984,9 +1040,11 @@ class ProductionApi(object):
             params_map={
                 'all': [
                     'po_id',
+                    'update_production_po_request',
                 ],
                 'required': [
                     'po_id',
+                    'update_production_po_request',
                 ],
                 'nullable': [
                 ],
@@ -1003,12 +1061,15 @@ class ProductionApi(object):
                 'openapi_types': {
                     'po_id':
                         (str,),
+                    'update_production_po_request':
+                        (UpdateProductionPoRequest,),
                 },
                 'attribute_map': {
                     'po_id': 'poId',
                 },
                 'location_map': {
                     'po_id': 'path',
+                    'update_production_po_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -1017,7 +1078,9 @@ class ProductionApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -1025,6 +1088,7 @@ class ProductionApi(object):
     def create_production_candidate_accept(
         self,
         id,
+        create_production_candidate_accept_request,
         **kwargs
     ):
         """Accept a graduated design's production terms (edition size, cost, holder access).  # noqa: E501
@@ -1032,11 +1096,12 @@ class ProductionApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_production_candidate_accept(id, async_req=True)
+        >>> thread = api.create_production_candidate_accept(id, create_production_candidate_accept_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             id (str):
+            create_production_candidate_accept_request (CreateProductionCandidateAcceptRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -1097,6 +1162,8 @@ class ProductionApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['id'] = \
             id
+        kwargs['create_production_candidate_accept_request'] = \
+            create_production_candidate_accept_request
         return self.create_production_candidate_accept_endpoint.call_with_http_info(**kwargs)
 
     def create_production_candidate_po(
@@ -1193,6 +1260,7 @@ class ProductionApi(object):
             id (str):
 
         Keyword Args:
+            create_production_candidate_vote_request (CreateProductionCandidateVoteRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -1256,6 +1324,7 @@ class ProductionApi(object):
     def create_production_design_brief(
         self,
         cosmetic_id,
+        create_production_design_brief_request,
         **kwargs
     ):
         """Set a design's production brief (materials, finish, box, reference images).  # noqa: E501
@@ -1263,11 +1332,12 @@ class ProductionApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_production_design_brief(cosmetic_id, async_req=True)
+        >>> thread = api.create_production_design_brief(cosmetic_id, create_production_design_brief_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             cosmetic_id (str):
+            create_production_design_brief_request (CreateProductionDesignBriefRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -1328,11 +1398,14 @@ class ProductionApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['cosmetic_id'] = \
             cosmetic_id
+        kwargs['create_production_design_brief_request'] = \
+            create_production_design_brief_request
         return self.create_production_design_brief_endpoint.call_with_http_info(**kwargs)
 
     def create_production_design_consent(
         self,
         cosmetic_id,
+        create_production_design_consent_request,
         **kwargs
     ):
         """Opt a design in or out of physical production.  # noqa: E501
@@ -1340,11 +1413,12 @@ class ProductionApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_production_design_consent(cosmetic_id, async_req=True)
+        >>> thread = api.create_production_design_consent(cosmetic_id, create_production_design_consent_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             cosmetic_id (str):
+            create_production_design_consent_request (CreateProductionDesignConsentRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -1405,11 +1479,14 @@ class ProductionApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['cosmetic_id'] = \
             cosmetic_id
+        kwargs['create_production_design_consent_request'] = \
+            create_production_design_consent_request
         return self.create_production_design_consent_endpoint.call_with_http_info(**kwargs)
 
     def create_production_design_spec(
         self,
         cosmetic_id,
+        create_production_design_spec_request,
         **kwargs
     ):
         """Set a design's production spec (category, materials, complexity, packaging).  # noqa: E501
@@ -1417,11 +1494,12 @@ class ProductionApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_production_design_spec(cosmetic_id, async_req=True)
+        >>> thread = api.create_production_design_spec(cosmetic_id, create_production_design_spec_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             cosmetic_id (str):
+            create_production_design_spec_request (CreateProductionDesignSpecRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -1482,10 +1560,13 @@ class ProductionApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['cosmetic_id'] = \
             cosmetic_id
+        kwargs['create_production_design_spec_request'] = \
+            create_production_design_spec_request
         return self.create_production_design_spec_endpoint.call_with_http_info(**kwargs)
 
     def create_production_estimate(
         self,
+        create_production_estimate_request,
         **kwargs
     ):
         """Estimate a run's landed cost from a spec + edition size (overshoots for safety).  # noqa: E501
@@ -1493,9 +1574,11 @@ class ProductionApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_production_estimate(async_req=True)
+        >>> thread = api.create_production_estimate(create_production_estimate_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_production_estimate_request (CreateProductionEstimateRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -1554,6 +1637,8 @@ class ProductionApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_production_estimate_request'] = \
+            create_production_estimate_request
         return self.create_production_estimate_endpoint.call_with_http_info(**kwargs)
 
     def create_production_run_purchase(
@@ -1573,6 +1658,7 @@ class ProductionApi(object):
             id (str):
 
         Keyword Args:
+            create_production_run_purchase_request (CreateProductionRunPurchaseRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -2449,6 +2535,7 @@ class ProductionApi(object):
     def update_production_po(
         self,
         po_id,
+        update_production_po_request,
         **kwargs
     ):
         """Ops: update a PO (supplier, freight, actuals, QC, status). Admin PAT only.  # noqa: E501
@@ -2456,11 +2543,12 @@ class ProductionApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.update_production_po(po_id, async_req=True)
+        >>> thread = api.update_production_po(po_id, update_production_po_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             po_id (str):
+            update_production_po_request (UpdateProductionPoRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -2521,5 +2609,7 @@ class ProductionApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['po_id'] = \
             po_id
+        kwargs['update_production_po_request'] = \
+            update_production_po_request
         return self.update_production_po_endpoint.call_with_http_info(**kwargs)
 

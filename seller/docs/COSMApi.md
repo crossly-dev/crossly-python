@@ -37,7 +37,7 @@ Method | HTTP request | Description
 
 
 # **create_cosm_attestation_anchor**
-> CreateCosmAttestationAnchorResponse create_cosm_attestation_anchor(id)
+> CreateCosmAttestationAnchorResponse create_cosm_attestation_anchor(id, create_cosm_attestation_anchor_request)
 
 Record a signature for a commitment anchored BY HAND.
 
@@ -51,6 +51,7 @@ An ops tool, not a trust boundary. Automated anchoring needs an RPC and a dedica
 import time
 import crossly
 from crossly.api import cosm_api
+from crossly.model.cosm.create_cosm_attestation_anchor_request import CreateCosmAttestationAnchorRequest
 from crossly.model.common.error import Error
 from crossly.model.cosm.create_cosm_attestation_anchor_response import CreateCosmAttestationAnchorResponse
 from pprint import pprint
@@ -75,11 +76,14 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = cosm_api.COSMApi(api_client)
     id = "id_example" # str | 
+    create_cosm_attestation_anchor_request = CreateCosmAttestationAnchorRequest(
+        chain_signature="chain_signature_example",
+    ) # CreateCosmAttestationAnchorRequest | 
 
     # example passing only required values which don't have defaults set
     try:
         # Record a signature for a commitment anchored BY HAND.
-        api_response = api_instance.create_cosm_attestation_anchor(id)
+        api_response = api_instance.create_cosm_attestation_anchor(id, create_cosm_attestation_anchor_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling COSMApi->create_cosm_attestation_anchor: %s\n" % e)
@@ -91,6 +95,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **create_cosm_attestation_anchor_request** | **CreateCosmAttestationAnchorRequest**|  |
 
 ### Return type
 
@@ -102,7 +107,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -121,7 +126,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_cosm_auction**
-> CreateCosmAuctionResponse create_cosm_auction()
+> CreateCosmAuctionResponse create_cosm_auction(create_cosm_auction_request)
 
 List an owned cosmetic for COSM.
 
@@ -135,6 +140,7 @@ Refuses a BOUND item with 403. The bound flag is CHECK-derived from how the item
 import time
 import crossly
 from crossly.api import cosm_api
+from crossly.model.cosm.create_cosm_auction_request import CreateCosmAuctionRequest
 from crossly.model.common.error import Error
 from crossly.model.cosm.create_cosm_auction_response import CreateCosmAuctionResponse
 from pprint import pprint
@@ -158,11 +164,17 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = cosm_api.COSMApi(api_client)
+    create_cosm_auction_request = CreateCosmAuctionRequest(
+        subject_id="subject_id_example",
+        ownership_id="ownership_id_example",
+        ask_base_units="ask_base_units_example",
+        expires_at="expires_at_example",
+    ) # CreateCosmAuctionRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # List an owned cosmetic for COSM.
-        api_response = api_instance.create_cosm_auction()
+        api_response = api_instance.create_cosm_auction(create_cosm_auction_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling COSMApi->create_cosm_auction: %s\n" % e)
@@ -170,7 +182,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_cosm_auction_request** | **CreateCosmAuctionRequest**|  |
 
 ### Return type
 
@@ -182,7 +197,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -201,7 +216,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_cosm_auction_buy**
-> CreateCosmFusionResponse create_cosm_auction_buy(id)
+> CreateCosmFusionResponse create_cosm_auction_buy(id, subject_id_request)
 
 Buy an open listing.
 
@@ -217,6 +232,7 @@ import crossly
 from crossly.api import cosm_api
 from crossly.model.common.error import Error
 from crossly.model.cosm.create_cosm_fusion_response import CreateCosmFusionResponse
+from crossly.model.common.subject_id_request import SubjectIdRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -239,11 +255,14 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = cosm_api.COSMApi(api_client)
     id = "id_example" # str | 
+    subject_id_request = SubjectIdRequest(
+        subject_id="subject_id_example",
+    ) # SubjectIdRequest | 
 
     # example passing only required values which don't have defaults set
     try:
         # Buy an open listing.
-        api_response = api_instance.create_cosm_auction_buy(id)
+        api_response = api_instance.create_cosm_auction_buy(id, subject_id_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling COSMApi->create_cosm_auction_buy: %s\n" % e)
@@ -255,6 +274,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **subject_id_request** | **SubjectIdRequest**|  |
 
 ### Return type
 
@@ -266,7 +286,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -285,7 +305,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_cosm_cosmetic_buy**
-> CreateCosmCosmeticBuyResponse create_cosm_cosmetic_buy(id)
+> CreateCosmCosmeticBuyResponse create_cosm_cosmetic_buy(id, subject_id_request)
 
 Buy an earned-tier cosmetic. The COSM is DESTROYED.
 
@@ -301,6 +321,7 @@ import crossly
 from crossly.api import cosm_api
 from crossly.model.cosm.create_cosm_cosmetic_buy_response import CreateCosmCosmeticBuyResponse
 from crossly.model.common.error import Error
+from crossly.model.common.subject_id_request import SubjectIdRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -323,11 +344,14 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = cosm_api.COSMApi(api_client)
     id = "id_example" # str | 
+    subject_id_request = SubjectIdRequest(
+        subject_id="subject_id_example",
+    ) # SubjectIdRequest | 
 
     # example passing only required values which don't have defaults set
     try:
         # Buy an earned-tier cosmetic. The COSM is DESTROYED.
-        api_response = api_instance.create_cosm_cosmetic_buy(id)
+        api_response = api_instance.create_cosm_cosmetic_buy(id, subject_id_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling COSMApi->create_cosm_cosmetic_buy: %s\n" % e)
@@ -339,6 +363,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **subject_id_request** | **SubjectIdRequest**|  |
 
 ### Return type
 
@@ -350,7 +375,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -369,7 +394,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_cosm_cosmetic_buy_cbx**
-> CreateCosmCosmeticBuyCbxResponse create_cosm_cosmetic_buy_cbx(id)
+> CreateCosmCosmeticBuyCbxResponse create_cosm_cosmetic_buy_cbx(id, create_cosm_cosmetic_buy_cbx_request)
 
 Buy a dollar-priced cosmetic, paying in CBX.
 
@@ -385,6 +410,7 @@ import crossly
 from crossly.api import cosm_api
 from crossly.model.common.error import Error
 from crossly.model.cosm.create_cosm_cosmetic_buy_cbx_response import CreateCosmCosmeticBuyCbxResponse
+from crossly.model.cosm.create_cosm_cosmetic_buy_cbx_request import CreateCosmCosmeticBuyCbxRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -407,11 +433,15 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = cosm_api.COSMApi(api_client)
     id = "id_example" # str | 
+    create_cosm_cosmetic_buy_cbx_request = CreateCosmCosmeticBuyCbxRequest(
+        subject_id="subject_id_example",
+        request_key="request_key_example",
+    ) # CreateCosmCosmeticBuyCbxRequest | 
 
     # example passing only required values which don't have defaults set
     try:
         # Buy a dollar-priced cosmetic, paying in CBX.
-        api_response = api_instance.create_cosm_cosmetic_buy_cbx(id)
+        api_response = api_instance.create_cosm_cosmetic_buy_cbx(id, create_cosm_cosmetic_buy_cbx_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling COSMApi->create_cosm_cosmetic_buy_cbx: %s\n" % e)
@@ -423,6 +453,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **create_cosm_cosmetic_buy_cbx_request** | **CreateCosmCosmeticBuyCbxRequest**|  |
 
 ### Return type
 
@@ -434,7 +465,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -453,7 +484,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_cosm_cosmetic_claim**
-> CreateCosmCosmeticClaimResponse create_cosm_cosmetic_claim(id)
+> CreateCosmCosmeticClaimResponse create_cosm_cosmetic_claim(id, subject_id_request)
 
 Claim a stake-exclusive cosmetic once tenure qualifies.
 
@@ -469,6 +500,7 @@ import crossly
 from crossly.api import cosm_api
 from crossly.model.common.error import Error
 from crossly.model.cosm.create_cosm_cosmetic_claim_response import CreateCosmCosmeticClaimResponse
+from crossly.model.common.subject_id_request import SubjectIdRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -491,11 +523,14 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = cosm_api.COSMApi(api_client)
     id = "id_example" # str | 
+    subject_id_request = SubjectIdRequest(
+        subject_id="subject_id_example",
+    ) # SubjectIdRequest | 
 
     # example passing only required values which don't have defaults set
     try:
         # Claim a stake-exclusive cosmetic once tenure qualifies.
-        api_response = api_instance.create_cosm_cosmetic_claim(id)
+        api_response = api_instance.create_cosm_cosmetic_claim(id, subject_id_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling COSMApi->create_cosm_cosmetic_claim: %s\n" % e)
@@ -507,6 +542,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **subject_id_request** | **SubjectIdRequest**|  |
 
 ### Return type
 
@@ -518,7 +554,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -537,7 +573,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_cosm_fusion**
-> CreateCosmFusionResponse create_cosm_fusion(recipe_id)
+> CreateCosmFusionResponse create_cosm_fusion(recipe_id, subject_id_request)
 
 Fuse two cosmetics plus COSM into a rarer one.
 
@@ -553,6 +589,7 @@ import crossly
 from crossly.api import cosm_api
 from crossly.model.common.error import Error
 from crossly.model.cosm.create_cosm_fusion_response import CreateCosmFusionResponse
+from crossly.model.common.subject_id_request import SubjectIdRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -575,11 +612,14 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = cosm_api.COSMApi(api_client)
     recipe_id = "recipeId_example" # str | 
+    subject_id_request = SubjectIdRequest(
+        subject_id="subject_id_example",
+    ) # SubjectIdRequest | 
 
     # example passing only required values which don't have defaults set
     try:
         # Fuse two cosmetics plus COSM into a rarer one.
-        api_response = api_instance.create_cosm_fusion(recipe_id)
+        api_response = api_instance.create_cosm_fusion(recipe_id, subject_id_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling COSMApi->create_cosm_fusion: %s\n" % e)
@@ -591,6 +631,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **recipe_id** | **str**|  |
+ **subject_id_request** | **SubjectIdRequest**|  |
 
 ### Return type
 
@@ -602,7 +643,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -621,7 +662,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_cosm_handle**
-> CreateCosmHandleResponse create_cosm_handle()
+> CreateCosmHandleResponse create_cosm_handle(create_cosm_handle_request)
 
 Claim a vanity handle, burning COSM.
 
@@ -637,6 +678,7 @@ import crossly
 from crossly.api import cosm_api
 from crossly.model.cosm.create_cosm_handle_response import CreateCosmHandleResponse
 from crossly.model.common.error import Error
+from crossly.model.cosm.create_cosm_handle_request import CreateCosmHandleRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -658,11 +700,15 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = cosm_api.COSMApi(api_client)
+    create_cosm_handle_request = CreateCosmHandleRequest(
+        subject_id="subject_id_example",
+        handle="handle_example",
+    ) # CreateCosmHandleRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Claim a vanity handle, burning COSM.
-        api_response = api_instance.create_cosm_handle()
+        api_response = api_instance.create_cosm_handle(create_cosm_handle_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling COSMApi->create_cosm_handle: %s\n" % e)
@@ -670,7 +716,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_cosm_handle_request** | **CreateCosmHandleRequest**|  |
 
 ### Return type
 
@@ -682,7 +731,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -701,7 +750,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_cosm_withdrawal**
-> CreateCosmWithdrawalResponse create_cosm_withdrawal()
+> CreateCosmWithdrawalResponse create_cosm_withdrawal(create_cosm_withdrawal_request)
 
 Request a withdrawal to your own proven wallet. REFUSES today.
 
@@ -716,6 +765,7 @@ import time
 import crossly
 from crossly.api import cosm_api
 from crossly.model.cosm.create_cosm_withdrawal_response import CreateCosmWithdrawalResponse
+from crossly.model.cosm.create_cosm_withdrawal_request import CreateCosmWithdrawalRequest
 from crossly.model.common.error import Error
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -738,11 +788,16 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = cosm_api.COSMApi(api_client)
+    create_cosm_withdrawal_request = CreateCosmWithdrawalRequest(
+        subject_id="subject_id_example",
+        base_units="base_units_example",
+        external_id="external_id_example",
+    ) # CreateCosmWithdrawalRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Request a withdrawal to your own proven wallet. REFUSES today.
-        api_response = api_instance.create_cosm_withdrawal()
+        api_response = api_instance.create_cosm_withdrawal(create_cosm_withdrawal_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling COSMApi->create_cosm_withdrawal: %s\n" % e)
@@ -750,7 +805,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_cosm_withdrawal_request** | **CreateCosmWithdrawalRequest**|  |
 
 ### Return type
 
@@ -762,7 +820,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -795,6 +853,7 @@ The COSM paid for a handle was BURNED, so there is nothing to give back — refu
 import time
 import crossly
 from crossly.api import cosm_api
+from crossly.model.cosm.delete_cosm_handle_request import DeleteCosmHandleRequest
 from crossly.model.common.error import Error
 from crossly.model.cosm.delete_cosm_handle_response import DeleteCosmHandleResponse
 from pprint import pprint
@@ -818,11 +877,16 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = cosm_api.COSMApi(api_client)
+    delete_cosm_handle_request = DeleteCosmHandleRequest(
+        subject_id="subject_id_example",
+        reason="reason_example",
+    ) # DeleteCosmHandleRequest |  (optional)
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
+    # and optional values
     try:
         # Release a handle. NOTHING IS REFUNDED.
-        api_response = api_instance.delete_cosm_handle()
+        api_response = api_instance.delete_cosm_handle(delete_cosm_handle_request=delete_cosm_handle_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling COSMApi->delete_cosm_handle: %s\n" % e)
@@ -830,7 +894,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **delete_cosm_handle_request** | **DeleteCosmHandleRequest**|  | [optional]
 
 ### Return type
 
@@ -842,7 +909,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -875,6 +942,7 @@ Disabling means “stop moving it”, not “revert to something the buyer never
 import time
 import crossly
 from crossly.api import cosm_api
+from crossly.model.cosm.delete_cosm_peg_request import DeleteCosmPegRequest
 from crossly.model.common.error import Error
 from crossly.model.cosm.delete_cosm_peg_response import DeleteCosmPegResponse
 from pprint import pprint
@@ -899,11 +967,23 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = cosm_api.COSMApi(api_client)
     listing_id = "listingId_example" # str | 
+    delete_cosm_peg_request = DeleteCosmPegRequest(
+        seller_user_id="seller_user_id_example",
+    ) # DeleteCosmPegRequest |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # Stop repricing. The current ask stays where it is.
         api_response = api_instance.delete_cosm_peg(listing_id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling COSMApi->delete_cosm_peg: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Stop repricing. The current ask stays where it is.
+        api_response = api_instance.delete_cosm_peg(listing_id, delete_cosm_peg_request=delete_cosm_peg_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling COSMApi->delete_cosm_peg: %s\n" % e)
@@ -915,6 +995,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **listing_id** | **str**|  |
+ **delete_cosm_peg_request** | **DeleteCosmPegRequest**|  | [optional]
 
 ### Return type
 
@@ -926,7 +1007,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -945,7 +1026,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **get_cosm_attestation_proof**
-> GetCosmAttestationProofResponse get_cosm_attestation_proof(id)
+> GetCosmAttestationProofResponse get_cosm_attestation_proof(id, subject_id)
 
 A Merkle inclusion proof for one subject, against a published root.
 
@@ -983,11 +1064,12 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = cosm_api.COSMApi(api_client)
     id = "id_example" # str | 
+    subject_id = "subjectId_example" # str | 
 
     # example passing only required values which don't have defaults set
     try:
         # A Merkle inclusion proof for one subject, against a published root.
-        api_response = api_instance.get_cosm_attestation_proof(id)
+        api_response = api_instance.get_cosm_attestation_proof(id, subject_id)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling COSMApi->get_cosm_attestation_proof: %s\n" % e)
@@ -999,6 +1081,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **subject_id** | **str**|  |
 
 ### Return type
 
@@ -1109,7 +1192,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **get_cosm_balance**
-> GetCosmBalanceResponse get_cosm_balance()
+> GetCosmBalanceResponse get_cosm_balance(subject_id)
 
 A subject's COSM balance and the earn rate in force.
 
@@ -1146,11 +1229,12 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = cosm_api.COSMApi(api_client)
+    subject_id = "subjectId_example" # str | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # A subject's COSM balance and the earn rate in force.
-        api_response = api_instance.get_cosm_balance()
+        api_response = api_instance.get_cosm_balance(subject_id)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling COSMApi->get_cosm_balance: %s\n" % e)
@@ -1158,7 +1242,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **subject_id** | **str**|  |
 
 ### Return type
 
@@ -1189,7 +1276,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **get_cosm_employee_fee_quote**
-> GetCosmEmployeeFeeQuoteResponse get_cosm_employee_fee_quote()
+> GetCosmEmployeeFeeQuoteResponse get_cosm_employee_fee_quote(total_cents)
 
 What one shop-employee conversation will cost, in COSM.
 
@@ -1226,11 +1313,12 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = cosm_api.COSMApi(api_client)
+    total_cents = 3.14 # float | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # What one shop-employee conversation will cost, in COSM.
-        api_response = api_instance.get_cosm_employee_fee_quote()
+        api_response = api_instance.get_cosm_employee_fee_quote(total_cents)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling COSMApi->get_cosm_employee_fee_quote: %s\n" % e)
@@ -1238,7 +1326,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **total_cents** | **float**|  |
 
 ### Return type
 
@@ -1353,7 +1444,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **get_cosm_stake_tenure**
-> GetCosmStakeTenureResponse get_cosm_stake_tenure()
+> GetCosmStakeTenureResponse get_cosm_stake_tenure(subject_id)
 
 How long a subject has held a stake continuously, in days.
 
@@ -1390,11 +1481,12 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = cosm_api.COSMApi(api_client)
+    subject_id = "subjectId_example" # str | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # How long a subject has held a stake continuously, in days.
-        api_response = api_instance.get_cosm_stake_tenure()
+        api_response = api_instance.get_cosm_stake_tenure(subject_id)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling COSMApi->get_cosm_stake_tenure: %s\n" % e)
@@ -1402,7 +1494,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **subject_id** | **str**|  |
 
 ### Return type
 
@@ -1550,11 +1645,14 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = cosm_api.COSMApi(api_client)
+    kind = "cosm_emission" # str |  (optional)
+    limit = 3.14 # float |  (optional)
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
+    # and optional values
     try:
         # Published Merkle commitments. What you can check instead of trusting us.
-        api_response = api_instance.list_cosm_attestations()
+        api_response = api_instance.list_cosm_attestations(kind=kind, limit=limit)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling COSMApi->list_cosm_attestations: %s\n" % e)
@@ -1562,7 +1660,11 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **kind** | **str**|  | [optional]
+ **limit** | **float**|  | [optional]
 
 ### Return type
 
@@ -1630,11 +1732,13 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = cosm_api.COSMApi(api_client)
+    cosmetic_id = "cosmeticId_example" # str |  (optional)
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
+    # and optional values
     try:
         # Open auction listings, priced in COSM.
-        api_response = api_instance.list_cosm_auction()
+        api_response = api_instance.list_cosm_auction(cosmetic_id=cosmetic_id)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling COSMApi->list_cosm_auction: %s\n" % e)
@@ -1642,7 +1746,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **cosmetic_id** | **str**|  | [optional]
 
 ### Return type
 
@@ -1710,11 +1817,14 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = cosm_api.COSMApi(api_client)
+    tier = "premium" # str |  (optional)
+    slot = "slot_example" # str |  (optional)
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
+    # and optional values
     try:
         # The cosmetics catalogue.
-        api_response = api_instance.list_cosm_cosmetics()
+        api_response = api_instance.list_cosm_cosmetics(tier=tier, slot=slot)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling COSMApi->list_cosm_cosmetics: %s\n" % e)
@@ -1722,7 +1832,11 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **tier** | **str**|  | [optional]
+ **slot** | **str**|  | [optional]
 
 ### Return type
 
@@ -1833,7 +1947,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **list_cosm_inventory**
-> ListCosmInventoryResponse list_cosm_inventory()
+> ListCosmInventoryResponse list_cosm_inventory(subject_id)
 
 Cosmetics a subject holds.
 
@@ -1870,11 +1984,12 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = cosm_api.COSMApi(api_client)
+    subject_id = "subjectId_example" # str | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Cosmetics a subject holds.
-        api_response = api_instance.list_cosm_inventory()
+        api_response = api_instance.list_cosm_inventory(subject_id)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling COSMApi->list_cosm_inventory: %s\n" % e)
@@ -1882,7 +1997,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **subject_id** | **str**|  |
 
 ### Return type
 
@@ -1913,7 +2031,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **list_cosm_pegs**
-> ListCosmPegsResponse list_cosm_pegs()
+> ListCosmPegsResponse list_cosm_pegs(seller_user_id)
 
 CBX-pegged listings and why each last moved.
 
@@ -1950,11 +2068,12 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = cosm_api.COSMApi(api_client)
+    seller_user_id = "sellerUserId_example" # str | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # CBX-pegged listings and why each last moved.
-        api_response = api_instance.list_cosm_pegs()
+        api_response = api_instance.list_cosm_pegs(seller_user_id)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling COSMApi->list_cosm_pegs: %s\n" % e)
@@ -1962,7 +2081,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **seller_user_id** | **str**|  |
 
 ### Return type
 
@@ -2153,7 +2275,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **list_cosm_unlocks**
-> ListCosmUnlocksResponse list_cosm_unlocks()
+> ListCosmUnlocksResponse list_cosm_unlocks(subject_id)
 
 Which spatial cosmetic values this subject may apply.
 
@@ -2190,11 +2312,12 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = cosm_api.COSMApi(api_client)
+    subject_id = "subjectId_example" # str | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Which spatial cosmetic values this subject may apply.
-        api_response = api_instance.list_cosm_unlocks()
+        api_response = api_instance.list_cosm_unlocks(subject_id)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling COSMApi->list_cosm_unlocks: %s\n" % e)
@@ -2202,7 +2325,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **subject_id** | **str**|  |
 
 ### Return type
 
@@ -2233,7 +2359,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **list_cosm_withdrawals**
-> ListCosmWithdrawalsResponse list_cosm_withdrawals()
+> ListCosmWithdrawalsResponse list_cosm_withdrawals(subject_id)
 
 Withdrawal history, and whether withdrawals are open at all.
 
@@ -2270,11 +2396,12 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = cosm_api.COSMApi(api_client)
+    subject_id = "subjectId_example" # str | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Withdrawal history, and whether withdrawals are open at all.
-        api_response = api_instance.list_cosm_withdrawals()
+        api_response = api_instance.list_cosm_withdrawals(subject_id)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling COSMApi->list_cosm_withdrawals: %s\n" % e)
@@ -2282,7 +2409,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **subject_id** | **str**|  |
 
 ### Return type
 
@@ -2313,7 +2443,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **update_cosm_cosmetic_unlock**
-> UpdateCosmCosmeticUnlockResponse update_cosm_cosmetic_unlock(id)
+> UpdateCosmCosmeticUnlockResponse update_cosm_cosmetic_unlock(id, update_cosm_cosmetic_unlock_request)
 
 Set (or clear) what a cosmetic unlocks spatially.
 
@@ -2327,6 +2457,7 @@ A cosmetic can gate a spatial control — a theme, a prop, a room feature — by
 import time
 import crossly
 from crossly.api import cosm_api
+from crossly.model.cosm.update_cosm_cosmetic_unlock_request import UpdateCosmCosmeticUnlockRequest
 from crossly.model.common.error import Error
 from crossly.model.cosm.update_cosm_cosmetic_unlock_response import UpdateCosmCosmeticUnlockResponse
 from pprint import pprint
@@ -2351,11 +2482,15 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = cosm_api.COSMApi(api_client)
     id = "id_example" # str | 
+    update_cosm_cosmetic_unlock_request = UpdateCosmCosmeticUnlockRequest(
+        unlocks_key="unlocks_key_example",
+        unlocks_value="unlocks_value_example",
+    ) # UpdateCosmCosmeticUnlockRequest | 
 
     # example passing only required values which don't have defaults set
     try:
         # Set (or clear) what a cosmetic unlocks spatially.
-        api_response = api_instance.update_cosm_cosmetic_unlock(id)
+        api_response = api_instance.update_cosm_cosmetic_unlock(id, update_cosm_cosmetic_unlock_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling COSMApi->update_cosm_cosmetic_unlock: %s\n" % e)
@@ -2367,6 +2502,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **update_cosm_cosmetic_unlock_request** | **UpdateCosmCosmeticUnlockRequest**|  |
 
 ### Return type
 
@@ -2378,7 +2514,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -2397,7 +2533,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **update_cosm_peg**
-> UpdateCosmPegResponse update_cosm_peg()
+> UpdateCosmPegResponse update_cosm_peg(update_cosm_peg_request)
 
 Set or update a CBX price peg. OFF unless you turn it on.
 
@@ -2413,6 +2549,7 @@ import crossly
 from crossly.api import cosm_api
 from crossly.model.cosm.update_cosm_peg_response import UpdateCosmPegResponse
 from crossly.model.common.error import Error
+from crossly.model.cosm.update_cosm_peg_request import UpdateCosmPegRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -2434,11 +2571,21 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = cosm_api.COSMApi(api_client)
+    update_cosm_peg_request = UpdateCosmPegRequest(
+        platform_listing_id="platform_listing_id_example",
+        seller_user_id="seller_user_id_example",
+        enabled=True,
+        target_cents=3.14,
+        floor_base_units="floor_base_units_example",
+        ceiling_base_units="ceiling_base_units_example",
+        max_change_bps=3.14,
+        min_change_bps=3.14,
+    ) # UpdateCosmPegRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Set or update a CBX price peg. OFF unless you turn it on.
-        api_response = api_instance.update_cosm_peg()
+        api_response = api_instance.update_cosm_peg(update_cosm_peg_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling COSMApi->update_cosm_peg: %s\n" % e)
@@ -2446,7 +2593,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **update_cosm_peg_request** | **UpdateCosmPegRequest**|  |
 
 ### Return type
 
@@ -2458,7 +2608,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 

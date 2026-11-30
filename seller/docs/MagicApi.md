@@ -8,7 +8,7 @@ Method | HTTP request | Description
 [**create_magic_auto_item**](MagicApi.md#create_magic_auto_item) | **POST** /v1/magic/auto/items | Scan one item and match it automatically (drafts only, never publishes).
 [**create_magic_auto_run**](MagicApi.md#create_magic_auto_run) | **POST** /v1/magic/auto/runs/{runId} | Score a Magic List run automatically; a confident match in auto mode becomes a draft.
 [**create_magic_auto_run_swipe**](MagicApi.md#create_magic_auto_run_swipe) | **POST** /v1/magic/auto/runs/{runId}/swipes | Record a seller swipe session (kept and rejected match keys) for a Magic List run.
-[**create_magic_scan**](MagicApi.md#create_magic_scan) | **POST** /v1/magic/scan | Run a Magic List image scan.
+[**create_magic_scan**](MagicApi.md#create_magic_scan) | **POST** /v1/magic/scan | Run a Magic List image scan. Optional matchMode (off | auto | review_all) sets this scan&#39;s automated matching; omitted &#x3D; your remembered default.
 [**create_magic_scan_synthesize**](MagicApi.md#create_magic_scan_synthesize) | **POST** /v1/magic/scan/{runId}/synthesize | Synthesize a draft from confirmed matches.
 [**get_magic_auto_setting**](MagicApi.md#get_magic_auto_setting) | **GET** /v1/magic/auto/settings | The seller’s Magic List automated-matching mode.
 [**get_magic_draft**](MagicApi.md#get_magic_draft) | **GET** /v1/magic/drafts/{draftId} | Get a synthesized Magic List draft.
@@ -100,7 +100,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_magic_auto_item**
-> CreateMagicAutoItemResponse create_magic_auto_item()
+> CreateMagicAutoItemResponse create_magic_auto_item(create_magic_auto_item_request)
 
 Scan one item and match it automatically (drafts only, never publishes).
 
@@ -113,6 +113,7 @@ import time
 import crossly
 from crossly.api import magic_api
 from crossly.model.magic.create_magic_auto_item_response import CreateMagicAutoItemResponse
+from crossly.model.magic.create_magic_auto_item_request import CreateMagicAutoItemRequest
 from crossly.model.common.error import Error
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -135,11 +136,19 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = magic_api.MagicApi(api_client)
+    create_magic_auto_item_request = CreateMagicAutoItemRequest(
+        image_urls=[
+            "image_urls_example",
+        ],
+        hint="hint_example",
+        item_ref="item_ref_example",
+        mode="auto",
+    ) # CreateMagicAutoItemRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Scan one item and match it automatically (drafts only, never publishes).
-        api_response = api_instance.create_magic_auto_item()
+        api_response = api_instance.create_magic_auto_item(create_magic_auto_item_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling MagicApi->create_magic_auto_item: %s\n" % e)
@@ -147,7 +156,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_magic_auto_item_request** | **CreateMagicAutoItemRequest**|  |
 
 ### Return type
 
@@ -159,7 +171,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -192,6 +204,7 @@ import crossly
 from crossly.api import magic_api
 from crossly.model.magic.create_magic_auto_run_response import CreateMagicAutoRunResponse
 from crossly.model.common.error import Error
+from crossly.model.magic.create_magic_auto_run_request import CreateMagicAutoRunRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -214,11 +227,23 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = magic_api.MagicApi(api_client)
     run_id = "runId_example" # str | 
+    create_magic_auto_run_request = CreateMagicAutoRunRequest(
+        mode="auto",
+    ) # CreateMagicAutoRunRequest |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # Score a Magic List run automatically; a confident match in auto mode becomes a draft.
         api_response = api_instance.create_magic_auto_run(run_id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling MagicApi->create_magic_auto_run: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Score a Magic List run automatically; a confident match in auto mode becomes a draft.
+        api_response = api_instance.create_magic_auto_run(run_id, create_magic_auto_run_request=create_magic_auto_run_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling MagicApi->create_magic_auto_run: %s\n" % e)
@@ -230,6 +255,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **run_id** | **str**|  |
+ **create_magic_auto_run_request** | **CreateMagicAutoRunRequest**|  | [optional]
 
 ### Return type
 
@@ -241,7 +267,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -273,6 +299,7 @@ import time
 import crossly
 from crossly.api import magic_api
 from crossly.model.common.error import Error
+from crossly.model.magic.create_magic_auto_run_swipe_request import CreateMagicAutoRunSwipeRequest
 from crossly.model.magic.create_magic_auto_run_swipe_response import CreateMagicAutoRunSwipeResponse
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -296,11 +323,29 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = magic_api.MagicApi(api_client)
     run_id = "runId_example" # str | 
+    create_magic_auto_run_swipe_request = CreateMagicAutoRunSwipeRequest(
+        accepted_keys=[
+            "accepted_keys_example",
+        ],
+        rejected_keys=[
+            "rejected_keys_example",
+        ],
+        item_ref="item_ref_example",
+    ) # CreateMagicAutoRunSwipeRequest |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # Record a seller swipe session (kept and rejected match keys) for a Magic List run.
         api_response = api_instance.create_magic_auto_run_swipe(run_id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling MagicApi->create_magic_auto_run_swipe: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Record a seller swipe session (kept and rejected match keys) for a Magic List run.
+        api_response = api_instance.create_magic_auto_run_swipe(run_id, create_magic_auto_run_swipe_request=create_magic_auto_run_swipe_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling MagicApi->create_magic_auto_run_swipe: %s\n" % e)
@@ -312,6 +357,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **run_id** | **str**|  |
+ **create_magic_auto_run_swipe_request** | **CreateMagicAutoRunSwipeRequest**|  | [optional]
 
 ### Return type
 
@@ -323,7 +369,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -342,9 +388,9 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_magic_scan**
-> CreateMagicScanResponse create_magic_scan()
+> CreateMagicScanResponse create_magic_scan(create_magic_scan_request)
 
-Run a Magic List image scan.
+Run a Magic List image scan. Optional matchMode (off | auto | review_all) sets this scan's automated matching; omitted = your remembered default.
 
 ### Example
 
@@ -356,6 +402,7 @@ import crossly
 from crossly.api import magic_api
 from crossly.model.common.error import Error
 from crossly.model.magic.create_magic_scan_response import CreateMagicScanResponse
+from crossly.model.magic.create_magic_scan_request import CreateMagicScanRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -377,11 +424,19 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = magic_api.MagicApi(api_client)
+    create_magic_scan_request = CreateMagicScanRequest(
+        image_urls=[
+            "image_urls_example",
+        ],
+        hint="hint_example",
+        match_mode="auto",
+        image_url="image_url_example",
+    ) # CreateMagicScanRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
-        # Run a Magic List image scan.
-        api_response = api_instance.create_magic_scan()
+        # Run a Magic List image scan. Optional matchMode (off | auto | review_all) sets this scan's automated matching; omitted = your remembered default.
+        api_response = api_instance.create_magic_scan(create_magic_scan_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling MagicApi->create_magic_scan: %s\n" % e)
@@ -389,7 +444,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_magic_scan_request** | **CreateMagicScanRequest**|  |
 
 ### Return type
 
@@ -401,7 +459,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -420,7 +478,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_magic_scan_synthesize**
-> CreateMagicScanSynthesizeResponse create_magic_scan_synthesize(run_id)
+> CreateMagicScanSynthesizeResponse create_magic_scan_synthesize(run_id, create_magic_scan_synthesize_request)
 
 Synthesize a draft from confirmed matches.
 
@@ -434,6 +492,7 @@ import crossly
 from crossly.api import magic_api
 from crossly.model.magic.create_magic_scan_synthesize_response import CreateMagicScanSynthesizeResponse
 from crossly.model.common.error import Error
+from crossly.model.magic.create_magic_scan_synthesize_request import CreateMagicScanSynthesizeRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -456,11 +515,18 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = magic_api.MagicApi(api_client)
     run_id = "runId_example" # str | 
+    create_magic_scan_synthesize_request = CreateMagicScanSynthesizeRequest(
+        confirmed_match_keys=[
+            "confirmed_match_keys_example",
+        ],
+        chosen_price_cents=None,
+        note="note_example",
+    ) # CreateMagicScanSynthesizeRequest | 
 
     # example passing only required values which don't have defaults set
     try:
         # Synthesize a draft from confirmed matches.
-        api_response = api_instance.create_magic_scan_synthesize(run_id)
+        api_response = api_instance.create_magic_scan_synthesize(run_id, create_magic_scan_synthesize_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling MagicApi->create_magic_scan_synthesize: %s\n" % e)
@@ -472,6 +538,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **run_id** | **str**|  |
+ **create_magic_scan_synthesize_request** | **CreateMagicScanSynthesizeRequest**|  |
 
 ### Return type
 
@@ -483,7 +550,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 

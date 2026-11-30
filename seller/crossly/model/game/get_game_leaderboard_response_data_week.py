@@ -61,8 +61,8 @@ class GetGameLeaderboardResponseDataWeek(ModelNormal):
             'SPEED_TRADE': "speed_trade",
         },
         ('period',): {
-            'WEEK': "week",
             'ALL': "all",
+            'WEEK': "week",
         },
     }
 

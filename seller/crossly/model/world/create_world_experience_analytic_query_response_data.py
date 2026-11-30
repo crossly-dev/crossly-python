@@ -30,10 +30,10 @@ from crossly.exceptions import ApiAttributeError
 
 
 def lazy_import():
+    from crossly.model.listing.create_listing_tag_rename_request import CreateListingTagRenameRequest
     from crossly.model.world.create_world_experience_analytic_query_response_data_series import CreateWorldExperienceAnalyticQueryResponseDataSeries
-    from crossly.model.common.from_to2 import FromTo2
+    globals()['CreateListingTagRenameRequest'] = CreateListingTagRenameRequest
     globals()['CreateWorldExperienceAnalyticQueryResponseDataSeries'] = CreateWorldExperienceAnalyticQueryResponseDataSeries
-    globals()['FromTo2'] = FromTo2
 
 
 class CreateWorldExperienceAnalyticQueryResponseData(ModelNormal):
@@ -88,7 +88,7 @@ class CreateWorldExperienceAnalyticQueryResponseData(ModelNormal):
         """
         lazy_import()
         return {
-            'range': (FromTo2,),  # noqa: E501
+            'range': (CreateListingTagRenameRequest,),  # noqa: E501
             'name': (str,),  # noqa: E501
             'agg': (str,),  # noqa: E501
             'interval': (str,),  # noqa: E501
@@ -121,7 +121,7 @@ class CreateWorldExperienceAnalyticQueryResponseData(ModelNormal):
         """CreateWorldExperienceAnalyticQueryResponseData - a model defined in OpenAPI
 
         Args:
-            range (FromTo2):
+            range (CreateListingTagRenameRequest):
             name (str):
             agg (str):
             interval (str):
@@ -215,7 +215,7 @@ class CreateWorldExperienceAnalyticQueryResponseData(ModelNormal):
         """CreateWorldExperienceAnalyticQueryResponseData - a model defined in OpenAPI
 
         Args:
-            range (FromTo2):
+            range (CreateListingTagRenameRequest):
             name (str):
             agg (str):
             interval (str):

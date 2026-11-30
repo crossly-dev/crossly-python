@@ -31,7 +31,7 @@ Method | HTTP request | Description
 
 
 # **create_cosm_designer_chain_auto_unlock**
-> CreateCosmDesignerChainAutoUnlockResponse create_cosm_designer_chain_auto_unlock(request_body)
+> CreateCosmDesignerChainAutoUnlockResponse create_cosm_designer_chain_auto_unlock(create_cosm_designer_chain_auto_unlock_request)
 
 
 
@@ -46,6 +46,7 @@ import time
 import crossly
 from crossly.api import default_api
 from crossly.model.common.error import Error
+from crossly.model.cosm.create_cosm_designer_chain_auto_unlock_request import CreateCosmDesignerChainAutoUnlockRequest
 from crossly.model.cosm.create_cosm_designer_chain_auto_unlock_response import CreateCosmDesignerChainAutoUnlockResponse
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -68,13 +69,15 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = default_api.DefaultApi(api_client)
-    request_body = {
-        "key": None,
-    } # {str: (bool, date, datetime, dict, float, int, list, str, none_type)} | 
+    create_cosm_designer_chain_auto_unlock_request = CreateCosmDesignerChainAutoUnlockRequest(
+        cosmetic_id="cosmetic_id_example",
+        subject_id="subject_id_example",
+        enabled=True,
+    ) # CreateCosmDesignerChainAutoUnlockRequest | 
 
     # example passing only required values which don't have defaults set
     try:
-        api_response = api_instance.create_cosm_designer_chain_auto_unlock(request_body)
+        api_response = api_instance.create_cosm_designer_chain_auto_unlock(create_cosm_designer_chain_auto_unlock_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling DefaultApi->create_cosm_designer_chain_auto_unlock: %s\n" % e)
@@ -85,7 +88,7 @@ with crossly.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **request_body** | **{str: (bool, date, datetime, dict, float, int, list, str, none_type)}**|  |
+ **create_cosm_designer_chain_auto_unlock_request** | **CreateCosmDesignerChainAutoUnlockRequest**|  |
 
 ### Return type
 
@@ -116,7 +119,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_cosm_designer_chain_unlock**
-> CreateCosmDesignerChainUnlockResponse create_cosm_designer_chain_unlock(request_body)
+> CreateCosmDesignerChainUnlockResponse create_cosm_designer_chain_unlock(create_cosm_designer_chain_unlock_request)
 
 
 
@@ -132,6 +135,7 @@ import crossly
 from crossly.api import default_api
 from crossly.model.common.error import Error
 from crossly.model.cosm.create_cosm_designer_chain_unlock_response import CreateCosmDesignerChainUnlockResponse
+from crossly.model.cosm.create_cosm_designer_chain_unlock_request import CreateCosmDesignerChainUnlockRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -153,13 +157,14 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = default_api.DefaultApi(api_client)
-    request_body = {
-        "key": None,
-    } # {str: (bool, date, datetime, dict, float, int, list, str, none_type)} | 
+    create_cosm_designer_chain_unlock_request = CreateCosmDesignerChainUnlockRequest(
+        subject_id="subject_id_example",
+        cosmetic_id="cosmetic_id_example",
+    ) # CreateCosmDesignerChainUnlockRequest | 
 
     # example passing only required values which don't have defaults set
     try:
-        api_response = api_instance.create_cosm_designer_chain_unlock(request_body)
+        api_response = api_instance.create_cosm_designer_chain_unlock(create_cosm_designer_chain_unlock_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling DefaultApi->create_cosm_designer_chain_unlock: %s\n" % e)
@@ -170,7 +175,7 @@ with crossly.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **request_body** | **{str: (bool, date, datetime, dict, float, int, list, str, none_type)}**|  |
+ **create_cosm_designer_chain_unlock_request** | **CreateCosmDesignerChainUnlockRequest**|  |
 
 ### Return type
 
@@ -201,7 +206,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_cosm_designer_materialise**
-> CreateCosmDesignerMaterialiseResponse create_cosm_designer_materialise(request_body)
+> CreateCosmDesignerMaterialiseResponse create_cosm_designer_materialise(create_cosm_designer_materialise_request)
 
 
 
@@ -217,6 +222,7 @@ import crossly
 from crossly.api import default_api
 from crossly.model.common.error import Error
 from crossly.model.cosm.create_cosm_designer_materialise_response import CreateCosmDesignerMaterialiseResponse
+from crossly.model.cosm.create_cosm_designer_materialise_request import CreateCosmDesignerMaterialiseRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -238,13 +244,15 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = default_api.DefaultApi(api_client)
-    request_body = {
-        "key": None,
-    } # {str: (bool, date, datetime, dict, float, int, list, str, none_type)} | 
+    create_cosm_designer_materialise_request = CreateCosmDesignerMaterialiseRequest(
+        subject_id="subject_id_example",
+        ownership_id="ownership_id_example",
+        destination_owner="destination_owner_example",
+    ) # CreateCosmDesignerMaterialiseRequest | 
 
     # example passing only required values which don't have defaults set
     try:
-        api_response = api_instance.create_cosm_designer_materialise(request_body)
+        api_response = api_instance.create_cosm_designer_materialise(create_cosm_designer_materialise_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling DefaultApi->create_cosm_designer_materialise: %s\n" % e)
@@ -255,7 +263,7 @@ with crossly.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **request_body** | **{str: (bool, date, datetime, dict, float, int, list, str, none_type)}**|  |
+ **create_cosm_designer_materialise_request** | **CreateCosmDesignerMaterialiseRequest**|  |
 
 ### Return type
 
@@ -286,7 +294,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_cosm_designer_materialise_confirm**
-> CreateCosmDesignerMaterialiseConfirmResponse create_cosm_designer_materialise_confirm(request_body)
+> CreateCosmDesignerMaterialiseConfirmResponse create_cosm_designer_materialise_confirm(create_cosm_designer_materialise_confirm_request)
 
 
 
@@ -302,6 +310,7 @@ import crossly
 from crossly.api import default_api
 from crossly.model.cosm.create_cosm_designer_materialise_confirm_response import CreateCosmDesignerMaterialiseConfirmResponse
 from crossly.model.common.error import Error
+from crossly.model.cosm.create_cosm_designer_materialise_confirm_request import CreateCosmDesignerMaterialiseConfirmRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -323,13 +332,15 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = default_api.DefaultApi(api_client)
-    request_body = {
-        "key": None,
-    } # {str: (bool, date, datetime, dict, float, int, list, str, none_type)} | 
+    create_cosm_designer_materialise_confirm_request = CreateCosmDesignerMaterialiseConfirmRequest(
+        mint_request_id="mint_request_id_example",
+        mint_address="mint_address_example",
+        tx_sig="tx_sig_example",
+    ) # CreateCosmDesignerMaterialiseConfirmRequest | 
 
     # example passing only required values which don't have defaults set
     try:
-        api_response = api_instance.create_cosm_designer_materialise_confirm(request_body)
+        api_response = api_instance.create_cosm_designer_materialise_confirm(create_cosm_designer_materialise_confirm_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling DefaultApi->create_cosm_designer_materialise_confirm: %s\n" % e)
@@ -340,7 +351,7 @@ with crossly.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **request_body** | **{str: (bool, date, datetime, dict, float, int, list, str, none_type)}**|  |
+ **create_cosm_designer_materialise_confirm_request** | **CreateCosmDesignerMaterialiseConfirmRequest**|  |
 
 ### Return type
 
@@ -371,7 +382,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_cosm_designer_materialise_release**
-> CreateWorldJobShiftReleaseResponse create_cosm_designer_materialise_release(request_body)
+> CreateWorldJobShiftReleaseResponse create_cosm_designer_materialise_release(create_cosm_designer_materialise_release_request)
 
 
 
@@ -385,6 +396,7 @@ Release a mint lock that was never signed. The ordinary outcome of somebody clos
 import time
 import crossly
 from crossly.api import default_api
+from crossly.model.cosm.create_cosm_designer_materialise_release_request import CreateCosmDesignerMaterialiseReleaseRequest
 from crossly.model.common.error import Error
 from crossly.model.world.create_world_job_shift_release_response import CreateWorldJobShiftReleaseResponse
 from pprint import pprint
@@ -408,13 +420,14 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = default_api.DefaultApi(api_client)
-    request_body = {
-        "key": None,
-    } # {str: (bool, date, datetime, dict, float, int, list, str, none_type)} | 
+    create_cosm_designer_materialise_release_request = CreateCosmDesignerMaterialiseReleaseRequest(
+        mint_request_id="mint_request_id_example",
+        reason="reason_example",
+    ) # CreateCosmDesignerMaterialiseReleaseRequest | 
 
     # example passing only required values which don't have defaults set
     try:
-        api_response = api_instance.create_cosm_designer_materialise_release(request_body)
+        api_response = api_instance.create_cosm_designer_materialise_release(create_cosm_designer_materialise_release_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling DefaultApi->create_cosm_designer_materialise_release: %s\n" % e)
@@ -425,7 +438,7 @@ with crossly.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **request_body** | **{str: (bool, date, datetime, dict, float, int, list, str, none_type)}**|  |
+ **create_cosm_designer_materialise_release_request** | **CreateCosmDesignerMaterialiseReleaseRequest**|  |
 
 ### Return type
 
@@ -456,7 +469,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_cosm_designer_submit_for_review**
-> CreateCosmDesignerSubmitForReviewResponse create_cosm_designer_submit_for_review(request_body)
+> CreateCosmDesignerSubmitForReviewResponse create_cosm_designer_submit_for_review(create_cosm_designer_chain_unlock_request)
 
 
 
@@ -472,6 +485,7 @@ import crossly
 from crossly.api import default_api
 from crossly.model.cosm.create_cosm_designer_submit_for_review_response import CreateCosmDesignerSubmitForReviewResponse
 from crossly.model.common.error import Error
+from crossly.model.cosm.create_cosm_designer_chain_unlock_request import CreateCosmDesignerChainUnlockRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -493,13 +507,14 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = default_api.DefaultApi(api_client)
-    request_body = {
-        "key": None,
-    } # {str: (bool, date, datetime, dict, float, int, list, str, none_type)} | 
+    create_cosm_designer_chain_unlock_request = CreateCosmDesignerChainUnlockRequest(
+        subject_id="subject_id_example",
+        cosmetic_id="cosmetic_id_example",
+    ) # CreateCosmDesignerChainUnlockRequest | 
 
     # example passing only required values which don't have defaults set
     try:
-        api_response = api_instance.create_cosm_designer_submit_for_review(request_body)
+        api_response = api_instance.create_cosm_designer_submit_for_review(create_cosm_designer_chain_unlock_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling DefaultApi->create_cosm_designer_submit_for_review: %s\n" % e)
@@ -510,7 +525,7 @@ with crossly.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **request_body** | **{str: (bool, date, datetime, dict, float, int, list, str, none_type)}**|  |
+ **create_cosm_designer_chain_unlock_request** | **CreateCosmDesignerChainUnlockRequest**|  |
 
 ### Return type
 
@@ -541,7 +556,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_cosm_designer_term**
-> CreateCosmDesignerTermResponse create_cosm_designer_term(request_body)
+> CreateCosmDesignerTermResponse create_cosm_designer_term(create_cosm_designer_term_request)
 
 
 
@@ -556,6 +571,7 @@ import time
 import crossly
 from crossly.api import default_api
 from crossly.model.cosm.create_cosm_designer_term_response import CreateCosmDesignerTermResponse
+from crossly.model.cosm.create_cosm_designer_term_request import CreateCosmDesignerTermRequest
 from crossly.model.common.error import Error
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -578,13 +594,25 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = default_api.DefaultApi(api_client)
-    request_body = {
-        "key": None,
-    } # {str: (bool, date, datetime, dict, float, int, list, str, none_type)} | 
+    create_cosm_designer_term_request = CreateCosmDesignerTermRequest(
+        subject_id="subject_id_example",
+        cosmetic_id="cosmetic_id_example",
+        resale_allowed=True,
+        max_resale_base_units="max_resale_base_units_example",
+        min_resale_base_units="min_resale_base_units_example",
+        secondary_royalty_bps=3.14,
+        splits=[
+            CreateCosmDesignerTermRequestSplits(
+                recipient_subject_id="recipient_subject_id_example",
+                share_bps=3.14,
+                memo="memo_example",
+            ),
+        ],
+    ) # CreateCosmDesignerTermRequest | 
 
     # example passing only required values which don't have defaults set
     try:
-        api_response = api_instance.create_cosm_designer_term(request_body)
+        api_response = api_instance.create_cosm_designer_term(create_cosm_designer_term_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling DefaultApi->create_cosm_designer_term: %s\n" % e)
@@ -595,7 +623,7 @@ with crossly.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **request_body** | **{str: (bool, date, datetime, dict, float, int, list, str, none_type)}**|  |
+ **create_cosm_designer_term_request** | **CreateCosmDesignerTermRequest**|  |
 
 ### Return type
 

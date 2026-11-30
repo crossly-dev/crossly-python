@@ -396,11 +396,22 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = stalls_api.StallsApi(api_client)
     slug = "slug_example" # str | 
+    _from = "from_example" # str |  (optional)
+    days = 3.14 # float |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # A street from above for booking: every spot with its owner, booth size, counter capacity and price, the street events, and who is booked on each date.
         api_response = api_instance.get_stall_street_aerial(slug)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling StallsApi->get_stall_street_aerial: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # A street from above for booking: every spot with its owner, booth size, counter capacity and price, the street events, and who is booked on each date.
+        api_response = api_instance.get_stall_street_aerial(slug, _from=_from, days=days)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling StallsApi->get_stall_street_aerial: %s\n" % e)
@@ -412,6 +423,8 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **slug** | **str**|  |
+ **_from** | **str**|  | [optional]
+ **days** | **float**|  | [optional]
 
 ### Return type
 
@@ -775,6 +788,7 @@ import time
 import crossly
 from crossly.api import stalls_api
 from crossly.model.common.error import Error
+from crossly.model.stall.update_stall_booking_request import UpdateStallBookingRequest
 from crossly.model.stall.create_stall_book_response import CreateStallBookResponse
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -798,11 +812,38 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = stalls_api.StallsApi(api_client)
     id = "id_example" # str | 
+    update_stall_booking_request = UpdateStallBookingRequest(
+        listing_ids=[
+            "listing_ids_example",
+        ],
+        awning=UpdateStallBookingRequestAwning(
+            colour="yellow",
+            pattern="check",
+        ),
+        booth=UpdateStallBookingRequestBooth(
+            canopy="canopy_example",
+            pattern="pattern_example",
+            lights="lights_example",
+            counter="counter_example",
+            piece="piece_example",
+        ),
+        sign="sign_example",
+        attendant=True,
+    ) # UpdateStallBookingRequest |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # Change a booked stall before or while it is up: listingIds (up to 6 of your live listings), awning { colour, pattern }, booth { canopy, pattern, lights, counter, piece } (premium values need holding), sign, attendant.
         api_response = api_instance.update_stall_booking(id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling StallsApi->update_stall_booking: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Change a booked stall before or while it is up: listingIds (up to 6 of your live listings), awning { colour, pattern }, booth { canopy, pattern, lights, counter, piece } (premium values need holding), sign, attendant.
+        api_response = api_instance.update_stall_booking(id, update_stall_booking_request=update_stall_booking_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling StallsApi->update_stall_booking: %s\n" % e)
@@ -814,6 +855,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **update_stall_booking_request** | **UpdateStallBookingRequest**|  | [optional]
 
 ### Return type
 
@@ -825,7 +867,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 

@@ -21,14 +21,23 @@ from crossly.model_utils import (  # noqa: F401
     none_type,
     validate_and_convert_types
 )
+from crossly.model.listing.create_listing_command_complete_request import CreateListingCommandCompleteRequest
+from crossly.model.listing.create_listing_command_fail_request import CreateListingCommandFailRequest
+from crossly.model.listing.create_listing_event2_request import CreateListingEvent2Request
 from crossly.model.listing.create_listing_event2_response import CreateListingEvent2Response
+from crossly.model.listing.create_listing_event_request import CreateListingEventRequest
 from crossly.model.listing.create_listing_event_response import CreateListingEventResponse
+from crossly.model.listing.create_listing_link_bulk_request import CreateListingLinkBulkRequest
 from crossly.model.listing.create_listing_link_bulk_response import CreateListingLinkBulkResponse
+from crossly.model.listing.create_listing_link_request import CreateListingLinkRequest
 from crossly.model.listing.create_listing_link_response import CreateListingLinkResponse
+from crossly.model.listing.create_listing_platform_reclone_request import CreateListingPlatformRecloneRequest
 from crossly.model.listing.create_listing_platform_reclone_response import CreateListingPlatformRecloneResponse
 from crossly.model.listing.create_listing_platform_take_over_response import CreateListingPlatformTakeOverResponse
 from crossly.model.listing.create_listing_unlink_response import CreateListingUnlinkResponse
+from crossly.model.order.create_order_event_request import CreateOrderEventRequest
 from crossly.model.order.create_order_event_response import CreateOrderEventResponse
+from crossly.model.order.create_order_take_over_request import CreateOrderTakeOverRequest
 from crossly.model.order.create_order_take_over_response import CreateOrderTakeOverResponse
 from crossly.model.common.error import Error
 from crossly.model.listing.get_listing_management_response import GetListingManagementResponse
@@ -113,6 +122,7 @@ class AppManagedListingsApi(object):
             params_map={
                 'all': [
                     'id',
+                    'create_listing_command_complete_request',
                 ],
                 'required': [
                     'id',
@@ -132,12 +142,15 @@ class AppManagedListingsApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'create_listing_command_complete_request':
+                        (CreateListingCommandCompleteRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'create_listing_command_complete_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -146,7 +159,9 @@ class AppManagedListingsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -164,9 +179,11 @@ class AppManagedListingsApi(object):
             params_map={
                 'all': [
                     'id',
+                    'create_listing_command_fail_request',
                 ],
                 'required': [
                     'id',
+                    'create_listing_command_fail_request',
                 ],
                 'nullable': [
                 ],
@@ -183,12 +200,15 @@ class AppManagedListingsApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'create_listing_command_fail_request':
+                        (CreateListingCommandFailRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'create_listing_command_fail_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -197,7 +217,9 @@ class AppManagedListingsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -215,9 +237,11 @@ class AppManagedListingsApi(object):
             params_map={
                 'all': [
                     'id',
+                    'create_listing_event_request',
                 ],
                 'required': [
                     'id',
+                    'create_listing_event_request',
                 ],
                 'nullable': [
                 ],
@@ -234,12 +258,15 @@ class AppManagedListingsApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'create_listing_event_request':
+                        (CreateListingEventRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'create_listing_event_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -248,7 +275,9 @@ class AppManagedListingsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -265,8 +294,11 @@ class AppManagedListingsApi(object):
             },
             params_map={
                 'all': [
+                    'create_listing_event2_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_listing_event2_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -280,10 +312,13 @@ class AppManagedListingsApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_listing_event2_request':
+                        (CreateListingEvent2Request,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_listing_event2_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -292,7 +327,9 @@ class AppManagedListingsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -309,8 +346,11 @@ class AppManagedListingsApi(object):
             },
             params_map={
                 'all': [
+                    'create_listing_link_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_listing_link_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -324,10 +364,13 @@ class AppManagedListingsApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_listing_link_request':
+                        (CreateListingLinkRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_listing_link_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -336,7 +379,9 @@ class AppManagedListingsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -353,8 +398,11 @@ class AppManagedListingsApi(object):
             },
             params_map={
                 'all': [
+                    'create_listing_link_bulk_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_listing_link_bulk_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -368,10 +416,13 @@ class AppManagedListingsApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_listing_link_bulk_request':
+                        (CreateListingLinkBulkRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_listing_link_bulk_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -380,7 +431,9 @@ class AppManagedListingsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -399,6 +452,7 @@ class AppManagedListingsApi(object):
                 'all': [
                     'id',
                     'platform',
+                    'create_listing_platform_reclone_request',
                 ],
                 'required': [
                     'id',
@@ -421,6 +475,8 @@ class AppManagedListingsApi(object):
                         (str,),
                     'platform':
                         (str,),
+                    'create_listing_platform_reclone_request':
+                        (CreateListingPlatformRecloneRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
@@ -429,6 +485,7 @@ class AppManagedListingsApi(object):
                 'location_map': {
                     'id': 'path',
                     'platform': 'path',
+                    'create_listing_platform_reclone_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -437,7 +494,9 @@ class AppManagedListingsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -570,6 +629,7 @@ class AppManagedListingsApi(object):
                 'all': [
                     'id',
                     'platform',
+                    'create_order_take_over_request',
                 ],
                 'required': [
                     'id',
@@ -592,6 +652,8 @@ class AppManagedListingsApi(object):
                         (str,),
                     'platform':
                         (str,),
+                    'create_order_take_over_request':
+                        (CreateOrderTakeOverRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
@@ -600,6 +662,7 @@ class AppManagedListingsApi(object):
                 'location_map': {
                     'id': 'path',
                     'platform': 'path',
+                    'create_order_take_over_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -608,7 +671,9 @@ class AppManagedListingsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -676,8 +741,11 @@ class AppManagedListingsApi(object):
             },
             params_map={
                 'all': [
+                    'create_order_event_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_order_event_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -691,10 +759,13 @@ class AppManagedListingsApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_order_event_request':
+                        (CreateOrderEventRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_order_event_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -703,7 +774,9 @@ class AppManagedListingsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -721,6 +794,7 @@ class AppManagedListingsApi(object):
             params_map={
                 'all': [
                     'id',
+                    'create_order_take_over_request',
                 ],
                 'required': [
                     'id',
@@ -740,12 +814,15 @@ class AppManagedListingsApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'create_order_take_over_request':
+                        (CreateOrderTakeOverRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'create_order_take_over_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -754,7 +831,9 @@ class AppManagedListingsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -1036,6 +1115,7 @@ class AppManagedListingsApi(object):
             id (str):
 
         Keyword Args:
+            create_listing_command_complete_request (CreateListingCommandCompleteRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -1099,6 +1179,7 @@ class AppManagedListingsApi(object):
     def create_listing_command_fail(
         self,
         id,
+        create_listing_command_fail_request,
         **kwargs
     ):
         """Report a command failed, with a reason the seller will see.  # noqa: E501
@@ -1106,11 +1187,12 @@ class AppManagedListingsApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_listing_command_fail(id, async_req=True)
+        >>> thread = api.create_listing_command_fail(id, create_listing_command_fail_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             id (str):
+            create_listing_command_fail_request (CreateListingCommandFailRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -1171,11 +1253,14 @@ class AppManagedListingsApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['id'] = \
             id
+        kwargs['create_listing_command_fail_request'] = \
+            create_listing_command_fail_request
         return self.create_listing_command_fail_endpoint.call_with_http_info(**kwargs)
 
     def create_listing_event(
         self,
         id,
+        create_listing_event_request,
         **kwargs
     ):
         """Report a marketplace event (item.updated / ended / sold / relisted) for a listing your app manages.  # noqa: E501
@@ -1184,11 +1269,12 @@ class AppManagedListingsApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_listing_event(id, async_req=True)
+        >>> thread = api.create_listing_event(id, create_listing_event_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             id (str):
+            create_listing_event_request (CreateListingEventRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -1249,10 +1335,13 @@ class AppManagedListingsApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['id'] = \
             id
+        kwargs['create_listing_event_request'] = \
+            create_listing_event_request
         return self.create_listing_event_endpoint.call_with_http_info(**kwargs)
 
     def create_listing_event2(
         self,
+        create_listing_event2_request,
         **kwargs
     ):
         """Report up to 100 marketplace events keyed by platform + externalId. One bad event never fails the rest.  # noqa: E501
@@ -1260,9 +1349,11 @@ class AppManagedListingsApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_listing_event2(async_req=True)
+        >>> thread = api.create_listing_event2(create_listing_event2_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_listing_event2_request (CreateListingEvent2Request):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -1321,10 +1412,13 @@ class AppManagedListingsApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_listing_event2_request'] = \
+            create_listing_event2_request
         return self.create_listing_event2_endpoint.call_with_http_info(**kwargs)
 
     def create_listing_link(
         self,
+        create_listing_link_request,
         **kwargs
     ):
         """Link a live marketplace listing your app already manages into Crossly (no re-listing). Idempotent.  # noqa: E501
@@ -1333,9 +1427,11 @@ class AppManagedListingsApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_listing_link(async_req=True)
+        >>> thread = api.create_listing_link(create_listing_link_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_listing_link_request (CreateListingLinkRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -1394,10 +1490,13 @@ class AppManagedListingsApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_listing_link_request'] = \
+            create_listing_link_request
         return self.create_listing_link_endpoint.call_with_http_info(**kwargs)
 
     def create_listing_link_bulk(
         self,
+        create_listing_link_bulk_request,
         **kwargs
     ):
         """Link up to 100 live marketplace listings. Each item succeeds or fails on its own; re-sending is safe.  # noqa: E501
@@ -1405,9 +1504,11 @@ class AppManagedListingsApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_listing_link_bulk(async_req=True)
+        >>> thread = api.create_listing_link_bulk(create_listing_link_bulk_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_listing_link_bulk_request (CreateListingLinkBulkRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -1466,6 +1567,8 @@ class AppManagedListingsApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_listing_link_bulk_request'] = \
+            create_listing_link_bulk_request
         return self.create_listing_link_bulk_endpoint.call_with_http_info(**kwargs)
 
     def create_listing_platform_reclone(
@@ -1488,6 +1591,7 @@ class AppManagedListingsApi(object):
             platform (str):
 
         Keyword Args:
+            create_listing_platform_reclone_request (CreateListingPlatformRecloneRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -1732,6 +1836,7 @@ class AppManagedListingsApi(object):
             platform (str):
 
         Keyword Args:
+            create_order_take_over_request (CreateOrderTakeOverRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -1873,6 +1978,7 @@ class AppManagedListingsApi(object):
 
     def create_order_event(
         self,
+        create_order_event_request,
         **kwargs
     ):
         """Report up to 100 order events (shipped, cancelled, refunded, delivered) keyed by platform + platformOrderId. Each completes the matching open order command. One bad event never fails the rest.  # noqa: E501
@@ -1880,9 +1986,11 @@ class AppManagedListingsApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_order_event(async_req=True)
+        >>> thread = api.create_order_event(create_order_event_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_order_event_request (CreateOrderEventRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -1941,6 +2049,8 @@ class AppManagedListingsApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_order_event_request'] = \
+            create_order_event_request
         return self.create_order_event_endpoint.call_with_http_info(**kwargs)
 
     def create_order_take_over(
@@ -1960,6 +2070,7 @@ class AppManagedListingsApi(object):
             id (str):
 
         Keyword Args:
+            create_order_take_over_request (CreateOrderTakeOverRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object

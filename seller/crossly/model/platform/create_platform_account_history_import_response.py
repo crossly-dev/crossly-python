@@ -79,6 +79,8 @@ class CreatePlatformAccountHistoryImportResponse(ModelNormal):
             'ledger_fired': (bool,),  # noqa: E501
             'listings_fired': (bool,),  # noqa: E501
             'ok': (bool,),  # noqa: E501
+            'account_ids': ([str], none_type,),  # noqa: E501
+            'messages_fired': (bool, none_type,),  # noqa: E501
         }
 
     @cached_property
@@ -91,6 +93,8 @@ class CreatePlatformAccountHistoryImportResponse(ModelNormal):
         'ledger_fired': 'ledgerFired',  # noqa: E501
         'listings_fired': 'listingsFired',  # noqa: E501
         'ok': 'ok',  # noqa: E501
+        'account_ids': 'accountIds',  # noqa: E501
+        'messages_fired': 'messagesFired',  # noqa: E501
     }
 
     read_only_vars = {
@@ -140,6 +144,8 @@ class CreatePlatformAccountHistoryImportResponse(ModelNormal):
                                 Animal class but this time we won't travel
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
+            account_ids ([str], none_type): The account rows the window was saved on (user_platform_accounts / platform_connections ids).. [optional]  # noqa: E501
+            messages_fired (bool, none_type): [optional]  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)
@@ -231,6 +237,8 @@ class CreatePlatformAccountHistoryImportResponse(ModelNormal):
                                 Animal class but this time we won't travel
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
+            account_ids ([str], none_type): The account rows the window was saved on (user_platform_accounts / platform_connections ids).. [optional]  # noqa: E501
+            messages_fired (bool, none_type): [optional]  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)

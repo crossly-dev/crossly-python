@@ -22,8 +22,9 @@ from crossly.model_utils import (  # noqa: F401
     validate_and_convert_types
 )
 from crossly.model.me.create_me_template_import_response import CreateMeTemplateImportResponse
+from crossly.model.me.create_me_template_render_request import CreateMeTemplateRenderRequest
 from crossly.model.me.create_me_template_render_response import CreateMeTemplateRenderResponse
-from crossly.model.me.create_me_template_share_response import CreateMeTemplateShareResponse
+from crossly.model.me.create_me_template_request import CreateMeTemplateRequest
 from crossly.model.common.error import Error
 from crossly.model.me.get_me_template_suggest_response import GetMeTemplateSuggestResponse
 from crossly.model.publics.get_public_template_response import GetPublicTemplateResponse
@@ -31,6 +32,7 @@ from crossly.model.me.list_me_templates_item import ListMeTemplatesItem
 from crossly.model.me.list_me_templates_response import ListMeTemplatesResponse
 from crossly.model.common.ok_response import OkResponse
 from crossly.model.common.success_response import SuccessResponse
+from crossly.model.common.token_object import TokenObject
 
 
 class TemplatesApi(object):
@@ -57,8 +59,11 @@ class TemplatesApi(object):
             },
             params_map={
                 'all': [
+                    'create_me_template_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_me_template_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -72,10 +77,13 @@ class TemplatesApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_me_template_request':
+                        (CreateMeTemplateRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_me_template_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -84,7 +92,9 @@ class TemplatesApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -146,6 +156,7 @@ class TemplatesApi(object):
             params_map={
                 'all': [
                     'id',
+                    'create_me_template_render_request',
                 ],
                 'required': [
                     'id',
@@ -165,12 +176,15 @@ class TemplatesApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'create_me_template_render_request':
+                        (CreateMeTemplateRenderRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'create_me_template_render_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -179,13 +193,15 @@ class TemplatesApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
         self.create_me_template_share_endpoint = _Endpoint(
             settings={
-                'response_type': (CreateMeTemplateShareResponse,),
+                'response_type': (TokenObject,),
                 'auth': [
                     'PersonalAccessToken'
                 ],
@@ -493,11 +509,14 @@ class TemplatesApi(object):
             },
             params_map={
                 'all': [
+                    'scope',
+                    'category',
                 ],
                 'required': [],
                 'nullable': [
                 ],
                 'enum': [
+                    'scope',
                 ],
                 'validation': [
                 ]
@@ -506,12 +525,25 @@ class TemplatesApi(object):
                 'validations': {
                 },
                 'allowed_values': {
+                    ('scope',): {
+
+                        "DESCRIPTION": "description",
+                        "LISTING": "listing"
+                    },
                 },
                 'openapi_types': {
+                    'scope':
+                        (str,),
+                    'category':
+                        (str,),
                 },
                 'attribute_map': {
+                    'scope': 'scope',
+                    'category': 'category',
                 },
                 'location_map': {
+                    'scope': 'query',
+                    'category': 'query',
                 },
                 'collection_format_map': {
                 }
@@ -538,9 +570,11 @@ class TemplatesApi(object):
             params_map={
                 'all': [
                     'id',
+                    'create_me_template_request',
                 ],
                 'required': [
                     'id',
+                    'create_me_template_request',
                 ],
                 'nullable': [
                 ],
@@ -557,12 +591,15 @@ class TemplatesApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'create_me_template_request':
+                        (CreateMeTemplateRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'create_me_template_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -571,13 +608,16 @@ class TemplatesApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
 
     def create_me_template(
         self,
+        create_me_template_request,
         **kwargs
     ):
         """Create a template.  # noqa: E501
@@ -585,9 +625,11 @@ class TemplatesApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_me_template(async_req=True)
+        >>> thread = api.create_me_template(create_me_template_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_me_template_request (CreateMeTemplateRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -646,6 +688,8 @@ class TemplatesApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_me_template_request'] = \
+            create_me_template_request
         return self.create_me_template_endpoint.call_with_http_info(**kwargs)
 
     def create_me_template_import(
@@ -738,6 +782,7 @@ class TemplatesApi(object):
             id (str):
 
         Keyword Args:
+            create_me_template_render_request (CreateMeTemplateRenderRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -843,7 +888,7 @@ class TemplatesApi(object):
             async_req (bool): execute request asynchronously
 
         Returns:
-            CreateMeTemplateShareResponse
+            TokenObject
                 If the method is called asynchronously, returns the request
                 thread.
         """
@@ -1271,6 +1316,8 @@ class TemplatesApi(object):
 
 
         Keyword Args:
+            scope (str): [optional]
+            category (str): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -1332,6 +1379,7 @@ class TemplatesApi(object):
     def update_me_template(
         self,
         id,
+        create_me_template_request,
         **kwargs
     ):
         """Patch a template.  # noqa: E501
@@ -1339,11 +1387,12 @@ class TemplatesApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.update_me_template(id, async_req=True)
+        >>> thread = api.update_me_template(id, create_me_template_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             id (str):
+            create_me_template_request (CreateMeTemplateRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -1404,5 +1453,7 @@ class TemplatesApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['id'] = \
             id
+        kwargs['create_me_template_request'] = \
+            create_me_template_request
         return self.update_me_template_endpoint.call_with_http_info(**kwargs)
 

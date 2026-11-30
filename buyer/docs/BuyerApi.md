@@ -47,6 +47,7 @@ Method | HTTP request | Description
 [**create_buyer_listing_split**](BuyerApi.md#create_buyer_listing_split) | **POST** /v1/buyer/listings/{slug}/split | Split a purchase: one pay link per person; nobody is charged until all have paid.
 [**create_buyer_listing_subscribe**](BuyerApi.md#create_buyer_listing_subscribe) | **POST** /v1/buyer/listings/{slug}/subscribe | Subscribe &amp; save: a standing order charged to your saved card every interval. Checked against this key’s spending controls; send an Idempotency-Key.
 [**create_buyer_listing_try_on**](BuyerApi.md#create_buyer_listing_try_on) | **POST** /v1/buyer/listings/{slug}/try-on | Render an AI try-on of this listing on the buyer’s own photo (base64 &#x60;photo&#x60;, or &#x60;reuseLastPhoto&#x60;). &#x60;confirmSelfAdult&#x60; must be true: the photo is of the buyer and they are 18+. Wearables only; capped per day; 503 naming TRYON_API_KEY when no image model is configured.
+[**create_buyer_loyalty_reward_redeem**](BuyerApi.md#create_buyer_loyalty_reward_redeem) | **POST** /v1/buyer/loyalty/{clubId}/rewards/{rewardId}/redeem | Spend points on a reward (Idempotency-Key required: a retry answers the same redemption). A price reward answers a single-use code.
 [**create_buyer_market_bid**](BuyerApi.md#create_buyer_market_bid) | **POST** /v1/buyer/market/bids | Place a fixed-price market bid. SPENDS MONEY: it fills against the lowest ask at or under your price and charges your saved card (plus the fast-ship premium when fastShip is set and it fills from vault stock). deliverTo vault keeps it in your Crossly vault; gradeWith sends a raw card to a Grading run first. Checked against this key’s spending controls; send an Idempotency-Key.
 [**create_buyer_market_watch**](BuyerApi.md#create_buyer_market_watch) | **POST** /v1/buyer/market/watches | Watch a market variant: alert at or below a price, or on any drop.
 [**create_buyer_offer**](BuyerApi.md#create_buyer_offer) | **POST** /v1/buyer/offers | Offer a price on a listing.
@@ -137,7 +138,7 @@ Method | HTTP request | Description
 [**get_buyer_case**](BuyerApi.md#get_buyer_case) | **GET** /v1/buyer/cases/{id} | One case — its state, the message thread, and the return parcel if there is one.
 [**get_buyer_catalog_listing_my_size**](BuyerApi.md#get_buyer_catalog_listing_my_size) | **GET** /v1/buyer/catalog/listings/{slug}/my-size | This item against your size: the size you keep in this kind of item (and in this brand), whether this one is your size, smaller or larger, a warning if this brand and size ran small or large on you before, and how other buyers say the brand runs. null for an unsized item.
 [**get_buyer_catalog_listing_price**](BuyerApi.md#get_buyer_catalog_listing_price) | **GET** /v1/buyer/catalog/listings/{slug}/price | The price today. When the seller has the same item live on another marketplace for less, this IS that price (&#x60;priceMatch&#x60; says where from), and &#x60;lowestAnywhere&#x60; lists the marketplaces it is guaranteed not to be cheaper on. &#x60;priceCheck&#x60; rates it against real sales of the same catalog item in the same condition over the last 180 days (great / good / fair / high, with the median and middle-half range in cents); null until there are 3+ sales from 2+ sellers.
-[**get_buyer_catalog_listing_rental**](BuyerApi.md#get_buyer_catalog_listing_rental) | **GET** /v1/buyer/catalog/listings/{slug}/rental | Whether a listing is for rent: day and week rates, the refundable deposit, length limits, the turnaround buffer, and the dates already booked. null when it is not for rent.
+[**get_buyer_catalog_listing_rental**](BuyerApi.md#get_buyer_catalog_listing_rental) | **GET** /v1/buyer/catalog/listings/{slug}/rental | Whether a listing is for rent: day and week rates, the refundable deposit, length limits, the turnaround buffer, the dates already booked, and &#x60;policy&#x60;: the store return and payment policies the rental inherits (return line, protections, arrival photos, claim window, accepted methods). null when it is not for rent.
 [**get_buyer_checkout_usdc**](BuyerApi.md#get_buyer_checkout_usdc) | **GET** /v1/buyer/checkout/usdc | Whether Crossly takes USDC (Stripe stablecoin payments: Solana, Ethereum, Base, Polygon), and its per-order limit. Paying needs the buyer’s wallet, so it happens in the browser checkout, never unattended.
 [**get_buyer_collection_offer**](BuyerApi.md#get_buyer_collection_offer) | **GET** /v1/buyer/collection/{id}/offer | What an item in your collection would fetch now: the top open bid on the market for the same variant, condition and grade, and Crossly’s instant offer in store credit when that is switched on (a quote valid for a limited time).
 [**get_buyer_collection_set**](BuyerApi.md#get_buyer_collection_set) | **GET** /v1/buyer/collection/sets/{category}/{brand}/{model} | One set: every piece (owned or missing, with its lowest ask on the market), what completing it would cost now, and the leaderboard of collectors who opted in, with your rank.
@@ -147,7 +148,9 @@ Method | HTTP request | Description
 [**get_buyer_event**](BuyerApi.md#get_buyer_event) | **GET** /v1/buyer/events/{slug} | A seller event: schedule, location, host, linked listings, live show, promo code, RSVP counts and your own RSVP.
 [**get_buyer_fit_vocabulary**](BuyerApi.md#get_buyer_fit_vocabulary) | **GET** /v1/buyer/fit/vocabulary | Garment kinds and the measurements each takes.
 [**get_buyer_gift_finder_option**](BuyerApi.md#get_buyer_gift_finder_option) | **GET** /v1/buyer/gift-finder/options | The gift finder’s questions: recipients, interests, budgets.
+[**get_buyer_group_buy_share_link**](BuyerApi.md#get_buyer_group_buy_share_link) | **GET** /v1/buyer/group-buys/{id}/share-link | Share a group buy: { url (the pool with your refer-a-friend code), text (how many more units unlock the next price), imageUrl (its share card), refCode, next }. A friend who buys through it earns your refer-a-friend credit.
 [**get_buyer_home**](BuyerApi.md#get_buyer_home) | **GET** /v1/buyer/home | Your home in Crossly World (made on first read).
+[**get_buyer_home_pet**](BuyerApi.md#get_buyer_home_pet) | **GET** /v1/buyer/home/pets | Your companion pets in Crossly World: every pet, whether it is yours, how to earn it, and the one walking with you. Earned through quests and reputation, never sold.
 [**get_buyer_home_placeable**](BuyerApi.md#get_buyer_home_placeable) | **GET** /v1/buyer/home/placeable | What you could place in your home: your items and delivered furniture.
 [**get_buyer_impact**](BuyerApi.md#get_buyer_impact) | **GET** /v1/buyer/impact | The sourced footprint your secondhand purchases avoided.
 [**get_buyer_layaway**](BuyerApi.md#get_buyer_layaway) | **GET** /v1/buyer/layaways/{id} | One layaway and its schedule.
@@ -162,6 +165,7 @@ Method | HTTP request | Description
 [**get_buyer_listing_subscribe_offer**](BuyerApi.md#get_buyer_listing_subscribe_offer) | **GET** /v1/buyer/listings/{slug}/subscribe-offer | The subscribe &amp; save discount and intervals on a listing; null when the seller has none.
 [**get_buyer_listing_try_on**](BuyerApi.md#get_buyer_listing_try_on) | **GET** /v1/buyer/listings/{slug}/try-on | Whether an AI try-on is offered for this listing (a wearable with a photo) and whether the image model is configured.
 [**get_buyer_live_stream_auction**](BuyerApi.md#get_buyer_live_stream_auction) | **GET** /v1/buyer/live-streams/{id}/auction | The auction running on a live stream right now, if any. Bid on it by its &#x60;slug&#x60; at POST /v1/buyer/auctions/:slug/bids.
+[**get_buyer_loyalty_reward**](BuyerApi.md#get_buyer_loyalty_reward) | **GET** /v1/buyer/loyalty/{clubId}/rewards | A club’s rewards shelf: what each reward costs in points, whether you can redeem it (and why not), stock left, and what you already redeemed.
 [**get_buyer_market_purchase_option**](BuyerApi.md#get_buyer_market_purchase_option) | **GET** /v1/buyer/market/purchase-options | Before you bid or buy: whether the lowest ask is vault stock (keep it vaulted, or pay fastShipCents to rush it), and the grading runs a raw card can go straight to (pass gradeWith on the bid).
 [**get_buyer_order_eligibility**](BuyerApi.md#get_buyer_order_eligibility) | **GET** /v1/buyer/orders/{id}/eligibility | What you can do with one order right now — cancel, confirm receipt, report not received, leave feedback.
 [**get_buyer_order_export**](BuyerApi.md#get_buyer_order_export) | **GET** /v1/buyer/orders/export | Your order history as CSV text (up to 5,000 orders).
@@ -248,6 +252,7 @@ Method | HTTP request | Description
 [**list_buyer_live_shipments**](BuyerApi.md#list_buyer_live_shipments) | **GET** /v1/buyer/live-shipments | Your one-box-per-show shipments: every order won in a show ships together, and postage is charged once (the rest refunded when it ships).
 [**list_buyer_live_stream_lineup**](BuyerApi.md#list_buyer_live_stream_lineup) | **GET** /v1/buyer/live-streams/{id}/lineup | What a live show will sell, in order: each item, its price, and whether it is still available.
 [**list_buyer_loyalty**](BuyerApi.md#list_buyer_loyalty) | **GET** /v1/buyer/loyalty | Your loyalty clubs: the tier you hold, progress and how to reach the next tier, the typed perks you hold now, and your history.
+[**list_buyer_loyalty_points**](BuyerApi.md#list_buyer_loyalty_points) | **GET** /v1/buyer/loyalty/{clubId}/points | Your points history at a club: purchases, hunts, event check-ins, photo reviews, group buys and rewards you redeemed.
 [**list_buyer_market_bids**](BuyerApi.md#list_buyer_market_bids) | **GET** /v1/buyer/market/bids | Your resting market bids.
 [**list_buyer_market_watches**](BuyerApi.md#list_buyer_market_watches) | **GET** /v1/buyer/market/watches | Market variants you watch, with the price you are waiting for.
 [**list_buyer_offers**](BuyerApi.md#list_buyer_offers) | **GET** /v1/buyer/offers | Offers you have made, newest first (last 100).
@@ -312,6 +317,7 @@ Method | HTTP request | Description
 [**update_buyer_home**](BuyerApi.md#update_buyer_home) | **PATCH** /v1/buyer/home | Who may walk in (privacy), the lighting (theme), wallpaper/floor/mood decor and whether visitors see your vault wall values.
 [**update_buyer_home_builder**](BuyerApi.md#update_buyer_home_builder) | **PUT** /v1/buyer/home/builders | Set your co-builders (friends only, at most 4).
 [**update_buyer_home_layout**](BuyerApi.md#update_buyer_home_layout) | **PUT** /v1/buyer/home/layout | Arrange your home: the whole layout, checked against what you own.
+[**update_buyer_home_pet_active**](BuyerApi.md#update_buyer_home_pet_active) | **PUT** /v1/buyer/home/pets/active | Walk one of your pets with you in the world, or none (kind: null). Only a pet you have earned.
 [**update_buyer_hunt**](BuyerApi.md#update_buyer_hunt) | **PATCH** /v1/buyer/hunts/{id} | Pause, resume or stop a hunt.
 [**update_buyer_payment_method_default**](BuyerApi.md#update_buyer_payment_method_default) | **PUT** /v1/buyer/payment-methods/{id}/default | Make one of your saved cards the default.
 [**update_buyer_purchase_story**](BuyerApi.md#update_buyer_purchase_story) | **PUT** /v1/buyer/purchases/{id}/story | Write your owner story (280 characters); it travels with the item if you resell it.
@@ -679,7 +685,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_buyer_board**
-> CreateBuyerBoardResponse create_buyer_board()
+> CreateBuyerBoardResponse create_buyer_board(create_buyer_board_request)
 
 Create an outfit board.
 
@@ -691,7 +697,8 @@ Create an outfit board.
 import time
 import crossly_buyer
 from crossly_buyer.api import buyer_api
-from crossly_buyer.model.common.create_buyer_board_response import CreateBuyerBoardResponse
+from crossly_buyer.model.board.create_buyer_board_request import CreateBuyerBoardRequest
+from crossly_buyer.model.board.create_buyer_board_response import CreateBuyerBoardResponse
 from crossly_buyer.model.common.error import Error
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -714,11 +721,16 @@ configuration = crossly_buyer.Configuration(
 with crossly_buyer.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = buyer_api.BuyerApi(api_client)
+    create_buyer_board_request = CreateBuyerBoardRequest(
+        title="title_example",
+        description="description_example",
+        is_public=True,
+    ) # CreateBuyerBoardRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Create an outfit board.
-        api_response = api_instance.create_buyer_board()
+        api_response = api_instance.create_buyer_board(create_buyer_board_request)
         pprint(api_response)
     except crossly_buyer.ApiException as e:
         print("Exception when calling BuyerApi->create_buyer_board: %s\n" % e)
@@ -726,7 +738,10 @@ with crossly_buyer.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_buyer_board_request** | **CreateBuyerBoardRequest**|  |
 
 ### Return type
 
@@ -738,7 +753,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -757,7 +772,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_buyer_board_item**
-> BuyerResponse create_buyer_board_item(id)
+> BuyerResponse create_buyer_board_item(id, create_buyer_board_item_request)
 
 Add a listing (by slug) to a board, at the next free spot.
 
@@ -769,6 +784,7 @@ Add a listing (by slug) to a board, at the next free spot.
 import time
 import crossly_buyer
 from crossly_buyer.api import buyer_api
+from crossly_buyer.model.board.create_buyer_board_item_request import CreateBuyerBoardItemRequest
 from crossly_buyer.model.common.buyer_response import BuyerResponse
 from crossly_buyer.model.common.error import Error
 from pprint import pprint
@@ -793,11 +809,14 @@ with crossly_buyer.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = buyer_api.BuyerApi(api_client)
     id = "id_example" # str | 
+    create_buyer_board_item_request = CreateBuyerBoardItemRequest(
+        slug="slug_example",
+    ) # CreateBuyerBoardItemRequest | 
 
     # example passing only required values which don't have defaults set
     try:
         # Add a listing (by slug) to a board, at the next free spot.
-        api_response = api_instance.create_buyer_board_item(id)
+        api_response = api_instance.create_buyer_board_item(id, create_buyer_board_item_request)
         pprint(api_response)
     except crossly_buyer.ApiException as e:
         print("Exception when calling BuyerApi->create_buyer_board_item: %s\n" % e)
@@ -809,6 +828,7 @@ with crossly_buyer.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **create_buyer_board_item_request** | **CreateBuyerBoardItemRequest**|  |
 
 ### Return type
 
@@ -820,7 +840,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -1177,7 +1197,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_buyer_cart_optimizer**
-> CreateBuyerCartOptimizerResponse create_buyer_cart_optimizer()
+> CreateBuyerCartOptimizerResponse create_buyer_cart_optimizer(create_buyer_cart_optimizer_request)
 
 Cart optimizer: send a shopping list (one item per line, \"2 Charizard Base Set\") and get the cheapest delivered basket across sellers — one pick per line, items + each seller’s shipping with free-shipping thresholds applied. fewestPackages prefers fewer sellers. Nothing is added to the cart.
 
@@ -1190,6 +1210,7 @@ import time
 import crossly_buyer
 from crossly_buyer.api import buyer_api
 from crossly_buyer.model.cart.create_buyer_cart_optimizer_response import CreateBuyerCartOptimizerResponse
+from crossly_buyer.model.cart.create_buyer_cart_optimizer_request import CreateBuyerCartOptimizerRequest
 from crossly_buyer.model.common.error import Error
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -1212,11 +1233,15 @@ configuration = crossly_buyer.Configuration(
 with crossly_buyer.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = buyer_api.BuyerApi(api_client)
+    create_buyer_cart_optimizer_request = CreateBuyerCartOptimizerRequest(
+        text="text_example",
+        fewest_packages=True,
+    ) # CreateBuyerCartOptimizerRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Cart optimizer: send a shopping list (one item per line, \"2 Charizard Base Set\") and get the cheapest delivered basket across sellers — one pick per line, items + each seller’s shipping with free-shipping thresholds applied. fewestPackages prefers fewer sellers. Nothing is added to the cart.
-        api_response = api_instance.create_buyer_cart_optimizer()
+        api_response = api_instance.create_buyer_cart_optimizer(create_buyer_cart_optimizer_request)
         pprint(api_response)
     except crossly_buyer.ApiException as e:
         print("Exception when calling BuyerApi->create_buyer_cart_optimizer: %s\n" % e)
@@ -1224,7 +1249,10 @@ with crossly_buyer.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_buyer_cart_optimizer_request** | **CreateBuyerCartOptimizerRequest**|  |
 
 ### Return type
 
@@ -1236,7 +1264,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -1269,6 +1297,7 @@ Runs the real checkout cascade and returns the totals instead of charging. Nothi
 import time
 import crossly_buyer
 from crossly_buyer.api import buyer_api
+from crossly_buyer.model.cart.create_buyer_cart_quote_request import CreateBuyerCartQuoteRequest
 from crossly_buyer.model.cart.create_buyer_cart_quote_response import CreateBuyerCartQuoteResponse
 from crossly_buyer.model.common.error import Error
 from pprint import pprint
@@ -1292,11 +1321,18 @@ configuration = crossly_buyer.Configuration(
 with crossly_buyer.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = buyer_api.BuyerApi(api_client)
+    create_buyer_cart_quote_request = CreateBuyerCartQuoteRequest(
+        shipping_service_by_seller={
+            "key": None,
+        },
+        registry_token="registry_token_example",
+    ) # CreateBuyerCartQuoteRequest |  (optional)
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
+    # and optional values
     try:
         # Price the cart, delivered — item, shipping, tax, total.
-        api_response = api_instance.create_buyer_cart_quote()
+        api_response = api_instance.create_buyer_cart_quote(create_buyer_cart_quote_request=create_buyer_cart_quote_request)
         pprint(api_response)
     except crossly_buyer.ApiException as e:
         print("Exception when calling BuyerApi->create_buyer_cart_quote: %s\n" % e)
@@ -1304,7 +1340,10 @@ with crossly_buyer.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_buyer_cart_quote_request** | **CreateBuyerCartQuoteRequest**|  | [optional]
 
 ### Return type
 
@@ -1316,7 +1355,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -1856,7 +1895,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_buyer_catalog_listing_rental**
-> CreateBuyerCatalogListingRentalResponse create_buyer_catalog_listing_rental(slug)
+> CreateBuyerCatalogListingRentalResponse create_buyer_catalog_listing_rental(slug, create_buyer_catalog_listing_rental_request)
 
 Book a rental. Returns a Stripe PaymentIntent client secret for rent + shipping both ways + deposit; the dates are held 30 minutes for payment. Crossly buys both labels; the deposit comes back after the item does.
 
@@ -1869,6 +1908,7 @@ import time
 import crossly_buyer
 from crossly_buyer.api import buyer_api
 from crossly_buyer.model.catalog.create_buyer_catalog_listing_rental_response import CreateBuyerCatalogListingRentalResponse
+from crossly_buyer.model.catalog.create_buyer_catalog_listing_rental_request import CreateBuyerCatalogListingRentalRequest
 from crossly_buyer.model.common.error import Error
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -1892,11 +1932,29 @@ with crossly_buyer.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = buyer_api.BuyerApi(api_client)
     slug = "slug_example" # str | 
+    create_buyer_catalog_listing_rental_request = CreateBuyerCatalogListingRentalRequest(
+        start_date="start_date_example",
+        days=3.14,
+        ship_to=CreateBuyerCatalogListingRentalRequestShipTo(
+            name="name_example",
+            street1="street1_example",
+            city="city_example",
+            state="state_example",
+            zip="zip_example",
+            street2="street2_example",
+            country="country_example",
+            phone="phone_example",
+        ),
+        address_id="address_id_example",
+        damage_waiver=True,
+        fulfilment="ship",
+        code="code_example",
+    ) # CreateBuyerCatalogListingRentalRequest | 
 
     # example passing only required values which don't have defaults set
     try:
         # Book a rental. Returns a Stripe PaymentIntent client secret for rent + shipping both ways + deposit; the dates are held 30 minutes for payment. Crossly buys both labels; the deposit comes back after the item does.
-        api_response = api_instance.create_buyer_catalog_listing_rental(slug)
+        api_response = api_instance.create_buyer_catalog_listing_rental(slug, create_buyer_catalog_listing_rental_request)
         pprint(api_response)
     except crossly_buyer.ApiException as e:
         print("Exception when calling BuyerApi->create_buyer_catalog_listing_rental: %s\n" % e)
@@ -1908,6 +1966,7 @@ with crossly_buyer.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **slug** | **str**|  |
+ **create_buyer_catalog_listing_rental_request** | **CreateBuyerCatalogListingRentalRequest**|  |
 
 ### Return type
 
@@ -1919,7 +1978,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -1938,7 +1997,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_buyer_catalog_listing_rental_quote**
-> CreateBuyerCatalogListingRentalQuoteResponse create_buyer_catalog_listing_rental_quote(slug)
+> CreateBuyerCatalogListingRentalQuoteResponse create_buyer_catalog_listing_rental_quote(slug, create_buyer_catalog_listing_rental_request)
 
 Price a rental: rent (the cheaper of by-the-day and by-the-week), both shipping legs once a ship-to is given, and the deposit. `problem` says why the dates can’t be booked.
 
@@ -1950,6 +2009,7 @@ Price a rental: rent (the cheaper of by-the-day and by-the-week), both shipping 
 import time
 import crossly_buyer
 from crossly_buyer.api import buyer_api
+from crossly_buyer.model.catalog.create_buyer_catalog_listing_rental_request import CreateBuyerCatalogListingRentalRequest
 from crossly_buyer.model.common.error import Error
 from crossly_buyer.model.catalog.create_buyer_catalog_listing_rental_quote_response import CreateBuyerCatalogListingRentalQuoteResponse
 from pprint import pprint
@@ -1974,11 +2034,29 @@ with crossly_buyer.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = buyer_api.BuyerApi(api_client)
     slug = "slug_example" # str | 
+    create_buyer_catalog_listing_rental_request = CreateBuyerCatalogListingRentalRequest(
+        start_date="start_date_example",
+        days=3.14,
+        ship_to=CreateBuyerCatalogListingRentalRequestShipTo(
+            name="name_example",
+            street1="street1_example",
+            city="city_example",
+            state="state_example",
+            zip="zip_example",
+            street2="street2_example",
+            country="country_example",
+            phone="phone_example",
+        ),
+        address_id="address_id_example",
+        damage_waiver=True,
+        fulfilment="ship",
+        code="code_example",
+    ) # CreateBuyerCatalogListingRentalRequest | 
 
     # example passing only required values which don't have defaults set
     try:
         # Price a rental: rent (the cheaper of by-the-day and by-the-week), both shipping legs once a ship-to is given, and the deposit. `problem` says why the dates can’t be booked.
-        api_response = api_instance.create_buyer_catalog_listing_rental_quote(slug)
+        api_response = api_instance.create_buyer_catalog_listing_rental_quote(slug, create_buyer_catalog_listing_rental_request)
         pprint(api_response)
     except crossly_buyer.ApiException as e:
         print("Exception when calling BuyerApi->create_buyer_catalog_listing_rental_quote: %s\n" % e)
@@ -1990,6 +2068,7 @@ with crossly_buyer.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **slug** | **str**|  |
+ **create_buyer_catalog_listing_rental_request** | **CreateBuyerCatalogListingRentalRequest**|  |
 
 ### Return type
 
@@ -2001,7 +2080,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -2033,6 +2112,7 @@ import time
 import crossly_buyer
 from crossly_buyer.api import buyer_api
 from crossly_buyer.model.catalog.create_buyer_catalog_listing_video_request_response import CreateBuyerCatalogListingVideoRequestResponse
+from crossly_buyer.model.catalog.create_buyer_catalog_listing_video_request_request import CreateBuyerCatalogListingVideoRequestRequest
 from crossly_buyer.model.common.error import Error
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -2056,11 +2136,23 @@ with crossly_buyer.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = buyer_api.BuyerApi(api_client)
     slug = "slug_example" # str | 
+    create_buyer_catalog_listing_video_request_request = CreateBuyerCatalogListingVideoRequestRequest(
+        note="note_example",
+    ) # CreateBuyerCatalogListingVideoRequestRequest |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # Ask the seller for a video of an item (one open request per item). The seller is notified; their answer appears on the listing for every buyer.
         api_response = api_instance.create_buyer_catalog_listing_video_request(slug)
+        pprint(api_response)
+    except crossly_buyer.ApiException as e:
+        print("Exception when calling BuyerApi->create_buyer_catalog_listing_video_request: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Ask the seller for a video of an item (one open request per item). The seller is notified; their answer appears on the listing for every buyer.
+        api_response = api_instance.create_buyer_catalog_listing_video_request(slug, create_buyer_catalog_listing_video_request_request=create_buyer_catalog_listing_video_request_request)
         pprint(api_response)
     except crossly_buyer.ApiException as e:
         print("Exception when calling BuyerApi->create_buyer_catalog_listing_video_request: %s\n" % e)
@@ -2072,6 +2164,7 @@ with crossly_buyer.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **slug** | **str**|  |
+ **create_buyer_catalog_listing_video_request_request** | **CreateBuyerCatalogListingVideoRequestRequest**|  | [optional]
 
 ### Return type
 
@@ -2083,7 +2176,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -2595,6 +2688,7 @@ import time
 import crossly_buyer
 from crossly_buyer.api import buyer_api
 from crossly_buyer.model.event.create_buyer_event_rsvp_response import CreateBuyerEventRsvpResponse
+from crossly_buyer.model.event.create_buyer_event_rsvp_request import CreateBuyerEventRsvpRequest
 from crossly_buyer.model.common.error import Error
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -2618,11 +2712,23 @@ with crossly_buyer.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = buyer_api.BuyerApi(api_client)
     slug = "slug_example" # str | 
+    create_buyer_event_rsvp_request = CreateBuyerEventRsvpRequest(
+        status="going",
+    ) # CreateBuyerEventRsvpRequest |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # RSVP to an event: going (counts against its capacity) or interested.
         api_response = api_instance.create_buyer_event_rsvp(slug)
+        pprint(api_response)
+    except crossly_buyer.ApiException as e:
+        print("Exception when calling BuyerApi->create_buyer_event_rsvp: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # RSVP to an event: going (counts against its capacity) or interested.
+        api_response = api_instance.create_buyer_event_rsvp(slug, create_buyer_event_rsvp_request=create_buyer_event_rsvp_request)
         pprint(api_response)
     except crossly_buyer.ApiException as e:
         print("Exception when calling BuyerApi->create_buyer_event_rsvp: %s\n" % e)
@@ -2634,6 +2740,7 @@ with crossly_buyer.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **slug** | **str**|  |
+ **create_buyer_event_rsvp_request** | **CreateBuyerEventRsvpRequest**|  | [optional]
 
 ### Return type
 
@@ -2645,7 +2752,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -3520,6 +3627,7 @@ Pay some (at least $1) or all of what is left now, on the saved card. Paid in fu
 import time
 import crossly_buyer
 from crossly_buyer.api import buyer_api
+from crossly_buyer.model.common.create_buyer_layaway_pay_request import CreateBuyerLayawayPayRequest
 from crossly_buyer.model.common.buyer_layaway_response import BuyerLayawayResponse
 from crossly_buyer.model.common.error import Error
 from pprint import pprint
@@ -3544,11 +3652,23 @@ with crossly_buyer.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = buyer_api.BuyerApi(api_client)
     id = "id_example" # str | 
+    create_buyer_layaway_pay_request = CreateBuyerLayawayPayRequest(
+        amount_cents=3.14,
+    ) # CreateBuyerLayawayPayRequest |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # Pay some (at least $1) or all of what is left now, on the saved card. Paid in full, it ships.
         api_response = api_instance.create_buyer_layaway_pay(id)
+        pprint(api_response)
+    except crossly_buyer.ApiException as e:
+        print("Exception when calling BuyerApi->create_buyer_layaway_pay: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Pay some (at least $1) or all of what is left now, on the saved card. Paid in full, it ships.
+        api_response = api_instance.create_buyer_layaway_pay(id, create_buyer_layaway_pay_request=create_buyer_layaway_pay_request)
         pprint(api_response)
     except crossly_buyer.ApiException as e:
         print("Exception when calling BuyerApi->create_buyer_layaway_pay: %s\n" % e)
@@ -3560,6 +3680,7 @@ with crossly_buyer.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **create_buyer_layaway_pay_request** | **CreateBuyerLayawayPayRequest**|  | [optional]
 
 ### Return type
 
@@ -3571,7 +3692,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -3836,7 +3957,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_buyer_listing_try_on**
-> CreateBuyerListingTryOnResponse create_buyer_listing_try_on(slug)
+> CreateBuyerListingTryOnResponse create_buyer_listing_try_on(slug, create_buyer_listing_try_on_request)
 
 Render an AI try-on of this listing on the buyer’s own photo (base64 `photo`, or `reuseLastPhoto`). `confirmSelfAdult` must be true: the photo is of the buyer and they are 18+. Wearables only; capped per day; 503 naming TRYON_API_KEY when no image model is configured.
 
@@ -3849,6 +3970,7 @@ import time
 import crossly_buyer
 from crossly_buyer.api import buyer_api
 from crossly_buyer.model.listing.create_buyer_listing_try_on_response import CreateBuyerListingTryOnResponse
+from crossly_buyer.model.listing.create_buyer_listing_try_on_request import CreateBuyerListingTryOnRequest
 from crossly_buyer.model.common.error import Error
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -3872,11 +3994,16 @@ with crossly_buyer.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = buyer_api.BuyerApi(api_client)
     slug = "slug_example" # str | 
+    create_buyer_listing_try_on_request = CreateBuyerListingTryOnRequest(
+        confirm_self_adult=True,
+        photo="photo_example",
+        reuse_last_photo=True,
+    ) # CreateBuyerListingTryOnRequest | 
 
     # example passing only required values which don't have defaults set
     try:
         # Render an AI try-on of this listing on the buyer’s own photo (base64 `photo`, or `reuseLastPhoto`). `confirmSelfAdult` must be true: the photo is of the buyer and they are 18+. Wearables only; capped per day; 503 naming TRYON_API_KEY when no image model is configured.
-        api_response = api_instance.create_buyer_listing_try_on(slug)
+        api_response = api_instance.create_buyer_listing_try_on(slug, create_buyer_listing_try_on_request)
         pprint(api_response)
     except crossly_buyer.ApiException as e:
         print("Exception when calling BuyerApi->create_buyer_listing_try_on: %s\n" % e)
@@ -3888,10 +4015,95 @@ with crossly_buyer.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **slug** | **str**|  |
+ **create_buyer_listing_try_on_request** | **CreateBuyerListingTryOnRequest**|  |
 
 ### Return type
 
 **CreateBuyerListingTryOnResponse**
+
+### Authorization
+
+[BuyerOAuth](../README.md#BuyerOAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**400** | Error |  -  |
+**401** | Error |  -  |
+**403** | Error |  -  |
+**404** | Error |  -  |
+**429** | Error |  -  |
+**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **create_buyer_loyalty_reward_redeem**
+> CreateBuyerLoyaltyRewardRedeemResponse create_buyer_loyalty_reward_redeem(club_id, reward_id)
+
+Spend points on a reward (Idempotency-Key required: a retry answers the same redemption). A price reward answers a single-use code.
+
+### Example
+
+* Bearer Authentication (BuyerOAuth):
+
+```python
+import time
+import crossly_buyer
+from crossly_buyer.api import buyer_api
+from crossly_buyer.model.loyalty.create_buyer_loyalty_reward_redeem_response import CreateBuyerLoyaltyRewardRedeemResponse
+from crossly_buyer.model.common.error import Error
+from pprint import pprint
+# Defining the host is optional and defaults to https://crossly.net/api
+# See configuration.py for a list of all supported configuration parameters.
+configuration = crossly_buyer.Configuration(
+    host = "https://crossly.net/api"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure Bearer authorization: BuyerOAuth
+configuration = crossly_buyer.Configuration(
+    access_token = 'YOUR_BEARER_TOKEN'
+)
+
+# Enter a context with an instance of the API client
+with crossly_buyer.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = buyer_api.BuyerApi(api_client)
+    club_id = "clubId_example" # str | 
+    reward_id = "rewardId_example" # str | 
+
+    # example passing only required values which don't have defaults set
+    try:
+        # Spend points on a reward (Idempotency-Key required: a retry answers the same redemption). A price reward answers a single-use code.
+        api_response = api_instance.create_buyer_loyalty_reward_redeem(club_id, reward_id)
+        pprint(api_response)
+    except crossly_buyer.ApiException as e:
+        print("Exception when calling BuyerApi->create_buyer_loyalty_reward_redeem: %s\n" % e)
+```
+
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **club_id** | **str**|  |
+ **reward_id** | **str**|  |
+
+### Return type
+
+**CreateBuyerLoyaltyRewardRedeemResponse**
 
 ### Authorization
 
@@ -4607,6 +4819,7 @@ Reveal your current server seed and start a new one (optionally with your own cl
 import time
 import crossly_buyer
 from crossly_buyer.api import buyer_api
+from crossly_buyer.model.pack.create_buyer_pack_fairness_rotate_request import CreateBuyerPackFairnessRotateRequest
 from crossly_buyer.model.pack.get_buyer_pack_fairness_response import GetBuyerPackFairnessResponse
 from crossly_buyer.model.common.error import Error
 from pprint import pprint
@@ -4630,11 +4843,15 @@ configuration = crossly_buyer.Configuration(
 with crossly_buyer.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = buyer_api.BuyerApi(api_client)
+    create_buyer_pack_fairness_rotate_request = CreateBuyerPackFairnessRotateRequest(
+        client_seed="client_seed_example",
+    ) # CreateBuyerPackFairnessRotateRequest |  (optional)
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
+    # and optional values
     try:
         # Reveal your current server seed and start a new one (optionally with your own client seed). Refused while an opening is awaiting payment.
-        api_response = api_instance.create_buyer_pack_fairness_rotate()
+        api_response = api_instance.create_buyer_pack_fairness_rotate(create_buyer_pack_fairness_rotate_request=create_buyer_pack_fairness_rotate_request)
         pprint(api_response)
     except crossly_buyer.ApiException as e:
         print("Exception when calling BuyerApi->create_buyer_pack_fairness_rotate: %s\n" % e)
@@ -4642,7 +4859,10 @@ with crossly_buyer.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_buyer_pack_fairness_rotate_request** | **CreateBuyerPackFairnessRotateRequest**|  | [optional]
 
 ### Return type
 
@@ -4654,7 +4874,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -4673,7 +4893,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_buyer_pack_open**
-> CreateBuyerPackOpenResponse create_buyer_pack_open(slug)
+> CreateBuyerPackOpenResponse create_buyer_pack_open(slug, create_buyer_pack_open_request)
 
 Open a pack. SPENDS MONEY: charges the pack price to your saved card, then pulls one real item by the published odds (provably fair: see /buyer/packs/fairness) into your Crossly vault. confirmAdult must be true. Checked against this key’s spending controls; send an Idempotency-Key.
 
@@ -4685,6 +4905,7 @@ Open a pack. SPENDS MONEY: charges the pack price to your saved card, then pulls
 import time
 import crossly_buyer
 from crossly_buyer.api import buyer_api
+from crossly_buyer.model.pack.create_buyer_pack_open_request import CreateBuyerPackOpenRequest
 from crossly_buyer.model.pack.create_buyer_pack_open_response import CreateBuyerPackOpenResponse
 from crossly_buyer.model.common.error import Error
 from pprint import pprint
@@ -4709,11 +4930,15 @@ with crossly_buyer.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = buyer_api.BuyerApi(api_client)
     slug = "slug_example" # str | 
+    create_buyer_pack_open_request = CreateBuyerPackOpenRequest(
+        confirm_adult=True,
+        payment_method_id="payment_method_id_example",
+    ) # CreateBuyerPackOpenRequest | 
 
     # example passing only required values which don't have defaults set
     try:
         # Open a pack. SPENDS MONEY: charges the pack price to your saved card, then pulls one real item by the published odds (provably fair: see /buyer/packs/fairness) into your Crossly vault. confirmAdult must be true. Checked against this key’s spending controls; send an Idempotency-Key.
-        api_response = api_instance.create_buyer_pack_open(slug)
+        api_response = api_instance.create_buyer_pack_open(slug, create_buyer_pack_open_request)
         pprint(api_response)
     except crossly_buyer.ApiException as e:
         print("Exception when calling BuyerApi->create_buyer_pack_open: %s\n" % e)
@@ -4725,6 +4950,7 @@ with crossly_buyer.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **slug** | **str**|  |
+ **create_buyer_pack_open_request** | **CreateBuyerPackOpenRequest**|  |
 
 ### Return type
 
@@ -4736,7 +4962,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -4851,6 +5077,7 @@ import crossly_buyer
 from crossly_buyer.api import buyer_api
 from crossly_buyer.model.passport.get_buyer_passport_response import GetBuyerPassportResponse
 from crossly_buyer.model.common.error import Error
+from crossly_buyer.model.passport.create_buyer_passport_claim_request import CreateBuyerPassportClaimRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -4873,11 +5100,24 @@ with crossly_buyer.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = buyer_api.BuyerApi(api_client)
     code = "code_example" # str | 
+    create_buyer_passport_claim_request = CreateBuyerPassportClaimRequest(
+        tag_uid="tag_uid_example",
+        transfer_code="transfer_code_example",
+    ) # CreateBuyerPassportClaimRequest |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # Claim a passport as the item’s current owner — the buyer of its latest Crossly sale, or (after a sale on another marketplace) with the transfer code from the card in the box — shown as “in its owner’s hands” until it sells again.
         api_response = api_instance.create_buyer_passport_claim(code)
+        pprint(api_response)
+    except crossly_buyer.ApiException as e:
+        print("Exception when calling BuyerApi->create_buyer_passport_claim: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Claim a passport as the item’s current owner — the buyer of its latest Crossly sale, or (after a sale on another marketplace) with the transfer code from the card in the box — shown as “in its owner’s hands” until it sells again.
+        api_response = api_instance.create_buyer_passport_claim(code, create_buyer_passport_claim_request=create_buyer_passport_claim_request)
         pprint(api_response)
     except crossly_buyer.ApiException as e:
         print("Exception when calling BuyerApi->create_buyer_passport_claim: %s\n" % e)
@@ -4889,6 +5129,7 @@ with crossly_buyer.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **code** | **str**|  |
+ **create_buyer_passport_claim_request** | **CreateBuyerPassportClaimRequest**|  | [optional]
 
 ### Return type
 
@@ -4900,7 +5141,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -5001,7 +5242,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_buyer_purchase_fit**
-> BuyerResponse create_buyer_purchase_fit(id)
+> BuyerResponse create_buyer_purchase_fit(id, create_buyer_purchase_fit_request)
 
 Say how a delivered purchase fit: true_to_size, small or large. It teaches your size memory and, pooled with other buyers, how the brand runs.
 
@@ -5013,6 +5254,7 @@ Say how a delivered purchase fit: true_to_size, small or large. It teaches your 
 import time
 import crossly_buyer
 from crossly_buyer.api import buyer_api
+from crossly_buyer.model.purchase.create_buyer_purchase_fit_request import CreateBuyerPurchaseFitRequest
 from crossly_buyer.model.common.buyer_response import BuyerResponse
 from crossly_buyer.model.common.error import Error
 from pprint import pprint
@@ -5037,11 +5279,14 @@ with crossly_buyer.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = buyer_api.BuyerApi(api_client)
     id = "id_example" # str | 
+    create_buyer_purchase_fit_request = CreateBuyerPurchaseFitRequest(
+        fit="small",
+    ) # CreateBuyerPurchaseFitRequest | 
 
     # example passing only required values which don't have defaults set
     try:
         # Say how a delivered purchase fit: true_to_size, small or large. It teaches your size memory and, pooled with other buyers, how the brand runs.
-        api_response = api_instance.create_buyer_purchase_fit(id)
+        api_response = api_instance.create_buyer_purchase_fit(id, create_buyer_purchase_fit_request)
         pprint(api_response)
     except crossly_buyer.ApiException as e:
         print("Exception when calling BuyerApi->create_buyer_purchase_fit: %s\n" % e)
@@ -5053,6 +5298,7 @@ with crossly_buyer.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **create_buyer_purchase_fit_request** | **CreateBuyerPurchaseFitRequest**|  |
 
 ### Return type
 
@@ -5064,7 +5310,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -5178,6 +5424,7 @@ import time
 import crossly_buyer
 from crossly_buyer.api import buyer_api
 from crossly_buyer.model.registry.create_buyer_registry_response import CreateBuyerRegistryResponse
+from crossly_buyer.model.registry.create_buyer_registry_request import CreateBuyerRegistryRequest
 from crossly_buyer.model.common.error import Error
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -5200,11 +5447,19 @@ configuration = crossly_buyer.Configuration(
 with crossly_buyer.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = buyer_api.BuyerApi(api_client)
+    create_buyer_registry_request = CreateBuyerRegistryRequest(
+        title="title_example",
+        kind="other",
+        event_date="event_date_example",
+        message="message_example",
+        ship_address_id="ship_address_id_example",
+    ) # CreateBuyerRegistryRequest |  (optional)
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
+    # and optional values
     try:
         # Start a gift registry (wedding, baby, birthday, housewarming, graduation, other). Items are added like any wishlist item; set shipAddressId to one of your saved addresses so guests can buy — they never see it.
-        api_response = api_instance.create_buyer_registry()
+        api_response = api_instance.create_buyer_registry(create_buyer_registry_request=create_buyer_registry_request)
         pprint(api_response)
     except crossly_buyer.ApiException as e:
         print("Exception when calling BuyerApi->create_buyer_registry: %s\n" % e)
@@ -5212,7 +5467,10 @@ with crossly_buyer.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_buyer_registry_request** | **CreateBuyerRegistryRequest**|  | [optional]
 
 ### Return type
 
@@ -5224,7 +5482,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -5243,7 +5501,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_buyer_registry_gift_thanked**
-> CreateBuyerRegistryGiftThankedResponse create_buyer_registry_gift_thanked(id, gift_id)
+> CreateBuyerRegistryGiftThankedResponse create_buyer_registry_gift_thanked(id, gift_id, create_buyer_registry_gift_thanked_request)
 
 Tick a gift as thanked (or untick it).
 
@@ -5256,6 +5514,7 @@ import time
 import crossly_buyer
 from crossly_buyer.api import buyer_api
 from crossly_buyer.model.registry.create_buyer_registry_gift_thanked_response import CreateBuyerRegistryGiftThankedResponse
+from crossly_buyer.model.registry.create_buyer_registry_gift_thanked_request import CreateBuyerRegistryGiftThankedRequest
 from crossly_buyer.model.common.error import Error
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -5280,11 +5539,14 @@ with crossly_buyer.ApiClient(configuration) as api_client:
     api_instance = buyer_api.BuyerApi(api_client)
     id = "id_example" # str | 
     gift_id = "giftId_example" # str | 
+    create_buyer_registry_gift_thanked_request = CreateBuyerRegistryGiftThankedRequest(
+        thanked=True,
+    ) # CreateBuyerRegistryGiftThankedRequest | 
 
     # example passing only required values which don't have defaults set
     try:
         # Tick a gift as thanked (or untick it).
-        api_response = api_instance.create_buyer_registry_gift_thanked(id, gift_id)
+        api_response = api_instance.create_buyer_registry_gift_thanked(id, gift_id, create_buyer_registry_gift_thanked_request)
         pprint(api_response)
     except crossly_buyer.ApiException as e:
         print("Exception when calling BuyerApi->create_buyer_registry_gift_thanked: %s\n" % e)
@@ -5297,6 +5559,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
  **gift_id** | **str**|  |
+ **create_buyer_registry_gift_thanked_request** | **CreateBuyerRegistryGiftThankedRequest**|  |
 
 ### Return type
 
@@ -5308,7 +5571,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -5327,7 +5590,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_buyer_rental_arrival_photo**
-> BuyerRentalResponse create_buyer_rental_arrival_photo(id)
+> BuyerRentalResponse create_buyer_rental_arrival_photo(id, create_buyer_rental_arrival_photo_request)
 
 Photograph a rental on arrival (URLs you uploaded): your side of the condition record.
 
@@ -5339,6 +5602,7 @@ Photograph a rental on arrival (URLs you uploaded): your side of the condition r
 import time
 import crossly_buyer
 from crossly_buyer.api import buyer_api
+from crossly_buyer.model.rental.create_buyer_rental_arrival_photo_request import CreateBuyerRentalArrivalPhotoRequest
 from crossly_buyer.model.common.buyer_rental_response import BuyerRentalResponse
 from crossly_buyer.model.common.error import Error
 from pprint import pprint
@@ -5363,11 +5627,16 @@ with crossly_buyer.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = buyer_api.BuyerApi(api_client)
     id = "id_example" # str | 
+    create_buyer_rental_arrival_photo_request = CreateBuyerRentalArrivalPhotoRequest(
+        photos=[
+            "photos_example",
+        ],
+    ) # CreateBuyerRentalArrivalPhotoRequest | 
 
     # example passing only required values which don't have defaults set
     try:
         # Photograph a rental on arrival (URLs you uploaded): your side of the condition record.
-        api_response = api_instance.create_buyer_rental_arrival_photo(id)
+        api_response = api_instance.create_buyer_rental_arrival_photo(id, create_buyer_rental_arrival_photo_request)
         pprint(api_response)
     except crossly_buyer.ApiException as e:
         print("Exception when calling BuyerApi->create_buyer_rental_arrival_photo: %s\n" % e)
@@ -5379,6 +5648,7 @@ with crossly_buyer.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **create_buyer_rental_arrival_photo_request** | **CreateBuyerRentalArrivalPhotoRequest**|  |
 
 ### Return type
 
@@ -5390,7 +5660,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -5573,7 +5843,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_buyer_rental_claim_response**
-> BuyerResponse create_buyer_rental_claim_response(id)
+> BuyerResponse create_buyer_rental_claim_response(id, create_buyer_rental_claim_response_request)
 
 Answer a deposit claim: accept (the claim is paid, the rest refunded) or dispute (Crossly decides).
 
@@ -5586,6 +5856,7 @@ import time
 import crossly_buyer
 from crossly_buyer.api import buyer_api
 from crossly_buyer.model.common.buyer_response import BuyerResponse
+from crossly_buyer.model.rental.create_buyer_rental_claim_response_request import CreateBuyerRentalClaimResponseRequest
 from crossly_buyer.model.common.error import Error
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -5609,11 +5880,14 @@ with crossly_buyer.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = buyer_api.BuyerApi(api_client)
     id = "id_example" # str | 
+    create_buyer_rental_claim_response_request = CreateBuyerRentalClaimResponseRequest(
+        accept=True,
+    ) # CreateBuyerRentalClaimResponseRequest | 
 
     # example passing only required values which don't have defaults set
     try:
         # Answer a deposit claim: accept (the claim is paid, the rest refunded) or dispute (Crossly decides).
-        api_response = api_instance.create_buyer_rental_claim_response(id)
+        api_response = api_instance.create_buyer_rental_claim_response(id, create_buyer_rental_claim_response_request)
         pprint(api_response)
     except crossly_buyer.ApiException as e:
         print("Exception when calling BuyerApi->create_buyer_rental_claim_response: %s\n" % e)
@@ -5625,6 +5899,7 @@ with crossly_buyer.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **create_buyer_rental_claim_response_request** | **CreateBuyerRentalClaimResponseRequest**|  |
 
 ### Return type
 
@@ -5636,7 +5911,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -5737,7 +6012,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_buyer_rental_extension**
-> CreateBuyerRentalExtensionResponse create_buyer_rental_extension(id)
+> CreateBuyerRentalExtensionResponse create_buyer_rental_extension(id, create_buyer_rental_extension_request)
 
 Ask for more days. Auto-approved extensions return a clientSecret to pay with Stripe.
 
@@ -5750,6 +6025,7 @@ import time
 import crossly_buyer
 from crossly_buyer.api import buyer_api
 from crossly_buyer.model.rental.create_buyer_rental_extension_response import CreateBuyerRentalExtensionResponse
+from crossly_buyer.model.rental.create_buyer_rental_extension_request import CreateBuyerRentalExtensionRequest
 from crossly_buyer.model.common.error import Error
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -5773,11 +6049,14 @@ with crossly_buyer.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = buyer_api.BuyerApi(api_client)
     id = "id_example" # str | 
+    create_buyer_rental_extension_request = CreateBuyerRentalExtensionRequest(
+        days=3.14,
+    ) # CreateBuyerRentalExtensionRequest | 
 
     # example passing only required values which don't have defaults set
     try:
         # Ask for more days. Auto-approved extensions return a clientSecret to pay with Stripe.
-        api_response = api_instance.create_buyer_rental_extension(id)
+        api_response = api_instance.create_buyer_rental_extension(id, create_buyer_rental_extension_request)
         pprint(api_response)
     except crossly_buyer.ApiException as e:
         print("Exception when calling BuyerApi->create_buyer_rental_extension: %s\n" % e)
@@ -5789,6 +6068,7 @@ with crossly_buyer.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **create_buyer_rental_extension_request** | **CreateBuyerRentalExtensionRequest**|  |
 
 ### Return type
 
@@ -5800,7 +6080,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -5994,6 +6274,7 @@ import time
 import crossly_buyer
 from crossly_buyer.api import buyer_api
 from crossly_buyer.model.common.buyer_rental_response import BuyerRentalResponse
+from crossly_buyer.model.rental.create_buyer_rental_return_shipped_request import CreateBuyerRentalReturnShippedRequest
 from crossly_buyer.model.common.error import Error
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -6017,11 +6298,25 @@ with crossly_buyer.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = buyer_api.BuyerApi(api_client)
     id = "id_example" # str | 
+    create_buyer_rental_return_shipped_request = CreateBuyerRentalReturnShippedRequest(
+        photos=[
+            "photos_example",
+        ],
+    ) # CreateBuyerRentalReturnShippedRequest |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # Say you sent your rental back (optionally with photos).
         api_response = api_instance.create_buyer_rental_return_shipped(id)
+        pprint(api_response)
+    except crossly_buyer.ApiException as e:
+        print("Exception when calling BuyerApi->create_buyer_rental_return_shipped: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Say you sent your rental back (optionally with photos).
+        api_response = api_instance.create_buyer_rental_return_shipped(id, create_buyer_rental_return_shipped_request=create_buyer_rental_return_shipped_request)
         pprint(api_response)
     except crossly_buyer.ApiException as e:
         print("Exception when calling BuyerApi->create_buyer_rental_return_shipped: %s\n" % e)
@@ -6033,6 +6328,7 @@ with crossly_buyer.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **create_buyer_rental_return_shipped_request** | **CreateBuyerRentalReturnShippedRequest**|  | [optional]
 
 ### Return type
 
@@ -6044,7 +6340,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -7233,7 +7529,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_buyer_vault_list**
-> CreateBuyerVaultListResponse create_buyer_vault_list(id)
+> CreateBuyerVaultListResponse create_buyer_vault_list(id, create_buyer_vault_list_request)
 
 Sell a vault item on the market at your price. It is already authenticated, so when it sells nothing ships in: the buyer keeps it vaulted or it ships straight to them.
 
@@ -7246,6 +7542,7 @@ import time
 import crossly_buyer
 from crossly_buyer.api import buyer_api
 from crossly_buyer.model.vault.create_buyer_vault_list_response import CreateBuyerVaultListResponse
+from crossly_buyer.model.vault.create_buyer_vault_list_request import CreateBuyerVaultListRequest
 from crossly_buyer.model.common.error import Error
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -7269,11 +7566,15 @@ with crossly_buyer.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = buyer_api.BuyerApi(api_client)
     id = "id_example" # str | 
+    create_buyer_vault_list_request = CreateBuyerVaultListRequest(
+        price_cents=3.14,
+        expires_in_days=3.14,
+    ) # CreateBuyerVaultListRequest | 
 
     # example passing only required values which don't have defaults set
     try:
         # Sell a vault item on the market at your price. It is already authenticated, so when it sells nothing ships in: the buyer keeps it vaulted or it ships straight to them.
-        api_response = api_instance.create_buyer_vault_list(id)
+        api_response = api_instance.create_buyer_vault_list(id, create_buyer_vault_list_request)
         pprint(api_response)
     except crossly_buyer.ApiException as e:
         print("Exception when calling BuyerApi->create_buyer_vault_list: %s\n" % e)
@@ -7285,6 +7586,7 @@ with crossly_buyer.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **create_buyer_vault_list_request** | **CreateBuyerVaultListRequest**|  |
 
 ### Return type
 
@@ -7296,7 +7598,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -7409,6 +7711,7 @@ Ship a vault item home, standard or expedited. The shipping, any storage it owes
 import time
 import crossly_buyer
 from crossly_buyer.api import buyer_api
+from crossly_buyer.model.vault.create_buyer_vault_withdraw_request import CreateBuyerVaultWithdrawRequest
 from crossly_buyer.model.vault.create_buyer_vault_withdraw_response import CreateBuyerVaultWithdrawResponse
 from crossly_buyer.model.common.error import Error
 from pprint import pprint
@@ -7433,11 +7736,23 @@ with crossly_buyer.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = buyer_api.BuyerApi(api_client)
     id = "id_example" # str | 
+    create_buyer_vault_withdraw_request = CreateBuyerVaultWithdrawRequest(
+        speed="standard",
+    ) # CreateBuyerVaultWithdrawRequest |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # Ship a vault item home, standard or expedited. The shipping, any storage it owes and the early-withdrawal fee (within 90 days of arriving) are charged to your saved card now, all checked against this key’s spending controls; send an Idempotency-Key.
         api_response = api_instance.create_buyer_vault_withdraw(id)
+        pprint(api_response)
+    except crossly_buyer.ApiException as e:
+        print("Exception when calling BuyerApi->create_buyer_vault_withdraw: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Ship a vault item home, standard or expedited. The shipping, any storage it owes and the early-withdrawal fee (within 90 days of arriving) are charged to your saved card now, all checked against this key’s spending controls; send an Idempotency-Key.
+        api_response = api_instance.create_buyer_vault_withdraw(id, create_buyer_vault_withdraw_request=create_buyer_vault_withdraw_request)
         pprint(api_response)
     except crossly_buyer.ApiException as e:
         print("Exception when calling BuyerApi->create_buyer_vault_withdraw: %s\n" % e)
@@ -7449,6 +7764,7 @@ with crossly_buyer.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **create_buyer_vault_withdraw_request** | **CreateBuyerVaultWithdrawRequest**|  | [optional]
 
 ### Return type
 
@@ -7460,7 +7776,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -11342,7 +11658,7 @@ Name | Type | Description  | Notes
 # **get_buyer_catalog_listing_rental**
 > GetBuyerCatalogListingRentalResponse get_buyer_catalog_listing_rental(slug)
 
-Whether a listing is for rent: day and week rates, the refundable deposit, length limits, the turnaround buffer, and the dates already booked. null when it is not for rent.
+Whether a listing is for rent: day and week rates, the refundable deposit, length limits, the turnaround buffer, the dates already booked, and `policy`: the store return and payment policies the rental inherits (return line, protections, arrival photos, claim window, accepted methods). null when it is not for rent.
 
 ### Example
 
@@ -11379,7 +11695,7 @@ with crossly_buyer.ApiClient(configuration) as api_client:
 
     # example passing only required values which don't have defaults set
     try:
-        # Whether a listing is for rent: day and week rates, the refundable deposit, length limits, the turnaround buffer, and the dates already booked. null when it is not for rent.
+        # Whether a listing is for rent: day and week rates, the refundable deposit, length limits, the turnaround buffer, the dates already booked, and `policy`: the store return and payment policies the rental inherits (return line, protections, arrival photos, claim window, accepted methods). null when it is not for rent.
         api_response = api_instance.get_buyer_catalog_listing_rental(slug)
         pprint(api_response)
     except crossly_buyer.ApiException as e:
@@ -11434,7 +11750,7 @@ Whether Crossly takes USDC (Stripe stablecoin payments: Solana, Ethereum, Base, 
 import time
 import crossly_buyer
 from crossly_buyer.api import buyer_api
-from crossly_buyer.model.common.get_buyer_checkout_usdc_response import GetBuyerCheckoutUsdcResponse
+from crossly_buyer.model.checkout.get_buyer_checkout_usdc_response import GetBuyerCheckoutUsdcResponse
 from crossly_buyer.model.common.error import Error
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -12149,6 +12465,88 @@ This endpoint does not need any parameter.
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
+# **get_buyer_group_buy_share_link**
+> GetBuyerGroupBuyShareLinkResponse get_buyer_group_buy_share_link(id)
+
+Share a group buy: { url (the pool with your refer-a-friend code), text (how many more units unlock the next price), imageUrl (its share card), refCode, next }. A friend who buys through it earns your refer-a-friend credit.
+
+### Example
+
+* Bearer Authentication (BuyerOAuth):
+
+```python
+import time
+import crossly_buyer
+from crossly_buyer.api import buyer_api
+from crossly_buyer.model.common.get_buyer_group_buy_share_link_response import GetBuyerGroupBuyShareLinkResponse
+from crossly_buyer.model.common.error import Error
+from pprint import pprint
+# Defining the host is optional and defaults to https://crossly.net/api
+# See configuration.py for a list of all supported configuration parameters.
+configuration = crossly_buyer.Configuration(
+    host = "https://crossly.net/api"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure Bearer authorization: BuyerOAuth
+configuration = crossly_buyer.Configuration(
+    access_token = 'YOUR_BEARER_TOKEN'
+)
+
+# Enter a context with an instance of the API client
+with crossly_buyer.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = buyer_api.BuyerApi(api_client)
+    id = "id_example" # str | 
+
+    # example passing only required values which don't have defaults set
+    try:
+        # Share a group buy: { url (the pool with your refer-a-friend code), text (how many more units unlock the next price), imageUrl (its share card), refCode, next }. A friend who buys through it earns your refer-a-friend credit.
+        api_response = api_instance.get_buyer_group_buy_share_link(id)
+        pprint(api_response)
+    except crossly_buyer.ApiException as e:
+        print("Exception when calling BuyerApi->get_buyer_group_buy_share_link: %s\n" % e)
+```
+
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **str**|  |
+
+### Return type
+
+**GetBuyerGroupBuyShareLinkResponse**
+
+### Authorization
+
+[BuyerOAuth](../README.md#BuyerOAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**400** | Error |  -  |
+**401** | Error |  -  |
+**403** | Error |  -  |
+**404** | Error |  -  |
+**429** | Error |  -  |
+**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
 # **get_buyer_home**
 > BuyerHomeResponse get_buyer_home()
 
@@ -12202,6 +12600,84 @@ This endpoint does not need any parameter.
 ### Return type
 
 **BuyerHomeResponse**
+
+### Authorization
+
+[BuyerOAuth](../README.md#BuyerOAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**400** | Error |  -  |
+**401** | Error |  -  |
+**403** | Error |  -  |
+**404** | Error |  -  |
+**429** | Error |  -  |
+**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **get_buyer_home_pet**
+> GetBuyerHomePetResponse get_buyer_home_pet()
+
+Your companion pets in Crossly World: every pet, whether it is yours, how to earn it, and the one walking with you. Earned through quests and reputation, never sold.
+
+### Example
+
+* Bearer Authentication (BuyerOAuth):
+
+```python
+import time
+import crossly_buyer
+from crossly_buyer.api import buyer_api
+from crossly_buyer.model.home.get_buyer_home_pet_response import GetBuyerHomePetResponse
+from crossly_buyer.model.common.error import Error
+from pprint import pprint
+# Defining the host is optional and defaults to https://crossly.net/api
+# See configuration.py for a list of all supported configuration parameters.
+configuration = crossly_buyer.Configuration(
+    host = "https://crossly.net/api"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure Bearer authorization: BuyerOAuth
+configuration = crossly_buyer.Configuration(
+    access_token = 'YOUR_BEARER_TOKEN'
+)
+
+# Enter a context with an instance of the API client
+with crossly_buyer.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = buyer_api.BuyerApi(api_client)
+
+    # example, this endpoint has no required or optional parameters
+    try:
+        # Your companion pets in Crossly World: every pet, whether it is yours, how to earn it, and the one walking with you. Earned through quests and reputation, never sold.
+        api_response = api_instance.get_buyer_home_pet()
+        pprint(api_response)
+    except crossly_buyer.ApiException as e:
+        print("Exception when calling BuyerApi->get_buyer_home_pet: %s\n" % e)
+```
+
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+**GetBuyerHomePetResponse**
 
 ### Authorization
 
@@ -13367,8 +13843,90 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
+# **get_buyer_loyalty_reward**
+> GetBuyerLoyaltyRewardResponse get_buyer_loyalty_reward(club_id)
+
+A club’s rewards shelf: what each reward costs in points, whether you can redeem it (and why not), stock left, and what you already redeemed.
+
+### Example
+
+* Bearer Authentication (BuyerOAuth):
+
+```python
+import time
+import crossly_buyer
+from crossly_buyer.api import buyer_api
+from crossly_buyer.model.loyalty.get_buyer_loyalty_reward_response import GetBuyerLoyaltyRewardResponse
+from crossly_buyer.model.common.error import Error
+from pprint import pprint
+# Defining the host is optional and defaults to https://crossly.net/api
+# See configuration.py for a list of all supported configuration parameters.
+configuration = crossly_buyer.Configuration(
+    host = "https://crossly.net/api"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure Bearer authorization: BuyerOAuth
+configuration = crossly_buyer.Configuration(
+    access_token = 'YOUR_BEARER_TOKEN'
+)
+
+# Enter a context with an instance of the API client
+with crossly_buyer.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = buyer_api.BuyerApi(api_client)
+    club_id = "clubId_example" # str | 
+
+    # example passing only required values which don't have defaults set
+    try:
+        # A club’s rewards shelf: what each reward costs in points, whether you can redeem it (and why not), stock left, and what you already redeemed.
+        api_response = api_instance.get_buyer_loyalty_reward(club_id)
+        pprint(api_response)
+    except crossly_buyer.ApiException as e:
+        print("Exception when calling BuyerApi->get_buyer_loyalty_reward: %s\n" % e)
+```
+
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **club_id** | **str**|  |
+
+### Return type
+
+**GetBuyerLoyaltyRewardResponse**
+
+### Authorization
+
+[BuyerOAuth](../README.md#BuyerOAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**400** | Error |  -  |
+**401** | Error |  -  |
+**403** | Error |  -  |
+**404** | Error |  -  |
+**429** | Error |  -  |
+**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
 # **get_buyer_market_purchase_option**
-> GetBuyerMarketPurchaseOptionResponse get_buyer_market_purchase_option()
+> GetBuyerMarketPurchaseOptionResponse get_buyer_market_purchase_option(variant_id)
 
 Before you bid or buy: whether the lowest ask is vault stock (keep it vaulted, or pay fastShipCents to rush it), and the grading runs a raw card can go straight to (pass gradeWith on the bid).
 
@@ -13403,11 +13961,22 @@ configuration = crossly_buyer.Configuration(
 with crossly_buyer.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = buyer_api.BuyerApi(api_client)
+    variant_id = "variantId_example" # str | 
+    condition = "DS" # str |  (optional)
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Before you bid or buy: whether the lowest ask is vault stock (keep it vaulted, or pay fastShipCents to rush it), and the grading runs a raw card can go straight to (pass gradeWith on the bid).
-        api_response = api_instance.get_buyer_market_purchase_option()
+        api_response = api_instance.get_buyer_market_purchase_option(variant_id)
+        pprint(api_response)
+    except crossly_buyer.ApiException as e:
+        print("Exception when calling BuyerApi->get_buyer_market_purchase_option: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Before you bid or buy: whether the lowest ask is vault stock (keep it vaulted, or pay fastShipCents to rush it), and the grading runs a raw card can go straight to (pass gradeWith on the bid).
+        api_response = api_instance.get_buyer_market_purchase_option(variant_id, condition=condition)
         pprint(api_response)
     except crossly_buyer.ApiException as e:
         print("Exception when calling BuyerApi->get_buyer_market_purchase_option: %s\n" % e)
@@ -13415,7 +13984,11 @@ with crossly_buyer.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **variant_id** | **str**|  |
+ **condition** | **str**|  | [optional]
 
 ### Return type
 
@@ -13977,11 +14550,21 @@ with crossly_buyer.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = buyer_api.BuyerApi(api_client)
     code = "code_example" # str | 
+    uid = "uid_example" # str |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # What a product passport tag opens: the item, the verify verdict (registered, tag bound, tag matches with ?uid=, authenticated, graded, in its owner’s hands), how many owners and since when — never who or for how much.
         api_response = api_instance.get_buyer_passport(code)
+        pprint(api_response)
+    except crossly_buyer.ApiException as e:
+        print("Exception when calling BuyerApi->get_buyer_passport: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # What a product passport tag opens: the item, the verify verdict (registered, tag bound, tag matches with ?uid=, authenticated, graded, in its owner’s hands), how many owners and since when — never who or for how much.
+        api_response = api_instance.get_buyer_passport(code, uid=uid)
         pprint(api_response)
     except crossly_buyer.ApiException as e:
         print("Exception when calling BuyerApi->get_buyer_passport: %s\n" % e)
@@ -13993,6 +14576,7 @@ with crossly_buyer.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **code** | **str**|  |
+ **uid** | **str**|  | [optional]
 
 ### Return type
 
@@ -17598,7 +18182,7 @@ Your outfit boards: collages of listings, each with a share link.
 import time
 import crossly_buyer
 from crossly_buyer.api import buyer_api
-from crossly_buyer.model.common.list_buyer_boards_response import ListBuyerBoardsResponse
+from crossly_buyer.model.board.list_buyer_boards_response import ListBuyerBoardsResponse
 from crossly_buyer.model.common.error import Error
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -19573,7 +20157,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **list_buyer_hotspots**
-> ListBuyerHotspotsResponse list_buyer_hotspots()
+> ListBuyerHotspotsResponse list_buyer_hotspots(target_type, target_id)
 
 Shop-the-look tags on a story or lookbook photo: each tagged listing and where it sits on the image (x, y as fractions).
 
@@ -19608,11 +20192,13 @@ configuration = crossly_buyer.Configuration(
 with crossly_buyer.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = buyer_api.BuyerApi(api_client)
+    target_type = "story" # str | 
+    target_id = "targetId_example" # str | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Shop-the-look tags on a story or lookbook photo: each tagged listing and where it sits on the image (x, y as fractions).
-        api_response = api_instance.list_buyer_hotspots()
+        api_response = api_instance.list_buyer_hotspots(target_type, target_id)
         pprint(api_response)
     except crossly_buyer.ApiException as e:
         print("Exception when calling BuyerApi->list_buyer_hotspots: %s\n" % e)
@@ -19620,7 +20206,11 @@ with crossly_buyer.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **target_type** | **str**|  |
+ **target_id** | **str**|  |
 
 ### Return type
 
@@ -20221,7 +20811,7 @@ Your loyalty clubs: the tier you hold, progress and how to reach the next tier, 
 import time
 import crossly_buyer
 from crossly_buyer.api import buyer_api
-from crossly_buyer.model.common.list_buyer_loyalty_response import ListBuyerLoyaltyResponse
+from crossly_buyer.model.loyalty.list_buyer_loyalty_response import ListBuyerLoyaltyResponse
 from crossly_buyer.model.common.error import Error
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -20261,6 +20851,88 @@ This endpoint does not need any parameter.
 ### Return type
 
 **ListBuyerLoyaltyResponse**
+
+### Authorization
+
+[BuyerOAuth](../README.md#BuyerOAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**400** | Error |  -  |
+**401** | Error |  -  |
+**403** | Error |  -  |
+**404** | Error |  -  |
+**429** | Error |  -  |
+**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **list_buyer_loyalty_points**
+> ListBuyerLoyaltyPointsResponse list_buyer_loyalty_points(club_id)
+
+Your points history at a club: purchases, hunts, event check-ins, photo reviews, group buys and rewards you redeemed.
+
+### Example
+
+* Bearer Authentication (BuyerOAuth):
+
+```python
+import time
+import crossly_buyer
+from crossly_buyer.api import buyer_api
+from crossly_buyer.model.loyalty.list_buyer_loyalty_points_response import ListBuyerLoyaltyPointsResponse
+from crossly_buyer.model.common.error import Error
+from pprint import pprint
+# Defining the host is optional and defaults to https://crossly.net/api
+# See configuration.py for a list of all supported configuration parameters.
+configuration = crossly_buyer.Configuration(
+    host = "https://crossly.net/api"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure Bearer authorization: BuyerOAuth
+configuration = crossly_buyer.Configuration(
+    access_token = 'YOUR_BEARER_TOKEN'
+)
+
+# Enter a context with an instance of the API client
+with crossly_buyer.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = buyer_api.BuyerApi(api_client)
+    club_id = "clubId_example" # str | 
+
+    # example passing only required values which don't have defaults set
+    try:
+        # Your points history at a club: purchases, hunts, event check-ins, photo reviews, group buys and rewards you redeemed.
+        api_response = api_instance.list_buyer_loyalty_points(club_id)
+        pprint(api_response)
+    except crossly_buyer.ApiException as e:
+        print("Exception when calling BuyerApi->list_buyer_loyalty_points: %s\n" % e)
+```
+
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **club_id** | **str**|  |
+
+### Return type
+
+**ListBuyerLoyaltyPointsResponse**
 
 ### Authorization
 
@@ -21360,11 +22032,13 @@ configuration = crossly_buyer.Configuration(
 with crossly_buyer.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = buyer_api.BuyerApi(api_client)
+    q = "q_example" # str |  (optional)
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
+    # and optional values
     try:
         # Find a registry by its name or the registrant’s name. Current and recent registries only.
-        api_response = api_instance.list_buyer_registry_search()
+        api_response = api_instance.list_buyer_registry_search(q=q)
         pprint(api_response)
     except crossly_buyer.ApiException as e:
         print("Exception when calling BuyerApi->list_buyer_registry_search: %s\n" % e)
@@ -21372,7 +22046,10 @@ with crossly_buyer.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **q** | **str**|  | [optional]
 
 ### Return type
 
@@ -21751,11 +22428,28 @@ with crossly_buyer.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = buyer_api.BuyerApi(api_client)
     slug = "slug_example" # str | 
+    tag = "tag_example" # str |  (optional)
+    category = "category_example" # str |  (optional)
+    sub = "sub_example" # str |  (optional)
+    q = "q_example" # str |  (optional)
+    sort = "title" # str |  (optional)
+    f = "f_example" # str |  (optional)
+    limit = 3.14 # float |  (optional)
+    offset = 3.14 # float |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # A store's live listings, filtered by tag, category, text and program chips (f: on_sale, discount_eligible, code_eligible, group_buy_active, rentable, wholesale_available…; all must hold), sorted; each card carries its program badges.
         api_response = api_instance.list_buyer_store_listings(slug)
+        pprint(api_response)
+    except crossly_buyer.ApiException as e:
+        print("Exception when calling BuyerApi->list_buyer_store_listings: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # A store's live listings, filtered by tag, category, text and program chips (f: on_sale, discount_eligible, code_eligible, group_buy_active, rentable, wholesale_available…; all must hold), sorted; each card carries its program badges.
+        api_response = api_instance.list_buyer_store_listings(slug, tag=tag, category=category, sub=sub, q=q, sort=sort, f=f, limit=limit, offset=offset)
         pprint(api_response)
     except crossly_buyer.ApiException as e:
         print("Exception when calling BuyerApi->list_buyer_store_listings: %s\n" % e)
@@ -21767,6 +22461,14 @@ with crossly_buyer.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **slug** | **str**|  |
+ **tag** | **str**|  | [optional]
+ **category** | **str**|  | [optional]
+ **sub** | **str**|  | [optional]
+ **q** | **str**|  | [optional]
+ **sort** | **str**|  | [optional]
+ **f** | **str**|  | [optional]
+ **limit** | **float**|  | [optional]
+ **offset** | **float**|  | [optional]
 
 ### Return type
 
@@ -24459,7 +25161,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **update_buyer_board**
-> BuyerResponse update_buyer_board(id)
+> BuyerResponse update_buyer_board(id, update_buyer_board_request)
 
 Rename a board, change its description, or make it public / private.
 
@@ -24471,6 +25173,7 @@ Rename a board, change its description, or make it public / private.
 import time
 import crossly_buyer
 from crossly_buyer.api import buyer_api
+from crossly_buyer.model.board.update_buyer_board_request import UpdateBuyerBoardRequest
 from crossly_buyer.model.common.buyer_response import BuyerResponse
 from crossly_buyer.model.common.error import Error
 from pprint import pprint
@@ -24495,11 +25198,16 @@ with crossly_buyer.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = buyer_api.BuyerApi(api_client)
     id = "id_example" # str | 
+    update_buyer_board_request = UpdateBuyerBoardRequest(
+        title="title_example",
+        description="description_example",
+        is_public=True,
+    ) # UpdateBuyerBoardRequest | 
 
     # example passing only required values which don't have defaults set
     try:
         # Rename a board, change its description, or make it public / private.
-        api_response = api_instance.update_buyer_board(id)
+        api_response = api_instance.update_buyer_board(id, update_buyer_board_request)
         pprint(api_response)
     except crossly_buyer.ApiException as e:
         print("Exception when calling BuyerApi->update_buyer_board: %s\n" % e)
@@ -24511,6 +25219,7 @@ with crossly_buyer.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **update_buyer_board_request** | **UpdateBuyerBoardRequest**|  |
 
 ### Return type
 
@@ -24522,7 +25231,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -24541,7 +25250,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **update_buyer_board_layout**
-> BuyerBoardResponse update_buyer_board_layout(id)
+> BuyerBoardResponse update_buyer_board_layout(id, update_buyer_board_layout_request)
 
 Replace a board’s layout: items by platform listing id or slug, with x, y, w (0–1) and z. At most 40.
 
@@ -24553,6 +25262,7 @@ Replace a board’s layout: items by platform listing id or slug, with x, y, w (
 import time
 import crossly_buyer
 from crossly_buyer.api import buyer_api
+from crossly_buyer.model.board.update_buyer_board_layout_request import UpdateBuyerBoardLayoutRequest
 from crossly_buyer.model.common.buyer_board_response import BuyerBoardResponse
 from crossly_buyer.model.common.error import Error
 from pprint import pprint
@@ -24577,11 +25287,23 @@ with crossly_buyer.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = buyer_api.BuyerApi(api_client)
     id = "id_example" # str | 
+    update_buyer_board_layout_request = UpdateBuyerBoardLayoutRequest(
+        items=[
+            UpdateBuyerBoardLayoutRequestItems(
+                platform_listing_id="platform_listing_id_example",
+                x=3.14,
+                y=3.14,
+                w=3.14,
+                z=3.14,
+                note="note_example",
+            ),
+        ],
+    ) # UpdateBuyerBoardLayoutRequest | 
 
     # example passing only required values which don't have defaults set
     try:
         # Replace a board’s layout: items by platform listing id or slug, with x, y, w (0–1) and z. At most 40.
-        api_response = api_instance.update_buyer_board_layout(id)
+        api_response = api_instance.update_buyer_board_layout(id, update_buyer_board_layout_request)
         pprint(api_response)
     except crossly_buyer.ApiException as e:
         print("Exception when calling BuyerApi->update_buyer_board_layout: %s\n" % e)
@@ -24593,6 +25315,7 @@ with crossly_buyer.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **update_buyer_board_layout_request** | **UpdateBuyerBoardLayoutRequest**|  |
 
 ### Return type
 
@@ -24604,7 +25327,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -24623,7 +25346,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **update_buyer_collection_set_leaderboard**
-> UpdateBuyerCollectionSetLeaderboardResponse update_buyer_collection_set_leaderboard()
+> UpdateBuyerCollectionSetLeaderboardResponse update_buyer_collection_set_leaderboard(update_buyer_collection_set_leaderboard_request)
 
 Show or hide yourself (by your public handle) on set leaderboards.
 
@@ -24635,6 +25358,7 @@ Show or hide yourself (by your public handle) on set leaderboards.
 import time
 import crossly_buyer
 from crossly_buyer.api import buyer_api
+from crossly_buyer.model.collection.update_buyer_collection_set_leaderboard_request import UpdateBuyerCollectionSetLeaderboardRequest
 from crossly_buyer.model.collection.update_buyer_collection_set_leaderboard_response import UpdateBuyerCollectionSetLeaderboardResponse
 from crossly_buyer.model.common.error import Error
 from pprint import pprint
@@ -24658,11 +25382,14 @@ configuration = crossly_buyer.Configuration(
 with crossly_buyer.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = buyer_api.BuyerApi(api_client)
+    update_buyer_collection_set_leaderboard_request = UpdateBuyerCollectionSetLeaderboardRequest(
+        opt_in=True,
+    ) # UpdateBuyerCollectionSetLeaderboardRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Show or hide yourself (by your public handle) on set leaderboards.
-        api_response = api_instance.update_buyer_collection_set_leaderboard()
+        api_response = api_instance.update_buyer_collection_set_leaderboard(update_buyer_collection_set_leaderboard_request)
         pprint(api_response)
     except crossly_buyer.ApiException as e:
         print("Exception when calling BuyerApi->update_buyer_collection_set_leaderboard: %s\n" % e)
@@ -24670,7 +25397,10 @@ with crossly_buyer.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **update_buyer_collection_set_leaderboard_request** | **UpdateBuyerCollectionSetLeaderboardRequest**|  |
 
 ### Return type
 
@@ -24682,7 +25412,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -25138,6 +25868,7 @@ import time
 import crossly_buyer
 from crossly_buyer.api import buyer_api
 from crossly_buyer.model.common.buyer_home_response import BuyerHomeResponse
+from crossly_buyer.model.home.update_buyer_home_request import UpdateBuyerHomeRequest
 from crossly_buyer.model.common.error import Error
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -25160,11 +25891,22 @@ configuration = crossly_buyer.Configuration(
 with crossly_buyer.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = buyer_api.BuyerApi(api_client)
+    update_buyer_home_request = UpdateBuyerHomeRequest(
+        privacy="open",
+        theme="studio",
+        decor=UpdateBuyerHomeRequestDecor(
+            wall="wall_example",
+            floor="floor_example",
+            mood="mood_example",
+        ),
+        vault_wall_values=True,
+    ) # UpdateBuyerHomeRequest |  (optional)
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
+    # and optional values
     try:
         # Who may walk in (privacy), the lighting (theme), wallpaper/floor/mood decor and whether visitors see your vault wall values.
-        api_response = api_instance.update_buyer_home()
+        api_response = api_instance.update_buyer_home(update_buyer_home_request=update_buyer_home_request)
         pprint(api_response)
     except crossly_buyer.ApiException as e:
         print("Exception when calling BuyerApi->update_buyer_home: %s\n" % e)
@@ -25172,7 +25914,10 @@ with crossly_buyer.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **update_buyer_home_request** | **UpdateBuyerHomeRequest**|  | [optional]
 
 ### Return type
 
@@ -25184,7 +25929,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -25216,6 +25961,7 @@ import time
 import crossly_buyer
 from crossly_buyer.api import buyer_api
 from crossly_buyer.model.home.list_buyer_home_builders_response import ListBuyerHomeBuildersResponse
+from crossly_buyer.model.home.update_buyer_home_builder_request import UpdateBuyerHomeBuilderRequest
 from crossly_buyer.model.common.error import Error
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -25238,11 +25984,17 @@ configuration = crossly_buyer.Configuration(
 with crossly_buyer.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = buyer_api.BuyerApi(api_client)
+    update_buyer_home_builder_request = UpdateBuyerHomeBuilderRequest(
+        user_ids=[
+            "user_ids_example",
+        ],
+    ) # UpdateBuyerHomeBuilderRequest |  (optional)
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
+    # and optional values
     try:
         # Set your co-builders (friends only, at most 4).
-        api_response = api_instance.update_buyer_home_builder()
+        api_response = api_instance.update_buyer_home_builder(update_buyer_home_builder_request=update_buyer_home_builder_request)
         pprint(api_response)
     except crossly_buyer.ApiException as e:
         print("Exception when calling BuyerApi->update_buyer_home_builder: %s\n" % e)
@@ -25250,7 +26002,10 @@ with crossly_buyer.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **update_buyer_home_builder_request** | **UpdateBuyerHomeBuilderRequest**|  | [optional]
 
 ### Return type
 
@@ -25262,7 +26017,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -25293,6 +26048,7 @@ Arrange your home: the whole layout, checked against what you own.
 import time
 import crossly_buyer
 from crossly_buyer.api import buyer_api
+from crossly_buyer.model.home.update_buyer_home_layout_request import UpdateBuyerHomeLayoutRequest
 from crossly_buyer.model.common.buyer_home_response import BuyerHomeResponse
 from crossly_buyer.model.common.error import Error
 from pprint import pprint
@@ -25316,11 +26072,17 @@ configuration = crossly_buyer.Configuration(
 with crossly_buyer.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = buyer_api.BuyerApi(api_client)
+    update_buyer_home_layout_request = UpdateBuyerHomeLayoutRequest(
+        layout=[
+            None,
+        ],
+    ) # UpdateBuyerHomeLayoutRequest |  (optional)
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
+    # and optional values
     try:
         # Arrange your home: the whole layout, checked against what you own.
-        api_response = api_instance.update_buyer_home_layout()
+        api_response = api_instance.update_buyer_home_layout(update_buyer_home_layout_request=update_buyer_home_layout_request)
         pprint(api_response)
     except crossly_buyer.ApiException as e:
         print("Exception when calling BuyerApi->update_buyer_home_layout: %s\n" % e)
@@ -25328,7 +26090,10 @@ with crossly_buyer.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **update_buyer_home_layout_request** | **UpdateBuyerHomeLayoutRequest**|  | [optional]
 
 ### Return type
 
@@ -25340,7 +26105,93 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**400** | Error |  -  |
+**401** | Error |  -  |
+**403** | Error |  -  |
+**404** | Error |  -  |
+**429** | Error |  -  |
+**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **update_buyer_home_pet_active**
+> UpdateBuyerHomePetActiveResponse update_buyer_home_pet_active()
+
+Walk one of your pets with you in the world, or none (kind: null). Only a pet you have earned.
+
+### Example
+
+* Bearer Authentication (BuyerOAuth):
+
+```python
+import time
+import crossly_buyer
+from crossly_buyer.api import buyer_api
+from crossly_buyer.model.home.update_buyer_home_pet_active_response import UpdateBuyerHomePetActiveResponse
+from crossly_buyer.model.common.error import Error
+from crossly_buyer.model.home.update_buyer_home_pet_active_request import UpdateBuyerHomePetActiveRequest
+from pprint import pprint
+# Defining the host is optional and defaults to https://crossly.net/api
+# See configuration.py for a list of all supported configuration parameters.
+configuration = crossly_buyer.Configuration(
+    host = "https://crossly.net/api"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure Bearer authorization: BuyerOAuth
+configuration = crossly_buyer.Configuration(
+    access_token = 'YOUR_BEARER_TOKEN'
+)
+
+# Enter a context with an instance of the API client
+with crossly_buyer.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = buyer_api.BuyerApi(api_client)
+    update_buyer_home_pet_active_request = UpdateBuyerHomePetActiveRequest(
+        kind="cat",
+    ) # UpdateBuyerHomePetActiveRequest |  (optional)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Walk one of your pets with you in the world, or none (kind: null). Only a pet you have earned.
+        api_response = api_instance.update_buyer_home_pet_active(update_buyer_home_pet_active_request=update_buyer_home_pet_active_request)
+        pprint(api_response)
+    except crossly_buyer.ApiException as e:
+        print("Exception when calling BuyerApi->update_buyer_home_pet_active: %s\n" % e)
+```
+
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **update_buyer_home_pet_active_request** | **UpdateBuyerHomePetActiveRequest**|  | [optional]
+
+### Return type
+
+**UpdateBuyerHomePetActiveResponse**
+
+### Authorization
+
+[BuyerOAuth](../README.md#BuyerOAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -25620,6 +26471,7 @@ import time
 import crossly_buyer
 from crossly_buyer.api import buyer_api
 from crossly_buyer.model.common.buyer_registry_response import BuyerRegistryResponse
+from crossly_buyer.model.registry.create_buyer_registry_request import CreateBuyerRegistryRequest
 from crossly_buyer.model.common.error import Error
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -25643,11 +26495,27 @@ with crossly_buyer.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = buyer_api.BuyerApi(api_client)
     id = "id_example" # str | 
+    create_buyer_registry_request = CreateBuyerRegistryRequest(
+        title="title_example",
+        kind="other",
+        event_date="event_date_example",
+        message="message_example",
+        ship_address_id="ship_address_id_example",
+    ) # CreateBuyerRegistryRequest |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # Edit a registry: title, kind, date, message, ship-to address.
         api_response = api_instance.update_buyer_registry(id)
+        pprint(api_response)
+    except crossly_buyer.ApiException as e:
+        print("Exception when calling BuyerApi->update_buyer_registry: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Edit a registry: title, kind, date, message, ship-to address.
+        api_response = api_instance.update_buyer_registry(id, create_buyer_registry_request=create_buyer_registry_request)
         pprint(api_response)
     except crossly_buyer.ApiException as e:
         print("Exception when calling BuyerApi->update_buyer_registry: %s\n" % e)
@@ -25659,6 +26527,7 @@ with crossly_buyer.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **create_buyer_registry_request** | **CreateBuyerRegistryRequest**|  | [optional]
 
 ### Return type
 
@@ -25670,7 +26539,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -25689,7 +26558,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **update_buyer_registry_item**
-> UpdateBuyerRegistryItemResponse update_buyer_registry_item(id, platform_listing_id)
+> UpdateBuyerRegistryItemResponse update_buyer_registry_item(id, platform_listing_id, update_buyer_registry_item_request)
 
 How many of an item you want (1–50).
 
@@ -25702,6 +26571,7 @@ import time
 import crossly_buyer
 from crossly_buyer.api import buyer_api
 from crossly_buyer.model.registry.update_buyer_registry_item_response import UpdateBuyerRegistryItemResponse
+from crossly_buyer.model.registry.update_buyer_registry_item_request import UpdateBuyerRegistryItemRequest
 from crossly_buyer.model.common.error import Error
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -25726,11 +26596,14 @@ with crossly_buyer.ApiClient(configuration) as api_client:
     api_instance = buyer_api.BuyerApi(api_client)
     id = "id_example" # str | 
     platform_listing_id = "platformListingId_example" # str | 
+    update_buyer_registry_item_request = UpdateBuyerRegistryItemRequest(
+        desired=3.14,
+    ) # UpdateBuyerRegistryItemRequest | 
 
     # example passing only required values which don't have defaults set
     try:
         # How many of an item you want (1–50).
-        api_response = api_instance.update_buyer_registry_item(id, platform_listing_id)
+        api_response = api_instance.update_buyer_registry_item(id, platform_listing_id, update_buyer_registry_item_request)
         pprint(api_response)
     except crossly_buyer.ApiException as e:
         print("Exception when calling BuyerApi->update_buyer_registry_item: %s\n" % e)
@@ -25743,6 +26616,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
  **platform_listing_id** | **str**|  |
+ **update_buyer_registry_item_request** | **UpdateBuyerRegistryItemRequest**|  |
 
 ### Return type
 
@@ -25754,7 +26628,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 

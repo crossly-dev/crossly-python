@@ -23,12 +23,14 @@ from crossly.model_utils import (  # noqa: F401
 )
 from crossly.model.workflow.create_workflow_approval_decide_request import CreateWorkflowApprovalDecideRequest
 from crossly.model.workflow.create_workflow_approval_decide_response import CreateWorkflowApprovalDecideResponse
+from crossly.model.workflow.create_workflow_chain_request import CreateWorkflowChainRequest
 from crossly.model.workflow.create_workflow_chain_run_now_response import CreateWorkflowChainRunNowResponse
 from crossly.model.workflow.create_workflow_chain_toggle_response import CreateWorkflowChainToggleResponse
 from crossly.model.workflow.create_workflow_duplicate_request import CreateWorkflowDuplicateRequest
 from crossly.model.workflow.create_workflow_duplicate_response import CreateWorkflowDuplicateResponse
 from crossly.model.workflow.create_workflow_expression_preview_request import CreateWorkflowExpressionPreviewRequest
 from crossly.model.workflow.create_workflow_expression_preview_response import CreateWorkflowExpressionPreviewResponse
+from crossly.model.workflow.create_workflow_import_request import CreateWorkflowImportRequest
 from crossly.model.workflow.create_workflow_import_response import CreateWorkflowImportResponse
 from crossly.model.workflow.create_workflow_request import CreateWorkflowRequest
 from crossly.model.workflow.create_workflow_response import CreateWorkflowResponse
@@ -44,6 +46,7 @@ from crossly.model.workflow.create_workflow_test_request import CreateWorkflowTe
 from crossly.model.workflow.create_workflow_test_response import CreateWorkflowTestResponse
 from crossly.model.workflow.create_workflow_validate_request import CreateWorkflowValidateRequest
 from crossly.model.workflow.create_workflow_validate_response import CreateWorkflowValidateResponse
+from crossly.model.workflow.create_workflow_version_restore_request import CreateWorkflowVersionRestoreRequest
 from crossly.model.workflow.create_workflow_webhook_rotate_request import CreateWorkflowWebhookRotateRequest
 from crossly.model.workflow.create_workflow_webhook_rotate_response import CreateWorkflowWebhookRotateResponse
 from crossly.model.workflow.delete_workflow_response import DeleteWorkflowResponse
@@ -252,8 +255,11 @@ class WorkflowsApi(object):
             },
             params_map={
                 'all': [
+                    'create_workflow_chain_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_workflow_chain_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -267,10 +273,13 @@ class WorkflowsApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_workflow_chain_request':
+                        (CreateWorkflowChainRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_workflow_chain_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -279,7 +288,9 @@ class WorkflowsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -559,11 +570,9 @@ class WorkflowsApi(object):
             },
             params_map={
                 'all': [
-                    'request_body',
+                    'create_workflow_import_request',
                 ],
-                'required': [
-                    'request_body',
-                ],
+                'required': [],
                 'nullable': [
                 ],
                 'enum': [
@@ -577,13 +586,13 @@ class WorkflowsApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
-                    'request_body':
-                        ({str: (bool, date, datetime, dict, float, int, list, str, none_type)},),
+                    'create_workflow_import_request':
+                        (CreateWorkflowImportRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
-                    'request_body': 'body',
+                    'create_workflow_import_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -1044,6 +1053,7 @@ class WorkflowsApi(object):
                 'all': [
                     'id',
                     'v',
+                    'create_workflow_version_restore_request',
                 ],
                 'required': [
                     'id',
@@ -1071,6 +1081,8 @@ class WorkflowsApi(object):
                         (str,),
                     'v':
                         (int,),
+                    'create_workflow_version_restore_request':
+                        (CreateWorkflowVersionRestoreRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
@@ -1079,6 +1091,7 @@ class WorkflowsApi(object):
                 'location_map': {
                     'id': 'path',
                     'v': 'path',
+                    'create_workflow_version_restore_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -1087,7 +1100,9 @@ class WorkflowsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -2184,9 +2199,11 @@ class WorkflowsApi(object):
             params_map={
                 'all': [
                     'id',
+                    'create_workflow_chain_request',
                 ],
                 'required': [
                     'id',
+                    'create_workflow_chain_request',
                 ],
                 'nullable': [
                 ],
@@ -2203,12 +2220,15 @@ class WorkflowsApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'create_workflow_chain_request':
+                        (CreateWorkflowChainRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'create_workflow_chain_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -2217,7 +2237,9 @@ class WorkflowsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -2459,6 +2481,7 @@ class WorkflowsApi(object):
 
     def create_workflow_chain(
         self,
+        create_workflow_chain_request,
         **kwargs
     ):
         """Create a multi-step workflow chain.  # noqa: E501
@@ -2467,9 +2490,11 @@ class WorkflowsApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_workflow_chain(async_req=True)
+        >>> thread = api.create_workflow_chain(create_workflow_chain_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_workflow_chain_request (CreateWorkflowChainRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -2528,6 +2553,8 @@ class WorkflowsApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_workflow_chain_request'] = \
+            create_workflow_chain_request
         return self.create_workflow_chain_endpoint.call_with_http_info(**kwargs)
 
     def create_workflow_chain_run_now(
@@ -2923,7 +2950,6 @@ class WorkflowsApi(object):
 
     def create_workflow_import(
         self,
-        request_body,
         **kwargs
     ):
         """Import a crossly.workflow export document (or { document, name }) as a new, paused workflow. Integration and workflow references are cleared (they belong to the exporting account) and listed in stripped.  # noqa: E501
@@ -2931,13 +2957,12 @@ class WorkflowsApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_workflow_import(request_body, async_req=True)
+        >>> thread = api.create_workflow_import(async_req=True)
         >>> result = thread.get()
 
-        Args:
-            request_body ({str: (bool, date, datetime, dict, float, int, list, str, none_type)}):
 
         Keyword Args:
+            create_workflow_import_request (CreateWorkflowImportRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -2994,8 +3019,6 @@ class WorkflowsApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
-        kwargs['request_body'] = \
-            request_body
         return self.create_workflow_import_endpoint.call_with_http_info(**kwargs)
 
     def create_workflow_run(
@@ -3645,6 +3668,7 @@ class WorkflowsApi(object):
             v (int): The version number to restore.
 
         Keyword Args:
+            create_workflow_version_restore_request (CreateWorkflowVersionRestoreRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -5105,6 +5129,7 @@ class WorkflowsApi(object):
     def update_workflow_chain(
         self,
         id,
+        create_workflow_chain_request,
         **kwargs
     ):
         """Replace a workflow chain wholesale.  # noqa: E501
@@ -5113,11 +5138,12 @@ class WorkflowsApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.update_workflow_chain(id, async_req=True)
+        >>> thread = api.update_workflow_chain(id, create_workflow_chain_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             id (str):
+            create_workflow_chain_request (CreateWorkflowChainRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -5178,5 +5204,7 @@ class WorkflowsApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['id'] = \
             id
+        kwargs['create_workflow_chain_request'] = \
+            create_workflow_chain_request
         return self.update_workflow_chain_endpoint.call_with_http_info(**kwargs)
 

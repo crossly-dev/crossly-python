@@ -4,19 +4,23 @@ All URIs are relative to *https://crossly.net/api*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**create_webhook**](WebhooksApi.md#create_webhook) | **POST** /v1/webhooks | Register a webhook endpoint (returns the signing secret once).
+[**create_webhook**](WebhooksApi.md#create_webhook) | **POST** /v1/webhooks | Register a webhook of any type (kind: json|slack|discord|teams|telegram|google_chat|mattermost|zapier; default json). eventDelivery false &#x3D; automation only (notify.* steps). Returns the signing secret once (json).
 [**create_webhook_delivery_redeliver**](WebhooksApi.md#create_webhook_delivery_redeliver) | **POST** /v1/webhooks/{id}/deliveries/{deliveryId}/redeliver | Redeliver one past delivery: a new delivery (new Crossly-Delivery-Id) of the same event id and payload.
-[**create_webhook_test**](WebhooksApi.md#create_webhook_test) | **POST** /v1/webhooks/{id}/test | Fire a test delivery to one webhook: test.ping, or a sample of any event (body {\&quot;event\&quot;:\&quot;order.created\&quot;}, payload marked test: true).
+[**create_webhook_rotate_secret**](WebhooksApi.md#create_webhook_rotate_secret) | **POST** /v1/webhooks/{id}/rotate-secret | Rotate the signing secret of a webhook, keeping its id, events and delivery history.
+[**create_webhook_test**](WebhooksApi.md#create_webhook_test) | **POST** /v1/webhooks/{id}/test | Fire a test to one webhook: test.ping (json/zapier) or a test message (chat types), or a sample of any event (body {\&quot;event\&quot;:\&quot;order.created\&quot;}, payload marked test: true).
 [**delete_webhook**](WebhooksApi.md#delete_webhook) | **DELETE** /v1/webhooks/{id} | Delete a webhook endpoint.
 [**get_webhook_stream**](WebhooksApi.md#get_webhook_stream) | **GET** /v1/webhooks/stream | Stream this account&#39;s webhook events as they happen (SSE).
 [**list_webhook_deliveries**](WebhooksApi.md#list_webhook_deliveries) | **GET** /v1/webhooks/{id}/deliveries | List deliveries to one webhook (30 days, newest first): event, status, attempts, last HTTP status and error, payload.
-[**list_webhooks**](WebhooksApi.md#list_webhooks) | **GET** /v1/webhooks | List your registered webhook endpoints.
+[**list_webhook_events**](WebhooksApi.md#list_webhook_events) | **GET** /v1/webhooks/events | List every webhook event you can subscribe to: id, group (family), label, description, and whether a workflow can start on it.
+[**list_webhook_types**](WebhooksApi.md#list_webhook_types) | **GET** /v1/webhooks/types | List webhook types (json, slack, discord, teams, telegram, google_chat, mattermost, zapier) with their fields and hosts.
+[**list_webhooks**](WebhooksApi.md#list_webhooks) | **GET** /v1/webhooks | List your webhooks of every type. Optional: q (url, name, label or app), status (healthy|failing|disabled), event, kind, failing&#x3D;true, page, pageSize.
+[**update_webhook**](WebhooksApi.md#update_webhook) | **PATCH** /v1/webhooks/{id} | Edit a webhook: name, description, events, enabled, eventDelivery, and its destination fields (url, botToken, chatId, channel, headers). The type never changes.
 
 
 # **create_webhook**
-> CreateWebhookResponse create_webhook()
+> CreateWebhookResponse create_webhook(create_webhook_request)
 
-Register a webhook endpoint (returns the signing secret once).
+Register a webhook of any type (kind: json|slack|discord|teams|telegram|google_chat|mattermost|zapier; default json). eventDelivery false = automation only (notify.* steps). Returns the signing secret once (json).
 
 ### Example
 
@@ -26,6 +30,7 @@ Register a webhook endpoint (returns the signing secret once).
 import time
 import crossly
 from crossly.api import webhooks_api
+from crossly.model.webhook.create_webhook_request import CreateWebhookRequest
 from crossly.model.common.error import Error
 from crossly.model.webhook.create_webhook_response import CreateWebhookResponse
 from pprint import pprint
@@ -49,11 +54,27 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = webhooks_api.WebhooksApi(api_client)
+    create_webhook_request = CreateWebhookRequest(
+        kind="json",
+        url="url_example",
+        bot_token="bot_token_example",
+        chat_id="chat_id_example",
+        channel="channel_example",
+        headers={
+            "key": None,
+        },
+        events=[
+            "events_example",
+        ],
+        description="description_example",
+        name="name_example",
+        event_delivery=True,
+    ) # CreateWebhookRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
-        # Register a webhook endpoint (returns the signing secret once).
-        api_response = api_instance.create_webhook()
+        # Register a webhook of any type (kind: json|slack|discord|teams|telegram|google_chat|mattermost|zapier; default json). eventDelivery false = automation only (notify.* steps). Returns the signing secret once (json).
+        api_response = api_instance.create_webhook(create_webhook_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WebhooksApi->create_webhook: %s\n" % e)
@@ -61,7 +82,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_webhook_request** | **CreateWebhookRequest**|  |
 
 ### Return type
 
@@ -73,7 +97,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -175,10 +199,12 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
-# **create_webhook_test**
-> CreateWebhookTestResponse create_webhook_test(id)
+# **create_webhook_rotate_secret**
+> CreateWebhookRotateSecretResponse create_webhook_rotate_secret(id)
 
-Fire a test delivery to one webhook: test.ping, or a sample of any event (body {\"event\":\"order.created\"}, payload marked test: true).
+Rotate the signing secret of a webhook, keeping its id, events and delivery history.
+
+Returns the new `secret` once. Every delivery from this moment on, retries of earlier deliveries included, is signed with it: update the receiver as soon as you have it. Only signed (json) webhooks have a secret; other types answer 400.
 
 ### Example
 
@@ -188,7 +214,7 @@ Fire a test delivery to one webhook: test.ping, or a sample of any event (body {
 import time
 import crossly
 from crossly.api import webhooks_api
-from crossly.model.webhook.create_webhook_test_response import CreateWebhookTestResponse
+from crossly.model.webhook.create_webhook_rotate_secret_response import CreateWebhookRotateSecretResponse
 from crossly.model.common.error import Error
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -215,11 +241,11 @@ with crossly.ApiClient(configuration) as api_client:
 
     # example passing only required values which don't have defaults set
     try:
-        # Fire a test delivery to one webhook: test.ping, or a sample of any event (body {\"event\":\"order.created\"}, payload marked test: true).
-        api_response = api_instance.create_webhook_test(id)
+        # Rotate the signing secret of a webhook, keeping its id, events and delivery history.
+        api_response = api_instance.create_webhook_rotate_secret(id)
         pprint(api_response)
     except crossly.ApiException as e:
-        print("Exception when calling WebhooksApi->create_webhook_test: %s\n" % e)
+        print("Exception when calling WebhooksApi->create_webhook_rotate_secret: %s\n" % e)
 ```
 
 
@@ -231,7 +257,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**CreateWebhookTestResponse**
+**CreateWebhookRotateSecretResponse**
 
 ### Authorization
 
@@ -240,6 +266,102 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
  - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**400** | Error |  -  |
+**401** | Error |  -  |
+**403** | Error |  -  |
+**404** | Error |  -  |
+**429** | Error |  -  |
+**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **create_webhook_test**
+> CreateWebhookTestResponse create_webhook_test(id)
+
+Fire a test to one webhook: test.ping (json/zapier) or a test message (chat types), or a sample of any event (body {\"event\":\"order.created\"}, payload marked test: true).
+
+### Example
+
+* Bearer Authentication (PersonalAccessToken):
+
+```python
+import time
+import crossly
+from crossly.api import webhooks_api
+from crossly.model.webhook.create_webhook_test_response import CreateWebhookTestResponse
+from crossly.model.webhook.create_webhook_test_request import CreateWebhookTestRequest
+from crossly.model.common.error import Error
+from pprint import pprint
+# Defining the host is optional and defaults to https://crossly.net/api
+# See configuration.py for a list of all supported configuration parameters.
+configuration = crossly.Configuration(
+    host = "https://crossly.net/api"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure Bearer authorization: PersonalAccessToken
+configuration = crossly.Configuration(
+    access_token = 'YOUR_BEARER_TOKEN'
+)
+
+# Enter a context with an instance of the API client
+with crossly.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = webhooks_api.WebhooksApi(api_client)
+    id = "id_example" # str | 
+    create_webhook_test_request = CreateWebhookTestRequest(
+        event="event_example",
+    ) # CreateWebhookTestRequest |  (optional)
+
+    # example passing only required values which don't have defaults set
+    try:
+        # Fire a test to one webhook: test.ping (json/zapier) or a test message (chat types), or a sample of any event (body {\"event\":\"order.created\"}, payload marked test: true).
+        api_response = api_instance.create_webhook_test(id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling WebhooksApi->create_webhook_test: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Fire a test to one webhook: test.ping (json/zapier) or a test message (chat types), or a sample of any event (body {\"event\":\"order.created\"}, payload marked test: true).
+        api_response = api_instance.create_webhook_test(id, create_webhook_test_request=create_webhook_test_request)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling WebhooksApi->create_webhook_test: %s\n" % e)
+```
+
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **str**|  |
+ **create_webhook_test_request** | **CreateWebhookTestRequest**|  | [optional]
+
+### Return type
+
+**CreateWebhookTestResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -513,10 +635,166 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
+# **list_webhook_events**
+> ListWebhookEventsResponse list_webhook_events()
+
+List every webhook event you can subscribe to: id, group (family), label, description, and whether a workflow can start on it.
+
+### Example
+
+* Bearer Authentication (PersonalAccessToken):
+
+```python
+import time
+import crossly
+from crossly.api import webhooks_api
+from crossly.model.common.error import Error
+from crossly.model.webhook.list_webhook_events_response import ListWebhookEventsResponse
+from pprint import pprint
+# Defining the host is optional and defaults to https://crossly.net/api
+# See configuration.py for a list of all supported configuration parameters.
+configuration = crossly.Configuration(
+    host = "https://crossly.net/api"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure Bearer authorization: PersonalAccessToken
+configuration = crossly.Configuration(
+    access_token = 'YOUR_BEARER_TOKEN'
+)
+
+# Enter a context with an instance of the API client
+with crossly.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = webhooks_api.WebhooksApi(api_client)
+
+    # example, this endpoint has no required or optional parameters
+    try:
+        # List every webhook event you can subscribe to: id, group (family), label, description, and whether a workflow can start on it.
+        api_response = api_instance.list_webhook_events()
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling WebhooksApi->list_webhook_events: %s\n" % e)
+```
+
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+**ListWebhookEventsResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**400** | Error |  -  |
+**401** | Error |  -  |
+**403** | Error |  -  |
+**404** | Error |  -  |
+**429** | Error |  -  |
+**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **list_webhook_types**
+> ListWebhookTypesResponse list_webhook_types()
+
+List webhook types (json, slack, discord, teams, telegram, google_chat, mattermost, zapier) with their fields and hosts.
+
+### Example
+
+* Bearer Authentication (PersonalAccessToken):
+
+```python
+import time
+import crossly
+from crossly.api import webhooks_api
+from crossly.model.common.error import Error
+from crossly.model.webhook.list_webhook_types_response import ListWebhookTypesResponse
+from pprint import pprint
+# Defining the host is optional and defaults to https://crossly.net/api
+# See configuration.py for a list of all supported configuration parameters.
+configuration = crossly.Configuration(
+    host = "https://crossly.net/api"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure Bearer authorization: PersonalAccessToken
+configuration = crossly.Configuration(
+    access_token = 'YOUR_BEARER_TOKEN'
+)
+
+# Enter a context with an instance of the API client
+with crossly.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = webhooks_api.WebhooksApi(api_client)
+
+    # example, this endpoint has no required or optional parameters
+    try:
+        # List webhook types (json, slack, discord, teams, telegram, google_chat, mattermost, zapier) with their fields and hosts.
+        api_response = api_instance.list_webhook_types()
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling WebhooksApi->list_webhook_types: %s\n" % e)
+```
+
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+**ListWebhookTypesResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**400** | Error |  -  |
+**401** | Error |  -  |
+**403** | Error |  -  |
+**404** | Error |  -  |
+**429** | Error |  -  |
+**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
 # **list_webhooks**
 > ListWebhooksResponse list_webhooks()
 
-List your registered webhook endpoints.
+List your webhooks of every type. Optional: q (url, name, label or app), status (healthy|failing|disabled), event, kind, failing=true, page, pageSize.
 
 ### Example
 
@@ -552,7 +830,7 @@ with crossly.ApiClient(configuration) as api_client:
 
     # example, this endpoint has no required or optional parameters
     try:
-        # List your registered webhook endpoints.
+        # List your webhooks of every type. Optional: q (url, name, label or app), status (healthy|failing|disabled), event, kind, failing=true, page, pageSize.
         api_response = api_instance.list_webhooks()
         pprint(api_response)
     except crossly.ApiException as e:
@@ -574,6 +852,116 @@ This endpoint does not need any parameter.
 ### HTTP request headers
 
  - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**400** | Error |  -  |
+**401** | Error |  -  |
+**403** | Error |  -  |
+**404** | Error |  -  |
+**429** | Error |  -  |
+**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **update_webhook**
+> UpdateWebhookResponse update_webhook(id)
+
+Edit a webhook: name, description, events, enabled, eventDelivery, and its destination fields (url, botToken, chatId, channel, headers). The type never changes.
+
+### Example
+
+* Bearer Authentication (PersonalAccessToken):
+
+```python
+import time
+import crossly
+from crossly.api import webhooks_api
+from crossly.model.webhook.update_webhook_request import UpdateWebhookRequest
+from crossly.model.common.error import Error
+from crossly.model.webhook.update_webhook_response import UpdateWebhookResponse
+from pprint import pprint
+# Defining the host is optional and defaults to https://crossly.net/api
+# See configuration.py for a list of all supported configuration parameters.
+configuration = crossly.Configuration(
+    host = "https://crossly.net/api"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure Bearer authorization: PersonalAccessToken
+configuration = crossly.Configuration(
+    access_token = 'YOUR_BEARER_TOKEN'
+)
+
+# Enter a context with an instance of the API client
+with crossly.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = webhooks_api.WebhooksApi(api_client)
+    id = "id_example" # str | 
+    update_webhook_request = UpdateWebhookRequest(
+        kind="json",
+        url="url_example",
+        bot_token="bot_token_example",
+        chat_id="chat_id_example",
+        channel="channel_example",
+        headers={
+            "key": None,
+        },
+        events=[
+            "events_example",
+        ],
+        description="description_example",
+        name="name_example",
+        event_delivery=True,
+        enabled=True,
+    ) # UpdateWebhookRequest |  (optional)
+
+    # example passing only required values which don't have defaults set
+    try:
+        # Edit a webhook: name, description, events, enabled, eventDelivery, and its destination fields (url, botToken, chatId, channel, headers). The type never changes.
+        api_response = api_instance.update_webhook(id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling WebhooksApi->update_webhook: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Edit a webhook: name, description, events, enabled, eventDelivery, and its destination fields (url, botToken, chatId, channel, headers). The type never changes.
+        api_response = api_instance.update_webhook(id, update_webhook_request=update_webhook_request)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling WebhooksApi->update_webhook: %s\n" % e)
+```
+
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **str**|  |
+ **update_webhook_request** | **UpdateWebhookRequest**|  | [optional]
+
+### Return type
+
+**UpdateWebhookResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 

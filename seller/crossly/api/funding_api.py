@@ -21,16 +21,27 @@ from crossly.model_utils import (  # noqa: F401
     none_type,
     validate_and_convert_types
 )
+from crossly.model.funding.create_funding_apply_request import CreateFundingApplyRequest
 from crossly.model.funding.create_funding_apply_response import CreateFundingApplyResponse
+from crossly.model.funding.create_funding_draw_quote_request import CreateFundingDrawQuoteRequest
 from crossly.model.funding.create_funding_draw_quote_response import CreateFundingDrawQuoteResponse
 from crossly.model.funding.create_funding_draw_reject_response import CreateFundingDrawRejectResponse
+from crossly.model.funding.create_funding_draw_request import CreateFundingDrawRequest
 from crossly.model.funding.create_funding_draw_response import CreateFundingDrawResponse
+from crossly.model.funding.create_funding_draw_use_request import CreateFundingDrawUseRequest
 from crossly.model.funding.create_funding_draw_use_response import CreateFundingDrawUseResponse
+from crossly.model.funding.create_funding_invoice_file_request import CreateFundingInvoiceFileRequest
 from crossly.model.funding.create_funding_invoice_file_response import CreateFundingInvoiceFileResponse
+from crossly.model.funding.create_funding_pay_crossly_fee_request import CreateFundingPayCrosslyFeeRequest
 from crossly.model.funding.create_funding_pay_crossly_fee_response import CreateFundingPayCrosslyFeeResponse
+from crossly.model.funding.create_funding_pay_shipping_label_request import CreateFundingPayShippingLabelRequest
 from crossly.model.funding.create_funding_pay_shipping_label_response import CreateFundingPayShippingLabelResponse
+from crossly.model.funding.create_funding_pay_vault_fee_request import CreateFundingPayVaultFeeRequest
 from crossly.model.funding.create_funding_pay_vault_fee_response import CreateFundingPayVaultFeeResponse
+from crossly.model.funding.create_funding_pool_stake_request import CreateFundingPoolStakeRequest
 from crossly.model.funding.create_funding_pool_stake_response import CreateFundingPoolStakeResponse
+from crossly.model.funding.create_funding_pool_unstake_request import CreateFundingPoolUnstakeRequest
+from crossly.model.funding.create_funding_repay_request import CreateFundingRepayRequest
 from crossly.model.funding.create_funding_repay_response import CreateFundingRepayResponse
 from crossly.model.funding.delete_funding_member_response import DeleteFundingMemberResponse
 from crossly.model.common.error import Error
@@ -38,6 +49,7 @@ from crossly.model.common.funding_pool_response import FundingPoolResponse
 from crossly.model.funding.get_funding_control_response import GetFundingControlResponse
 from crossly.model.funding.get_funding_draw_invoice_response import GetFundingDrawInvoiceResponse
 from crossly.model.funding.get_funding_draw_response import GetFundingDrawResponse
+from crossly.model.funding.get_funding_invoice_advance_eligibility_response import GetFundingInvoiceAdvanceEligibilityResponse
 from crossly.model.funding.get_funding_line_response import GetFundingLineResponse
 from crossly.model.funding.get_funding_offer_response import GetFundingOfferResponse
 from crossly.model.funding.get_funding_pool_response import GetFundingPoolResponse
@@ -47,8 +59,12 @@ from crossly.model.funding.list_funding_approvals_response import ListFundingApp
 from crossly.model.funding.list_funding_draws_response import ListFundingDrawsResponse
 from crossly.model.funding.list_funding_receipts_response import ListFundingReceiptsResponse
 from crossly.model.funding.list_funding_repayments_response import ListFundingRepaymentsResponse
+from crossly.model.common.note_request import NoteRequest
+from crossly.model.funding.update_funding_autorepay_request import UpdateFundingAutorepayRequest
 from crossly.model.funding.update_funding_autorepay_response import UpdateFundingAutorepayResponse
+from crossly.model.funding.update_funding_control_request import UpdateFundingControlRequest
 from crossly.model.funding.update_funding_control_response import UpdateFundingControlResponse
+from crossly.model.funding.update_funding_member_request import UpdateFundingMemberRequest
 from crossly.model.funding.update_funding_member_response import UpdateFundingMemberResponse
 
 
@@ -76,8 +92,11 @@ class FundingApi(object):
             },
             params_map={
                 'all': [
+                    'create_funding_apply_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_funding_apply_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -91,10 +110,13 @@ class FundingApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_funding_apply_request':
+                        (CreateFundingApplyRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_funding_apply_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -103,7 +125,9 @@ class FundingApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -120,8 +144,11 @@ class FundingApi(object):
             },
             params_map={
                 'all': [
+                    'create_funding_draw_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_funding_draw_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -135,10 +162,13 @@ class FundingApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_funding_draw_request':
+                        (CreateFundingDrawRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_funding_draw_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -147,7 +177,9 @@ class FundingApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -165,6 +197,7 @@ class FundingApi(object):
             params_map={
                 'all': [
                     'id',
+                    'note_request',
                 ],
                 'required': [
                     'id',
@@ -184,12 +217,15 @@ class FundingApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'note_request':
+                        (NoteRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'note_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -198,7 +234,9 @@ class FundingApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -215,8 +253,11 @@ class FundingApi(object):
             },
             params_map={
                 'all': [
+                    'create_funding_draw_quote_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_funding_draw_quote_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -230,10 +271,13 @@ class FundingApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_funding_draw_quote_request':
+                        (CreateFundingDrawQuoteRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_funding_draw_quote_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -242,7 +286,9 @@ class FundingApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -260,6 +306,7 @@ class FundingApi(object):
             params_map={
                 'all': [
                     'id',
+                    'note_request',
                 ],
                 'required': [
                     'id',
@@ -279,12 +326,15 @@ class FundingApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'note_request':
+                        (NoteRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'note_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -293,7 +343,9 @@ class FundingApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -310,8 +362,11 @@ class FundingApi(object):
             },
             params_map={
                 'all': [
+                    'create_funding_draw_use_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_funding_draw_use_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -325,10 +380,13 @@ class FundingApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_funding_draw_use_request':
+                        (CreateFundingDrawUseRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_funding_draw_use_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -337,7 +395,9 @@ class FundingApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -354,8 +414,11 @@ class FundingApi(object):
             },
             params_map={
                 'all': [
+                    'create_funding_invoice_file_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_funding_invoice_file_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -369,10 +432,13 @@ class FundingApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_funding_invoice_file_request':
+                        (CreateFundingInvoiceFileRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_funding_invoice_file_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -381,7 +447,9 @@ class FundingApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -398,8 +466,11 @@ class FundingApi(object):
             },
             params_map={
                 'all': [
+                    'create_funding_pay_crossly_fee_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_funding_pay_crossly_fee_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -413,10 +484,13 @@ class FundingApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_funding_pay_crossly_fee_request':
+                        (CreateFundingPayCrosslyFeeRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_funding_pay_crossly_fee_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -425,7 +499,9 @@ class FundingApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -442,8 +518,11 @@ class FundingApi(object):
             },
             params_map={
                 'all': [
+                    'create_funding_pay_shipping_label_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_funding_pay_shipping_label_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -457,10 +536,13 @@ class FundingApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_funding_pay_shipping_label_request':
+                        (CreateFundingPayShippingLabelRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_funding_pay_shipping_label_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -469,7 +551,9 @@ class FundingApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -486,8 +570,11 @@ class FundingApi(object):
             },
             params_map={
                 'all': [
+                    'create_funding_pay_vault_fee_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_funding_pay_vault_fee_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -501,10 +588,13 @@ class FundingApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_funding_pay_vault_fee_request':
+                        (CreateFundingPayVaultFeeRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_funding_pay_vault_fee_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -513,7 +603,9 @@ class FundingApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -530,8 +622,11 @@ class FundingApi(object):
             },
             params_map={
                 'all': [
+                    'create_funding_pool_stake_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_funding_pool_stake_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -545,10 +640,13 @@ class FundingApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_funding_pool_stake_request':
+                        (CreateFundingPoolStakeRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_funding_pool_stake_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -557,7 +655,9 @@ class FundingApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -574,8 +674,11 @@ class FundingApi(object):
             },
             params_map={
                 'all': [
+                    'create_funding_pool_unstake_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_funding_pool_unstake_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -589,10 +692,13 @@ class FundingApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_funding_pool_unstake_request':
+                        (CreateFundingPoolUnstakeRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_funding_pool_unstake_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -601,7 +707,9 @@ class FundingApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -713,8 +821,11 @@ class FundingApi(object):
             },
             params_map={
                 'all': [
+                    'create_funding_repay_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_funding_repay_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -728,10 +839,13 @@ class FundingApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_funding_repay_request':
+                        (CreateFundingRepayRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_funding_repay_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -740,7 +854,9 @@ class FundingApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -929,6 +1045,50 @@ class FundingApi(object):
                 },
                 'location_map': {
                     'id': 'path',
+                },
+                'collection_format_map': {
+                }
+            },
+            headers_map={
+                'accept': [
+                    'application/json'
+                ],
+                'content_type': [],
+            },
+            api_client=api_client
+        )
+        self.get_funding_invoice_advance_eligibility_endpoint = _Endpoint(
+            settings={
+                'response_type': (GetFundingInvoiceAdvanceEligibilityResponse,),
+                'auth': [
+                    'PersonalAccessToken'
+                ],
+                'endpoint_path': '/v1/funding/invoice-advance-eligibility',
+                'operation_id': 'get_funding_invoice_advance_eligibility',
+                'http_method': 'GET',
+                'servers': None,
+            },
+            params_map={
+                'all': [
+                ],
+                'required': [],
+                'nullable': [
+                ],
+                'enum': [
+                ],
+                'validation': [
+                ]
+            },
+            root_map={
+                'validations': {
+                },
+                'allowed_values': {
+                },
+                'openapi_types': {
+                },
+                'attribute_map': {
+                },
+                'location_map': {
                 },
                 'collection_format_map': {
                 }
@@ -1306,6 +1466,7 @@ class FundingApi(object):
             },
             params_map={
                 'all': [
+                    'limit',
                 ],
                 'required': [],
                 'nullable': [
@@ -1321,10 +1482,14 @@ class FundingApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'limit':
+                        (float,),
                 },
                 'attribute_map': {
+                    'limit': 'limit',
                 },
                 'location_map': {
+                    'limit': 'query',
                 },
                 'collection_format_map': {
                 }
@@ -1394,8 +1559,11 @@ class FundingApi(object):
             },
             params_map={
                 'all': [
+                    'update_funding_autorepay_request',
                 ],
-                'required': [],
+                'required': [
+                    'update_funding_autorepay_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -1409,10 +1577,13 @@ class FundingApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'update_funding_autorepay_request':
+                        (UpdateFundingAutorepayRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'update_funding_autorepay_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -1421,7 +1592,9 @@ class FundingApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -1438,8 +1611,11 @@ class FundingApi(object):
             },
             params_map={
                 'all': [
+                    'update_funding_control_request',
                 ],
-                'required': [],
+                'required': [
+                    'update_funding_control_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -1453,10 +1629,13 @@ class FundingApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'update_funding_control_request':
+                        (UpdateFundingControlRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'update_funding_control_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -1465,7 +1644,9 @@ class FundingApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -1483,9 +1664,11 @@ class FundingApi(object):
             params_map={
                 'all': [
                     'member_user_id',
+                    'update_funding_member_request',
                 ],
                 'required': [
                     'member_user_id',
+                    'update_funding_member_request',
                 ],
                 'nullable': [
                 ],
@@ -1502,12 +1685,15 @@ class FundingApi(object):
                 'openapi_types': {
                     'member_user_id':
                         (str,),
+                    'update_funding_member_request':
+                        (UpdateFundingMemberRequest,),
                 },
                 'attribute_map': {
                     'member_user_id': 'memberUserId',
                 },
                 'location_map': {
                     'member_user_id': 'path',
+                    'update_funding_member_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -1516,13 +1702,16 @@ class FundingApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
 
     def create_funding_apply(
         self,
+        create_funding_apply_request,
         **kwargs
     ):
         """Apply for Crossly Funding. Decided at once on the checklist rules: approved opens your line (limit = 25% of 90 days of settled Crossly payouts), declined lists why, needs_review goes to a person.  # noqa: E501
@@ -1530,9 +1719,11 @@ class FundingApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_funding_apply(async_req=True)
+        >>> thread = api.create_funding_apply(create_funding_apply_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_funding_apply_request (CreateFundingApplyRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -1591,10 +1782,13 @@ class FundingApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_funding_apply_request'] = \
+            create_funding_apply_request
         return self.create_funding_apply_endpoint.call_with_http_info(**kwargs)
 
     def create_funding_draw(
         self,
+        create_funding_draw_request,
         **kwargs
     ):
         """Draw on your line for a supplier order. Send the supplier, the invoice (an uploaded invoiceFileId from POST /v1/funding/invoice-files, a reference, or a URL) and the APR from the quote you accepted (acceptedAprBps); refused if your rate changed. The advance is held as in-platform Crossly balance, never cash. Idempotent on idempotencyKey.  # noqa: E501
@@ -1602,9 +1796,11 @@ class FundingApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_funding_draw(async_req=True)
+        >>> thread = api.create_funding_draw(create_funding_draw_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_funding_draw_request (CreateFundingDrawRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -1663,6 +1859,8 @@ class FundingApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_funding_draw_request'] = \
+            create_funding_draw_request
         return self.create_funding_draw_endpoint.call_with_http_info(**kwargs)
 
     def create_funding_draw_approve(
@@ -1682,6 +1880,7 @@ class FundingApi(object):
             id (str):
 
         Keyword Args:
+            note_request (NoteRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -1744,6 +1943,7 @@ class FundingApi(object):
 
     def create_funding_draw_quote(
         self,
+        create_funding_draw_quote_request,
         **kwargs
     ):
         """The disclosure for a draw of amountCents: APR, the simple-interest fee for the full term, the total and the due date, plus your available headroom. Nothing is drawn.  # noqa: E501
@@ -1751,9 +1951,11 @@ class FundingApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_funding_draw_quote(async_req=True)
+        >>> thread = api.create_funding_draw_quote(create_funding_draw_quote_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_funding_draw_quote_request (CreateFundingDrawQuoteRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -1812,6 +2014,8 @@ class FundingApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_funding_draw_quote_request'] = \
+            create_funding_draw_quote_request
         return self.create_funding_draw_quote_endpoint.call_with_http_info(**kwargs)
 
     def create_funding_draw_reject(
@@ -1831,6 +2035,7 @@ class FundingApi(object):
             id (str):
 
         Keyword Args:
+            note_request (NoteRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -1893,6 +2098,7 @@ class FundingApi(object):
 
     def create_funding_draw_use(
         self,
+        create_funding_draw_use_request,
         **kwargs
     ):
         """Request a draw for an approved use. Refused by the spend controls, held for approval (stage requested — no debt until disbursed), or disbursed at once as restricted funding CBX. A DEBT with interest: show the disclosure first.  # noqa: E501
@@ -1900,9 +2106,11 @@ class FundingApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_funding_draw_use(async_req=True)
+        >>> thread = api.create_funding_draw_use(create_funding_draw_use_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_funding_draw_use_request (CreateFundingDrawUseRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -1961,10 +2169,13 @@ class FundingApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_funding_draw_use_request'] = \
+            create_funding_draw_use_request
         return self.create_funding_draw_use_endpoint.call_with_http_info(**kwargs)
 
     def create_funding_invoice_file(
         self,
+        create_funding_invoice_file_request,
         **kwargs
     ):
         """Sign an upload for a supplier invoice: a PDF or image (application/pdf, image/jpeg, image/png, image/webp, image/heic) of at most 15 MB. PUT the bytes to uploadUrl with the same Content-Type and exactly contentLength bytes, then draw with invoiceFileId = file.id. Stored privately; one draw per file.  # noqa: E501
@@ -1972,9 +2183,11 @@ class FundingApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_funding_invoice_file(async_req=True)
+        >>> thread = api.create_funding_invoice_file(create_funding_invoice_file_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_funding_invoice_file_request (CreateFundingInvoiceFileRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -2033,10 +2246,13 @@ class FundingApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_funding_invoice_file_request'] = \
+            create_funding_invoice_file_request
         return self.create_funding_invoice_file_endpoint.call_with_http_info(**kwargs)
 
     def create_funding_pay_crossly_fee(
         self,
+        create_funding_pay_crossly_fee_request,
         **kwargs
     ):
         """Pay an open invoice of your Crossly plan with restricted funding CBX (no card is charged; the invoice is marked paid). Idempotent per invoice.  # noqa: E501
@@ -2044,9 +2260,11 @@ class FundingApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_funding_pay_crossly_fee(async_req=True)
+        >>> thread = api.create_funding_pay_crossly_fee(create_funding_pay_crossly_fee_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_funding_pay_crossly_fee_request (CreateFundingPayCrosslyFeeRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -2105,10 +2323,13 @@ class FundingApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_funding_pay_crossly_fee_request'] = \
+            create_funding_pay_crossly_fee_request
         return self.create_funding_pay_crossly_fee_endpoint.call_with_http_info(**kwargs)
 
     def create_funding_pay_shipping_label(
         self,
+        create_funding_pay_shipping_label_request,
         **kwargs
     ):
         """Top up your shipping wallet with restricted funding CBX; labels you buy are then debited from it. Idempotent on idempotencyKey. Refused when the spend controls forbid shipping labels or it is over your approval threshold with no approved draw.  # noqa: E501
@@ -2116,9 +2337,11 @@ class FundingApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_funding_pay_shipping_label(async_req=True)
+        >>> thread = api.create_funding_pay_shipping_label(create_funding_pay_shipping_label_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_funding_pay_shipping_label_request (CreateFundingPayShippingLabelRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -2177,10 +2400,13 @@ class FundingApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_funding_pay_shipping_label_request'] = \
+            create_funding_pay_shipping_label_request
         return self.create_funding_pay_shipping_label_endpoint.call_with_http_info(**kwargs)
 
     def create_funding_pay_vault_fee(
         self,
+        create_funding_pay_vault_fee_request,
         **kwargs
     ):
         """Ship a stored Vault unit home and pay its fee (shipping, storage owed, early withdrawal) with restricted funding CBX instead of your card.  # noqa: E501
@@ -2188,9 +2414,11 @@ class FundingApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_funding_pay_vault_fee(async_req=True)
+        >>> thread = api.create_funding_pay_vault_fee(create_funding_pay_vault_fee_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_funding_pay_vault_fee_request (CreateFundingPayVaultFeeRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -2249,10 +2477,13 @@ class FundingApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_funding_pay_vault_fee_request'] = \
+            create_funding_pay_vault_fee_request
         return self.create_funding_pay_vault_fee_endpoint.call_with_http_info(**kwargs)
 
     def create_funding_pool_stake(
         self,
+        create_funding_pool_stake_request,
         **kwargs
     ):
         """Stake earned CBX into the funding pool. Refused, with the reason, until the pool is live and staking is open.  # noqa: E501
@@ -2260,9 +2491,11 @@ class FundingApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_funding_pool_stake(async_req=True)
+        >>> thread = api.create_funding_pool_stake(create_funding_pool_stake_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_funding_pool_stake_request (CreateFundingPoolStakeRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -2321,10 +2554,13 @@ class FundingApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_funding_pool_stake_request'] = \
+            create_funding_pool_stake_request
         return self.create_funding_pool_stake_endpoint.call_with_http_info(**kwargs)
 
     def create_funding_pool_unstake(
         self,
+        create_funding_pool_unstake_request,
         **kwargs
     ):
         """Queue an unstake. Paid first-in first-out once your lockup has passed.  # noqa: E501
@@ -2332,9 +2568,11 @@ class FundingApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_funding_pool_unstake(async_req=True)
+        >>> thread = api.create_funding_pool_unstake(create_funding_pool_unstake_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_funding_pool_unstake_request (CreateFundingPoolUnstakeRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -2393,6 +2631,8 @@ class FundingApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_funding_pool_unstake_request'] = \
+            create_funding_pool_unstake_request
         return self.create_funding_pool_unstake_endpoint.call_with_http_info(**kwargs)
 
     def create_funding_pool_unstake_cancel(
@@ -2546,6 +2786,7 @@ class FundingApi(object):
 
     def create_funding_repay(
         self,
+        create_funding_repay_request,
         **kwargs
     ):
         """Repay. source \"balance\" (default) takes it from your available Stripe payout balance and applies it at once. source \"card\" returns a PaymentIntent client secret to confirm with Stripe; source \"checkout\" returns checkoutUrl, a hosted Stripe Checkout page the seller pays on (no Stripe SDK needed). source \"cbx\" pays early from your EARNED CBX at the obligation rate (granted and funding CBX never repay a line) and applies at once. Card and checkout apply when the payment succeeds. Never more than you owe; idempotent on idempotencyKey.  # noqa: E501
@@ -2553,9 +2794,11 @@ class FundingApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_funding_repay(async_req=True)
+        >>> thread = api.create_funding_repay(create_funding_repay_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_funding_repay_request (CreateFundingRepayRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -2614,6 +2857,8 @@ class FundingApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_funding_repay_request'] = \
+            create_funding_repay_request
         return self.create_funding_repay_endpoint.call_with_http_info(**kwargs)
 
     def delete_funding_member(
@@ -2918,6 +3163,78 @@ class FundingApi(object):
         kwargs['id'] = \
             id
         return self.get_funding_draw_invoice_endpoint.call_with_http_info(**kwargs)
+
+    def get_funding_invoice_advance_eligibility(
+        self,
+        **kwargs
+    ):
+        """What your Crossly Funding line could advance against your open wholesale invoices: per invoice its balance due, the advance at the rate (80%), what the line can cover now within its headroom (earliest due first), and why not (overdue, no line, line unavailable, over headroom). Eligibility only: an advance cannot be drawn against an invoice yet. X-Storefront-Id narrows to one store.  # noqa: E501
+
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.get_funding_invoice_advance_eligibility(async_req=True)
+        >>> result = thread.get()
+
+
+        Keyword Args:
+            _return_http_data_only (bool): response data without head status
+                code and headers. Default is True.
+            _preload_content (bool): if False, the urllib3.HTTPResponse object
+                will be returned without reading/decoding response data.
+                Default is True.
+            _request_timeout (int/float/tuple): timeout setting for this request. If
+                one number provided, it will be total request timeout. It can also
+                be a pair (tuple) of (connection, read) timeouts.
+                Default is None.
+            _check_input_type (bool): specifies if type checking
+                should be done one the data sent to the server.
+                Default is True.
+            _check_return_type (bool): specifies if type checking
+                should be done one the data received from the server.
+                Default is True.
+            _spec_property_naming (bool): True if the variable names in the input data
+                are serialized names, as specified in the OpenAPI document.
+                False if the variable names in the input data
+                are pythonic names, e.g. snake case (default)
+            _content_type (str/None): force body content-type.
+                Default is None and content-type will be predicted by allowed
+                content-types and body.
+            _host_index (int/None): specifies the index of the server
+                that we want to use.
+                Default is read from the configuration.
+            async_req (bool): execute request asynchronously
+
+        Returns:
+            GetFundingInvoiceAdvanceEligibilityResponse
+                If the method is called asynchronously, returns the request
+                thread.
+        """
+        kwargs['async_req'] = kwargs.get(
+            'async_req', False
+        )
+        kwargs['_return_http_data_only'] = kwargs.get(
+            '_return_http_data_only', True
+        )
+        kwargs['_preload_content'] = kwargs.get(
+            '_preload_content', True
+        )
+        kwargs['_request_timeout'] = kwargs.get(
+            '_request_timeout', None
+        )
+        kwargs['_check_input_type'] = kwargs.get(
+            '_check_input_type', True
+        )
+        kwargs['_check_return_type'] = kwargs.get(
+            '_check_return_type', True
+        )
+        kwargs['_spec_property_naming'] = kwargs.get(
+            '_spec_property_naming', False
+        )
+        kwargs['_content_type'] = kwargs.get(
+            '_content_type')
+        kwargs['_host_index'] = kwargs.get('_host_index')
+        return self.get_funding_invoice_advance_eligibility_endpoint.call_with_http_info(**kwargs)
 
     def get_funding_line(
         self,
@@ -3509,6 +3826,7 @@ class FundingApi(object):
 
 
         Keyword Args:
+            limit (float): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -3641,6 +3959,7 @@ class FundingApi(object):
 
     def update_funding_autorepay(
         self,
+        update_funding_autorepay_request,
         **kwargs
     ):
         """Set the share of each Crossly payout applied to what you owe: a whole percent from 10 to 100 (default 20). Never more than you owe is taken.  # noqa: E501
@@ -3648,9 +3967,11 @@ class FundingApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.update_funding_autorepay(async_req=True)
+        >>> thread = api.update_funding_autorepay(update_funding_autorepay_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            update_funding_autorepay_request (UpdateFundingAutorepayRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -3709,10 +4030,13 @@ class FundingApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['update_funding_autorepay_request'] = \
+            update_funding_autorepay_request
         return self.update_funding_autorepay_endpoint.call_with_http_info(**kwargs)
 
     def update_funding_control(
         self,
+        update_funding_control_request,
         **kwargs
     ):
         """Change your funding spend controls. Enforced at every spend: wholesale checkout, labels, ads, Crossly and Vault fees.  # noqa: E501
@@ -3720,9 +4044,11 @@ class FundingApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.update_funding_control(async_req=True)
+        >>> thread = api.update_funding_control(update_funding_control_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            update_funding_control_request (UpdateFundingControlRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -3781,11 +4107,14 @@ class FundingApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['update_funding_control_request'] = \
+            update_funding_control_request
         return self.update_funding_control_endpoint.call_with_http_info(**kwargs)
 
     def update_funding_member(
         self,
         member_user_id,
+        update_funding_member_request,
         **kwargs
     ):
         """Set a team member’s funding limit (per draw or per month).  # noqa: E501
@@ -3793,11 +4122,12 @@ class FundingApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.update_funding_member(member_user_id, async_req=True)
+        >>> thread = api.update_funding_member(member_user_id, update_funding_member_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             member_user_id (str):
+            update_funding_member_request (UpdateFundingMemberRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -3858,5 +4188,7 @@ class FundingApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['member_user_id'] = \
             member_user_id
+        kwargs['update_funding_member_request'] = \
+            update_funding_member_request
         return self.update_funding_member_endpoint.call_with_http_info(**kwargs)
 

@@ -12,7 +12,7 @@ Method | HTTP request | Description
 
 
 # **create_comp_watchlist**
-> ListCompWatchlistsItem create_comp_watchlist()
+> ListCompWatchlistsItem create_comp_watchlist(create_comp_watchlist_request)
 
 Create a sold-comp watchlist.
 
@@ -24,8 +24,9 @@ Create a sold-comp watchlist.
 import time
 import crossly
 from crossly.api import comp_watchlists_api
+from crossly.model.comp.create_comp_watchlist_request import CreateCompWatchlistRequest
 from crossly.model.common.error import Error
-from crossly.model.common.list_comp_watchlists_item import ListCompWatchlistsItem
+from crossly.model.comp.list_comp_watchlists_item import ListCompWatchlistsItem
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -47,11 +48,20 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = comp_watchlists_api.CompWatchlistsApi(api_client)
+    create_comp_watchlist_request = CreateCompWatchlistRequest(
+        name="name_example",
+        brand=None,
+        category_main=None,
+        platform=None,
+        condition=None,
+        min_price=3.14,
+        max_price=3.14,
+    ) # CreateCompWatchlistRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Create a sold-comp watchlist.
-        api_response = api_instance.create_comp_watchlist()
+        api_response = api_instance.create_comp_watchlist(create_comp_watchlist_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling CompWatchlistsApi->create_comp_watchlist: %s\n" % e)
@@ -59,7 +69,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_comp_watchlist_request** | **CreateCompWatchlistRequest**|  |
 
 ### Return type
 
@@ -71,7 +84,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -102,7 +115,7 @@ Manually trigger a watchlist scrape.
 import time
 import crossly
 from crossly.api import comp_watchlists_api
-from crossly.model.common.create_comp_watchlist_scrape_response import CreateCompWatchlistScrapeResponse
+from crossly.model.comp.create_comp_watchlist_scrape_response import CreateCompWatchlistScrapeResponse
 from crossly.model.common.error import Error
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -266,7 +279,7 @@ Recent external sold comps matching this watchlist.
 import time
 import crossly
 from crossly.api import comp_watchlists_api
-from crossly.model.common.list_comp_watchlist_recent_response import ListCompWatchlistRecentResponse
+from crossly.model.comp.list_comp_watchlist_recent_response import ListCompWatchlistRecentResponse
 from crossly.model.common.error import Error
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -349,7 +362,7 @@ import time
 import crossly
 from crossly.api import comp_watchlists_api
 from crossly.model.common.error import Error
-from crossly.model.common.list_comp_watchlists_response import ListCompWatchlistsResponse
+from crossly.model.comp.list_comp_watchlists_response import ListCompWatchlistsResponse
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.

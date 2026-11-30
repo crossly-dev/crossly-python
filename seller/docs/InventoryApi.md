@@ -15,6 +15,7 @@ Method | HTTP request | Description
 [**create_inventory_catalog_match_refresh**](InventoryApi.md#create_inventory_catalog_match_refresh) | **POST** /v1/inventory/{id}/catalog-matches/refresh | Run catalog matching for one item now. An identifier (UPC, style code, catalogue number) that resolves to exactly one product links it; otherwise likely products are returned as suggestions to confirm.
 [**create_inventory_csv_export**](InventoryApi.md#create_inventory_csv_export) | **POST** /v1/inventory/csv/export | Export inventory as CSV. Round-trips back through csv/import.
 [**create_inventory_csv_import**](InventoryApi.md#create_inventory_csv_import) | **POST** /v1/inventory/csv/import | Import a CSV. Rows whose sku matches an existing item update it; others are added. Pass dryRun to preview.
+[**create_inventory_hold_release**](InventoryApi.md#create_inventory_hold_release) | **POST** /v1/inventory/holds/{holdId}/release | Release an inventory hold.
 [**create_inventory_label_rename**](InventoryApi.md#create_inventory_label_rename) | **POST** /v1/inventory/labels/rename | Rename a label across every inventory item.
 [**create_inventory_merge**](InventoryApi.md#create_inventory_merge) | **POST** /v1/inventory/merge | Merge inventory items that are the same physical item into one (stock is not summed).
 [**create_inventory_unit_identifier**](InventoryApi.md#create_inventory_unit_identifier) | **POST** /v1/inventory/{id}/units/identifiers | Record a serial, IMEI, or licence key against an inventory item.
@@ -35,7 +36,6 @@ Method | HTTP request | Description
 [**create_spatial_street_request_found**](InventoryApi.md#create_spatial_street_request_found) | **POST** /v1/spatial/streets/requests/{id}/found | Found an approved street, in CBX.
 [**delete_inventory**](InventoryApi.md#delete_inventory) | **DELETE** /v1/inventory/{id} | Soft-archive an inventory item.
 [**delete_spatial_street_plot**](InventoryApi.md#delete_spatial_street_plot) | **DELETE** /v1/spatial/streets/{slug}/plot | Take your shop off a street.
-[**get_analytic_inventory**](InventoryApi.md#get_analytic_inventory) | **GET** /v1/analytics/inventory | Unsold stock: aging buckets with cost, listed value and market value, the 20 listings most in need of attention, shelf value over time, cohort sell-through at the chosen maturity, listed vs sold velocity and data health.
 [**get_game_event_summary**](InventoryApi.md#get_game_event_summary) | **GET** /v1/games/events/{eventId}/summary | The results of one of your metaverse events (a Branding event of type scavenger_hunt or pack_break): for a hunt -- status, place, coins and clues, players, finishers, winners (place, masked name, when) and the rewards paid or failed per kind; for a pack break -- status, whether it is live on the stage, spots, spots sold and hits revealed. 404 for an event that is not a World event of yours.
 [**get_game_hunt_build**](InventoryApi.md#get_game_hunt_build) | **GET** /v1/games/hunts/{id}/build | One of your scavenger hunts as the in-world builder sees it: place, rules (days, time limit, hints, winners, ordered), rewards, the build document (coins and clue signs with positions), what still blocks publishing, and buildLink -- the Worlds app link that opens the builder. Read-only: coins are placed in the World.
 [**get_game_leaderboard**](InventoryApi.md#get_game_leaderboard) | **GET** /v1/games/leaderboards | Game leaderboards: for each of Price Guess (wins, then points), scavenger hunts (finished) and speed trades (won), the top ten this week (Monday 00:00 UTC on) under week and of all time under all -- rank, name, named, value and, for Price Guess, score. A name appears only for somebody who chose to be seen by name in Crossly World; everyone else is \&quot;A player\&quot; in their place.
@@ -82,6 +82,8 @@ Method | HTTP request | Description
 [**list_home_of_the_week**](InventoryApi.md#list_home_of_the_week) | **GET** /v1/homes/of-the-week | Home of the week: open homes by how many different people signed their guestbook in the last 7 days, most first.
 [**list_inventory**](InventoryApi.md#list_inventory) | **GET** /v1/inventory | List inventory items.
 [**list_inventory_activity**](InventoryApi.md#list_inventory_activity) | **GET** /v1/inventory/{id}/activity | Activity log for an inventory item (created/sold/edited/etc.).
+[**list_inventory_hold_issues**](InventoryApi.md#list_inventory_hold_issues) | **GET** /v1/inventory/holds/issues | List the stock problems the holds ledger finds.
+[**list_inventory_holds**](InventoryApi.md#list_inventory_holds) | **GET** /v1/inventory/{id}/holds | List the holds on an inventory item.
 [**list_inventory_ids**](InventoryApi.md#list_inventory_ids) | **GET** /v1/inventory/ids | Filter inventory → return matching id list.
 [**list_inventory_units**](InventoryApi.md#list_inventory_units) | **GET** /v1/inventory/{id}/units | List the individually identified units of an inventory item.
 [**list_job_appraisals**](InventoryApi.md#list_job_appraisals) | **GET** /v1/jobs/appraisals | Open price checks appraisers can answer (Collector level 3+ holding 3+ pieces in the category), newest first, optionally one market category. Each has its bounty; meta.payOn says whether bounties are paid yet.
@@ -100,12 +102,14 @@ Method | HTTP request | Description
 [**list_spatial_scenes**](InventoryApi.md#list_spatial_scenes) | **GET** /v1/spatial/scenes | The rooms this account has.
 [**list_spatial_shop_addresses**](InventoryApi.md#list_spatial_shop_addresses) | **GET** /v1/spatial/shop/addresses | Your shop&#39;s addresses.
 [**list_spatial_staffing**](InventoryApi.md#list_spatial_staffing) | **GET** /v1/spatial/staffing | Shops you work in.
-[**list_spatial_street_mine**](InventoryApi.md#list_spatial_street_mine) | **GET** /v1/spatial/streets/mine | Your streets.
+[**list_spatial_street_mine**](InventoryApi.md#list_spatial_street_mine) | **GET** /v1/spatial/streets/mine | Streets your store holds.
 [**list_spatial_streets**](InventoryApi.md#list_spatial_streets) | **GET** /v1/spatial/streets | Every street in the world.
 [**list_world_blocks**](InventoryApi.md#list_world_blocks) | **GET** /v1/world/blocks | The people you blocked in Crossly World, as you saw them (label, never the account behind a pseudonym), oldest first. Blocks are made in a room, on the person.
 [**list_world_item_search**](InventoryApi.md#list_world_item_search) | **GET** /v1/world/items/search | Find an item on a shelf anywhere in Crossly World: what public rooms have for sale now, by title or catalogue name (q, 2+ characters). Each hit names the room (roomSlug) and the item (itemId); /c/&lt;roomSlug&gt;?item&#x3D;&lt;itemId&gt; opens it there.
 [**list_world_room_wants**](InventoryApi.md#list_world_room_wants) | **GET** /v1/world/rooms/{sceneId}/wants | Items your room shows but does not sell that visitors said they would buy (\&quot;I&#39;d buy this\&quot;), most wanted first: itemId and how many people.
 [**update_inventory**](InventoryApi.md#update_inventory) | **PATCH** /v1/inventory/{id} | Update an inventory item (partial).
+[**update_inventory_assignee**](InventoryApi.md#update_inventory_assignee) | **PATCH** /v1/inventory/assignee | Assign many inventory items to a teammate, round robin across several, or unassign them (null).
+[**update_inventory_assignee_by_id**](InventoryApi.md#update_inventory_assignee_by_id) | **PATCH** /v1/inventory/{id}/assignee | Assign one inventory item to a teammate, or unassign it (null).
 [**update_spatial_employee_config**](InventoryApi.md#update_spatial_employee_config) | **PUT** /v1/spatial/employee/config | Create or replace the shop employee in one of your rooms.
 [**update_spatial_shop_staff_wage**](InventoryApi.md#update_spatial_shop_staff_wage) | **PUT** /v1/spatial/shop/staff/{grantId}/wage | Set a staff member&#39;s weekly wage.
 
@@ -275,7 +279,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_inventory**
-> CreateInventoryResponse create_inventory()
+> CreateInventoryResponse create_inventory(create_inventory_request)
 
 Create a new inventory item.
 
@@ -287,6 +291,7 @@ Create a new inventory item.
 import time
 import crossly
 from crossly.api import inventory_api
+from crossly.model.inventory.create_inventory_request import CreateInventoryRequest
 from crossly.model.inventory.create_inventory_response import CreateInventoryResponse
 from crossly.model.common.error import Error
 from pprint import pprint
@@ -310,11 +315,64 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = inventory_api.InventoryApi(api_client)
+    create_inventory_request = CreateInventoryRequest(
+        default_title="default_title_example",
+        original_price=None,
+        brand="brand_example",
+        size="size_example",
+        material="material_example",
+        style="style_example",
+        pattern="pattern_example",
+        department="department_example",
+        gender="gender_example",
+        item_type="item_type_example",
+        size_system="size_system_example",
+        condition="condition_example",
+        color=[
+            "color_example",
+        ],
+        category=CreateInventoryRequestCategory(
+            main="main_example",
+            sub="sub_example",
+            sub2="sub2_example",
+        ),
+        tags=[
+            "tags_example",
+        ],
+        labels=[
+            "labels_example",
+        ],
+        sku="sku_example",
+        quantity=3.14,
+        images=[
+            "images_example",
+        ],
+        video_url="video_url_example",
+        notes="notes_example",
+        warehouse_location="warehouse_location_example",
+        storage_bin="storage_bin_example",
+        storage_note="storage_note_example",
+        weight_lb=3.14,
+        weight_oz=3.14,
+        dimension_lin=3.14,
+        dimension_win=3.14,
+        dimension_hin=3.14,
+        cost_basis_cents=3.14,
+        supplier=CreateInventoryRequestSupplier(
+            name="name_example",
+            kind="wholesale",
+            product_url="product_url_example",
+            product_id="product_id_example",
+            sku="sku_example",
+            handling_time_days=3.14,
+            ship_from_region="ship_from_region_example",
+        ),
+    ) # CreateInventoryRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Create a new inventory item.
-        api_response = api_instance.create_inventory()
+        api_response = api_instance.create_inventory(create_inventory_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling InventoryApi->create_inventory: %s\n" % e)
@@ -322,7 +380,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_inventory_request** | **CreateInventoryRequest**|  |
 
 ### Return type
 
@@ -334,7 +395,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -353,7 +414,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_inventory_bulk_archive**
-> CreateInventoryBulkArchiveResponse create_inventory_bulk_archive()
+> CreateInventoryBulkArchiveResponse create_inventory_bulk_archive(create_listing_by_id_request)
 
 Bulk archive inventory items (soft).
 
@@ -365,6 +426,7 @@ Bulk archive inventory items (soft).
 import time
 import crossly
 from crossly.api import inventory_api
+from crossly.model.listing.create_listing_by_id_request import CreateListingByIdRequest
 from crossly.model.common.error import Error
 from crossly.model.inventory.create_inventory_bulk_archive_response import CreateInventoryBulkArchiveResponse
 from pprint import pprint
@@ -388,11 +450,16 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = inventory_api.InventoryApi(api_client)
+    create_listing_by_id_request = CreateListingByIdRequest(
+        ids=[
+            "ids_example",
+        ],
+    ) # CreateListingByIdRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Bulk archive inventory items (soft).
-        api_response = api_instance.create_inventory_bulk_archive()
+        api_response = api_instance.create_inventory_bulk_archive(create_listing_by_id_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling InventoryApi->create_inventory_bulk_archive: %s\n" % e)
@@ -400,7 +467,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_listing_by_id_request** | **CreateListingByIdRequest**|  |
 
 ### Return type
 
@@ -412,7 +482,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -431,7 +501,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_inventory_bulk_delete**
-> CreateInventoryBulkDeleteResponse create_inventory_bulk_delete()
+> CreateInventoryBulkDeleteResponse create_inventory_bulk_delete(create_inventory_bulk_delete_request)
 
 Bulk delete inventory items (delinks listings).
 
@@ -443,6 +513,7 @@ Bulk delete inventory items (delinks listings).
 import time
 import crossly
 from crossly.api import inventory_api
+from crossly.model.inventory.create_inventory_bulk_delete_request import CreateInventoryBulkDeleteRequest
 from crossly.model.common.error import Error
 from crossly.model.inventory.create_inventory_bulk_delete_response import CreateInventoryBulkDeleteResponse
 from pprint import pprint
@@ -466,11 +537,18 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = inventory_api.InventoryApi(api_client)
+    create_inventory_bulk_delete_request = CreateInventoryBulkDeleteRequest(
+        ids=[
+            "ids_example",
+        ],
+        force=True,
+        delete_listings=True,
+    ) # CreateInventoryBulkDeleteRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Bulk delete inventory items (delinks listings).
-        api_response = api_instance.create_inventory_bulk_delete()
+        api_response = api_instance.create_inventory_bulk_delete(create_inventory_bulk_delete_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling InventoryApi->create_inventory_bulk_delete: %s\n" % e)
@@ -478,7 +556,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_inventory_bulk_delete_request** | **CreateInventoryBulkDeleteRequest**|  |
 
 ### Return type
 
@@ -490,7 +571,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -509,7 +590,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_inventory_bulk_label**
-> CreateListingBulkUpdateResponse create_inventory_bulk_label()
+> CreateListingBulkUpdateResponse create_inventory_bulk_label(create_inventory_bulk_label_request)
 
 Bulk add/remove labels on inventory items.
 
@@ -522,6 +603,7 @@ import time
 import crossly
 from crossly.api import inventory_api
 from crossly.model.common.error import Error
+from crossly.model.inventory.create_inventory_bulk_label_request import CreateInventoryBulkLabelRequest
 from crossly.model.listing.create_listing_bulk_update_response import CreateListingBulkUpdateResponse
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -544,11 +626,22 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = inventory_api.InventoryApi(api_client)
+    create_inventory_bulk_label_request = CreateInventoryBulkLabelRequest(
+        ids=[
+            "ids_example",
+        ],
+        add_labels=[
+            "add_labels_example",
+        ],
+        remove_labels=[
+            "remove_labels_example",
+        ],
+    ) # CreateInventoryBulkLabelRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Bulk add/remove labels on inventory items.
-        api_response = api_instance.create_inventory_bulk_label()
+        api_response = api_instance.create_inventory_bulk_label(create_inventory_bulk_label_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling InventoryApi->create_inventory_bulk_label: %s\n" % e)
@@ -556,7 +649,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_inventory_bulk_label_request** | **CreateInventoryBulkLabelRequest**|  |
 
 ### Return type
 
@@ -568,7 +664,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -667,7 +763,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_inventory_bulk_restore**
-> CreateInventoryBulkRestoreResponse create_inventory_bulk_restore()
+> CreateInventoryBulkRestoreResponse create_inventory_bulk_restore(create_listing_by_id_request)
 
 Restore archived inventory items (status returns to active, or sold_out when no stock).
 
@@ -680,6 +776,7 @@ import time
 import crossly
 from crossly.api import inventory_api
 from crossly.model.inventory.create_inventory_bulk_restore_response import CreateInventoryBulkRestoreResponse
+from crossly.model.listing.create_listing_by_id_request import CreateListingByIdRequest
 from crossly.model.common.error import Error
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -702,11 +799,16 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = inventory_api.InventoryApi(api_client)
+    create_listing_by_id_request = CreateListingByIdRequest(
+        ids=[
+            "ids_example",
+        ],
+    ) # CreateListingByIdRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Restore archived inventory items (status returns to active, or sold_out when no stock).
-        api_response = api_instance.create_inventory_bulk_restore()
+        api_response = api_instance.create_inventory_bulk_restore(create_listing_by_id_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling InventoryApi->create_inventory_bulk_restore: %s\n" % e)
@@ -714,7 +816,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_listing_by_id_request** | **CreateListingByIdRequest**|  |
 
 ### Return type
 
@@ -726,7 +831,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -839,6 +944,7 @@ Export inventory as CSV. Round-trips back through csv/import.
 import time
 import crossly
 from crossly.api import inventory_api
+from crossly.model.inventory.create_inventory_csv_export_request import CreateInventoryCsvExportRequest
 from crossly.model.common.error import Error
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -861,11 +967,17 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = inventory_api.InventoryApi(api_client)
+    create_inventory_csv_export_request = CreateInventoryCsvExportRequest(
+        item_ids=[
+            "item_ids_example",
+        ],
+    ) # CreateInventoryCsvExportRequest |  (optional)
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
+    # and optional values
     try:
         # Export inventory as CSV. Round-trips back through csv/import.
-        api_response = api_instance.create_inventory_csv_export()
+        api_response = api_instance.create_inventory_csv_export(create_inventory_csv_export_request=create_inventory_csv_export_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling InventoryApi->create_inventory_csv_export: %s\n" % e)
@@ -873,7 +985,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_inventory_csv_export_request** | **CreateInventoryCsvExportRequest**|  | [optional]
 
 ### Return type
 
@@ -885,7 +1000,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -904,7 +1019,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_inventory_csv_import**
-> CreateInventoryCsvImportResponse create_inventory_csv_import()
+> CreateInventoryCsvImportResponse create_inventory_csv_import(create_inventory_csv_import_request)
 
 Import a CSV. Rows whose sku matches an existing item update it; others are added. Pass dryRun to preview.
 
@@ -917,6 +1032,95 @@ import time
 import crossly
 from crossly.api import inventory_api
 from crossly.model.inventory.create_inventory_csv_import_response import CreateInventoryCsvImportResponse
+from crossly.model.common.error import Error
+from crossly.model.inventory.create_inventory_csv_import_request import CreateInventoryCsvImportRequest
+from pprint import pprint
+# Defining the host is optional and defaults to https://crossly.net/api
+# See configuration.py for a list of all supported configuration parameters.
+configuration = crossly.Configuration(
+    host = "https://crossly.net/api"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure Bearer authorization: PersonalAccessToken
+configuration = crossly.Configuration(
+    access_token = 'YOUR_BEARER_TOKEN'
+)
+
+# Enter a context with an instance of the API client
+with crossly.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = inventory_api.InventoryApi(api_client)
+    create_inventory_csv_import_request = CreateInventoryCsvImportRequest(
+        csv="csv_example",
+        dry_run=True,
+    ) # CreateInventoryCsvImportRequest | 
+
+    # example passing only required values which don't have defaults set
+    try:
+        # Import a CSV. Rows whose sku matches an existing item update it; others are added. Pass dryRun to preview.
+        api_response = api_instance.create_inventory_csv_import(create_inventory_csv_import_request)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling InventoryApi->create_inventory_csv_import: %s\n" % e)
+```
+
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_inventory_csv_import_request** | **CreateInventoryCsvImportRequest**|  |
+
+### Return type
+
+**CreateInventoryCsvImportResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**400** | Error |  -  |
+**401** | Error |  -  |
+**403** | Error |  -  |
+**404** | Error |  -  |
+**429** | Error |  -  |
+**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **create_inventory_hold_release**
+> CreateInventoryHoldReleaseResponse create_inventory_hold_release(hold_id)
+
+Release an inventory hold.
+
+Ends a hold now and puts its units back on sale. 404 for a hold that is not yours; 409 `hold_already_released` for one that already ended (released, converted to an order or expired).
+
+### Example
+
+* Bearer Authentication (PersonalAccessToken):
+
+```python
+import time
+import crossly
+from crossly.api import inventory_api
+from crossly.model.inventory.create_inventory_hold_release_response import CreateInventoryHoldReleaseResponse
+from crossly.model.inventory.create_inventory_hold_release_request import CreateInventoryHoldReleaseRequest
 from crossly.model.common.error import Error
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -939,23 +1143,40 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = inventory_api.InventoryApi(api_client)
+    hold_id = "holdId_example" # str | 
+    create_inventory_hold_release_request = CreateInventoryHoldReleaseRequest(
+        reason="cancelled",
+    ) # CreateInventoryHoldReleaseRequest |  (optional)
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
-        # Import a CSV. Rows whose sku matches an existing item update it; others are added. Pass dryRun to preview.
-        api_response = api_instance.create_inventory_csv_import()
+        # Release an inventory hold.
+        api_response = api_instance.create_inventory_hold_release(hold_id)
         pprint(api_response)
     except crossly.ApiException as e:
-        print("Exception when calling InventoryApi->create_inventory_csv_import: %s\n" % e)
+        print("Exception when calling InventoryApi->create_inventory_hold_release: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Release an inventory hold.
+        api_response = api_instance.create_inventory_hold_release(hold_id, create_inventory_hold_release_request=create_inventory_hold_release_request)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling InventoryApi->create_inventory_hold_release: %s\n" % e)
 ```
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **hold_id** | **str**|  |
+ **create_inventory_hold_release_request** | **CreateInventoryHoldReleaseRequest**|  | [optional]
 
 ### Return type
 
-**CreateInventoryCsvImportResponse**
+**CreateInventoryHoldReleaseResponse**
 
 ### Authorization
 
@@ -963,7 +1184,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -982,7 +1203,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_inventory_label_rename**
-> UpdatedResponse create_inventory_label_rename()
+> UpdatedResponse create_inventory_label_rename(create_listing_tag_rename_request)
 
 Rename a label across every inventory item.
 
@@ -996,6 +1217,7 @@ import crossly
 from crossly.api import inventory_api
 from crossly.model.common.error import Error
 from crossly.model.common.updated_response import UpdatedResponse
+from crossly.model.listing.create_listing_tag_rename_request import CreateListingTagRenameRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -1017,11 +1239,15 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = inventory_api.InventoryApi(api_client)
+    create_listing_tag_rename_request = CreateListingTagRenameRequest(
+        _from="_from_example",
+        to="to_example",
+    ) # CreateListingTagRenameRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Rename a label across every inventory item.
-        api_response = api_instance.create_inventory_label_rename()
+        api_response = api_instance.create_inventory_label_rename(create_listing_tag_rename_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling InventoryApi->create_inventory_label_rename: %s\n" % e)
@@ -1029,7 +1255,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_listing_tag_rename_request** | **CreateListingTagRenameRequest**|  |
 
 ### Return type
 
@@ -1041,7 +1270,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -1060,7 +1289,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_inventory_merge**
-> CreateInventoryMergeResponse create_inventory_merge()
+> CreateInventoryMergeResponse create_inventory_merge(create_inventory_merge_request)
 
 Merge inventory items that are the same physical item into one (stock is not summed).
 
@@ -1072,6 +1301,7 @@ Merge inventory items that are the same physical item into one (stock is not sum
 import time
 import crossly
 from crossly.api import inventory_api
+from crossly.model.inventory.create_inventory_merge_request import CreateInventoryMergeRequest
 from crossly.model.inventory.create_inventory_merge_response import CreateInventoryMergeResponse
 from crossly.model.common.error import Error
 from pprint import pprint
@@ -1095,11 +1325,17 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = inventory_api.InventoryApi(api_client)
+    create_inventory_merge_request = CreateInventoryMergeRequest(
+        keep_item_id="keep_item_id_example",
+        merge_item_ids=[
+            "merge_item_ids_example",
+        ],
+    ) # CreateInventoryMergeRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Merge inventory items that are the same physical item into one (stock is not summed).
-        api_response = api_instance.create_inventory_merge()
+        api_response = api_instance.create_inventory_merge(create_inventory_merge_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling InventoryApi->create_inventory_merge: %s\n" % e)
@@ -1107,7 +1343,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_inventory_merge_request** | **CreateInventoryMergeRequest**|  |
 
 ### Return type
 
@@ -1119,7 +1358,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -1138,7 +1377,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_inventory_unit_identifier**
-> CreateInventoryUnitIdentifierResponse create_inventory_unit_identifier(id)
+> CreateInventoryUnitIdentifierResponse create_inventory_unit_identifier(id, create_inventory_unit_identifier_request)
 
 Record a serial, IMEI, or licence key against an inventory item.
 
@@ -1153,6 +1392,7 @@ import time
 import crossly
 from crossly.api import inventory_api
 from crossly.model.inventory.create_inventory_unit_identifier_response import CreateInventoryUnitIdentifierResponse
+from crossly.model.inventory.create_inventory_unit_identifier_request import CreateInventoryUnitIdentifierRequest
 from crossly.model.common.error import Error
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -1176,11 +1416,18 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = inventory_api.InventoryApi(api_client)
     id = "id_example" # str | 
+    create_inventory_unit_identifier_request = CreateInventoryUnitIdentifierRequest(
+        value="value_example",
+        namespace="custom",
+        source="manual",
+        unit_id="unit_id_example",
+        notes="notes_example",
+    ) # CreateInventoryUnitIdentifierRequest | 
 
     # example passing only required values which don't have defaults set
     try:
         # Record a serial, IMEI, or licence key against an inventory item.
-        api_response = api_instance.create_inventory_unit_identifier(id)
+        api_response = api_instance.create_inventory_unit_identifier(id, create_inventory_unit_identifier_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling InventoryApi->create_inventory_unit_identifier: %s\n" % e)
@@ -1192,6 +1439,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **create_inventory_unit_identifier_request** | **CreateInventoryUnitIdentifierRequest**|  |
 
 ### Return type
 
@@ -1203,7 +1451,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -1222,7 +1470,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_inventory_unit_lookup**
-> CreateInventoryUnitLookupResponse create_inventory_unit_lookup()
+> CreateInventoryUnitLookupResponse create_inventory_unit_lookup(create_inventory_unit_lookup_request)
 
 Find a unit by identifier.
 
@@ -1238,6 +1486,7 @@ import crossly
 from crossly.api import inventory_api
 from crossly.model.inventory.create_inventory_unit_lookup_response import CreateInventoryUnitLookupResponse
 from crossly.model.common.error import Error
+from crossly.model.inventory.create_inventory_unit_lookup_request import CreateInventoryUnitLookupRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -1259,11 +1508,15 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = inventory_api.InventoryApi(api_client)
+    create_inventory_unit_lookup_request = CreateInventoryUnitLookupRequest(
+        value="value_example",
+        namespace="custom",
+    ) # CreateInventoryUnitLookupRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Find a unit by identifier.
-        api_response = api_instance.create_inventory_unit_lookup()
+        api_response = api_instance.create_inventory_unit_lookup(create_inventory_unit_lookup_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling InventoryApi->create_inventory_unit_lookup: %s\n" % e)
@@ -1271,7 +1524,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_inventory_unit_lookup_request** | **CreateInventoryUnitLookupRequest**|  |
 
 ### Return type
 
@@ -1283,7 +1539,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -2641,111 +2897,6 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
-# **get_analytic_inventory**
-> GetAnalyticInventoryResponse get_analytic_inventory()
-
-Unsold stock: aging buckets with cost, listed value and market value, the 20 listings most in need of attention, shelf value over time, cohort sell-through at the chosen maturity, listed vs sold velocity and data health.
-
-### Example
-
-* Bearer Authentication (PersonalAccessToken):
-
-```python
-import time
-import crossly
-from crossly.api import inventory_api
-from crossly.model.analytic.get_analytic_inventory_response import GetAnalyticInventoryResponse
-from crossly.model.common.error import Error
-from pprint import pprint
-# Defining the host is optional and defaults to https://crossly.net/api
-# See configuration.py for a list of all supported configuration parameters.
-configuration = crossly.Configuration(
-    host = "https://crossly.net/api"
-)
-
-# The client must configure the authentication and authorization parameters
-# in accordance with the API server security policy.
-# Examples for each auth method are provided below, use the example that
-# satisfies your auth use case.
-
-# Configure Bearer authorization: PersonalAccessToken
-configuration = crossly.Configuration(
-    access_token = 'YOUR_BEARER_TOKEN'
-)
-
-# Enter a context with an instance of the API client
-with crossly.ApiClient(configuration) as api_client:
-    # Create an instance of the API class
-    api_instance = inventory_api.InventoryApi(api_client)
-    range = "7d" # str | Reporting window. Default 30d. custom needs from and to. (optional)
-    _from = "from_example" # str | YYYY-MM-DD, inclusive, in tz. Only with range=custom. (optional)
-    to = "to_example" # str | YYYY-MM-DD, inclusive, in tz. Only with range=custom. (optional)
-    compare = "prev" # str | Comparison window for deltas: prev (same length just before), yoy, none, custom (cmpFrom/cmpTo). (optional)
-    cmp_from = "cmpFrom_example" # str | YYYY-MM-DD. Only with compare=custom. (optional)
-    cmp_to = "cmpTo_example" # str | YYYY-MM-DD. Only with compare=custom. (optional)
-    labels = "labels_example" # str | Comma-separated inventory labels (any of them). (optional)
-    platforms = "platforms_example" # str | Comma-separated platform ids. (optional)
-    category = "category_example" # str | Canonical main-category key. (optional)
-    brand = "brand_example" # str | Brand name. (optional)
-    tz = "tz_example" # str | IANA time zone for day boundaries. Default UTC. An invalid name is a 400. (optional)
-    maturity = 30 # int | Days an item has to sell within to count as sold in the cohort. Default 30. (optional)
-
-    # example passing only required values which don't have defaults set
-    # and optional values
-    try:
-        # Unsold stock: aging buckets with cost, listed value and market value, the 20 listings most in need of attention, shelf value over time, cohort sell-through at the chosen maturity, listed vs sold velocity and data health.
-        api_response = api_instance.get_analytic_inventory(range=range, _from=_from, to=to, compare=compare, cmp_from=cmp_from, cmp_to=cmp_to, labels=labels, platforms=platforms, category=category, brand=brand, tz=tz, maturity=maturity)
-        pprint(api_response)
-    except crossly.ApiException as e:
-        print("Exception when calling InventoryApi->get_analytic_inventory: %s\n" % e)
-```
-
-
-### Parameters
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
- **range** | **str**| Reporting window. Default 30d. custom needs from and to. | [optional]
- **_from** | **str**| YYYY-MM-DD, inclusive, in tz. Only with range&#x3D;custom. | [optional]
- **to** | **str**| YYYY-MM-DD, inclusive, in tz. Only with range&#x3D;custom. | [optional]
- **compare** | **str**| Comparison window for deltas: prev (same length just before), yoy, none, custom (cmpFrom/cmpTo). | [optional]
- **cmp_from** | **str**| YYYY-MM-DD. Only with compare&#x3D;custom. | [optional]
- **cmp_to** | **str**| YYYY-MM-DD. Only with compare&#x3D;custom. | [optional]
- **labels** | **str**| Comma-separated inventory labels (any of them). | [optional]
- **platforms** | **str**| Comma-separated platform ids. | [optional]
- **category** | **str**| Canonical main-category key. | [optional]
- **brand** | **str**| Brand name. | [optional]
- **tz** | **str**| IANA time zone for day boundaries. Default UTC. An invalid name is a 400. | [optional]
- **maturity** | **int**| Days an item has to sell within to count as sold in the cohort. Default 30. | [optional]
-
-### Return type
-
-**GetAnalyticInventoryResponse**
-
-### Authorization
-
-[PersonalAccessToken](../README.md#PersonalAccessToken)
-
-### HTTP request headers
-
- - **Content-Type**: Not defined
- - **Accept**: application/json
-
-
-### HTTP response details
-
-| Status code | Description | Response headers |
-|-------------|-------------|------------------|
-**200** | OK |  -  |
-**400** | Error |  -  |
-**401** | Error |  -  |
-**403** | Error |  -  |
-**404** | Error |  -  |
-**429** | Error |  -  |
-**500** | Error |  -  |
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
-
 # **get_game_event_summary**
 > GetGameEventSummaryResponse get_game_event_summary(event_id)
 
@@ -3660,11 +3811,14 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = inventory_api.InventoryApi(api_client)
+    start = "start_example" # str |  (optional)
+    end = "end_example" # str |  (optional)
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
+    # and optional values
     try:
         # Cohort sell-through: of the items first listed in the window (default 30-60 days ago), the share sold within 30 days of listing, with n, immature items left out, and the change vs the previous window in percentage points (pp).
-        api_response = api_instance.get_inventory_sell_through()
+        api_response = api_instance.get_inventory_sell_through(start=start, end=end)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling InventoryApi->get_inventory_sell_through: %s\n" % e)
@@ -3672,7 +3826,11 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **start** | **str**|  | [optional]
+ **end** | **str**|  | [optional]
 
 ### Return type
 
@@ -3820,11 +3978,13 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = inventory_api.InventoryApi(api_client)
+    days = 3.14 # float |  (optional)
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
+    # and optional values
     try:
         # Cost and listed value of unsold stock over time, oldest first (one point per nightly snapshot).
-        api_response = api_instance.get_inventory_value_history()
+        api_response = api_instance.get_inventory_value_history(days=days)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling InventoryApi->get_inventory_value_history: %s\n" % e)
@@ -3832,7 +3992,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **days** | **float**|  | [optional]
 
 ### Return type
 
@@ -6348,6 +6511,7 @@ with crossly.ApiClient(configuration) as api_client:
     kind = "physical" # str | Physical goods or Web3 assets (NFTs). Omit for both. (optional)
     platforms = "platforms_example" # str | Comma-separated marketplaces, e.g. \"ebay,vinted\". Items live (an active listing) on any of them. (optional)
     platform_mode = "listed" # str | \"not_listed\" inverts `platforms`: items live on none of them. Default \"listed\". (optional)
+    assignee = "assignee_example" # str | Work assignment: 'me' (your own seat), 'none' (unassigned), 'any' (assigned to someone) or a team member id. (optional)
     sku = "sku_example" # str | Exact SKU match: look up the row a supplier product maps to. (optional)
     updated_since = dateutil_parser('1970-01-01T00:00:00.00Z') # datetime | Only rows created or changed at or after this time (ISO 8601), oldest change first. Poll with the updatedAt of the last row you saw. (optional)
 
@@ -6355,7 +6519,7 @@ with crossly.ApiClient(configuration) as api_client:
     # and optional values
     try:
         # List inventory items.
-        api_response = api_instance.list_inventory(page=page, limit=limit, search=search, status=status, kind=kind, platforms=platforms, platform_mode=platform_mode, sku=sku, updated_since=updated_since)
+        api_response = api_instance.list_inventory(page=page, limit=limit, search=search, status=status, kind=kind, platforms=platforms, platform_mode=platform_mode, assignee=assignee, sku=sku, updated_since=updated_since)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling InventoryApi->list_inventory: %s\n" % e)
@@ -6373,6 +6537,7 @@ Name | Type | Description  | Notes
  **kind** | **str**| Physical goods or Web3 assets (NFTs). Omit for both. | [optional]
  **platforms** | **str**| Comma-separated marketplaces, e.g. \&quot;ebay,vinted\&quot;. Items live (an active listing) on any of them. | [optional]
  **platform_mode** | **str**| \&quot;not_listed\&quot; inverts &#x60;platforms&#x60;: items live on none of them. Default \&quot;listed\&quot;. | [optional]
+ **assignee** | **str**| Work assignment: &#39;me&#39; (your own seat), &#39;none&#39; (unassigned), &#39;any&#39; (assigned to someone) or a team member id. | [optional]
  **sku** | **str**| Exact SKU match: look up the row a supplier product maps to. | [optional]
  **updated_since** | **datetime**| Only rows created or changed at or after this time (ISO 8601), oldest change first. Poll with the updatedAt of the last row you saw. | [optional]
 
@@ -6472,6 +6637,181 @@ Name | Type | Description  | Notes
 ### Return type
 
 **ListInventoryActivityResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**400** | Error |  -  |
+**401** | Error |  -  |
+**403** | Error |  -  |
+**404** | Error |  -  |
+**429** | Error |  -  |
+**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **list_inventory_hold_issues**
+> ListInventoryHoldIssuesResponse list_inventory_hold_issues()
+
+List the stock problems the holds ledger finds.
+
+`held_but_listed`: every unit of an item is held for a program while a marketplace listing is still live. `expired_hold_unreleased`: a hold ran past its expiry and still keeps its units off sale.
+
+### Example
+
+* Bearer Authentication (PersonalAccessToken):
+
+```python
+import time
+import crossly
+from crossly.api import inventory_api
+from crossly.model.common.error import Error
+from crossly.model.inventory.list_inventory_hold_issues_response import ListInventoryHoldIssuesResponse
+from pprint import pprint
+# Defining the host is optional and defaults to https://crossly.net/api
+# See configuration.py for a list of all supported configuration parameters.
+configuration = crossly.Configuration(
+    host = "https://crossly.net/api"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure Bearer authorization: PersonalAccessToken
+configuration = crossly.Configuration(
+    access_token = 'YOUR_BEARER_TOKEN'
+)
+
+# Enter a context with an instance of the API client
+with crossly.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = inventory_api.InventoryApi(api_client)
+
+    # example, this endpoint has no required or optional parameters
+    try:
+        # List the stock problems the holds ledger finds.
+        api_response = api_instance.list_inventory_hold_issues()
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling InventoryApi->list_inventory_hold_issues: %s\n" % e)
+```
+
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+**ListInventoryHoldIssuesResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**400** | Error |  -  |
+**401** | Error |  -  |
+**403** | Error |  -  |
+**404** | Error |  -  |
+**429** | Error |  -  |
+**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **list_inventory_holds**
+> ListInventoryHoldsResponse list_inventory_holds(id)
+
+List the holds on an inventory item.
+
+Each hold names the program that set units aside (`sourceKind`: wholesale_quote, rental_booking, live_lineup, cart, vault_submission, consignment, manual), its record (`sourceId`), how many units and until when. `state` is `active`, `lapsed` (past its expiry, not released yet) or `released`. Holds in force by default; `history=true` adds released ones.
+
+### Example
+
+* Bearer Authentication (PersonalAccessToken):
+
+```python
+import time
+import crossly
+from crossly.api import inventory_api
+from crossly.model.inventory.list_inventory_holds_response import ListInventoryHoldsResponse
+from crossly.model.common.error import Error
+from pprint import pprint
+# Defining the host is optional and defaults to https://crossly.net/api
+# See configuration.py for a list of all supported configuration parameters.
+configuration = crossly.Configuration(
+    host = "https://crossly.net/api"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure Bearer authorization: PersonalAccessToken
+configuration = crossly.Configuration(
+    access_token = 'YOUR_BEARER_TOKEN'
+)
+
+# Enter a context with an instance of the API client
+with crossly.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = inventory_api.InventoryApi(api_client)
+    id = "id_example" # str | 
+    history = "true" # str |  (optional)
+
+    # example passing only required values which don't have defaults set
+    try:
+        # List the holds on an inventory item.
+        api_response = api_instance.list_inventory_holds(id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling InventoryApi->list_inventory_holds: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # List the holds on an inventory item.
+        api_response = api_instance.list_inventory_holds(id, history=history)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling InventoryApi->list_inventory_holds: %s\n" % e)
+```
+
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **str**|  |
+ **history** | **str**|  | [optional]
+
+### Return type
+
+**ListInventoryHoldsResponse**
 
 ### Authorization
 
@@ -7987,9 +8327,9 @@ This endpoint does not need any parameter.
 # **list_spatial_street_mine**
 > ListSpatialStreetMineResponse list_spatial_street_mine()
 
-Your streets.
+Streets your store holds.
 
-Streets you hold or asked to found, newest first: `status` (pending review, approved, founding, active, dormant, rejected, released), `upkeep` (active, grace, delinquent -- a delinquent owner collects no stall rent; three weeks late the street is foreclosed and closed), `paidThrough`, `admission`, `occupied` of `plotCount`, `pendingApplications`, and Crossly's `reviewNote`.
+Streets the store (`X-Storefront-Id`, else your default store) holds or asked to found, newest first: `status` (pending review, approved, founding, active, dormant, rejected, released), `upkeep` (active, grace, delinquent -- a delinquent owner collects no stall rent; three weeks late the street is foreclosed and closed), `paidThrough`, `admission`, `occupied` of `plotCount`, `pendingApplications`, and Crossly's `reviewNote`.
 
 ### Example
 
@@ -8025,7 +8365,7 @@ with crossly.ApiClient(configuration) as api_client:
 
     # example, this endpoint has no required or optional parameters
     try:
-        # Your streets.
+        # Streets your store holds.
         api_response = api_instance.list_spatial_street_mine()
         pprint(api_response)
     except crossly.ApiException as e:
@@ -8388,7 +8728,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **update_inventory**
-> CreateInventoryResponse update_inventory(id)
+> CreateInventoryResponse update_inventory(id, update_inventory_request)
 
 Update an inventory item (partial).
 
@@ -8402,6 +8742,221 @@ import crossly
 from crossly.api import inventory_api
 from crossly.model.inventory.create_inventory_response import CreateInventoryResponse
 from crossly.model.common.error import Error
+from crossly.model.inventory.update_inventory_request import UpdateInventoryRequest
+from pprint import pprint
+# Defining the host is optional and defaults to https://crossly.net/api
+# See configuration.py for a list of all supported configuration parameters.
+configuration = crossly.Configuration(
+    host = "https://crossly.net/api"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure Bearer authorization: PersonalAccessToken
+configuration = crossly.Configuration(
+    access_token = 'YOUR_BEARER_TOKEN'
+)
+
+# Enter a context with an instance of the API client
+with crossly.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = inventory_api.InventoryApi(api_client)
+    id = "id_example" # str | 
+    update_inventory_request = UpdateInventoryRequest(
+        default_title="default_title_example",
+        original_price=None,
+        brand="brand_example",
+        size="size_example",
+        material="material_example",
+        style="style_example",
+        pattern="pattern_example",
+        department="department_example",
+        gender="gender_example",
+        item_type="item_type_example",
+        size_system="size_system_example",
+        condition="condition_example",
+        color=[
+            "color_example",
+        ],
+        category=CreateInventoryRequestCategory(
+            main="main_example",
+            sub="sub_example",
+            sub2="sub2_example",
+        ),
+        tags=[
+            "tags_example",
+        ],
+        labels=[
+            "labels_example",
+        ],
+        sku="sku_example",
+        quantity=3.14,
+        images=[
+            "images_example",
+        ],
+        video_url="video_url_example",
+        notes="notes_example",
+        warehouse_location="warehouse_location_example",
+        storage_bin="storage_bin_example",
+        storage_note="storage_note_example",
+        weight_lb=3.14,
+        weight_oz=3.14,
+        dimension_lin=3.14,
+        dimension_win=3.14,
+        dimension_hin=3.14,
+        cost_basis_cents=3.14,
+        supplier=CreateInventoryRequestSupplier(
+            name="name_example",
+            kind="wholesale",
+            product_url="product_url_example",
+            product_id="product_id_example",
+            sku="sku_example",
+            handling_time_days=3.14,
+            ship_from_region="ship_from_region_example",
+        ),
+    ) # UpdateInventoryRequest | 
+
+    # example passing only required values which don't have defaults set
+    try:
+        # Update an inventory item (partial).
+        api_response = api_instance.update_inventory(id, update_inventory_request)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling InventoryApi->update_inventory: %s\n" % e)
+```
+
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **str**|  |
+ **update_inventory_request** | **UpdateInventoryRequest**|  |
+
+### Return type
+
+**CreateInventoryResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**400** | Error |  -  |
+**401** | Error |  -  |
+**403** | Error |  -  |
+**404** | Error |  -  |
+**429** | Error |  -  |
+**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **update_inventory_assignee**
+> UpdateOrderAssigneeResponse update_inventory_assignee()
+
+Assign many inventory items to a teammate, round robin across several, or unassign them (null).
+
+### Example
+
+* Bearer Authentication (PersonalAccessToken):
+
+```python
+import time
+import crossly
+from crossly.api import inventory_api
+from crossly.model.common.error import Error
+from crossly.model.order.update_order_assignee_response import UpdateOrderAssigneeResponse
+from pprint import pprint
+# Defining the host is optional and defaults to https://crossly.net/api
+# See configuration.py for a list of all supported configuration parameters.
+configuration = crossly.Configuration(
+    host = "https://crossly.net/api"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure Bearer authorization: PersonalAccessToken
+configuration = crossly.Configuration(
+    access_token = 'YOUR_BEARER_TOKEN'
+)
+
+# Enter a context with an instance of the API client
+with crossly.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = inventory_api.InventoryApi(api_client)
+
+    # example, this endpoint has no required or optional parameters
+    try:
+        # Assign many inventory items to a teammate, round robin across several, or unassign them (null).
+        api_response = api_instance.update_inventory_assignee()
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling InventoryApi->update_inventory_assignee: %s\n" % e)
+```
+
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+**UpdateOrderAssigneeResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**400** | Error |  -  |
+**401** | Error |  -  |
+**403** | Error |  -  |
+**404** | Error |  -  |
+**429** | Error |  -  |
+**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **update_inventory_assignee_by_id**
+> UpdateOrderAssigneeByIdResponse update_inventory_assignee_by_id(id)
+
+Assign one inventory item to a teammate, or unassign it (null).
+
+### Example
+
+* Bearer Authentication (PersonalAccessToken):
+
+```python
+import time
+import crossly
+from crossly.api import inventory_api
+from crossly.model.common.error import Error
+from crossly.model.order.update_order_assignee_by_id_response import UpdateOrderAssigneeByIdResponse
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -8427,11 +8982,11 @@ with crossly.ApiClient(configuration) as api_client:
 
     # example passing only required values which don't have defaults set
     try:
-        # Update an inventory item (partial).
-        api_response = api_instance.update_inventory(id)
+        # Assign one inventory item to a teammate, or unassign it (null).
+        api_response = api_instance.update_inventory_assignee_by_id(id)
         pprint(api_response)
     except crossly.ApiException as e:
-        print("Exception when calling InventoryApi->update_inventory: %s\n" % e)
+        print("Exception when calling InventoryApi->update_inventory_assignee_by_id: %s\n" % e)
 ```
 
 
@@ -8443,7 +8998,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**CreateInventoryResponse**
+**UpdateOrderAssigneeByIdResponse**
 
 ### Authorization
 
@@ -8484,6 +9039,7 @@ A full replace, not a patch: every field is written from this body, so read GET 
 import time
 import crossly
 from crossly.api import inventory_api
+from crossly.model.spatial.update_spatial_employee_config_request import UpdateSpatialEmployeeConfigRequest
 from crossly.model.spatial.update_spatial_employee_config_response import UpdateSpatialEmployeeConfigResponse
 from crossly.model.common.error import Error
 from pprint import pprint
@@ -8507,11 +9063,22 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = inventory_api.InventoryApi(api_client)
+    update_spatial_employee_config_request = UpdateSpatialEmployeeConfigRequest(
+        scene_id="scene_id_example",
+        enabled=True,
+        display_name="display_name_example",
+        brain_kind="rules",
+        avatar_key="avatar_key_example",
+        rules=None,
+        agent_endpoint_url="agent_endpoint_url_example",
+        rotate_secret=True,
+    ) # UpdateSpatialEmployeeConfigRequest |  (optional)
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
+    # and optional values
     try:
         # Create or replace the shop employee in one of your rooms.
-        api_response = api_instance.update_spatial_employee_config()
+        api_response = api_instance.update_spatial_employee_config(update_spatial_employee_config_request=update_spatial_employee_config_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling InventoryApi->update_spatial_employee_config: %s\n" % e)
@@ -8519,7 +9086,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **update_spatial_employee_config_request** | **UpdateSpatialEmployeeConfigRequest**|  | [optional]
 
 ### Return type
 
@@ -8531,7 +9101,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 

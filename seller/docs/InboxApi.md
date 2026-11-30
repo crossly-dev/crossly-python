@@ -30,7 +30,7 @@ Method | HTTP request | Description
 
 
 # **create_inbox_ai_suggest**
-> CreateInboxAiSuggestResponse create_inbox_ai_suggest()
+> CreateInboxAiSuggestResponse create_inbox_ai_suggest(create_inbox_ai_suggest_request)
 
 AI reply suggestion for a conversation.
 
@@ -42,6 +42,7 @@ AI reply suggestion for a conversation.
 import time
 import crossly
 from crossly.api import inbox_api
+from crossly.model.inbox.create_inbox_ai_suggest_request import CreateInboxAiSuggestRequest
 from crossly.model.common.error import Error
 from crossly.model.inbox.create_inbox_ai_suggest_response import CreateInboxAiSuggestResponse
 from pprint import pprint
@@ -65,11 +66,14 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = inbox_api.InboxApi(api_client)
+    create_inbox_ai_suggest_request = CreateInboxAiSuggestRequest(
+        conversation_id="conversation_id_example",
+    ) # CreateInboxAiSuggestRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # AI reply suggestion for a conversation.
-        api_response = api_instance.create_inbox_ai_suggest()
+        api_response = api_instance.create_inbox_ai_suggest(create_inbox_ai_suggest_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling InboxApi->create_inbox_ai_suggest: %s\n" % e)
@@ -77,7 +81,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_inbox_ai_suggest_request** | **CreateInboxAiSuggestRequest**|  |
 
 ### Return type
 
@@ -89,7 +96,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -108,7 +115,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_inbox_canned_response**
-> CreateInboxCannedResponseResponse create_inbox_canned_response()
+> CreateInboxCannedResponseResponse create_inbox_canned_response(create_inbox_canned_response_request)
 
 Create a canned response (added to the end of the list).
 
@@ -122,6 +129,7 @@ import crossly
 from crossly.api import inbox_api
 from crossly.model.inbox.create_inbox_canned_response_response import CreateInboxCannedResponseResponse
 from crossly.model.common.error import Error
+from crossly.model.inbox.create_inbox_canned_response_request import CreateInboxCannedResponseRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -143,11 +151,15 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = inbox_api.InboxApi(api_client)
+    create_inbox_canned_response_request = CreateInboxCannedResponseRequest(
+        name="name_example",
+        body="body_example",
+    ) # CreateInboxCannedResponseRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Create a canned response (added to the end of the list).
-        api_response = api_instance.create_inbox_canned_response()
+        api_response = api_instance.create_inbox_canned_response(create_inbox_canned_response_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling InboxApi->create_inbox_canned_response: %s\n" % e)
@@ -155,7 +167,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_inbox_canned_response_request** | **CreateInboxCannedResponseRequest**|  |
 
 ### Return type
 
@@ -167,7 +182,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -186,7 +201,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_inbox_conversation_bulk**
-> CreateInboxConversationBulkResponse create_inbox_conversation_bulk()
+> CreateInboxConversationBulkResponse create_inbox_conversation_bulk(create_inbox_conversation_bulk_request)
 
 Bulk mark read / mark unread / soft-delete conversations.
 
@@ -199,6 +214,7 @@ import time
 import crossly
 from crossly.api import inbox_api
 from crossly.model.inbox.create_inbox_conversation_bulk_response import CreateInboxConversationBulkResponse
+from crossly.model.inbox.create_inbox_conversation_bulk_request import CreateInboxConversationBulkRequest
 from crossly.model.common.error import Error
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -221,11 +237,17 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = inbox_api.InboxApi(api_client)
+    create_inbox_conversation_bulk_request = CreateInboxConversationBulkRequest(
+        conversation_ids=[
+            "conversation_ids_example",
+        ],
+        action="delete",
+    ) # CreateInboxConversationBulkRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Bulk mark read / mark unread / soft-delete conversations.
-        api_response = api_instance.create_inbox_conversation_bulk()
+        api_response = api_instance.create_inbox_conversation_bulk(create_inbox_conversation_bulk_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling InboxApi->create_inbox_conversation_bulk: %s\n" % e)
@@ -233,7 +255,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_inbox_conversation_bulk_request** | **CreateInboxConversationBulkRequest**|  |
 
 ### Return type
 
@@ -245,7 +270,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -264,7 +289,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_inbox_conversation_bulk_ai_respond**
-> CreateInboxConversationBulkAiRespondResponse create_inbox_conversation_bulk_ai_respond()
+> CreateInboxConversationBulkAiRespondResponse create_inbox_conversation_bulk_ai_respond(create_inbox_conversation_bulk_ai_respond_request)
 
 AI reply suggestion for multiple conversations — draft or send.
 
@@ -278,6 +303,7 @@ import crossly
 from crossly.api import inbox_api
 from crossly.model.inbox.create_inbox_conversation_bulk_ai_respond_response import CreateInboxConversationBulkAiRespondResponse
 from crossly.model.common.error import Error
+from crossly.model.inbox.create_inbox_conversation_bulk_ai_respond_request import CreateInboxConversationBulkAiRespondRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -299,11 +325,17 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = inbox_api.InboxApi(api_client)
+    create_inbox_conversation_bulk_ai_respond_request = CreateInboxConversationBulkAiRespondRequest(
+        conversation_ids=[
+            "conversation_ids_example",
+        ],
+        mode="draft",
+    ) # CreateInboxConversationBulkAiRespondRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # AI reply suggestion for multiple conversations — draft or send.
-        api_response = api_instance.create_inbox_conversation_bulk_ai_respond()
+        api_response = api_instance.create_inbox_conversation_bulk_ai_respond(create_inbox_conversation_bulk_ai_respond_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling InboxApi->create_inbox_conversation_bulk_ai_respond: %s\n" % e)
@@ -311,7 +343,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_inbox_conversation_bulk_ai_respond_request** | **CreateInboxConversationBulkAiRespondRequest**|  |
 
 ### Return type
 
@@ -323,7 +358,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -342,7 +377,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_inbox_conversation_offer_action**
-> UpdateInboxConversationResponse create_inbox_conversation_offer_action(id)
+> UpdateInboxConversationResponse create_inbox_conversation_offer_action(id, create_inbox_conversation_offer_action_request)
 
 Accept / counter / decline an active offer on a conversation.
 
@@ -354,6 +389,7 @@ Accept / counter / decline an active offer on a conversation.
 import time
 import crossly
 from crossly.api import inbox_api
+from crossly.model.inbox.create_inbox_conversation_offer_action_request import CreateInboxConversationOfferActionRequest
 from crossly.model.common.error import Error
 from crossly.model.inbox.update_inbox_conversation_response import UpdateInboxConversationResponse
 from pprint import pprint
@@ -378,11 +414,15 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = inbox_api.InboxApi(api_client)
     id = "id_example" # str | 
+    create_inbox_conversation_offer_action_request = CreateInboxConversationOfferActionRequest(
+        action="accept",
+        counter_amount=None,
+    ) # CreateInboxConversationOfferActionRequest | 
 
     # example passing only required values which don't have defaults set
     try:
         # Accept / counter / decline an active offer on a conversation.
-        api_response = api_instance.create_inbox_conversation_offer_action(id)
+        api_response = api_instance.create_inbox_conversation_offer_action(id, create_inbox_conversation_offer_action_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling InboxApi->create_inbox_conversation_offer_action: %s\n" % e)
@@ -394,6 +434,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **create_inbox_conversation_offer_action_request** | **CreateInboxConversationOfferActionRequest**|  |
 
 ### Return type
 
@@ -405,7 +446,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -506,7 +547,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_inbox_offer**
-> CreateInboxOfferResponse create_inbox_offer(id)
+> CreateInboxOfferResponse create_inbox_offer(id, create_inbox_offer_request)
 
 Accept, counter, or decline an offer on a conversation.
 
@@ -518,6 +559,7 @@ Accept, counter, or decline an offer on a conversation.
 import time
 import crossly
 from crossly.api import inbox_api
+from crossly.model.inbox.create_inbox_offer_request import CreateInboxOfferRequest
 from crossly.model.inbox.create_inbox_offer_response import CreateInboxOfferResponse
 from crossly.model.common.error import Error
 from pprint import pprint
@@ -542,11 +584,15 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = inbox_api.InboxApi(api_client)
     id = "id_example" # str | 
+    create_inbox_offer_request = CreateInboxOfferRequest(
+        action="accept",
+        counter_amount=3.14,
+    ) # CreateInboxOfferRequest | 
 
     # example passing only required values which don't have defaults set
     try:
         # Accept, counter, or decline an offer on a conversation.
-        api_response = api_instance.create_inbox_offer(id)
+        api_response = api_instance.create_inbox_offer(id, create_inbox_offer_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling InboxApi->create_inbox_offer: %s\n" % e)
@@ -558,6 +604,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **create_inbox_offer_request** | **CreateInboxOfferRequest**|  |
 
 ### Return type
 
@@ -569,7 +616,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -588,7 +635,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_inbox_reply**
-> CreateInboxReplyResponse create_inbox_reply(id)
+> CreateInboxReplyResponse create_inbox_reply(id, body_request)
 
 Send a reply to a conversation thread.
 
@@ -602,6 +649,7 @@ import crossly
 from crossly.api import inbox_api
 from crossly.model.common.error import Error
 from crossly.model.inbox.create_inbox_reply_response import CreateInboxReplyResponse
+from crossly.model.common.body_request import BodyRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -624,11 +672,14 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = inbox_api.InboxApi(api_client)
     id = "id_example" # str | 
+    body_request = BodyRequest(
+        body="body_example",
+    ) # BodyRequest | 
 
     # example passing only required values which don't have defaults set
     try:
         # Send a reply to a conversation thread.
-        api_response = api_instance.create_inbox_reply(id)
+        api_response = api_instance.create_inbox_reply(id, body_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling InboxApi->create_inbox_reply: %s\n" % e)
@@ -640,6 +691,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **body_request** | **BodyRequest**|  |
 
 ### Return type
 
@@ -651,7 +703,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -708,7 +760,7 @@ with crossly.ApiClient(configuration) as api_client:
     api_instance = inbox_api.InboxApi(api_client)
     id = "id_example" # str | 
     create_inbox_send_offer_request = CreateInboxSendOfferRequest(
-        amount=3.14,
+        amount=0,
         note="note_example",
     ) # CreateInboxSendOfferRequest | 
 
@@ -758,7 +810,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_video_request_answer**
-> CreateVideoRequestAnswerResponse create_video_request_answer(id)
+> CreateVideoRequestAnswerResponse create_video_request_answer(id, create_video_request_answer_request)
 
 Answer a video request with a clip you uploaded (POST /v1/video-requests/upload-url, then PUT the file to uploadUrl). The buyer is notified and the clip shows on the listing.
 
@@ -770,6 +822,7 @@ Answer a video request with a clip you uploaded (POST /v1/video-requests/upload-
 import time
 import crossly
 from crossly.api import inbox_api
+from crossly.model.video.create_video_request_answer_request import CreateVideoRequestAnswerRequest
 from crossly.model.common.error import Error
 from crossly.model.video.create_video_request_answer_response import CreateVideoRequestAnswerResponse
 from pprint import pprint
@@ -794,11 +847,15 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = inbox_api.InboxApi(api_client)
     id = "id_example" # str | 
+    create_video_request_answer_request = CreateVideoRequestAnswerRequest(
+        video_url="video_url_example",
+        note="note_example",
+    ) # CreateVideoRequestAnswerRequest | 
 
     # example passing only required values which don't have defaults set
     try:
         # Answer a video request with a clip you uploaded (POST /v1/video-requests/upload-url, then PUT the file to uploadUrl). The buyer is notified and the clip shows on the listing.
-        api_response = api_instance.create_video_request_answer(id)
+        api_response = api_instance.create_video_request_answer(id, create_video_request_answer_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling InboxApi->create_video_request_answer: %s\n" % e)
@@ -810,6 +867,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **create_video_request_answer_request** | **CreateVideoRequestAnswerRequest**|  |
 
 ### Return type
 
@@ -821,7 +879,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -852,6 +910,7 @@ Decline a video request, with an optional note to the buyer.
 import time
 import crossly
 from crossly.api import inbox_api
+from crossly.model.video.create_video_request_decline_request import CreateVideoRequestDeclineRequest
 from crossly.model.common.error import Error
 from crossly.model.video.create_video_request_answer_response import CreateVideoRequestAnswerResponse
 from pprint import pprint
@@ -876,11 +935,23 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = inbox_api.InboxApi(api_client)
     id = "id_example" # str | 
+    create_video_request_decline_request = CreateVideoRequestDeclineRequest(
+        note="note_example",
+    ) # CreateVideoRequestDeclineRequest |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # Decline a video request, with an optional note to the buyer.
         api_response = api_instance.create_video_request_decline(id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling InboxApi->create_video_request_decline: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Decline a video request, with an optional note to the buyer.
+        api_response = api_instance.create_video_request_decline(id, create_video_request_decline_request=create_video_request_decline_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling InboxApi->create_video_request_decline: %s\n" % e)
@@ -892,6 +963,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **create_video_request_decline_request** | **CreateVideoRequestDeclineRequest**|  | [optional]
 
 ### Return type
 
@@ -903,7 +975,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -922,7 +994,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_video_request_upload_url**
-> CreateVideoRequestUploadUrlResponse create_video_request_upload_url()
+> CreateVideoRequestUploadUrlResponse create_video_request_upload_url(create_funding_invoice_file_request)
 
 A presigned upload for a video answer: PUT the file to uploadUrl with the same Content-Type and exact Content-Length, then answer with publicUrl.
 
@@ -936,6 +1008,7 @@ import crossly
 from crossly.api import inbox_api
 from crossly.model.video.create_video_request_upload_url_response import CreateVideoRequestUploadUrlResponse
 from crossly.model.common.error import Error
+from crossly.model.funding.create_funding_invoice_file_request import CreateFundingInvoiceFileRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -957,11 +1030,16 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = inbox_api.InboxApi(api_client)
+    create_funding_invoice_file_request = CreateFundingInvoiceFileRequest(
+        file_name="file_name_example",
+        content_type="content_type_example",
+        content_length=3.14,
+    ) # CreateFundingInvoiceFileRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # A presigned upload for a video answer: PUT the file to uploadUrl with the same Content-Type and exact Content-Length, then answer with publicUrl.
-        api_response = api_instance.create_video_request_upload_url()
+        api_response = api_instance.create_video_request_upload_url(create_funding_invoice_file_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling InboxApi->create_video_request_upload_url: %s\n" % e)
@@ -969,7 +1047,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_funding_invoice_file_request** | **CreateFundingInvoiceFileRequest**|  |
 
 ### Return type
 
@@ -981,7 +1062,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -1600,11 +1681,13 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = inbox_api.InboxApi(api_client)
+    status = "all" # str |  (optional)
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
+    # and optional values
     try:
         # Buyers asking for a video of your items. status: open (default), answered, declined or all.
-        api_response = api_instance.list_video_requests()
+        api_response = api_instance.list_video_requests(status=status)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling InboxApi->list_video_requests: %s\n" % e)
@@ -1612,7 +1695,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **status** | **str**|  | [optional]
 
 ### Return type
 
@@ -1643,7 +1729,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **update_inbox_canned_response**
-> CreateInboxCannedResponseResponse update_inbox_canned_response(id)
+> CreateInboxCannedResponseResponse update_inbox_canned_response(id, update_inbox_canned_response_request)
 
 Update a canned response.
 
@@ -1657,6 +1743,7 @@ import crossly
 from crossly.api import inbox_api
 from crossly.model.inbox.create_inbox_canned_response_response import CreateInboxCannedResponseResponse
 from crossly.model.common.error import Error
+from crossly.model.inbox.update_inbox_canned_response_request import UpdateInboxCannedResponseRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -1679,11 +1766,15 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = inbox_api.InboxApi(api_client)
     id = "id_example" # str | 
+    update_inbox_canned_response_request = UpdateInboxCannedResponseRequest(
+        name="name_example",
+        body="body_example",
+    ) # UpdateInboxCannedResponseRequest | 
 
     # example passing only required values which don't have defaults set
     try:
         # Update a canned response.
-        api_response = api_instance.update_inbox_canned_response(id)
+        api_response = api_instance.update_inbox_canned_response(id, update_inbox_canned_response_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling InboxApi->update_inbox_canned_response: %s\n" % e)
@@ -1695,6 +1786,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **update_inbox_canned_response_request** | **UpdateInboxCannedResponseRequest**|  |
 
 ### Return type
 
@@ -1706,7 +1798,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -1814,7 +1906,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **update_inbox_conversation**
-> UpdateInboxConversationResponse update_inbox_conversation(id)
+> UpdateInboxConversationResponse update_inbox_conversation(id, update_inbox_conversation_request)
 
 Mark read / change status / close conversation.
 
@@ -1827,6 +1919,7 @@ import time
 import crossly
 from crossly.api import inbox_api
 from crossly.model.common.error import Error
+from crossly.model.inbox.update_inbox_conversation_request import UpdateInboxConversationRequest
 from crossly.model.inbox.update_inbox_conversation_response import UpdateInboxConversationResponse
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -1850,11 +1943,15 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = inbox_api.InboxApi(api_client)
     id = "id_example" # str | 
+    update_inbox_conversation_request = UpdateInboxConversationRequest(
+        is_read=True,
+        status="open",
+    ) # UpdateInboxConversationRequest | 
 
     # example passing only required values which don't have defaults set
     try:
         # Mark read / change status / close conversation.
-        api_response = api_instance.update_inbox_conversation(id)
+        api_response = api_instance.update_inbox_conversation(id, update_inbox_conversation_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling InboxApi->update_inbox_conversation: %s\n" % e)
@@ -1866,6 +1963,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **update_inbox_conversation_request** | **UpdateInboxConversationRequest**|  |
 
 ### Return type
 
@@ -1877,7 +1975,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 

@@ -21,16 +21,26 @@ from crossly.model_utils import (  # noqa: F401
     none_type,
     validate_and_convert_types
 )
+from crossly.model.common.body_request import BodyRequest
+from crossly.model.funding.create_funding_invoice_file_request import CreateFundingInvoiceFileRequest
+from crossly.model.inbox.create_inbox_ai_suggest_request import CreateInboxAiSuggestRequest
 from crossly.model.inbox.create_inbox_ai_suggest_response import CreateInboxAiSuggestResponse
+from crossly.model.inbox.create_inbox_canned_response_request import CreateInboxCannedResponseRequest
 from crossly.model.inbox.create_inbox_canned_response_response import CreateInboxCannedResponseResponse
+from crossly.model.inbox.create_inbox_conversation_bulk_ai_respond_request import CreateInboxConversationBulkAiRespondRequest
 from crossly.model.inbox.create_inbox_conversation_bulk_ai_respond_response import CreateInboxConversationBulkAiRespondResponse
+from crossly.model.inbox.create_inbox_conversation_bulk_request import CreateInboxConversationBulkRequest
 from crossly.model.inbox.create_inbox_conversation_bulk_response import CreateInboxConversationBulkResponse
+from crossly.model.inbox.create_inbox_conversation_offer_action_request import CreateInboxConversationOfferActionRequest
 from crossly.model.inbox.create_inbox_message_triage_response import CreateInboxMessageTriageResponse
+from crossly.model.inbox.create_inbox_offer_request import CreateInboxOfferRequest
 from crossly.model.inbox.create_inbox_offer_response import CreateInboxOfferResponse
 from crossly.model.inbox.create_inbox_reply_response import CreateInboxReplyResponse
 from crossly.model.inbox.create_inbox_send_offer_request import CreateInboxSendOfferRequest
 from crossly.model.inbox.create_inbox_send_offer_response import CreateInboxSendOfferResponse
+from crossly.model.video.create_video_request_answer_request import CreateVideoRequestAnswerRequest
 from crossly.model.video.create_video_request_answer_response import CreateVideoRequestAnswerResponse
+from crossly.model.video.create_video_request_decline_request import CreateVideoRequestDeclineRequest
 from crossly.model.video.create_video_request_upload_url_response import CreateVideoRequestUploadUrlResponse
 from crossly.model.web3.create_web3_launch_art_response import CreateWeb3LaunchArtResponse
 from crossly.model.common.error import Error
@@ -41,6 +51,8 @@ from crossly.model.inbox.get_inbox_response import GetInboxResponse
 from crossly.model.inbox.list_inbox_response import ListInboxResponse
 from crossly.model.video.list_video_requests_response import ListVideoRequestsResponse
 from crossly.model.inbox.update_inbox_canned_response_order_request import UpdateInboxCannedResponseOrderRequest
+from crossly.model.inbox.update_inbox_canned_response_request import UpdateInboxCannedResponseRequest
+from crossly.model.inbox.update_inbox_conversation_request import UpdateInboxConversationRequest
 from crossly.model.inbox.update_inbox_conversation_response import UpdateInboxConversationResponse
 
 
@@ -68,8 +80,11 @@ class InboxApi(object):
             },
             params_map={
                 'all': [
+                    'create_inbox_ai_suggest_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_inbox_ai_suggest_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -83,10 +98,13 @@ class InboxApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_inbox_ai_suggest_request':
+                        (CreateInboxAiSuggestRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_inbox_ai_suggest_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -95,7 +113,9 @@ class InboxApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -112,8 +132,11 @@ class InboxApi(object):
             },
             params_map={
                 'all': [
+                    'create_inbox_canned_response_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_inbox_canned_response_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -127,10 +150,13 @@ class InboxApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_inbox_canned_response_request':
+                        (CreateInboxCannedResponseRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_inbox_canned_response_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -139,7 +165,9 @@ class InboxApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -156,8 +184,11 @@ class InboxApi(object):
             },
             params_map={
                 'all': [
+                    'create_inbox_conversation_bulk_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_inbox_conversation_bulk_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -171,10 +202,13 @@ class InboxApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_inbox_conversation_bulk_request':
+                        (CreateInboxConversationBulkRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_inbox_conversation_bulk_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -183,7 +217,9 @@ class InboxApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -200,8 +236,11 @@ class InboxApi(object):
             },
             params_map={
                 'all': [
+                    'create_inbox_conversation_bulk_ai_respond_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_inbox_conversation_bulk_ai_respond_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -215,10 +254,13 @@ class InboxApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_inbox_conversation_bulk_ai_respond_request':
+                        (CreateInboxConversationBulkAiRespondRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_inbox_conversation_bulk_ai_respond_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -227,7 +269,9 @@ class InboxApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -245,9 +289,11 @@ class InboxApi(object):
             params_map={
                 'all': [
                     'id',
+                    'create_inbox_conversation_offer_action_request',
                 ],
                 'required': [
                     'id',
+                    'create_inbox_conversation_offer_action_request',
                 ],
                 'nullable': [
                 ],
@@ -264,12 +310,15 @@ class InboxApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'create_inbox_conversation_offer_action_request':
+                        (CreateInboxConversationOfferActionRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'create_inbox_conversation_offer_action_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -278,7 +327,9 @@ class InboxApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -347,9 +398,11 @@ class InboxApi(object):
             params_map={
                 'all': [
                     'id',
+                    'create_inbox_offer_request',
                 ],
                 'required': [
                     'id',
+                    'create_inbox_offer_request',
                 ],
                 'nullable': [
                 ],
@@ -366,12 +419,15 @@ class InboxApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'create_inbox_offer_request':
+                        (CreateInboxOfferRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'create_inbox_offer_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -380,7 +436,9 @@ class InboxApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -398,9 +456,11 @@ class InboxApi(object):
             params_map={
                 'all': [
                     'id',
+                    'body_request',
                 ],
                 'required': [
                     'id',
+                    'body_request',
                 ],
                 'nullable': [
                 ],
@@ -417,12 +477,15 @@ class InboxApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'body_request':
+                        (BodyRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'body_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -431,7 +494,9 @@ class InboxApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -507,9 +572,11 @@ class InboxApi(object):
             params_map={
                 'all': [
                     'id',
+                    'create_video_request_answer_request',
                 ],
                 'required': [
                     'id',
+                    'create_video_request_answer_request',
                 ],
                 'nullable': [
                 ],
@@ -526,12 +593,15 @@ class InboxApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'create_video_request_answer_request':
+                        (CreateVideoRequestAnswerRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'create_video_request_answer_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -540,7 +610,9 @@ class InboxApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -558,6 +630,7 @@ class InboxApi(object):
             params_map={
                 'all': [
                     'id',
+                    'create_video_request_decline_request',
                 ],
                 'required': [
                     'id',
@@ -577,12 +650,15 @@ class InboxApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'create_video_request_decline_request':
+                        (CreateVideoRequestDeclineRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'create_video_request_decline_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -591,7 +667,9 @@ class InboxApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -608,8 +686,11 @@ class InboxApi(object):
             },
             params_map={
                 'all': [
+                    'create_funding_invoice_file_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_funding_invoice_file_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -623,10 +704,13 @@ class InboxApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_funding_invoice_file_request':
+                        (CreateFundingInvoiceFileRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_funding_invoice_file_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -635,7 +719,9 @@ class InboxApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -1013,11 +1099,13 @@ class InboxApi(object):
             },
             params_map={
                 'all': [
+                    'status',
                 ],
                 'required': [],
                 'nullable': [
                 ],
                 'enum': [
+                    'status',
                 ],
                 'validation': [
                 ]
@@ -1026,12 +1114,23 @@ class InboxApi(object):
                 'validations': {
                 },
                 'allowed_values': {
+                    ('status',): {
+
+                        "ALL": "all",
+                        "OPEN": "open",
+                        "DECLINED": "declined",
+                        "ANSWERED": "answered"
+                    },
                 },
                 'openapi_types': {
+                    'status':
+                        (str,),
                 },
                 'attribute_map': {
+                    'status': 'status',
                 },
                 'location_map': {
+                    'status': 'query',
                 },
                 'collection_format_map': {
                 }
@@ -1058,9 +1157,11 @@ class InboxApi(object):
             params_map={
                 'all': [
                     'id',
+                    'update_inbox_canned_response_request',
                 ],
                 'required': [
                     'id',
+                    'update_inbox_canned_response_request',
                 ],
                 'nullable': [
                 ],
@@ -1077,12 +1178,15 @@ class InboxApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'update_inbox_canned_response_request':
+                        (UpdateInboxCannedResponseRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'update_inbox_canned_response_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -1091,7 +1195,9 @@ class InboxApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -1161,9 +1267,11 @@ class InboxApi(object):
             params_map={
                 'all': [
                     'id',
+                    'update_inbox_conversation_request',
                 ],
                 'required': [
                     'id',
+                    'update_inbox_conversation_request',
                 ],
                 'nullable': [
                 ],
@@ -1180,12 +1288,15 @@ class InboxApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'update_inbox_conversation_request':
+                        (UpdateInboxConversationRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'update_inbox_conversation_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -1194,13 +1305,16 @@ class InboxApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
 
     def create_inbox_ai_suggest(
         self,
+        create_inbox_ai_suggest_request,
         **kwargs
     ):
         """AI reply suggestion for a conversation.  # noqa: E501
@@ -1208,9 +1322,11 @@ class InboxApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_inbox_ai_suggest(async_req=True)
+        >>> thread = api.create_inbox_ai_suggest(create_inbox_ai_suggest_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_inbox_ai_suggest_request (CreateInboxAiSuggestRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -1269,10 +1385,13 @@ class InboxApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_inbox_ai_suggest_request'] = \
+            create_inbox_ai_suggest_request
         return self.create_inbox_ai_suggest_endpoint.call_with_http_info(**kwargs)
 
     def create_inbox_canned_response(
         self,
+        create_inbox_canned_response_request,
         **kwargs
     ):
         """Create a canned response (added to the end of the list).  # noqa: E501
@@ -1280,9 +1399,11 @@ class InboxApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_inbox_canned_response(async_req=True)
+        >>> thread = api.create_inbox_canned_response(create_inbox_canned_response_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_inbox_canned_response_request (CreateInboxCannedResponseRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -1341,10 +1462,13 @@ class InboxApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_inbox_canned_response_request'] = \
+            create_inbox_canned_response_request
         return self.create_inbox_canned_response_endpoint.call_with_http_info(**kwargs)
 
     def create_inbox_conversation_bulk(
         self,
+        create_inbox_conversation_bulk_request,
         **kwargs
     ):
         """Bulk mark read / mark unread / soft-delete conversations.  # noqa: E501
@@ -1352,9 +1476,11 @@ class InboxApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_inbox_conversation_bulk(async_req=True)
+        >>> thread = api.create_inbox_conversation_bulk(create_inbox_conversation_bulk_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_inbox_conversation_bulk_request (CreateInboxConversationBulkRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -1413,10 +1539,13 @@ class InboxApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_inbox_conversation_bulk_request'] = \
+            create_inbox_conversation_bulk_request
         return self.create_inbox_conversation_bulk_endpoint.call_with_http_info(**kwargs)
 
     def create_inbox_conversation_bulk_ai_respond(
         self,
+        create_inbox_conversation_bulk_ai_respond_request,
         **kwargs
     ):
         """AI reply suggestion for multiple conversations — draft or send.  # noqa: E501
@@ -1424,9 +1553,11 @@ class InboxApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_inbox_conversation_bulk_ai_respond(async_req=True)
+        >>> thread = api.create_inbox_conversation_bulk_ai_respond(create_inbox_conversation_bulk_ai_respond_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_inbox_conversation_bulk_ai_respond_request (CreateInboxConversationBulkAiRespondRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -1485,11 +1616,14 @@ class InboxApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_inbox_conversation_bulk_ai_respond_request'] = \
+            create_inbox_conversation_bulk_ai_respond_request
         return self.create_inbox_conversation_bulk_ai_respond_endpoint.call_with_http_info(**kwargs)
 
     def create_inbox_conversation_offer_action(
         self,
         id,
+        create_inbox_conversation_offer_action_request,
         **kwargs
     ):
         """Accept / counter / decline an active offer on a conversation.  # noqa: E501
@@ -1497,11 +1631,12 @@ class InboxApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_inbox_conversation_offer_action(id, async_req=True)
+        >>> thread = api.create_inbox_conversation_offer_action(id, create_inbox_conversation_offer_action_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             id (str):
+            create_inbox_conversation_offer_action_request (CreateInboxConversationOfferActionRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -1562,6 +1697,8 @@ class InboxApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['id'] = \
             id
+        kwargs['create_inbox_conversation_offer_action_request'] = \
+            create_inbox_conversation_offer_action_request
         return self.create_inbox_conversation_offer_action_endpoint.call_with_http_info(**kwargs)
 
     def create_inbox_message_triage(
@@ -1644,6 +1781,7 @@ class InboxApi(object):
     def create_inbox_offer(
         self,
         id,
+        create_inbox_offer_request,
         **kwargs
     ):
         """Accept, counter, or decline an offer on a conversation.  # noqa: E501
@@ -1651,11 +1789,12 @@ class InboxApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_inbox_offer(id, async_req=True)
+        >>> thread = api.create_inbox_offer(id, create_inbox_offer_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             id (str):
+            create_inbox_offer_request (CreateInboxOfferRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -1716,11 +1855,14 @@ class InboxApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['id'] = \
             id
+        kwargs['create_inbox_offer_request'] = \
+            create_inbox_offer_request
         return self.create_inbox_offer_endpoint.call_with_http_info(**kwargs)
 
     def create_inbox_reply(
         self,
         id,
+        body_request,
         **kwargs
     ):
         """Send a reply to a conversation thread.  # noqa: E501
@@ -1728,11 +1870,12 @@ class InboxApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_inbox_reply(id, async_req=True)
+        >>> thread = api.create_inbox_reply(id, body_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             id (str):
+            body_request (BodyRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -1793,6 +1936,8 @@ class InboxApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['id'] = \
             id
+        kwargs['body_request'] = \
+            body_request
         return self.create_inbox_reply_endpoint.call_with_http_info(**kwargs)
 
     def create_inbox_send_offer(
@@ -1879,6 +2024,7 @@ class InboxApi(object):
     def create_video_request_answer(
         self,
         id,
+        create_video_request_answer_request,
         **kwargs
     ):
         """Answer a video request with a clip you uploaded (POST /v1/video-requests/upload-url, then PUT the file to uploadUrl). The buyer is notified and the clip shows on the listing.  # noqa: E501
@@ -1886,11 +2032,12 @@ class InboxApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_video_request_answer(id, async_req=True)
+        >>> thread = api.create_video_request_answer(id, create_video_request_answer_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             id (str):
+            create_video_request_answer_request (CreateVideoRequestAnswerRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -1951,6 +2098,8 @@ class InboxApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['id'] = \
             id
+        kwargs['create_video_request_answer_request'] = \
+            create_video_request_answer_request
         return self.create_video_request_answer_endpoint.call_with_http_info(**kwargs)
 
     def create_video_request_decline(
@@ -1970,6 +2119,7 @@ class InboxApi(object):
             id (str):
 
         Keyword Args:
+            create_video_request_decline_request (CreateVideoRequestDeclineRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -2032,6 +2182,7 @@ class InboxApi(object):
 
     def create_video_request_upload_url(
         self,
+        create_funding_invoice_file_request,
         **kwargs
     ):
         """A presigned upload for a video answer: PUT the file to uploadUrl with the same Content-Type and exact Content-Length, then answer with publicUrl.  # noqa: E501
@@ -2039,9 +2190,11 @@ class InboxApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_video_request_upload_url(async_req=True)
+        >>> thread = api.create_video_request_upload_url(create_funding_invoice_file_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_funding_invoice_file_request (CreateFundingInvoiceFileRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -2100,6 +2253,8 @@ class InboxApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_funding_invoice_file_request'] = \
+            create_funding_invoice_file_request
         return self.create_video_request_upload_url_endpoint.call_with_http_info(**kwargs)
 
     def delete_inbox_canned_response(
@@ -2638,6 +2793,7 @@ class InboxApi(object):
 
 
         Keyword Args:
+            status (str): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -2699,6 +2855,7 @@ class InboxApi(object):
     def update_inbox_canned_response(
         self,
         id,
+        update_inbox_canned_response_request,
         **kwargs
     ):
         """Update a canned response.  # noqa: E501
@@ -2706,11 +2863,12 @@ class InboxApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.update_inbox_canned_response(id, async_req=True)
+        >>> thread = api.update_inbox_canned_response(id, update_inbox_canned_response_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             id (str):
+            update_inbox_canned_response_request (UpdateInboxCannedResponseRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -2771,6 +2929,8 @@ class InboxApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['id'] = \
             id
+        kwargs['update_inbox_canned_response_request'] = \
+            update_inbox_canned_response_request
         return self.update_inbox_canned_response_endpoint.call_with_http_info(**kwargs)
 
     def update_inbox_canned_response_order(
@@ -2854,6 +3014,7 @@ class InboxApi(object):
     def update_inbox_conversation(
         self,
         id,
+        update_inbox_conversation_request,
         **kwargs
     ):
         """Mark read / change status / close conversation.  # noqa: E501
@@ -2861,11 +3022,12 @@ class InboxApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.update_inbox_conversation(id, async_req=True)
+        >>> thread = api.update_inbox_conversation(id, update_inbox_conversation_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             id (str):
+            update_inbox_conversation_request (UpdateInboxConversationRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -2926,5 +3088,7 @@ class InboxApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['id'] = \
             id
+        kwargs['update_inbox_conversation_request'] = \
+            update_inbox_conversation_request
         return self.update_inbox_conversation_endpoint.call_with_http_info(**kwargs)
 

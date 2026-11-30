@@ -391,11 +391,13 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = analytics_api.AnalyticsApi(api_client)
+    year = 3.14 # float |  (optional)
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
+    # and optional values
     try:
         # Monthly P&L + per-platform breakdown for a calendar year.
-        api_response = api_instance.get_analytic_bookkeeping()
+        api_response = api_instance.get_analytic_bookkeeping(year=year)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling AnalyticsApi->get_analytic_bookkeeping: %s\n" % e)
@@ -403,7 +405,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **year** | **float**|  | [optional]
 
 ### Return type
 
@@ -651,11 +656,17 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = analytics_api.AnalyticsApi(api_client)
+    range = "custom" # str |  (optional)
+    start_date = "startDate_example" # str |  (optional)
+    end_date = "endDate_example" # str |  (optional)
+    labels = "labels_example" # str |  (optional)
+    tz = "tz_example" # str |  (optional)
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
+    # and optional values
     try:
         # Composite dashboard: KPIs + breakdowns + recent activity.
-        api_response = api_instance.get_analytic_dashboard()
+        api_response = api_instance.get_analytic_dashboard(range=range, start_date=start_date, end_date=end_date, labels=labels, tz=tz)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling AnalyticsApi->get_analytic_dashboard: %s\n" % e)
@@ -663,7 +674,14 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **range** | **str**|  | [optional]
+ **start_date** | **str**|  | [optional]
+ **end_date** | **str**|  | [optional]
+ **labels** | **str**|  | [optional]
+ **tz** | **str**|  | [optional]
 
 ### Return type
 
@@ -1003,11 +1021,16 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = analytics_api.AnalyticsApi(api_client)
+    page = 3.14 # float |  (optional)
+    limit = 3.14 # float |  (optional)
+    sort_by = "platform" # str |  (optional)
+    sort_order = "asc" # str |  (optional)
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
+    # and optional values
     try:
         # Per-item P&L for sold inventory.
-        api_response = api_instance.get_analytic_item()
+        api_response = api_instance.get_analytic_item(page=page, limit=limit, sort_by=sort_by, sort_order=sort_order)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling AnalyticsApi->get_analytic_item: %s\n" % e)
@@ -1015,7 +1038,13 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **page** | **float**|  | [optional]
+ **limit** | **float**|  | [optional]
+ **sort_by** | **str**|  | [optional]
+ **sort_order** | **str**|  | [optional]
 
 ### Return type
 

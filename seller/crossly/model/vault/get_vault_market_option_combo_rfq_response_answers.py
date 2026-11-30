@@ -56,9 +56,9 @@ class GetVaultMarketOptionComboRfqResponseAnswers(ModelNormal):
 
     allowed_values = {
         ('status',): {
+            'EXPIRED': "expired",
             'LIVE': "live",
             'ACCEPTED': "accepted",
-            'EXPIRED': "expired",
             'WITHDRAWN': "withdrawn",
         },
     }

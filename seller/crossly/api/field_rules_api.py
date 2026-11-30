@@ -21,11 +21,15 @@ from crossly.model_utils import (  # noqa: F401
     none_type,
     validate_and_convert_types
 )
+from crossly.model.field.create_field_rule_preview_request import CreateFieldRulePreviewRequest
 from crossly.model.field.create_field_rule_preview_response import CreateFieldRulePreviewResponse
+from crossly.model.field.create_field_rule_reorder_request import CreateFieldRuleReorderRequest
+from crossly.model.field.create_field_rule_request import CreateFieldRuleRequest
 from crossly.model.common.error import Error
 from crossly.model.field.list_field_rules_item import ListFieldRulesItem
 from crossly.model.field.list_field_rules_response import ListFieldRulesResponse
 from crossly.model.common.ok_response import OkResponse
+from crossly.model.field.update_field_rule_request import UpdateFieldRuleRequest
 
 
 class FieldRulesApi(object):
@@ -52,8 +56,11 @@ class FieldRulesApi(object):
             },
             params_map={
                 'all': [
+                    'create_field_rule_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_field_rule_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -67,10 +74,13 @@ class FieldRulesApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_field_rule_request':
+                        (CreateFieldRuleRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_field_rule_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -79,7 +89,9 @@ class FieldRulesApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -96,8 +108,11 @@ class FieldRulesApi(object):
             },
             params_map={
                 'all': [
+                    'create_field_rule_preview_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_field_rule_preview_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -111,10 +126,13 @@ class FieldRulesApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_field_rule_preview_request':
+                        (CreateFieldRulePreviewRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_field_rule_preview_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -123,7 +141,9 @@ class FieldRulesApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -140,8 +160,11 @@ class FieldRulesApi(object):
             },
             params_map={
                 'all': [
+                    'create_field_rule_reorder_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_field_rule_reorder_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -155,10 +178,13 @@ class FieldRulesApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_field_rule_reorder_request':
+                        (CreateFieldRuleReorderRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_field_rule_reorder_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -167,7 +193,9 @@ class FieldRulesApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -336,9 +364,11 @@ class FieldRulesApi(object):
             params_map={
                 'all': [
                     'id',
+                    'update_field_rule_request',
                 ],
                 'required': [
                     'id',
+                    'update_field_rule_request',
                 ],
                 'nullable': [
                 ],
@@ -355,12 +385,15 @@ class FieldRulesApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'update_field_rule_request':
+                        (UpdateFieldRuleRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'update_field_rule_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -369,13 +402,16 @@ class FieldRulesApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
 
     def create_field_rule(
         self,
+        create_field_rule_request,
         **kwargs
     ):
         """Create a per-channel field rule.  # noqa: E501
@@ -383,9 +419,11 @@ class FieldRulesApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_field_rule(async_req=True)
+        >>> thread = api.create_field_rule(create_field_rule_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_field_rule_request (CreateFieldRuleRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -444,10 +482,13 @@ class FieldRulesApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_field_rule_request'] = \
+            create_field_rule_request
         return self.create_field_rule_endpoint.call_with_http_info(**kwargs)
 
     def create_field_rule_preview(
         self,
+        create_field_rule_preview_request,
         **kwargs
     ):
         """Preview field-rule output for a listing on one channel.  # noqa: E501
@@ -455,9 +496,11 @@ class FieldRulesApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_field_rule_preview(async_req=True)
+        >>> thread = api.create_field_rule_preview(create_field_rule_preview_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_field_rule_preview_request (CreateFieldRulePreviewRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -516,10 +559,13 @@ class FieldRulesApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_field_rule_preview_request'] = \
+            create_field_rule_preview_request
         return self.create_field_rule_preview_endpoint.call_with_http_info(**kwargs)
 
     def create_field_rule_reorder(
         self,
+        create_field_rule_reorder_request,
         **kwargs
     ):
         """Set the run order of several field rules.  # noqa: E501
@@ -527,9 +573,11 @@ class FieldRulesApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_field_rule_reorder(async_req=True)
+        >>> thread = api.create_field_rule_reorder(create_field_rule_reorder_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_field_rule_reorder_request (CreateFieldRuleReorderRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -588,6 +636,8 @@ class FieldRulesApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_field_rule_reorder_request'] = \
+            create_field_rule_reorder_request
         return self.create_field_rule_reorder_endpoint.call_with_http_info(**kwargs)
 
     def delete_field_rule(
@@ -820,6 +870,7 @@ class FieldRulesApi(object):
     def update_field_rule(
         self,
         id,
+        update_field_rule_request,
         **kwargs
     ):
         """Update a field rule.  # noqa: E501
@@ -827,11 +878,12 @@ class FieldRulesApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.update_field_rule(id, async_req=True)
+        >>> thread = api.update_field_rule(id, update_field_rule_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             id (str):
+            update_field_rule_request (UpdateFieldRuleRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -892,5 +944,7 @@ class FieldRulesApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['id'] = \
             id
+        kwargs['update_field_rule_request'] = \
+            update_field_rule_request
         return self.update_field_rule_endpoint.call_with_http_info(**kwargs)
 

@@ -30,13 +30,13 @@ from crossly.exceptions import ApiAttributeError
 
 
 def lazy_import():
-    from crossly.model.common.from_to2 import FromTo2
+    from crossly.model.listing.create_listing_tag_rename_request import CreateListingTagRenameRequest
     from crossly.model.analytic.get_analytic_program_response_data_breakdown import GetAnalyticProgramResponseDataBreakdown
     from crossly.model.analytic.get_analytic_program_response_data_dimension import GetAnalyticProgramResponseDataDimension
     from crossly.model.analytic.get_analytic_program_response_data_kpis import GetAnalyticProgramResponseDataKpis
     from crossly.model.analytic.get_analytic_program_response_data_more_breakdowns import GetAnalyticProgramResponseDataMoreBreakdowns
     from crossly.model.analytic.get_analytic_program_response_data_trend import GetAnalyticProgramResponseDataTrend
-    globals()['FromTo2'] = FromTo2
+    globals()['CreateListingTagRenameRequest'] = CreateListingTagRenameRequest
     globals()['GetAnalyticProgramResponseDataBreakdown'] = GetAnalyticProgramResponseDataBreakdown
     globals()['GetAnalyticProgramResponseDataDimension'] = GetAnalyticProgramResponseDataDimension
     globals()['GetAnalyticProgramResponseDataKpis'] = GetAnalyticProgramResponseDataKpis
@@ -108,7 +108,7 @@ class GetAnalyticProgramResponseData(ModelNormal):
         return {
             'program': (str,),  # noqa: E501
             'label': (str,),  # noqa: E501
-            'range': (FromTo2,),  # noqa: E501
+            'range': (CreateListingTagRenameRequest,),  # noqa: E501
             'kpis': ([GetAnalyticProgramResponseDataKpis],),  # noqa: E501
             'trend': (GetAnalyticProgramResponseDataTrend,),  # noqa: E501
             'breakdown': (GetAnalyticProgramResponseDataBreakdown,),  # noqa: E501
@@ -147,7 +147,7 @@ class GetAnalyticProgramResponseData(ModelNormal):
         Args:
             program (str):
             label (str):
-            range (FromTo2):
+            range (CreateListingTagRenameRequest):
             kpis ([GetAnalyticProgramResponseDataKpis]):
             trend (GetAnalyticProgramResponseDataTrend):
             breakdown (GetAnalyticProgramResponseDataBreakdown):
@@ -246,7 +246,7 @@ class GetAnalyticProgramResponseData(ModelNormal):
         Args:
             program (str):
             label (str):
-            range (FromTo2):
+            range (CreateListingTagRenameRequest):
             kpis ([GetAnalyticProgramResponseDataKpis]):
             trend (GetAnalyticProgramResponseDataTrend):
             breakdown (GetAnalyticProgramResponseDataBreakdown):

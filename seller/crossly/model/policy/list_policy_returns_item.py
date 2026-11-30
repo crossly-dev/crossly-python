@@ -89,10 +89,10 @@ class ListPolicyReturnsItem(ModelNormal):
             'carrier': (str, none_type,),  # noqa: E501
             'shipped_at': (datetime, none_type,),  # noqa: E501
             'refunded_at': (datetime, none_type,),  # noqa: E501
+            'note': (str, none_type,),  # noqa: E501
             'received_at': (datetime, none_type,),  # noqa: E501
             'label_url': (str, none_type,),  # noqa: E501
             'refund_stripe_id': (str, none_type,),  # noqa: E501
-            'note': (str, none_type,),  # noqa: E501
             'tracking_code': (str, none_type,),  # noqa: E501
             'fit': (str, none_type,),  # noqa: E501
         }
@@ -117,10 +117,10 @@ class ListPolicyReturnsItem(ModelNormal):
         'carrier': 'carrier',  # noqa: E501
         'shipped_at': 'shippedAt',  # noqa: E501
         'refunded_at': 'refundedAt',  # noqa: E501
+        'note': 'note',  # noqa: E501
         'received_at': 'receivedAt',  # noqa: E501
         'label_url': 'labelUrl',  # noqa: E501
         'refund_stripe_id': 'refundStripeId',  # noqa: E501
-        'note': 'note',  # noqa: E501
         'tracking_code': 'trackingCode',  # noqa: E501
         'fit': 'fit',  # noqa: E501
     }
@@ -182,10 +182,10 @@ class ListPolicyReturnsItem(ModelNormal):
             carrier (str, none_type): [optional]  # noqa: E501
             shipped_at (datetime, none_type): [optional]  # noqa: E501
             refunded_at (datetime, none_type): [optional]  # noqa: E501
+            note (str, none_type): [optional]  # noqa: E501
             received_at (datetime, none_type): [optional]  # noqa: E501
             label_url (str, none_type): [optional]  # noqa: E501
             refund_stripe_id (str, none_type): [optional]  # noqa: E501
-            note (str, none_type): [optional]  # noqa: E501
             tracking_code (str, none_type): [optional]  # noqa: E501
             fit (str, none_type): [optional]  # noqa: E501
         """
@@ -295,10 +295,10 @@ class ListPolicyReturnsItem(ModelNormal):
             carrier (str, none_type): [optional]  # noqa: E501
             shipped_at (datetime, none_type): [optional]  # noqa: E501
             refunded_at (datetime, none_type): [optional]  # noqa: E501
+            note (str, none_type): [optional]  # noqa: E501
             received_at (datetime, none_type): [optional]  # noqa: E501
             label_url (str, none_type): [optional]  # noqa: E501
             refund_stripe_id (str, none_type): [optional]  # noqa: E501
-            note (str, none_type): [optional]  # noqa: E501
             tracking_code (str, none_type): [optional]  # noqa: E501
             fit (str, none_type): [optional]  # noqa: E501
         """

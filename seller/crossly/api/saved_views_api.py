@@ -21,10 +21,12 @@ from crossly.model_utils import (  # noqa: F401
     none_type,
     validate_and_convert_types
 )
+from crossly.model.common.create_saved_view_request import CreateSavedViewRequest
 from crossly.model.common.error import Error
 from crossly.model.common.list_saved_views_item import ListSavedViewsItem
 from crossly.model.common.list_saved_views_response import ListSavedViewsResponse
 from crossly.model.common.ok_response import OkResponse
+from crossly.model.common.update_saved_view_request import UpdateSavedViewRequest
 
 
 class SavedViewsApi(object):
@@ -51,8 +53,11 @@ class SavedViewsApi(object):
             },
             params_map={
                 'all': [
+                    'create_saved_view_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_saved_view_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -66,10 +71,13 @@ class SavedViewsApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_saved_view_request':
+                        (CreateSavedViewRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_saved_view_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -78,7 +86,9 @@ class SavedViewsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -196,9 +206,11 @@ class SavedViewsApi(object):
             params_map={
                 'all': [
                     'id',
+                    'update_saved_view_request',
                 ],
                 'required': [
                     'id',
+                    'update_saved_view_request',
                 ],
                 'nullable': [
                 ],
@@ -215,12 +227,15 @@ class SavedViewsApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'update_saved_view_request':
+                        (UpdateSavedViewRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'update_saved_view_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -229,13 +244,16 @@ class SavedViewsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
 
     def create_saved_view(
         self,
+        create_saved_view_request,
         **kwargs
     ):
         """Create a saved view preset.  # noqa: E501
@@ -243,9 +261,11 @@ class SavedViewsApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_saved_view(async_req=True)
+        >>> thread = api.create_saved_view(create_saved_view_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_saved_view_request (CreateSavedViewRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -304,6 +324,8 @@ class SavedViewsApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_saved_view_request'] = \
+            create_saved_view_request
         return self.create_saved_view_endpoint.call_with_http_info(**kwargs)
 
     def delete_saved_view(
@@ -459,6 +481,7 @@ class SavedViewsApi(object):
     def update_saved_view(
         self,
         id,
+        update_saved_view_request,
         **kwargs
     ):
         """Update a saved view preset.  # noqa: E501
@@ -466,11 +489,12 @@ class SavedViewsApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.update_saved_view(id, async_req=True)
+        >>> thread = api.update_saved_view(id, update_saved_view_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             id (str):
+            update_saved_view_request (UpdateSavedViewRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -531,5 +555,7 @@ class SavedViewsApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['id'] = \
             id
+        kwargs['update_saved_view_request'] = \
+            update_saved_view_request
         return self.update_saved_view_endpoint.call_with_http_info(**kwargs)
 

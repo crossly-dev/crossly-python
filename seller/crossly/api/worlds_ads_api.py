@@ -21,6 +21,7 @@ from crossly.model_utils import (  # noqa: F401
     none_type,
     validate_and_convert_types
 )
+from crossly.model.common.enabled_request import EnabledRequest
 from crossly.model.common.error import Error
 from crossly.model.world.get_world_experience_ad_report_response import GetWorldExperienceAdReportResponse
 from crossly.model.world.get_world_experience_ad_response import GetWorldExperienceAdResponse
@@ -52,6 +53,7 @@ class WorldsAdsApi(object):
             params_map={
                 'all': [
                     'experience_id',
+                    'slots',
                 ],
                 'required': [
                     'experience_id',
@@ -71,12 +73,16 @@ class WorldsAdsApi(object):
                 'openapi_types': {
                     'experience_id':
                         (str,),
+                    'slots':
+                        (float,),
                 },
                 'attribute_map': {
                     'experience_id': 'experienceId',
+                    'slots': 'slots',
                 },
                 'location_map': {
                     'experience_id': 'path',
+                    'slots': 'query',
                 },
                 'collection_format_map': {
                 }
@@ -103,6 +109,7 @@ class WorldsAdsApi(object):
             params_map={
                 'all': [
                     'experience_id',
+                    'days',
                 ],
                 'required': [
                     'experience_id',
@@ -122,12 +129,16 @@ class WorldsAdsApi(object):
                 'openapi_types': {
                     'experience_id':
                         (str,),
+                    'days':
+                        (float,),
                 },
                 'attribute_map': {
                     'experience_id': 'experienceId',
+                    'days': 'days',
                 },
                 'location_map': {
                     'experience_id': 'path',
+                    'days': 'query',
                 },
                 'collection_format_map': {
                 }
@@ -205,6 +216,7 @@ class WorldsAdsApi(object):
             params_map={
                 'all': [
                     'experience_id',
+                    'enabled_request',
                 ],
                 'required': [
                     'experience_id',
@@ -224,12 +236,15 @@ class WorldsAdsApi(object):
                 'openapi_types': {
                     'experience_id':
                         (str,),
+                    'enabled_request':
+                        (EnabledRequest,),
                 },
                 'attribute_map': {
                     'experience_id': 'experienceId',
                 },
                 'location_map': {
                     'experience_id': 'path',
+                    'enabled_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -238,7 +253,9 @@ class WorldsAdsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -260,6 +277,7 @@ class WorldsAdsApi(object):
             experience_id (str):
 
         Keyword Args:
+            slots (float): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -337,6 +355,7 @@ class WorldsAdsApi(object):
             experience_id (str):
 
         Keyword Args:
+            days (float): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -491,6 +510,7 @@ class WorldsAdsApi(object):
             experience_id (str):
 
         Keyword Args:
+            enabled_request (EnabledRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object

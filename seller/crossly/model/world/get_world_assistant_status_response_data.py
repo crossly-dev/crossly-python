@@ -112,7 +112,7 @@ class GetWorldAssistantStatusResponseData(ModelNormal):
 
         Args:
             configured (bool): Crossly's key is configured on this server.
-            own_key (bool): The creator has a usable own AI key (Settings → AI).
+            own_key (bool): The creator has a usable own AI key (Settings › Account & notifications › Your AI key).
             allowance (GetWorldAssistantStatusResponseDataAllowance):
 
         Keyword Args:
@@ -202,7 +202,7 @@ class GetWorldAssistantStatusResponseData(ModelNormal):
 
         Args:
             configured (bool): Crossly's key is configured on this server.
-            own_key (bool): The creator has a usable own AI key (Settings → AI).
+            own_key (bool): The creator has a usable own AI key (Settings › Account & notifications › Your AI key).
             allowance (GetWorldAssistantStatusResponseDataAllowance):
 
         Keyword Args:

@@ -64,8 +64,8 @@ class ListWholesaleCatalogItemsItem(ModelNormal):
 
     allowed_values = {
         ('source',): {
-            'VAULT': "vault",
             'LISTING': "listing",
+            'VAULT': "vault",
         },
     }
 

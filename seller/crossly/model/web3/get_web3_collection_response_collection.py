@@ -84,17 +84,17 @@ class GetWeb3CollectionResponseCollection(ModelNormal):
             'symbol': (str, none_type,),  # noqa: E501
             'name': (str, none_type,),  # noqa: E501
             'description': (str, none_type,),  # noqa: E501
-            'category': (str, none_type,),  # noqa: E501
             'slug': (str, none_type,),  # noqa: E501
+            'category': (str, none_type,),  # noqa: E501
             'image_url': (str, none_type,),  # noqa: E501
             'hidden_at': (datetime, none_type,),  # noqa: E501
+            'discord': (str, none_type,),  # noqa: E501
             'external_url': (str, none_type,),  # noqa: E501
             'token_type': (str, none_type,),  # noqa: E501
             'total_supply': (str, none_type,),  # noqa: E501
             'featured_rank': (float, none_type,),  # noqa: E501
             'banner_url': (str, none_type,),  # noqa: E501
             'twitter': (str, none_type,),  # noqa: E501
-            'discord': (str, none_type,),  # noqa: E501
             'deployed_block': (float, none_type,),  # noqa: E501
             'indexed_at': (datetime, none_type,),  # noqa: E501
             'indexed_count': (float, none_type,),  # noqa: E501
@@ -122,17 +122,17 @@ class GetWeb3CollectionResponseCollection(ModelNormal):
         'symbol': 'symbol',  # noqa: E501
         'name': 'name',  # noqa: E501
         'description': 'description',  # noqa: E501
-        'category': 'category',  # noqa: E501
         'slug': 'slug',  # noqa: E501
+        'category': 'category',  # noqa: E501
         'image_url': 'imageUrl',  # noqa: E501
         'hidden_at': 'hiddenAt',  # noqa: E501
+        'discord': 'discord',  # noqa: E501
         'external_url': 'externalUrl',  # noqa: E501
         'token_type': 'tokenType',  # noqa: E501
         'total_supply': 'totalSupply',  # noqa: E501
         'featured_rank': 'featuredRank',  # noqa: E501
         'banner_url': 'bannerUrl',  # noqa: E501
         'twitter': 'twitter',  # noqa: E501
-        'discord': 'discord',  # noqa: E501
         'deployed_block': 'deployedBlock',  # noqa: E501
         'indexed_at': 'indexedAt',  # noqa: E501
         'indexed_count': 'indexedCount',  # noqa: E501
@@ -197,17 +197,17 @@ class GetWeb3CollectionResponseCollection(ModelNormal):
             symbol (str, none_type): [optional]  # noqa: E501
             name (str, none_type): [optional]  # noqa: E501
             description (str, none_type): [optional]  # noqa: E501
-            category (str, none_type): [optional]  # noqa: E501
             slug (str, none_type): [optional]  # noqa: E501
+            category (str, none_type): [optional]  # noqa: E501
             image_url (str, none_type): [optional]  # noqa: E501
             hidden_at (datetime, none_type): [optional]  # noqa: E501
+            discord (str, none_type): [optional]  # noqa: E501
             external_url (str, none_type): [optional]  # noqa: E501
             token_type (str, none_type): [optional]  # noqa: E501
             total_supply (str, none_type): [optional]  # noqa: E501
             featured_rank (float, none_type): [optional]  # noqa: E501
             banner_url (str, none_type): [optional]  # noqa: E501
             twitter (str, none_type): [optional]  # noqa: E501
-            discord (str, none_type): [optional]  # noqa: E501
             deployed_block (float, none_type): [optional]  # noqa: E501
             indexed_at (datetime, none_type): [optional]  # noqa: E501
             indexed_count (float, none_type): [optional]  # noqa: E501
@@ -316,17 +316,17 @@ class GetWeb3CollectionResponseCollection(ModelNormal):
             symbol (str, none_type): [optional]  # noqa: E501
             name (str, none_type): [optional]  # noqa: E501
             description (str, none_type): [optional]  # noqa: E501
-            category (str, none_type): [optional]  # noqa: E501
             slug (str, none_type): [optional]  # noqa: E501
+            category (str, none_type): [optional]  # noqa: E501
             image_url (str, none_type): [optional]  # noqa: E501
             hidden_at (datetime, none_type): [optional]  # noqa: E501
+            discord (str, none_type): [optional]  # noqa: E501
             external_url (str, none_type): [optional]  # noqa: E501
             token_type (str, none_type): [optional]  # noqa: E501
             total_supply (str, none_type): [optional]  # noqa: E501
             featured_rank (float, none_type): [optional]  # noqa: E501
             banner_url (str, none_type): [optional]  # noqa: E501
             twitter (str, none_type): [optional]  # noqa: E501
-            discord (str, none_type): [optional]  # noqa: E501
             deployed_block (float, none_type): [optional]  # noqa: E501
             indexed_at (datetime, none_type): [optional]  # noqa: E501
             indexed_count (float, none_type): [optional]  # noqa: E501

@@ -21,43 +21,73 @@ from crossly.model_utils import (  # noqa: F401
     none_type,
     validate_and_convert_types
 )
+from crossly.model.cbx.create_cbx_accrual_purchase_request import CreateCbxAccrualPurchaseRequest
 from crossly.model.cbx.create_cbx_accrual_purchase_response import CreateCbxAccrualPurchaseResponse
+from crossly.model.cbx.create_cbx_accrual_request import CreateCbxAccrualRequest
 from crossly.model.cbx.create_cbx_accrual_response import CreateCbxAccrualResponse
+from crossly.model.cbx.create_cbx_ad_credit_purchase_request import CreateCbxAdCreditPurchaseRequest
 from crossly.model.cbx.create_cbx_ad_credit_purchase_response import CreateCbxAdCreditPurchaseResponse
 from crossly.model.cbx.create_cbx_ad_credit_quote_response import CreateCbxAdCreditQuoteResponse
+from crossly.model.cbx.create_cbx_ad_credit_spend_request import CreateCbxAdCreditSpendRequest
 from crossly.model.cbx.create_cbx_ad_credit_spend_response import CreateCbxAdCreditSpendResponse
 from crossly.model.cbx.create_cbx_boost_pause_response import CreateCbxBoostPauseResponse
+from crossly.model.cbx.create_cbx_boost_request import CreateCbxBoostRequest
 from crossly.model.cbx.create_cbx_boost_response import CreateCbxBoostResponse
+from crossly.model.cbx.create_cbx_campaign_execute_by_campaign_id_request import CreateCbxCampaignExecuteByCampaignIdRequest
 from crossly.model.cbx.create_cbx_campaign_execute_by_campaign_id_response import CreateCbxCampaignExecuteByCampaignIdResponse
 from crossly.model.cbx.create_cbx_campaign_preview_response import CreateCbxCampaignPreviewResponse
+from crossly.model.cbx.create_cbx_campaign_request import CreateCbxCampaignRequest
 from crossly.model.cbx.create_cbx_campaign_response import CreateCbxCampaignResponse
+from crossly.model.cbx.create_cbx_claim_quote_request import CreateCbxClaimQuoteRequest
 from crossly.model.cbx.create_cbx_claim_quote_response import CreateCbxClaimQuoteResponse
+from crossly.model.cbx.create_cbx_claim_request import CreateCbxClaimRequest
 from crossly.model.cbx.create_cbx_claim_response import CreateCbxClaimResponse
 from crossly.model.cbx.create_cbx_claim_send_response import CreateCbxClaimSendResponse
+from crossly.model.cbx.create_cbx_credit_draw_request import CreateCbxCreditDrawRequest
 from crossly.model.cbx.create_cbx_credit_draw_response import CreateCbxCreditDrawResponse
+from crossly.model.cbx.create_cbx_credit_freeze_request import CreateCbxCreditFreezeRequest
 from crossly.model.cbx.create_cbx_credit_freeze_response import CreateCbxCreditFreezeResponse
 from crossly.model.cbx.create_cbx_credit_refresh_response import CreateCbxCreditRefreshResponse
+from crossly.model.cbx.create_cbx_credit_repay_request import CreateCbxCreditRepayRequest
 from crossly.model.cbx.create_cbx_credit_repay_response import CreateCbxCreditRepayResponse
 from crossly.model.cbx.create_cbx_disbursement_rule_check_response import CreateCbxDisbursementRuleCheckResponse
+from crossly.model.cbx.create_cbx_disbursement_rule_request import CreateCbxDisbursementRuleRequest
 from crossly.model.cbx.create_cbx_disbursement_rule_response import CreateCbxDisbursementRuleResponse
+from crossly.model.cbx.create_cbx_earn_tier_request import CreateCbxEarnTierRequest
 from crossly.model.cbx.create_cbx_earn_tier_response import CreateCbxEarnTierResponse
+from crossly.model.cbx.create_cbx_rate_quote_request import CreateCbxRateQuoteRequest
 from crossly.model.cbx.create_cbx_rate_quote_response import CreateCbxRateQuoteResponse
+from crossly.model.cbx.create_cbx_redemption_quote_request import CreateCbxRedemptionQuoteRequest
 from crossly.model.cbx.create_cbx_redemption_quote_response import CreateCbxRedemptionQuoteResponse
+from crossly.model.cbx.create_cbx_redemption_request import CreateCbxRedemptionRequest
 from crossly.model.cbx.create_cbx_redemption_response import CreateCbxRedemptionResponse
+from crossly.model.cbx.create_cbx_reserve_request import CreateCbxReserveRequest
 from crossly.model.cbx.create_cbx_reserve_response import CreateCbxReserveResponse
+from crossly.model.cbx.create_cbx_revenue_sweep_request import CreateCbxRevenueSweepRequest
 from crossly.model.cbx.create_cbx_revenue_sweep_response import CreateCbxRevenueSweepResponse
+from crossly.model.cbx.create_cbx_spend_request import CreateCbxSpendRequest
 from crossly.model.cbx.create_cbx_spend_response import CreateCbxSpendResponse
 from crossly.model.cbx.create_cbx_spend_reverse_response import CreateCbxSpendReverseResponse
+from crossly.model.cbx.create_cbx_stake_tier_request import CreateCbxStakeTierRequest
 from crossly.model.cbx.create_cbx_stake_tier_response import CreateCbxStakeTierResponse
+from crossly.model.cbx.create_cbx_subject_grant_request import CreateCbxSubjectGrantRequest
 from crossly.model.cbx.create_cbx_subject_grant_response import CreateCbxSubjectGrantResponse
+from crossly.model.cbx.create_cbx_subject_request import CreateCbxSubjectRequest
 from crossly.model.cbx.create_cbx_subject_response import CreateCbxSubjectResponse
+from crossly.model.cbx.create_cbx_subject_spend_plan_request import CreateCbxSubjectSpendPlanRequest
 from crossly.model.cbx.create_cbx_subject_spend_plan_response import CreateCbxSubjectSpendPlanResponse
+from crossly.model.cbx.create_cbx_subject_stake_request import CreateCbxSubjectStakeRequest
 from crossly.model.cbx.create_cbx_subject_stake_response import CreateCbxSubjectStakeResponse
 from crossly.model.cbx.create_cbx_subject_stake_unstake_response import CreateCbxSubjectStakeUnstakeResponse
+from crossly.model.cbx.create_cbx_wallet_challenge_request import CreateCbxWalletChallengeRequest
 from crossly.model.cbx.create_cbx_wallet_challenge_response import CreateCbxWalletChallengeResponse
+from crossly.model.cbx.create_cbx_wallet_payment_confirm_request import CreateCbxWalletPaymentConfirmRequest
 from crossly.model.cbx.create_cbx_wallet_payment_confirm_response import CreateCbxWalletPaymentConfirmResponse
+from crossly.model.cbx.create_cbx_wallet_payment_quote_request import CreateCbxWalletPaymentQuoteRequest
 from crossly.model.cbx.create_cbx_wallet_payment_quote_response import CreateCbxWalletPaymentQuoteResponse
+from crossly.model.cbx.create_cbx_wallet_payment_resolve_request import CreateCbxWalletPaymentResolveRequest
 from crossly.model.cbx.create_cbx_wallet_payment_resolve_response import CreateCbxWalletPaymentResolveResponse
+from crossly.model.cbx.create_cbx_wallet_verify_request import CreateCbxWalletVerifyRequest
 from crossly.model.cbx.create_cbx_wallet_verify_response import CreateCbxWalletVerifyResponse
 from crossly.model.world.create_world_space_join_response import CreateWorldSpaceJoinResponse
 from crossly.model.common.error import Error
@@ -85,6 +115,7 @@ from crossly.model.cbx.list_cbx_stake_tiers_response import ListCbxStakeTiersRes
 from crossly.model.cbx.list_cbx_subject_grants_response import ListCbxSubjectGrantsResponse
 from crossly.model.cbx.list_cbx_subject_ledger_response import ListCbxSubjectLedgerResponse
 from crossly.model.cbx.list_cbx_wallet_payment_review_response import ListCbxWalletPaymentReviewResponse
+from crossly.model.common.reason_request import ReasonRequest
 
 
 class CBXApi(object):
@@ -111,8 +142,11 @@ class CBXApi(object):
             },
             params_map={
                 'all': [
+                    'create_cbx_accrual_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_cbx_accrual_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -126,10 +160,13 @@ class CBXApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_cbx_accrual_request':
+                        (CreateCbxAccrualRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_cbx_accrual_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -138,7 +175,9 @@ class CBXApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -155,8 +194,11 @@ class CBXApi(object):
             },
             params_map={
                 'all': [
+                    'create_cbx_accrual_purchase_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_cbx_accrual_purchase_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -170,10 +212,13 @@ class CBXApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_cbx_accrual_purchase_request':
+                        (CreateCbxAccrualPurchaseRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_cbx_accrual_purchase_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -182,7 +227,9 @@ class CBXApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -200,9 +247,11 @@ class CBXApi(object):
             params_map={
                 'all': [
                     'accrual_id',
+                    'reason_request',
                 ],
                 'required': [
                     'accrual_id',
+                    'reason_request',
                 ],
                 'nullable': [
                 ],
@@ -219,12 +268,15 @@ class CBXApi(object):
                 'openapi_types': {
                     'accrual_id':
                         (str,),
+                    'reason_request':
+                        (ReasonRequest,),
                 },
                 'attribute_map': {
                     'accrual_id': 'accrualId',
                 },
                 'location_map': {
                     'accrual_id': 'path',
+                    'reason_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -233,7 +285,9 @@ class CBXApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -250,8 +304,11 @@ class CBXApi(object):
             },
             params_map={
                 'all': [
+                    'create_cbx_ad_credit_purchase_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_cbx_ad_credit_purchase_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -265,10 +322,13 @@ class CBXApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_cbx_ad_credit_purchase_request':
+                        (CreateCbxAdCreditPurchaseRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_cbx_ad_credit_purchase_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -277,7 +337,9 @@ class CBXApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -294,8 +356,11 @@ class CBXApi(object):
             },
             params_map={
                 'all': [
+                    'create_cbx_subject_stake_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_cbx_subject_stake_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -309,10 +374,13 @@ class CBXApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_cbx_subject_stake_request':
+                        (CreateCbxSubjectStakeRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_cbx_subject_stake_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -321,7 +389,9 @@ class CBXApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -338,8 +408,11 @@ class CBXApi(object):
             },
             params_map={
                 'all': [
+                    'create_cbx_ad_credit_spend_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_cbx_ad_credit_spend_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -353,10 +426,13 @@ class CBXApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_cbx_ad_credit_spend_request':
+                        (CreateCbxAdCreditSpendRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_cbx_ad_credit_spend_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -365,7 +441,9 @@ class CBXApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -382,8 +460,11 @@ class CBXApi(object):
             },
             params_map={
                 'all': [
+                    'create_cbx_boost_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_cbx_boost_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -397,10 +478,13 @@ class CBXApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_cbx_boost_request':
+                        (CreateCbxBoostRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_cbx_boost_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -409,7 +493,9 @@ class CBXApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -477,8 +563,11 @@ class CBXApi(object):
             },
             params_map={
                 'all': [
+                    'create_cbx_campaign_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_cbx_campaign_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -492,10 +581,13 @@ class CBXApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_cbx_campaign_request':
+                        (CreateCbxCampaignRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_cbx_campaign_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -504,7 +596,9 @@ class CBXApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -573,9 +667,11 @@ class CBXApi(object):
             params_map={
                 'all': [
                     'campaign_id',
+                    'create_cbx_campaign_execute_by_campaign_id_request',
                 ],
                 'required': [
                     'campaign_id',
+                    'create_cbx_campaign_execute_by_campaign_id_request',
                 ],
                 'nullable': [
                 ],
@@ -592,12 +688,15 @@ class CBXApi(object):
                 'openapi_types': {
                     'campaign_id':
                         (str,),
+                    'create_cbx_campaign_execute_by_campaign_id_request':
+                        (CreateCbxCampaignExecuteByCampaignIdRequest,),
                 },
                 'attribute_map': {
                     'campaign_id': 'campaignId',
                 },
                 'location_map': {
                     'campaign_id': 'path',
+                    'create_cbx_campaign_execute_by_campaign_id_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -606,7 +705,9 @@ class CBXApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -674,8 +775,11 @@ class CBXApi(object):
             },
             params_map={
                 'all': [
+                    'create_cbx_claim_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_cbx_claim_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -689,10 +793,13 @@ class CBXApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_cbx_claim_request':
+                        (CreateCbxClaimRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_cbx_claim_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -701,7 +808,9 @@ class CBXApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -718,8 +827,11 @@ class CBXApi(object):
             },
             params_map={
                 'all': [
+                    'create_cbx_claim_quote_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_cbx_claim_quote_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -733,10 +845,13 @@ class CBXApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_cbx_claim_quote_request':
+                        (CreateCbxClaimQuoteRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_cbx_claim_quote_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -745,7 +860,9 @@ class CBXApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -813,8 +930,11 @@ class CBXApi(object):
             },
             params_map={
                 'all': [
+                    'create_cbx_credit_draw_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_cbx_credit_draw_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -828,10 +948,13 @@ class CBXApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_cbx_credit_draw_request':
+                        (CreateCbxCreditDrawRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_cbx_credit_draw_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -840,7 +963,9 @@ class CBXApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -857,8 +982,11 @@ class CBXApi(object):
             },
             params_map={
                 'all': [
+                    'create_cbx_credit_freeze_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_cbx_credit_freeze_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -872,10 +1000,13 @@ class CBXApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_cbx_credit_freeze_request':
+                        (CreateCbxCreditFreezeRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_cbx_credit_freeze_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -884,7 +1015,9 @@ class CBXApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -945,8 +1078,11 @@ class CBXApi(object):
             },
             params_map={
                 'all': [
+                    'create_cbx_credit_repay_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_cbx_credit_repay_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -960,10 +1096,13 @@ class CBXApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_cbx_credit_repay_request':
+                        (CreateCbxCreditRepayRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_cbx_credit_repay_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -972,7 +1111,9 @@ class CBXApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -989,8 +1130,11 @@ class CBXApi(object):
             },
             params_map={
                 'all': [
+                    'create_cbx_disbursement_rule_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_cbx_disbursement_rule_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -1004,10 +1148,13 @@ class CBXApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_cbx_disbursement_rule_request':
+                        (CreateCbxDisbursementRuleRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_cbx_disbursement_rule_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -1016,7 +1163,9 @@ class CBXApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -1135,8 +1284,11 @@ class CBXApi(object):
             },
             params_map={
                 'all': [
+                    'create_cbx_earn_tier_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_cbx_earn_tier_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -1150,10 +1302,13 @@ class CBXApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_cbx_earn_tier_request':
+                        (CreateCbxEarnTierRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_cbx_earn_tier_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -1162,7 +1317,9 @@ class CBXApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -1179,8 +1336,11 @@ class CBXApi(object):
             },
             params_map={
                 'all': [
+                    'create_cbx_rate_quote_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_cbx_rate_quote_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -1194,10 +1354,13 @@ class CBXApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_cbx_rate_quote_request':
+                        (CreateCbxRateQuoteRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_cbx_rate_quote_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -1206,7 +1369,9 @@ class CBXApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -1223,8 +1388,11 @@ class CBXApi(object):
             },
             params_map={
                 'all': [
+                    'create_cbx_redemption_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_cbx_redemption_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -1238,10 +1406,13 @@ class CBXApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_cbx_redemption_request':
+                        (CreateCbxRedemptionRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_cbx_redemption_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -1250,7 +1421,9 @@ class CBXApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -1267,8 +1440,11 @@ class CBXApi(object):
             },
             params_map={
                 'all': [
+                    'create_cbx_redemption_quote_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_cbx_redemption_quote_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -1282,10 +1458,13 @@ class CBXApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_cbx_redemption_quote_request':
+                        (CreateCbxRedemptionQuoteRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_cbx_redemption_quote_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -1294,7 +1473,9 @@ class CBXApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -1311,8 +1492,11 @@ class CBXApi(object):
             },
             params_map={
                 'all': [
+                    'create_cbx_reserve_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_cbx_reserve_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -1326,10 +1510,13 @@ class CBXApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_cbx_reserve_request':
+                        (CreateCbxReserveRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_cbx_reserve_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -1338,7 +1525,9 @@ class CBXApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -1355,6 +1544,7 @@ class CBXApi(object):
             },
             params_map={
                 'all': [
+                    'create_cbx_revenue_sweep_request',
                 ],
                 'required': [],
                 'nullable': [
@@ -1370,10 +1560,13 @@ class CBXApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_cbx_revenue_sweep_request':
+                        (CreateCbxRevenueSweepRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_cbx_revenue_sweep_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -1382,7 +1575,9 @@ class CBXApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -1399,8 +1594,11 @@ class CBXApi(object):
             },
             params_map={
                 'all': [
+                    'create_cbx_spend_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_cbx_spend_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -1414,10 +1612,13 @@ class CBXApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_cbx_spend_request':
+                        (CreateCbxSpendRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_cbx_spend_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -1426,7 +1627,9 @@ class CBXApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -1444,9 +1647,11 @@ class CBXApi(object):
             params_map={
                 'all': [
                     'external_id',
+                    'reason_request',
                 ],
                 'required': [
                     'external_id',
+                    'reason_request',
                 ],
                 'nullable': [
                 ],
@@ -1463,12 +1668,15 @@ class CBXApi(object):
                 'openapi_types': {
                     'external_id':
                         (str,),
+                    'reason_request':
+                        (ReasonRequest,),
                 },
                 'attribute_map': {
                     'external_id': 'externalId',
                 },
                 'location_map': {
                     'external_id': 'path',
+                    'reason_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -1477,7 +1685,9 @@ class CBXApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -1494,8 +1704,11 @@ class CBXApi(object):
             },
             params_map={
                 'all': [
+                    'create_cbx_stake_tier_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_cbx_stake_tier_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -1509,10 +1722,13 @@ class CBXApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_cbx_stake_tier_request':
+                        (CreateCbxStakeTierRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_cbx_stake_tier_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -1521,7 +1737,9 @@ class CBXApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -1538,8 +1756,11 @@ class CBXApi(object):
             },
             params_map={
                 'all': [
+                    'create_cbx_subject_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_cbx_subject_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -1553,10 +1774,13 @@ class CBXApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_cbx_subject_request':
+                        (CreateCbxSubjectRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_cbx_subject_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -1565,7 +1789,9 @@ class CBXApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -1583,9 +1809,11 @@ class CBXApi(object):
             params_map={
                 'all': [
                     'subject_id',
+                    'create_cbx_subject_grant_request',
                 ],
                 'required': [
                     'subject_id',
+                    'create_cbx_subject_grant_request',
                 ],
                 'nullable': [
                 ],
@@ -1602,12 +1830,15 @@ class CBXApi(object):
                 'openapi_types': {
                     'subject_id':
                         (str,),
+                    'create_cbx_subject_grant_request':
+                        (CreateCbxSubjectGrantRequest,),
                 },
                 'attribute_map': {
                     'subject_id': 'subjectId',
                 },
                 'location_map': {
                     'subject_id': 'path',
+                    'create_cbx_subject_grant_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -1616,7 +1847,9 @@ class CBXApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -1634,9 +1867,11 @@ class CBXApi(object):
             params_map={
                 'all': [
                     'subject_id',
+                    'create_cbx_subject_spend_plan_request',
                 ],
                 'required': [
                     'subject_id',
+                    'create_cbx_subject_spend_plan_request',
                 ],
                 'nullable': [
                 ],
@@ -1653,12 +1888,15 @@ class CBXApi(object):
                 'openapi_types': {
                     'subject_id':
                         (str,),
+                    'create_cbx_subject_spend_plan_request':
+                        (CreateCbxSubjectSpendPlanRequest,),
                 },
                 'attribute_map': {
                     'subject_id': 'subjectId',
                 },
                 'location_map': {
                     'subject_id': 'path',
+                    'create_cbx_subject_spend_plan_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -1667,7 +1905,9 @@ class CBXApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -1685,9 +1925,11 @@ class CBXApi(object):
             params_map={
                 'all': [
                     'subject_id',
+                    'create_cbx_subject_stake_request',
                 ],
                 'required': [
                     'subject_id',
+                    'create_cbx_subject_stake_request',
                 ],
                 'nullable': [
                 ],
@@ -1704,12 +1946,15 @@ class CBXApi(object):
                 'openapi_types': {
                     'subject_id':
                         (str,),
+                    'create_cbx_subject_stake_request':
+                        (CreateCbxSubjectStakeRequest,),
                 },
                 'attribute_map': {
                     'subject_id': 'subjectId',
                 },
                 'location_map': {
                     'subject_id': 'path',
+                    'create_cbx_subject_stake_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -1718,7 +1963,9 @@ class CBXApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -1786,8 +2033,11 @@ class CBXApi(object):
             },
             params_map={
                 'all': [
+                    'create_cbx_wallet_challenge_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_cbx_wallet_challenge_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -1801,10 +2051,13 @@ class CBXApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_cbx_wallet_challenge_request':
+                        (CreateCbxWalletChallengeRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_cbx_wallet_challenge_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -1813,7 +2066,9 @@ class CBXApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -1830,8 +2085,11 @@ class CBXApi(object):
             },
             params_map={
                 'all': [
+                    'create_cbx_wallet_payment_confirm_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_cbx_wallet_payment_confirm_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -1845,10 +2103,13 @@ class CBXApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_cbx_wallet_payment_confirm_request':
+                        (CreateCbxWalletPaymentConfirmRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_cbx_wallet_payment_confirm_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -1857,7 +2118,9 @@ class CBXApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -1874,8 +2137,11 @@ class CBXApi(object):
             },
             params_map={
                 'all': [
+                    'create_cbx_wallet_payment_quote_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_cbx_wallet_payment_quote_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -1889,10 +2155,13 @@ class CBXApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_cbx_wallet_payment_quote_request':
+                        (CreateCbxWalletPaymentQuoteRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_cbx_wallet_payment_quote_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -1901,7 +2170,9 @@ class CBXApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -1919,9 +2190,11 @@ class CBXApi(object):
             params_map={
                 'all': [
                     'payment_id',
+                    'create_cbx_wallet_payment_resolve_request',
                 ],
                 'required': [
                     'payment_id',
+                    'create_cbx_wallet_payment_resolve_request',
                 ],
                 'nullable': [
                 ],
@@ -1938,12 +2211,15 @@ class CBXApi(object):
                 'openapi_types': {
                     'payment_id':
                         (str,),
+                    'create_cbx_wallet_payment_resolve_request':
+                        (CreateCbxWalletPaymentResolveRequest,),
                 },
                 'attribute_map': {
                     'payment_id': 'paymentId',
                 },
                 'location_map': {
                     'payment_id': 'path',
+                    'create_cbx_wallet_payment_resolve_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -1952,7 +2228,9 @@ class CBXApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -1969,8 +2247,11 @@ class CBXApi(object):
             },
             params_map={
                 'all': [
+                    'create_cbx_wallet_verify_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_cbx_wallet_verify_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -1984,10 +2265,13 @@ class CBXApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_cbx_wallet_verify_request':
+                        (CreateCbxWalletVerifyRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_cbx_wallet_verify_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -1996,7 +2280,9 @@ class CBXApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -3133,6 +3419,7 @@ class CBXApi(object):
 
     def create_cbx_accrual(
         self,
+        create_cbx_accrual_request,
         **kwargs
     ):
         """Record cashback a user earned, in cents.  # noqa: E501
@@ -3141,9 +3428,11 @@ class CBXApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_cbx_accrual(async_req=True)
+        >>> thread = api.create_cbx_accrual(create_cbx_accrual_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_cbx_accrual_request (CreateCbxAccrualRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -3202,10 +3491,13 @@ class CBXApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_cbx_accrual_request'] = \
+            create_cbx_accrual_request
         return self.create_cbx_accrual_endpoint.call_with_http_info(**kwargs)
 
     def create_cbx_accrual_purchase(
         self,
+        create_cbx_accrual_purchase_request,
         **kwargs
     ):
         """Accrue cashback for an order at the resolved rate.  # noqa: E501
@@ -3214,9 +3506,11 @@ class CBXApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_cbx_accrual_purchase(async_req=True)
+        >>> thread = api.create_cbx_accrual_purchase(create_cbx_accrual_purchase_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_cbx_accrual_purchase_request (CreateCbxAccrualPurchaseRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -3275,11 +3569,14 @@ class CBXApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_cbx_accrual_purchase_request'] = \
+            create_cbx_accrual_purchase_request
         return self.create_cbx_accrual_purchase_endpoint.call_with_http_info(**kwargs)
 
     def create_cbx_accrual_reverse(
         self,
         accrual_id,
+        reason_request,
         **kwargs
     ):
         """Claw back a pending accrual — a refund, a cancellation, fraud.  # noqa: E501
@@ -3288,11 +3585,12 @@ class CBXApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_cbx_accrual_reverse(accrual_id, async_req=True)
+        >>> thread = api.create_cbx_accrual_reverse(accrual_id, reason_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             accrual_id (str):
+            reason_request (ReasonRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -3353,10 +3651,13 @@ class CBXApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['accrual_id'] = \
             accrual_id
+        kwargs['reason_request'] = \
+            reason_request
         return self.create_cbx_accrual_reverse_endpoint.call_with_http_info(**kwargs)
 
     def create_cbx_ad_credit_purchase(
         self,
+        create_cbx_ad_credit_purchase_request,
         **kwargs
     ):
         """Claim ad credit against a CBX transfer you sent.  # noqa: E501
@@ -3365,9 +3666,11 @@ class CBXApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_cbx_ad_credit_purchase(async_req=True)
+        >>> thread = api.create_cbx_ad_credit_purchase(create_cbx_ad_credit_purchase_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_cbx_ad_credit_purchase_request (CreateCbxAdCreditPurchaseRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -3426,10 +3729,13 @@ class CBXApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_cbx_ad_credit_purchase_request'] = \
+            create_cbx_ad_credit_purchase_request
         return self.create_cbx_ad_credit_purchase_endpoint.call_with_http_info(**kwargs)
 
     def create_cbx_ad_credit_quote(
         self,
+        create_cbx_subject_stake_request,
         **kwargs
     ):
         """What a given number of tokens buys in ad credit.  # noqa: E501
@@ -3438,9 +3744,11 @@ class CBXApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_cbx_ad_credit_quote(async_req=True)
+        >>> thread = api.create_cbx_ad_credit_quote(create_cbx_subject_stake_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_cbx_subject_stake_request (CreateCbxSubjectStakeRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -3499,10 +3807,13 @@ class CBXApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_cbx_subject_stake_request'] = \
+            create_cbx_subject_stake_request
         return self.create_cbx_ad_credit_quote_endpoint.call_with_http_info(**kwargs)
 
     def create_cbx_ad_credit_spend(
         self,
+        create_cbx_ad_credit_spend_request,
         **kwargs
     ):
         """Consume credit for a billing period.  # noqa: E501
@@ -3511,9 +3822,11 @@ class CBXApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_cbx_ad_credit_spend(async_req=True)
+        >>> thread = api.create_cbx_ad_credit_spend(create_cbx_ad_credit_spend_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_cbx_ad_credit_spend_request (CreateCbxAdCreditSpendRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -3572,10 +3885,13 @@ class CBXApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_cbx_ad_credit_spend_request'] = \
+            create_cbx_ad_credit_spend_request
         return self.create_cbx_ad_credit_spend_endpoint.call_with_http_info(**kwargs)
 
     def create_cbx_boost(
         self,
+        create_cbx_boost_request,
         **kwargs
     ):
         """Fund elevated cashback on matching items.  # noqa: E501
@@ -3584,9 +3900,11 @@ class CBXApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_cbx_boost(async_req=True)
+        >>> thread = api.create_cbx_boost(create_cbx_boost_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_cbx_boost_request (CreateCbxBoostRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -3645,6 +3963,8 @@ class CBXApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_cbx_boost_request'] = \
+            create_cbx_boost_request
         return self.create_cbx_boost_endpoint.call_with_http_info(**kwargs)
 
     def create_cbx_boost_pause(
@@ -3727,6 +4047,7 @@ class CBXApi(object):
 
     def create_cbx_campaign(
         self,
+        create_cbx_campaign_request,
         **kwargs
     ):
         """Create a campaign in draft.  # noqa: E501
@@ -3735,9 +4056,11 @@ class CBXApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_cbx_campaign(async_req=True)
+        >>> thread = api.create_cbx_campaign(create_cbx_campaign_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_cbx_campaign_request (CreateCbxCampaignRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -3796,6 +4119,8 @@ class CBXApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_cbx_campaign_request'] = \
+            create_cbx_campaign_request
         return self.create_cbx_campaign_endpoint.call_with_http_info(**kwargs)
 
     def create_cbx_campaign_approve(
@@ -3878,6 +4203,7 @@ class CBXApi(object):
     def create_cbx_campaign_execute_by_campaign_id(
         self,
         campaign_id,
+        create_cbx_campaign_execute_by_campaign_id_request,
         **kwargs
     ):
         """Pay an approved campaign.  # noqa: E501
@@ -3886,11 +4212,12 @@ class CBXApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_cbx_campaign_execute_by_campaign_id(campaign_id, async_req=True)
+        >>> thread = api.create_cbx_campaign_execute_by_campaign_id(campaign_id, create_cbx_campaign_execute_by_campaign_id_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             campaign_id (str):
+            create_cbx_campaign_execute_by_campaign_id_request (CreateCbxCampaignExecuteByCampaignIdRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -3951,6 +4278,8 @@ class CBXApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['campaign_id'] = \
             campaign_id
+        kwargs['create_cbx_campaign_execute_by_campaign_id_request'] = \
+            create_cbx_campaign_execute_by_campaign_id_request
         return self.create_cbx_campaign_execute_by_campaign_id_endpoint.call_with_http_info(**kwargs)
 
     def create_cbx_campaign_preview(
@@ -4033,6 +4362,7 @@ class CBXApi(object):
 
     def create_cbx_claim(
         self,
+        create_cbx_claim_request,
         **kwargs
     ):
         """Reserve a claim. Debits the balance and queues the transfer.  # noqa: E501
@@ -4041,9 +4371,11 @@ class CBXApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_cbx_claim(async_req=True)
+        >>> thread = api.create_cbx_claim(create_cbx_claim_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_cbx_claim_request (CreateCbxClaimRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -4102,10 +4434,13 @@ class CBXApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_cbx_claim_request'] = \
+            create_cbx_claim_request
         return self.create_cbx_claim_endpoint.call_with_http_info(**kwargs)
 
     def create_cbx_claim_quote(
         self,
+        create_cbx_claim_quote_request,
         **kwargs
     ):
         """What a claim would cost, without committing to it.  # noqa: E501
@@ -4114,9 +4449,11 @@ class CBXApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_cbx_claim_quote(async_req=True)
+        >>> thread = api.create_cbx_claim_quote(create_cbx_claim_quote_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_cbx_claim_quote_request (CreateCbxClaimQuoteRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -4175,6 +4512,8 @@ class CBXApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_cbx_claim_quote_request'] = \
+            create_cbx_claim_quote_request
         return self.create_cbx_claim_quote_endpoint.call_with_http_info(**kwargs)
 
     def create_cbx_claim_send(
@@ -4257,6 +4596,7 @@ class CBXApi(object):
 
     def create_cbx_credit_draw(
         self,
+        create_cbx_credit_draw_request,
         **kwargs
     ):
         """Draw against a line, receiving grant credit.  # noqa: E501
@@ -4265,9 +4605,11 @@ class CBXApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_cbx_credit_draw(async_req=True)
+        >>> thread = api.create_cbx_credit_draw(create_cbx_credit_draw_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_cbx_credit_draw_request (CreateCbxCreditDrawRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -4326,10 +4668,13 @@ class CBXApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_cbx_credit_draw_request'] = \
+            create_cbx_credit_draw_request
         return self.create_cbx_credit_draw_endpoint.call_with_http_info(**kwargs)
 
     def create_cbx_credit_freeze(
         self,
+        create_cbx_credit_freeze_request,
         **kwargs
     ):
         """Stop new draws. Leaves the drawn balance on its terms.  # noqa: E501
@@ -4338,9 +4683,11 @@ class CBXApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_cbx_credit_freeze(async_req=True)
+        >>> thread = api.create_cbx_credit_freeze(create_cbx_credit_freeze_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_cbx_credit_freeze_request (CreateCbxCreditFreezeRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -4399,6 +4746,8 @@ class CBXApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_cbx_credit_freeze_request'] = \
+            create_cbx_credit_freeze_request
         return self.create_cbx_credit_freeze_endpoint.call_with_http_info(**kwargs)
 
     def create_cbx_credit_refresh(
@@ -4476,6 +4825,7 @@ class CBXApi(object):
 
     def create_cbx_credit_repay(
         self,
+        create_cbx_credit_repay_request,
         **kwargs
     ):
         """Apply a repayment to a line.  # noqa: E501
@@ -4484,9 +4834,11 @@ class CBXApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_cbx_credit_repay(async_req=True)
+        >>> thread = api.create_cbx_credit_repay(create_cbx_credit_repay_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_cbx_credit_repay_request (CreateCbxCreditRepayRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -4545,10 +4897,13 @@ class CBXApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_cbx_credit_repay_request'] = \
+            create_cbx_credit_repay_request
         return self.create_cbx_credit_repay_endpoint.call_with_http_info(**kwargs)
 
     def create_cbx_disbursement_rule(
         self,
+        create_cbx_disbursement_rule_request,
         **kwargs
     ):
         """Fire a distribution when the events pool crosses a threshold.  # noqa: E501
@@ -4557,9 +4912,11 @@ class CBXApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_cbx_disbursement_rule(async_req=True)
+        >>> thread = api.create_cbx_disbursement_rule(create_cbx_disbursement_rule_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_cbx_disbursement_rule_request (CreateCbxDisbursementRuleRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -4618,6 +4975,8 @@ class CBXApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_cbx_disbursement_rule_request'] = \
+            create_cbx_disbursement_rule_request
         return self.create_cbx_disbursement_rule_endpoint.call_with_http_info(**kwargs)
 
     def create_cbx_disbursement_rule_active(
@@ -4777,6 +5136,7 @@ class CBXApi(object):
 
     def create_cbx_earn_tier(
         self,
+        create_cbx_earn_tier_request,
         **kwargs
     ):
         """Define an earn term.  # noqa: E501
@@ -4785,9 +5145,11 @@ class CBXApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_cbx_earn_tier(async_req=True)
+        >>> thread = api.create_cbx_earn_tier(create_cbx_earn_tier_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_cbx_earn_tier_request (CreateCbxEarnTierRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -4846,10 +5208,13 @@ class CBXApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_cbx_earn_tier_request'] = \
+            create_cbx_earn_tier_request
         return self.create_cbx_earn_tier_endpoint.call_with_http_info(**kwargs)
 
     def create_cbx_rate_quote(
         self,
+        create_cbx_rate_quote_request,
         **kwargs
     ):
         """What would this order earn, and why.  # noqa: E501
@@ -4858,9 +5223,11 @@ class CBXApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_cbx_rate_quote(async_req=True)
+        >>> thread = api.create_cbx_rate_quote(create_cbx_rate_quote_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_cbx_rate_quote_request (CreateCbxRateQuoteRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -4919,10 +5286,13 @@ class CBXApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_cbx_rate_quote_request'] = \
+            create_cbx_rate_quote_request
         return self.create_cbx_rate_quote_endpoint.call_with_http_info(**kwargs)
 
     def create_cbx_redemption(
         self,
+        create_cbx_redemption_request,
         **kwargs
     ):
         """Pay for a service in CBX.  # noqa: E501
@@ -4931,9 +5301,11 @@ class CBXApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_cbx_redemption(async_req=True)
+        >>> thread = api.create_cbx_redemption(create_cbx_redemption_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_cbx_redemption_request (CreateCbxRedemptionRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -4992,10 +5364,13 @@ class CBXApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_cbx_redemption_request'] = \
+            create_cbx_redemption_request
         return self.create_cbx_redemption_endpoint.call_with_http_info(**kwargs)
 
     def create_cbx_redemption_quote(
         self,
+        create_cbx_redemption_quote_request,
         **kwargs
     ):
         """What a service costs in tokens right now.  # noqa: E501
@@ -5004,9 +5379,11 @@ class CBXApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_cbx_redemption_quote(async_req=True)
+        >>> thread = api.create_cbx_redemption_quote(create_cbx_redemption_quote_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_cbx_redemption_quote_request (CreateCbxRedemptionQuoteRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -5065,10 +5442,13 @@ class CBXApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_cbx_redemption_quote_request'] = \
+            create_cbx_redemption_quote_request
         return self.create_cbx_redemption_quote_endpoint.call_with_http_info(**kwargs)
 
     def create_cbx_reserve(
         self,
+        create_cbx_reserve_request,
         **kwargs
     ):
         """Register your reserve after granting the payout allowance. Verified on chain: mint, delegate and allowance are read from the token account.  # noqa: E501
@@ -5076,9 +5456,11 @@ class CBXApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_cbx_reserve(async_req=True)
+        >>> thread = api.create_cbx_reserve(create_cbx_reserve_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_cbx_reserve_request (CreateCbxReserveRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -5137,6 +5519,8 @@ class CBXApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_cbx_reserve_request'] = \
+            create_cbx_reserve_request
         return self.create_cbx_reserve_endpoint.call_with_http_info(**kwargs)
 
     def create_cbx_revenue_sweep(
@@ -5154,6 +5538,7 @@ class CBXApi(object):
 
 
         Keyword Args:
+            create_cbx_revenue_sweep_request (CreateCbxRevenueSweepRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -5214,6 +5599,7 @@ class CBXApi(object):
 
     def create_cbx_spend(
         self,
+        create_cbx_spend_request,
         **kwargs
     ):
         """Redeem a user's CBX against an order.  # noqa: E501
@@ -5222,9 +5608,11 @@ class CBXApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_cbx_spend(async_req=True)
+        >>> thread = api.create_cbx_spend(create_cbx_spend_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_cbx_spend_request (CreateCbxSpendRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -5283,11 +5671,14 @@ class CBXApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_cbx_spend_request'] = \
+            create_cbx_spend_request
         return self.create_cbx_spend_endpoint.call_with_http_info(**kwargs)
 
     def create_cbx_spend_reverse(
         self,
         external_id,
+        reason_request,
         **kwargs
     ):
         """Refund a spend — give the tokens back and claw the skim back.  # noqa: E501
@@ -5296,11 +5687,12 @@ class CBXApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_cbx_spend_reverse(external_id, async_req=True)
+        >>> thread = api.create_cbx_spend_reverse(external_id, reason_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             external_id (str):
+            reason_request (ReasonRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -5361,10 +5753,13 @@ class CBXApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['external_id'] = \
             external_id
+        kwargs['reason_request'] = \
+            reason_request
         return self.create_cbx_spend_reverse_endpoint.call_with_http_info(**kwargs)
 
     def create_cbx_stake_tier(
         self,
+        create_cbx_stake_tier_request,
         **kwargs
     ):
         """Define a staking tier.  # noqa: E501
@@ -5373,9 +5768,11 @@ class CBXApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_cbx_stake_tier(async_req=True)
+        >>> thread = api.create_cbx_stake_tier(create_cbx_stake_tier_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_cbx_stake_tier_request (CreateCbxStakeTierRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -5434,10 +5831,13 @@ class CBXApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_cbx_stake_tier_request'] = \
+            create_cbx_stake_tier_request
         return self.create_cbx_stake_tier_endpoint.call_with_http_info(**kwargs)
 
     def create_cbx_subject(
         self,
+        create_cbx_subject_request,
         **kwargs
     ):
         """Map one of your user ids to a CBX subject.  # noqa: E501
@@ -5446,9 +5846,11 @@ class CBXApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_cbx_subject(async_req=True)
+        >>> thread = api.create_cbx_subject(create_cbx_subject_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_cbx_subject_request (CreateCbxSubjectRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -5507,11 +5909,14 @@ class CBXApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_cbx_subject_request'] = \
+            create_cbx_subject_request
         return self.create_cbx_subject_endpoint.call_with_http_info(**kwargs)
 
     def create_cbx_subject_grant(
         self,
         subject_id,
+        create_cbx_subject_grant_request,
         **kwargs
     ):
         """Issue grant credit — in-platform, non-withdrawable.  # noqa: E501
@@ -5520,11 +5925,12 @@ class CBXApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_cbx_subject_grant(subject_id, async_req=True)
+        >>> thread = api.create_cbx_subject_grant(subject_id, create_cbx_subject_grant_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             subject_id (str):
+            create_cbx_subject_grant_request (CreateCbxSubjectGrantRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -5585,11 +5991,14 @@ class CBXApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['subject_id'] = \
             subject_id
+        kwargs['create_cbx_subject_grant_request'] = \
+            create_cbx_subject_grant_request
         return self.create_cbx_subject_grant_endpoint.call_with_http_info(**kwargs)
 
     def create_cbx_subject_spend_plan(
         self,
         subject_id,
+        create_cbx_subject_spend_plan_request,
         **kwargs
     ):
         """Which balances would pay for a spend, and in what order.  # noqa: E501
@@ -5598,11 +6007,12 @@ class CBXApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_cbx_subject_spend_plan(subject_id, async_req=True)
+        >>> thread = api.create_cbx_subject_spend_plan(subject_id, create_cbx_subject_spend_plan_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             subject_id (str):
+            create_cbx_subject_spend_plan_request (CreateCbxSubjectSpendPlanRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -5663,11 +6073,14 @@ class CBXApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['subject_id'] = \
             subject_id
+        kwargs['create_cbx_subject_spend_plan_request'] = \
+            create_cbx_subject_spend_plan_request
         return self.create_cbx_subject_spend_plan_endpoint.call_with_http_info(**kwargs)
 
     def create_cbx_subject_stake(
         self,
         subject_id,
+        create_cbx_subject_stake_request,
         **kwargs
     ):
         """Lock a subject's tokens for a tier.  # noqa: E501
@@ -5676,11 +6089,12 @@ class CBXApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_cbx_subject_stake(subject_id, async_req=True)
+        >>> thread = api.create_cbx_subject_stake(subject_id, create_cbx_subject_stake_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             subject_id (str):
+            create_cbx_subject_stake_request (CreateCbxSubjectStakeRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -5741,6 +6155,8 @@ class CBXApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['subject_id'] = \
             subject_id
+        kwargs['create_cbx_subject_stake_request'] = \
+            create_cbx_subject_stake_request
         return self.create_cbx_subject_stake_endpoint.call_with_http_info(**kwargs)
 
     def create_cbx_subject_stake_unstake(
@@ -5823,6 +6239,7 @@ class CBXApi(object):
 
     def create_cbx_wallet_challenge(
         self,
+        create_cbx_wallet_challenge_request,
         **kwargs
     ):
         """Start wallet verification. Returns a message for the user to sign.  # noqa: E501
@@ -5831,9 +6248,11 @@ class CBXApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_cbx_wallet_challenge(async_req=True)
+        >>> thread = api.create_cbx_wallet_challenge(create_cbx_wallet_challenge_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_cbx_wallet_challenge_request (CreateCbxWalletChallengeRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -5892,10 +6311,13 @@ class CBXApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_cbx_wallet_challenge_request'] = \
+            create_cbx_wallet_challenge_request
         return self.create_cbx_wallet_challenge_endpoint.call_with_http_info(**kwargs)
 
     def create_cbx_wallet_payment_confirm(
         self,
+        create_cbx_wallet_payment_confirm_request,
         **kwargs
     ):
         """Present the signature. Returns a ship / do-not-ship decision.  # noqa: E501
@@ -5904,9 +6326,11 @@ class CBXApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_cbx_wallet_payment_confirm(async_req=True)
+        >>> thread = api.create_cbx_wallet_payment_confirm(create_cbx_wallet_payment_confirm_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_cbx_wallet_payment_confirm_request (CreateCbxWalletPaymentConfirmRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -5965,10 +6389,13 @@ class CBXApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_cbx_wallet_payment_confirm_request'] = \
+            create_cbx_wallet_payment_confirm_request
         return self.create_cbx_wallet_payment_confirm_endpoint.call_with_http_info(**kwargs)
 
     def create_cbx_wallet_payment_quote(
         self,
+        create_cbx_wallet_payment_quote_request,
         **kwargs
     ):
         """Build a transfer for the buyer to sign themselves.  # noqa: E501
@@ -5977,9 +6404,11 @@ class CBXApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_cbx_wallet_payment_quote(async_req=True)
+        >>> thread = api.create_cbx_wallet_payment_quote(create_cbx_wallet_payment_quote_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_cbx_wallet_payment_quote_request (CreateCbxWalletPaymentQuoteRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -6038,11 +6467,14 @@ class CBXApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_cbx_wallet_payment_quote_request'] = \
+            create_cbx_wallet_payment_quote_request
         return self.create_cbx_wallet_payment_quote_endpoint.call_with_http_info(**kwargs)
 
     def create_cbx_wallet_payment_resolve(
         self,
         payment_id,
+        create_cbx_wallet_payment_resolve_request,
         **kwargs
     ):
         """A human decides on a held payment.  # noqa: E501
@@ -6051,11 +6483,12 @@ class CBXApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_cbx_wallet_payment_resolve(payment_id, async_req=True)
+        >>> thread = api.create_cbx_wallet_payment_resolve(payment_id, create_cbx_wallet_payment_resolve_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             payment_id (str):
+            create_cbx_wallet_payment_resolve_request (CreateCbxWalletPaymentResolveRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -6116,10 +6549,13 @@ class CBXApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['payment_id'] = \
             payment_id
+        kwargs['create_cbx_wallet_payment_resolve_request'] = \
+            create_cbx_wallet_payment_resolve_request
         return self.create_cbx_wallet_payment_resolve_endpoint.call_with_http_info(**kwargs)
 
     def create_cbx_wallet_verify(
         self,
+        create_cbx_wallet_verify_request,
         **kwargs
     ):
         """Complete wallet verification with the user's signature.  # noqa: E501
@@ -6128,9 +6564,11 @@ class CBXApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_cbx_wallet_verify(async_req=True)
+        >>> thread = api.create_cbx_wallet_verify(create_cbx_wallet_verify_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_cbx_wallet_verify_request (CreateCbxWalletVerifyRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -6189,6 +6627,8 @@ class CBXApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_cbx_wallet_verify_request'] = \
+            create_cbx_wallet_verify_request
         return self.create_cbx_wallet_verify_endpoint.call_with_http_info(**kwargs)
 
     def get_cbx_ad_credit(

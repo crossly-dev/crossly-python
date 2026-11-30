@@ -83,8 +83,8 @@ class ListWebhookDeliveriesItem(ModelNormal):
             'event_id': (str,),  # noqa: E501
             'webhook_id': (str,),  # noqa: E501
             'event_name': (str,),  # noqa: E501
-            'last_error': (str, none_type,),  # noqa: E501
             'delivered_at': (datetime, none_type,),  # noqa: E501
+            'last_error': (str, none_type,),  # noqa: E501
             'last_attempt_at': (datetime, none_type,),  # noqa: E501
             'last_status_code': (float, none_type,),  # noqa: E501
             'redelivery_of': (str, none_type,),  # noqa: E501
@@ -104,8 +104,8 @@ class ListWebhookDeliveriesItem(ModelNormal):
         'event_id': 'eventId',  # noqa: E501
         'webhook_id': 'webhookId',  # noqa: E501
         'event_name': 'eventName',  # noqa: E501
-        'last_error': 'lastError',  # noqa: E501
         'delivered_at': 'deliveredAt',  # noqa: E501
+        'last_error': 'lastError',  # noqa: E501
         'last_attempt_at': 'lastAttemptAt',  # noqa: E501
         'last_status_code': 'lastStatusCode',  # noqa: E501
         'redelivery_of': 'redeliveryOf',  # noqa: E501
@@ -162,8 +162,8 @@ class ListWebhookDeliveriesItem(ModelNormal):
                                 Animal class but this time we won't travel
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
-            last_error (str, none_type): [optional]  # noqa: E501
             delivered_at (datetime, none_type): [optional]  # noqa: E501
+            last_error (str, none_type): [optional]  # noqa: E501
             last_attempt_at (datetime, none_type): [optional]  # noqa: E501
             last_status_code (float, none_type): [optional]  # noqa: E501
             redelivery_of (str, none_type): [optional]  # noqa: E501
@@ -266,8 +266,8 @@ class ListWebhookDeliveriesItem(ModelNormal):
                                 Animal class but this time we won't travel
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
-            last_error (str, none_type): [optional]  # noqa: E501
             delivered_at (datetime, none_type): [optional]  # noqa: E501
+            last_error (str, none_type): [optional]  # noqa: E501
             last_attempt_at (datetime, none_type): [optional]  # noqa: E501
             last_status_code (float, none_type): [optional]  # noqa: E501
             redelivery_of (str, none_type): [optional]  # noqa: E501

@@ -30,7 +30,7 @@ from crossly.exceptions import ApiAttributeError
 
 
 def lazy_import():
-    from crossly.model.common.from_to2 import FromTo2
+    from crossly.model.listing.create_listing_tag_rename_request import CreateListingTagRenameRequest
     from crossly.model.world.get_world_experience_analytic_response_data_one_of1_by_platform_item import GetWorldExperienceAnalyticResponseDataOneOf1ByPlatformItem
     from crossly.model.world.get_world_experience_analytic_response_data_one_of1_by_region_item import GetWorldExperienceAnalyticResponseDataOneOf1ByRegionItem
     from crossly.model.world.get_world_experience_analytic_response_data_one_of1_by_source_item import GetWorldExperienceAnalyticResponseDataOneOf1BySourceItem
@@ -51,7 +51,7 @@ def lazy_import():
     from crossly.model.world.get_world_experience_analytic_response_data_one_of_live import GetWorldExperienceAnalyticResponseDataOneOfLive
     from crossly.model.world.get_world_experience_analytic_response_data_one_of_payout import GetWorldExperienceAnalyticResponseDataOneOfPayout
     from crossly.model.world.get_world_experience_analytic_response_data_one_of_retention import GetWorldExperienceAnalyticResponseDataOneOfRetention
-    globals()['FromTo2'] = FromTo2
+    globals()['CreateListingTagRenameRequest'] = CreateListingTagRenameRequest
     globals()['GetWorldExperienceAnalyticResponseDataOneOf1ByPlatformItem'] = GetWorldExperienceAnalyticResponseDataOneOf1ByPlatformItem
     globals()['GetWorldExperienceAnalyticResponseDataOneOf1ByRegionItem'] = GetWorldExperienceAnalyticResponseDataOneOf1ByRegionItem
     globals()['GetWorldExperienceAnalyticResponseDataOneOf1BySourceItem'] = GetWorldExperienceAnalyticResponseDataOneOf1BySourceItem
@@ -127,7 +127,7 @@ class GetWorldExperienceAnalyticResponseData(ModelNormal):
         """
         lazy_import()
         return {
-            'range': (FromTo2,),  # noqa: E501
+            'range': (CreateListingTagRenameRequest,),  # noqa: E501
             'live': (GetWorldExperienceAnalyticResponseDataOneOfLive,),  # noqa: E501
             'totals': (bool, date, datetime, dict, float, int, list, str, none_type,),  # noqa: E501
             'retention': (GetWorldExperienceAnalyticResponseDataOneOfRetention,),  # noqa: E501
@@ -136,7 +136,7 @@ class GetWorldExperienceAnalyticResponseData(ModelNormal):
             'sampled': (bool,),  # noqa: E501
             'sampled_out_events': (float,),  # noqa: E501
             'alerts': ([GetWorldExperienceAnalyticResponseDataOneOfAlerts],),  # noqa: E501
-            'raw_range': (FromTo2,),  # noqa: E501
+            'raw_range': (CreateListingTagRenameRequest,),  # noqa: E501
             'session_length': ([GetWorldExperienceAnalyticResponseDataOneOf1SessionLength],),  # noqa: E501
             'by_platform': ([GetWorldExperienceAnalyticResponseDataOneOf1ByPlatformItem],),  # noqa: E501
             'by_source': ([GetWorldExperienceAnalyticResponseDataOneOf1BySourceItem],),  # noqa: E501
@@ -210,7 +210,7 @@ class GetWorldExperienceAnalyticResponseData(ModelNormal):
         """GetWorldExperienceAnalyticResponseData - a model defined in OpenAPI
 
         Args:
-            range (FromTo2):
+            range (CreateListingTagRenameRequest):
 
         Keyword Args:
             _check_type (bool): if True, values for parameters in openapi_types
@@ -251,7 +251,7 @@ class GetWorldExperienceAnalyticResponseData(ModelNormal):
             sampled (bool): [optional]  # noqa: E501
             sampled_out_events (float): [optional]  # noqa: E501
             alerts ([GetWorldExperienceAnalyticResponseDataOneOfAlerts]): [optional]  # noqa: E501
-            raw_range (FromTo2): [optional]  # noqa: E501
+            raw_range (CreateListingTagRenameRequest): [optional]  # noqa: E501
             session_length ([GetWorldExperienceAnalyticResponseDataOneOf1SessionLength]): [optional]  # noqa: E501
             by_platform ([GetWorldExperienceAnalyticResponseDataOneOf1ByPlatformItem]): [optional]  # noqa: E501
             by_source ([GetWorldExperienceAnalyticResponseDataOneOf1BySourceItem]): [optional]  # noqa: E501
@@ -325,7 +325,7 @@ class GetWorldExperienceAnalyticResponseData(ModelNormal):
         """GetWorldExperienceAnalyticResponseData - a model defined in OpenAPI
 
         Args:
-            range (FromTo2):
+            range (CreateListingTagRenameRequest):
 
         Keyword Args:
             _check_type (bool): if True, values for parameters in openapi_types
@@ -366,7 +366,7 @@ class GetWorldExperienceAnalyticResponseData(ModelNormal):
             sampled (bool): [optional]  # noqa: E501
             sampled_out_events (float): [optional]  # noqa: E501
             alerts ([GetWorldExperienceAnalyticResponseDataOneOfAlerts]): [optional]  # noqa: E501
-            raw_range (FromTo2): [optional]  # noqa: E501
+            raw_range (CreateListingTagRenameRequest): [optional]  # noqa: E501
             session_length ([GetWorldExperienceAnalyticResponseDataOneOf1SessionLength]): [optional]  # noqa: E501
             by_platform ([GetWorldExperienceAnalyticResponseDataOneOf1ByPlatformItem]): [optional]  # noqa: E501
             by_source ([GetWorldExperienceAnalyticResponseDataOneOf1BySourceItem]): [optional]  # noqa: E501

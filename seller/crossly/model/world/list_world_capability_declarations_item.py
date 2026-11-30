@@ -67,8 +67,8 @@ class ListWorldCapabilityDeclarationsItem(ModelNormal):
             'COMMUNITY': "community",
         },
         ('review_state',): {
-            'PENDING': "pending",
             'LIVE': "live",
+            'PENDING': "pending",
             'REJECTED': "rejected",
         },
     }

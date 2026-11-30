@@ -66,9 +66,9 @@ class GetMarketMetalSpotHistoryResponseData(ModelNormal):
             'PALLADIUM': "palladium",
         },
         ('range',): {
-            '1D': "1d",
             '7D': "7d",
             '30D': "30d",
+            '1D': "1d",
             '1Y': "1y",
         },
     }

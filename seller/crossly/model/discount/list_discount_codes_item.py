@@ -71,9 +71,9 @@ class ListDiscountCodesItem(ModelNormal):
         },
         ('status',): {
             'ACTIVE': "active",
+            'EXPIRED': "expired",
             'PAUSED': "paused",
             'ARCHIVED': "archived",
-            'EXPIRED': "expired",
             'SCHEDULED': "scheduled",
             'EXHAUSTED': "exhausted",
         },

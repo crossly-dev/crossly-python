@@ -6,9 +6,9 @@ Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**create_restock_prompt_dismiss**](RestockPromptsApi.md#create_restock_prompt_dismiss) | **POST** /v1/restock-prompts/{id}/dismiss | Dismiss a pending restock prompt.
 [**create_restock_prompt_republish**](RestockPromptsApi.md#create_restock_prompt_republish) | **POST** /v1/restock-prompts/{id}/republish | Republish a restock prompt to platforms.
-[**get_restock_prompt_setting**](RestockPromptsApi.md#get_restock_prompt_setting) | **GET** /v1/restock-prompts/settings | Whether restocked items are republished automatically.
+[**get_restock_prompt_setting**](RestockPromptsApi.md#get_restock_prompt_setting) | **GET** /v1/restock-prompts/settings | Deprecated: whether every platform account of the store republishes restocked items automatically.
 [**list_restock_prompts**](RestockPromptsApi.md#list_restock_prompts) | **GET** /v1/restock-prompts | List pending restock prompts.
-[**update_restock_prompt_setting**](RestockPromptsApi.md#update_restock_prompt_setting) | **PUT** /v1/restock-prompts/settings | Turn automatic republish of restocked items on or off.
+[**update_restock_prompt_setting**](RestockPromptsApi.md#update_restock_prompt_setting) | **PUT** /v1/restock-prompts/settings | Deprecated: turn automatic republish on or off for every platform account of the store at once. Use PUT /api/v1/channel-accounts/:accountId/settings { autoRepublish } per account (removed next release).
 
 
 # **create_restock_prompt_dismiss**
@@ -94,7 +94,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_restock_prompt_republish**
-> CreateRestockPromptRepublishResponse create_restock_prompt_republish(id)
+> CreateRestockPromptRepublishResponse create_restock_prompt_republish(id, create_restock_prompt_republish_request)
 
 Republish a restock prompt to platforms.
 
@@ -108,6 +108,7 @@ import crossly
 from crossly.api import restock_prompts_api
 from crossly.model.common.create_restock_prompt_republish_response import CreateRestockPromptRepublishResponse
 from crossly.model.common.error import Error
+from crossly.model.common.create_restock_prompt_republish_request import CreateRestockPromptRepublishRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -130,11 +131,17 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = restock_prompts_api.RestockPromptsApi(api_client)
     id = "id_example" # str | 
+    create_restock_prompt_republish_request = CreateRestockPromptRepublishRequest(
+        platforms=[
+            "platforms_example",
+        ],
+        confirm_over_free_quota=True,
+    ) # CreateRestockPromptRepublishRequest | 
 
     # example passing only required values which don't have defaults set
     try:
         # Republish a restock prompt to platforms.
-        api_response = api_instance.create_restock_prompt_republish(id)
+        api_response = api_instance.create_restock_prompt_republish(id, create_restock_prompt_republish_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling RestockPromptsApi->create_restock_prompt_republish: %s\n" % e)
@@ -146,6 +153,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **create_restock_prompt_republish_request** | **CreateRestockPromptRepublishRequest**|  |
 
 ### Return type
 
@@ -157,7 +165,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -178,9 +186,9 @@ Name | Type | Description  | Notes
 # **get_restock_prompt_setting**
 > GetRestockPromptSettingResponse get_restock_prompt_setting()
 
-Whether restocked items are republished automatically.
+Deprecated: whether every platform account of the store republishes restocked items automatically.
 
-autoRepublish (default true): when an item that sold out comes back in stock, Crossly republishes it to the marketplaces it came off without asking. False: a restock prompt is raised instead. A listing the seller ended by hand is never republished automatically.
+autoRepublish (default true): when an item that sold out comes back in stock, Crossly republishes it to the marketplaces it came off without asking. False: a restock prompt is raised instead. A listing the seller ended by hand is never republished automatically. The setting is per platform account now (GET /api/v1/channel-accounts/:accountId/settings → restock.autoRepublish); this reads true only while every account of the store has it on. Removed next release.
 
 ### Example
 
@@ -216,7 +224,7 @@ with crossly.ApiClient(configuration) as api_client:
 
     # example, this endpoint has no required or optional parameters
     try:
-        # Whether restocked items are republished automatically.
+        # Deprecated: whether every platform account of the store republishes restocked items automatically.
         api_response = api_instance.get_restock_prompt_setting()
         pprint(api_response)
     except crossly.ApiException as e:
@@ -336,7 +344,7 @@ This endpoint does not need any parameter.
 # **update_restock_prompt_setting**
 > GetRestockPromptSettingResponse update_restock_prompt_setting(get_restock_prompt_setting_response)
 
-Turn automatic republish of restocked items on or off.
+Deprecated: turn automatic republish on or off for every platform account of the store at once. Use PUT /api/v1/channel-accounts/:accountId/settings { autoRepublish } per account (removed next release).
 
 ### Example
 
@@ -375,7 +383,7 @@ with crossly.ApiClient(configuration) as api_client:
 
     # example passing only required values which don't have defaults set
     try:
-        # Turn automatic republish of restocked items on or off.
+        # Deprecated: turn automatic republish on or off for every platform account of the store at once. Use PUT /api/v1/channel-accounts/:accountId/settings { autoRepublish } per account (removed next release).
         api_response = api_instance.update_restock_prompt_setting(get_restock_prompt_setting_response)
         pprint(api_response)
     except crossly.ApiException as e:

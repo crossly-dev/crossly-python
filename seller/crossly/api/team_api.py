@@ -22,12 +22,27 @@ from crossly.model_utils import (  # noqa: F401
     validate_and_convert_types
 )
 from crossly.model.team.create_team_accept_response import CreateTeamAcceptResponse
+from crossly.model.team.create_team_invite2_request import CreateTeamInvite2Request
+from crossly.model.team.create_team_invite2_response import CreateTeamInvite2Response
+from crossly.model.team.create_team_invite_request import CreateTeamInviteRequest
 from crossly.model.team.create_team_invite_response import CreateTeamInviteResponse
 from crossly.model.team.create_team_leave_response import CreateTeamLeaveResponse
+from crossly.model.team.create_team_member_store_request import CreateTeamMemberStoreRequest
+from crossly.model.team.create_team_revoke_request import CreateTeamRevokeRequest
 from crossly.model.team.create_team_revoke_response import CreateTeamRevokeResponse
 from crossly.model.common.error import Error
+from crossly.model.common.get_assignee_response import GetAssigneeResponse
+from crossly.model.team.get_team_member_response import GetTeamMemberResponse
 from crossly.model.team.get_team_response import GetTeamResponse
+from crossly.model.team.list_team_invites_response import ListTeamInvitesResponse
+from crossly.model.team.list_team_members_response import ListTeamMembersResponse
+from crossly.model.team.list_team_stores_response import ListTeamStoresResponse
 from crossly.model.common.ok_response import OkResponse
+from crossly.model.common.team_member_store_response import TeamMemberStoreResponse
+from crossly.model.common.token_object import TokenObject
+from crossly.model.group.update_group_buy_response import UpdateGroupBuyResponse
+from crossly.model.team.update_team_member_store_request import UpdateTeamMemberStoreRequest
+from crossly.model.team.update_team_request import UpdateTeamRequest
 
 
 class TeamApi(object):
@@ -54,8 +69,11 @@ class TeamApi(object):
             },
             params_map={
                 'all': [
+                    'token_object',
                 ],
-                'required': [],
+                'required': [
+                    'token_object',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -69,10 +87,13 @@ class TeamApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'token_object':
+                        (TokenObject,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'token_object': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -81,7 +102,9 @@ class TeamApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -91,15 +114,18 @@ class TeamApi(object):
                 'auth': [
                     'PersonalAccessToken'
                 ],
-                'endpoint_path': '/v1/team/invite',
+                'endpoint_path': '/v1/team/invites',
                 'operation_id': 'create_team_invite',
                 'http_method': 'POST',
                 'servers': None,
             },
             params_map={
                 'all': [
+                    'create_team_invite_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_team_invite_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -113,10 +139,13 @@ class TeamApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_team_invite_request':
+                        (CreateTeamInviteRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_team_invite_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -125,7 +154,61 @@ class TeamApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
+            },
+            api_client=api_client
+        )
+        self.create_team_invite2_endpoint = _Endpoint(
+            settings={
+                'response_type': (CreateTeamInvite2Response,),
+                'auth': [
+                    'PersonalAccessToken'
+                ],
+                'endpoint_path': '/v1/team/invite',
+                'operation_id': 'create_team_invite2',
+                'http_method': 'POST',
+                'servers': None,
+            },
+            params_map={
+                'all': [
+                    'create_team_invite2_request',
+                ],
+                'required': [
+                    'create_team_invite2_request',
+                ],
+                'nullable': [
+                ],
+                'enum': [
+                ],
+                'validation': [
+                ]
+            },
+            root_map={
+                'validations': {
+                },
+                'allowed_values': {
+                },
+                'openapi_types': {
+                    'create_team_invite2_request':
+                        (CreateTeamInvite2Request,),
+                },
+                'attribute_map': {
+                },
+                'location_map': {
+                    'create_team_invite2_request': 'body',
+                },
+                'collection_format_map': {
+                }
+            },
+            headers_map={
+                'accept': [
+                    'application/json'
+                ],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -173,6 +256,64 @@ class TeamApi(object):
             },
             api_client=api_client
         )
+        self.create_team_member_store_endpoint = _Endpoint(
+            settings={
+                'response_type': (TeamMemberStoreResponse,),
+                'auth': [
+                    'PersonalAccessToken'
+                ],
+                'endpoint_path': '/v1/team/members/{id}/stores',
+                'operation_id': 'create_team_member_store',
+                'http_method': 'POST',
+                'servers': None,
+            },
+            params_map={
+                'all': [
+                    'id',
+                    'create_team_member_store_request',
+                ],
+                'required': [
+                    'id',
+                    'create_team_member_store_request',
+                ],
+                'nullable': [
+                ],
+                'enum': [
+                ],
+                'validation': [
+                ]
+            },
+            root_map={
+                'validations': {
+                },
+                'allowed_values': {
+                },
+                'openapi_types': {
+                    'id':
+                        (str,),
+                    'create_team_member_store_request':
+                        (CreateTeamMemberStoreRequest,),
+                },
+                'attribute_map': {
+                    'id': 'id',
+                },
+                'location_map': {
+                    'id': 'path',
+                    'create_team_member_store_request': 'body',
+                },
+                'collection_format_map': {
+                }
+            },
+            headers_map={
+                'accept': [
+                    'application/json'
+                ],
+                'content_type': [
+                    'application/json'
+                ]
+            },
+            api_client=api_client
+        )
         self.create_team_revoke_endpoint = _Endpoint(
             settings={
                 'response_type': (CreateTeamRevokeResponse,),
@@ -182,6 +323,115 @@ class TeamApi(object):
                 'endpoint_path': '/v1/team/revoke',
                 'operation_id': 'create_team_revoke',
                 'http_method': 'POST',
+                'servers': None,
+            },
+            params_map={
+                'all': [
+                    'create_team_revoke_request',
+                ],
+                'required': [
+                    'create_team_revoke_request',
+                ],
+                'nullable': [
+                ],
+                'enum': [
+                ],
+                'validation': [
+                ]
+            },
+            root_map={
+                'validations': {
+                },
+                'allowed_values': {
+                },
+                'openapi_types': {
+                    'create_team_revoke_request':
+                        (CreateTeamRevokeRequest,),
+                },
+                'attribute_map': {
+                },
+                'location_map': {
+                    'create_team_revoke_request': 'body',
+                },
+                'collection_format_map': {
+                }
+            },
+            headers_map={
+                'accept': [
+                    'application/json'
+                ],
+                'content_type': [
+                    'application/json'
+                ]
+            },
+            api_client=api_client
+        )
+        self.delete_team_member_store_endpoint = _Endpoint(
+            settings={
+                'response_type': (UpdateGroupBuyResponse,),
+                'auth': [
+                    'PersonalAccessToken'
+                ],
+                'endpoint_path': '/v1/team/members/{id}/stores/{store}',
+                'operation_id': 'delete_team_member_store',
+                'http_method': 'DELETE',
+                'servers': None,
+            },
+            params_map={
+                'all': [
+                    'id',
+                    'store',
+                ],
+                'required': [
+                    'id',
+                    'store',
+                ],
+                'nullable': [
+                ],
+                'enum': [
+                ],
+                'validation': [
+                ]
+            },
+            root_map={
+                'validations': {
+                },
+                'allowed_values': {
+                },
+                'openapi_types': {
+                    'id':
+                        (str,),
+                    'store':
+                        (str,),
+                },
+                'attribute_map': {
+                    'id': 'id',
+                    'store': 'store',
+                },
+                'location_map': {
+                    'id': 'path',
+                    'store': 'path',
+                },
+                'collection_format_map': {
+                }
+            },
+            headers_map={
+                'accept': [
+                    'application/json'
+                ],
+                'content_type': [],
+            },
+            api_client=api_client
+        )
+        self.get_assignee_endpoint = _Endpoint(
+            settings={
+                'response_type': (GetAssigneeResponse,),
+                'auth': [
+                    'PersonalAccessToken'
+                ],
+                'endpoint_path': '/v1/assignees',
+                'operation_id': 'get_assignee',
+                'http_method': 'GET',
                 'servers': None,
             },
             params_map={
@@ -261,6 +511,360 @@ class TeamApi(object):
             },
             api_client=api_client
         )
+        self.get_team_member_endpoint = _Endpoint(
+            settings={
+                'response_type': (GetTeamMemberResponse,),
+                'auth': [
+                    'PersonalAccessToken'
+                ],
+                'endpoint_path': '/v1/team/members/{id}',
+                'operation_id': 'get_team_member',
+                'http_method': 'GET',
+                'servers': None,
+            },
+            params_map={
+                'all': [
+                    'id',
+                ],
+                'required': [
+                    'id',
+                ],
+                'nullable': [
+                ],
+                'enum': [
+                ],
+                'validation': [
+                ]
+            },
+            root_map={
+                'validations': {
+                },
+                'allowed_values': {
+                },
+                'openapi_types': {
+                    'id':
+                        (str,),
+                },
+                'attribute_map': {
+                    'id': 'id',
+                },
+                'location_map': {
+                    'id': 'path',
+                },
+                'collection_format_map': {
+                }
+            },
+            headers_map={
+                'accept': [
+                    'application/json'
+                ],
+                'content_type': [],
+            },
+            api_client=api_client
+        )
+        self.get_team_member_store_endpoint = _Endpoint(
+            settings={
+                'response_type': (TeamMemberStoreResponse,),
+                'auth': [
+                    'PersonalAccessToken'
+                ],
+                'endpoint_path': '/v1/team/members/{id}/stores/{store}',
+                'operation_id': 'get_team_member_store',
+                'http_method': 'GET',
+                'servers': None,
+            },
+            params_map={
+                'all': [
+                    'id',
+                    'store',
+                ],
+                'required': [
+                    'id',
+                    'store',
+                ],
+                'nullable': [
+                ],
+                'enum': [
+                ],
+                'validation': [
+                ]
+            },
+            root_map={
+                'validations': {
+                },
+                'allowed_values': {
+                },
+                'openapi_types': {
+                    'id':
+                        (str,),
+                    'store':
+                        (str,),
+                },
+                'attribute_map': {
+                    'id': 'id',
+                    'store': 'store',
+                },
+                'location_map': {
+                    'id': 'path',
+                    'store': 'path',
+                },
+                'collection_format_map': {
+                }
+            },
+            headers_map={
+                'accept': [
+                    'application/json'
+                ],
+                'content_type': [],
+            },
+            api_client=api_client
+        )
+        self.list_team_invites_endpoint = _Endpoint(
+            settings={
+                'response_type': (ListTeamInvitesResponse,),
+                'auth': [
+                    'PersonalAccessToken'
+                ],
+                'endpoint_path': '/v1/team/invites',
+                'operation_id': 'list_team_invites',
+                'http_method': 'GET',
+                'servers': None,
+            },
+            params_map={
+                'all': [
+                    'store',
+                    'status',
+                    'sort',
+                    'q',
+                    'page',
+                    'page_size',
+                ],
+                'required': [],
+                'nullable': [
+                ],
+                'enum': [
+                    'status',
+                    'sort',
+                ],
+                'validation': [
+                ]
+            },
+            root_map={
+                'validations': {
+                },
+                'allowed_values': {
+                    ('status',): {
+
+                        "ALL": "all",
+                        "EXPIRED": "expired",
+                        "PENDING": "pending",
+                        "ACCEPTED": "accepted",
+                        "REVOKED": "revoked"
+                    },
+                    ('sort',): {
+
+                        "EMAIL": "email",
+                        "EXPIRES": "expires",
+                        "NEWEST": "newest",
+                        "OLDEST": "oldest"
+                    },
+                },
+                'openapi_types': {
+                    'store':
+                        (str,),
+                    'status':
+                        (str,),
+                    'sort':
+                        (str,),
+                    'q':
+                        (str,),
+                    'page':
+                        (float,),
+                    'page_size':
+                        (float,),
+                },
+                'attribute_map': {
+                    'store': 'store',
+                    'status': 'status',
+                    'sort': 'sort',
+                    'q': 'q',
+                    'page': 'page',
+                    'page_size': 'pageSize',
+                },
+                'location_map': {
+                    'store': 'query',
+                    'status': 'query',
+                    'sort': 'query',
+                    'q': 'query',
+                    'page': 'query',
+                    'page_size': 'query',
+                },
+                'collection_format_map': {
+                }
+            },
+            headers_map={
+                'accept': [
+                    'application/json'
+                ],
+                'content_type': [],
+            },
+            api_client=api_client
+        )
+        self.list_team_members_endpoint = _Endpoint(
+            settings={
+                'response_type': (ListTeamMembersResponse,),
+                'auth': [
+                    'PersonalAccessToken'
+                ],
+                'endpoint_path': '/v1/team/members',
+                'operation_id': 'list_team_members',
+                'http_method': 'GET',
+                'servers': None,
+            },
+            params_map={
+                'all': [
+                    'store',
+                    'role',
+                    'permission',
+                    'status',
+                    'last_active',
+                    'sort',
+                    'q',
+                    'page',
+                    'page_size',
+                ],
+                'required': [],
+                'nullable': [
+                ],
+                'enum': [
+                    'status',
+                    'last_active',
+                    'sort',
+                ],
+                'validation': [
+                ]
+            },
+            root_map={
+                'validations': {
+                },
+                'allowed_values': {
+                    ('status',): {
+
+                        "ACTIVE": "active",
+                        "NO_STORES": "no_stores"
+                    },
+                    ('last_active',): {
+
+                        "NEVER": "never",
+                        "7D": "7d",
+                        "30D": "30d",
+                        "90D": "90d",
+                        "OVER_90D": "over_90d"
+                    },
+                    ('sort',): {
+
+                        "NAME": "name",
+                        "ADDED": "added",
+                        "LAST_ACTIVE": "last_active"
+                    },
+                },
+                'openapi_types': {
+                    'store':
+                        (str,),
+                    'role':
+                        (str,),
+                    'permission':
+                        (str,),
+                    'status':
+                        (str,),
+                    'last_active':
+                        (str,),
+                    'sort':
+                        (str,),
+                    'q':
+                        (str,),
+                    'page':
+                        (float,),
+                    'page_size':
+                        (float,),
+                },
+                'attribute_map': {
+                    'store': 'store',
+                    'role': 'role',
+                    'permission': 'permission',
+                    'status': 'status',
+                    'last_active': 'lastActive',
+                    'sort': 'sort',
+                    'q': 'q',
+                    'page': 'page',
+                    'page_size': 'pageSize',
+                },
+                'location_map': {
+                    'store': 'query',
+                    'role': 'query',
+                    'permission': 'query',
+                    'status': 'query',
+                    'last_active': 'query',
+                    'sort': 'query',
+                    'q': 'query',
+                    'page': 'query',
+                    'page_size': 'query',
+                },
+                'collection_format_map': {
+                }
+            },
+            headers_map={
+                'accept': [
+                    'application/json'
+                ],
+                'content_type': [],
+            },
+            api_client=api_client
+        )
+        self.list_team_stores_endpoint = _Endpoint(
+            settings={
+                'response_type': (ListTeamStoresResponse,),
+                'auth': [
+                    'PersonalAccessToken'
+                ],
+                'endpoint_path': '/v1/team/stores',
+                'operation_id': 'list_team_stores',
+                'http_method': 'GET',
+                'servers': None,
+            },
+            params_map={
+                'all': [
+                ],
+                'required': [],
+                'nullable': [
+                ],
+                'enum': [
+                ],
+                'validation': [
+                ]
+            },
+            root_map={
+                'validations': {
+                },
+                'allowed_values': {
+                },
+                'openapi_types': {
+                },
+                'attribute_map': {
+                },
+                'location_map': {
+                },
+                'collection_format_map': {
+                }
+            },
+            headers_map={
+                'accept': [
+                    'application/json'
+                ],
+                'content_type': [],
+            },
+            api_client=api_client
+        )
         self.update_team_endpoint = _Endpoint(
             settings={
                 'response_type': (OkResponse,),
@@ -275,9 +879,11 @@ class TeamApi(object):
             params_map={
                 'all': [
                     'member_id',
+                    'update_team_request',
                 ],
                 'required': [
                     'member_id',
+                    'update_team_request',
                 ],
                 'nullable': [
                 ],
@@ -294,12 +900,15 @@ class TeamApi(object):
                 'openapi_types': {
                     'member_id':
                         (str,),
+                    'update_team_request':
+                        (UpdateTeamRequest,),
                 },
                 'attribute_map': {
                     'member_id': 'memberId',
                 },
                 'location_map': {
                     'member_id': 'path',
+                    'update_team_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -308,13 +917,80 @@ class TeamApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
+            },
+            api_client=api_client
+        )
+        self.update_team_member_store_endpoint = _Endpoint(
+            settings={
+                'response_type': (TeamMemberStoreResponse,),
+                'auth': [
+                    'PersonalAccessToken'
+                ],
+                'endpoint_path': '/v1/team/members/{id}/stores/{store}',
+                'operation_id': 'update_team_member_store',
+                'http_method': 'PUT',
+                'servers': None,
+            },
+            params_map={
+                'all': [
+                    'id',
+                    'store',
+                    'update_team_member_store_request',
+                ],
+                'required': [
+                    'id',
+                    'store',
+                    'update_team_member_store_request',
+                ],
+                'nullable': [
+                ],
+                'enum': [
+                ],
+                'validation': [
+                ]
+            },
+            root_map={
+                'validations': {
+                },
+                'allowed_values': {
+                },
+                'openapi_types': {
+                    'id':
+                        (str,),
+                    'store':
+                        (str,),
+                    'update_team_member_store_request':
+                        (UpdateTeamMemberStoreRequest,),
+                },
+                'attribute_map': {
+                    'id': 'id',
+                    'store': 'store',
+                },
+                'location_map': {
+                    'id': 'path',
+                    'store': 'path',
+                    'update_team_member_store_request': 'body',
+                },
+                'collection_format_map': {
+                }
+            },
+            headers_map={
+                'accept': [
+                    'application/json'
+                ],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
 
     def create_team_accept(
         self,
+        token_object,
         **kwargs
     ):
         """Accept a team invitation by the raw token from its link.  # noqa: E501
@@ -322,9 +998,11 @@ class TeamApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_team_accept(async_req=True)
+        >>> thread = api.create_team_accept(token_object, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            token_object (TokenObject):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -383,20 +1061,25 @@ class TeamApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['token_object'] = \
+            token_object
         return self.create_team_accept_endpoint.call_with_http_info(**kwargs)
 
     def create_team_invite(
         self,
+        create_team_invite_request,
         **kwargs
     ):
-        """Issue a team invitation; returns the one-time accept URL (nothing is emailed).  # noqa: E501
+        """Invite someone to one or more stores, each with its permissions; returns the one-time accept URL.  # noqa: E501
 
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_team_invite(async_req=True)
+        >>> thread = api.create_team_invite(create_team_invite_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_team_invite_request (CreateTeamInviteRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -455,7 +1138,86 @@ class TeamApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_team_invite_request'] = \
+            create_team_invite_request
         return self.create_team_invite_endpoint.call_with_http_info(**kwargs)
+
+    def create_team_invite2(
+        self,
+        create_team_invite2_request,
+        **kwargs
+    ):
+        """Issue a team invitation; returns the one-time accept URL (nothing is emailed).  # noqa: E501
+
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.create_team_invite2(create_team_invite2_request, async_req=True)
+        >>> result = thread.get()
+
+        Args:
+            create_team_invite2_request (CreateTeamInvite2Request):
+
+        Keyword Args:
+            _return_http_data_only (bool): response data without head status
+                code and headers. Default is True.
+            _preload_content (bool): if False, the urllib3.HTTPResponse object
+                will be returned without reading/decoding response data.
+                Default is True.
+            _request_timeout (int/float/tuple): timeout setting for this request. If
+                one number provided, it will be total request timeout. It can also
+                be a pair (tuple) of (connection, read) timeouts.
+                Default is None.
+            _check_input_type (bool): specifies if type checking
+                should be done one the data sent to the server.
+                Default is True.
+            _check_return_type (bool): specifies if type checking
+                should be done one the data received from the server.
+                Default is True.
+            _spec_property_naming (bool): True if the variable names in the input data
+                are serialized names, as specified in the OpenAPI document.
+                False if the variable names in the input data
+                are pythonic names, e.g. snake case (default)
+            _content_type (str/None): force body content-type.
+                Default is None and content-type will be predicted by allowed
+                content-types and body.
+            _host_index (int/None): specifies the index of the server
+                that we want to use.
+                Default is read from the configuration.
+            async_req (bool): execute request asynchronously
+
+        Returns:
+            CreateTeamInvite2Response
+                If the method is called asynchronously, returns the request
+                thread.
+        """
+        kwargs['async_req'] = kwargs.get(
+            'async_req', False
+        )
+        kwargs['_return_http_data_only'] = kwargs.get(
+            '_return_http_data_only', True
+        )
+        kwargs['_preload_content'] = kwargs.get(
+            '_preload_content', True
+        )
+        kwargs['_request_timeout'] = kwargs.get(
+            '_request_timeout', None
+        )
+        kwargs['_check_input_type'] = kwargs.get(
+            '_check_input_type', True
+        )
+        kwargs['_check_return_type'] = kwargs.get(
+            '_check_return_type', True
+        )
+        kwargs['_spec_property_naming'] = kwargs.get(
+            '_spec_property_naming', False
+        )
+        kwargs['_content_type'] = kwargs.get(
+            '_content_type')
+        kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_team_invite2_request'] = \
+            create_team_invite2_request
+        return self.create_team_invite2_endpoint.call_with_http_info(**kwargs)
 
     def create_team_leave(
         self,
@@ -529,8 +1291,90 @@ class TeamApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         return self.create_team_leave_endpoint.call_with_http_info(**kwargs)
 
+    def create_team_member_store(
+        self,
+        id,
+        create_team_member_store_request,
+        **kwargs
+    ):
+        """Add a team member to a store with its permissions.  # noqa: E501
+
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.create_team_member_store(id, create_team_member_store_request, async_req=True)
+        >>> result = thread.get()
+
+        Args:
+            id (str):
+            create_team_member_store_request (CreateTeamMemberStoreRequest):
+
+        Keyword Args:
+            _return_http_data_only (bool): response data without head status
+                code and headers. Default is True.
+            _preload_content (bool): if False, the urllib3.HTTPResponse object
+                will be returned without reading/decoding response data.
+                Default is True.
+            _request_timeout (int/float/tuple): timeout setting for this request. If
+                one number provided, it will be total request timeout. It can also
+                be a pair (tuple) of (connection, read) timeouts.
+                Default is None.
+            _check_input_type (bool): specifies if type checking
+                should be done one the data sent to the server.
+                Default is True.
+            _check_return_type (bool): specifies if type checking
+                should be done one the data received from the server.
+                Default is True.
+            _spec_property_naming (bool): True if the variable names in the input data
+                are serialized names, as specified in the OpenAPI document.
+                False if the variable names in the input data
+                are pythonic names, e.g. snake case (default)
+            _content_type (str/None): force body content-type.
+                Default is None and content-type will be predicted by allowed
+                content-types and body.
+            _host_index (int/None): specifies the index of the server
+                that we want to use.
+                Default is read from the configuration.
+            async_req (bool): execute request asynchronously
+
+        Returns:
+            TeamMemberStoreResponse
+                If the method is called asynchronously, returns the request
+                thread.
+        """
+        kwargs['async_req'] = kwargs.get(
+            'async_req', False
+        )
+        kwargs['_return_http_data_only'] = kwargs.get(
+            '_return_http_data_only', True
+        )
+        kwargs['_preload_content'] = kwargs.get(
+            '_preload_content', True
+        )
+        kwargs['_request_timeout'] = kwargs.get(
+            '_request_timeout', None
+        )
+        kwargs['_check_input_type'] = kwargs.get(
+            '_check_input_type', True
+        )
+        kwargs['_check_return_type'] = kwargs.get(
+            '_check_return_type', True
+        )
+        kwargs['_spec_property_naming'] = kwargs.get(
+            '_spec_property_naming', False
+        )
+        kwargs['_content_type'] = kwargs.get(
+            '_content_type')
+        kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['id'] = \
+            id
+        kwargs['create_team_member_store_request'] = \
+            create_team_member_store_request
+        return self.create_team_member_store_endpoint.call_with_http_info(**kwargs)
+
     def create_team_revoke(
         self,
+        create_team_revoke_request,
         **kwargs
     ):
         """Revoke a pending invite OR an active team member.  # noqa: E501
@@ -538,9 +1382,11 @@ class TeamApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_team_revoke(async_req=True)
+        >>> thread = api.create_team_revoke(create_team_revoke_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_team_revoke_request (CreateTeamRevokeRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -599,7 +1445,162 @@ class TeamApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_team_revoke_request'] = \
+            create_team_revoke_request
         return self.create_team_revoke_endpoint.call_with_http_info(**kwargs)
+
+    def delete_team_member_store(
+        self,
+        id,
+        store,
+        **kwargs
+    ):
+        """Remove a team member from one store (their other stores stay).  # noqa: E501
+
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.delete_team_member_store(id, store, async_req=True)
+        >>> result = thread.get()
+
+        Args:
+            id (str):
+            store (str):
+
+        Keyword Args:
+            _return_http_data_only (bool): response data without head status
+                code and headers. Default is True.
+            _preload_content (bool): if False, the urllib3.HTTPResponse object
+                will be returned without reading/decoding response data.
+                Default is True.
+            _request_timeout (int/float/tuple): timeout setting for this request. If
+                one number provided, it will be total request timeout. It can also
+                be a pair (tuple) of (connection, read) timeouts.
+                Default is None.
+            _check_input_type (bool): specifies if type checking
+                should be done one the data sent to the server.
+                Default is True.
+            _check_return_type (bool): specifies if type checking
+                should be done one the data received from the server.
+                Default is True.
+            _spec_property_naming (bool): True if the variable names in the input data
+                are serialized names, as specified in the OpenAPI document.
+                False if the variable names in the input data
+                are pythonic names, e.g. snake case (default)
+            _content_type (str/None): force body content-type.
+                Default is None and content-type will be predicted by allowed
+                content-types and body.
+            _host_index (int/None): specifies the index of the server
+                that we want to use.
+                Default is read from the configuration.
+            async_req (bool): execute request asynchronously
+
+        Returns:
+            UpdateGroupBuyResponse
+                If the method is called asynchronously, returns the request
+                thread.
+        """
+        kwargs['async_req'] = kwargs.get(
+            'async_req', False
+        )
+        kwargs['_return_http_data_only'] = kwargs.get(
+            '_return_http_data_only', True
+        )
+        kwargs['_preload_content'] = kwargs.get(
+            '_preload_content', True
+        )
+        kwargs['_request_timeout'] = kwargs.get(
+            '_request_timeout', None
+        )
+        kwargs['_check_input_type'] = kwargs.get(
+            '_check_input_type', True
+        )
+        kwargs['_check_return_type'] = kwargs.get(
+            '_check_return_type', True
+        )
+        kwargs['_spec_property_naming'] = kwargs.get(
+            '_spec_property_naming', False
+        )
+        kwargs['_content_type'] = kwargs.get(
+            '_content_type')
+        kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['id'] = \
+            id
+        kwargs['store'] = \
+            store
+        return self.delete_team_member_store_endpoint.call_with_http_info(**kwargs)
+
+    def get_assignee(
+        self,
+        **kwargs
+    ):
+        """The teammates work can be assigned to (active seats; isMe marks yours).  # noqa: E501
+
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.get_assignee(async_req=True)
+        >>> result = thread.get()
+
+
+        Keyword Args:
+            _return_http_data_only (bool): response data without head status
+                code and headers. Default is True.
+            _preload_content (bool): if False, the urllib3.HTTPResponse object
+                will be returned without reading/decoding response data.
+                Default is True.
+            _request_timeout (int/float/tuple): timeout setting for this request. If
+                one number provided, it will be total request timeout. It can also
+                be a pair (tuple) of (connection, read) timeouts.
+                Default is None.
+            _check_input_type (bool): specifies if type checking
+                should be done one the data sent to the server.
+                Default is True.
+            _check_return_type (bool): specifies if type checking
+                should be done one the data received from the server.
+                Default is True.
+            _spec_property_naming (bool): True if the variable names in the input data
+                are serialized names, as specified in the OpenAPI document.
+                False if the variable names in the input data
+                are pythonic names, e.g. snake case (default)
+            _content_type (str/None): force body content-type.
+                Default is None and content-type will be predicted by allowed
+                content-types and body.
+            _host_index (int/None): specifies the index of the server
+                that we want to use.
+                Default is read from the configuration.
+            async_req (bool): execute request asynchronously
+
+        Returns:
+            GetAssigneeResponse
+                If the method is called asynchronously, returns the request
+                thread.
+        """
+        kwargs['async_req'] = kwargs.get(
+            'async_req', False
+        )
+        kwargs['_return_http_data_only'] = kwargs.get(
+            '_return_http_data_only', True
+        )
+        kwargs['_preload_content'] = kwargs.get(
+            '_preload_content', True
+        )
+        kwargs['_request_timeout'] = kwargs.get(
+            '_request_timeout', None
+        )
+        kwargs['_check_input_type'] = kwargs.get(
+            '_check_input_type', True
+        )
+        kwargs['_check_return_type'] = kwargs.get(
+            '_check_return_type', True
+        )
+        kwargs['_spec_property_naming'] = kwargs.get(
+            '_spec_property_naming', False
+        )
+        kwargs['_content_type'] = kwargs.get(
+            '_content_type')
+        kwargs['_host_index'] = kwargs.get('_host_index')
+        return self.get_assignee_endpoint.call_with_http_info(**kwargs)
 
     def get_team(
         self,
@@ -673,9 +1674,399 @@ class TeamApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         return self.get_team_endpoint.call_with_http_info(**kwargs)
 
+    def get_team_member(
+        self,
+        id,
+        **kwargs
+    ):
+        """One team member: added, last active and the stores they staff.  # noqa: E501
+
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.get_team_member(id, async_req=True)
+        >>> result = thread.get()
+
+        Args:
+            id (str):
+
+        Keyword Args:
+            _return_http_data_only (bool): response data without head status
+                code and headers. Default is True.
+            _preload_content (bool): if False, the urllib3.HTTPResponse object
+                will be returned without reading/decoding response data.
+                Default is True.
+            _request_timeout (int/float/tuple): timeout setting for this request. If
+                one number provided, it will be total request timeout. It can also
+                be a pair (tuple) of (connection, read) timeouts.
+                Default is None.
+            _check_input_type (bool): specifies if type checking
+                should be done one the data sent to the server.
+                Default is True.
+            _check_return_type (bool): specifies if type checking
+                should be done one the data received from the server.
+                Default is True.
+            _spec_property_naming (bool): True if the variable names in the input data
+                are serialized names, as specified in the OpenAPI document.
+                False if the variable names in the input data
+                are pythonic names, e.g. snake case (default)
+            _content_type (str/None): force body content-type.
+                Default is None and content-type will be predicted by allowed
+                content-types and body.
+            _host_index (int/None): specifies the index of the server
+                that we want to use.
+                Default is read from the configuration.
+            async_req (bool): execute request asynchronously
+
+        Returns:
+            GetTeamMemberResponse
+                If the method is called asynchronously, returns the request
+                thread.
+        """
+        kwargs['async_req'] = kwargs.get(
+            'async_req', False
+        )
+        kwargs['_return_http_data_only'] = kwargs.get(
+            '_return_http_data_only', True
+        )
+        kwargs['_preload_content'] = kwargs.get(
+            '_preload_content', True
+        )
+        kwargs['_request_timeout'] = kwargs.get(
+            '_request_timeout', None
+        )
+        kwargs['_check_input_type'] = kwargs.get(
+            '_check_input_type', True
+        )
+        kwargs['_check_return_type'] = kwargs.get(
+            '_check_return_type', True
+        )
+        kwargs['_spec_property_naming'] = kwargs.get(
+            '_spec_property_naming', False
+        )
+        kwargs['_content_type'] = kwargs.get(
+            '_content_type')
+        kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['id'] = \
+            id
+        return self.get_team_member_endpoint.call_with_http_info(**kwargs)
+
+    def get_team_member_store(
+        self,
+        id,
+        store,
+        **kwargs
+    ):
+        """A member's permissions and limits in one store (`all` = all current and future stores).  # noqa: E501
+
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.get_team_member_store(id, store, async_req=True)
+        >>> result = thread.get()
+
+        Args:
+            id (str):
+            store (str):
+
+        Keyword Args:
+            _return_http_data_only (bool): response data without head status
+                code and headers. Default is True.
+            _preload_content (bool): if False, the urllib3.HTTPResponse object
+                will be returned without reading/decoding response data.
+                Default is True.
+            _request_timeout (int/float/tuple): timeout setting for this request. If
+                one number provided, it will be total request timeout. It can also
+                be a pair (tuple) of (connection, read) timeouts.
+                Default is None.
+            _check_input_type (bool): specifies if type checking
+                should be done one the data sent to the server.
+                Default is True.
+            _check_return_type (bool): specifies if type checking
+                should be done one the data received from the server.
+                Default is True.
+            _spec_property_naming (bool): True if the variable names in the input data
+                are serialized names, as specified in the OpenAPI document.
+                False if the variable names in the input data
+                are pythonic names, e.g. snake case (default)
+            _content_type (str/None): force body content-type.
+                Default is None and content-type will be predicted by allowed
+                content-types and body.
+            _host_index (int/None): specifies the index of the server
+                that we want to use.
+                Default is read from the configuration.
+            async_req (bool): execute request asynchronously
+
+        Returns:
+            TeamMemberStoreResponse
+                If the method is called asynchronously, returns the request
+                thread.
+        """
+        kwargs['async_req'] = kwargs.get(
+            'async_req', False
+        )
+        kwargs['_return_http_data_only'] = kwargs.get(
+            '_return_http_data_only', True
+        )
+        kwargs['_preload_content'] = kwargs.get(
+            '_preload_content', True
+        )
+        kwargs['_request_timeout'] = kwargs.get(
+            '_request_timeout', None
+        )
+        kwargs['_check_input_type'] = kwargs.get(
+            '_check_input_type', True
+        )
+        kwargs['_check_return_type'] = kwargs.get(
+            '_check_return_type', True
+        )
+        kwargs['_spec_property_naming'] = kwargs.get(
+            '_spec_property_naming', False
+        )
+        kwargs['_content_type'] = kwargs.get(
+            '_content_type')
+        kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['id'] = \
+            id
+        kwargs['store'] = \
+            store
+        return self.get_team_member_store_endpoint.call_with_http_info(**kwargs)
+
+    def list_team_invites(
+        self,
+        **kwargs
+    ):
+        """List team invitations with the stores each adds the person to.  # noqa: E501
+
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.list_team_invites(async_req=True)
+        >>> result = thread.get()
+
+
+        Keyword Args:
+            store (str): [optional]
+            status (str): [optional]
+            sort (str): [optional]
+            q (str): [optional]
+            page (float): [optional]
+            page_size (float): [optional]
+            _return_http_data_only (bool): response data without head status
+                code and headers. Default is True.
+            _preload_content (bool): if False, the urllib3.HTTPResponse object
+                will be returned without reading/decoding response data.
+                Default is True.
+            _request_timeout (int/float/tuple): timeout setting for this request. If
+                one number provided, it will be total request timeout. It can also
+                be a pair (tuple) of (connection, read) timeouts.
+                Default is None.
+            _check_input_type (bool): specifies if type checking
+                should be done one the data sent to the server.
+                Default is True.
+            _check_return_type (bool): specifies if type checking
+                should be done one the data received from the server.
+                Default is True.
+            _spec_property_naming (bool): True if the variable names in the input data
+                are serialized names, as specified in the OpenAPI document.
+                False if the variable names in the input data
+                are pythonic names, e.g. snake case (default)
+            _content_type (str/None): force body content-type.
+                Default is None and content-type will be predicted by allowed
+                content-types and body.
+            _host_index (int/None): specifies the index of the server
+                that we want to use.
+                Default is read from the configuration.
+            async_req (bool): execute request asynchronously
+
+        Returns:
+            ListTeamInvitesResponse
+                If the method is called asynchronously, returns the request
+                thread.
+        """
+        kwargs['async_req'] = kwargs.get(
+            'async_req', False
+        )
+        kwargs['_return_http_data_only'] = kwargs.get(
+            '_return_http_data_only', True
+        )
+        kwargs['_preload_content'] = kwargs.get(
+            '_preload_content', True
+        )
+        kwargs['_request_timeout'] = kwargs.get(
+            '_request_timeout', None
+        )
+        kwargs['_check_input_type'] = kwargs.get(
+            '_check_input_type', True
+        )
+        kwargs['_check_return_type'] = kwargs.get(
+            '_check_return_type', True
+        )
+        kwargs['_spec_property_naming'] = kwargs.get(
+            '_spec_property_naming', False
+        )
+        kwargs['_content_type'] = kwargs.get(
+            '_content_type')
+        kwargs['_host_index'] = kwargs.get('_host_index')
+        return self.list_team_invites_endpoint.call_with_http_info(**kwargs)
+
+    def list_team_members(
+        self,
+        **kwargs
+    ):
+        """List team members with the stores each staffs (search, store, preset, permission, status, last active).  # noqa: E501
+
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.list_team_members(async_req=True)
+        >>> result = thread.get()
+
+
+        Keyword Args:
+            store (str): A store id, or 'all' (members holding the all-stores entry).. [optional]
+            role (str): A preset id (viewer…admin), 'custom', or the account role 'account_admin'.. [optional]
+            permission (str): [optional]
+            status (str): active = reaches at least one store; no_stores = a seat with no store yet.. [optional]
+            last_active (str): [optional]
+            sort (str): [optional]
+            q (str): [optional]
+            page (float): [optional]
+            page_size (float): [optional]
+            _return_http_data_only (bool): response data without head status
+                code and headers. Default is True.
+            _preload_content (bool): if False, the urllib3.HTTPResponse object
+                will be returned without reading/decoding response data.
+                Default is True.
+            _request_timeout (int/float/tuple): timeout setting for this request. If
+                one number provided, it will be total request timeout. It can also
+                be a pair (tuple) of (connection, read) timeouts.
+                Default is None.
+            _check_input_type (bool): specifies if type checking
+                should be done one the data sent to the server.
+                Default is True.
+            _check_return_type (bool): specifies if type checking
+                should be done one the data received from the server.
+                Default is True.
+            _spec_property_naming (bool): True if the variable names in the input data
+                are serialized names, as specified in the OpenAPI document.
+                False if the variable names in the input data
+                are pythonic names, e.g. snake case (default)
+            _content_type (str/None): force body content-type.
+                Default is None and content-type will be predicted by allowed
+                content-types and body.
+            _host_index (int/None): specifies the index of the server
+                that we want to use.
+                Default is read from the configuration.
+            async_req (bool): execute request asynchronously
+
+        Returns:
+            ListTeamMembersResponse
+                If the method is called asynchronously, returns the request
+                thread.
+        """
+        kwargs['async_req'] = kwargs.get(
+            'async_req', False
+        )
+        kwargs['_return_http_data_only'] = kwargs.get(
+            '_return_http_data_only', True
+        )
+        kwargs['_preload_content'] = kwargs.get(
+            '_preload_content', True
+        )
+        kwargs['_request_timeout'] = kwargs.get(
+            '_request_timeout', None
+        )
+        kwargs['_check_input_type'] = kwargs.get(
+            '_check_input_type', True
+        )
+        kwargs['_check_return_type'] = kwargs.get(
+            '_check_return_type', True
+        )
+        kwargs['_spec_property_naming'] = kwargs.get(
+            '_spec_property_naming', False
+        )
+        kwargs['_content_type'] = kwargs.get(
+            '_content_type')
+        kwargs['_host_index'] = kwargs.get('_host_index')
+        return self.list_team_members_endpoint.call_with_http_info(**kwargs)
+
+    def list_team_stores(
+        self,
+        **kwargs
+    ):
+        """The stores whose team you may see, invite to and manage.  # noqa: E501
+
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.list_team_stores(async_req=True)
+        >>> result = thread.get()
+
+
+        Keyword Args:
+            _return_http_data_only (bool): response data without head status
+                code and headers. Default is True.
+            _preload_content (bool): if False, the urllib3.HTTPResponse object
+                will be returned without reading/decoding response data.
+                Default is True.
+            _request_timeout (int/float/tuple): timeout setting for this request. If
+                one number provided, it will be total request timeout. It can also
+                be a pair (tuple) of (connection, read) timeouts.
+                Default is None.
+            _check_input_type (bool): specifies if type checking
+                should be done one the data sent to the server.
+                Default is True.
+            _check_return_type (bool): specifies if type checking
+                should be done one the data received from the server.
+                Default is True.
+            _spec_property_naming (bool): True if the variable names in the input data
+                are serialized names, as specified in the OpenAPI document.
+                False if the variable names in the input data
+                are pythonic names, e.g. snake case (default)
+            _content_type (str/None): force body content-type.
+                Default is None and content-type will be predicted by allowed
+                content-types and body.
+            _host_index (int/None): specifies the index of the server
+                that we want to use.
+                Default is read from the configuration.
+            async_req (bool): execute request asynchronously
+
+        Returns:
+            ListTeamStoresResponse
+                If the method is called asynchronously, returns the request
+                thread.
+        """
+        kwargs['async_req'] = kwargs.get(
+            'async_req', False
+        )
+        kwargs['_return_http_data_only'] = kwargs.get(
+            '_return_http_data_only', True
+        )
+        kwargs['_preload_content'] = kwargs.get(
+            '_preload_content', True
+        )
+        kwargs['_request_timeout'] = kwargs.get(
+            '_request_timeout', None
+        )
+        kwargs['_check_input_type'] = kwargs.get(
+            '_check_input_type', True
+        )
+        kwargs['_check_return_type'] = kwargs.get(
+            '_check_return_type', True
+        )
+        kwargs['_spec_property_naming'] = kwargs.get(
+            '_spec_property_naming', False
+        )
+        kwargs['_content_type'] = kwargs.get(
+            '_content_type')
+        kwargs['_host_index'] = kwargs.get('_host_index')
+        return self.list_team_stores_endpoint.call_with_http_info(**kwargs)
+
     def update_team(
         self,
         member_id,
+        update_team_request,
         **kwargs
     ):
         """Update a team member's scopes (owner only).  # noqa: E501
@@ -683,11 +2074,12 @@ class TeamApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.update_team(member_id, async_req=True)
+        >>> thread = api.update_team(member_id, update_team_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             member_id (str):
+            update_team_request (UpdateTeamRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -748,5 +2140,92 @@ class TeamApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['member_id'] = \
             member_id
+        kwargs['update_team_request'] = \
+            update_team_request
         return self.update_team_endpoint.call_with_http_info(**kwargs)
+
+    def update_team_member_store(
+        self,
+        id,
+        store,
+        update_team_member_store_request,
+        **kwargs
+    ):
+        """Set a member's permissions and limits in one store.  # noqa: E501
+
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.update_team_member_store(id, store, update_team_member_store_request, async_req=True)
+        >>> result = thread.get()
+
+        Args:
+            id (str):
+            store (str):
+            update_team_member_store_request (UpdateTeamMemberStoreRequest):
+
+        Keyword Args:
+            _return_http_data_only (bool): response data without head status
+                code and headers. Default is True.
+            _preload_content (bool): if False, the urllib3.HTTPResponse object
+                will be returned without reading/decoding response data.
+                Default is True.
+            _request_timeout (int/float/tuple): timeout setting for this request. If
+                one number provided, it will be total request timeout. It can also
+                be a pair (tuple) of (connection, read) timeouts.
+                Default is None.
+            _check_input_type (bool): specifies if type checking
+                should be done one the data sent to the server.
+                Default is True.
+            _check_return_type (bool): specifies if type checking
+                should be done one the data received from the server.
+                Default is True.
+            _spec_property_naming (bool): True if the variable names in the input data
+                are serialized names, as specified in the OpenAPI document.
+                False if the variable names in the input data
+                are pythonic names, e.g. snake case (default)
+            _content_type (str/None): force body content-type.
+                Default is None and content-type will be predicted by allowed
+                content-types and body.
+            _host_index (int/None): specifies the index of the server
+                that we want to use.
+                Default is read from the configuration.
+            async_req (bool): execute request asynchronously
+
+        Returns:
+            TeamMemberStoreResponse
+                If the method is called asynchronously, returns the request
+                thread.
+        """
+        kwargs['async_req'] = kwargs.get(
+            'async_req', False
+        )
+        kwargs['_return_http_data_only'] = kwargs.get(
+            '_return_http_data_only', True
+        )
+        kwargs['_preload_content'] = kwargs.get(
+            '_preload_content', True
+        )
+        kwargs['_request_timeout'] = kwargs.get(
+            '_request_timeout', None
+        )
+        kwargs['_check_input_type'] = kwargs.get(
+            '_check_input_type', True
+        )
+        kwargs['_check_return_type'] = kwargs.get(
+            '_check_return_type', True
+        )
+        kwargs['_spec_property_naming'] = kwargs.get(
+            '_spec_property_naming', False
+        )
+        kwargs['_content_type'] = kwargs.get(
+            '_content_type')
+        kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['id'] = \
+            id
+        kwargs['store'] = \
+            store
+        kwargs['update_team_member_store_request'] = \
+            update_team_member_store_request
+        return self.update_team_member_store_endpoint.call_with_http_info(**kwargs)
 

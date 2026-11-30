@@ -21,15 +21,22 @@ from crossly.model_utils import (  # noqa: F401
     none_type,
     validate_and_convert_types
 )
+from crossly.model.cosm.create_cosm_attestation_anchor_request import CreateCosmAttestationAnchorRequest
 from crossly.model.cosm.create_cosm_attestation_anchor_response import CreateCosmAttestationAnchorResponse
+from crossly.model.cosm.create_cosm_auction_request import CreateCosmAuctionRequest
 from crossly.model.cosm.create_cosm_auction_response import CreateCosmAuctionResponse
+from crossly.model.cosm.create_cosm_cosmetic_buy_cbx_request import CreateCosmCosmeticBuyCbxRequest
 from crossly.model.cosm.create_cosm_cosmetic_buy_cbx_response import CreateCosmCosmeticBuyCbxResponse
 from crossly.model.cosm.create_cosm_cosmetic_buy_response import CreateCosmCosmeticBuyResponse
 from crossly.model.cosm.create_cosm_cosmetic_claim_response import CreateCosmCosmeticClaimResponse
 from crossly.model.cosm.create_cosm_fusion_response import CreateCosmFusionResponse
+from crossly.model.cosm.create_cosm_handle_request import CreateCosmHandleRequest
 from crossly.model.cosm.create_cosm_handle_response import CreateCosmHandleResponse
+from crossly.model.cosm.create_cosm_withdrawal_request import CreateCosmWithdrawalRequest
 from crossly.model.cosm.create_cosm_withdrawal_response import CreateCosmWithdrawalResponse
+from crossly.model.cosm.delete_cosm_handle_request import DeleteCosmHandleRequest
 from crossly.model.cosm.delete_cosm_handle_response import DeleteCosmHandleResponse
+from crossly.model.cosm.delete_cosm_peg_request import DeleteCosmPegRequest
 from crossly.model.cosm.delete_cosm_peg_response import DeleteCosmPegResponse
 from crossly.model.common.error import Error
 from crossly.model.cosm.get_cosm_attestation_proof_response import GetCosmAttestationProofResponse
@@ -49,7 +56,10 @@ from crossly.model.cosm.list_cosm_supply_epochs_response import ListCosmSupplyEp
 from crossly.model.cosm.list_cosm_supply_schedule_response import ListCosmSupplyScheduleResponse
 from crossly.model.cosm.list_cosm_unlocks_response import ListCosmUnlocksResponse
 from crossly.model.cosm.list_cosm_withdrawals_response import ListCosmWithdrawalsResponse
+from crossly.model.common.subject_id_request import SubjectIdRequest
+from crossly.model.cosm.update_cosm_cosmetic_unlock_request import UpdateCosmCosmeticUnlockRequest
 from crossly.model.cosm.update_cosm_cosmetic_unlock_response import UpdateCosmCosmeticUnlockResponse
+from crossly.model.cosm.update_cosm_peg_request import UpdateCosmPegRequest
 from crossly.model.cosm.update_cosm_peg_response import UpdateCosmPegResponse
 
 
@@ -78,9 +88,11 @@ class COSMApi(object):
             params_map={
                 'all': [
                     'id',
+                    'create_cosm_attestation_anchor_request',
                 ],
                 'required': [
                     'id',
+                    'create_cosm_attestation_anchor_request',
                 ],
                 'nullable': [
                 ],
@@ -97,12 +109,15 @@ class COSMApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'create_cosm_attestation_anchor_request':
+                        (CreateCosmAttestationAnchorRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'create_cosm_attestation_anchor_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -111,7 +126,9 @@ class COSMApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -128,8 +145,11 @@ class COSMApi(object):
             },
             params_map={
                 'all': [
+                    'create_cosm_auction_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_cosm_auction_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -143,10 +163,13 @@ class COSMApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_cosm_auction_request':
+                        (CreateCosmAuctionRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_cosm_auction_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -155,7 +178,9 @@ class COSMApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -173,9 +198,11 @@ class COSMApi(object):
             params_map={
                 'all': [
                     'id',
+                    'subject_id_request',
                 ],
                 'required': [
                     'id',
+                    'subject_id_request',
                 ],
                 'nullable': [
                 ],
@@ -192,12 +219,15 @@ class COSMApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'subject_id_request':
+                        (SubjectIdRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'subject_id_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -206,7 +236,9 @@ class COSMApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -224,9 +256,11 @@ class COSMApi(object):
             params_map={
                 'all': [
                     'id',
+                    'subject_id_request',
                 ],
                 'required': [
                     'id',
+                    'subject_id_request',
                 ],
                 'nullable': [
                 ],
@@ -243,12 +277,15 @@ class COSMApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'subject_id_request':
+                        (SubjectIdRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'subject_id_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -257,7 +294,9 @@ class COSMApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -275,9 +314,11 @@ class COSMApi(object):
             params_map={
                 'all': [
                     'id',
+                    'create_cosm_cosmetic_buy_cbx_request',
                 ],
                 'required': [
                     'id',
+                    'create_cosm_cosmetic_buy_cbx_request',
                 ],
                 'nullable': [
                 ],
@@ -294,12 +335,15 @@ class COSMApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'create_cosm_cosmetic_buy_cbx_request':
+                        (CreateCosmCosmeticBuyCbxRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'create_cosm_cosmetic_buy_cbx_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -308,7 +352,9 @@ class COSMApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -326,9 +372,11 @@ class COSMApi(object):
             params_map={
                 'all': [
                     'id',
+                    'subject_id_request',
                 ],
                 'required': [
                     'id',
+                    'subject_id_request',
                 ],
                 'nullable': [
                 ],
@@ -345,12 +393,15 @@ class COSMApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'subject_id_request':
+                        (SubjectIdRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'subject_id_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -359,7 +410,9 @@ class COSMApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -377,9 +430,11 @@ class COSMApi(object):
             params_map={
                 'all': [
                     'recipe_id',
+                    'subject_id_request',
                 ],
                 'required': [
                     'recipe_id',
+                    'subject_id_request',
                 ],
                 'nullable': [
                 ],
@@ -396,12 +451,15 @@ class COSMApi(object):
                 'openapi_types': {
                     'recipe_id':
                         (str,),
+                    'subject_id_request':
+                        (SubjectIdRequest,),
                 },
                 'attribute_map': {
                     'recipe_id': 'recipeId',
                 },
                 'location_map': {
                     'recipe_id': 'path',
+                    'subject_id_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -410,7 +468,9 @@ class COSMApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -427,8 +487,11 @@ class COSMApi(object):
             },
             params_map={
                 'all': [
+                    'create_cosm_handle_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_cosm_handle_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -442,10 +505,13 @@ class COSMApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_cosm_handle_request':
+                        (CreateCosmHandleRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_cosm_handle_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -454,7 +520,9 @@ class COSMApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -471,8 +539,11 @@ class COSMApi(object):
             },
             params_map={
                 'all': [
+                    'create_cosm_withdrawal_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_cosm_withdrawal_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -486,10 +557,13 @@ class COSMApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_cosm_withdrawal_request':
+                        (CreateCosmWithdrawalRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_cosm_withdrawal_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -498,7 +572,9 @@ class COSMApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -515,6 +591,7 @@ class COSMApi(object):
             },
             params_map={
                 'all': [
+                    'delete_cosm_handle_request',
                 ],
                 'required': [],
                 'nullable': [
@@ -530,10 +607,13 @@ class COSMApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'delete_cosm_handle_request':
+                        (DeleteCosmHandleRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'delete_cosm_handle_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -542,7 +622,9 @@ class COSMApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -560,6 +642,7 @@ class COSMApi(object):
             params_map={
                 'all': [
                     'listing_id',
+                    'delete_cosm_peg_request',
                 ],
                 'required': [
                     'listing_id',
@@ -579,12 +662,15 @@ class COSMApi(object):
                 'openapi_types': {
                     'listing_id':
                         (str,),
+                    'delete_cosm_peg_request':
+                        (DeleteCosmPegRequest,),
                 },
                 'attribute_map': {
                     'listing_id': 'listingId',
                 },
                 'location_map': {
                     'listing_id': 'path',
+                    'delete_cosm_peg_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -593,7 +679,9 @@ class COSMApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -611,9 +699,11 @@ class COSMApi(object):
             params_map={
                 'all': [
                     'id',
+                    'subject_id',
                 ],
                 'required': [
                     'id',
+                    'subject_id',
                 ],
                 'nullable': [
                 ],
@@ -630,12 +720,16 @@ class COSMApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'subject_id':
+                        (str,),
                 },
                 'attribute_map': {
                     'id': 'id',
+                    'subject_id': 'subjectId',
                 },
                 'location_map': {
                     'id': 'path',
+                    'subject_id': 'query',
                 },
                 'collection_format_map': {
                 }
@@ -705,8 +799,11 @@ class COSMApi(object):
             },
             params_map={
                 'all': [
+                    'subject_id',
                 ],
-                'required': [],
+                'required': [
+                    'subject_id',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -720,10 +817,14 @@ class COSMApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'subject_id':
+                        (str,),
                 },
                 'attribute_map': {
+                    'subject_id': 'subjectId',
                 },
                 'location_map': {
+                    'subject_id': 'query',
                 },
                 'collection_format_map': {
                 }
@@ -749,8 +850,11 @@ class COSMApi(object):
             },
             params_map={
                 'all': [
+                    'total_cents',
                 ],
-                'required': [],
+                'required': [
+                    'total_cents',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -764,10 +868,14 @@ class COSMApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'total_cents':
+                        (float,),
                 },
                 'attribute_map': {
+                    'total_cents': 'totalCents',
                 },
                 'location_map': {
+                    'total_cents': 'query',
                 },
                 'collection_format_map': {
                 }
@@ -844,8 +952,11 @@ class COSMApi(object):
             },
             params_map={
                 'all': [
+                    'subject_id',
                 ],
-                'required': [],
+                'required': [
+                    'subject_id',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -859,10 +970,14 @@ class COSMApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'subject_id':
+                        (str,),
                 },
                 'attribute_map': {
+                    'subject_id': 'subjectId',
                 },
                 'location_map': {
+                    'subject_id': 'query',
                 },
                 'collection_format_map': {
                 }
@@ -932,11 +1047,14 @@ class COSMApi(object):
             },
             params_map={
                 'all': [
+                    'kind',
+                    'limit',
                 ],
                 'required': [],
                 'nullable': [
                 ],
                 'enum': [
+                    'kind',
                 ],
                 'validation': [
                 ]
@@ -945,12 +1063,25 @@ class COSMApi(object):
                 'validations': {
                 },
                 'allowed_values': {
+                    ('kind',): {
+
+                        "COSM_EMISSION": "cosm_emission",
+                        "CBX_LIABILITY": "cbx_liability"
+                    },
                 },
                 'openapi_types': {
+                    'kind':
+                        (str,),
+                    'limit':
+                        (float,),
                 },
                 'attribute_map': {
+                    'kind': 'kind',
+                    'limit': 'limit',
                 },
                 'location_map': {
+                    'kind': 'query',
+                    'limit': 'query',
                 },
                 'collection_format_map': {
                 }
@@ -976,6 +1107,7 @@ class COSMApi(object):
             },
             params_map={
                 'all': [
+                    'cosmetic_id',
                 ],
                 'required': [],
                 'nullable': [
@@ -991,10 +1123,14 @@ class COSMApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'cosmetic_id':
+                        (str,),
                 },
                 'attribute_map': {
+                    'cosmetic_id': 'cosmeticId',
                 },
                 'location_map': {
+                    'cosmetic_id': 'query',
                 },
                 'collection_format_map': {
                 }
@@ -1020,11 +1156,14 @@ class COSMApi(object):
             },
             params_map={
                 'all': [
+                    'tier',
+                    'slot',
                 ],
                 'required': [],
                 'nullable': [
                 ],
                 'enum': [
+                    'tier',
                 ],
                 'validation': [
                 ]
@@ -1033,12 +1172,26 @@ class COSMApi(object):
                 'validations': {
                 },
                 'allowed_values': {
+                    ('tier',): {
+
+                        "PREMIUM": "premium",
+                        "EARNED": "earned",
+                        "STAKE_EXCLUSIVE": "stake_exclusive"
+                    },
                 },
                 'openapi_types': {
+                    'tier':
+                        (str,),
+                    'slot':
+                        (str,),
                 },
                 'attribute_map': {
+                    'tier': 'tier',
+                    'slot': 'slot',
                 },
                 'location_map': {
+                    'tier': 'query',
+                    'slot': 'query',
                 },
                 'collection_format_map': {
                 }
@@ -1108,8 +1261,11 @@ class COSMApi(object):
             },
             params_map={
                 'all': [
+                    'subject_id',
                 ],
-                'required': [],
+                'required': [
+                    'subject_id',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -1123,10 +1279,14 @@ class COSMApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'subject_id':
+                        (str,),
                 },
                 'attribute_map': {
+                    'subject_id': 'subjectId',
                 },
                 'location_map': {
+                    'subject_id': 'query',
                 },
                 'collection_format_map': {
                 }
@@ -1152,8 +1312,11 @@ class COSMApi(object):
             },
             params_map={
                 'all': [
+                    'seller_user_id',
                 ],
-                'required': [],
+                'required': [
+                    'seller_user_id',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -1167,10 +1330,14 @@ class COSMApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'seller_user_id':
+                        (str,),
                 },
                 'attribute_map': {
+                    'seller_user_id': 'sellerUserId',
                 },
                 'location_map': {
+                    'seller_user_id': 'query',
                 },
                 'collection_format_map': {
                 }
@@ -1284,8 +1451,11 @@ class COSMApi(object):
             },
             params_map={
                 'all': [
+                    'subject_id',
                 ],
-                'required': [],
+                'required': [
+                    'subject_id',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -1299,10 +1469,14 @@ class COSMApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'subject_id':
+                        (str,),
                 },
                 'attribute_map': {
+                    'subject_id': 'subjectId',
                 },
                 'location_map': {
+                    'subject_id': 'query',
                 },
                 'collection_format_map': {
                 }
@@ -1328,8 +1502,11 @@ class COSMApi(object):
             },
             params_map={
                 'all': [
+                    'subject_id',
                 ],
-                'required': [],
+                'required': [
+                    'subject_id',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -1343,10 +1520,14 @@ class COSMApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'subject_id':
+                        (str,),
                 },
                 'attribute_map': {
+                    'subject_id': 'subjectId',
                 },
                 'location_map': {
+                    'subject_id': 'query',
                 },
                 'collection_format_map': {
                 }
@@ -1373,9 +1554,11 @@ class COSMApi(object):
             params_map={
                 'all': [
                     'id',
+                    'update_cosm_cosmetic_unlock_request',
                 ],
                 'required': [
                     'id',
+                    'update_cosm_cosmetic_unlock_request',
                 ],
                 'nullable': [
                 ],
@@ -1392,12 +1575,15 @@ class COSMApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'update_cosm_cosmetic_unlock_request':
+                        (UpdateCosmCosmeticUnlockRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'update_cosm_cosmetic_unlock_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -1406,7 +1592,9 @@ class COSMApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -1423,8 +1611,11 @@ class COSMApi(object):
             },
             params_map={
                 'all': [
+                    'update_cosm_peg_request',
                 ],
-                'required': [],
+                'required': [
+                    'update_cosm_peg_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -1438,10 +1629,13 @@ class COSMApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'update_cosm_peg_request':
+                        (UpdateCosmPegRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'update_cosm_peg_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -1450,7 +1644,9 @@ class COSMApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -1458,6 +1654,7 @@ class COSMApi(object):
     def create_cosm_attestation_anchor(
         self,
         id,
+        create_cosm_attestation_anchor_request,
         **kwargs
     ):
         """Record a signature for a commitment anchored BY HAND.  # noqa: E501
@@ -1466,11 +1663,12 @@ class COSMApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_cosm_attestation_anchor(id, async_req=True)
+        >>> thread = api.create_cosm_attestation_anchor(id, create_cosm_attestation_anchor_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             id (str):
+            create_cosm_attestation_anchor_request (CreateCosmAttestationAnchorRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -1531,10 +1729,13 @@ class COSMApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['id'] = \
             id
+        kwargs['create_cosm_attestation_anchor_request'] = \
+            create_cosm_attestation_anchor_request
         return self.create_cosm_attestation_anchor_endpoint.call_with_http_info(**kwargs)
 
     def create_cosm_auction(
         self,
+        create_cosm_auction_request,
         **kwargs
     ):
         """List an owned cosmetic for COSM.  # noqa: E501
@@ -1543,9 +1744,11 @@ class COSMApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_cosm_auction(async_req=True)
+        >>> thread = api.create_cosm_auction(create_cosm_auction_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_cosm_auction_request (CreateCosmAuctionRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -1604,11 +1807,14 @@ class COSMApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_cosm_auction_request'] = \
+            create_cosm_auction_request
         return self.create_cosm_auction_endpoint.call_with_http_info(**kwargs)
 
     def create_cosm_auction_buy(
         self,
         id,
+        subject_id_request,
         **kwargs
     ):
         """Buy an open listing.  # noqa: E501
@@ -1617,11 +1823,12 @@ class COSMApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_cosm_auction_buy(id, async_req=True)
+        >>> thread = api.create_cosm_auction_buy(id, subject_id_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             id (str):
+            subject_id_request (SubjectIdRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -1682,11 +1889,14 @@ class COSMApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['id'] = \
             id
+        kwargs['subject_id_request'] = \
+            subject_id_request
         return self.create_cosm_auction_buy_endpoint.call_with_http_info(**kwargs)
 
     def create_cosm_cosmetic_buy(
         self,
         id,
+        subject_id_request,
         **kwargs
     ):
         """Buy an earned-tier cosmetic. The COSM is DESTROYED.  # noqa: E501
@@ -1695,11 +1905,12 @@ class COSMApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_cosm_cosmetic_buy(id, async_req=True)
+        >>> thread = api.create_cosm_cosmetic_buy(id, subject_id_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             id (str):
+            subject_id_request (SubjectIdRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -1760,11 +1971,14 @@ class COSMApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['id'] = \
             id
+        kwargs['subject_id_request'] = \
+            subject_id_request
         return self.create_cosm_cosmetic_buy_endpoint.call_with_http_info(**kwargs)
 
     def create_cosm_cosmetic_buy_cbx(
         self,
         id,
+        create_cosm_cosmetic_buy_cbx_request,
         **kwargs
     ):
         """Buy a dollar-priced cosmetic, paying in CBX.  # noqa: E501
@@ -1773,11 +1987,12 @@ class COSMApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_cosm_cosmetic_buy_cbx(id, async_req=True)
+        >>> thread = api.create_cosm_cosmetic_buy_cbx(id, create_cosm_cosmetic_buy_cbx_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             id (str):
+            create_cosm_cosmetic_buy_cbx_request (CreateCosmCosmeticBuyCbxRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -1838,11 +2053,14 @@ class COSMApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['id'] = \
             id
+        kwargs['create_cosm_cosmetic_buy_cbx_request'] = \
+            create_cosm_cosmetic_buy_cbx_request
         return self.create_cosm_cosmetic_buy_cbx_endpoint.call_with_http_info(**kwargs)
 
     def create_cosm_cosmetic_claim(
         self,
         id,
+        subject_id_request,
         **kwargs
     ):
         """Claim a stake-exclusive cosmetic once tenure qualifies.  # noqa: E501
@@ -1851,11 +2069,12 @@ class COSMApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_cosm_cosmetic_claim(id, async_req=True)
+        >>> thread = api.create_cosm_cosmetic_claim(id, subject_id_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             id (str):
+            subject_id_request (SubjectIdRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -1916,11 +2135,14 @@ class COSMApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['id'] = \
             id
+        kwargs['subject_id_request'] = \
+            subject_id_request
         return self.create_cosm_cosmetic_claim_endpoint.call_with_http_info(**kwargs)
 
     def create_cosm_fusion(
         self,
         recipe_id,
+        subject_id_request,
         **kwargs
     ):
         """Fuse two cosmetics plus COSM into a rarer one.  # noqa: E501
@@ -1929,11 +2151,12 @@ class COSMApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_cosm_fusion(recipe_id, async_req=True)
+        >>> thread = api.create_cosm_fusion(recipe_id, subject_id_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             recipe_id (str):
+            subject_id_request (SubjectIdRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -1994,10 +2217,13 @@ class COSMApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['recipe_id'] = \
             recipe_id
+        kwargs['subject_id_request'] = \
+            subject_id_request
         return self.create_cosm_fusion_endpoint.call_with_http_info(**kwargs)
 
     def create_cosm_handle(
         self,
+        create_cosm_handle_request,
         **kwargs
     ):
         """Claim a vanity handle, burning COSM.  # noqa: E501
@@ -2006,9 +2232,11 @@ class COSMApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_cosm_handle(async_req=True)
+        >>> thread = api.create_cosm_handle(create_cosm_handle_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_cosm_handle_request (CreateCosmHandleRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -2067,10 +2295,13 @@ class COSMApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_cosm_handle_request'] = \
+            create_cosm_handle_request
         return self.create_cosm_handle_endpoint.call_with_http_info(**kwargs)
 
     def create_cosm_withdrawal(
         self,
+        create_cosm_withdrawal_request,
         **kwargs
     ):
         """Request a withdrawal to your own proven wallet. REFUSES today.  # noqa: E501
@@ -2079,9 +2310,11 @@ class COSMApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_cosm_withdrawal(async_req=True)
+        >>> thread = api.create_cosm_withdrawal(create_cosm_withdrawal_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_cosm_withdrawal_request (CreateCosmWithdrawalRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -2140,6 +2373,8 @@ class COSMApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_cosm_withdrawal_request'] = \
+            create_cosm_withdrawal_request
         return self.create_cosm_withdrawal_endpoint.call_with_http_info(**kwargs)
 
     def delete_cosm_handle(
@@ -2157,6 +2392,7 @@ class COSMApi(object):
 
 
         Keyword Args:
+            delete_cosm_handle_request (DeleteCosmHandleRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -2233,6 +2469,7 @@ class COSMApi(object):
             listing_id (str):
 
         Keyword Args:
+            delete_cosm_peg_request (DeleteCosmPegRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -2296,6 +2533,7 @@ class COSMApi(object):
     def get_cosm_attestation_proof(
         self,
         id,
+        subject_id,
         **kwargs
     ):
         """A Merkle inclusion proof for one subject, against a published root.  # noqa: E501
@@ -2304,11 +2542,12 @@ class COSMApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.get_cosm_attestation_proof(id, async_req=True)
+        >>> thread = api.get_cosm_attestation_proof(id, subject_id, async_req=True)
         >>> result = thread.get()
 
         Args:
             id (str):
+            subject_id (str):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -2369,6 +2608,8 @@ class COSMApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['id'] = \
             id
+        kwargs['subject_id'] = \
+            subject_id
         return self.get_cosm_attestation_proof_endpoint.call_with_http_info(**kwargs)
 
     def get_cosm_auction_quote(
@@ -2446,6 +2687,7 @@ class COSMApi(object):
 
     def get_cosm_balance(
         self,
+        subject_id,
         **kwargs
     ):
         """A subject's COSM balance and the earn rate in force.  # noqa: E501
@@ -2454,9 +2696,11 @@ class COSMApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.get_cosm_balance(async_req=True)
+        >>> thread = api.get_cosm_balance(subject_id, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            subject_id (str):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -2515,10 +2759,13 @@ class COSMApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['subject_id'] = \
+            subject_id
         return self.get_cosm_balance_endpoint.call_with_http_info(**kwargs)
 
     def get_cosm_employee_fee_quote(
         self,
+        total_cents,
         **kwargs
     ):
         """What one shop-employee conversation will cost, in COSM.  # noqa: E501
@@ -2527,9 +2774,11 @@ class COSMApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.get_cosm_employee_fee_quote(async_req=True)
+        >>> thread = api.get_cosm_employee_fee_quote(total_cents, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            total_cents (float):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -2588,6 +2837,8 @@ class COSMApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['total_cents'] = \
+            total_cents
         return self.get_cosm_employee_fee_quote_endpoint.call_with_http_info(**kwargs)
 
     def get_cosm_handle(
@@ -2670,6 +2921,7 @@ class COSMApi(object):
 
     def get_cosm_stake_tenure(
         self,
+        subject_id,
         **kwargs
     ):
         """How long a subject has held a stake continuously, in days.  # noqa: E501
@@ -2678,9 +2930,11 @@ class COSMApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.get_cosm_stake_tenure(async_req=True)
+        >>> thread = api.get_cosm_stake_tenure(subject_id, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            subject_id (str):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -2739,6 +2993,8 @@ class COSMApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['subject_id'] = \
+            subject_id
         return self.get_cosm_stake_tenure_endpoint.call_with_http_info(**kwargs)
 
     def get_cosm_supply(
@@ -2829,6 +3085,8 @@ class COSMApi(object):
 
 
         Keyword Args:
+            kind (str): [optional]
+            limit (float): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -2902,6 +3160,7 @@ class COSMApi(object):
 
 
         Keyword Args:
+            cosmetic_id (str): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -2975,6 +3234,8 @@ class COSMApi(object):
 
 
         Keyword Args:
+            tier (str): [optional]
+            slot (str): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -3108,6 +3369,7 @@ class COSMApi(object):
 
     def list_cosm_inventory(
         self,
+        subject_id,
         **kwargs
     ):
         """Cosmetics a subject holds.  # noqa: E501
@@ -3116,9 +3378,11 @@ class COSMApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.list_cosm_inventory(async_req=True)
+        >>> thread = api.list_cosm_inventory(subject_id, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            subject_id (str):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -3177,10 +3441,13 @@ class COSMApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['subject_id'] = \
+            subject_id
         return self.list_cosm_inventory_endpoint.call_with_http_info(**kwargs)
 
     def list_cosm_pegs(
         self,
+        seller_user_id,
         **kwargs
     ):
         """CBX-pegged listings and why each last moved.  # noqa: E501
@@ -3189,9 +3456,11 @@ class COSMApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.list_cosm_pegs(async_req=True)
+        >>> thread = api.list_cosm_pegs(seller_user_id, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            seller_user_id (str):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -3250,6 +3519,8 @@ class COSMApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['seller_user_id'] = \
+            seller_user_id
         return self.list_cosm_pegs_endpoint.call_with_http_info(**kwargs)
 
     def list_cosm_supply_epochs(
@@ -3400,6 +3671,7 @@ class COSMApi(object):
 
     def list_cosm_unlocks(
         self,
+        subject_id,
         **kwargs
     ):
         """Which spatial cosmetic values this subject may apply.  # noqa: E501
@@ -3408,9 +3680,11 @@ class COSMApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.list_cosm_unlocks(async_req=True)
+        >>> thread = api.list_cosm_unlocks(subject_id, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            subject_id (str):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -3469,10 +3743,13 @@ class COSMApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['subject_id'] = \
+            subject_id
         return self.list_cosm_unlocks_endpoint.call_with_http_info(**kwargs)
 
     def list_cosm_withdrawals(
         self,
+        subject_id,
         **kwargs
     ):
         """Withdrawal history, and whether withdrawals are open at all.  # noqa: E501
@@ -3481,9 +3758,11 @@ class COSMApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.list_cosm_withdrawals(async_req=True)
+        >>> thread = api.list_cosm_withdrawals(subject_id, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            subject_id (str):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -3542,11 +3821,14 @@ class COSMApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['subject_id'] = \
+            subject_id
         return self.list_cosm_withdrawals_endpoint.call_with_http_info(**kwargs)
 
     def update_cosm_cosmetic_unlock(
         self,
         id,
+        update_cosm_cosmetic_unlock_request,
         **kwargs
     ):
         """Set (or clear) what a cosmetic unlocks spatially.  # noqa: E501
@@ -3555,11 +3837,12 @@ class COSMApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.update_cosm_cosmetic_unlock(id, async_req=True)
+        >>> thread = api.update_cosm_cosmetic_unlock(id, update_cosm_cosmetic_unlock_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             id (str):
+            update_cosm_cosmetic_unlock_request (UpdateCosmCosmeticUnlockRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -3620,10 +3903,13 @@ class COSMApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['id'] = \
             id
+        kwargs['update_cosm_cosmetic_unlock_request'] = \
+            update_cosm_cosmetic_unlock_request
         return self.update_cosm_cosmetic_unlock_endpoint.call_with_http_info(**kwargs)
 
     def update_cosm_peg(
         self,
+        update_cosm_peg_request,
         **kwargs
     ):
         """Set or update a CBX price peg. OFF unless you turn it on.  # noqa: E501
@@ -3632,9 +3918,11 @@ class COSMApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.update_cosm_peg(async_req=True)
+        >>> thread = api.update_cosm_peg(update_cosm_peg_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            update_cosm_peg_request (UpdateCosmPegRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -3693,5 +3981,7 @@ class COSMApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['update_cosm_peg_request'] = \
+            update_cosm_peg_request
         return self.update_cosm_peg_endpoint.call_with_http_info(**kwargs)
 

@@ -60,9 +60,9 @@ class ListToolboxSalesItem(ModelNormal):
 
     allowed_values = {
         ('status',): {
+            'EXPIRED': "expired",
             'CANCELLED': "cancelled",
             'OPEN': "open",
-            'EXPIRED': "expired",
             'REFUNDED': "refunded",
             'PAID': "paid",
             'REVOKED': "revoked",

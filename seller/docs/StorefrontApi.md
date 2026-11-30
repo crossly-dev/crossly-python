@@ -24,7 +24,7 @@ Method | HTTP request | Description
 [**get_storefront**](StorefrontApi.md#get_storefront) | **GET** /v1/storefront | Your storefront design: banner, logo, tagline, bio, theme, SEO title and description, social links, and whether it is published.
 [**get_storefront_merch**](StorefrontApi.md#get_storefront_merch) | **GET** /v1/storefront/merch | Your store&#39;s live listings by tag, category, condition and brand, with the price range: what product sources can select.
 [**get_storefront_profile**](StorefrontApi.md#get_storefront_profile) | **GET** /v1/storefront/profile | Your shop profile (the Crossly Shop page): banner, logo, tagline, bio, accent, announcement, shelves, blocks and All items options.
-[**get_storefront_shipping**](StorefrontApi.md#get_storefront_shipping) | **GET** /v1/storefront/shipping | Your Crossly shipping policy (domestic and international services, which countries you ship to) and your default ship-from address.
+[**get_storefront_shipping**](StorefrontApi.md#get_storefront_shipping) | **GET** /v1/storefront/shipping | Your Crossly shipping policy (domestic and international services, which countries you ship to) and the default ship-from address of the store named by X-Storefront-Id (else your default store).
 [**get_storefront_site**](StorefrontApi.md#get_storefront_site) | **GET** /v1/storefront/site | Your store website: the draft design, what is live, when each changed, whether the site is switched on, and its custom domain.
 [**get_storefront_trade_site**](StorefrontApi.md#get_storefront_trade_site) | **GET** /v1/storefront/trade-site | Your store&#39;s trade (wholesale) site at /site/:slug/trade: the draft, what is live, whether it is on and its gating (public | prices_private | approved_only).
 [**list_storefront_highlights**](StorefrontApi.md#list_storefront_highlights) | **GET** /v1/storefront/highlights | Your store’s story highlights in display order, each with its saved stories (media, overlays, product tie-in, when posted). Empty highlights included.
@@ -38,7 +38,7 @@ Method | HTTP request | Description
 [**update_storefront_profile**](StorefrontApi.md#update_storefront_profile) | **PUT** /v1/storefront/profile | Replace your shop profile (a complete ShopProfile). Saved straight away.
 [**update_storefront_section**](StorefrontApi.md#update_storefront_section) | **PATCH** /v1/storefront/sections/{id} | Rename, show/hide, refill (listings shelves) or reconfigure a section.
 [**update_storefront_section_reorder**](StorefrontApi.md#update_storefront_section_reorder) | **PUT** /v1/storefront/sections/reorder | Set the section order in one atomic call: every section id, top to bottom.
-[**update_storefront_shipping**](StorefrontApi.md#update_storefront_shipping) | **PUT** /v1/storefront/shipping | Set your shipping policy (international.enabled, shipsTo worldwide or ISO codes, excludes) and/or your default ship-from address (any country; 422 for a sanctioned origin).
+[**update_storefront_shipping**](StorefrontApi.md#update_storefront_shipping) | **PUT** /v1/storefront/shipping | Set your shipping policy (international.enabled, shipsTo worldwide or ISO codes, excludes) and/or the default ship-from address of the store named by X-Storefront-Id, else your default store (any country; 422 for a sanctioned origin).
 [**update_storefront_site_draft**](StorefrontApi.md#update_storefront_site_draft) | **PUT** /v1/storefront/site/draft | Save the website draft (a complete SiteDesign). Validated strictly (a bad field is a 400 naming its path) and sanitized; buyers see nothing until you publish.
 [**update_storefront_site_enabled**](StorefrontApi.md#update_storefront_site_enabled) | **PUT** /v1/storefront/site/enabled | Switch the website on or off. On requires a publish first; off makes /site/:slug 404 and the custom domain show the shop profile.
 [**update_storefront_trade_site_draft**](StorefrontApi.md#update_storefront_trade_site_draft) | **PUT** /v1/storefront/trade-site/draft | Save the trade site draft (a complete SiteDesign; trade sections included). Validated strictly and sanitized.
@@ -61,6 +61,7 @@ import crossly
 from crossly.api import storefront_api
 from crossly.model.storefront.create_storefront_highlight_response import CreateStorefrontHighlightResponse
 from crossly.model.common.error import Error
+from crossly.model.storefront.create_storefront_highlight_request import CreateStorefrontHighlightRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -82,11 +83,19 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = storefront_api.StorefrontApi(api_client)
+    create_storefront_highlight_request = CreateStorefrontHighlightRequest(
+        title="title_example",
+        cover_url="cover_url_example",
+        story_ids=[
+            "story_ids_example",
+        ],
+    ) # CreateStorefrontHighlightRequest |  (optional)
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
+    # and optional values
     try:
         # Create a highlight: title (up to 24 characters), optional coverUrl, and optional storyIds (your live or archived stories) to save into it. Up to 50 per store.
-        api_response = api_instance.create_storefront_highlight()
+        api_response = api_instance.create_storefront_highlight(create_storefront_highlight_request=create_storefront_highlight_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling StorefrontApi->create_storefront_highlight: %s\n" % e)
@@ -94,7 +103,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_storefront_highlight_request** | **CreateStorefrontHighlightRequest**|  | [optional]
 
 ### Return type
 
@@ -106,7 +118,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -139,6 +151,7 @@ import crossly
 from crossly.api import storefront_api
 from crossly.model.common.storefront_highlight_response import StorefrontHighlightResponse
 from crossly.model.common.error import Error
+from crossly.model.storefront.create_storefront_highlight_item_request import CreateStorefrontHighlightItemRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -161,11 +174,25 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = storefront_api.StorefrontApi(api_client)
     id = "id_example" # str | 
+    create_storefront_highlight_item_request = CreateStorefrontHighlightItemRequest(
+        story_ids=[
+            "story_ids_example",
+        ],
+    ) # CreateStorefrontHighlightItemRequest |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # Save stories into a highlight (appended in the order given). Each is copied, so it stays after the story expires. A story already in the highlight is skipped.
         api_response = api_instance.create_storefront_highlight_item(id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling StorefrontApi->create_storefront_highlight_item: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Save stories into a highlight (appended in the order given). Each is copied, so it stays after the story expires. A story already in the highlight is skipped.
+        api_response = api_instance.create_storefront_highlight_item(id, create_storefront_highlight_item_request=create_storefront_highlight_item_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling StorefrontApi->create_storefront_highlight_item: %s\n" % e)
@@ -177,6 +204,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **create_storefront_highlight_item_request** | **CreateStorefrontHighlightItemRequest**|  | [optional]
 
 ### Return type
 
@@ -188,7 +216,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -297,6 +325,7 @@ Add a section at the bottom: kind hero | listings | collections | about | polici
 import time
 import crossly
 from crossly.api import storefront_api
+from crossly.model.storefront.create_storefront_section_request import CreateStorefrontSectionRequest
 from crossly.model.common.error import Error
 from crossly.model.common.storefront_section_response import StorefrontSectionResponse
 from pprint import pprint
@@ -320,11 +349,23 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = storefront_api.StorefrontApi(api_client)
+    create_storefront_section_request = CreateStorefrontSectionRequest(
+        kind="listings",
+        title="title_example",
+        listing_ids=[
+            "listing_ids_example",
+        ],
+        config={
+            "key": None,
+        },
+        visible=True,
+    ) # CreateStorefrontSectionRequest |  (optional)
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
+    # and optional values
     try:
         # Add a section at the bottom: kind hero | listings | collections | about | policies | social | announcement | faq (default listings), with its config.
-        api_response = api_instance.create_storefront_section()
+        api_response = api_instance.create_storefront_section(create_storefront_section_request=create_storefront_section_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling StorefrontApi->create_storefront_section: %s\n" % e)
@@ -332,7 +373,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_storefront_section_request** | **CreateStorefrontSectionRequest**|  | [optional]
 
 ### Return type
 
@@ -344,7 +388,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -849,6 +893,7 @@ import crossly
 from crossly.api import storefront_api
 from crossly.model.common.storefront_response2 import StorefrontResponse2
 from crossly.model.common.error import Error
+from crossly.model.storefront.create_storefront_trade_site_publish_request import CreateStorefrontTradeSitePublishRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -870,11 +915,15 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = storefront_api.StorefrontApi(api_client)
+    create_storefront_trade_site_publish_request = CreateStorefrontTradeSitePublishRequest(
+        label="label_example",
+    ) # CreateStorefrontTradeSitePublishRequest |  (optional)
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
+    # and optional values
     try:
         # Publish the trade site draft (a version is kept).
-        api_response = api_instance.create_storefront_trade_site_publish()
+        api_response = api_instance.create_storefront_trade_site_publish(create_storefront_trade_site_publish_request=create_storefront_trade_site_publish_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling StorefrontApi->create_storefront_trade_site_publish: %s\n" % e)
@@ -882,7 +931,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_storefront_trade_site_publish_request** | **CreateStorefrontTradeSitePublishRequest**|  | [optional]
 
 ### Return type
 
@@ -894,7 +946,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -925,6 +977,7 @@ The listings a ListingSource selects on your trade site: only items in your acti
 import time
 import crossly
 from crossly.api import storefront_api
+from crossly.model.storefront.create_storefront_trade_site_resolve_request import CreateStorefrontTradeSiteResolveRequest
 from crossly.model.common.error import Error
 from crossly.model.storefront.create_storefront_site_resolve_response import CreateStorefrontSiteResolveResponse
 from pprint import pprint
@@ -948,11 +1001,15 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = storefront_api.StorefrontApi(api_client)
+    create_storefront_trade_site_resolve_request = CreateStorefrontTradeSiteResolveRequest(
+        source=None,
+    ) # CreateStorefrontTradeSiteResolveRequest |  (optional)
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
+    # and optional values
     try:
         # The listings a ListingSource selects on your trade site: only items in your active wholesale catalogs (narrowed further by source.catalogIds), and how many match.
-        api_response = api_instance.create_storefront_trade_site_resolve()
+        api_response = api_instance.create_storefront_trade_site_resolve(create_storefront_trade_site_resolve_request=create_storefront_trade_site_resolve_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling StorefrontApi->create_storefront_trade_site_resolve: %s\n" % e)
@@ -960,7 +1017,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_storefront_trade_site_resolve_request** | **CreateStorefrontTradeSiteResolveRequest**|  | [optional]
 
 ### Return type
 
@@ -972,7 +1032,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -1005,6 +1065,7 @@ import crossly
 from crossly.api import storefront_api
 from crossly.model.common.storefront_response2 import StorefrontResponse2
 from crossly.model.common.error import Error
+from crossly.model.storefront.create_storefront_trade_site_starter_request import CreateStorefrontTradeSiteStarterRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -1026,11 +1087,15 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = storefront_api.StorefrontApi(api_client)
+    create_storefront_trade_site_starter_request = CreateStorefrontTradeSiteStarterRequest(
+        starter_id="trade_classic",
+    ) # CreateStorefrontTradeSiteStarterRequest |  (optional)
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
+    # and optional values
     try:
         # Replace the trade site draft with a trade starter (trade_classic, trade_line_sheet, trade_brand_house, trade_apply_first). The current draft is kept as a version first.
-        api_response = api_instance.create_storefront_trade_site_starter()
+        api_response = api_instance.create_storefront_trade_site_starter(create_storefront_trade_site_starter_request=create_storefront_trade_site_starter_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling StorefrontApi->create_storefront_trade_site_starter: %s\n" % e)
@@ -1038,7 +1103,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_storefront_trade_site_starter_request** | **CreateStorefrontTradeSiteStarterRequest**|  | [optional]
 
 ### Return type
 
@@ -1050,7 +1118,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -1631,7 +1699,7 @@ This endpoint does not need any parameter.
 # **get_storefront_shipping**
 > GetStorefrontShippingResponse get_storefront_shipping()
 
-Your Crossly shipping policy (domestic and international services, which countries you ship to) and your default ship-from address.
+Your Crossly shipping policy (domestic and international services, which countries you ship to) and the default ship-from address of the store named by X-Storefront-Id (else your default store).
 
 ### Example
 
@@ -1667,7 +1735,7 @@ with crossly.ApiClient(configuration) as api_client:
 
     # example, this endpoint has no required or optional parameters
     try:
-        # Your Crossly shipping policy (domestic and international services, which countries you ship to) and your default ship-from address.
+        # Your Crossly shipping policy (domestic and international services, which countries you ship to) and the default ship-from address of the store named by X-Storefront-Id (else your default store).
         api_response = api_instance.get_storefront_shipping()
         pprint(api_response)
     except crossly.ApiException as e:
@@ -2132,11 +2200,14 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = storefront_api.StorefrontApi(api_client)
+    before = "before_example" # str |  (optional)
+    limit = 3.14 # float |  (optional)
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
+    # and optional values
     try:
         # Your stories, live and expired, newest first: what can be saved to a highlight. Paginated: pass before = meta.nextCursor of the previous page.
-        api_response = api_instance.list_storefront_story_archive()
+        api_response = api_instance.list_storefront_story_archive(before=before, limit=limit)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling StorefrontApi->list_storefront_story_archive: %s\n" % e)
@@ -2144,7 +2215,11 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **before** | **str**|  | [optional]
+ **limit** | **float**|  | [optional]
 
 ### Return type
 
@@ -2189,6 +2264,7 @@ import crossly
 from crossly.api import storefront_api
 from crossly.model.storefront.get_storefront_response import GetStorefrontResponse
 from crossly.model.common.error import Error
+from crossly.model.storefront.update_storefront_request import UpdateStorefrontRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -2210,11 +2286,39 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = storefront_api.StorefrontApi(api_client)
+    update_storefront_request = UpdateStorefrontRequest(
+        banner_image_url="banner_image_url_example",
+        logo_image_url="logo_image_url_example",
+        tagline="tagline_example",
+        bio="bio_example",
+        theme=UpdateStorefrontRequestTheme(
+            primary_color="primary_color_example",
+            accent_color="accent_color_example",
+            background_color="background_color_example",
+            text_color="text_color_example",
+            font="system",
+            density="compact",
+            button_style="square",
+        ),
+        seo_title="seo_title_example",
+        seo_description="seo_description_example",
+        social_links=GetStorefrontResponseDataSocialLinks(
+            facebook="facebook_example",
+            website="website_example",
+            x="x_example",
+            instagram="instagram_example",
+            tiktok="tiktok_example",
+            youtube="youtube_example",
+            pinterest="pinterest_example",
+        ),
+        published=True,
+    ) # UpdateStorefrontRequest |  (optional)
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
+    # and optional values
     try:
         # Update your storefront design. Omitted fields are unchanged, null clears. published=false keeps the design as a draft and buyers see the standard storefront.
-        api_response = api_instance.update_storefront()
+        api_response = api_instance.update_storefront(update_storefront_request=update_storefront_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling StorefrontApi->update_storefront: %s\n" % e)
@@ -2222,7 +2326,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **update_storefront_request** | **UpdateStorefrontRequest**|  | [optional]
 
 ### Return type
 
@@ -2234,7 +2341,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -2266,6 +2373,7 @@ import time
 import crossly
 from crossly.api import storefront_api
 from crossly.model.common.storefront_highlight_response import StorefrontHighlightResponse
+from crossly.model.storefront.update_storefront_highlight_request import UpdateStorefrontHighlightRequest
 from crossly.model.common.error import Error
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -2289,11 +2397,24 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = storefront_api.StorefrontApi(api_client)
     id = "id_example" # str | 
+    update_storefront_highlight_request = UpdateStorefrontHighlightRequest(
+        title="title_example",
+        cover_url="cover_url_example",
+    ) # UpdateStorefrontHighlightRequest |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # Rename a highlight or change its cover (coverUrl null = use the first story).
         api_response = api_instance.update_storefront_highlight(id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling StorefrontApi->update_storefront_highlight: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Rename a highlight or change its cover (coverUrl null = use the first story).
+        api_response = api_instance.update_storefront_highlight(id, update_storefront_highlight_request=update_storefront_highlight_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling StorefrontApi->update_storefront_highlight: %s\n" % e)
@@ -2305,6 +2426,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **update_storefront_highlight_request** | **UpdateStorefrontHighlightRequest**|  | [optional]
 
 ### Return type
 
@@ -2316,7 +2438,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -2348,6 +2470,7 @@ import time
 import crossly
 from crossly.api import storefront_api
 from crossly.model.common.storefront_highlight_response import StorefrontHighlightResponse
+from crossly.model.listing.create_listing_by_id_request import CreateListingByIdRequest
 from crossly.model.common.error import Error
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -2371,11 +2494,25 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = storefront_api.StorefrontApi(api_client)
     id = "id_example" # str | 
+    create_listing_by_id_request = CreateListingByIdRequest(
+        ids=[
+            "ids_example",
+        ],
+    ) # CreateListingByIdRequest |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # Set the order of a highlight’s saved stories: every item id, first to last.
         api_response = api_instance.update_storefront_highlight_item_order(id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling StorefrontApi->update_storefront_highlight_item_order: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Set the order of a highlight’s saved stories: every item id, first to last.
+        api_response = api_instance.update_storefront_highlight_item_order(id, create_listing_by_id_request=create_listing_by_id_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling StorefrontApi->update_storefront_highlight_item_order: %s\n" % e)
@@ -2387,6 +2524,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **create_listing_by_id_request** | **CreateListingByIdRequest**|  | [optional]
 
 ### Return type
 
@@ -2398,7 +2536,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -2430,6 +2568,7 @@ import time
 import crossly
 from crossly.api import storefront_api
 from crossly.model.storefront.list_storefront_highlights_response import ListStorefrontHighlightsResponse
+from crossly.model.listing.create_listing_by_id_request import CreateListingByIdRequest
 from crossly.model.common.error import Error
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -2452,11 +2591,17 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = storefront_api.StorefrontApi(api_client)
+    create_listing_by_id_request = CreateListingByIdRequest(
+        ids=[
+            "ids_example",
+        ],
+    ) # CreateListingByIdRequest |  (optional)
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
+    # and optional values
     try:
         # Set the highlight order in one call: every highlight id, first to last.
-        api_response = api_instance.update_storefront_highlight_order()
+        api_response = api_instance.update_storefront_highlight_order(create_listing_by_id_request=create_listing_by_id_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling StorefrontApi->update_storefront_highlight_order: %s\n" % e)
@@ -2464,7 +2609,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_listing_by_id_request** | **CreateListingByIdRequest**|  | [optional]
 
 ### Return type
 
@@ -2476,7 +2624,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -2585,6 +2733,7 @@ Rename, show/hide, refill (listings shelves) or reconfigure a section.
 import time
 import crossly
 from crossly.api import storefront_api
+from crossly.model.storefront.update_storefront_section_request import UpdateStorefrontSectionRequest
 from crossly.model.common.error import Error
 from crossly.model.common.storefront_section_response import StorefrontSectionResponse
 from pprint import pprint
@@ -2609,11 +2758,31 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = storefront_api.StorefrontApi(api_client)
     id = "id_example" # str | 
+    update_storefront_section_request = UpdateStorefrontSectionRequest(
+        title="title_example",
+        listing_ids=[
+            "listing_ids_example",
+        ],
+        visible=True,
+        position=3.14,
+        config={
+            "key": None,
+        },
+    ) # UpdateStorefrontSectionRequest |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # Rename, show/hide, refill (listings shelves) or reconfigure a section.
         api_response = api_instance.update_storefront_section(id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling StorefrontApi->update_storefront_section: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Rename, show/hide, refill (listings shelves) or reconfigure a section.
+        api_response = api_instance.update_storefront_section(id, update_storefront_section_request=update_storefront_section_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling StorefrontApi->update_storefront_section: %s\n" % e)
@@ -2625,6 +2794,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **update_storefront_section_request** | **UpdateStorefrontSectionRequest**|  | [optional]
 
 ### Return type
 
@@ -2636,7 +2806,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -2655,7 +2825,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **update_storefront_section_reorder**
-> StorefrontResponse4 update_storefront_section_reorder()
+> StorefrontResponse4 update_storefront_section_reorder(create_listing_by_id_request)
 
 Set the section order in one atomic call: every section id, top to bottom.
 
@@ -2667,6 +2837,7 @@ Set the section order in one atomic call: every section id, top to bottom.
 import time
 import crossly
 from crossly.api import storefront_api
+from crossly.model.listing.create_listing_by_id_request import CreateListingByIdRequest
 from crossly.model.common.error import Error
 from crossly.model.common.storefront_response4 import StorefrontResponse4
 from pprint import pprint
@@ -2690,11 +2861,16 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = storefront_api.StorefrontApi(api_client)
+    create_listing_by_id_request = CreateListingByIdRequest(
+        ids=[
+            "ids_example",
+        ],
+    ) # CreateListingByIdRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Set the section order in one atomic call: every section id, top to bottom.
-        api_response = api_instance.update_storefront_section_reorder()
+        api_response = api_instance.update_storefront_section_reorder(create_listing_by_id_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling StorefrontApi->update_storefront_section_reorder: %s\n" % e)
@@ -2702,7 +2878,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_listing_by_id_request** | **CreateListingByIdRequest**|  |
 
 ### Return type
 
@@ -2714,7 +2893,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -2733,9 +2912,9 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **update_storefront_shipping**
-> GetStorefrontShippingResponse update_storefront_shipping()
+> GetStorefrontShippingResponse update_storefront_shipping(update_storefront_shipping_request)
 
-Set your shipping policy (international.enabled, shipsTo worldwide or ISO codes, excludes) and/or your default ship-from address (any country; 422 for a sanctioned origin).
+Set your shipping policy (international.enabled, shipsTo worldwide or ISO codes, excludes) and/or the default ship-from address of the store named by X-Storefront-Id, else your default store (any country; 422 for a sanctioned origin).
 
 ### Example
 
@@ -2745,6 +2924,7 @@ Set your shipping policy (international.enabled, shipsTo worldwide or ISO codes,
 import time
 import crossly
 from crossly.api import storefront_api
+from crossly.model.storefront.update_storefront_shipping_request import UpdateStorefrontShippingRequest
 from crossly.model.common.error import Error
 from crossly.model.storefront.get_storefront_shipping_response import GetStorefrontShippingResponse
 from pprint import pprint
@@ -2768,11 +2948,105 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = storefront_api.StorefrontApi(api_client)
+    update_storefront_shipping_request = UpdateStorefrontShippingRequest(
+        shipping_policy=UpdateStorefrontShippingRequestShippingPolicy(
+            handling_time_days=3.14,
+            domestic=UpdateStorefrontShippingRequestShippingPolicyDomestic(
+                cost_type="free",
+                carriers=[
+                    UpdateStorefrontShippingRequestShippingPolicyDomesticCarriersItem("USPS"),
+                ],
+                flat_rate_cents=3.14,
+                additional_item_cents=3.14,
+                services=[
+                    {
+                        "key": None,
+                    },
+                ],
+                calculated=UpdateStorefrontShippingRequestShippingPolicyDomesticCalculated(
+                    enabled=True,
+                    services=[
+                        "services_example",
+                    ],
+                    handling_fee_cents=3.14,
+                    auto_purchase_label=True,
+                ),
+                free_over_cents=3.14,
+            ),
+            international=UpdateStorefrontShippingRequestShippingPolicyInternational(
+                cost_type="free",
+                flat_rate_cents=3.14,
+                additional_item_cents=3.14,
+                carriers=[
+                    UpdateStorefrontShippingRequestShippingPolicyInternationalCarriersItem("USPS"),
+                ],
+                excluded_regions=[
+                    "excluded_regions_example",
+                ],
+                enabled=True,
+                ships_to=None,
+                excludes=[
+                    "excludes_example",
+                ],
+                services=[
+                    {
+                        "key": None,
+                    },
+                ],
+                import_charges_note=True,
+            ),
+            local_pickup=True,
+            pickup_instructions="pickup_instructions_example",
+            courier=UpdateStorefrontShippingRequestShippingPolicyCourier(
+                enabled=True,
+                radius_miles=3.14,
+                fee_cents=3.14,
+                cutoff_local="cutoff_local_example",
+            ),
+            freight=UpdateStorefrontShippingRequestShippingPolicyFreight(
+                enabled=True,
+                pallet_threshold_lbs=3.14,
+                quote_only=True,
+            ),
+            origin=UpdateStorefrontShippingRequestShippingPolicyOrigin(
+                postal_code="postal_code_example",
+                country="country_example",
+            ),
+            package_info=UpdateStorefrontShippingRequestShippingPolicyPackageInfo(
+                weight_oz=3.14,
+                length_in=3.14,
+                width_in=3.14,
+                height_in=3.14,
+            ),
+            location_rules=UpdateStorefrontShippingRequestShippingPolicyLocationRules(
+                version=3.14,
+                include=[
+                    None,
+                ],
+                exclude=[
+                    None,
+                ],
+                on_unsupported="block",
+                source="legacy",
+            ),
+        ),
+        ship_from=UpdateStorefrontShippingRequestShipFrom(
+            full_name="full_name_example",
+            street1="street1_example",
+            city="city_example",
+            company="company_example",
+            street2="street2_example",
+            state="state_example",
+            zip="zip_example",
+            country="country_example",
+            phone="phone_example",
+        ),
+    ) # UpdateStorefrontShippingRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
-        # Set your shipping policy (international.enabled, shipsTo worldwide or ISO codes, excludes) and/or your default ship-from address (any country; 422 for a sanctioned origin).
-        api_response = api_instance.update_storefront_shipping()
+        # Set your shipping policy (international.enabled, shipsTo worldwide or ISO codes, excludes) and/or the default ship-from address of the store named by X-Storefront-Id, else your default store (any country; 422 for a sanctioned origin).
+        api_response = api_instance.update_storefront_shipping(update_storefront_shipping_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling StorefrontApi->update_storefront_shipping: %s\n" % e)
@@ -2780,7 +3054,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **update_storefront_shipping_request** | **UpdateStorefrontShippingRequest**|  |
 
 ### Return type
 
@@ -2792,7 +3069,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -2981,6 +3258,7 @@ import crossly
 from crossly.api import storefront_api
 from crossly.model.common.storefront_response2 import StorefrontResponse2
 from crossly.model.common.error import Error
+from crossly.model.storefront.update_storefront_trade_site_draft_request import UpdateStorefrontTradeSiteDraftRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -3002,11 +3280,15 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = storefront_api.StorefrontApi(api_client)
+    update_storefront_trade_site_draft_request = UpdateStorefrontTradeSiteDraftRequest(
+        design=None,
+    ) # UpdateStorefrontTradeSiteDraftRequest |  (optional)
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
+    # and optional values
     try:
         # Save the trade site draft (a complete SiteDesign; trade sections included). Validated strictly and sanitized.
-        api_response = api_instance.update_storefront_trade_site_draft()
+        api_response = api_instance.update_storefront_trade_site_draft(update_storefront_trade_site_draft_request=update_storefront_trade_site_draft_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling StorefrontApi->update_storefront_trade_site_draft: %s\n" % e)
@@ -3014,7 +3296,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **update_storefront_trade_site_draft_request** | **UpdateStorefrontTradeSiteDraftRequest**|  | [optional]
 
 ### Return type
 
@@ -3026,7 +3311,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -3059,6 +3344,7 @@ import crossly
 from crossly.api import storefront_api
 from crossly.model.common.storefront_response3 import StorefrontResponse3
 from crossly.model.common.error import Error
+from crossly.model.common.enabled_request import EnabledRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -3080,11 +3366,15 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = storefront_api.StorefrontApi(api_client)
+    enabled_request = EnabledRequest(
+        enabled=True,
+    ) # EnabledRequest |  (optional)
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
+    # and optional values
     try:
         # Switch the trade site on (needs a publish first) or off.
-        api_response = api_instance.update_storefront_trade_site_enabled()
+        api_response = api_instance.update_storefront_trade_site_enabled(enabled_request=enabled_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling StorefrontApi->update_storefront_trade_site_enabled: %s\n" % e)
@@ -3092,7 +3382,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **enabled_request** | **EnabledRequest**|  | [optional]
 
 ### Return type
 
@@ -3104,7 +3397,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -3135,6 +3428,7 @@ Who sees the trade site: public (everyone, with prices), prices_private (everyon
 import time
 import crossly
 from crossly.api import storefront_api
+from crossly.model.storefront.update_storefront_trade_site_gating_request import UpdateStorefrontTradeSiteGatingRequest
 from crossly.model.common.storefront_response3 import StorefrontResponse3
 from crossly.model.common.error import Error
 from pprint import pprint
@@ -3158,11 +3452,15 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = storefront_api.StorefrontApi(api_client)
+    update_storefront_trade_site_gating_request = UpdateStorefrontTradeSiteGatingRequest(
+        gating="public",
+    ) # UpdateStorefrontTradeSiteGatingRequest |  (optional)
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
+    # and optional values
     try:
         # Who sees the trade site: public (everyone, with prices), prices_private (everyone, prices for approved buyers) or approved_only (approved buyers; others get the apply page).
-        api_response = api_instance.update_storefront_trade_site_gating()
+        api_response = api_instance.update_storefront_trade_site_gating(update_storefront_trade_site_gating_request=update_storefront_trade_site_gating_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling StorefrontApi->update_storefront_trade_site_gating: %s\n" % e)
@@ -3170,7 +3468,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **update_storefront_trade_site_gating_request** | **UpdateStorefrontTradeSiteGatingRequest**|  | [optional]
 
 ### Return type
 
@@ -3182,7 +3483,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 

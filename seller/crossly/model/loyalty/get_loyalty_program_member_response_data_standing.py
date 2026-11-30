@@ -78,6 +78,7 @@ class GetLoyaltyProgramMemberResponseDataStanding(ModelNormal):
             'spend_cents': (float,),  # noqa: E501
             'orders': (float,),  # noqa: E501
             'points': (float,),  # noqa: E501
+            'balance': (float,),  # noqa: E501
         }
 
     @cached_property
@@ -89,6 +90,7 @@ class GetLoyaltyProgramMemberResponseDataStanding(ModelNormal):
         'spend_cents': 'spendCents',  # noqa: E501
         'orders': 'orders',  # noqa: E501
         'points': 'points',  # noqa: E501
+        'balance': 'balance',  # noqa: E501
     }
 
     read_only_vars = {
@@ -98,13 +100,14 @@ class GetLoyaltyProgramMemberResponseDataStanding(ModelNormal):
 
     @classmethod
     @convert_js_args_to_python_args
-    def _from_openapi_data(cls, spend_cents, orders, points, *args, **kwargs):  # noqa: E501
+    def _from_openapi_data(cls, spend_cents, orders, points, balance, *args, **kwargs):  # noqa: E501
         """GetLoyaltyProgramMemberResponseDataStanding - a model defined in OpenAPI
 
         Args:
             spend_cents (float):
             orders (float):
             points (float):
+            balance (float):
 
         Keyword Args:
             _check_type (bool): if True, values for parameters in openapi_types
@@ -167,6 +170,7 @@ class GetLoyaltyProgramMemberResponseDataStanding(ModelNormal):
         self.spend_cents = spend_cents
         self.orders = orders
         self.points = points
+        self.balance = balance
         for var_name, var_value in kwargs.items():
             if var_name not in self.attribute_map and \
                         self._configuration is not None and \
@@ -187,13 +191,14 @@ class GetLoyaltyProgramMemberResponseDataStanding(ModelNormal):
     ])
 
     @convert_js_args_to_python_args
-    def __init__(self, spend_cents, orders, points, *args, **kwargs):  # noqa: E501
+    def __init__(self, spend_cents, orders, points, balance, *args, **kwargs):  # noqa: E501
         """GetLoyaltyProgramMemberResponseDataStanding - a model defined in OpenAPI
 
         Args:
             spend_cents (float):
             orders (float):
             points (float):
+            balance (float):
 
         Keyword Args:
             _check_type (bool): if True, values for parameters in openapi_types
@@ -254,6 +259,7 @@ class GetLoyaltyProgramMemberResponseDataStanding(ModelNormal):
         self.spend_cents = spend_cents
         self.orders = orders
         self.points = points
+        self.balance = balance
         for var_name, var_value in kwargs.items():
             if var_name not in self.attribute_map and \
                         self._configuration is not None and \

@@ -41,6 +41,7 @@ Import a .glb (base64) as a MeshPart: safety parse + budgets, stored on the Cros
 import time
 import crossly
 from crossly.api import worlds_studio_api
+from crossly.model.world.create_world_experience_asset_mesh_request import CreateWorldExperienceAssetMeshRequest
 from crossly.model.common.error import Error
 from crossly.model.world.create_world_experience_asset_mesh_response import CreateWorldExperienceAssetMeshResponse
 from pprint import pprint
@@ -65,11 +66,31 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = worlds_studio_api.WorldsStudioApi(api_client)
     experience_id = "experienceId_example" # str | 
+    create_world_experience_asset_mesh_request = CreateWorldExperienceAssetMeshRequest(
+        glb_base64="glb_base64_example",
+        name="name_example",
+        file_name="file_name_example",
+        collision="Box",
+        place_id="place_id_example",
+        parent_id="parent_id_example",
+        position=[
+            3.14,
+        ],
+    ) # CreateWorldExperienceAssetMeshRequest |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # Import a .glb (base64) as a MeshPart: safety parse + budgets, stored on the Crossly CDN, a phone LOD over 5k triangles, collision Box or convex Hull. Returns the asset and the MeshPart node; with placeId it is inserted into that place through its co-editing session.
         api_response = api_instance.create_world_experience_asset_mesh(experience_id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling WorldsStudioApi->create_world_experience_asset_mesh: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Import a .glb (base64) as a MeshPart: safety parse + budgets, stored on the Crossly CDN, a phone LOD over 5k triangles, collision Box or convex Hull. Returns the asset and the MeshPart node; with placeId it is inserted into that place through its co-editing session.
+        api_response = api_instance.create_world_experience_asset_mesh(experience_id, create_world_experience_asset_mesh_request=create_world_experience_asset_mesh_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldsStudioApi->create_world_experience_asset_mesh: %s\n" % e)
@@ -81,6 +102,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **str**|  |
+ **create_world_experience_asset_mesh_request** | **CreateWorldExperienceAssetMeshRequest**|  | [optional]
 
 ### Return type
 
@@ -92,7 +114,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -123,6 +145,7 @@ Check a .glb (base64) for import without storing it: the budget report per devic
 import time
 import crossly
 from crossly.api import worlds_studio_api
+from crossly.model.world.create_world_experience_asset_mesh_check_request import CreateWorldExperienceAssetMeshCheckRequest
 from crossly.model.common.error import Error
 from crossly.model.world.create_world_experience_asset_mesh_check_response import CreateWorldExperienceAssetMeshCheckResponse
 from pprint import pprint
@@ -147,11 +170,23 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = worlds_studio_api.WorldsStudioApi(api_client)
     experience_id = "experienceId_example" # str | 
+    create_world_experience_asset_mesh_check_request = CreateWorldExperienceAssetMeshCheckRequest(
+        glb_base64="glb_base64_example",
+    ) # CreateWorldExperienceAssetMeshCheckRequest |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # Check a .glb (base64) for import without storing it: the budget report per device, plain-English errors with a fix list, whether a phone LOD will be made, mesh bounds and hull points.
         api_response = api_instance.create_world_experience_asset_mesh_check(experience_id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling WorldsStudioApi->create_world_experience_asset_mesh_check: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Check a .glb (base64) for import without storing it: the budget report per device, plain-English errors with a fix list, whether a phone LOD will be made, mesh bounds and hull points.
+        api_response = api_instance.create_world_experience_asset_mesh_check(experience_id, create_world_experience_asset_mesh_check_request=create_world_experience_asset_mesh_check_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldsStudioApi->create_world_experience_asset_mesh_check: %s\n" % e)
@@ -163,6 +198,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **str**|  |
+ **create_world_experience_asset_mesh_check_request** | **CreateWorldExperienceAssetMeshCheckRequest**|  | [optional]
 
 ### Return type
 
@@ -174,7 +210,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -207,6 +243,7 @@ import crossly
 from crossly.api import worlds_studio_api
 from crossly.model.world.create_world_experience_place_assistant_response import CreateWorldExperiencePlaceAssistantResponse
 from crossly.model.common.error import Error
+from crossly.model.world.create_world_experience_place_assistant_request import CreateWorldExperiencePlaceAssistantRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -230,11 +267,38 @@ with crossly.ApiClient(configuration) as api_client:
     api_instance = worlds_studio_api.WorldsStudioApi(api_client)
     experience_id = "experienceId_example" # str | 
     place_id = "placeId_example" # str | 
+    create_world_experience_place_assistant_request = CreateWorldExperiencePlaceAssistantRequest(
+        mode="edit",
+        question="question_example",
+        script_path="script_path_example",
+        script_source="script_source_example",
+        error="error_example",
+        selection=[
+            "selection_example",
+        ],
+        history=[
+            CreateWorldExperiencePlaceAssistantRequestHistory(
+                role="user",
+                content="content_example",
+            ),
+        ],
+        project=None,
+        use_own_key=True,
+    ) # CreateWorldExperiencePlaceAssistantRequest |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # Ask the Studio Assistant (mode explain | edit | build): returns an explanation and a proposed change set (scripts, inserts, edits) checked against your role and linted. Nothing is applied.
         api_response = api_instance.create_world_experience_place_assistant(experience_id, place_id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling WorldsStudioApi->create_world_experience_place_assistant: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Ask the Studio Assistant (mode explain | edit | build): returns an explanation and a proposed change set (scripts, inserts, edits) checked against your role and linted. Nothing is applied.
+        api_response = api_instance.create_world_experience_place_assistant(experience_id, place_id, create_world_experience_place_assistant_request=create_world_experience_place_assistant_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldsStudioApi->create_world_experience_place_assistant: %s\n" % e)
@@ -247,6 +311,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **str**|  |
  **place_id** | **str**|  |
+ **create_world_experience_place_assistant_request** | **CreateWorldExperiencePlaceAssistantRequest**|  | [optional]
 
 ### Return type
 
@@ -258,7 +323,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -289,6 +354,7 @@ Apply accepted Assistant changes to the place as one co-editing batch (activity 
 import time
 import crossly
 from crossly.api import worlds_studio_api
+from crossly.model.world.create_world_experience_place_assistant_apply_request import CreateWorldExperiencePlaceAssistantApplyRequest
 from crossly.model.common.error import Error
 from crossly.model.world.create_world_experience_place_assistant_apply_response import CreateWorldExperiencePlaceAssistantApplyResponse
 from pprint import pprint
@@ -314,11 +380,26 @@ with crossly.ApiClient(configuration) as api_client:
     api_instance = worlds_studio_api.WorldsStudioApi(api_client)
     experience_id = "experienceId_example" # str | 
     place_id = "placeId_example" # str | 
+    create_world_experience_place_assistant_apply_request = CreateWorldExperiencePlaceAssistantApplyRequest(
+        changes=[
+            None,
+        ],
+        batch="batch_example",
+    ) # CreateWorldExperiencePlaceAssistantApplyRequest |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # Apply accepted Assistant changes to the place as one co-editing batch (activity via assistant, revertible). Re-checked against the place as it is now.
         api_response = api_instance.create_world_experience_place_assistant_apply(experience_id, place_id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling WorldsStudioApi->create_world_experience_place_assistant_apply: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Apply accepted Assistant changes to the place as one co-editing batch (activity via assistant, revertible). Re-checked against the place as it is now.
+        api_response = api_instance.create_world_experience_place_assistant_apply(experience_id, place_id, create_world_experience_place_assistant_apply_request=create_world_experience_place_assistant_apply_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldsStudioApi->create_world_experience_place_assistant_apply: %s\n" % e)
@@ -331,6 +412,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **str**|  |
  **place_id** | **str**|  |
+ **create_world_experience_place_assistant_apply_request** | **CreateWorldExperiencePlaceAssistantApplyRequest**|  | [optional]
 
 ### Return type
 
@@ -342,7 +424,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -374,6 +456,7 @@ import time
 import crossly
 from crossly.api import worlds_studio_api
 from crossly.model.common.error import Error
+from crossly.model.world.create_world_experience_place_studio_edit_request import CreateWorldExperiencePlaceStudioEditRequest
 from crossly.model.world.create_world_experience_place_studio_edit_response import CreateWorldExperiencePlaceStudioEditResponse
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -398,11 +481,27 @@ with crossly.ApiClient(configuration) as api_client:
     api_instance = worlds_studio_api.WorldsStudioApi(api_client)
     experience_id = "experienceId_example" # str | 
     place_id = "placeId_example" # str | 
+    create_world_experience_place_studio_edit_request = CreateWorldExperiencePlaceStudioEditRequest(
+        edits=[
+            None,
+        ],
+        batch="batch_example",
+        note="note_example",
+    ) # CreateWorldExperiencePlaceStudioEditRequest |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # Apply set / insert / move / delete steps by path as ONE batch through Team Create (live in every open Studio, one revertible activity entry). All-or-nothing: any bad step refuses the batch with every problem listed.
         api_response = api_instance.create_world_experience_place_studio_edit(experience_id, place_id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling WorldsStudioApi->create_world_experience_place_studio_edit: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Apply set / insert / move / delete steps by path as ONE batch through Team Create (live in every open Studio, one revertible activity entry). All-or-nothing: any bad step refuses the batch with every problem listed.
+        api_response = api_instance.create_world_experience_place_studio_edit(experience_id, place_id, create_world_experience_place_studio_edit_request=create_world_experience_place_studio_edit_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldsStudioApi->create_world_experience_place_studio_edit: %s\n" % e)
@@ -415,6 +514,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **str**|  |
  **place_id** | **str**|  |
+ **create_world_experience_place_studio_edit_request** | **CreateWorldExperiencePlaceStudioEditRequest**|  | [optional]
 
 ### Return type
 
@@ -426,7 +526,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -458,6 +558,7 @@ import time
 import crossly
 from crossly.api import worlds_studio_api
 from crossly.model.common.error import Error
+from crossly.model.world.create_world_experience_place_studio_insert_asset_request import CreateWorldExperiencePlaceStudioInsertAssetRequest
 from crossly.model.world.create_world_experience_place_studio_insert_asset_response import CreateWorldExperiencePlaceStudioInsertAssetResponse
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -482,11 +583,24 @@ with crossly.ApiClient(configuration) as api_client:
     api_instance = worlds_studio_api.WorldsStudioApi(api_client)
     experience_id = "experienceId_example" # str | 
     place_id = "placeId_example" # str | 
+    create_world_experience_place_studio_insert_asset_request = CreateWorldExperiencePlaceStudioInsertAssetRequest(
+        asset_id="asset_id_example",
+        parent_path="parent_path_example",
+    ) # CreateWorldExperiencePlaceStudioInsertAssetRequest |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # Insert a Toolbox asset under a path (default Workspace; ServerScripts for scripts). Paid assets need the experience owner's licence.
         api_response = api_instance.create_world_experience_place_studio_insert_asset(experience_id, place_id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling WorldsStudioApi->create_world_experience_place_studio_insert_asset: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Insert a Toolbox asset under a path (default Workspace; ServerScripts for scripts). Paid assets need the experience owner's licence.
+        api_response = api_instance.create_world_experience_place_studio_insert_asset(experience_id, place_id, create_world_experience_place_studio_insert_asset_request=create_world_experience_place_studio_insert_asset_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldsStudioApi->create_world_experience_place_studio_insert_asset: %s\n" % e)
@@ -499,6 +613,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **str**|  |
  **place_id** | **str**|  |
+ **create_world_experience_place_studio_insert_asset_request** | **CreateWorldExperiencePlaceStudioInsertAssetRequest**|  | [optional]
 
 ### Return type
 
@@ -510,7 +625,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -711,6 +826,7 @@ import crossly
 from crossly.api import worlds_studio_api
 from crossly.model.world.create_world_experience_place_studio_publish_response import CreateWorldExperiencePlaceStudioPublishResponse
 from crossly.model.common.error import Error
+from crossly.model.world.create_world_experience_place_studio_publish_request import CreateWorldExperiencePlaceStudioPublishRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -734,11 +850,39 @@ with crossly.ApiClient(configuration) as api_client:
     api_instance = worlds_studio_api.WorldsStudioApi(api_client)
     experience_id = "experienceId_example" # str | 
     place_id = "placeId_example" # str | 
+    create_world_experience_place_studio_publish_request = CreateWorldExperiencePlaceStudioPublishRequest(
+        notes="notes_example",
+        details=CreateWorldExperiencePlaceStudioPublishRequestDetails(
+            name="name_example",
+            description="description_example",
+            genre="genre_example",
+            tags=[
+                "tags_example",
+            ],
+            max_players=3.14,
+            devices=[
+                "devices_example",
+            ],
+        ),
+        rating_answers={
+            "key": None,
+        },
+        access="unlisted",
+    ) # CreateWorldExperiencePlaceStudioPublishRequest |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # Prepare a publish from the live session: checks, details, rating answers, access. Never submits and never acknowledges the money review — the person does (or submit_worlds_publish).
         api_response = api_instance.create_world_experience_place_studio_publish(experience_id, place_id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling WorldsStudioApi->create_world_experience_place_studio_publish: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Prepare a publish from the live session: checks, details, rating answers, access. Never submits and never acknowledges the money review — the person does (or submit_worlds_publish).
+        api_response = api_instance.create_world_experience_place_studio_publish(experience_id, place_id, create_world_experience_place_studio_publish_request=create_world_experience_place_studio_publish_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldsStudioApi->create_world_experience_place_studio_publish: %s\n" % e)
@@ -751,6 +895,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **str**|  |
  **place_id** | **str**|  |
+ **create_world_experience_place_studio_publish_request** | **CreateWorldExperiencePlaceStudioPublishRequest**|  | [optional]
 
 ### Return type
 
@@ -762,7 +907,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -793,6 +938,7 @@ Commit your draft with a three-way merge onto the script as it is now (collabora
 import time
 import crossly
 from crossly.api import worlds_studio_api
+from crossly.model.world.create_world_experience_place_studio_script_commit_request import CreateWorldExperiencePlaceStudioScriptCommitRequest
 from crossly.model.world.create_world_experience_place_studio_script_commit_response import CreateWorldExperiencePlaceStudioScriptCommitResponse
 from crossly.model.common.error import Error
 from pprint import pprint
@@ -818,11 +964,25 @@ with crossly.ApiClient(configuration) as api_client:
     api_instance = worlds_studio_api.WorldsStudioApi(api_client)
     experience_id = "experienceId_example" # str | 
     place_id = "placeId_example" # str | 
+    create_world_experience_place_studio_script_commit_request = CreateWorldExperiencePlaceStudioScriptCommitRequest(
+        path="path_example",
+        source="source_example",
+        base_source="base_source_example",
+    ) # CreateWorldExperiencePlaceStudioScriptCommitRequest |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # Commit your draft with a three-way merge onto the script as it is now (collaborators' edits kept). 409 merge_conflict carries merged text with conflict blocks and theirs.
         api_response = api_instance.create_world_experience_place_studio_script_commit(experience_id, place_id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling WorldsStudioApi->create_world_experience_place_studio_script_commit: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Commit your draft with a three-way merge onto the script as it is now (collaborators' edits kept). 409 merge_conflict carries merged text with conflict blocks and theirs.
+        api_response = api_instance.create_world_experience_place_studio_script_commit(experience_id, place_id, create_world_experience_place_studio_script_commit_request=create_world_experience_place_studio_script_commit_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldsStudioApi->create_world_experience_place_studio_script_commit: %s\n" % e)
@@ -835,6 +995,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **str**|  |
  **place_id** | **str**|  |
+ **create_world_experience_place_studio_script_commit_request** | **CreateWorldExperiencePlaceStudioScriptCommitRequest**|  | [optional]
 
 ### Return type
 
@@ -846,7 +1007,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -865,7 +1026,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **delete_world_experience_place_studio_script**
-> DeleteWorldExperiencePlaceCollabScriptResponse delete_world_experience_place_studio_script(experience_id, place_id)
+> DeleteWorldExperiencePlaceCollabScriptResponse delete_world_experience_place_studio_script(experience_id, place_id, path)
 
 Discard your draft of a script.
 
@@ -902,11 +1063,12 @@ with crossly.ApiClient(configuration) as api_client:
     api_instance = worlds_studio_api.WorldsStudioApi(api_client)
     experience_id = "experienceId_example" # str | 
     place_id = "placeId_example" # str | 
+    path = "path_example" # str | 
 
     # example passing only required values which don't have defaults set
     try:
         # Discard your draft of a script.
-        api_response = api_instance.delete_world_experience_place_studio_script(experience_id, place_id)
+        api_response = api_instance.delete_world_experience_place_studio_script(experience_id, place_id, path)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldsStudioApi->delete_world_experience_place_studio_script: %s\n" % e)
@@ -919,6 +1081,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **str**|  |
  **place_id** | **str**|  |
+ **path** | **str**|  |
 
 ### Return type
 
@@ -1064,11 +1227,24 @@ with crossly.ApiClient(configuration) as api_client:
     api_instance = worlds_studio_api.WorldsStudioApi(api_client)
     experience_id = "experienceId_example" # str | 
     place_id = "placeId_example" # str | 
+    name = "name_example" # str |  (optional)
+    _class = "class_example" # str |  (optional)
+    tag = "tag_example" # str |  (optional)
+    limit = 3.14 # float |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # Find instances by name (contains), exact class and/or tag.
         api_response = api_instance.get_world_experience_place_studio_find(experience_id, place_id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling WorldsStudioApi->get_world_experience_place_studio_find: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Find instances by name (contains), exact class and/or tag.
+        api_response = api_instance.get_world_experience_place_studio_find(experience_id, place_id, name=name, _class=_class, tag=tag, limit=limit)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldsStudioApi->get_world_experience_place_studio_find: %s\n" % e)
@@ -1081,6 +1257,10 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **str**|  |
  **place_id** | **str**|  |
+ **name** | **str**|  | [optional]
+ **_class** | **str**|  | [optional]
+ **tag** | **str**|  | [optional]
+ **limit** | **float**|  | [optional]
 
 ### Return type
 
@@ -1148,11 +1328,22 @@ with crossly.ApiClient(configuration) as api_client:
     api_instance = worlds_studio_api.WorldsStudioApi(api_client)
     experience_id = "experienceId_example" # str | 
     place_id = "placeId_example" # str | 
+    path = "path_example" # str |  (optional)
+    id = "id_example" # str |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # One instance by path (or session id): class, properties, attributes, tags, children. Script source is read with …/studio/script.
         api_response = api_instance.get_world_experience_place_studio_instance(experience_id, place_id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling WorldsStudioApi->get_world_experience_place_studio_instance: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # One instance by path (or session id): class, properties, attributes, tags, children. Script source is read with …/studio/script.
+        api_response = api_instance.get_world_experience_place_studio_instance(experience_id, place_id, path=path, id=id)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldsStudioApi->get_world_experience_place_studio_instance: %s\n" % e)
@@ -1165,6 +1356,8 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **str**|  |
  **place_id** | **str**|  |
+ **path** | **str**|  | [optional]
+ **id** | **str**|  | [optional]
 
 ### Return type
 
@@ -1232,11 +1425,25 @@ with crossly.ApiClient(configuration) as api_client:
     api_instance = worlds_studio_api.WorldsStudioApi(api_client)
     experience_id = "experienceId_example" # str | 
     place_id = "placeId_example" # str | 
+    since = 3.14 # float |  (optional)
+    server_id = "serverId_example" # str |  (optional)
+    level = "info" # str |  (optional)
+    scope = "all" # str |  (optional)
+    limit = 3.14 # float |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # Server Output (print, warnings, errors) after a cursor: every line of cloud tests, errors of live servers (scope=all). Kept 24 hours.
         api_response = api_instance.get_world_experience_place_studio_output(experience_id, place_id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling WorldsStudioApi->get_world_experience_place_studio_output: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Server Output (print, warnings, errors) after a cursor: every line of cloud tests, errors of live servers (scope=all). Kept 24 hours.
+        api_response = api_instance.get_world_experience_place_studio_output(experience_id, place_id, since=since, server_id=server_id, level=level, scope=scope, limit=limit)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldsStudioApi->get_world_experience_place_studio_output: %s\n" % e)
@@ -1249,6 +1456,11 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **str**|  |
  **place_id** | **str**|  |
+ **since** | **float**|  | [optional]
+ **server_id** | **str**|  | [optional]
+ **level** | **str**|  | [optional]
+ **scope** | **str**|  | [optional]
+ **limit** | **float**|  | [optional]
 
 ### Return type
 
@@ -1363,7 +1575,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **get_world_experience_place_studio_script**
-> GetWorldExperiencePlaceStudioScriptResponse get_world_experience_place_studio_script(experience_id, place_id)
+> GetWorldExperiencePlaceStudioScriptResponse get_world_experience_place_studio_script(experience_id, place_id, path)
 
 A script's current source, your draft of it (if any, with whether someone committed since) and the lint of each.
 
@@ -1400,11 +1612,12 @@ with crossly.ApiClient(configuration) as api_client:
     api_instance = worlds_studio_api.WorldsStudioApi(api_client)
     experience_id = "experienceId_example" # str | 
     place_id = "placeId_example" # str | 
+    path = "path_example" # str | 
 
     # example passing only required values which don't have defaults set
     try:
         # A script's current source, your draft of it (if any, with whether someone committed since) and the lint of each.
-        api_response = api_instance.get_world_experience_place_studio_script(experience_id, place_id)
+        api_response = api_instance.get_world_experience_place_studio_script(experience_id, place_id, path)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldsStudioApi->get_world_experience_place_studio_script: %s\n" % e)
@@ -1417,6 +1630,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **str**|  |
  **place_id** | **str**|  |
+ **path** | **str**|  |
 
 ### Return type
 
@@ -1484,11 +1698,23 @@ with crossly.ApiClient(configuration) as api_client:
     api_instance = worlds_studio_api.WorldsStudioApi(api_client)
     experience_id = "experienceId_example" # str | 
     place_id = "placeId_example" # str | 
+    path = "path_example" # str |  (optional)
+    view = "top" # str |  (optional)
+    labels = "true" # str |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # A plan (top) or front drawing of the parts under a path as SVG, with bounds, spawns and unanchored parts that will fall.
         api_response = api_instance.get_world_experience_place_studio_snapshot(experience_id, place_id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling WorldsStudioApi->get_world_experience_place_studio_snapshot: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # A plan (top) or front drawing of the parts under a path as SVG, with bounds, spawns and unanchored parts that will fall.
+        api_response = api_instance.get_world_experience_place_studio_snapshot(experience_id, place_id, path=path, view=view, labels=labels)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldsStudioApi->get_world_experience_place_studio_snapshot: %s\n" % e)
@@ -1501,6 +1727,9 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **str**|  |
  **place_id** | **str**|  |
+ **path** | **str**|  | [optional]
+ **view** | **str**|  | [optional]
+ **labels** | **str**|  | [optional]
 
 ### Return type
 
@@ -1568,11 +1797,22 @@ with crossly.ApiClient(configuration) as api_client:
     api_instance = worlds_studio_api.WorldsStudioApi(api_client)
     experience_id = "experienceId_example" # str | 
     place_id = "placeId_example" # str | 
+    path = "path_example" # str |  (optional)
+    depth = 3.14 # float |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # The live instance tree (what every open Studio shows) by dotted path, depth levels down (default 3, max 12).
         api_response = api_instance.get_world_experience_place_studio_tree(experience_id, place_id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling WorldsStudioApi->get_world_experience_place_studio_tree: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # The live instance tree (what every open Studio shows) by dotted path, depth levels down (default 3, max 12).
+        api_response = api_instance.get_world_experience_place_studio_tree(experience_id, place_id, path=path, depth=depth)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldsStudioApi->get_world_experience_place_studio_tree: %s\n" % e)
@@ -1585,6 +1825,8 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **str**|  |
  **place_id** | **str**|  |
+ **path** | **str**|  | [optional]
+ **depth** | **float**|  | [optional]
 
 ### Return type
 
@@ -1650,11 +1892,13 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = worlds_studio_api.WorldsStudioApi(api_client)
+    name = "name_example" # str |  (optional)
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
+    # and optional values
     try:
         # The engine's class table: insertable classes, services, and for ?name= one class with every property, its type, default and the exact JSON a place (and a studio edit) takes.
-        api_response = api_instance.get_world_studio_class()
+        api_response = api_instance.get_world_studio_class(name=name)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldsStudioApi->get_world_studio_class: %s\n" % e)
@@ -1662,7 +1906,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **name** | **str**|  | [optional]
 
 ### Return type
 
@@ -1729,11 +1976,21 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = worlds_studio_api.WorldsStudioApi(api_client)
     experience_id = "experienceId_example" # str | 
+    limit = 3.14 # float |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # Meshes imported into this experience, newest first: paths, phone LOD, bounds, hull size, budget report, moderation (pending until a reviewed publish uses them) and a URL you can load now.
         api_response = api_instance.list_world_experience_assets(experience_id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling WorldsStudioApi->list_world_experience_assets: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Meshes imported into this experience, newest first: paths, phone LOD, bounds, hull size, budget report, moderation (pending until a reviewed publish uses them) and a URL you can load now.
+        api_response = api_instance.list_world_experience_assets(experience_id, limit=limit)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldsStudioApi->list_world_experience_assets: %s\n" % e)
@@ -1745,6 +2002,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **str**|  |
+ **limit** | **float**|  | [optional]
 
 ### Return type
 
@@ -1789,6 +2047,7 @@ import crossly
 from crossly.api import worlds_studio_api
 from crossly.model.common.error import Error
 from crossly.model.world.update_world_experience_place_studio_script_response import UpdateWorldExperiencePlaceStudioScriptResponse
+from crossly.model.world.update_world_experience_place_studio_script_request import UpdateWorldExperiencePlaceStudioScriptRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -1812,11 +2071,24 @@ with crossly.ApiClient(configuration) as api_client:
     api_instance = worlds_studio_api.WorldsStudioApi(api_client)
     experience_id = "experienceId_example" # str | 
     place_id = "placeId_example" # str | 
+    update_world_experience_place_studio_script_request = UpdateWorldExperiencePlaceStudioScriptRequest(
+        path="path_example",
+        source="source_example",
+    ) # UpdateWorldExperiencePlaceStudioScriptRequest |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # Save your draft of a script (the place does not change until you commit). Returns lint and the diff from the current source.
         api_response = api_instance.update_world_experience_place_studio_script(experience_id, place_id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling WorldsStudioApi->update_world_experience_place_studio_script: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Save your draft of a script (the place does not change until you commit). Returns lint and the diff from the current source.
+        api_response = api_instance.update_world_experience_place_studio_script(experience_id, place_id, update_world_experience_place_studio_script_request=update_world_experience_place_studio_script_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldsStudioApi->update_world_experience_place_studio_script: %s\n" % e)
@@ -1829,6 +2101,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **str**|  |
  **place_id** | **str**|  |
+ **update_world_experience_place_studio_script_request** | **UpdateWorldExperiencePlaceStudioScriptRequest**|  | [optional]
 
 ### Return type
 
@@ -1840,7 +2113,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 

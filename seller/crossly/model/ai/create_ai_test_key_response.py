@@ -76,6 +76,7 @@ class CreateAiTestKeyResponse(ModelNormal):
         """
         return {
             'valid': (bool,),  # noqa: E501
+            'message': (str,),  # noqa: E501
         }
 
     @cached_property
@@ -85,6 +86,7 @@ class CreateAiTestKeyResponse(ModelNormal):
 
     attribute_map = {
         'valid': 'valid',  # noqa: E501
+        'message': 'message',  # noqa: E501
     }
 
     read_only_vars = {
@@ -94,11 +96,12 @@ class CreateAiTestKeyResponse(ModelNormal):
 
     @classmethod
     @convert_js_args_to_python_args
-    def _from_openapi_data(cls, valid, *args, **kwargs):  # noqa: E501
+    def _from_openapi_data(cls, valid, message, *args, **kwargs):  # noqa: E501
         """CreateAiTestKeyResponse - a model defined in OpenAPI
 
         Args:
             valid (bool):
+            message (str):
 
         Keyword Args:
             _check_type (bool): if True, values for parameters in openapi_types
@@ -159,6 +162,7 @@ class CreateAiTestKeyResponse(ModelNormal):
         self._visited_composed_classes = _visited_composed_classes + (self.__class__,)
 
         self.valid = valid
+        self.message = message
         for var_name, var_value in kwargs.items():
             if var_name not in self.attribute_map and \
                         self._configuration is not None and \
@@ -179,11 +183,12 @@ class CreateAiTestKeyResponse(ModelNormal):
     ])
 
     @convert_js_args_to_python_args
-    def __init__(self, valid, *args, **kwargs):  # noqa: E501
+    def __init__(self, valid, message, *args, **kwargs):  # noqa: E501
         """CreateAiTestKeyResponse - a model defined in OpenAPI
 
         Args:
             valid (bool):
+            message (str):
 
         Keyword Args:
             _check_type (bool): if True, values for parameters in openapi_types
@@ -242,6 +247,7 @@ class CreateAiTestKeyResponse(ModelNormal):
         self._visited_composed_classes = _visited_composed_classes + (self.__class__,)
 
         self.valid = valid
+        self.message = message
         for var_name, var_value in kwargs.items():
             if var_name not in self.attribute_map and \
                         self._configuration is not None and \

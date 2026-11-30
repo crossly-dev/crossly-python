@@ -21,6 +21,7 @@ from crossly.model_utils import (  # noqa: F401
     none_type,
     validate_and_convert_types
 )
+from crossly.model.imports.create_import_request import CreateImportRequest
 from crossly.model.imports.create_import_response import CreateImportResponse
 from crossly.model.common.error import Error
 from crossly.model.imports.get_import_site_response import GetImportSiteResponse
@@ -52,8 +53,11 @@ class ImportsApi(object):
             },
             params_map={
                 'all': [
+                    'create_import_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_import_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -67,10 +71,13 @@ class ImportsApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_import_request':
+                        (CreateImportRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_import_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -79,7 +86,9 @@ class ImportsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -230,6 +239,7 @@ class ImportsApi(object):
 
     def create_import(
         self,
+        create_import_request,
         **kwargs
     ):
         """Start a bulk-import job for an existing platform connection.  # noqa: E501
@@ -237,9 +247,11 @@ class ImportsApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_import(async_req=True)
+        >>> thread = api.create_import(create_import_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_import_request (CreateImportRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -298,6 +310,8 @@ class ImportsApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_import_request'] = \
+            create_import_request
         return self.create_import_endpoint.call_with_http_info(**kwargs)
 
     def get_import(

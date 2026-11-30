@@ -74,10 +74,10 @@ class CreateBuyerIdentifyResponse(ModelNormal):
 
     allowed_values = {
         ('tier',): {
+            'VISION': "vision",
             'NONE': "none",
             'IDENTIFIER': "identifier",
             'VISUAL': "visual",
-            'VISION': "vision",
         },
         ('verdict',): {
             'CROSSLY_BEST': "crossly_best",

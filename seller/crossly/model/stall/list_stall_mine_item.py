@@ -87,8 +87,8 @@ class ListStallMineItem(ModelNormal):
             'BUCKS': "bucks",
         },
         ('booth_kind',): {
-            'BOOTH': "booth",
             'CART': "cart",
+            'BOOTH': "booth",
             'PAVILION': "pavilion",
         },
     }

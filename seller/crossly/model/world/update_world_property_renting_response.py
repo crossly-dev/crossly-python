@@ -30,8 +30,8 @@ from crossly.exceptions import ApiAttributeError
 
 
 def lazy_import():
-    from crossly.model.world.update_world_property_renting_response_data import UpdateWorldPropertyRentingResponseData
-    globals()['UpdateWorldPropertyRentingResponseData'] = UpdateWorldPropertyRentingResponseData
+    from crossly.model.world.update_world_property_renting_request import UpdateWorldPropertyRentingRequest
+    globals()['UpdateWorldPropertyRentingRequest'] = UpdateWorldPropertyRentingRequest
 
 
 class UpdateWorldPropertyRentingResponse(ModelNormal):
@@ -80,7 +80,7 @@ class UpdateWorldPropertyRentingResponse(ModelNormal):
         """
         lazy_import()
         return {
-            'data': (UpdateWorldPropertyRentingResponseData,),  # noqa: E501
+            'data': (UpdateWorldPropertyRentingRequest,),  # noqa: E501
         }
 
     @cached_property
@@ -103,7 +103,7 @@ class UpdateWorldPropertyRentingResponse(ModelNormal):
         """UpdateWorldPropertyRentingResponse - a model defined in OpenAPI
 
         Args:
-            data (UpdateWorldPropertyRentingResponseData):
+            data (UpdateWorldPropertyRentingRequest):
 
         Keyword Args:
             _check_type (bool): if True, values for parameters in openapi_types
@@ -188,7 +188,7 @@ class UpdateWorldPropertyRentingResponse(ModelNormal):
         """UpdateWorldPropertyRentingResponse - a model defined in OpenAPI
 
         Args:
-            data (UpdateWorldPropertyRentingResponseData):
+            data (UpdateWorldPropertyRentingRequest):
 
         Keyword Args:
             _check_type (bool): if True, values for parameters in openapi_types

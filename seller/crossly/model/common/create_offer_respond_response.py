@@ -55,6 +55,12 @@ class CreateOfferRespondResponse(ModelNormal):
     """
 
     allowed_values = {
+        ('floor_source',): {
+            'None': None,
+            'LISTING': "listing",
+            'ITEM': "item",
+            'BREAK_EVEN': "break_even",
+        },
     }
 
     validations = {
@@ -77,6 +83,8 @@ class CreateOfferRespondResponse(ModelNormal):
         return {
             'ok': (bool,),  # noqa: E501
             'status': (str,),  # noqa: E501
+            'floor_cents': (float, none_type,),  # noqa: E501
+            'floor_source': (str, none_type,),  # noqa: E501
         }
 
     @cached_property
@@ -87,6 +95,8 @@ class CreateOfferRespondResponse(ModelNormal):
     attribute_map = {
         'ok': 'ok',  # noqa: E501
         'status': 'status',  # noqa: E501
+        'floor_cents': 'floorCents',  # noqa: E501
+        'floor_source': 'floorSource',  # noqa: E501
     }
 
     read_only_vars = {
@@ -134,6 +144,8 @@ class CreateOfferRespondResponse(ModelNormal):
                                 Animal class but this time we won't travel
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
+            floor_cents (float, none_type): [optional]  # noqa: E501
+            floor_source (str, none_type): [optional]  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)
@@ -221,6 +233,8 @@ class CreateOfferRespondResponse(ModelNormal):
                                 Animal class but this time we won't travel
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
+            floor_cents (float, none_type): [optional]  # noqa: E501
+            floor_source (str, none_type): [optional]  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)

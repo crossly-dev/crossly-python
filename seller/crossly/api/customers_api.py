@@ -21,10 +21,16 @@ from crossly.model_utils import (  # noqa: F401
     none_type,
     validate_and_convert_types
 )
+from crossly.model.customer.create_customer_bulk_delete_request import CreateCustomerBulkDeleteRequest
 from crossly.model.customer.create_customer_bulk_delete_response import CreateCustomerBulkDeleteResponse
 from crossly.model.customer.create_customer_refresh_profile_response import CreateCustomerRefreshProfileResponse
 from crossly.model.loyalty.create_loyalty_airdrop_prepare_response import CreateLoyaltyAirdropPrepareResponse
+from crossly.model.loyalty.create_loyalty_airdrop_submit_request import CreateLoyaltyAirdropSubmitRequest
+from crossly.model.loyalty.create_loyalty_program_invite_request import CreateLoyaltyProgramInviteRequest
 from crossly.model.loyalty.create_loyalty_program_invite_response import CreateLoyaltyProgramInviteResponse
+from crossly.model.loyalty.create_loyalty_program_member_override_request import CreateLoyaltyProgramMemberOverrideRequest
+from crossly.model.loyalty.create_loyalty_program_member_point_request import CreateLoyaltyProgramMemberPointRequest
+from crossly.model.loyalty.create_loyalty_program_member_point_response import CreateLoyaltyProgramMemberPointResponse
 from crossly.model.loyalty.create_loyalty_tier_response import CreateLoyaltyTierResponse
 from crossly.model.common.error import Error
 from crossly.model.customer.get_customer_note_response import GetCustomerNoteResponse
@@ -36,11 +42,16 @@ from crossly.model.customer.list_customers_response import ListCustomersResponse
 from crossly.model.loyalty.list_loyalty_airdrops_response import ListLoyaltyAirdropsResponse
 from crossly.model.loyalty.list_loyalty_members_response import ListLoyaltyMembersResponse
 from crossly.model.loyalty.list_loyalty_program_invite_candidates_response import ListLoyaltyProgramInviteCandidatesResponse
+from crossly.model.loyalty.list_loyalty_program_member_points_response import ListLoyaltyProgramMemberPointsResponse
 from crossly.model.loyalty.list_loyalty_program_members_response import ListLoyaltyProgramMembersResponse
+from crossly.model.loyalty.list_loyalty_rewards_response import ListLoyaltyRewardsResponse
 from crossly.model.common.loyalty_airdrop_response import LoyaltyAirdropResponse
 from crossly.model.customer.update_customer_note_request import UpdateCustomerNoteRequest
 from crossly.model.group.update_group_buy_response import UpdateGroupBuyResponse
+from crossly.model.loyalty.update_loyalty_club_request import UpdateLoyaltyClubRequest
 from crossly.model.loyalty.update_loyalty_program_response import UpdateLoyaltyProgramResponse
+from crossly.model.loyalty.update_loyalty_reward_by_reward_id_response import UpdateLoyaltyRewardByRewardIdResponse
+from crossly.model.loyalty.update_loyalty_reward_request import UpdateLoyaltyRewardRequest
 
 
 class CustomersApi(object):
@@ -67,8 +78,11 @@ class CustomersApi(object):
             },
             params_map={
                 'all': [
+                    'create_customer_bulk_delete_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_customer_bulk_delete_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -82,10 +96,13 @@ class CustomersApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_customer_bulk_delete_request':
+                        (CreateCustomerBulkDeleteRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_customer_bulk_delete_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -94,7 +111,9 @@ class CustomersApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -111,8 +130,11 @@ class CustomersApi(object):
             },
             params_map={
                 'all': [
+                    'create_customer_bulk_delete_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_customer_bulk_delete_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -126,19 +148,25 @@ class CustomersApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_customer_bulk_delete_request':
+                        (CreateCustomerBulkDeleteRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_customer_bulk_delete_request': 'body',
                 },
                 'collection_format_map': {
                 }
             },
             headers_map={
                 'accept': [
+                    'text/csv',
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -360,9 +388,11 @@ class CustomersApi(object):
             params_map={
                 'all': [
                     'id',
+                    'create_loyalty_airdrop_submit_request',
                 ],
                 'required': [
                     'id',
+                    'create_loyalty_airdrop_submit_request',
                 ],
                 'nullable': [
                 ],
@@ -379,12 +409,15 @@ class CustomersApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'create_loyalty_airdrop_submit_request':
+                        (CreateLoyaltyAirdropSubmitRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'create_loyalty_airdrop_submit_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -393,7 +426,9 @@ class CustomersApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -410,8 +445,11 @@ class CustomersApi(object):
             },
             params_map={
                 'all': [
+                    'create_loyalty_program_invite_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_loyalty_program_invite_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -425,10 +463,13 @@ class CustomersApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_loyalty_program_invite_request':
+                        (CreateLoyaltyProgramInviteRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_loyalty_program_invite_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -437,7 +478,9 @@ class CustomersApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -455,9 +498,11 @@ class CustomersApi(object):
             params_map={
                 'all': [
                     'id',
+                    'create_loyalty_program_member_override_request',
                 ],
                 'required': [
                     'id',
+                    'create_loyalty_program_member_override_request',
                 ],
                 'nullable': [
                 ],
@@ -474,12 +519,15 @@ class CustomersApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'create_loyalty_program_member_override_request':
+                        (CreateLoyaltyProgramMemberOverrideRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'create_loyalty_program_member_override_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -488,7 +536,67 @@ class CustomersApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
+            },
+            api_client=api_client
+        )
+        self.create_loyalty_program_member_point_endpoint = _Endpoint(
+            settings={
+                'response_type': (CreateLoyaltyProgramMemberPointResponse,),
+                'auth': [
+                    'PersonalAccessToken'
+                ],
+                'endpoint_path': '/v1/loyalty/program/members/{id}/points',
+                'operation_id': 'create_loyalty_program_member_point',
+                'http_method': 'POST',
+                'servers': None,
+            },
+            params_map={
+                'all': [
+                    'id',
+                    'create_loyalty_program_member_point_request',
+                ],
+                'required': [
+                    'id',
+                    'create_loyalty_program_member_point_request',
+                ],
+                'nullable': [
+                ],
+                'enum': [
+                ],
+                'validation': [
+                ]
+            },
+            root_map={
+                'validations': {
+                },
+                'allowed_values': {
+                },
+                'openapi_types': {
+                    'id':
+                        (str,),
+                    'create_loyalty_program_member_point_request':
+                        (CreateLoyaltyProgramMemberPointRequest,),
+                },
+                'attribute_map': {
+                    'id': 'id',
+                },
+                'location_map': {
+                    'id': 'path',
+                    'create_loyalty_program_member_point_request': 'body',
+                },
+                'collection_format_map': {
+                }
+            },
+            headers_map={
+                'accept': [
+                    'application/json'
+                ],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -524,6 +632,57 @@ class CustomersApi(object):
                 'attribute_map': {
                 },
                 'location_map': {
+                },
+                'collection_format_map': {
+                }
+            },
+            headers_map={
+                'accept': [
+                    'application/json'
+                ],
+                'content_type': [],
+            },
+            api_client=api_client
+        )
+        self.delete_loyalty_reward_endpoint = _Endpoint(
+            settings={
+                'response_type': (UpdateGroupBuyResponse,),
+                'auth': [
+                    'PersonalAccessToken'
+                ],
+                'endpoint_path': '/v1/loyalty/rewards/{rewardId}',
+                'operation_id': 'delete_loyalty_reward',
+                'http_method': 'DELETE',
+                'servers': None,
+            },
+            params_map={
+                'all': [
+                    'reward_id',
+                ],
+                'required': [
+                    'reward_id',
+                ],
+                'nullable': [
+                ],
+                'enum': [
+                ],
+                'validation': [
+                ]
+            },
+            root_map={
+                'validations': {
+                },
+                'allowed_values': {
+                },
+                'openapi_types': {
+                    'reward_id':
+                        (str,),
+                },
+                'attribute_map': {
+                    'reward_id': 'rewardId',
+                },
+                'location_map': {
+                    'reward_id': 'path',
                 },
                 'collection_format_map': {
                 }
@@ -936,11 +1095,14 @@ class CustomersApi(object):
             },
             params_map={
                 'all': [
+                    'status',
+                    'limit',
                 ],
                 'required': [],
                 'nullable': [
                 ],
                 'enum': [
+                    'status',
                 ],
                 'validation': [
                 ]
@@ -949,12 +1111,28 @@ class CustomersApi(object):
                 'validations': {
                 },
                 'allowed_values': {
+                    ('status',): {
+
+                        "CANCELLED": "cancelled",
+                        "SENT": "sent",
+                        "FAILED": "failed",
+                        "QUEUED": "queued",
+                        "SUBMITTED": "submitted"
+                    },
                 },
                 'openapi_types': {
+                    'status':
+                        (str,),
+                    'limit':
+                        (float,),
                 },
                 'attribute_map': {
+                    'status': 'status',
+                    'limit': 'limit',
                 },
                 'location_map': {
+                    'status': 'query',
+                    'limit': 'query',
                 },
                 'collection_format_map': {
                 }
@@ -1055,6 +1233,57 @@ class CustomersApi(object):
             },
             api_client=api_client
         )
+        self.list_loyalty_program_member_points_endpoint = _Endpoint(
+            settings={
+                'response_type': (ListLoyaltyProgramMemberPointsResponse,),
+                'auth': [
+                    'PersonalAccessToken'
+                ],
+                'endpoint_path': '/v1/loyalty/program/members/{id}/points',
+                'operation_id': 'list_loyalty_program_member_points',
+                'http_method': 'GET',
+                'servers': None,
+            },
+            params_map={
+                'all': [
+                    'id',
+                ],
+                'required': [
+                    'id',
+                ],
+                'nullable': [
+                ],
+                'enum': [
+                ],
+                'validation': [
+                ]
+            },
+            root_map={
+                'validations': {
+                },
+                'allowed_values': {
+                },
+                'openapi_types': {
+                    'id':
+                        (str,),
+                },
+                'attribute_map': {
+                    'id': 'id',
+                },
+                'location_map': {
+                    'id': 'path',
+                },
+                'collection_format_map': {
+                }
+            },
+            headers_map={
+                'accept': [
+                    'application/json'
+                ],
+                'content_type': [],
+            },
+            api_client=api_client
+        )
         self.list_loyalty_program_members_endpoint = _Endpoint(
             settings={
                 'response_type': (ListLoyaltyProgramMembersResponse,),
@@ -1063,6 +1292,50 @@ class CustomersApi(object):
                 ],
                 'endpoint_path': '/v1/loyalty/program/members',
                 'operation_id': 'list_loyalty_program_members',
+                'http_method': 'GET',
+                'servers': None,
+            },
+            params_map={
+                'all': [
+                ],
+                'required': [],
+                'nullable': [
+                ],
+                'enum': [
+                ],
+                'validation': [
+                ]
+            },
+            root_map={
+                'validations': {
+                },
+                'allowed_values': {
+                },
+                'openapi_types': {
+                },
+                'attribute_map': {
+                },
+                'location_map': {
+                },
+                'collection_format_map': {
+                }
+            },
+            headers_map={
+                'accept': [
+                    'application/json'
+                ],
+                'content_type': [],
+            },
+            api_client=api_client
+        )
+        self.list_loyalty_rewards_endpoint = _Endpoint(
+            settings={
+                'response_type': (ListLoyaltyRewardsResponse,),
+                'auth': [
+                    'PersonalAccessToken'
+                ],
+                'endpoint_path': '/v1/loyalty/rewards',
+                'operation_id': 'list_loyalty_rewards',
                 'http_method': 'GET',
                 'servers': None,
             },
@@ -1170,8 +1443,11 @@ class CustomersApi(object):
             },
             params_map={
                 'all': [
+                    'update_loyalty_club_request',
                 ],
-                'required': [],
+                'required': [
+                    'update_loyalty_club_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -1185,10 +1461,13 @@ class CustomersApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'update_loyalty_club_request':
+                        (UpdateLoyaltyClubRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'update_loyalty_club_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -1197,7 +1476,9 @@ class CustomersApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -1233,6 +1514,109 @@ class CustomersApi(object):
                 'attribute_map': {
                 },
                 'location_map': {
+                },
+                'collection_format_map': {
+                }
+            },
+            headers_map={
+                'accept': [
+                    'application/json'
+                ],
+                'content_type': [],
+            },
+            api_client=api_client
+        )
+        self.update_loyalty_reward_endpoint = _Endpoint(
+            settings={
+                'response_type': (ListLoyaltyRewardsResponse,),
+                'auth': [
+                    'PersonalAccessToken'
+                ],
+                'endpoint_path': '/v1/loyalty/rewards',
+                'operation_id': 'update_loyalty_reward',
+                'http_method': 'PUT',
+                'servers': None,
+            },
+            params_map={
+                'all': [
+                    'update_loyalty_reward_request',
+                ],
+                'required': [
+                    'update_loyalty_reward_request',
+                ],
+                'nullable': [
+                ],
+                'enum': [
+                ],
+                'validation': [
+                ]
+            },
+            root_map={
+                'validations': {
+                },
+                'allowed_values': {
+                },
+                'openapi_types': {
+                    'update_loyalty_reward_request':
+                        (UpdateLoyaltyRewardRequest,),
+                },
+                'attribute_map': {
+                },
+                'location_map': {
+                    'update_loyalty_reward_request': 'body',
+                },
+                'collection_format_map': {
+                }
+            },
+            headers_map={
+                'accept': [
+                    'application/json'
+                ],
+                'content_type': [
+                    'application/json'
+                ]
+            },
+            api_client=api_client
+        )
+        self.update_loyalty_reward_by_reward_id_endpoint = _Endpoint(
+            settings={
+                'response_type': (UpdateLoyaltyRewardByRewardIdResponse,),
+                'auth': [
+                    'PersonalAccessToken'
+                ],
+                'endpoint_path': '/v1/loyalty/rewards/{rewardId}',
+                'operation_id': 'update_loyalty_reward_by_reward_id',
+                'http_method': 'PUT',
+                'servers': None,
+            },
+            params_map={
+                'all': [
+                    'reward_id',
+                ],
+                'required': [
+                    'reward_id',
+                ],
+                'nullable': [
+                ],
+                'enum': [
+                ],
+                'validation': [
+                ]
+            },
+            root_map={
+                'validations': {
+                },
+                'allowed_values': {
+                },
+                'openapi_types': {
+                    'reward_id':
+                        (str,),
+                },
+                'attribute_map': {
+                    'reward_id': 'rewardId',
+                },
+                'location_map': {
+                    'reward_id': 'path',
                 },
                 'collection_format_map': {
                 }
@@ -1299,6 +1683,7 @@ class CustomersApi(object):
 
     def create_customer_bulk_delete(
         self,
+        create_customer_bulk_delete_request,
         **kwargs
     ):
         """Bulk blocklist customer handles.  # noqa: E501
@@ -1306,9 +1691,11 @@ class CustomersApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_customer_bulk_delete(async_req=True)
+        >>> thread = api.create_customer_bulk_delete(create_customer_bulk_delete_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_customer_bulk_delete_request (CreateCustomerBulkDeleteRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -1367,10 +1754,13 @@ class CustomersApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_customer_bulk_delete_request'] = \
+            create_customer_bulk_delete_request
         return self.create_customer_bulk_delete_endpoint.call_with_http_info(**kwargs)
 
     def create_customer_bulk_export(
         self,
+        create_customer_bulk_delete_request,
         **kwargs
     ):
         """Bulk export aggregated customers as CSV.  # noqa: E501
@@ -1378,9 +1768,11 @@ class CustomersApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_customer_bulk_export(async_req=True)
+        >>> thread = api.create_customer_bulk_export(create_customer_bulk_delete_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_customer_bulk_delete_request (CreateCustomerBulkDeleteRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -1439,6 +1831,8 @@ class CustomersApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_customer_bulk_delete_request'] = \
+            create_customer_bulk_delete_request
         return self.create_customer_bulk_export_endpoint.call_with_http_info(**kwargs)
 
     def create_customer_refresh_profile(
@@ -1752,6 +2146,7 @@ class CustomersApi(object):
     def create_loyalty_airdrop_submit(
         self,
         id,
+        create_loyalty_airdrop_submit_request,
         **kwargs
     ):
         """Record the hash your wallet broadcast; Crossly reads the receipt (now, then on a schedule) and marks it sent or failed.  # noqa: E501
@@ -1759,11 +2154,12 @@ class CustomersApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_loyalty_airdrop_submit(id, async_req=True)
+        >>> thread = api.create_loyalty_airdrop_submit(id, create_loyalty_airdrop_submit_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             id (str):
+            create_loyalty_airdrop_submit_request (CreateLoyaltyAirdropSubmitRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -1824,10 +2220,13 @@ class CustomersApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['id'] = \
             id
+        kwargs['create_loyalty_airdrop_submit_request'] = \
+            create_loyalty_airdrop_submit_request
         return self.create_loyalty_airdrop_submit_endpoint.call_with_http_info(**kwargs)
 
     def create_loyalty_program_invite(
         self,
+        create_loyalty_program_invite_request,
         **kwargs
     ):
         """Invite Crossly buyers to your loyalty program by user id (up to 500); returns how many were newly invited.  # noqa: E501
@@ -1835,9 +2234,11 @@ class CustomersApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_loyalty_program_invite(async_req=True)
+        >>> thread = api.create_loyalty_program_invite(create_loyalty_program_invite_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_loyalty_program_invite_request (CreateLoyaltyProgramInviteRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -1896,11 +2297,14 @@ class CustomersApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_loyalty_program_invite_request'] = \
+            create_loyalty_program_invite_request
         return self.create_loyalty_program_invite_endpoint.call_with_http_info(**kwargs)
 
     def create_loyalty_program_member_override(
         self,
         id,
+        create_loyalty_program_member_override_request,
         **kwargs
     ):
         """Pin a member to a tier (tierId null clears the pin), with a reason.  # noqa: E501
@@ -1908,11 +2312,12 @@ class CustomersApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_loyalty_program_member_override(id, async_req=True)
+        >>> thread = api.create_loyalty_program_member_override(id, create_loyalty_program_member_override_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             id (str):
+            create_loyalty_program_member_override_request (CreateLoyaltyProgramMemberOverrideRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -1973,7 +2378,90 @@ class CustomersApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['id'] = \
             id
+        kwargs['create_loyalty_program_member_override_request'] = \
+            create_loyalty_program_member_override_request
         return self.create_loyalty_program_member_override_endpoint.call_with_http_info(**kwargs)
+
+    def create_loyalty_program_member_point(
+        self,
+        id,
+        create_loyalty_program_member_point_request,
+        **kwargs
+    ):
+        """Give a member points by hand (Idempotency-Key required: the same key awards once). Fires loyalty.points_awarded.  # noqa: E501
+
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.create_loyalty_program_member_point(id, create_loyalty_program_member_point_request, async_req=True)
+        >>> result = thread.get()
+
+        Args:
+            id (str):
+            create_loyalty_program_member_point_request (CreateLoyaltyProgramMemberPointRequest):
+
+        Keyword Args:
+            _return_http_data_only (bool): response data without head status
+                code and headers. Default is True.
+            _preload_content (bool): if False, the urllib3.HTTPResponse object
+                will be returned without reading/decoding response data.
+                Default is True.
+            _request_timeout (int/float/tuple): timeout setting for this request. If
+                one number provided, it will be total request timeout. It can also
+                be a pair (tuple) of (connection, read) timeouts.
+                Default is None.
+            _check_input_type (bool): specifies if type checking
+                should be done one the data sent to the server.
+                Default is True.
+            _check_return_type (bool): specifies if type checking
+                should be done one the data received from the server.
+                Default is True.
+            _spec_property_naming (bool): True if the variable names in the input data
+                are serialized names, as specified in the OpenAPI document.
+                False if the variable names in the input data
+                are pythonic names, e.g. snake case (default)
+            _content_type (str/None): force body content-type.
+                Default is None and content-type will be predicted by allowed
+                content-types and body.
+            _host_index (int/None): specifies the index of the server
+                that we want to use.
+                Default is read from the configuration.
+            async_req (bool): execute request asynchronously
+
+        Returns:
+            CreateLoyaltyProgramMemberPointResponse
+                If the method is called asynchronously, returns the request
+                thread.
+        """
+        kwargs['async_req'] = kwargs.get(
+            'async_req', False
+        )
+        kwargs['_return_http_data_only'] = kwargs.get(
+            '_return_http_data_only', True
+        )
+        kwargs['_preload_content'] = kwargs.get(
+            '_preload_content', True
+        )
+        kwargs['_request_timeout'] = kwargs.get(
+            '_request_timeout', None
+        )
+        kwargs['_check_input_type'] = kwargs.get(
+            '_check_input_type', True
+        )
+        kwargs['_check_return_type'] = kwargs.get(
+            '_check_return_type', True
+        )
+        kwargs['_spec_property_naming'] = kwargs.get(
+            '_spec_property_naming', False
+        )
+        kwargs['_content_type'] = kwargs.get(
+            '_content_type')
+        kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['id'] = \
+            id
+        kwargs['create_loyalty_program_member_point_request'] = \
+            create_loyalty_program_member_point_request
+        return self.create_loyalty_program_member_point_endpoint.call_with_http_info(**kwargs)
 
     def create_loyalty_tier(
         self,
@@ -2046,6 +2534,83 @@ class CustomersApi(object):
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
         return self.create_loyalty_tier_endpoint.call_with_http_info(**kwargs)
+
+    def delete_loyalty_reward(
+        self,
+        reward_id,
+        **kwargs
+    ):
+        """Take a reward off the shelf. Perks already redeemed stay with their buyers.  # noqa: E501
+
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.delete_loyalty_reward(reward_id, async_req=True)
+        >>> result = thread.get()
+
+        Args:
+            reward_id (str):
+
+        Keyword Args:
+            _return_http_data_only (bool): response data without head status
+                code and headers. Default is True.
+            _preload_content (bool): if False, the urllib3.HTTPResponse object
+                will be returned without reading/decoding response data.
+                Default is True.
+            _request_timeout (int/float/tuple): timeout setting for this request. If
+                one number provided, it will be total request timeout. It can also
+                be a pair (tuple) of (connection, read) timeouts.
+                Default is None.
+            _check_input_type (bool): specifies if type checking
+                should be done one the data sent to the server.
+                Default is True.
+            _check_return_type (bool): specifies if type checking
+                should be done one the data received from the server.
+                Default is True.
+            _spec_property_naming (bool): True if the variable names in the input data
+                are serialized names, as specified in the OpenAPI document.
+                False if the variable names in the input data
+                are pythonic names, e.g. snake case (default)
+            _content_type (str/None): force body content-type.
+                Default is None and content-type will be predicted by allowed
+                content-types and body.
+            _host_index (int/None): specifies the index of the server
+                that we want to use.
+                Default is read from the configuration.
+            async_req (bool): execute request asynchronously
+
+        Returns:
+            UpdateGroupBuyResponse
+                If the method is called asynchronously, returns the request
+                thread.
+        """
+        kwargs['async_req'] = kwargs.get(
+            'async_req', False
+        )
+        kwargs['_return_http_data_only'] = kwargs.get(
+            '_return_http_data_only', True
+        )
+        kwargs['_preload_content'] = kwargs.get(
+            '_preload_content', True
+        )
+        kwargs['_request_timeout'] = kwargs.get(
+            '_request_timeout', None
+        )
+        kwargs['_check_input_type'] = kwargs.get(
+            '_check_input_type', True
+        )
+        kwargs['_check_return_type'] = kwargs.get(
+            '_check_return_type', True
+        )
+        kwargs['_spec_property_naming'] = kwargs.get(
+            '_spec_property_naming', False
+        )
+        kwargs['_content_type'] = kwargs.get(
+            '_content_type')
+        kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['reward_id'] = \
+            reward_id
+        return self.delete_loyalty_reward_endpoint.call_with_http_info(**kwargs)
 
     def delete_loyalty_tier(
         self,
@@ -2662,6 +3227,8 @@ class CustomersApi(object):
 
 
         Keyword Args:
+            status (str): [optional]
+            limit (float): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -2864,6 +3431,83 @@ class CustomersApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         return self.list_loyalty_program_invite_candidates_endpoint.call_with_http_info(**kwargs)
 
+    def list_loyalty_program_member_points(
+        self,
+        id,
+        **kwargs
+    ):
+        """A member’s points history: purchases, hunts, event check-ins, photo reviews, group buys, manual grants and redeemed rewards.  # noqa: E501
+
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.list_loyalty_program_member_points(id, async_req=True)
+        >>> result = thread.get()
+
+        Args:
+            id (str):
+
+        Keyword Args:
+            _return_http_data_only (bool): response data without head status
+                code and headers. Default is True.
+            _preload_content (bool): if False, the urllib3.HTTPResponse object
+                will be returned without reading/decoding response data.
+                Default is True.
+            _request_timeout (int/float/tuple): timeout setting for this request. If
+                one number provided, it will be total request timeout. It can also
+                be a pair (tuple) of (connection, read) timeouts.
+                Default is None.
+            _check_input_type (bool): specifies if type checking
+                should be done one the data sent to the server.
+                Default is True.
+            _check_return_type (bool): specifies if type checking
+                should be done one the data received from the server.
+                Default is True.
+            _spec_property_naming (bool): True if the variable names in the input data
+                are serialized names, as specified in the OpenAPI document.
+                False if the variable names in the input data
+                are pythonic names, e.g. snake case (default)
+            _content_type (str/None): force body content-type.
+                Default is None and content-type will be predicted by allowed
+                content-types and body.
+            _host_index (int/None): specifies the index of the server
+                that we want to use.
+                Default is read from the configuration.
+            async_req (bool): execute request asynchronously
+
+        Returns:
+            ListLoyaltyProgramMemberPointsResponse
+                If the method is called asynchronously, returns the request
+                thread.
+        """
+        kwargs['async_req'] = kwargs.get(
+            'async_req', False
+        )
+        kwargs['_return_http_data_only'] = kwargs.get(
+            '_return_http_data_only', True
+        )
+        kwargs['_preload_content'] = kwargs.get(
+            '_preload_content', True
+        )
+        kwargs['_request_timeout'] = kwargs.get(
+            '_request_timeout', None
+        )
+        kwargs['_check_input_type'] = kwargs.get(
+            '_check_input_type', True
+        )
+        kwargs['_check_return_type'] = kwargs.get(
+            '_check_return_type', True
+        )
+        kwargs['_spec_property_naming'] = kwargs.get(
+            '_spec_property_naming', False
+        )
+        kwargs['_content_type'] = kwargs.get(
+            '_content_type')
+        kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['id'] = \
+            id
+        return self.list_loyalty_program_member_points_endpoint.call_with_http_info(**kwargs)
+
     def list_loyalty_program_members(
         self,
         **kwargs
@@ -2935,6 +3579,78 @@ class CustomersApi(object):
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
         return self.list_loyalty_program_members_endpoint.call_with_http_info(**kwargs)
+
+    def list_loyalty_rewards(
+        self,
+        **kwargs
+    ):
+        """Your loyalty rewards shelf: typed perks members buy with points, each with its cost, stock left, per-member limit and how many were redeemed.  # noqa: E501
+
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.list_loyalty_rewards(async_req=True)
+        >>> result = thread.get()
+
+
+        Keyword Args:
+            _return_http_data_only (bool): response data without head status
+                code and headers. Default is True.
+            _preload_content (bool): if False, the urllib3.HTTPResponse object
+                will be returned without reading/decoding response data.
+                Default is True.
+            _request_timeout (int/float/tuple): timeout setting for this request. If
+                one number provided, it will be total request timeout. It can also
+                be a pair (tuple) of (connection, read) timeouts.
+                Default is None.
+            _check_input_type (bool): specifies if type checking
+                should be done one the data sent to the server.
+                Default is True.
+            _check_return_type (bool): specifies if type checking
+                should be done one the data received from the server.
+                Default is True.
+            _spec_property_naming (bool): True if the variable names in the input data
+                are serialized names, as specified in the OpenAPI document.
+                False if the variable names in the input data
+                are pythonic names, e.g. snake case (default)
+            _content_type (str/None): force body content-type.
+                Default is None and content-type will be predicted by allowed
+                content-types and body.
+            _host_index (int/None): specifies the index of the server
+                that we want to use.
+                Default is read from the configuration.
+            async_req (bool): execute request asynchronously
+
+        Returns:
+            ListLoyaltyRewardsResponse
+                If the method is called asynchronously, returns the request
+                thread.
+        """
+        kwargs['async_req'] = kwargs.get(
+            'async_req', False
+        )
+        kwargs['_return_http_data_only'] = kwargs.get(
+            '_return_http_data_only', True
+        )
+        kwargs['_preload_content'] = kwargs.get(
+            '_preload_content', True
+        )
+        kwargs['_request_timeout'] = kwargs.get(
+            '_request_timeout', None
+        )
+        kwargs['_check_input_type'] = kwargs.get(
+            '_check_input_type', True
+        )
+        kwargs['_check_return_type'] = kwargs.get(
+            '_check_return_type', True
+        )
+        kwargs['_spec_property_naming'] = kwargs.get(
+            '_spec_property_naming', False
+        )
+        kwargs['_content_type'] = kwargs.get(
+            '_content_type')
+        kwargs['_host_index'] = kwargs.get('_host_index')
+        return self.list_loyalty_rewards_endpoint.call_with_http_info(**kwargs)
 
     def update_customer_note(
         self,
@@ -3019,6 +3735,7 @@ class CustomersApi(object):
 
     def update_loyalty_club(
         self,
+        update_loyalty_club_request,
         **kwargs
     ):
         """Create or update your loyalty club: name, on/off, and up to 6 spend tiers each with a discount (≤ 30%) and perks.  # noqa: E501
@@ -3026,9 +3743,11 @@ class CustomersApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.update_loyalty_club(async_req=True)
+        >>> thread = api.update_loyalty_club(update_loyalty_club_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            update_loyalty_club_request (UpdateLoyaltyClubRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -3087,6 +3806,8 @@ class CustomersApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['update_loyalty_club_request'] = \
+            update_loyalty_club_request
         return self.update_loyalty_club_endpoint.call_with_http_info(**kwargs)
 
     def update_loyalty_program(
@@ -3160,6 +3881,160 @@ class CustomersApi(object):
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
         return self.update_loyalty_program_endpoint.call_with_http_info(**kwargs)
+
+    def update_loyalty_reward(
+        self,
+        update_loyalty_reward_request,
+        **kwargs
+    ):
+        """Replace the rewards shelf (up to 50 rewards). A price perk (% off, $ off, free shipping) is redeemed as a single-use code.  # noqa: E501
+
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.update_loyalty_reward(update_loyalty_reward_request, async_req=True)
+        >>> result = thread.get()
+
+        Args:
+            update_loyalty_reward_request (UpdateLoyaltyRewardRequest):
+
+        Keyword Args:
+            _return_http_data_only (bool): response data without head status
+                code and headers. Default is True.
+            _preload_content (bool): if False, the urllib3.HTTPResponse object
+                will be returned without reading/decoding response data.
+                Default is True.
+            _request_timeout (int/float/tuple): timeout setting for this request. If
+                one number provided, it will be total request timeout. It can also
+                be a pair (tuple) of (connection, read) timeouts.
+                Default is None.
+            _check_input_type (bool): specifies if type checking
+                should be done one the data sent to the server.
+                Default is True.
+            _check_return_type (bool): specifies if type checking
+                should be done one the data received from the server.
+                Default is True.
+            _spec_property_naming (bool): True if the variable names in the input data
+                are serialized names, as specified in the OpenAPI document.
+                False if the variable names in the input data
+                are pythonic names, e.g. snake case (default)
+            _content_type (str/None): force body content-type.
+                Default is None and content-type will be predicted by allowed
+                content-types and body.
+            _host_index (int/None): specifies the index of the server
+                that we want to use.
+                Default is read from the configuration.
+            async_req (bool): execute request asynchronously
+
+        Returns:
+            ListLoyaltyRewardsResponse
+                If the method is called asynchronously, returns the request
+                thread.
+        """
+        kwargs['async_req'] = kwargs.get(
+            'async_req', False
+        )
+        kwargs['_return_http_data_only'] = kwargs.get(
+            '_return_http_data_only', True
+        )
+        kwargs['_preload_content'] = kwargs.get(
+            '_preload_content', True
+        )
+        kwargs['_request_timeout'] = kwargs.get(
+            '_request_timeout', None
+        )
+        kwargs['_check_input_type'] = kwargs.get(
+            '_check_input_type', True
+        )
+        kwargs['_check_return_type'] = kwargs.get(
+            '_check_return_type', True
+        )
+        kwargs['_spec_property_naming'] = kwargs.get(
+            '_spec_property_naming', False
+        )
+        kwargs['_content_type'] = kwargs.get(
+            '_content_type')
+        kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['update_loyalty_reward_request'] = \
+            update_loyalty_reward_request
+        return self.update_loyalty_reward_endpoint.call_with_http_info(**kwargs)
+
+    def update_loyalty_reward_by_reward_id(
+        self,
+        reward_id,
+        **kwargs
+    ):
+        """Add a reward to the shelf, or replace the one with this id.  # noqa: E501
+
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.update_loyalty_reward_by_reward_id(reward_id, async_req=True)
+        >>> result = thread.get()
+
+        Args:
+            reward_id (str):
+
+        Keyword Args:
+            _return_http_data_only (bool): response data without head status
+                code and headers. Default is True.
+            _preload_content (bool): if False, the urllib3.HTTPResponse object
+                will be returned without reading/decoding response data.
+                Default is True.
+            _request_timeout (int/float/tuple): timeout setting for this request. If
+                one number provided, it will be total request timeout. It can also
+                be a pair (tuple) of (connection, read) timeouts.
+                Default is None.
+            _check_input_type (bool): specifies if type checking
+                should be done one the data sent to the server.
+                Default is True.
+            _check_return_type (bool): specifies if type checking
+                should be done one the data received from the server.
+                Default is True.
+            _spec_property_naming (bool): True if the variable names in the input data
+                are serialized names, as specified in the OpenAPI document.
+                False if the variable names in the input data
+                are pythonic names, e.g. snake case (default)
+            _content_type (str/None): force body content-type.
+                Default is None and content-type will be predicted by allowed
+                content-types and body.
+            _host_index (int/None): specifies the index of the server
+                that we want to use.
+                Default is read from the configuration.
+            async_req (bool): execute request asynchronously
+
+        Returns:
+            UpdateLoyaltyRewardByRewardIdResponse
+                If the method is called asynchronously, returns the request
+                thread.
+        """
+        kwargs['async_req'] = kwargs.get(
+            'async_req', False
+        )
+        kwargs['_return_http_data_only'] = kwargs.get(
+            '_return_http_data_only', True
+        )
+        kwargs['_preload_content'] = kwargs.get(
+            '_preload_content', True
+        )
+        kwargs['_request_timeout'] = kwargs.get(
+            '_request_timeout', None
+        )
+        kwargs['_check_input_type'] = kwargs.get(
+            '_check_input_type', True
+        )
+        kwargs['_check_return_type'] = kwargs.get(
+            '_check_return_type', True
+        )
+        kwargs['_spec_property_naming'] = kwargs.get(
+            '_spec_property_naming', False
+        )
+        kwargs['_content_type'] = kwargs.get(
+            '_content_type')
+        kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['reward_id'] = \
+            reward_id
+        return self.update_loyalty_reward_by_reward_id_endpoint.call_with_http_info(**kwargs)
 
     def update_loyalty_tier(
         self,

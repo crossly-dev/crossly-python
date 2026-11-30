@@ -11,7 +11,7 @@ Method | HTTP request | Description
 
 
 # **create_sourcing_receipt**
-> CreateSourcingReceiptResponse create_sourcing_receipt()
+> CreateSourcingReceiptResponse create_sourcing_receipt(create_sourcing_receipt_request)
 
 Append a parsed receipt to the sourcing ledger.
 
@@ -25,6 +25,7 @@ import crossly
 from crossly.api import sourcing_api
 from crossly.model.common.error import Error
 from crossly.model.sourcing.create_sourcing_receipt_response import CreateSourcingReceiptResponse
+from crossly.model.sourcing.create_sourcing_receipt_request import CreateSourcingReceiptRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -46,11 +47,22 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = sourcing_api.SourcingApi(api_client)
+    create_sourcing_receipt_request = CreateSourcingReceiptRequest(
+        vendor="vendor_example",
+        date_iso="date_iso_example",
+        items=[
+            CreateSourcingReceiptRequestItems(
+                description="description_example",
+                price_cents=None,
+            ),
+        ],
+        source_image_url="source_image_url_example",
+    ) # CreateSourcingReceiptRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Append a parsed receipt to the sourcing ledger.
-        api_response = api_instance.create_sourcing_receipt()
+        api_response = api_instance.create_sourcing_receipt(create_sourcing_receipt_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling SourcingApi->create_sourcing_receipt: %s\n" % e)
@@ -58,7 +70,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_sourcing_receipt_request** | **CreateSourcingReceiptRequest**|  |
 
 ### Return type
 
@@ -70,7 +85,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 

@@ -21,20 +21,35 @@ from crossly.model_utils import (  # noqa: F401
     none_type,
     validate_and_convert_types
 )
+from crossly.model.wholesale.create_wholesale_buyer_invite_request import CreateWholesaleBuyerInviteRequest
 from crossly.model.wholesale.create_wholesale_buyer_invite_response import CreateWholesaleBuyerInviteResponse
+from crossly.model.wholesale.create_wholesale_buyer_remove_request import CreateWholesaleBuyerRemoveRequest
 from crossly.model.wholesale.create_wholesale_buyer_remove_response import CreateWholesaleBuyerRemoveResponse
+from crossly.model.wholesale.create_wholesale_catalog_access_resend_response import CreateWholesaleCatalogAccessResendResponse
+from crossly.model.wholesale.create_wholesale_catalog_item_request import CreateWholesaleCatalogItemRequest
 from crossly.model.wholesale.create_wholesale_catalog_item_response import CreateWholesaleCatalogItemResponse
+from crossly.model.wholesale.create_wholesale_catalog_request import CreateWholesaleCatalogRequest
 from crossly.model.wholesale.create_wholesale_catalog_response import CreateWholesaleCatalogResponse
 from crossly.model.wholesale.create_wholesale_drop_release_response import CreateWholesaleDropReleaseResponse
+from crossly.model.wholesale.create_wholesale_drop_request import CreateWholesaleDropRequest
 from crossly.model.wholesale.create_wholesale_drop_response import CreateWholesaleDropResponse
+from crossly.model.wholesale.create_wholesale_freight_request_answer_request import CreateWholesaleFreightRequestAnswerRequest
 from crossly.model.wholesale.create_wholesale_freight_request_answer_response import CreateWholesaleFreightRequestAnswerResponse
 from crossly.model.wholesale.create_wholesale_group_member_response import CreateWholesaleGroupMemberResponse
+from crossly.model.wholesale.create_wholesale_group_request import CreateWholesaleGroupRequest
 from crossly.model.wholesale.create_wholesale_group_response import CreateWholesaleGroupResponse
+from crossly.model.wholesale.create_wholesale_invoice_credit_note_request import CreateWholesaleInvoiceCreditNoteRequest
 from crossly.model.wholesale.create_wholesale_invoice_credit_note_response import CreateWholesaleInvoiceCreditNoteResponse
+from crossly.model.wholesale.create_wholesale_invoice_mark_paid_request import CreateWholesaleInvoiceMarkPaidRequest
 from crossly.model.wholesale.create_wholesale_invoice_send_response import CreateWholesaleInvoiceSendResponse
+from crossly.model.wholesale.create_wholesale_profile_ships_from_validate_request import CreateWholesaleProfileShipsFromValidateRequest
 from crossly.model.wholesale.create_wholesale_profile_ships_from_validate_response import CreateWholesaleProfileShipsFromValidateResponse
+from crossly.model.wholesale.create_wholesale_quote_answer_request import CreateWholesaleQuoteAnswerRequest
+from crossly.model.wholesale.create_wholesale_request_decide_request import CreateWholesaleRequestDecideRequest
 from crossly.model.wholesale.create_wholesale_request_decide_response import CreateWholesaleRequestDecideResponse
+from crossly.model.wholesale.create_wholesale_tier_bulk_request import CreateWholesaleTierBulkRequest
 from crossly.model.wholesale.create_wholesale_tier_bulk_response import CreateWholesaleTierBulkResponse
+from crossly.model.wholesale.delete_wholesale_catalog_access_response import DeleteWholesaleCatalogAccessResponse
 from crossly.model.common.error import Error
 from crossly.model.wholesale.get_wholesale_catalog_line_sheet_response import GetWholesaleCatalogLineSheetResponse
 from crossly.model.wholesale.get_wholesale_catalog_share_response import GetWholesaleCatalogShareResponse
@@ -55,11 +70,23 @@ from crossly.model.wholesale.list_wholesale_orders_response import ListWholesale
 from crossly.model.wholesale.list_wholesale_quotes_response import ListWholesaleQuotesResponse
 from crossly.model.wholesale.list_wholesale_requests_response import ListWholesaleRequestsResponse
 from crossly.model.wholesale.list_wholesale_setup_steps_response import ListWholesaleSetupStepsResponse
+from crossly.model.common.note_request import NoteRequest
+from crossly.model.common.reason_request2 import ReasonRequest2
 from crossly.model.group.update_group_buy_response import UpdateGroupBuyResponse
+from crossly.model.live.update_live_stream_lineup_request import UpdateLiveStreamLineupRequest
+from crossly.model.wholesale.update_wholesale_buyer_term_request import UpdateWholesaleBuyerTermRequest
 from crossly.model.wholesale.update_wholesale_buyer_term_response import UpdateWholesaleBuyerTermResponse
+from crossly.model.wholesale.update_wholesale_catalog_item_by_platform_listing_id_request import UpdateWholesaleCatalogItemByPlatformListingIdRequest
+from crossly.model.wholesale.update_wholesale_catalog_item_request import UpdateWholesaleCatalogItemRequest
 from crossly.model.wholesale.update_wholesale_catalog_item_response import UpdateWholesaleCatalogItemResponse
+from crossly.model.wholesale.update_wholesale_catalog_request import UpdateWholesaleCatalogRequest
+from crossly.model.wholesale.update_wholesale_drop_request import UpdateWholesaleDropRequest
+from crossly.model.wholesale.update_wholesale_group_request import UpdateWholesaleGroupRequest
+from crossly.model.wholesale.update_wholesale_listing_tier_request import UpdateWholesaleListingTierRequest
 from crossly.model.wholesale.update_wholesale_listing_tier_response import UpdateWholesaleListingTierResponse
+from crossly.model.wholesale.update_wholesale_profile_request import UpdateWholesaleProfileRequest
 from crossly.model.wholesale.update_wholesale_profile_response import UpdateWholesaleProfileResponse
+from crossly.model.wholesale.update_wholesale_reserve_request import UpdateWholesaleReserveRequest
 from crossly.model.common.wholesale_invoice_response import WholesaleInvoiceResponse
 from crossly.model.common.wholesale_quote_response import WholesaleQuoteResponse
 
@@ -88,6 +115,7 @@ class WholesaleApi(object):
             },
             params_map={
                 'all': [
+                    'create_wholesale_buyer_invite_request',
                 ],
                 'required': [],
                 'nullable': [
@@ -103,10 +131,13 @@ class WholesaleApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_wholesale_buyer_invite_request':
+                        (CreateWholesaleBuyerInviteRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_wholesale_buyer_invite_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -115,7 +146,9 @@ class WholesaleApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -132,6 +165,7 @@ class WholesaleApi(object):
             },
             params_map={
                 'all': [
+                    'create_wholesale_buyer_remove_request',
                 ],
                 'required': [],
                 'nullable': [
@@ -147,10 +181,13 @@ class WholesaleApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_wholesale_buyer_remove_request':
+                        (CreateWholesaleBuyerRemoveRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_wholesale_buyer_remove_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -159,7 +196,9 @@ class WholesaleApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -176,6 +215,7 @@ class WholesaleApi(object):
             },
             params_map={
                 'all': [
+                    'create_wholesale_catalog_request',
                 ],
                 'required': [],
                 'nullable': [
@@ -191,10 +231,72 @@ class WholesaleApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_wholesale_catalog_request':
+                        (CreateWholesaleCatalogRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_wholesale_catalog_request': 'body',
+                },
+                'collection_format_map': {
+                }
+            },
+            headers_map={
+                'accept': [
+                    'application/json'
+                ],
+                'content_type': [
+                    'application/json'
+                ]
+            },
+            api_client=api_client
+        )
+        self.create_wholesale_catalog_access_resend_endpoint = _Endpoint(
+            settings={
+                'response_type': (CreateWholesaleCatalogAccessResendResponse,),
+                'auth': [
+                    'PersonalAccessToken'
+                ],
+                'endpoint_path': '/v1/wholesale/catalogs/{id}/access/{grantId}/resend',
+                'operation_id': 'create_wholesale_catalog_access_resend',
+                'http_method': 'POST',
+                'servers': None,
+            },
+            params_map={
+                'all': [
+                    'id',
+                    'grant_id',
+                ],
+                'required': [
+                    'id',
+                    'grant_id',
+                ],
+                'nullable': [
+                ],
+                'enum': [
+                ],
+                'validation': [
+                ]
+            },
+            root_map={
+                'validations': {
+                },
+                'allowed_values': {
+                },
+                'openapi_types': {
+                    'id':
+                        (str,),
+                    'grant_id':
+                        (str,),
+                },
+                'attribute_map': {
+                    'id': 'id',
+                    'grant_id': 'grantId',
+                },
+                'location_map': {
+                    'id': 'path',
+                    'grant_id': 'path',
                 },
                 'collection_format_map': {
                 }
@@ -221,6 +323,7 @@ class WholesaleApi(object):
             params_map={
                 'all': [
                     'id',
+                    'create_wholesale_catalog_item_request',
                 ],
                 'required': [
                     'id',
@@ -240,12 +343,15 @@ class WholesaleApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'create_wholesale_catalog_item_request':
+                        (CreateWholesaleCatalogItemRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'create_wholesale_catalog_item_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -254,7 +360,9 @@ class WholesaleApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -271,6 +379,7 @@ class WholesaleApi(object):
             },
             params_map={
                 'all': [
+                    'create_wholesale_drop_request',
                 ],
                 'required': [],
                 'nullable': [
@@ -286,10 +395,13 @@ class WholesaleApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_wholesale_drop_request':
+                        (CreateWholesaleDropRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_wholesale_drop_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -298,7 +410,9 @@ class WholesaleApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -367,6 +481,7 @@ class WholesaleApi(object):
             params_map={
                 'all': [
                     'id',
+                    'create_wholesale_freight_request_answer_request',
                 ],
                 'required': [
                     'id',
@@ -386,12 +501,15 @@ class WholesaleApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'create_wholesale_freight_request_answer_request':
+                        (CreateWholesaleFreightRequestAnswerRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'create_wholesale_freight_request_answer_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -400,7 +518,9 @@ class WholesaleApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -417,6 +537,7 @@ class WholesaleApi(object):
             },
             params_map={
                 'all': [
+                    'create_wholesale_group_request',
                 ],
                 'required': [],
                 'nullable': [
@@ -432,10 +553,13 @@ class WholesaleApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_wholesale_group_request':
+                        (CreateWholesaleGroupRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_wholesale_group_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -444,7 +568,9 @@ class WholesaleApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -462,6 +588,7 @@ class WholesaleApi(object):
             params_map={
                 'all': [
                     'id',
+                    'create_wholesale_buyer_remove_request',
                 ],
                 'required': [
                     'id',
@@ -481,12 +608,15 @@ class WholesaleApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'create_wholesale_buyer_remove_request':
+                        (CreateWholesaleBuyerRemoveRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'create_wholesale_buyer_remove_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -495,7 +625,9 @@ class WholesaleApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -513,6 +645,7 @@ class WholesaleApi(object):
             params_map={
                 'all': [
                     'id',
+                    'create_wholesale_invoice_credit_note_request',
                 ],
                 'required': [
                     'id',
@@ -532,12 +665,15 @@ class WholesaleApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'create_wholesale_invoice_credit_note_request':
+                        (CreateWholesaleInvoiceCreditNoteRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'create_wholesale_invoice_credit_note_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -546,7 +682,9 @@ class WholesaleApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -615,6 +753,7 @@ class WholesaleApi(object):
             params_map={
                 'all': [
                     'id',
+                    'create_wholesale_invoice_mark_paid_request',
                 ],
                 'required': [
                     'id',
@@ -634,12 +773,15 @@ class WholesaleApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'create_wholesale_invoice_mark_paid_request':
+                        (CreateWholesaleInvoiceMarkPaidRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'create_wholesale_invoice_mark_paid_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -648,7 +790,9 @@ class WholesaleApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -768,6 +912,7 @@ class WholesaleApi(object):
             params_map={
                 'all': [
                     'id',
+                    'note_request',
                 ],
                 'required': [
                     'id',
@@ -787,12 +932,15 @@ class WholesaleApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'note_request':
+                        (NoteRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'note_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -801,7 +949,9 @@ class WholesaleApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -818,6 +968,7 @@ class WholesaleApi(object):
             },
             params_map={
                 'all': [
+                    'create_wholesale_profile_ships_from_validate_request',
                 ],
                 'required': [],
                 'nullable': [
@@ -833,10 +984,13 @@ class WholesaleApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_wholesale_profile_ships_from_validate_request':
+                        (CreateWholesaleProfileShipsFromValidateRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_wholesale_profile_ships_from_validate_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -845,7 +999,9 @@ class WholesaleApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -863,6 +1019,7 @@ class WholesaleApi(object):
             params_map={
                 'all': [
                     'id',
+                    'create_wholesale_quote_answer_request',
                 ],
                 'required': [
                     'id',
@@ -882,12 +1039,15 @@ class WholesaleApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'create_wholesale_quote_answer_request':
+                        (CreateWholesaleQuoteAnswerRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'create_wholesale_quote_answer_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -896,7 +1056,9 @@ class WholesaleApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -914,6 +1076,7 @@ class WholesaleApi(object):
             params_map={
                 'all': [
                     'id',
+                    'reason_request2',
                 ],
                 'required': [
                     'id',
@@ -933,12 +1096,15 @@ class WholesaleApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'reason_request2':
+                        (ReasonRequest2,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'reason_request2': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -947,7 +1113,9 @@ class WholesaleApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -965,6 +1133,7 @@ class WholesaleApi(object):
             params_map={
                 'all': [
                     'id',
+                    'create_wholesale_request_decide_request',
                 ],
                 'required': [
                     'id',
@@ -984,12 +1153,15 @@ class WholesaleApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'create_wholesale_request_decide_request':
+                        (CreateWholesaleRequestDecideRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'create_wholesale_request_decide_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -998,7 +1170,9 @@ class WholesaleApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -1015,6 +1189,7 @@ class WholesaleApi(object):
             },
             params_map={
                 'all': [
+                    'create_wholesale_tier_bulk_request',
                 ],
                 'required': [],
                 'nullable': [
@@ -1030,10 +1205,13 @@ class WholesaleApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_wholesale_tier_bulk_request':
+                        (CreateWholesaleTierBulkRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_wholesale_tier_bulk_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -1042,7 +1220,9 @@ class WholesaleApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -1136,6 +1316,63 @@ class WholesaleApi(object):
                 },
                 'location_map': {
                     'id': 'path',
+                },
+                'collection_format_map': {
+                }
+            },
+            headers_map={
+                'accept': [
+                    'application/json'
+                ],
+                'content_type': [],
+            },
+            api_client=api_client
+        )
+        self.delete_wholesale_catalog_access_endpoint = _Endpoint(
+            settings={
+                'response_type': (DeleteWholesaleCatalogAccessResponse,),
+                'auth': [
+                    'PersonalAccessToken'
+                ],
+                'endpoint_path': '/v1/wholesale/catalogs/{id}/access/{grantId}',
+                'operation_id': 'delete_wholesale_catalog_access',
+                'http_method': 'DELETE',
+                'servers': None,
+            },
+            params_map={
+                'all': [
+                    'id',
+                    'grant_id',
+                ],
+                'required': [
+                    'id',
+                    'grant_id',
+                ],
+                'nullable': [
+                ],
+                'enum': [
+                ],
+                'validation': [
+                ]
+            },
+            root_map={
+                'validations': {
+                },
+                'allowed_values': {
+                },
+                'openapi_types': {
+                    'id':
+                        (str,),
+                    'grant_id':
+                        (str,),
+                },
+                'attribute_map': {
+                    'id': 'id',
+                    'grant_id': 'grantId',
+                },
+                'location_map': {
+                    'id': 'path',
+                    'grant_id': 'path',
                 },
                 'collection_format_map': {
                 }
@@ -1764,6 +2001,9 @@ class WholesaleApi(object):
             },
             params_map={
                 'all': [
+                    'catalog_id',
+                    'platform_listing_id',
+                    'storefront_id',
                 ],
                 'required': [],
                 'nullable': [
@@ -1779,10 +2019,22 @@ class WholesaleApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'catalog_id':
+                        (str,),
+                    'platform_listing_id':
+                        (str,),
+                    'storefront_id':
+                        (str,),
                 },
                 'attribute_map': {
+                    'catalog_id': 'catalogId',
+                    'platform_listing_id': 'platformListingId',
+                    'storefront_id': 'storefrontId',
                 },
                 'location_map': {
+                    'catalog_id': 'query',
+                    'platform_listing_id': 'query',
+                    'storefront_id': 'query',
                 },
                 'collection_format_map': {
                 }
@@ -1947,11 +2199,13 @@ class WholesaleApi(object):
             },
             params_map={
                 'all': [
+                    'status',
                 ],
                 'required': [],
                 'nullable': [
                 ],
                 'enum': [
+                    'status',
                 ],
                 'validation': [
                 ]
@@ -1960,12 +2214,25 @@ class WholesaleApi(object):
                 'validations': {
                 },
                 'allowed_values': {
+                    ('status',): {
+
+                        "DRAFT": "draft",
+                        "LIVE": "live",
+                        "CANCELLED": "cancelled",
+                        "SCHEDULED": "scheduled",
+                        "ENDED": "ended",
+                        "SOLD_OUT": "sold_out"
+                    },
                 },
                 'openapi_types': {
+                    'status':
+                        (str,),
                 },
                 'attribute_map': {
+                    'status': 'status',
                 },
                 'location_map': {
+                    'status': 'query',
                 },
                 'collection_format_map': {
                 }
@@ -2079,11 +2346,15 @@ class WholesaleApi(object):
             },
             params_map={
                 'all': [
+                    'status',
+                    'buyer_user_id',
+                    'limit',
                 ],
                 'required': [],
                 'nullable': [
                 ],
                 'enum': [
+                    'status',
                 ],
                 'validation': [
                 ]
@@ -2092,12 +2363,34 @@ class WholesaleApi(object):
                 'validations': {
                 },
                 'allowed_values': {
+                    ('status',): {
+
+                        "PARTIAL": "partial",
+                        "OPEN": "open",
+                        "VOID": "void",
+                        "PAID": "paid",
+                        "OVERDUE": "overdue",
+                        "UNPAID": "unpaid",
+                        "WRITTEN_OFF": "written_off"
+                    },
                 },
                 'openapi_types': {
+                    'status':
+                        (str,),
+                    'buyer_user_id':
+                        (str,),
+                    'limit':
+                        (float,),
                 },
                 'attribute_map': {
+                    'status': 'status',
+                    'buyer_user_id': 'buyerUserId',
+                    'limit': 'limit',
                 },
                 'location_map': {
+                    'status': 'query',
+                    'buyer_user_id': 'query',
+                    'limit': 'query',
                 },
                 'collection_format_map': {
                 }
@@ -2167,11 +2460,13 @@ class WholesaleApi(object):
             },
             params_map={
                 'all': [
+                    'status',
                 ],
                 'required': [],
                 'nullable': [
                 ],
                 'enum': [
+                    'status',
                 ],
                 'validation': [
                 ]
@@ -2180,12 +2475,27 @@ class WholesaleApi(object):
                 'validations': {
                 },
                 'allowed_values': {
+                    ('status',): {
+
+                        "ALL": "all",
+                        "EXPIRED": "expired",
+                        "OPEN": "open",
+                        "ACCEPTED": "accepted",
+                        "DECLINED": "declined",
+                        "REQUESTED": "requested",
+                        "WITHDRAWN": "withdrawn",
+                        "ANSWERED": "answered"
+                    },
                 },
                 'openapi_types': {
+                    'status':
+                        (str,),
                 },
                 'attribute_map': {
+                    'status': 'status',
                 },
                 'location_map': {
+                    'status': 'query',
                 },
                 'collection_format_map': {
                 }
@@ -2300,6 +2610,7 @@ class WholesaleApi(object):
             params_map={
                 'all': [
                     'buyer_user_id',
+                    'update_wholesale_buyer_term_request',
                 ],
                 'required': [
                     'buyer_user_id',
@@ -2319,12 +2630,15 @@ class WholesaleApi(object):
                 'openapi_types': {
                     'buyer_user_id':
                         (str,),
+                    'update_wholesale_buyer_term_request':
+                        (UpdateWholesaleBuyerTermRequest,),
                 },
                 'attribute_map': {
                     'buyer_user_id': 'buyerUserId',
                 },
                 'location_map': {
                     'buyer_user_id': 'path',
+                    'update_wholesale_buyer_term_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -2333,7 +2647,9 @@ class WholesaleApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -2351,6 +2667,7 @@ class WholesaleApi(object):
             params_map={
                 'all': [
                     'id',
+                    'update_wholesale_catalog_request',
                 ],
                 'required': [
                     'id',
@@ -2370,12 +2687,15 @@ class WholesaleApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'update_wholesale_catalog_request':
+                        (UpdateWholesaleCatalogRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'update_wholesale_catalog_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -2384,7 +2704,9 @@ class WholesaleApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -2402,6 +2724,7 @@ class WholesaleApi(object):
             params_map={
                 'all': [
                     'id',
+                    'update_wholesale_catalog_item_request',
                 ],
                 'required': [
                     'id',
@@ -2421,12 +2744,15 @@ class WholesaleApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'update_wholesale_catalog_item_request':
+                        (UpdateWholesaleCatalogItemRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'update_wholesale_catalog_item_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -2435,7 +2761,9 @@ class WholesaleApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -2454,6 +2782,7 @@ class WholesaleApi(object):
                 'all': [
                     'id',
                     'platform_listing_id',
+                    'update_wholesale_catalog_item_by_platform_listing_id_request',
                 ],
                 'required': [
                     'id',
@@ -2476,6 +2805,8 @@ class WholesaleApi(object):
                         (str,),
                     'platform_listing_id':
                         (str,),
+                    'update_wholesale_catalog_item_by_platform_listing_id_request':
+                        (UpdateWholesaleCatalogItemByPlatformListingIdRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
@@ -2484,6 +2815,7 @@ class WholesaleApi(object):
                 'location_map': {
                     'id': 'path',
                     'platform_listing_id': 'path',
+                    'update_wholesale_catalog_item_by_platform_listing_id_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -2492,7 +2824,9 @@ class WholesaleApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -2510,6 +2844,7 @@ class WholesaleApi(object):
             params_map={
                 'all': [
                     'id',
+                    'update_live_stream_lineup_request',
                 ],
                 'required': [
                     'id',
@@ -2529,12 +2864,15 @@ class WholesaleApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'update_live_stream_lineup_request':
+                        (UpdateLiveStreamLineupRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'update_live_stream_lineup_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -2543,7 +2881,9 @@ class WholesaleApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -2561,6 +2901,7 @@ class WholesaleApi(object):
             params_map={
                 'all': [
                     'id',
+                    'update_wholesale_drop_request',
                 ],
                 'required': [
                     'id',
@@ -2580,12 +2921,15 @@ class WholesaleApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'update_wholesale_drop_request':
+                        (UpdateWholesaleDropRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'update_wholesale_drop_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -2594,7 +2938,9 @@ class WholesaleApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -2612,6 +2958,7 @@ class WholesaleApi(object):
             params_map={
                 'all': [
                     'id',
+                    'update_wholesale_group_request',
                 ],
                 'required': [
                     'id',
@@ -2631,12 +2978,15 @@ class WholesaleApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'update_wholesale_group_request':
+                        (UpdateWholesaleGroupRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'update_wholesale_group_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -2645,7 +2995,9 @@ class WholesaleApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -2663,6 +3015,7 @@ class WholesaleApi(object):
             params_map={
                 'all': [
                     'platform_listing_id',
+                    'update_wholesale_listing_tier_request',
                 ],
                 'required': [
                     'platform_listing_id',
@@ -2682,12 +3035,15 @@ class WholesaleApi(object):
                 'openapi_types': {
                     'platform_listing_id':
                         (str,),
+                    'update_wholesale_listing_tier_request':
+                        (UpdateWholesaleListingTierRequest,),
                 },
                 'attribute_map': {
                     'platform_listing_id': 'platformListingId',
                 },
                 'location_map': {
                     'platform_listing_id': 'path',
+                    'update_wholesale_listing_tier_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -2696,7 +3052,9 @@ class WholesaleApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -2713,6 +3071,7 @@ class WholesaleApi(object):
             },
             params_map={
                 'all': [
+                    'update_wholesale_profile_request',
                 ],
                 'required': [],
                 'nullable': [
@@ -2728,10 +3087,13 @@ class WholesaleApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'update_wholesale_profile_request':
+                        (UpdateWholesaleProfileRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'update_wholesale_profile_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -2740,7 +3102,9 @@ class WholesaleApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -2758,6 +3122,7 @@ class WholesaleApi(object):
             params_map={
                 'all': [
                     'inventory_item_id',
+                    'update_wholesale_reserve_request',
                 ],
                 'required': [
                     'inventory_item_id',
@@ -2777,12 +3142,15 @@ class WholesaleApi(object):
                 'openapi_types': {
                     'inventory_item_id':
                         (str,),
+                    'update_wholesale_reserve_request':
+                        (UpdateWholesaleReserveRequest,),
                 },
                 'attribute_map': {
                     'inventory_item_id': 'inventoryItemId',
                 },
                 'location_map': {
                     'inventory_item_id': 'path',
+                    'update_wholesale_reserve_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -2791,7 +3159,9 @@ class WholesaleApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -2810,6 +3180,7 @@ class WholesaleApi(object):
 
 
         Keyword Args:
+            create_wholesale_buyer_invite_request (CreateWholesaleBuyerInviteRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -2882,6 +3253,7 @@ class WholesaleApi(object):
 
 
         Keyword Args:
+            create_wholesale_buyer_remove_request (CreateWholesaleBuyerRemoveRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -2954,6 +3326,7 @@ class WholesaleApi(object):
 
 
         Keyword Args:
+            create_wholesale_catalog_request (CreateWholesaleCatalogRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -3012,6 +3385,87 @@ class WholesaleApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         return self.create_wholesale_catalog_endpoint.call_with_http_info(**kwargs)
 
+    def create_wholesale_catalog_access_resend(
+        self,
+        id,
+        grant_id,
+        **kwargs
+    ):
+        """Email a pending catalog invite again (an invited address with no Crossly account yet). One send per invite every 15 minutes: 429 with Retry-After inside that window. grantId is the catalogs[].grantId of GET /wholesale/buyers. Uses the X-Storefront-Id store.  # noqa: E501
+
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.create_wholesale_catalog_access_resend(id, grant_id, async_req=True)
+        >>> result = thread.get()
+
+        Args:
+            id (str):
+            grant_id (str):
+
+        Keyword Args:
+            _return_http_data_only (bool): response data without head status
+                code and headers. Default is True.
+            _preload_content (bool): if False, the urllib3.HTTPResponse object
+                will be returned without reading/decoding response data.
+                Default is True.
+            _request_timeout (int/float/tuple): timeout setting for this request. If
+                one number provided, it will be total request timeout. It can also
+                be a pair (tuple) of (connection, read) timeouts.
+                Default is None.
+            _check_input_type (bool): specifies if type checking
+                should be done one the data sent to the server.
+                Default is True.
+            _check_return_type (bool): specifies if type checking
+                should be done one the data received from the server.
+                Default is True.
+            _spec_property_naming (bool): True if the variable names in the input data
+                are serialized names, as specified in the OpenAPI document.
+                False if the variable names in the input data
+                are pythonic names, e.g. snake case (default)
+            _content_type (str/None): force body content-type.
+                Default is None and content-type will be predicted by allowed
+                content-types and body.
+            _host_index (int/None): specifies the index of the server
+                that we want to use.
+                Default is read from the configuration.
+            async_req (bool): execute request asynchronously
+
+        Returns:
+            CreateWholesaleCatalogAccessResendResponse
+                If the method is called asynchronously, returns the request
+                thread.
+        """
+        kwargs['async_req'] = kwargs.get(
+            'async_req', False
+        )
+        kwargs['_return_http_data_only'] = kwargs.get(
+            '_return_http_data_only', True
+        )
+        kwargs['_preload_content'] = kwargs.get(
+            '_preload_content', True
+        )
+        kwargs['_request_timeout'] = kwargs.get(
+            '_request_timeout', None
+        )
+        kwargs['_check_input_type'] = kwargs.get(
+            '_check_input_type', True
+        )
+        kwargs['_check_return_type'] = kwargs.get(
+            '_check_return_type', True
+        )
+        kwargs['_spec_property_naming'] = kwargs.get(
+            '_spec_property_naming', False
+        )
+        kwargs['_content_type'] = kwargs.get(
+            '_content_type')
+        kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['id'] = \
+            id
+        kwargs['grant_id'] = \
+            grant_id
+        return self.create_wholesale_catalog_access_resend_endpoint.call_with_http_info(**kwargs)
+
     def create_wholesale_catalog_item(
         self,
         id,
@@ -3029,6 +3483,7 @@ class WholesaleApi(object):
             id (str):
 
         Keyword Args:
+            create_wholesale_catalog_item_request (CreateWholesaleCatalogItemRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -3103,6 +3558,7 @@ class WholesaleApi(object):
 
 
         Keyword Args:
+            create_wholesale_drop_request (CreateWholesaleDropRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -3255,6 +3711,7 @@ class WholesaleApi(object):
             id (str):
 
         Keyword Args:
+            create_wholesale_freight_request_answer_request (CreateWholesaleFreightRequestAnswerRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -3329,6 +3786,7 @@ class WholesaleApi(object):
 
 
         Keyword Args:
+            create_wholesale_group_request (CreateWholesaleGroupRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -3404,6 +3862,7 @@ class WholesaleApi(object):
             id (str):
 
         Keyword Args:
+            create_wholesale_buyer_remove_request (CreateWholesaleBuyerRemoveRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -3481,6 +3940,7 @@ class WholesaleApi(object):
             id (str):
 
         Keyword Args:
+            create_wholesale_invoice_credit_note_request (CreateWholesaleInvoiceCreditNoteRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -3635,6 +4095,7 @@ class WholesaleApi(object):
             id (str):
 
         Keyword Args:
+            create_wholesale_invoice_mark_paid_request (CreateWholesaleInvoiceMarkPaidRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -3866,6 +4327,7 @@ class WholesaleApi(object):
             id (str):
 
         Keyword Args:
+            note_request (NoteRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -3940,6 +4402,7 @@ class WholesaleApi(object):
 
 
         Keyword Args:
+            create_wholesale_profile_ships_from_validate_request (CreateWholesaleProfileShipsFromValidateRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -4015,6 +4478,7 @@ class WholesaleApi(object):
             id (str):
 
         Keyword Args:
+            create_wholesale_quote_answer_request (CreateWholesaleQuoteAnswerRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -4092,6 +4556,7 @@ class WholesaleApi(object):
             id (str):
 
         Keyword Args:
+            reason_request2 (ReasonRequest2): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -4169,6 +4634,7 @@ class WholesaleApi(object):
             id (str):
 
         Keyword Args:
+            create_wholesale_request_decide_request (CreateWholesaleRequestDecideRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -4243,6 +4709,7 @@ class WholesaleApi(object):
 
 
         Keyword Args:
+            create_wholesale_tier_bulk_request (CreateWholesaleTierBulkRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -4454,6 +4921,87 @@ class WholesaleApi(object):
         kwargs['id'] = \
             id
         return self.delete_wholesale_catalog_endpoint.call_with_http_info(**kwargs)
+
+    def delete_wholesale_catalog_access(
+        self,
+        id,
+        grant_id,
+        **kwargs
+    ):
+        """Revoke one buyer's (or invited address's) access to this ONE catalog; their other catalogs, terms, groups and invoices are kept. /wholesale/buyers/remove revokes every catalog. Uses the X-Storefront-Id store.  # noqa: E501
+
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.delete_wholesale_catalog_access(id, grant_id, async_req=True)
+        >>> result = thread.get()
+
+        Args:
+            id (str):
+            grant_id (str):
+
+        Keyword Args:
+            _return_http_data_only (bool): response data without head status
+                code and headers. Default is True.
+            _preload_content (bool): if False, the urllib3.HTTPResponse object
+                will be returned without reading/decoding response data.
+                Default is True.
+            _request_timeout (int/float/tuple): timeout setting for this request. If
+                one number provided, it will be total request timeout. It can also
+                be a pair (tuple) of (connection, read) timeouts.
+                Default is None.
+            _check_input_type (bool): specifies if type checking
+                should be done one the data sent to the server.
+                Default is True.
+            _check_return_type (bool): specifies if type checking
+                should be done one the data received from the server.
+                Default is True.
+            _spec_property_naming (bool): True if the variable names in the input data
+                are serialized names, as specified in the OpenAPI document.
+                False if the variable names in the input data
+                are pythonic names, e.g. snake case (default)
+            _content_type (str/None): force body content-type.
+                Default is None and content-type will be predicted by allowed
+                content-types and body.
+            _host_index (int/None): specifies the index of the server
+                that we want to use.
+                Default is read from the configuration.
+            async_req (bool): execute request asynchronously
+
+        Returns:
+            DeleteWholesaleCatalogAccessResponse
+                If the method is called asynchronously, returns the request
+                thread.
+        """
+        kwargs['async_req'] = kwargs.get(
+            'async_req', False
+        )
+        kwargs['_return_http_data_only'] = kwargs.get(
+            '_return_http_data_only', True
+        )
+        kwargs['_preload_content'] = kwargs.get(
+            '_preload_content', True
+        )
+        kwargs['_request_timeout'] = kwargs.get(
+            '_request_timeout', None
+        )
+        kwargs['_check_input_type'] = kwargs.get(
+            '_check_input_type', True
+        )
+        kwargs['_check_return_type'] = kwargs.get(
+            '_check_return_type', True
+        )
+        kwargs['_spec_property_naming'] = kwargs.get(
+            '_spec_property_naming', False
+        )
+        kwargs['_content_type'] = kwargs.get(
+            '_content_type')
+        kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['id'] = \
+            id
+        kwargs['grant_id'] = \
+            grant_id
+        return self.delete_wholesale_catalog_access_endpoint.call_with_http_info(**kwargs)
 
     def delete_wholesale_catalog_item(
         self,
@@ -5386,6 +5934,9 @@ class WholesaleApi(object):
 
 
         Keyword Args:
+            catalog_id (str): [optional]
+            platform_listing_id (str): [optional]
+            storefront_id (str): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -5679,6 +6230,7 @@ class WholesaleApi(object):
 
 
         Keyword Args:
+            status (str): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -5895,6 +6447,9 @@ class WholesaleApi(object):
 
 
         Keyword Args:
+            status (str): [optional]
+            buyer_user_id (str): [optional]
+            limit (float): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -6039,6 +6594,7 @@ class WholesaleApi(object):
 
 
         Keyword Args:
+            status (str): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -6258,6 +6814,7 @@ class WholesaleApi(object):
             buyer_user_id (str):
 
         Keyword Args:
+            update_wholesale_buyer_term_request (UpdateWholesaleBuyerTermRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -6335,6 +6892,7 @@ class WholesaleApi(object):
             id (str):
 
         Keyword Args:
+            update_wholesale_catalog_request (UpdateWholesaleCatalogRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -6412,6 +6970,7 @@ class WholesaleApi(object):
             id (str):
 
         Keyword Args:
+            update_wholesale_catalog_item_request (UpdateWholesaleCatalogItemRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -6491,6 +7050,7 @@ class WholesaleApi(object):
             platform_listing_id (str):
 
         Keyword Args:
+            update_wholesale_catalog_item_by_platform_listing_id_request (UpdateWholesaleCatalogItemByPlatformListingIdRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -6570,6 +7130,7 @@ class WholesaleApi(object):
             id (str):
 
         Keyword Args:
+            update_live_stream_lineup_request (UpdateLiveStreamLineupRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -6647,6 +7208,7 @@ class WholesaleApi(object):
             id (str):
 
         Keyword Args:
+            update_wholesale_drop_request (UpdateWholesaleDropRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -6724,6 +7286,7 @@ class WholesaleApi(object):
             id (str):
 
         Keyword Args:
+            update_wholesale_group_request (UpdateWholesaleGroupRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -6801,6 +7364,7 @@ class WholesaleApi(object):
             platform_listing_id (str):
 
         Keyword Args:
+            update_wholesale_listing_tier_request (UpdateWholesaleListingTierRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -6875,6 +7439,7 @@ class WholesaleApi(object):
 
 
         Keyword Args:
+            update_wholesale_profile_request (UpdateWholesaleProfileRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -6950,6 +7515,7 @@ class WholesaleApi(object):
             inventory_item_id (str):
 
         Keyword Args:
+            update_wholesale_reserve_request (UpdateWholesaleReserveRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object

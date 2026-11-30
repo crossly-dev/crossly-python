@@ -110,16 +110,16 @@ class ListWorldJobBoardItem(ModelNormal):
             'id': (str,),  # noqa: E501
             'created_at': (str,),  # noqa: E501
             'status': (str,),  # noqa: E501
+            'role': (str,),  # noqa: E501
             'title': (str,),  # noqa: E501
             'ends_at': (str,),  # noqa: E501
-            'role': (str,),  # noqa: E501
             'target': (WorldStaffPostingResponseDataTarget,),  # noqa: E501
             'starts_at': (str,),  # noqa: E501
             'timezone': (str,),  # noqa: E501
             'visibility': (str,),  # noqa: E501
             'recurrence': (WorldStaffPostingResponseDataRecurrence,),  # noqa: E501
-            'pay': (WorldStaffPostingResponseDataPay,),  # noqa: E501
             'check_in': (WorldStaffPostingResponseDataCheckIn,),  # noqa: E501
+            'pay': (WorldStaffPostingResponseDataPay,),  # noqa: E501
             'no_show': (PenaltyRepStrikesToBlock,),  # noqa: E501
             'required_badges': ([str],),  # noqa: E501
             'max_staff': (float,),  # noqa: E501
@@ -142,16 +142,16 @@ class ListWorldJobBoardItem(ModelNormal):
         'id': 'id',  # noqa: E501
         'created_at': 'createdAt',  # noqa: E501
         'status': 'status',  # noqa: E501
+        'role': 'role',  # noqa: E501
         'title': 'title',  # noqa: E501
         'ends_at': 'endsAt',  # noqa: E501
-        'role': 'role',  # noqa: E501
         'target': 'target',  # noqa: E501
         'starts_at': 'startsAt',  # noqa: E501
         'timezone': 'timezone',  # noqa: E501
         'visibility': 'visibility',  # noqa: E501
         'recurrence': 'recurrence',  # noqa: E501
-        'pay': 'pay',  # noqa: E501
         'check_in': 'checkIn',  # noqa: E501
+        'pay': 'pay',  # noqa: E501
         'no_show': 'noShow',  # noqa: E501
         'required_badges': 'requiredBadges',  # noqa: E501
         'max_staff': 'maxStaff',  # noqa: E501
@@ -170,7 +170,7 @@ class ListWorldJobBoardItem(ModelNormal):
 
     @classmethod
     @convert_js_args_to_python_args
-    def _from_openapi_data(cls, employer, open_seats, id, created_at, status, title, ends_at, role, target, starts_at, timezone, visibility, recurrence, pay, check_in, no_show, required_badges, max_staff, *args, **kwargs):  # noqa: E501
+    def _from_openapi_data(cls, employer, open_seats, id, created_at, status, role, title, ends_at, target, starts_at, timezone, visibility, recurrence, check_in, pay, no_show, required_badges, max_staff, *args, **kwargs):  # noqa: E501
         """ListWorldJobBoardItem - a model defined in OpenAPI
 
         Args:
@@ -179,16 +179,16 @@ class ListWorldJobBoardItem(ModelNormal):
             id (str):
             created_at (str):
             status (str):
+            role (str):
             title (str):
             ends_at (str):
-            role (str):
             target (WorldStaffPostingResponseDataTarget):
             starts_at (str):
             timezone (str):
             visibility (str):
             recurrence (WorldStaffPostingResponseDataRecurrence):
-            pay (WorldStaffPostingResponseDataPay):
             check_in (WorldStaffPostingResponseDataCheckIn):
+            pay (WorldStaffPostingResponseDataPay):
             no_show (PenaltyRepStrikesToBlock):
             required_badges ([str]):
             max_staff (float):
@@ -262,16 +262,16 @@ class ListWorldJobBoardItem(ModelNormal):
         self.id = id
         self.created_at = created_at
         self.status = status
+        self.role = role
         self.title = title
         self.ends_at = ends_at
-        self.role = role
         self.target = target
         self.starts_at = starts_at
         self.timezone = timezone
         self.visibility = visibility
         self.recurrence = recurrence
-        self.pay = pay
         self.check_in = check_in
+        self.pay = pay
         self.no_show = no_show
         self.required_badges = required_badges
         self.max_staff = max_staff
@@ -295,7 +295,7 @@ class ListWorldJobBoardItem(ModelNormal):
     ])
 
     @convert_js_args_to_python_args
-    def __init__(self, employer, open_seats, id, created_at, status, title, ends_at, role, target, starts_at, timezone, visibility, recurrence, pay, check_in, no_show, required_badges, max_staff, *args, **kwargs):  # noqa: E501
+    def __init__(self, employer, open_seats, id, created_at, status, role, title, ends_at, target, starts_at, timezone, visibility, recurrence, check_in, pay, no_show, required_badges, max_staff, *args, **kwargs):  # noqa: E501
         """ListWorldJobBoardItem - a model defined in OpenAPI
 
         Args:
@@ -304,16 +304,16 @@ class ListWorldJobBoardItem(ModelNormal):
             id (str):
             created_at (str):
             status (str):
+            role (str):
             title (str):
             ends_at (str):
-            role (str):
             target (WorldStaffPostingResponseDataTarget):
             starts_at (str):
             timezone (str):
             visibility (str):
             recurrence (WorldStaffPostingResponseDataRecurrence):
-            pay (WorldStaffPostingResponseDataPay):
             check_in (WorldStaffPostingResponseDataCheckIn):
+            pay (WorldStaffPostingResponseDataPay):
             no_show (PenaltyRepStrikesToBlock):
             required_badges ([str]):
             max_staff (float):
@@ -385,16 +385,16 @@ class ListWorldJobBoardItem(ModelNormal):
         self.id = id
         self.created_at = created_at
         self.status = status
+        self.role = role
         self.title = title
         self.ends_at = ends_at
-        self.role = role
         self.target = target
         self.starts_at = starts_at
         self.timezone = timezone
         self.visibility = visibility
         self.recurrence = recurrence
-        self.pay = pay
         self.check_in = check_in
+        self.pay = pay
         self.no_show = no_show
         self.required_badges = required_badges
         self.max_staff = max_staff

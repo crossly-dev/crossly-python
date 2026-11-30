@@ -52,9 +52,9 @@ class ListDiscountCodesItemRulesChannelsItem(ModelSimple):
 
     allowed_values = {
         ('value',): {
+            'STOREFRONT': "storefront",
             'LIVE': "live",
             'MARKETPLACE': "marketplace",
-            'STOREFRONT': "storefront",
             'RENTALS': "rentals",
             'WORLD': "world",
             'WEBSITE': "website",
@@ -110,10 +110,10 @@ class ListDiscountCodesItemRulesChannelsItem(ModelSimple):
         Note that value can be passed either in args or in kwargs, but not in both.
 
         Args:
-            args[0] (str):, must be one of ["live", "marketplace", "storefront", "rentals", "world", "website", "pos", ]  # noqa: E501
+            args[0] (str):, must be one of ["storefront", "live", "marketplace", "rentals", "world", "website", "pos", ]  # noqa: E501
 
         Keyword Args:
-            value (str):, must be one of ["live", "marketplace", "storefront", "rentals", "world", "website", "pos", ]  # noqa: E501
+            value (str):, must be one of ["storefront", "live", "marketplace", "rentals", "world", "website", "pos", ]  # noqa: E501
             _check_type (bool): if True, values for parameters in openapi_types
                                 will be type checked and a TypeError will be
                                 raised if the wrong type is input.
@@ -200,10 +200,10 @@ class ListDiscountCodesItemRulesChannelsItem(ModelSimple):
         Note that value can be passed either in args or in kwargs, but not in both.
 
         Args:
-            args[0] (str):, must be one of ["live", "marketplace", "storefront", "rentals", "world", "website", "pos", ]  # noqa: E501
+            args[0] (str):, must be one of ["storefront", "live", "marketplace", "rentals", "world", "website", "pos", ]  # noqa: E501
 
         Keyword Args:
-            value (str):, must be one of ["live", "marketplace", "storefront", "rentals", "world", "website", "pos", ]  # noqa: E501
+            value (str):, must be one of ["storefront", "live", "marketplace", "rentals", "world", "website", "pos", ]  # noqa: E501
             _check_type (bool): if True, values for parameters in openapi_types
                                 will be type checked and a TypeError will be
                                 raised if the wrong type is input.

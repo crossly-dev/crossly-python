@@ -86,6 +86,7 @@ class CreateDetectedEventRuleReorderResponseDataFilter(ModelNormal):
             'apps': ([str], none_type,),  # noqa: E501
             'tags': ([str], none_type,),  # noqa: E501
             'item_ids': ([str], none_type,),  # noqa: E501
+            'storefronts': ([str], none_type,),  # noqa: E501
         }
 
     @cached_property
@@ -100,6 +101,7 @@ class CreateDetectedEventRuleReorderResponseDataFilter(ModelNormal):
         'apps': 'apps',  # noqa: E501
         'tags': 'tags',  # noqa: E501
         'item_ids': 'itemIds',  # noqa: E501
+        'storefronts': 'storefronts',  # noqa: E501
     }
 
     read_only_vars = {
@@ -151,6 +153,7 @@ class CreateDetectedEventRuleReorderResponseDataFilter(ModelNormal):
             apps ([str], none_type): [optional]  # noqa: E501
             tags ([str], none_type): [optional]  # noqa: E501
             item_ids ([str], none_type): [optional]  # noqa: E501
+            storefronts ([str], none_type): The stores this rule applies in (storefront ids); unset = every store of the account. \"Copy to other stores…\" writes a copy limited to each target store (api-sale detected-events/copy-rule.ts).. [optional]  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)
@@ -241,6 +244,7 @@ class CreateDetectedEventRuleReorderResponseDataFilter(ModelNormal):
             apps ([str], none_type): [optional]  # noqa: E501
             tags ([str], none_type): [optional]  # noqa: E501
             item_ids ([str], none_type): [optional]  # noqa: E501
+            storefronts ([str], none_type): The stores this rule applies in (storefront ids); unset = every store of the account. \"Copy to other stores…\" writes a copy limited to each target store (api-sale detected-events/copy-rule.ts).. [optional]  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)

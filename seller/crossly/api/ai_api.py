@@ -21,21 +21,44 @@ from crossly.model_utils import (  # noqa: F401
     none_type,
     validate_and_convert_types
 )
+from crossly.model.ai.create_ai_categorize_request import CreateAiCategorizeRequest
 from crossly.model.ai.create_ai_categorize_response import CreateAiCategorizeResponse
+from crossly.model.ai.create_ai_copy_request import CreateAiCopyRequest
+from crossly.model.ai.create_ai_copy_response import CreateAiCopyResponse
+from crossly.model.ai.create_ai_enhance_description_request import CreateAiEnhanceDescriptionRequest
 from crossly.model.ai.create_ai_enhance_description_response import CreateAiEnhanceDescriptionResponse
+from crossly.model.ai.create_ai_enhance_listing_request import CreateAiEnhanceListingRequest
 from crossly.model.ai.create_ai_enhance_listing_response import CreateAiEnhanceListingResponse
+from crossly.model.ai.create_ai_enhance_title_request import CreateAiEnhanceTitleRequest
 from crossly.model.ai.create_ai_enhance_title_response import CreateAiEnhanceTitleResponse
+from crossly.model.ai.create_ai_extract_receipt_request import CreateAiExtractReceiptRequest
 from crossly.model.ai.create_ai_extract_receipt_response import CreateAiExtractReceiptResponse
+from crossly.model.ai.create_ai_generate_listing_request import CreateAiGenerateListingRequest
+from crossly.model.ai.create_ai_help_request import CreateAiHelpRequest
 from crossly.model.ai.create_ai_help_response import CreateAiHelpResponse
+from crossly.model.ai.create_ai_key_request import CreateAiKeyRequest
+from crossly.model.ai.create_ai_key_response import CreateAiKeyResponse
+from crossly.model.ai.create_ai_key_test_request import CreateAiKeyTestRequest
+from crossly.model.ai.create_ai_key_test_response import CreateAiKeyTestResponse
+from crossly.model.ai.create_ai_magic_listing_request import CreateAiMagicListingRequest
 from crossly.model.ai.create_ai_magic_listing_response import CreateAiMagicListingResponse
 from crossly.model.ai.create_ai_test_key_response import CreateAiTestKeyResponse
+from crossly.model.listing.create_listing_ai_image_prompt_request import CreateListingAiImagePromptRequest
 from crossly.model.listing.create_listing_ai_image_prompt_response import CreateListingAiImagePromptResponse
+from crossly.model.listing.create_listing_ai_image_request import CreateListingAiImageRequest
 from crossly.model.listing.create_listing_ai_image_response import CreateListingAiImageResponse
 from crossly.model.common.error import Error
+from crossly.model.ai.get_ai_key_response import GetAiKeyResponse
 from crossly.model.ai.get_ai_provider_response import GetAiProviderResponse
+from crossly.model.ai.get_ai_routing_response import GetAiRoutingResponse
 from crossly.model.ai.get_ai_status_response import GetAiStatusResponse
 from crossly.model.common.success_response import SuccessResponse
+from crossly.model.ai.update_ai_image_config_request import UpdateAiImageConfigRequest
 from crossly.model.ai.update_ai_image_config_response import UpdateAiImageConfigResponse
+from crossly.model.ai.update_ai_key_by_id_request import UpdateAiKeyByIdRequest
+from crossly.model.ai.update_ai_key_request import UpdateAiKeyRequest
+from crossly.model.ai.update_ai_routing_request import UpdateAiRoutingRequest
+from crossly.model.ai.update_ai_routing_response import UpdateAiRoutingResponse
 
 
 class AIApi(object):
@@ -62,8 +85,11 @@ class AIApi(object):
             },
             params_map={
                 'all': [
+                    'create_ai_categorize_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_ai_categorize_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -77,10 +103,13 @@ class AIApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_ai_categorize_request':
+                        (CreateAiCategorizeRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_ai_categorize_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -89,7 +118,9 @@ class AIApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -106,6 +137,59 @@ class AIApi(object):
             },
             params_map={
                 'all': [
+                    'create_ai_extract_receipt_request',
+                ],
+                'required': [
+                    'create_ai_extract_receipt_request',
+                ],
+                'nullable': [
+                ],
+                'enum': [
+                ],
+                'validation': [
+                ]
+            },
+            root_map={
+                'validations': {
+                },
+                'allowed_values': {
+                },
+                'openapi_types': {
+                    'create_ai_extract_receipt_request':
+                        (CreateAiExtractReceiptRequest,),
+                },
+                'attribute_map': {
+                },
+                'location_map': {
+                    'create_ai_extract_receipt_request': 'body',
+                },
+                'collection_format_map': {
+                }
+            },
+            headers_map={
+                'accept': [
+                    'application/json'
+                ],
+                'content_type': [
+                    'application/json'
+                ]
+            },
+            api_client=api_client
+        )
+        self.create_ai_copy_endpoint = _Endpoint(
+            settings={
+                'response_type': (CreateAiCopyResponse,),
+                'auth': [
+                    'PersonalAccessToken'
+                ],
+                'endpoint_path': '/v1/ai/copy',
+                'operation_id': 'create_ai_copy',
+                'http_method': 'POST',
+                'servers': None,
+            },
+            params_map={
+                'all': [
+                    'create_ai_copy_request',
                 ],
                 'required': [],
                 'nullable': [
@@ -121,10 +205,13 @@ class AIApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_ai_copy_request':
+                        (CreateAiCopyRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_ai_copy_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -133,7 +220,9 @@ class AIApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -150,8 +239,11 @@ class AIApi(object):
             },
             params_map={
                 'all': [
+                    'create_ai_enhance_description_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_ai_enhance_description_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -165,10 +257,13 @@ class AIApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_ai_enhance_description_request':
+                        (CreateAiEnhanceDescriptionRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_ai_enhance_description_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -177,7 +272,9 @@ class AIApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -194,8 +291,11 @@ class AIApi(object):
             },
             params_map={
                 'all': [
+                    'create_ai_enhance_listing_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_ai_enhance_listing_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -209,10 +309,13 @@ class AIApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_ai_enhance_listing_request':
+                        (CreateAiEnhanceListingRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_ai_enhance_listing_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -221,7 +324,9 @@ class AIApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -238,8 +343,11 @@ class AIApi(object):
             },
             params_map={
                 'all': [
+                    'create_ai_enhance_title_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_ai_enhance_title_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -253,10 +361,13 @@ class AIApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_ai_enhance_title_request':
+                        (CreateAiEnhanceTitleRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_ai_enhance_title_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -265,7 +376,9 @@ class AIApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -282,8 +395,11 @@ class AIApi(object):
             },
             params_map={
                 'all': [
+                    'create_ai_extract_receipt_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_ai_extract_receipt_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -297,10 +413,13 @@ class AIApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_ai_extract_receipt_request':
+                        (CreateAiExtractReceiptRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_ai_extract_receipt_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -309,7 +428,9 @@ class AIApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -326,8 +447,11 @@ class AIApi(object):
             },
             params_map={
                 'all': [
+                    'create_ai_generate_listing_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_ai_generate_listing_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -341,10 +465,13 @@ class AIApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_ai_generate_listing_request':
+                        (CreateAiGenerateListingRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_ai_generate_listing_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -353,7 +480,9 @@ class AIApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -370,6 +499,59 @@ class AIApi(object):
             },
             params_map={
                 'all': [
+                    'create_ai_help_request',
+                ],
+                'required': [
+                    'create_ai_help_request',
+                ],
+                'nullable': [
+                ],
+                'enum': [
+                ],
+                'validation': [
+                ]
+            },
+            root_map={
+                'validations': {
+                },
+                'allowed_values': {
+                },
+                'openapi_types': {
+                    'create_ai_help_request':
+                        (CreateAiHelpRequest,),
+                },
+                'attribute_map': {
+                },
+                'location_map': {
+                    'create_ai_help_request': 'body',
+                },
+                'collection_format_map': {
+                }
+            },
+            headers_map={
+                'accept': [
+                    'application/json'
+                ],
+                'content_type': [
+                    'application/json'
+                ]
+            },
+            api_client=api_client
+        )
+        self.create_ai_key_endpoint = _Endpoint(
+            settings={
+                'response_type': (CreateAiKeyResponse,),
+                'auth': [
+                    'PersonalAccessToken'
+                ],
+                'endpoint_path': '/v1/ai/keys',
+                'operation_id': 'create_ai_key',
+                'http_method': 'POST',
+                'servers': None,
+            },
+            params_map={
+                'all': [
+                    'create_ai_key_request',
                 ],
                 'required': [],
                 'nullable': [
@@ -385,10 +567,116 @@ class AIApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_ai_key_request':
+                        (CreateAiKeyRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_ai_key_request': 'body',
+                },
+                'collection_format_map': {
+                }
+            },
+            headers_map={
+                'accept': [
+                    'application/json'
+                ],
+                'content_type': [
+                    'application/json'
+                ]
+            },
+            api_client=api_client
+        )
+        self.create_ai_key_test_endpoint = _Endpoint(
+            settings={
+                'response_type': (CreateAiKeyTestResponse,),
+                'auth': [
+                    'PersonalAccessToken'
+                ],
+                'endpoint_path': '/v1/ai/keys/test',
+                'operation_id': 'create_ai_key_test',
+                'http_method': 'POST',
+                'servers': None,
+            },
+            params_map={
+                'all': [
+                    'create_ai_key_test_request',
+                ],
+                'required': [],
+                'nullable': [
+                ],
+                'enum': [
+                ],
+                'validation': [
+                ]
+            },
+            root_map={
+                'validations': {
+                },
+                'allowed_values': {
+                },
+                'openapi_types': {
+                    'create_ai_key_test_request':
+                        (CreateAiKeyTestRequest,),
+                },
+                'attribute_map': {
+                },
+                'location_map': {
+                    'create_ai_key_test_request': 'body',
+                },
+                'collection_format_map': {
+                }
+            },
+            headers_map={
+                'accept': [
+                    'application/json'
+                ],
+                'content_type': [
+                    'application/json'
+                ]
+            },
+            api_client=api_client
+        )
+        self.create_ai_key_test_by_id_endpoint = _Endpoint(
+            settings={
+                'response_type': (CreateAiKeyTestResponse,),
+                'auth': [
+                    'PersonalAccessToken'
+                ],
+                'endpoint_path': '/v1/ai/keys/{id}/test',
+                'operation_id': 'create_ai_key_test_by_id',
+                'http_method': 'POST',
+                'servers': None,
+            },
+            params_map={
+                'all': [
+                    'id',
+                ],
+                'required': [
+                    'id',
+                ],
+                'nullable': [
+                ],
+                'enum': [
+                ],
+                'validation': [
+                ]
+            },
+            root_map={
+                'validations': {
+                },
+                'allowed_values': {
+                },
+                'openapi_types': {
+                    'id':
+                        (str,),
+                },
+                'attribute_map': {
+                    'id': 'id',
+                },
+                'location_map': {
+                    'id': 'path',
                 },
                 'collection_format_map': {
                 }
@@ -414,8 +702,11 @@ class AIApi(object):
             },
             params_map={
                 'all': [
+                    'create_ai_magic_listing_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_ai_magic_listing_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -429,10 +720,13 @@ class AIApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_ai_magic_listing_request':
+                        (CreateAiMagicListingRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_ai_magic_listing_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -441,7 +735,9 @@ class AIApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -458,8 +754,11 @@ class AIApi(object):
             },
             params_map={
                 'all': [
+                    'update_ai_key_request',
                 ],
-                'required': [],
+                'required': [
+                    'update_ai_key_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -473,10 +772,13 @@ class AIApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'update_ai_key_request':
+                        (UpdateAiKeyRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'update_ai_key_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -485,7 +787,9 @@ class AIApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -502,6 +806,7 @@ class AIApi(object):
             },
             params_map={
                 'all': [
+                    'create_listing_ai_image_request',
                 ],
                 'required': [],
                 'nullable': [
@@ -517,10 +822,13 @@ class AIApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_listing_ai_image_request':
+                        (CreateListingAiImageRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_listing_ai_image_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -529,7 +837,9 @@ class AIApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -546,6 +856,7 @@ class AIApi(object):
             },
             params_map={
                 'all': [
+                    'create_listing_ai_image_prompt_request',
                 ],
                 'required': [],
                 'nullable': [
@@ -561,10 +872,13 @@ class AIApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_listing_ai_image_prompt_request':
+                        (CreateListingAiImagePromptRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_listing_ai_image_prompt_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -573,7 +887,9 @@ class AIApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -586,6 +902,118 @@ class AIApi(object):
                 'endpoint_path': '/v1/ai/key',
                 'operation_id': 'delete_ai_key',
                 'http_method': 'DELETE',
+                'servers': None,
+            },
+            params_map={
+                'all': [
+                    'provider',
+                ],
+                'required': [],
+                'nullable': [
+                ],
+                'enum': [
+                    'provider',
+                ],
+                'validation': [
+                ]
+            },
+            root_map={
+                'validations': {
+                },
+                'allowed_values': {
+                    ('provider',): {
+
+                        "CUSTOM": "custom",
+                        "OPENAI": "openai",
+                        "ANTHROPIC": "anthropic",
+                        "GOOGLE": "google",
+                        "GROQ": "groq",
+                        "OPENROUTER": "openrouter",
+                        "XAI": "xai",
+                        "TOGETHER": "together"
+                    },
+                },
+                'openapi_types': {
+                    'provider':
+                        (str,),
+                },
+                'attribute_map': {
+                    'provider': 'provider',
+                },
+                'location_map': {
+                    'provider': 'query',
+                },
+                'collection_format_map': {
+                }
+            },
+            headers_map={
+                'accept': [
+                    'application/json'
+                ],
+                'content_type': [],
+            },
+            api_client=api_client
+        )
+        self.delete_ai_key_by_id_endpoint = _Endpoint(
+            settings={
+                'response_type': (SuccessResponse,),
+                'auth': [
+                    'PersonalAccessToken'
+                ],
+                'endpoint_path': '/v1/ai/keys/{id}',
+                'operation_id': 'delete_ai_key_by_id',
+                'http_method': 'DELETE',
+                'servers': None,
+            },
+            params_map={
+                'all': [
+                    'id',
+                ],
+                'required': [
+                    'id',
+                ],
+                'nullable': [
+                ],
+                'enum': [
+                ],
+                'validation': [
+                ]
+            },
+            root_map={
+                'validations': {
+                },
+                'allowed_values': {
+                },
+                'openapi_types': {
+                    'id':
+                        (str,),
+                },
+                'attribute_map': {
+                    'id': 'id',
+                },
+                'location_map': {
+                    'id': 'path',
+                },
+                'collection_format_map': {
+                }
+            },
+            headers_map={
+                'accept': [
+                    'application/json'
+                ],
+                'content_type': [],
+            },
+            api_client=api_client
+        )
+        self.get_ai_key_endpoint = _Endpoint(
+            settings={
+                'response_type': (GetAiKeyResponse,),
+                'auth': [
+                    'PersonalAccessToken'
+                ],
+                'endpoint_path': '/v1/ai/keys',
+                'operation_id': 'get_ai_key',
+                'http_method': 'GET',
                 'servers': None,
             },
             params_map={
@@ -629,6 +1057,50 @@ class AIApi(object):
                 ],
                 'endpoint_path': '/v1/ai/providers',
                 'operation_id': 'get_ai_provider',
+                'http_method': 'GET',
+                'servers': None,
+            },
+            params_map={
+                'all': [
+                ],
+                'required': [],
+                'nullable': [
+                ],
+                'enum': [
+                ],
+                'validation': [
+                ]
+            },
+            root_map={
+                'validations': {
+                },
+                'allowed_values': {
+                },
+                'openapi_types': {
+                },
+                'attribute_map': {
+                },
+                'location_map': {
+                },
+                'collection_format_map': {
+                }
+            },
+            headers_map={
+                'accept': [
+                    'application/json'
+                ],
+                'content_type': [],
+            },
+            api_client=api_client
+        )
+        self.get_ai_routing_endpoint = _Endpoint(
+            settings={
+                'response_type': (GetAiRoutingResponse,),
+                'auth': [
+                    'PersonalAccessToken'
+                ],
+                'endpoint_path': '/v1/ai/routing',
+                'operation_id': 'get_ai_routing',
                 'http_method': 'GET',
                 'servers': None,
             },
@@ -722,6 +1194,7 @@ class AIApi(object):
             },
             params_map={
                 'all': [
+                    'update_ai_image_config_request',
                 ],
                 'required': [],
                 'nullable': [
@@ -737,10 +1210,13 @@ class AIApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'update_ai_image_config_request':
+                        (UpdateAiImageConfigRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'update_ai_image_config_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -749,7 +1225,9 @@ class AIApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -766,8 +1244,11 @@ class AIApi(object):
             },
             params_map={
                 'all': [
+                    'update_ai_key_request',
                 ],
-                'required': [],
+                'required': [
+                    'update_ai_key_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -781,10 +1262,13 @@ class AIApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'update_ai_key_request':
+                        (UpdateAiKeyRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'update_ai_key_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -793,13 +1277,130 @@ class AIApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
+            },
+            api_client=api_client
+        )
+        self.update_ai_key_by_id_endpoint = _Endpoint(
+            settings={
+                'response_type': (CreateAiKeyResponse,),
+                'auth': [
+                    'PersonalAccessToken'
+                ],
+                'endpoint_path': '/v1/ai/keys/{id}',
+                'operation_id': 'update_ai_key_by_id',
+                'http_method': 'PATCH',
+                'servers': None,
+            },
+            params_map={
+                'all': [
+                    'id',
+                    'update_ai_key_by_id_request',
+                ],
+                'required': [
+                    'id',
+                ],
+                'nullable': [
+                ],
+                'enum': [
+                ],
+                'validation': [
+                ]
+            },
+            root_map={
+                'validations': {
+                },
+                'allowed_values': {
+                },
+                'openapi_types': {
+                    'id':
+                        (str,),
+                    'update_ai_key_by_id_request':
+                        (UpdateAiKeyByIdRequest,),
+                },
+                'attribute_map': {
+                    'id': 'id',
+                },
+                'location_map': {
+                    'id': 'path',
+                    'update_ai_key_by_id_request': 'body',
+                },
+                'collection_format_map': {
+                }
+            },
+            headers_map={
+                'accept': [
+                    'application/json'
+                ],
+                'content_type': [
+                    'application/json'
+                ]
+            },
+            api_client=api_client
+        )
+        self.update_ai_routing_endpoint = _Endpoint(
+            settings={
+                'response_type': (UpdateAiRoutingResponse,),
+                'auth': [
+                    'PersonalAccessToken'
+                ],
+                'endpoint_path': '/v1/ai/routing/{scope}',
+                'operation_id': 'update_ai_routing',
+                'http_method': 'PUT',
+                'servers': None,
+            },
+            params_map={
+                'all': [
+                    'scope',
+                    'update_ai_routing_request',
+                ],
+                'required': [
+                    'scope',
+                ],
+                'nullable': [
+                ],
+                'enum': [
+                ],
+                'validation': [
+                ]
+            },
+            root_map={
+                'validations': {
+                },
+                'allowed_values': {
+                },
+                'openapi_types': {
+                    'scope':
+                        (str,),
+                    'update_ai_routing_request':
+                        (UpdateAiRoutingRequest,),
+                },
+                'attribute_map': {
+                    'scope': 'scope',
+                },
+                'location_map': {
+                    'scope': 'path',
+                    'update_ai_routing_request': 'body',
+                },
+                'collection_format_map': {
+                }
+            },
+            headers_map={
+                'accept': [
+                    'application/json'
+                ],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
 
     def create_ai_categorize(
         self,
+        create_ai_categorize_request,
         **kwargs
     ):
         """Taxonomy guess from a single image URL.  # noqa: E501
@@ -807,9 +1408,11 @@ class AIApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_ai_categorize(async_req=True)
+        >>> thread = api.create_ai_categorize(create_ai_categorize_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_ai_categorize_request (CreateAiCategorizeRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -868,10 +1471,13 @@ class AIApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_ai_categorize_request'] = \
+            create_ai_categorize_request
         return self.create_ai_categorize_endpoint.call_with_http_info(**kwargs)
 
     def create_ai_categorize_from_image(
         self,
+        create_ai_extract_receipt_request,
         **kwargs
     ):
         """Taxonomy guess from a single base64 image.  # noqa: E501
@@ -879,9 +1485,11 @@ class AIApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_ai_categorize_from_image(async_req=True)
+        >>> thread = api.create_ai_categorize_from_image(create_ai_extract_receipt_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_ai_extract_receipt_request (CreateAiExtractReceiptRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -940,10 +1548,86 @@ class AIApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_ai_extract_receipt_request'] = \
+            create_ai_extract_receipt_request
         return self.create_ai_categorize_from_image_endpoint.call_with_http_info(**kwargs)
+
+    def create_ai_copy(
+        self,
+        **kwargs
+    ):
+        """Draft store copy (ads, branding, policy wording, lookbook copy) from the facts you give, on your AI key.  # noqa: E501
+
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.create_ai_copy(async_req=True)
+        >>> result = thread.get()
+
+
+        Keyword Args:
+            create_ai_copy_request (CreateAiCopyRequest): [optional]
+            _return_http_data_only (bool): response data without head status
+                code and headers. Default is True.
+            _preload_content (bool): if False, the urllib3.HTTPResponse object
+                will be returned without reading/decoding response data.
+                Default is True.
+            _request_timeout (int/float/tuple): timeout setting for this request. If
+                one number provided, it will be total request timeout. It can also
+                be a pair (tuple) of (connection, read) timeouts.
+                Default is None.
+            _check_input_type (bool): specifies if type checking
+                should be done one the data sent to the server.
+                Default is True.
+            _check_return_type (bool): specifies if type checking
+                should be done one the data received from the server.
+                Default is True.
+            _spec_property_naming (bool): True if the variable names in the input data
+                are serialized names, as specified in the OpenAPI document.
+                False if the variable names in the input data
+                are pythonic names, e.g. snake case (default)
+            _content_type (str/None): force body content-type.
+                Default is None and content-type will be predicted by allowed
+                content-types and body.
+            _host_index (int/None): specifies the index of the server
+                that we want to use.
+                Default is read from the configuration.
+            async_req (bool): execute request asynchronously
+
+        Returns:
+            CreateAiCopyResponse
+                If the method is called asynchronously, returns the request
+                thread.
+        """
+        kwargs['async_req'] = kwargs.get(
+            'async_req', False
+        )
+        kwargs['_return_http_data_only'] = kwargs.get(
+            '_return_http_data_only', True
+        )
+        kwargs['_preload_content'] = kwargs.get(
+            '_preload_content', True
+        )
+        kwargs['_request_timeout'] = kwargs.get(
+            '_request_timeout', None
+        )
+        kwargs['_check_input_type'] = kwargs.get(
+            '_check_input_type', True
+        )
+        kwargs['_check_return_type'] = kwargs.get(
+            '_check_return_type', True
+        )
+        kwargs['_spec_property_naming'] = kwargs.get(
+            '_spec_property_naming', False
+        )
+        kwargs['_content_type'] = kwargs.get(
+            '_content_type')
+        kwargs['_host_index'] = kwargs.get('_host_index')
+        return self.create_ai_copy_endpoint.call_with_http_info(**kwargs)
 
     def create_ai_enhance_description(
         self,
+        create_ai_enhance_description_request,
         **kwargs
     ):
         """SEO-rewrite a listing description.  # noqa: E501
@@ -951,9 +1635,11 @@ class AIApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_ai_enhance_description(async_req=True)
+        >>> thread = api.create_ai_enhance_description(create_ai_enhance_description_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_ai_enhance_description_request (CreateAiEnhanceDescriptionRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -1012,10 +1698,13 @@ class AIApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_ai_enhance_description_request'] = \
+            create_ai_enhance_description_request
         return self.create_ai_enhance_description_endpoint.call_with_http_info(**kwargs)
 
     def create_ai_enhance_listing(
         self,
+        create_ai_enhance_listing_request,
         **kwargs
     ):
         """Rewrite title + description + tags in one call.  # noqa: E501
@@ -1023,9 +1712,11 @@ class AIApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_ai_enhance_listing(async_req=True)
+        >>> thread = api.create_ai_enhance_listing(create_ai_enhance_listing_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_ai_enhance_listing_request (CreateAiEnhanceListingRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -1084,10 +1775,13 @@ class AIApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_ai_enhance_listing_request'] = \
+            create_ai_enhance_listing_request
         return self.create_ai_enhance_listing_endpoint.call_with_http_info(**kwargs)
 
     def create_ai_enhance_title(
         self,
+        create_ai_enhance_title_request,
         **kwargs
     ):
         """SEO-rewrite a listing title.  # noqa: E501
@@ -1095,9 +1789,11 @@ class AIApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_ai_enhance_title(async_req=True)
+        >>> thread = api.create_ai_enhance_title(create_ai_enhance_title_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_ai_enhance_title_request (CreateAiEnhanceTitleRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -1156,10 +1852,13 @@ class AIApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_ai_enhance_title_request'] = \
+            create_ai_enhance_title_request
         return self.create_ai_enhance_title_endpoint.call_with_http_info(**kwargs)
 
     def create_ai_extract_receipt(
         self,
+        create_ai_extract_receipt_request,
         **kwargs
     ):
         """Structured data extraction from a receipt photo.  # noqa: E501
@@ -1167,9 +1866,11 @@ class AIApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_ai_extract_receipt(async_req=True)
+        >>> thread = api.create_ai_extract_receipt(create_ai_extract_receipt_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_ai_extract_receipt_request (CreateAiExtractReceiptRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -1228,10 +1929,13 @@ class AIApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_ai_extract_receipt_request'] = \
+            create_ai_extract_receipt_request
         return self.create_ai_extract_receipt_endpoint.call_with_http_info(**kwargs)
 
     def create_ai_generate_listing(
         self,
+        create_ai_generate_listing_request,
         **kwargs
     ):
         """Generate full listing fields from up to 4 image URLs.  # noqa: E501
@@ -1239,9 +1943,11 @@ class AIApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_ai_generate_listing(async_req=True)
+        >>> thread = api.create_ai_generate_listing(create_ai_generate_listing_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_ai_generate_listing_request (CreateAiGenerateListingRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -1300,10 +2006,13 @@ class AIApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_ai_generate_listing_request'] = \
+            create_ai_generate_listing_request
         return self.create_ai_generate_listing_endpoint.call_with_http_info(**kwargs)
 
     def create_ai_help(
         self,
+        create_ai_help_request,
         **kwargs
     ):
         """In-app help Q&A grounded in supplied docs.  # noqa: E501
@@ -1311,9 +2020,11 @@ class AIApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_ai_help(async_req=True)
+        >>> thread = api.create_ai_help(create_ai_help_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_ai_help_request (CreateAiHelpRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -1372,10 +2083,236 @@ class AIApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_ai_help_request'] = \
+            create_ai_help_request
         return self.create_ai_help_endpoint.call_with_http_info(**kwargs)
+
+    def create_ai_key(
+        self,
+        **kwargs
+    ):
+        """Connect an AI provider key to the store, with scopes and priority.  # noqa: E501
+
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.create_ai_key(async_req=True)
+        >>> result = thread.get()
+
+
+        Keyword Args:
+            create_ai_key_request (CreateAiKeyRequest): [optional]
+            _return_http_data_only (bool): response data without head status
+                code and headers. Default is True.
+            _preload_content (bool): if False, the urllib3.HTTPResponse object
+                will be returned without reading/decoding response data.
+                Default is True.
+            _request_timeout (int/float/tuple): timeout setting for this request. If
+                one number provided, it will be total request timeout. It can also
+                be a pair (tuple) of (connection, read) timeouts.
+                Default is None.
+            _check_input_type (bool): specifies if type checking
+                should be done one the data sent to the server.
+                Default is True.
+            _check_return_type (bool): specifies if type checking
+                should be done one the data received from the server.
+                Default is True.
+            _spec_property_naming (bool): True if the variable names in the input data
+                are serialized names, as specified in the OpenAPI document.
+                False if the variable names in the input data
+                are pythonic names, e.g. snake case (default)
+            _content_type (str/None): force body content-type.
+                Default is None and content-type will be predicted by allowed
+                content-types and body.
+            _host_index (int/None): specifies the index of the server
+                that we want to use.
+                Default is read from the configuration.
+            async_req (bool): execute request asynchronously
+
+        Returns:
+            CreateAiKeyResponse
+                If the method is called asynchronously, returns the request
+                thread.
+        """
+        kwargs['async_req'] = kwargs.get(
+            'async_req', False
+        )
+        kwargs['_return_http_data_only'] = kwargs.get(
+            '_return_http_data_only', True
+        )
+        kwargs['_preload_content'] = kwargs.get(
+            '_preload_content', True
+        )
+        kwargs['_request_timeout'] = kwargs.get(
+            '_request_timeout', None
+        )
+        kwargs['_check_input_type'] = kwargs.get(
+            '_check_input_type', True
+        )
+        kwargs['_check_return_type'] = kwargs.get(
+            '_check_return_type', True
+        )
+        kwargs['_spec_property_naming'] = kwargs.get(
+            '_spec_property_naming', False
+        )
+        kwargs['_content_type'] = kwargs.get(
+            '_content_type')
+        kwargs['_host_index'] = kwargs.get('_host_index')
+        return self.create_ai_key_endpoint.call_with_http_info(**kwargs)
+
+    def create_ai_key_test(
+        self,
+        **kwargs
+    ):
+        """Test an AI provider key before saving it.  # noqa: E501
+
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.create_ai_key_test(async_req=True)
+        >>> result = thread.get()
+
+
+        Keyword Args:
+            create_ai_key_test_request (CreateAiKeyTestRequest): [optional]
+            _return_http_data_only (bool): response data without head status
+                code and headers. Default is True.
+            _preload_content (bool): if False, the urllib3.HTTPResponse object
+                will be returned without reading/decoding response data.
+                Default is True.
+            _request_timeout (int/float/tuple): timeout setting for this request. If
+                one number provided, it will be total request timeout. It can also
+                be a pair (tuple) of (connection, read) timeouts.
+                Default is None.
+            _check_input_type (bool): specifies if type checking
+                should be done one the data sent to the server.
+                Default is True.
+            _check_return_type (bool): specifies if type checking
+                should be done one the data received from the server.
+                Default is True.
+            _spec_property_naming (bool): True if the variable names in the input data
+                are serialized names, as specified in the OpenAPI document.
+                False if the variable names in the input data
+                are pythonic names, e.g. snake case (default)
+            _content_type (str/None): force body content-type.
+                Default is None and content-type will be predicted by allowed
+                content-types and body.
+            _host_index (int/None): specifies the index of the server
+                that we want to use.
+                Default is read from the configuration.
+            async_req (bool): execute request asynchronously
+
+        Returns:
+            CreateAiKeyTestResponse
+                If the method is called asynchronously, returns the request
+                thread.
+        """
+        kwargs['async_req'] = kwargs.get(
+            'async_req', False
+        )
+        kwargs['_return_http_data_only'] = kwargs.get(
+            '_return_http_data_only', True
+        )
+        kwargs['_preload_content'] = kwargs.get(
+            '_preload_content', True
+        )
+        kwargs['_request_timeout'] = kwargs.get(
+            '_request_timeout', None
+        )
+        kwargs['_check_input_type'] = kwargs.get(
+            '_check_input_type', True
+        )
+        kwargs['_check_return_type'] = kwargs.get(
+            '_check_return_type', True
+        )
+        kwargs['_spec_property_naming'] = kwargs.get(
+            '_spec_property_naming', False
+        )
+        kwargs['_content_type'] = kwargs.get(
+            '_content_type')
+        kwargs['_host_index'] = kwargs.get('_host_index')
+        return self.create_ai_key_test_endpoint.call_with_http_info(**kwargs)
+
+    def create_ai_key_test_by_id(
+        self,
+        id,
+        **kwargs
+    ):
+        """Re-test a saved AI key.  # noqa: E501
+
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.create_ai_key_test_by_id(id, async_req=True)
+        >>> result = thread.get()
+
+        Args:
+            id (str):
+
+        Keyword Args:
+            _return_http_data_only (bool): response data without head status
+                code and headers. Default is True.
+            _preload_content (bool): if False, the urllib3.HTTPResponse object
+                will be returned without reading/decoding response data.
+                Default is True.
+            _request_timeout (int/float/tuple): timeout setting for this request. If
+                one number provided, it will be total request timeout. It can also
+                be a pair (tuple) of (connection, read) timeouts.
+                Default is None.
+            _check_input_type (bool): specifies if type checking
+                should be done one the data sent to the server.
+                Default is True.
+            _check_return_type (bool): specifies if type checking
+                should be done one the data received from the server.
+                Default is True.
+            _spec_property_naming (bool): True if the variable names in the input data
+                are serialized names, as specified in the OpenAPI document.
+                False if the variable names in the input data
+                are pythonic names, e.g. snake case (default)
+            _content_type (str/None): force body content-type.
+                Default is None and content-type will be predicted by allowed
+                content-types and body.
+            _host_index (int/None): specifies the index of the server
+                that we want to use.
+                Default is read from the configuration.
+            async_req (bool): execute request asynchronously
+
+        Returns:
+            CreateAiKeyTestResponse
+                If the method is called asynchronously, returns the request
+                thread.
+        """
+        kwargs['async_req'] = kwargs.get(
+            'async_req', False
+        )
+        kwargs['_return_http_data_only'] = kwargs.get(
+            '_return_http_data_only', True
+        )
+        kwargs['_preload_content'] = kwargs.get(
+            '_preload_content', True
+        )
+        kwargs['_request_timeout'] = kwargs.get(
+            '_request_timeout', None
+        )
+        kwargs['_check_input_type'] = kwargs.get(
+            '_check_input_type', True
+        )
+        kwargs['_check_return_type'] = kwargs.get(
+            '_check_return_type', True
+        )
+        kwargs['_spec_property_naming'] = kwargs.get(
+            '_spec_property_naming', False
+        )
+        kwargs['_content_type'] = kwargs.get(
+            '_content_type')
+        kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['id'] = \
+            id
+        return self.create_ai_key_test_by_id_endpoint.call_with_http_info(**kwargs)
 
     def create_ai_magic_listing(
         self,
+        create_ai_magic_listing_request,
         **kwargs
     ):
         """Generate full listing fields from base64 photos.  # noqa: E501
@@ -1383,9 +2320,11 @@ class AIApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_ai_magic_listing(async_req=True)
+        >>> thread = api.create_ai_magic_listing(create_ai_magic_listing_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_ai_magic_listing_request (CreateAiMagicListingRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -1444,10 +2383,13 @@ class AIApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_ai_magic_listing_request'] = \
+            create_ai_magic_listing_request
         return self.create_ai_magic_listing_endpoint.call_with_http_info(**kwargs)
 
     def create_ai_test_key(
         self,
+        update_ai_key_request,
         **kwargs
     ):
         """Live-ping a candidate BYO-key.  # noqa: E501
@@ -1455,9 +2397,11 @@ class AIApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_ai_test_key(async_req=True)
+        >>> thread = api.create_ai_test_key(update_ai_key_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            update_ai_key_request (UpdateAiKeyRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -1516,6 +2460,8 @@ class AIApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['update_ai_key_request'] = \
+            update_ai_key_request
         return self.create_ai_test_key_endpoint.call_with_http_info(**kwargs)
 
     def create_listing_ai_image(
@@ -1532,6 +2478,7 @@ class AIApi(object):
 
 
         Keyword Args:
+            create_listing_ai_image_request (CreateListingAiImageRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -1604,6 +2551,7 @@ class AIApi(object):
 
 
         Keyword Args:
+            create_listing_ai_image_prompt_request (CreateListingAiImagePromptRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -1666,7 +2614,7 @@ class AIApi(object):
         self,
         **kwargs
     ):
-        """Remove the BYO-key for a provider.  # noqa: E501
+        """Remove the store's BYO-key for a provider.  # noqa: E501
 
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
@@ -1674,6 +2622,82 @@ class AIApi(object):
         >>> thread = api.delete_ai_key(async_req=True)
         >>> result = thread.get()
 
+
+        Keyword Args:
+            provider (str): [optional]
+            _return_http_data_only (bool): response data without head status
+                code and headers. Default is True.
+            _preload_content (bool): if False, the urllib3.HTTPResponse object
+                will be returned without reading/decoding response data.
+                Default is True.
+            _request_timeout (int/float/tuple): timeout setting for this request. If
+                one number provided, it will be total request timeout. It can also
+                be a pair (tuple) of (connection, read) timeouts.
+                Default is None.
+            _check_input_type (bool): specifies if type checking
+                should be done one the data sent to the server.
+                Default is True.
+            _check_return_type (bool): specifies if type checking
+                should be done one the data received from the server.
+                Default is True.
+            _spec_property_naming (bool): True if the variable names in the input data
+                are serialized names, as specified in the OpenAPI document.
+                False if the variable names in the input data
+                are pythonic names, e.g. snake case (default)
+            _content_type (str/None): force body content-type.
+                Default is None and content-type will be predicted by allowed
+                content-types and body.
+            _host_index (int/None): specifies the index of the server
+                that we want to use.
+                Default is read from the configuration.
+            async_req (bool): execute request asynchronously
+
+        Returns:
+            SuccessResponse
+                If the method is called asynchronously, returns the request
+                thread.
+        """
+        kwargs['async_req'] = kwargs.get(
+            'async_req', False
+        )
+        kwargs['_return_http_data_only'] = kwargs.get(
+            '_return_http_data_only', True
+        )
+        kwargs['_preload_content'] = kwargs.get(
+            '_preload_content', True
+        )
+        kwargs['_request_timeout'] = kwargs.get(
+            '_request_timeout', None
+        )
+        kwargs['_check_input_type'] = kwargs.get(
+            '_check_input_type', True
+        )
+        kwargs['_check_return_type'] = kwargs.get(
+            '_check_return_type', True
+        )
+        kwargs['_spec_property_naming'] = kwargs.get(
+            '_spec_property_naming', False
+        )
+        kwargs['_content_type'] = kwargs.get(
+            '_content_type')
+        kwargs['_host_index'] = kwargs.get('_host_index')
+        return self.delete_ai_key_endpoint.call_with_http_info(**kwargs)
+
+    def delete_ai_key_by_id(
+        self,
+        id,
+        **kwargs
+    ):
+        """Disconnect an AI provider key.  # noqa: E501
+
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.delete_ai_key_by_id(id, async_req=True)
+        >>> result = thread.get()
+
+        Args:
+            id (str):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -1732,7 +2756,81 @@ class AIApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
-        return self.delete_ai_key_endpoint.call_with_http_info(**kwargs)
+        kwargs['id'] = \
+            id
+        return self.delete_ai_key_by_id_endpoint.call_with_http_info(**kwargs)
+
+    def get_ai_key(
+        self,
+        **kwargs
+    ):
+        """The store's AI provider keys with their scopes and priority (never the key).  # noqa: E501
+
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.get_ai_key(async_req=True)
+        >>> result = thread.get()
+
+
+        Keyword Args:
+            _return_http_data_only (bool): response data without head status
+                code and headers. Default is True.
+            _preload_content (bool): if False, the urllib3.HTTPResponse object
+                will be returned without reading/decoding response data.
+                Default is True.
+            _request_timeout (int/float/tuple): timeout setting for this request. If
+                one number provided, it will be total request timeout. It can also
+                be a pair (tuple) of (connection, read) timeouts.
+                Default is None.
+            _check_input_type (bool): specifies if type checking
+                should be done one the data sent to the server.
+                Default is True.
+            _check_return_type (bool): specifies if type checking
+                should be done one the data received from the server.
+                Default is True.
+            _spec_property_naming (bool): True if the variable names in the input data
+                are serialized names, as specified in the OpenAPI document.
+                False if the variable names in the input data
+                are pythonic names, e.g. snake case (default)
+            _content_type (str/None): force body content-type.
+                Default is None and content-type will be predicted by allowed
+                content-types and body.
+            _host_index (int/None): specifies the index of the server
+                that we want to use.
+                Default is read from the configuration.
+            async_req (bool): execute request asynchronously
+
+        Returns:
+            GetAiKeyResponse
+                If the method is called asynchronously, returns the request
+                thread.
+        """
+        kwargs['async_req'] = kwargs.get(
+            'async_req', False
+        )
+        kwargs['_return_http_data_only'] = kwargs.get(
+            '_return_http_data_only', True
+        )
+        kwargs['_preload_content'] = kwargs.get(
+            '_preload_content', True
+        )
+        kwargs['_request_timeout'] = kwargs.get(
+            '_request_timeout', None
+        )
+        kwargs['_check_input_type'] = kwargs.get(
+            '_check_input_type', True
+        )
+        kwargs['_check_return_type'] = kwargs.get(
+            '_check_return_type', True
+        )
+        kwargs['_spec_property_naming'] = kwargs.get(
+            '_spec_property_naming', False
+        )
+        kwargs['_content_type'] = kwargs.get(
+            '_content_type')
+        kwargs['_host_index'] = kwargs.get('_host_index')
+        return self.get_ai_key_endpoint.call_with_http_info(**kwargs)
 
     def get_ai_provider(
         self,
@@ -1805,6 +2903,78 @@ class AIApi(object):
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
         return self.get_ai_provider_endpoint.call_with_http_info(**kwargs)
+
+    def get_ai_routing(
+        self,
+        **kwargs
+    ):
+        """Which AI provider serves each feature of the store, in order, and whether it is on.  # noqa: E501
+
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.get_ai_routing(async_req=True)
+        >>> result = thread.get()
+
+
+        Keyword Args:
+            _return_http_data_only (bool): response data without head status
+                code and headers. Default is True.
+            _preload_content (bool): if False, the urllib3.HTTPResponse object
+                will be returned without reading/decoding response data.
+                Default is True.
+            _request_timeout (int/float/tuple): timeout setting for this request. If
+                one number provided, it will be total request timeout. It can also
+                be a pair (tuple) of (connection, read) timeouts.
+                Default is None.
+            _check_input_type (bool): specifies if type checking
+                should be done one the data sent to the server.
+                Default is True.
+            _check_return_type (bool): specifies if type checking
+                should be done one the data received from the server.
+                Default is True.
+            _spec_property_naming (bool): True if the variable names in the input data
+                are serialized names, as specified in the OpenAPI document.
+                False if the variable names in the input data
+                are pythonic names, e.g. snake case (default)
+            _content_type (str/None): force body content-type.
+                Default is None and content-type will be predicted by allowed
+                content-types and body.
+            _host_index (int/None): specifies the index of the server
+                that we want to use.
+                Default is read from the configuration.
+            async_req (bool): execute request asynchronously
+
+        Returns:
+            GetAiRoutingResponse
+                If the method is called asynchronously, returns the request
+                thread.
+        """
+        kwargs['async_req'] = kwargs.get(
+            'async_req', False
+        )
+        kwargs['_return_http_data_only'] = kwargs.get(
+            '_return_http_data_only', True
+        )
+        kwargs['_preload_content'] = kwargs.get(
+            '_preload_content', True
+        )
+        kwargs['_request_timeout'] = kwargs.get(
+            '_request_timeout', None
+        )
+        kwargs['_check_input_type'] = kwargs.get(
+            '_check_input_type', True
+        )
+        kwargs['_check_return_type'] = kwargs.get(
+            '_check_return_type', True
+        )
+        kwargs['_spec_property_naming'] = kwargs.get(
+            '_spec_property_naming', False
+        )
+        kwargs['_content_type'] = kwargs.get(
+            '_content_type')
+        kwargs['_host_index'] = kwargs.get('_host_index')
+        return self.get_ai_routing_endpoint.call_with_http_info(**kwargs)
 
     def get_ai_status(
         self,
@@ -1892,6 +3062,7 @@ class AIApi(object):
 
 
         Keyword Args:
+            update_ai_image_config_request (UpdateAiImageConfigRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -1952,16 +3123,19 @@ class AIApi(object):
 
     def update_ai_key(
         self,
+        update_ai_key_request,
         **kwargs
     ):
-        """Save an encrypted BYO-key for an AI provider.  # noqa: E501
+        """Save a BYO-key for an AI provider on the store and make it the store's default.  # noqa: E501
 
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.update_ai_key(async_req=True)
+        >>> thread = api.update_ai_key(update_ai_key_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            update_ai_key_request (UpdateAiKeyRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -2020,5 +3194,163 @@ class AIApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['update_ai_key_request'] = \
+            update_ai_key_request
         return self.update_ai_key_endpoint.call_with_http_info(**kwargs)
+
+    def update_ai_key_by_id(
+        self,
+        id,
+        **kwargs
+    ):
+        """Edit an AI key: replace it, rename it, or change its scopes, priority and models.  # noqa: E501
+
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.update_ai_key_by_id(id, async_req=True)
+        >>> result = thread.get()
+
+        Args:
+            id (str):
+
+        Keyword Args:
+            update_ai_key_by_id_request (UpdateAiKeyByIdRequest): [optional]
+            _return_http_data_only (bool): response data without head status
+                code and headers. Default is True.
+            _preload_content (bool): if False, the urllib3.HTTPResponse object
+                will be returned without reading/decoding response data.
+                Default is True.
+            _request_timeout (int/float/tuple): timeout setting for this request. If
+                one number provided, it will be total request timeout. It can also
+                be a pair (tuple) of (connection, read) timeouts.
+                Default is None.
+            _check_input_type (bool): specifies if type checking
+                should be done one the data sent to the server.
+                Default is True.
+            _check_return_type (bool): specifies if type checking
+                should be done one the data received from the server.
+                Default is True.
+            _spec_property_naming (bool): True if the variable names in the input data
+                are serialized names, as specified in the OpenAPI document.
+                False if the variable names in the input data
+                are pythonic names, e.g. snake case (default)
+            _content_type (str/None): force body content-type.
+                Default is None and content-type will be predicted by allowed
+                content-types and body.
+            _host_index (int/None): specifies the index of the server
+                that we want to use.
+                Default is read from the configuration.
+            async_req (bool): execute request asynchronously
+
+        Returns:
+            CreateAiKeyResponse
+                If the method is called asynchronously, returns the request
+                thread.
+        """
+        kwargs['async_req'] = kwargs.get(
+            'async_req', False
+        )
+        kwargs['_return_http_data_only'] = kwargs.get(
+            '_return_http_data_only', True
+        )
+        kwargs['_preload_content'] = kwargs.get(
+            '_preload_content', True
+        )
+        kwargs['_request_timeout'] = kwargs.get(
+            '_request_timeout', None
+        )
+        kwargs['_check_input_type'] = kwargs.get(
+            '_check_input_type', True
+        )
+        kwargs['_check_return_type'] = kwargs.get(
+            '_check_return_type', True
+        )
+        kwargs['_spec_property_naming'] = kwargs.get(
+            '_spec_property_naming', False
+        )
+        kwargs['_content_type'] = kwargs.get(
+            '_content_type')
+        kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['id'] = \
+            id
+        return self.update_ai_key_by_id_endpoint.call_with_http_info(**kwargs)
+
+    def update_ai_routing(
+        self,
+        scope,
+        **kwargs
+    ):
+        """Set one AI feature's provider chain, model or on/off.  # noqa: E501
+
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.update_ai_routing(scope, async_req=True)
+        >>> result = thread.get()
+
+        Args:
+            scope (str):
+
+        Keyword Args:
+            update_ai_routing_request (UpdateAiRoutingRequest): [optional]
+            _return_http_data_only (bool): response data without head status
+                code and headers. Default is True.
+            _preload_content (bool): if False, the urllib3.HTTPResponse object
+                will be returned without reading/decoding response data.
+                Default is True.
+            _request_timeout (int/float/tuple): timeout setting for this request. If
+                one number provided, it will be total request timeout. It can also
+                be a pair (tuple) of (connection, read) timeouts.
+                Default is None.
+            _check_input_type (bool): specifies if type checking
+                should be done one the data sent to the server.
+                Default is True.
+            _check_return_type (bool): specifies if type checking
+                should be done one the data received from the server.
+                Default is True.
+            _spec_property_naming (bool): True if the variable names in the input data
+                are serialized names, as specified in the OpenAPI document.
+                False if the variable names in the input data
+                are pythonic names, e.g. snake case (default)
+            _content_type (str/None): force body content-type.
+                Default is None and content-type will be predicted by allowed
+                content-types and body.
+            _host_index (int/None): specifies the index of the server
+                that we want to use.
+                Default is read from the configuration.
+            async_req (bool): execute request asynchronously
+
+        Returns:
+            UpdateAiRoutingResponse
+                If the method is called asynchronously, returns the request
+                thread.
+        """
+        kwargs['async_req'] = kwargs.get(
+            'async_req', False
+        )
+        kwargs['_return_http_data_only'] = kwargs.get(
+            '_return_http_data_only', True
+        )
+        kwargs['_preload_content'] = kwargs.get(
+            '_preload_content', True
+        )
+        kwargs['_request_timeout'] = kwargs.get(
+            '_request_timeout', None
+        )
+        kwargs['_check_input_type'] = kwargs.get(
+            '_check_input_type', True
+        )
+        kwargs['_check_return_type'] = kwargs.get(
+            '_check_return_type', True
+        )
+        kwargs['_spec_property_naming'] = kwargs.get(
+            '_spec_property_naming', False
+        )
+        kwargs['_content_type'] = kwargs.get(
+            '_content_type')
+        kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['scope'] = \
+            scope
+        return self.update_ai_routing_endpoint.call_with_http_info(**kwargs)
 

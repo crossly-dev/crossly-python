@@ -27,7 +27,7 @@ Method | HTTP request | Description
 
 
 # **create_buyer_identify**
-> CreateBuyerIdentifyResponse create_buyer_identify()
+> CreateBuyerIdentifyResponse create_buyer_identify(create_buyer_identify_request)
 
 Identify a held object and return a HUD-ready answer.
 
@@ -41,6 +41,7 @@ The gesture endpoint for Live Shop. Runs a cost ladder: a decoded BARCODE resolv
 import time
 import crossly_buyer
 from crossly_buyer.api import buyer_catalog_api
+from crossly_buyer.model.common.create_buyer_identify_request import CreateBuyerIdentifyRequest
 from crossly_buyer.model.common.create_buyer_identify_response import CreateBuyerIdentifyResponse
 from crossly_buyer.model.common.error import Error
 from pprint import pprint
@@ -64,11 +65,22 @@ configuration = crossly_buyer.Configuration(
 with crossly_buyer.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = buyer_catalog_api.BuyerCatalogApi(api_client)
+    create_buyer_identify_request = CreateBuyerIdentifyRequest(
+        identifier=NsValue(
+            ns="discogs",
+            value="value_example",
+        ),
+        image_base64="image_base64_example",
+        page_price_cents=None,
+        currency="currency_example",
+        session_id="session_id_example",
+        allow_vision=True,
+    ) # CreateBuyerIdentifyRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Identify a held object and return a HUD-ready answer.
-        api_response = api_instance.create_buyer_identify()
+        api_response = api_instance.create_buyer_identify(create_buyer_identify_request)
         pprint(api_response)
     except crossly_buyer.ApiException as e:
         print("Exception when calling BuyerCatalogApi->create_buyer_identify: %s\n" % e)
@@ -76,7 +88,10 @@ with crossly_buyer.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_buyer_identify_request** | **CreateBuyerIdentifyRequest**|  |
 
 ### Return type
 
@@ -88,7 +103,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -107,7 +122,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_buyer_lockon**
-> CreateBuyerLockonResponse create_buyer_lockon()
+> CreateBuyerLockonResponse create_buyer_lockon(create_buyer_lockon_request)
 
 Lock on to an object the buyer is holding.
 
@@ -122,6 +137,7 @@ import time
 import crossly_buyer
 from crossly_buyer.api import buyer_catalog_api
 from crossly_buyer.model.lockon.create_buyer_lockon_response import CreateBuyerLockonResponse
+from crossly_buyer.model.lockon.create_buyer_lockon_request import CreateBuyerLockonRequest
 from crossly_buyer.model.common.error import Error
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -144,11 +160,14 @@ configuration = crossly_buyer.Configuration(
 with crossly_buyer.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = buyer_catalog_api.BuyerCatalogApi(api_client)
+    create_buyer_lockon_request = CreateBuyerLockonRequest(
+        session_id="session_id_example",
+    ) # CreateBuyerLockonRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Lock on to an object the buyer is holding.
-        api_response = api_instance.create_buyer_lockon()
+        api_response = api_instance.create_buyer_lockon(create_buyer_lockon_request)
         pprint(api_response)
     except crossly_buyer.ApiException as e:
         print("Exception when calling BuyerCatalogApi->create_buyer_lockon: %s\n" % e)
@@ -156,7 +175,10 @@ with crossly_buyer.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_buyer_lockon_request** | **CreateBuyerLockonRequest**|  |
 
 ### Return type
 
@@ -168,7 +190,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -187,7 +209,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_buyer_lockon_confirm**
-> CreateBuyerLockonConfirmResponse create_buyer_lockon_confirm(id)
+> CreateBuyerLockonConfirmResponse create_buyer_lockon_confirm(id, create_buyer_lockon_confirm_request)
 
 The buyer picked one of the candidates.
 
@@ -201,6 +223,7 @@ Promotes a text match to a CONFIRMED identity — the strongest evidence in the 
 import time
 import crossly_buyer
 from crossly_buyer.api import buyer_catalog_api
+from crossly_buyer.model.lockon.create_buyer_lockon_confirm_request import CreateBuyerLockonConfirmRequest
 from crossly_buyer.model.lockon.create_buyer_lockon_confirm_response import CreateBuyerLockonConfirmResponse
 from crossly_buyer.model.common.error import Error
 from pprint import pprint
@@ -225,11 +248,15 @@ with crossly_buyer.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = buyer_catalog_api.BuyerCatalogApi(api_client)
     id = "id_example" # str | 
+    create_buyer_lockon_confirm_request = CreateBuyerLockonConfirmRequest(
+        ns="ns_example",
+        value="value_example",
+    ) # CreateBuyerLockonConfirmRequest | 
 
     # example passing only required values which don't have defaults set
     try:
         # The buyer picked one of the candidates.
-        api_response = api_instance.create_buyer_lockon_confirm(id)
+        api_response = api_instance.create_buyer_lockon_confirm(id, create_buyer_lockon_confirm_request)
         pprint(api_response)
     except crossly_buyer.ApiException as e:
         print("Exception when calling BuyerCatalogApi->create_buyer_lockon_confirm: %s\n" % e)
@@ -241,6 +268,7 @@ with crossly_buyer.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **create_buyer_lockon_confirm_request** | **CreateBuyerLockonConfirmRequest**|  |
 
 ### Return type
 
@@ -252,7 +280,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -287,6 +315,7 @@ import crossly_buyer
 from crossly_buyer.api import buyer_catalog_api
 from crossly_buyer.model.lockon.create_buyer_lockon_confirm_response import CreateBuyerLockonConfirmResponse
 from crossly_buyer.model.common.error import Error
+from crossly_buyer.model.lockon.create_buyer_lockon_observe_request import CreateBuyerLockonObserveRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -309,11 +338,39 @@ with crossly_buyer.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = buyer_catalog_api.BuyerCatalogApi(api_client)
     id = "id_example" # str | 
+    create_buyer_lockon_observe_request = CreateBuyerLockonObserveRequest(
+        barcode=NsValue(
+            ns="discogs",
+            value="value_example",
+        ),
+        ocr_text="ocr_text_example",
+        attributes=CreateBuyerLockonObserveRequestAttributes(
+            brand="brand_example",
+            model="model_example",
+            size="size_example",
+            colour="colour_example",
+            tokens=[
+                "tokens_example",
+            ],
+        ),
+        image_base64="image_base64_example",
+        page_price_cents=None,
+        currency="currency_example",
+    ) # CreateBuyerLockonObserveRequest |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # Add what this frame revealed, and get the current best answer.
         api_response = api_instance.create_buyer_lockon_observe(id)
+        pprint(api_response)
+    except crossly_buyer.ApiException as e:
+        print("Exception when calling BuyerCatalogApi->create_buyer_lockon_observe: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Add what this frame revealed, and get the current best answer.
+        api_response = api_instance.create_buyer_lockon_observe(id, create_buyer_lockon_observe_request=create_buyer_lockon_observe_request)
         pprint(api_response)
     except crossly_buyer.ApiException as e:
         print("Exception when calling BuyerCatalogApi->create_buyer_lockon_observe: %s\n" % e)
@@ -325,6 +382,7 @@ with crossly_buyer.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **create_buyer_lockon_observe_request** | **CreateBuyerLockonObserveRequest**|  | [optional]
 
 ### Return type
 
@@ -336,7 +394,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -355,7 +413,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_buyer_scan**
-> CreateBuyerScanResponse create_buyer_scan()
+> CreateBuyerScanResponse create_buyer_scan(create_buyer_scan_request)
 
 Identify a physical item and find the cheapest place to buy it.
 
@@ -369,6 +427,7 @@ Send a barcode identifier OR a photo. A BARCODE establishes identity, so the res
 import time
 import crossly_buyer
 from crossly_buyer.api import buyer_catalog_api
+from crossly_buyer.model.scan.create_buyer_scan_request import CreateBuyerScanRequest
 from crossly_buyer.model.scan.create_buyer_scan_response import CreateBuyerScanResponse
 from crossly_buyer.model.common.error import Error
 from pprint import pprint
@@ -392,11 +451,22 @@ configuration = crossly_buyer.Configuration(
 with crossly_buyer.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = buyer_catalog_api.BuyerCatalogApi(api_client)
+    create_buyer_scan_request = CreateBuyerScanRequest(
+        identifier=NsValue(
+            ns="discogs",
+            value="value_example",
+        ),
+        image_base64="image_base64_example",
+        mime_type="mime_type_example",
+        page_price_cents=None,
+        currency="currency_example",
+        session_id="session_id_example",
+    ) # CreateBuyerScanRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Identify a physical item and find the cheapest place to buy it.
-        api_response = api_instance.create_buyer_scan()
+        api_response = api_instance.create_buyer_scan(create_buyer_scan_request)
         pprint(api_response)
     except crossly_buyer.ApiException as e:
         print("Exception when calling BuyerCatalogApi->create_buyer_scan: %s\n" % e)
@@ -404,7 +474,10 @@ with crossly_buyer.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_buyer_scan_request** | **CreateBuyerScanRequest**|  |
 
 ### Return type
 
@@ -416,7 +489,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -449,6 +522,7 @@ Call this when the glasses connect, then pass the returned id as `sessionId` on 
 import time
 import crossly_buyer
 from crossly_buyer.api import buyer_catalog_api
+from crossly_buyer.model.scan.create_buyer_scan_session_request import CreateBuyerScanSessionRequest
 from crossly_buyer.model.scan.create_buyer_scan_session_response import CreateBuyerScanSessionResponse
 from crossly_buyer.model.common.error import Error
 from pprint import pprint
@@ -472,11 +546,16 @@ configuration = crossly_buyer.Configuration(
 with crossly_buyer.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = buyer_catalog_api.BuyerCatalogApi(api_client)
+    create_buyer_scan_session_request = CreateBuyerScanSessionRequest(
+        device="phone",
+        label="label_example",
+    ) # CreateBuyerScanSessionRequest |  (optional)
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
+    # and optional values
     try:
         # Open a Live Shop session.
-        api_response = api_instance.create_buyer_scan_session()
+        api_response = api_instance.create_buyer_scan_session(create_buyer_scan_session_request=create_buyer_scan_session_request)
         pprint(api_response)
     except crossly_buyer.ApiException as e:
         print("Exception when calling BuyerCatalogApi->create_buyer_scan_session: %s\n" % e)
@@ -484,7 +563,10 @@ with crossly_buyer.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_buyer_scan_session_request** | **CreateBuyerScanSessionRequest**|  | [optional]
 
 ### Return type
 
@@ -496,7 +578,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -597,7 +679,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **get_buyer_anywhere**
-> GetBuyerAnywhereResponse get_buyer_anywhere()
+> GetBuyerAnywhereResponse get_buyer_anywhere(ns, value)
 
 Cheapest source for an item — Crossly first, then other retailers.
 
@@ -634,11 +716,24 @@ configuration = crossly_buyer.Configuration(
 with crossly_buyer.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = buyer_catalog_api.BuyerCatalogApi(api_client)
+    ns = "discogs" # str | An identifier the item actually carries. No free-text fallback, ever — see docs/IDENTIFIER-FIRST.md. A title-matched \"cheaper elsewhere\" is a claim about a different product.  The ALLOW-LIST, not a free string. `compare.ts` explains why: the namespace goes straight into a query, and an open passthrough lets a caller enumerate every namespace we hold — a map of the catalogue's provenance. Reusing the same list here keeps the two from drifting.
+    value = "value_example" # str | 
+    page_price_cents = 3.14 # float | What the buyer is looking at, so \"cheaper\" means cheaper than THAT. (optional)
+    currency = "currency_example" # str |  (optional)
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Cheapest source for an item — Crossly first, then other retailers.
-        api_response = api_instance.get_buyer_anywhere()
+        api_response = api_instance.get_buyer_anywhere(ns, value)
+        pprint(api_response)
+    except crossly_buyer.ApiException as e:
+        print("Exception when calling BuyerCatalogApi->get_buyer_anywhere: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Cheapest source for an item — Crossly first, then other retailers.
+        api_response = api_instance.get_buyer_anywhere(ns, value, page_price_cents=page_price_cents, currency=currency)
         pprint(api_response)
     except crossly_buyer.ApiException as e:
         print("Exception when calling BuyerCatalogApi->get_buyer_anywhere: %s\n" % e)
@@ -646,7 +741,13 @@ with crossly_buyer.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **ns** | **str**| An identifier the item actually carries. No free-text fallback, ever — see docs/IDENTIFIER-FIRST.md. A title-matched \&quot;cheaper elsewhere\&quot; is a claim about a different product.  The ALLOW-LIST, not a free string. &#x60;compare.ts&#x60; explains why: the namespace goes straight into a query, and an open passthrough lets a caller enumerate every namespace we hold — a map of the catalogue&#39;s provenance. Reusing the same list here keeps the two from drifting. |
+ **value** | **str**|  |
+ **page_price_cents** | **float**| What the buyer is looking at, so \&quot;cheaper\&quot; means cheaper than THAT. | [optional]
+ **currency** | **str**|  | [optional]
 
 ### Return type
 
@@ -1336,12 +1437,21 @@ with crossly_buyer.ApiClient(configuration) as api_client:
     max_price_cents = 0 # int | Highest price, in cents. (optional)
     page = 1 # int | 1-indexed page. (optional) if omitted the server will use the default value of 1
     limit = 24 # int | Rows per page. (optional) if omitted the server will use the default value of 24
+    brand = "brand_example" # str |  (optional)
+    condition = "condition_example" # str |  (optional)
+    category = "category_example" # str |  (optional)
+    subcategory = "subcategory_example" # str |  (optional)
+    free_shipping = "true" # str |  (optional)
+    local_pickup = "true" # str |  (optional)
+    deals = "true" # str |  (optional)
+    state = "state_example" # str |  (optional)
+    zip = "zip_example" # str |  (optional)
 
     # example passing only required values which don't have defaults set
     # and optional values
     try:
         # Browse the way the shop does — buying format, returns, size, color, sold items, Best Match.
-        api_response = api_instance.list_buyer_catalog_browse(q=q, format=format, returns=returns, sold=sold, size=size, color=color, ships_to=ships_to, sort=sort, min_price_cents=min_price_cents, max_price_cents=max_price_cents, page=page, limit=limit)
+        api_response = api_instance.list_buyer_catalog_browse(q=q, format=format, returns=returns, sold=sold, size=size, color=color, ships_to=ships_to, sort=sort, min_price_cents=min_price_cents, max_price_cents=max_price_cents, page=page, limit=limit, brand=brand, condition=condition, category=category, subcategory=subcategory, free_shipping=free_shipping, local_pickup=local_pickup, deals=deals, state=state, zip=zip)
         pprint(api_response)
     except crossly_buyer.ApiException as e:
         print("Exception when calling BuyerCatalogApi->list_buyer_catalog_browse: %s\n" % e)
@@ -1364,6 +1474,15 @@ Name | Type | Description  | Notes
  **max_price_cents** | **int**| Highest price, in cents. | [optional]
  **page** | **int**| 1-indexed page. | [optional] if omitted the server will use the default value of 1
  **limit** | **int**| Rows per page. | [optional] if omitted the server will use the default value of 24
+ **brand** | **str**|  | [optional]
+ **condition** | **str**|  | [optional]
+ **category** | **str**|  | [optional]
+ **subcategory** | **str**|  | [optional]
+ **free_shipping** | **str**|  | [optional]
+ **local_pickup** | **str**|  | [optional]
+ **deals** | **str**|  | [optional]
+ **state** | **str**|  | [optional]
+ **zip** | **str**|  | [optional]
 
 ### Return type
 
@@ -1515,11 +1634,24 @@ configuration = crossly_buyer.Configuration(
 with crossly_buyer.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = buyer_catalog_api.BuyerCatalogApi(api_client)
+    q = "q_example" # str |  (optional)
+    brand = "brand_example" # str |  (optional)
+    category = "category_example" # str |  (optional)
+    condition = "condition_example" # str |  (optional)
+    seller = "seller_example" # str |  (optional)
+    min_price_cents = 3.14 # float |  (optional)
+    max_price_cents = 3.14 # float |  (optional)
+    listed_after = "listedAfter_example" # str |  (optional)
+    in_stock_only = "true" # str |  (optional)
+    sort = "newest" # str |  (optional)
+    limit = 3.14 # float |  (optional)
+    cursor = "cursor_example" # str |  (optional)
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
+    # and optional values
     try:
         # Search the Crossly catalogue.
-        api_response = api_instance.list_buyer_catalog_search()
+        api_response = api_instance.list_buyer_catalog_search(q=q, brand=brand, category=category, condition=condition, seller=seller, min_price_cents=min_price_cents, max_price_cents=max_price_cents, listed_after=listed_after, in_stock_only=in_stock_only, sort=sort, limit=limit, cursor=cursor)
         pprint(api_response)
     except crossly_buyer.ApiException as e:
         print("Exception when calling BuyerCatalogApi->list_buyer_catalog_search: %s\n" % e)
@@ -1527,7 +1659,21 @@ with crossly_buyer.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **q** | **str**|  | [optional]
+ **brand** | **str**|  | [optional]
+ **category** | **str**|  | [optional]
+ **condition** | **str**|  | [optional]
+ **seller** | **str**|  | [optional]
+ **min_price_cents** | **float**|  | [optional]
+ **max_price_cents** | **float**|  | [optional]
+ **listed_after** | **str**|  | [optional]
+ **in_stock_only** | **str**|  | [optional]
+ **sort** | **str**|  | [optional]
+ **limit** | **float**|  | [optional]
+ **cursor** | **str**|  | [optional]
 
 ### Return type
 

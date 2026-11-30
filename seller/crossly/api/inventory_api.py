@@ -23,16 +23,28 @@ from crossly.model_utils import (  # noqa: F401
 )
 from crossly.model.catalog.create_catalog_match_confirm_response import CreateCatalogMatchConfirmResponse
 from crossly.model.inventory.create_inventory_bulk_archive_response import CreateInventoryBulkArchiveResponse
+from crossly.model.inventory.create_inventory_bulk_delete_request import CreateInventoryBulkDeleteRequest
 from crossly.model.inventory.create_inventory_bulk_delete_response import CreateInventoryBulkDeleteResponse
+from crossly.model.inventory.create_inventory_bulk_label_request import CreateInventoryBulkLabelRequest
 from crossly.model.inventory.create_inventory_bulk_quantity_response import CreateInventoryBulkQuantityResponse
 from crossly.model.inventory.create_inventory_bulk_restore_response import CreateInventoryBulkRestoreResponse
 from crossly.model.inventory.create_inventory_catalog_match_refresh_response import CreateInventoryCatalogMatchRefreshResponse
+from crossly.model.inventory.create_inventory_csv_export_request import CreateInventoryCsvExportRequest
+from crossly.model.inventory.create_inventory_csv_import_request import CreateInventoryCsvImportRequest
 from crossly.model.inventory.create_inventory_csv_import_response import CreateInventoryCsvImportResponse
+from crossly.model.inventory.create_inventory_hold_release_request import CreateInventoryHoldReleaseRequest
+from crossly.model.inventory.create_inventory_hold_release_response import CreateInventoryHoldReleaseResponse
+from crossly.model.inventory.create_inventory_merge_request import CreateInventoryMergeRequest
 from crossly.model.inventory.create_inventory_merge_response import CreateInventoryMergeResponse
+from crossly.model.inventory.create_inventory_request import CreateInventoryRequest
 from crossly.model.inventory.create_inventory_response import CreateInventoryResponse
+from crossly.model.inventory.create_inventory_unit_identifier_request import CreateInventoryUnitIdentifierRequest
 from crossly.model.inventory.create_inventory_unit_identifier_response import CreateInventoryUnitIdentifierResponse
+from crossly.model.inventory.create_inventory_unit_lookup_request import CreateInventoryUnitLookupRequest
 from crossly.model.inventory.create_inventory_unit_lookup_response import CreateInventoryUnitLookupResponse
 from crossly.model.listing.create_listing_bulk_update_response import CreateListingBulkUpdateResponse
+from crossly.model.listing.create_listing_by_id_request import CreateListingByIdRequest
+from crossly.model.listing.create_listing_tag_rename_request import CreateListingTagRenameRequest
 from crossly.model.spatial.create_spatial_property_deed_lease_response import CreateSpatialPropertyDeedLeaseResponse
 from crossly.model.spatial.create_spatial_property_deed_list_response import CreateSpatialPropertyDeedListResponse
 from crossly.model.spatial.create_spatial_property_deed_maintenance_response import CreateSpatialPropertyDeedMaintenanceResponse
@@ -48,7 +60,6 @@ from crossly.model.world.create_world_market_plot_rent_response import CreateWor
 from crossly.model.world.create_world_party_wishlist_response import CreateWorldPartyWishlistResponse
 from crossly.model.world.delete_world_job_shift_response import DeleteWorldJobShiftResponse
 from crossly.model.common.error import Error
-from crossly.model.analytic.get_analytic_inventory_response import GetAnalyticInventoryResponse
 from crossly.model.game.get_game_event_summary_response import GetGameEventSummaryResponse
 from crossly.model.game.get_game_hunt_build_response import GetGameHuntBuildResponse
 from crossly.model.game.get_game_leaderboard_response import GetGameLeaderboardResponse
@@ -93,6 +104,8 @@ from crossly.model.game.list_game_result_mine_response import ListGameResultMine
 from crossly.model.home.list_home_mine_builders_response import ListHomeMineBuildersResponse
 from crossly.model.home.list_home_of_the_week_response import ListHomeOfTheWeekResponse
 from crossly.model.inventory.list_inventory_activity_response import ListInventoryActivityResponse
+from crossly.model.inventory.list_inventory_hold_issues_response import ListInventoryHoldIssuesResponse
+from crossly.model.inventory.list_inventory_holds_response import ListInventoryHoldsResponse
 from crossly.model.inventory.list_inventory_response import ListInventoryResponse
 from crossly.model.inventory.list_inventory_units_response import ListInventoryUnitsResponse
 from crossly.model.common.list_job_appraisals_response import ListJobAppraisalsResponse
@@ -118,6 +131,10 @@ from crossly.model.world.list_world_item_search_response import ListWorldItemSea
 from crossly.model.world.list_world_room_wants_response import ListWorldRoomWantsResponse
 from crossly.model.common.ok_response import OkResponse
 from crossly.model.common.spatial_street_response import SpatialStreetResponse
+from crossly.model.inventory.update_inventory_request import UpdateInventoryRequest
+from crossly.model.order.update_order_assignee_by_id_response import UpdateOrderAssigneeByIdResponse
+from crossly.model.order.update_order_assignee_response import UpdateOrderAssigneeResponse
+from crossly.model.spatial.update_spatial_employee_config_request import UpdateSpatialEmployeeConfigRequest
 from crossly.model.spatial.update_spatial_employee_config_response import UpdateSpatialEmployeeConfigResponse
 from crossly.model.spatial.update_spatial_shop_staff_wage_response import UpdateSpatialShopStaffWageResponse
 from crossly.model.common.updated_response import UpdatedResponse
@@ -249,8 +266,11 @@ class InventoryApi(object):
             },
             params_map={
                 'all': [
+                    'create_inventory_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_inventory_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -264,10 +284,13 @@ class InventoryApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_inventory_request':
+                        (CreateInventoryRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_inventory_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -276,7 +299,9 @@ class InventoryApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -293,8 +318,11 @@ class InventoryApi(object):
             },
             params_map={
                 'all': [
+                    'create_listing_by_id_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_listing_by_id_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -308,10 +336,13 @@ class InventoryApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_listing_by_id_request':
+                        (CreateListingByIdRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_listing_by_id_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -320,7 +351,9 @@ class InventoryApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -337,8 +370,11 @@ class InventoryApi(object):
             },
             params_map={
                 'all': [
+                    'create_inventory_bulk_delete_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_inventory_bulk_delete_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -352,10 +388,13 @@ class InventoryApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_inventory_bulk_delete_request':
+                        (CreateInventoryBulkDeleteRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_inventory_bulk_delete_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -364,7 +403,9 @@ class InventoryApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -381,8 +422,11 @@ class InventoryApi(object):
             },
             params_map={
                 'all': [
+                    'create_inventory_bulk_label_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_inventory_bulk_label_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -396,10 +440,13 @@ class InventoryApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_inventory_bulk_label_request':
+                        (CreateInventoryBulkLabelRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_inventory_bulk_label_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -408,7 +455,9 @@ class InventoryApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -469,8 +518,11 @@ class InventoryApi(object):
             },
             params_map={
                 'all': [
+                    'create_listing_by_id_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_listing_by_id_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -484,10 +536,13 @@ class InventoryApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_listing_by_id_request':
+                        (CreateListingByIdRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_listing_by_id_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -496,7 +551,9 @@ class InventoryApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -564,6 +621,7 @@ class InventoryApi(object):
             },
             params_map={
                 'all': [
+                    'create_inventory_csv_export_request',
                 ],
                 'required': [],
                 'nullable': [
@@ -579,10 +637,13 @@ class InventoryApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_inventory_csv_export_request':
+                        (CreateInventoryCsvExportRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_inventory_csv_export_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -591,7 +652,9 @@ class InventoryApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -608,8 +671,11 @@ class InventoryApi(object):
             },
             params_map={
                 'all': [
+                    'create_inventory_csv_import_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_inventory_csv_import_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -623,10 +689,13 @@ class InventoryApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_inventory_csv_import_request':
+                        (CreateInventoryCsvImportRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_inventory_csv_import_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -635,7 +704,66 @@ class InventoryApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
+            },
+            api_client=api_client
+        )
+        self.create_inventory_hold_release_endpoint = _Endpoint(
+            settings={
+                'response_type': (CreateInventoryHoldReleaseResponse,),
+                'auth': [
+                    'PersonalAccessToken'
+                ],
+                'endpoint_path': '/v1/inventory/holds/{holdId}/release',
+                'operation_id': 'create_inventory_hold_release',
+                'http_method': 'POST',
+                'servers': None,
+            },
+            params_map={
+                'all': [
+                    'hold_id',
+                    'create_inventory_hold_release_request',
+                ],
+                'required': [
+                    'hold_id',
+                ],
+                'nullable': [
+                ],
+                'enum': [
+                ],
+                'validation': [
+                ]
+            },
+            root_map={
+                'validations': {
+                },
+                'allowed_values': {
+                },
+                'openapi_types': {
+                    'hold_id':
+                        (str,),
+                    'create_inventory_hold_release_request':
+                        (CreateInventoryHoldReleaseRequest,),
+                },
+                'attribute_map': {
+                    'hold_id': 'holdId',
+                },
+                'location_map': {
+                    'hold_id': 'path',
+                    'create_inventory_hold_release_request': 'body',
+                },
+                'collection_format_map': {
+                }
+            },
+            headers_map={
+                'accept': [
+                    'application/json'
+                ],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -652,8 +780,11 @@ class InventoryApi(object):
             },
             params_map={
                 'all': [
+                    'create_listing_tag_rename_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_listing_tag_rename_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -667,10 +798,13 @@ class InventoryApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_listing_tag_rename_request':
+                        (CreateListingTagRenameRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_listing_tag_rename_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -679,7 +813,9 @@ class InventoryApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -696,8 +832,11 @@ class InventoryApi(object):
             },
             params_map={
                 'all': [
+                    'create_inventory_merge_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_inventory_merge_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -711,10 +850,13 @@ class InventoryApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_inventory_merge_request':
+                        (CreateInventoryMergeRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_inventory_merge_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -723,7 +865,9 @@ class InventoryApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -741,9 +885,11 @@ class InventoryApi(object):
             params_map={
                 'all': [
                     'id',
+                    'create_inventory_unit_identifier_request',
                 ],
                 'required': [
                     'id',
+                    'create_inventory_unit_identifier_request',
                 ],
                 'nullable': [
                 ],
@@ -760,12 +906,15 @@ class InventoryApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'create_inventory_unit_identifier_request':
+                        (CreateInventoryUnitIdentifierRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'create_inventory_unit_identifier_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -774,7 +923,9 @@ class InventoryApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -791,8 +942,11 @@ class InventoryApi(object):
             },
             params_map={
                 'all': [
+                    'create_inventory_unit_lookup_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_inventory_unit_lookup_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -806,10 +960,13 @@ class InventoryApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_inventory_unit_lookup_request':
+                        (CreateInventoryUnitLookupRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_inventory_unit_lookup_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -818,7 +975,9 @@ class InventoryApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -1647,136 +1806,6 @@ class InventoryApi(object):
             },
             api_client=api_client
         )
-        self.get_analytic_inventory_endpoint = _Endpoint(
-            settings={
-                'response_type': (GetAnalyticInventoryResponse,),
-                'auth': [
-                    'PersonalAccessToken'
-                ],
-                'endpoint_path': '/v1/analytics/inventory',
-                'operation_id': 'get_analytic_inventory',
-                'http_method': 'GET',
-                'servers': None,
-            },
-            params_map={
-                'all': [
-                    'range',
-                    '_from',
-                    'to',
-                    'compare',
-                    'cmp_from',
-                    'cmp_to',
-                    'labels',
-                    'platforms',
-                    'category',
-                    'brand',
-                    'tz',
-                    'maturity',
-                ],
-                'required': [],
-                'nullable': [
-                ],
-                'enum': [
-                    'range',
-                    'compare',
-                    'maturity',
-                ],
-                'validation': [
-                ]
-            },
-            root_map={
-                'validations': {
-                },
-                'allowed_values': {
-                    ('range',): {
-
-                        "7D": "7d",
-                        "30D": "30d",
-                        "90D": "90d",
-                        "1Y": "1y",
-                        "YTD": "ytd",
-                        "ALL": "all",
-                        "CUSTOM": "custom"
-                    },
-                    ('compare',): {
-
-                        "PREV": "prev",
-                        "YOY": "yoy",
-                        "NONE": "none",
-                        "CUSTOM": "custom"
-                    },
-                    ('maturity',): {
-
-                        "30": 30,
-                        "60": 60,
-                        "90": 90
-                    },
-                },
-                'openapi_types': {
-                    'range':
-                        (str,),
-                    '_from':
-                        (str,),
-                    'to':
-                        (str,),
-                    'compare':
-                        (str,),
-                    'cmp_from':
-                        (str,),
-                    'cmp_to':
-                        (str,),
-                    'labels':
-                        (str,),
-                    'platforms':
-                        (str,),
-                    'category':
-                        (str,),
-                    'brand':
-                        (str,),
-                    'tz':
-                        (str,),
-                    'maturity':
-                        (int,),
-                },
-                'attribute_map': {
-                    'range': 'range',
-                    '_from': 'from',
-                    'to': 'to',
-                    'compare': 'compare',
-                    'cmp_from': 'cmpFrom',
-                    'cmp_to': 'cmpTo',
-                    'labels': 'labels',
-                    'platforms': 'platforms',
-                    'category': 'category',
-                    'brand': 'brand',
-                    'tz': 'tz',
-                    'maturity': 'maturity',
-                },
-                'location_map': {
-                    'range': 'query',
-                    '_from': 'query',
-                    'to': 'query',
-                    'compare': 'query',
-                    'cmp_from': 'query',
-                    'cmp_to': 'query',
-                    'labels': 'query',
-                    'platforms': 'query',
-                    'category': 'query',
-                    'brand': 'query',
-                    'tz': 'query',
-                    'maturity': 'query',
-                },
-                'collection_format_map': {
-                }
-            },
-            headers_map={
-                'accept': [
-                    'application/json'
-                ],
-                'content_type': [],
-            },
-            api_client=api_client
-        )
         self.get_game_event_summary_endpoint = _Endpoint(
             settings={
                 'response_type': (GetGameEventSummaryResponse,),
@@ -2309,6 +2338,8 @@ class InventoryApi(object):
             },
             params_map={
                 'all': [
+                    'start',
+                    'end',
                 ],
                 'required': [],
                 'nullable': [
@@ -2324,10 +2355,18 @@ class InventoryApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'start':
+                        (str,),
+                    'end':
+                        (str,),
                 },
                 'attribute_map': {
+                    'start': 'start',
+                    'end': 'end',
                 },
                 'location_map': {
+                    'start': 'query',
+                    'end': 'query',
                 },
                 'collection_format_map': {
                 }
@@ -2404,6 +2443,7 @@ class InventoryApi(object):
             },
             params_map={
                 'all': [
+                    'days',
                 ],
                 'required': [],
                 'nullable': [
@@ -2419,10 +2459,14 @@ class InventoryApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'days':
+                        (float,),
                 },
                 'attribute_map': {
+                    'days': 'days',
                 },
                 'location_map': {
+                    'days': 'query',
                 },
                 'collection_format_map': {
                 }
@@ -3925,6 +3969,7 @@ class InventoryApi(object):
                     'kind',
                     'platforms',
                     'platform_mode',
+                    'assignee',
                     'sku',
                     'updated_since',
                 ],
@@ -3983,6 +4028,8 @@ class InventoryApi(object):
                         (str,),
                     'platform_mode':
                         (str,),
+                    'assignee':
+                        (str,),
                     'sku':
                         (str,),
                     'updated_since':
@@ -3996,6 +4043,7 @@ class InventoryApi(object):
                     'kind': 'kind',
                     'platforms': 'platforms',
                     'platform_mode': 'platformMode',
+                    'assignee': 'assignee',
                     'sku': 'sku',
                     'updated_since': 'updatedSince',
                 },
@@ -4007,6 +4055,7 @@ class InventoryApi(object):
                     'kind': 'query',
                     'platforms': 'query',
                     'platform_mode': 'query',
+                    'assignee': 'query',
                     'sku': 'query',
                     'updated_since': 'query',
                 },
@@ -4071,6 +4120,112 @@ class InventoryApi(object):
                 'location_map': {
                     'id': 'path',
                     'limit': 'query',
+                },
+                'collection_format_map': {
+                }
+            },
+            headers_map={
+                'accept': [
+                    'application/json'
+                ],
+                'content_type': [],
+            },
+            api_client=api_client
+        )
+        self.list_inventory_hold_issues_endpoint = _Endpoint(
+            settings={
+                'response_type': (ListInventoryHoldIssuesResponse,),
+                'auth': [
+                    'PersonalAccessToken'
+                ],
+                'endpoint_path': '/v1/inventory/holds/issues',
+                'operation_id': 'list_inventory_hold_issues',
+                'http_method': 'GET',
+                'servers': None,
+            },
+            params_map={
+                'all': [
+                ],
+                'required': [],
+                'nullable': [
+                ],
+                'enum': [
+                ],
+                'validation': [
+                ]
+            },
+            root_map={
+                'validations': {
+                },
+                'allowed_values': {
+                },
+                'openapi_types': {
+                },
+                'attribute_map': {
+                },
+                'location_map': {
+                },
+                'collection_format_map': {
+                }
+            },
+            headers_map={
+                'accept': [
+                    'application/json'
+                ],
+                'content_type': [],
+            },
+            api_client=api_client
+        )
+        self.list_inventory_holds_endpoint = _Endpoint(
+            settings={
+                'response_type': (ListInventoryHoldsResponse,),
+                'auth': [
+                    'PersonalAccessToken'
+                ],
+                'endpoint_path': '/v1/inventory/{id}/holds',
+                'operation_id': 'list_inventory_holds',
+                'http_method': 'GET',
+                'servers': None,
+            },
+            params_map={
+                'all': [
+                    'id',
+                    'history',
+                ],
+                'required': [
+                    'id',
+                ],
+                'nullable': [
+                ],
+                'enum': [
+                    'history',
+                ],
+                'validation': [
+                ]
+            },
+            root_map={
+                'validations': {
+                },
+                'allowed_values': {
+                    ('history',): {
+
+                        "TRUE": "true",
+                        "FALSE": "false"
+                    },
+                },
+                'openapi_types': {
+                    'id':
+                        (str,),
+                    'history':
+                        (str,),
+                },
+                'attribute_map': {
+                    'id': 'id',
+                    'history': 'history',
+                },
+                'location_map': {
+                    'id': 'path',
+                    'history': 'query',
                 },
                 'collection_format_map': {
                 }
@@ -5259,6 +5414,108 @@ class InventoryApi(object):
             params_map={
                 'all': [
                     'id',
+                    'update_inventory_request',
+                ],
+                'required': [
+                    'id',
+                    'update_inventory_request',
+                ],
+                'nullable': [
+                ],
+                'enum': [
+                ],
+                'validation': [
+                ]
+            },
+            root_map={
+                'validations': {
+                },
+                'allowed_values': {
+                },
+                'openapi_types': {
+                    'id':
+                        (str,),
+                    'update_inventory_request':
+                        (UpdateInventoryRequest,),
+                },
+                'attribute_map': {
+                    'id': 'id',
+                },
+                'location_map': {
+                    'id': 'path',
+                    'update_inventory_request': 'body',
+                },
+                'collection_format_map': {
+                }
+            },
+            headers_map={
+                'accept': [
+                    'application/json'
+                ],
+                'content_type': [
+                    'application/json'
+                ]
+            },
+            api_client=api_client
+        )
+        self.update_inventory_assignee_endpoint = _Endpoint(
+            settings={
+                'response_type': (UpdateOrderAssigneeResponse,),
+                'auth': [
+                    'PersonalAccessToken'
+                ],
+                'endpoint_path': '/v1/inventory/assignee',
+                'operation_id': 'update_inventory_assignee',
+                'http_method': 'PATCH',
+                'servers': None,
+            },
+            params_map={
+                'all': [
+                ],
+                'required': [],
+                'nullable': [
+                ],
+                'enum': [
+                ],
+                'validation': [
+                ]
+            },
+            root_map={
+                'validations': {
+                },
+                'allowed_values': {
+                },
+                'openapi_types': {
+                },
+                'attribute_map': {
+                },
+                'location_map': {
+                },
+                'collection_format_map': {
+                }
+            },
+            headers_map={
+                'accept': [
+                    'application/json'
+                ],
+                'content_type': [],
+            },
+            api_client=api_client
+        )
+        self.update_inventory_assignee_by_id_endpoint = _Endpoint(
+            settings={
+                'response_type': (UpdateOrderAssigneeByIdResponse,),
+                'auth': [
+                    'PersonalAccessToken'
+                ],
+                'endpoint_path': '/v1/inventory/{id}/assignee',
+                'operation_id': 'update_inventory_assignee_by_id',
+                'http_method': 'PATCH',
+                'servers': None,
+            },
+            params_map={
+                'all': [
+                    'id',
                 ],
                 'required': [
                     'id',
@@ -5309,6 +5566,7 @@ class InventoryApi(object):
             },
             params_map={
                 'all': [
+                    'update_spatial_employee_config_request',
                 ],
                 'required': [],
                 'nullable': [
@@ -5324,10 +5582,13 @@ class InventoryApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'update_spatial_employee_config_request':
+                        (UpdateSpatialEmployeeConfigRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'update_spatial_employee_config_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -5336,7 +5597,9 @@ class InventoryApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -5548,6 +5811,7 @@ class InventoryApi(object):
 
     def create_inventory(
         self,
+        create_inventory_request,
         **kwargs
     ):
         """Create a new inventory item.  # noqa: E501
@@ -5555,9 +5819,11 @@ class InventoryApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_inventory(async_req=True)
+        >>> thread = api.create_inventory(create_inventory_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_inventory_request (CreateInventoryRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -5616,10 +5882,13 @@ class InventoryApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_inventory_request'] = \
+            create_inventory_request
         return self.create_inventory_endpoint.call_with_http_info(**kwargs)
 
     def create_inventory_bulk_archive(
         self,
+        create_listing_by_id_request,
         **kwargs
     ):
         """Bulk archive inventory items (soft).  # noqa: E501
@@ -5627,9 +5896,11 @@ class InventoryApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_inventory_bulk_archive(async_req=True)
+        >>> thread = api.create_inventory_bulk_archive(create_listing_by_id_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_listing_by_id_request (CreateListingByIdRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -5688,10 +5959,13 @@ class InventoryApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_listing_by_id_request'] = \
+            create_listing_by_id_request
         return self.create_inventory_bulk_archive_endpoint.call_with_http_info(**kwargs)
 
     def create_inventory_bulk_delete(
         self,
+        create_inventory_bulk_delete_request,
         **kwargs
     ):
         """Bulk delete inventory items (delinks listings).  # noqa: E501
@@ -5699,9 +5973,11 @@ class InventoryApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_inventory_bulk_delete(async_req=True)
+        >>> thread = api.create_inventory_bulk_delete(create_inventory_bulk_delete_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_inventory_bulk_delete_request (CreateInventoryBulkDeleteRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -5760,10 +6036,13 @@ class InventoryApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_inventory_bulk_delete_request'] = \
+            create_inventory_bulk_delete_request
         return self.create_inventory_bulk_delete_endpoint.call_with_http_info(**kwargs)
 
     def create_inventory_bulk_label(
         self,
+        create_inventory_bulk_label_request,
         **kwargs
     ):
         """Bulk add/remove labels on inventory items.  # noqa: E501
@@ -5771,9 +6050,11 @@ class InventoryApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_inventory_bulk_label(async_req=True)
+        >>> thread = api.create_inventory_bulk_label(create_inventory_bulk_label_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_inventory_bulk_label_request (CreateInventoryBulkLabelRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -5832,6 +6113,8 @@ class InventoryApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_inventory_bulk_label_request'] = \
+            create_inventory_bulk_label_request
         return self.create_inventory_bulk_label_endpoint.call_with_http_info(**kwargs)
 
     def create_inventory_bulk_quantity(
@@ -5909,6 +6192,7 @@ class InventoryApi(object):
 
     def create_inventory_bulk_restore(
         self,
+        create_listing_by_id_request,
         **kwargs
     ):
         """Restore archived inventory items (status returns to active, or sold_out when no stock).  # noqa: E501
@@ -5916,9 +6200,11 @@ class InventoryApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_inventory_bulk_restore(async_req=True)
+        >>> thread = api.create_inventory_bulk_restore(create_listing_by_id_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_listing_by_id_request (CreateListingByIdRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -5977,6 +6263,8 @@ class InventoryApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_listing_by_id_request'] = \
+            create_listing_by_id_request
         return self.create_inventory_bulk_restore_endpoint.call_with_http_info(**kwargs)
 
     def create_inventory_catalog_match_refresh(
@@ -6070,6 +6358,7 @@ class InventoryApi(object):
 
 
         Keyword Args:
+            create_inventory_csv_export_request (CreateInventoryCsvExportRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -6130,6 +6419,7 @@ class InventoryApi(object):
 
     def create_inventory_csv_import(
         self,
+        create_inventory_csv_import_request,
         **kwargs
     ):
         """Import a CSV. Rows whose sku matches an existing item update it; others are added. Pass dryRun to preview.  # noqa: E501
@@ -6137,9 +6427,11 @@ class InventoryApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_inventory_csv_import(async_req=True)
+        >>> thread = api.create_inventory_csv_import(create_inventory_csv_import_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_inventory_csv_import_request (CreateInventoryCsvImportRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -6198,10 +6490,92 @@ class InventoryApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_inventory_csv_import_request'] = \
+            create_inventory_csv_import_request
         return self.create_inventory_csv_import_endpoint.call_with_http_info(**kwargs)
+
+    def create_inventory_hold_release(
+        self,
+        hold_id,
+        **kwargs
+    ):
+        """Release an inventory hold.  # noqa: E501
+
+        Ends a hold now and puts its units back on sale. 404 for a hold that is not yours; 409 `hold_already_released` for one that already ended (released, converted to an order or expired).  # noqa: E501
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.create_inventory_hold_release(hold_id, async_req=True)
+        >>> result = thread.get()
+
+        Args:
+            hold_id (str):
+
+        Keyword Args:
+            create_inventory_hold_release_request (CreateInventoryHoldReleaseRequest): [optional]
+            _return_http_data_only (bool): response data without head status
+                code and headers. Default is True.
+            _preload_content (bool): if False, the urllib3.HTTPResponse object
+                will be returned without reading/decoding response data.
+                Default is True.
+            _request_timeout (int/float/tuple): timeout setting for this request. If
+                one number provided, it will be total request timeout. It can also
+                be a pair (tuple) of (connection, read) timeouts.
+                Default is None.
+            _check_input_type (bool): specifies if type checking
+                should be done one the data sent to the server.
+                Default is True.
+            _check_return_type (bool): specifies if type checking
+                should be done one the data received from the server.
+                Default is True.
+            _spec_property_naming (bool): True if the variable names in the input data
+                are serialized names, as specified in the OpenAPI document.
+                False if the variable names in the input data
+                are pythonic names, e.g. snake case (default)
+            _content_type (str/None): force body content-type.
+                Default is None and content-type will be predicted by allowed
+                content-types and body.
+            _host_index (int/None): specifies the index of the server
+                that we want to use.
+                Default is read from the configuration.
+            async_req (bool): execute request asynchronously
+
+        Returns:
+            CreateInventoryHoldReleaseResponse
+                If the method is called asynchronously, returns the request
+                thread.
+        """
+        kwargs['async_req'] = kwargs.get(
+            'async_req', False
+        )
+        kwargs['_return_http_data_only'] = kwargs.get(
+            '_return_http_data_only', True
+        )
+        kwargs['_preload_content'] = kwargs.get(
+            '_preload_content', True
+        )
+        kwargs['_request_timeout'] = kwargs.get(
+            '_request_timeout', None
+        )
+        kwargs['_check_input_type'] = kwargs.get(
+            '_check_input_type', True
+        )
+        kwargs['_check_return_type'] = kwargs.get(
+            '_check_return_type', True
+        )
+        kwargs['_spec_property_naming'] = kwargs.get(
+            '_spec_property_naming', False
+        )
+        kwargs['_content_type'] = kwargs.get(
+            '_content_type')
+        kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['hold_id'] = \
+            hold_id
+        return self.create_inventory_hold_release_endpoint.call_with_http_info(**kwargs)
 
     def create_inventory_label_rename(
         self,
+        create_listing_tag_rename_request,
         **kwargs
     ):
         """Rename a label across every inventory item.  # noqa: E501
@@ -6209,9 +6583,11 @@ class InventoryApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_inventory_label_rename(async_req=True)
+        >>> thread = api.create_inventory_label_rename(create_listing_tag_rename_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_listing_tag_rename_request (CreateListingTagRenameRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -6270,10 +6646,13 @@ class InventoryApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_listing_tag_rename_request'] = \
+            create_listing_tag_rename_request
         return self.create_inventory_label_rename_endpoint.call_with_http_info(**kwargs)
 
     def create_inventory_merge(
         self,
+        create_inventory_merge_request,
         **kwargs
     ):
         """Merge inventory items that are the same physical item into one (stock is not summed).  # noqa: E501
@@ -6281,9 +6660,11 @@ class InventoryApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_inventory_merge(async_req=True)
+        >>> thread = api.create_inventory_merge(create_inventory_merge_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_inventory_merge_request (CreateInventoryMergeRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -6342,11 +6723,14 @@ class InventoryApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_inventory_merge_request'] = \
+            create_inventory_merge_request
         return self.create_inventory_merge_endpoint.call_with_http_info(**kwargs)
 
     def create_inventory_unit_identifier(
         self,
         id,
+        create_inventory_unit_identifier_request,
         **kwargs
     ):
         """Record a serial, IMEI, or licence key against an inventory item.  # noqa: E501
@@ -6355,11 +6739,12 @@ class InventoryApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_inventory_unit_identifier(id, async_req=True)
+        >>> thread = api.create_inventory_unit_identifier(id, create_inventory_unit_identifier_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             id (str):
+            create_inventory_unit_identifier_request (CreateInventoryUnitIdentifierRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -6420,10 +6805,13 @@ class InventoryApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['id'] = \
             id
+        kwargs['create_inventory_unit_identifier_request'] = \
+            create_inventory_unit_identifier_request
         return self.create_inventory_unit_identifier_endpoint.call_with_http_info(**kwargs)
 
     def create_inventory_unit_lookup(
         self,
+        create_inventory_unit_lookup_request,
         **kwargs
     ):
         """Find a unit by identifier.  # noqa: E501
@@ -6432,9 +6820,11 @@ class InventoryApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_inventory_unit_lookup(async_req=True)
+        >>> thread = api.create_inventory_unit_lookup(create_inventory_unit_lookup_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_inventory_unit_lookup_request (CreateInventoryUnitLookupRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -6493,6 +6883,8 @@ class InventoryApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_inventory_unit_lookup_request'] = \
+            create_inventory_unit_lookup_request
         return self.create_inventory_unit_lookup_endpoint.call_with_http_info(**kwargs)
 
     def create_spatial_property_deed_lease(
@@ -7741,90 +8133,6 @@ class InventoryApi(object):
             slug
         return self.delete_spatial_street_plot_endpoint.call_with_http_info(**kwargs)
 
-    def get_analytic_inventory(
-        self,
-        **kwargs
-    ):
-        """Unsold stock: aging buckets with cost, listed value and market value, the 20 listings most in need of attention, shelf value over time, cohort sell-through at the chosen maturity, listed vs sold velocity and data health.  # noqa: E501
-
-        This method makes a synchronous HTTP request by default. To make an
-        asynchronous HTTP request, please pass async_req=True
-
-        >>> thread = api.get_analytic_inventory(async_req=True)
-        >>> result = thread.get()
-
-
-        Keyword Args:
-            range (str): Reporting window. Default 30d. custom needs from and to.. [optional]
-            _from (str): YYYY-MM-DD, inclusive, in tz. Only with range=custom.. [optional]
-            to (str): YYYY-MM-DD, inclusive, in tz. Only with range=custom.. [optional]
-            compare (str): Comparison window for deltas: prev (same length just before), yoy, none, custom (cmpFrom/cmpTo).. [optional]
-            cmp_from (str): YYYY-MM-DD. Only with compare=custom.. [optional]
-            cmp_to (str): YYYY-MM-DD. Only with compare=custom.. [optional]
-            labels (str): Comma-separated inventory labels (any of them).. [optional]
-            platforms (str): Comma-separated platform ids.. [optional]
-            category (str): Canonical main-category key.. [optional]
-            brand (str): Brand name.. [optional]
-            tz (str): IANA time zone for day boundaries. Default UTC. An invalid name is a 400.. [optional]
-            maturity (int): Days an item has to sell within to count as sold in the cohort. Default 30.. [optional]
-            _return_http_data_only (bool): response data without head status
-                code and headers. Default is True.
-            _preload_content (bool): if False, the urllib3.HTTPResponse object
-                will be returned without reading/decoding response data.
-                Default is True.
-            _request_timeout (int/float/tuple): timeout setting for this request. If
-                one number provided, it will be total request timeout. It can also
-                be a pair (tuple) of (connection, read) timeouts.
-                Default is None.
-            _check_input_type (bool): specifies if type checking
-                should be done one the data sent to the server.
-                Default is True.
-            _check_return_type (bool): specifies if type checking
-                should be done one the data received from the server.
-                Default is True.
-            _spec_property_naming (bool): True if the variable names in the input data
-                are serialized names, as specified in the OpenAPI document.
-                False if the variable names in the input data
-                are pythonic names, e.g. snake case (default)
-            _content_type (str/None): force body content-type.
-                Default is None and content-type will be predicted by allowed
-                content-types and body.
-            _host_index (int/None): specifies the index of the server
-                that we want to use.
-                Default is read from the configuration.
-            async_req (bool): execute request asynchronously
-
-        Returns:
-            GetAnalyticInventoryResponse
-                If the method is called asynchronously, returns the request
-                thread.
-        """
-        kwargs['async_req'] = kwargs.get(
-            'async_req', False
-        )
-        kwargs['_return_http_data_only'] = kwargs.get(
-            '_return_http_data_only', True
-        )
-        kwargs['_preload_content'] = kwargs.get(
-            '_preload_content', True
-        )
-        kwargs['_request_timeout'] = kwargs.get(
-            '_request_timeout', None
-        )
-        kwargs['_check_input_type'] = kwargs.get(
-            '_check_input_type', True
-        )
-        kwargs['_check_return_type'] = kwargs.get(
-            '_check_return_type', True
-        )
-        kwargs['_spec_property_naming'] = kwargs.get(
-            '_spec_property_naming', False
-        )
-        kwargs['_content_type'] = kwargs.get(
-            '_content_type')
-        kwargs['_host_index'] = kwargs.get('_host_index')
-        return self.get_analytic_inventory_endpoint.call_with_http_info(**kwargs)
-
     def get_game_event_summary(
         self,
         event_id,
@@ -8656,6 +8964,8 @@ class InventoryApi(object):
 
 
         Keyword Args:
+            start (str): [optional]
+            end (str): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -8805,6 +9115,7 @@ class InventoryApi(object):
 
 
         Keyword Args:
+            days (float): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -11133,6 +11444,7 @@ class InventoryApi(object):
             kind (str): Physical goods or Web3 assets (NFTs). Omit for both.. [optional]
             platforms (str): Comma-separated marketplaces, e.g. \"ebay,vinted\". Items live (an active listing) on any of them.. [optional]
             platform_mode (str): \"not_listed\" inverts `platforms`: items live on none of them. Default \"listed\".. [optional]
+            assignee (str): Work assignment: 'me' (your own seat), 'none' (unassigned), 'any' (assigned to someone) or a team member id.. [optional]
             sku (str): Exact SKU match: look up the row a supplier product maps to.. [optional]
             updated_since (datetime): Only rows created or changed at or after this time (ISO 8601), oldest change first. Poll with the updatedAt of the last row you saw.. [optional]
             _return_http_data_only (bool): response data without head status
@@ -11270,6 +11582,158 @@ class InventoryApi(object):
         kwargs['id'] = \
             id
         return self.list_inventory_activity_endpoint.call_with_http_info(**kwargs)
+
+    def list_inventory_hold_issues(
+        self,
+        **kwargs
+    ):
+        """List the stock problems the holds ledger finds.  # noqa: E501
+
+        `held_but_listed`: every unit of an item is held for a program while a marketplace listing is still live. `expired_hold_unreleased`: a hold ran past its expiry and still keeps its units off sale.  # noqa: E501
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.list_inventory_hold_issues(async_req=True)
+        >>> result = thread.get()
+
+
+        Keyword Args:
+            _return_http_data_only (bool): response data without head status
+                code and headers. Default is True.
+            _preload_content (bool): if False, the urllib3.HTTPResponse object
+                will be returned without reading/decoding response data.
+                Default is True.
+            _request_timeout (int/float/tuple): timeout setting for this request. If
+                one number provided, it will be total request timeout. It can also
+                be a pair (tuple) of (connection, read) timeouts.
+                Default is None.
+            _check_input_type (bool): specifies if type checking
+                should be done one the data sent to the server.
+                Default is True.
+            _check_return_type (bool): specifies if type checking
+                should be done one the data received from the server.
+                Default is True.
+            _spec_property_naming (bool): True if the variable names in the input data
+                are serialized names, as specified in the OpenAPI document.
+                False if the variable names in the input data
+                are pythonic names, e.g. snake case (default)
+            _content_type (str/None): force body content-type.
+                Default is None and content-type will be predicted by allowed
+                content-types and body.
+            _host_index (int/None): specifies the index of the server
+                that we want to use.
+                Default is read from the configuration.
+            async_req (bool): execute request asynchronously
+
+        Returns:
+            ListInventoryHoldIssuesResponse
+                If the method is called asynchronously, returns the request
+                thread.
+        """
+        kwargs['async_req'] = kwargs.get(
+            'async_req', False
+        )
+        kwargs['_return_http_data_only'] = kwargs.get(
+            '_return_http_data_only', True
+        )
+        kwargs['_preload_content'] = kwargs.get(
+            '_preload_content', True
+        )
+        kwargs['_request_timeout'] = kwargs.get(
+            '_request_timeout', None
+        )
+        kwargs['_check_input_type'] = kwargs.get(
+            '_check_input_type', True
+        )
+        kwargs['_check_return_type'] = kwargs.get(
+            '_check_return_type', True
+        )
+        kwargs['_spec_property_naming'] = kwargs.get(
+            '_spec_property_naming', False
+        )
+        kwargs['_content_type'] = kwargs.get(
+            '_content_type')
+        kwargs['_host_index'] = kwargs.get('_host_index')
+        return self.list_inventory_hold_issues_endpoint.call_with_http_info(**kwargs)
+
+    def list_inventory_holds(
+        self,
+        id,
+        **kwargs
+    ):
+        """List the holds on an inventory item.  # noqa: E501
+
+        Each hold names the program that set units aside (`sourceKind`: wholesale_quote, rental_booking, live_lineup, cart, vault_submission, consignment, manual), its record (`sourceId`), how many units and until when. `state` is `active`, `lapsed` (past its expiry, not released yet) or `released`. Holds in force by default; `history=true` adds released ones.  # noqa: E501
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.list_inventory_holds(id, async_req=True)
+        >>> result = thread.get()
+
+        Args:
+            id (str):
+
+        Keyword Args:
+            history (str): [optional]
+            _return_http_data_only (bool): response data without head status
+                code and headers. Default is True.
+            _preload_content (bool): if False, the urllib3.HTTPResponse object
+                will be returned without reading/decoding response data.
+                Default is True.
+            _request_timeout (int/float/tuple): timeout setting for this request. If
+                one number provided, it will be total request timeout. It can also
+                be a pair (tuple) of (connection, read) timeouts.
+                Default is None.
+            _check_input_type (bool): specifies if type checking
+                should be done one the data sent to the server.
+                Default is True.
+            _check_return_type (bool): specifies if type checking
+                should be done one the data received from the server.
+                Default is True.
+            _spec_property_naming (bool): True if the variable names in the input data
+                are serialized names, as specified in the OpenAPI document.
+                False if the variable names in the input data
+                are pythonic names, e.g. snake case (default)
+            _content_type (str/None): force body content-type.
+                Default is None and content-type will be predicted by allowed
+                content-types and body.
+            _host_index (int/None): specifies the index of the server
+                that we want to use.
+                Default is read from the configuration.
+            async_req (bool): execute request asynchronously
+
+        Returns:
+            ListInventoryHoldsResponse
+                If the method is called asynchronously, returns the request
+                thread.
+        """
+        kwargs['async_req'] = kwargs.get(
+            'async_req', False
+        )
+        kwargs['_return_http_data_only'] = kwargs.get(
+            '_return_http_data_only', True
+        )
+        kwargs['_preload_content'] = kwargs.get(
+            '_preload_content', True
+        )
+        kwargs['_request_timeout'] = kwargs.get(
+            '_request_timeout', None
+        )
+        kwargs['_check_input_type'] = kwargs.get(
+            '_check_input_type', True
+        )
+        kwargs['_check_return_type'] = kwargs.get(
+            '_check_return_type', True
+        )
+        kwargs['_spec_property_naming'] = kwargs.get(
+            '_spec_property_naming', False
+        )
+        kwargs['_content_type'] = kwargs.get(
+            '_content_type')
+        kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['id'] = \
+            id
+        return self.list_inventory_holds_endpoint.call_with_http_info(**kwargs)
 
     def list_inventory_ids(
         self,
@@ -12617,9 +13081,9 @@ class InventoryApi(object):
         self,
         **kwargs
     ):
-        """Your streets.  # noqa: E501
+        """Streets your store holds.  # noqa: E501
 
-        Streets you hold or asked to found, newest first: `status` (pending review, approved, founding, active, dormant, rejected, released), `upkeep` (active, grace, delinquent -- a delinquent owner collects no stall rent; three weeks late the street is foreclosed and closed), `paidThrough`, `admission`, `occupied` of `plotCount`, `pendingApplications`, and Crossly's `reviewNote`.  # noqa: E501
+        Streets the store (`X-Storefront-Id`, else your default store) holds or asked to found, newest first: `status` (pending review, approved, founding, active, dormant, rejected, released), `upkeep` (active, grace, delinquent -- a delinquent owner collects no stall rent; three weeks late the street is foreclosed and closed), `paidThrough`, `admission`, `occupied` of `plotCount`, `pendingApplications`, and Crossly's `reviewNote`.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
@@ -12984,6 +13448,7 @@ class InventoryApi(object):
     def update_inventory(
         self,
         id,
+        update_inventory_request,
         **kwargs
     ):
         """Update an inventory item (partial).  # noqa: E501
@@ -12991,11 +13456,12 @@ class InventoryApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.update_inventory(id, async_req=True)
+        >>> thread = api.update_inventory(id, update_inventory_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             id (str):
+            update_inventory_request (UpdateInventoryRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -13056,7 +13522,158 @@ class InventoryApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['id'] = \
             id
+        kwargs['update_inventory_request'] = \
+            update_inventory_request
         return self.update_inventory_endpoint.call_with_http_info(**kwargs)
+
+    def update_inventory_assignee(
+        self,
+        **kwargs
+    ):
+        """Assign many inventory items to a teammate, round robin across several, or unassign them (null).  # noqa: E501
+
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.update_inventory_assignee(async_req=True)
+        >>> result = thread.get()
+
+
+        Keyword Args:
+            _return_http_data_only (bool): response data without head status
+                code and headers. Default is True.
+            _preload_content (bool): if False, the urllib3.HTTPResponse object
+                will be returned without reading/decoding response data.
+                Default is True.
+            _request_timeout (int/float/tuple): timeout setting for this request. If
+                one number provided, it will be total request timeout. It can also
+                be a pair (tuple) of (connection, read) timeouts.
+                Default is None.
+            _check_input_type (bool): specifies if type checking
+                should be done one the data sent to the server.
+                Default is True.
+            _check_return_type (bool): specifies if type checking
+                should be done one the data received from the server.
+                Default is True.
+            _spec_property_naming (bool): True if the variable names in the input data
+                are serialized names, as specified in the OpenAPI document.
+                False if the variable names in the input data
+                are pythonic names, e.g. snake case (default)
+            _content_type (str/None): force body content-type.
+                Default is None and content-type will be predicted by allowed
+                content-types and body.
+            _host_index (int/None): specifies the index of the server
+                that we want to use.
+                Default is read from the configuration.
+            async_req (bool): execute request asynchronously
+
+        Returns:
+            UpdateOrderAssigneeResponse
+                If the method is called asynchronously, returns the request
+                thread.
+        """
+        kwargs['async_req'] = kwargs.get(
+            'async_req', False
+        )
+        kwargs['_return_http_data_only'] = kwargs.get(
+            '_return_http_data_only', True
+        )
+        kwargs['_preload_content'] = kwargs.get(
+            '_preload_content', True
+        )
+        kwargs['_request_timeout'] = kwargs.get(
+            '_request_timeout', None
+        )
+        kwargs['_check_input_type'] = kwargs.get(
+            '_check_input_type', True
+        )
+        kwargs['_check_return_type'] = kwargs.get(
+            '_check_return_type', True
+        )
+        kwargs['_spec_property_naming'] = kwargs.get(
+            '_spec_property_naming', False
+        )
+        kwargs['_content_type'] = kwargs.get(
+            '_content_type')
+        kwargs['_host_index'] = kwargs.get('_host_index')
+        return self.update_inventory_assignee_endpoint.call_with_http_info(**kwargs)
+
+    def update_inventory_assignee_by_id(
+        self,
+        id,
+        **kwargs
+    ):
+        """Assign one inventory item to a teammate, or unassign it (null).  # noqa: E501
+
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.update_inventory_assignee_by_id(id, async_req=True)
+        >>> result = thread.get()
+
+        Args:
+            id (str):
+
+        Keyword Args:
+            _return_http_data_only (bool): response data without head status
+                code and headers. Default is True.
+            _preload_content (bool): if False, the urllib3.HTTPResponse object
+                will be returned without reading/decoding response data.
+                Default is True.
+            _request_timeout (int/float/tuple): timeout setting for this request. If
+                one number provided, it will be total request timeout. It can also
+                be a pair (tuple) of (connection, read) timeouts.
+                Default is None.
+            _check_input_type (bool): specifies if type checking
+                should be done one the data sent to the server.
+                Default is True.
+            _check_return_type (bool): specifies if type checking
+                should be done one the data received from the server.
+                Default is True.
+            _spec_property_naming (bool): True if the variable names in the input data
+                are serialized names, as specified in the OpenAPI document.
+                False if the variable names in the input data
+                are pythonic names, e.g. snake case (default)
+            _content_type (str/None): force body content-type.
+                Default is None and content-type will be predicted by allowed
+                content-types and body.
+            _host_index (int/None): specifies the index of the server
+                that we want to use.
+                Default is read from the configuration.
+            async_req (bool): execute request asynchronously
+
+        Returns:
+            UpdateOrderAssigneeByIdResponse
+                If the method is called asynchronously, returns the request
+                thread.
+        """
+        kwargs['async_req'] = kwargs.get(
+            'async_req', False
+        )
+        kwargs['_return_http_data_only'] = kwargs.get(
+            '_return_http_data_only', True
+        )
+        kwargs['_preload_content'] = kwargs.get(
+            '_preload_content', True
+        )
+        kwargs['_request_timeout'] = kwargs.get(
+            '_request_timeout', None
+        )
+        kwargs['_check_input_type'] = kwargs.get(
+            '_check_input_type', True
+        )
+        kwargs['_check_return_type'] = kwargs.get(
+            '_check_return_type', True
+        )
+        kwargs['_spec_property_naming'] = kwargs.get(
+            '_spec_property_naming', False
+        )
+        kwargs['_content_type'] = kwargs.get(
+            '_content_type')
+        kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['id'] = \
+            id
+        return self.update_inventory_assignee_by_id_endpoint.call_with_http_info(**kwargs)
 
     def update_spatial_employee_config(
         self,
@@ -13073,6 +13690,7 @@ class InventoryApi(object):
 
 
         Keyword Args:
+            update_spatial_employee_config_request (UpdateSpatialEmployeeConfigRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object

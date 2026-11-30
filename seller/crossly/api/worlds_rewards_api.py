@@ -21,8 +21,11 @@ from crossly.model_utils import (  # noqa: F401
     none_type,
     validate_and_convert_types
 )
+from crossly.model.funding.create_funding_draw_quote_request import CreateFundingDrawQuoteRequest
 from crossly.model.world.create_world_experience_reward_close_response import CreateWorldExperienceRewardCloseResponse
+from crossly.model.world.create_world_experience_reward_definition_request import CreateWorldExperienceRewardDefinitionRequest
 from crossly.model.world.create_world_experience_reward_definition_response import CreateWorldExperienceRewardDefinitionResponse
+from crossly.model.world.create_world_experience_reward_deposit_request import CreateWorldExperienceRewardDepositRequest
 from crossly.model.world.create_world_experience_reward_deposit_response import CreateWorldExperienceRewardDepositResponse
 from crossly.model.world.create_world_experience_reward_topup_response import CreateWorldExperienceRewardTopupResponse
 from crossly.model.world.create_world_space_join_response import CreateWorldSpaceJoinResponse
@@ -32,6 +35,8 @@ from crossly.model.world.get_world_reward_topup_response import GetWorldRewardTo
 from crossly.model.world.list_world_experience_reward_grants_response import ListWorldExperienceRewardGrantsResponse
 from crossly.model.world.list_world_experience_reward_ledger_response import ListWorldExperienceRewardLedgerResponse
 from crossly.model.world.list_world_experience_reward_topups_response import ListWorldExperienceRewardTopupsResponse
+from crossly.model.world.update_world_experience_reward_definition_request import UpdateWorldExperienceRewardDefinitionRequest
+from crossly.model.world.update_world_experience_reward_pool_request import UpdateWorldExperienceRewardPoolRequest
 from crossly.model.world.update_world_experience_reward_pool_response import UpdateWorldExperienceRewardPoolResponse
 
 
@@ -111,6 +116,7 @@ class WorldsRewardsApi(object):
             params_map={
                 'all': [
                     'experience_id',
+                    'create_world_experience_reward_definition_request',
                 ],
                 'required': [
                     'experience_id',
@@ -130,12 +136,15 @@ class WorldsRewardsApi(object):
                 'openapi_types': {
                     'experience_id':
                         (str,),
+                    'create_world_experience_reward_definition_request':
+                        (CreateWorldExperienceRewardDefinitionRequest,),
                 },
                 'attribute_map': {
                     'experience_id': 'experienceId',
                 },
                 'location_map': {
                     'experience_id': 'path',
+                    'create_world_experience_reward_definition_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -144,7 +153,9 @@ class WorldsRewardsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -162,6 +173,7 @@ class WorldsRewardsApi(object):
             params_map={
                 'all': [
                     'experience_id',
+                    'create_world_experience_reward_deposit_request',
                 ],
                 'required': [
                     'experience_id',
@@ -181,12 +193,15 @@ class WorldsRewardsApi(object):
                 'openapi_types': {
                     'experience_id':
                         (str,),
+                    'create_world_experience_reward_deposit_request':
+                        (CreateWorldExperienceRewardDepositRequest,),
                 },
                 'attribute_map': {
                     'experience_id': 'experienceId',
                 },
                 'location_map': {
                     'experience_id': 'path',
+                    'create_world_experience_reward_deposit_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -195,7 +210,9 @@ class WorldsRewardsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -213,6 +230,7 @@ class WorldsRewardsApi(object):
             params_map={
                 'all': [
                     'experience_id',
+                    'create_funding_draw_quote_request',
                 ],
                 'required': [
                     'experience_id',
@@ -232,12 +250,15 @@ class WorldsRewardsApi(object):
                 'openapi_types': {
                     'experience_id':
                         (str,),
+                    'create_funding_draw_quote_request':
+                        (CreateFundingDrawQuoteRequest,),
                 },
                 'attribute_map': {
                     'experience_id': 'experienceId',
                 },
                 'location_map': {
                     'experience_id': 'path',
+                    'create_funding_draw_quote_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -246,7 +267,9 @@ class WorldsRewardsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -417,6 +440,9 @@ class WorldsRewardsApi(object):
             params_map={
                 'all': [
                     'experience_id',
+                    'cursor',
+                    'limit',
+                    'sub',
                 ],
                 'required': [
                     'experience_id',
@@ -436,12 +462,24 @@ class WorldsRewardsApi(object):
                 'openapi_types': {
                     'experience_id':
                         (str,),
+                    'cursor':
+                        (str,),
+                    'limit':
+                        (float,),
+                    'sub':
+                        (str,),
                 },
                 'attribute_map': {
                     'experience_id': 'experienceId',
+                    'cursor': 'cursor',
+                    'limit': 'limit',
+                    'sub': 'sub',
                 },
                 'location_map': {
                     'experience_id': 'path',
+                    'cursor': 'query',
+                    'limit': 'query',
+                    'sub': 'query',
                 },
                 'collection_format_map': {
                 }
@@ -468,6 +506,8 @@ class WorldsRewardsApi(object):
             params_map={
                 'all': [
                     'experience_id',
+                    'cursor',
+                    'limit',
                 ],
                 'required': [
                     'experience_id',
@@ -487,12 +527,20 @@ class WorldsRewardsApi(object):
                 'openapi_types': {
                     'experience_id':
                         (str,),
+                    'cursor':
+                        (str,),
+                    'limit':
+                        (float,),
                 },
                 'attribute_map': {
                     'experience_id': 'experienceId',
+                    'cursor': 'cursor',
+                    'limit': 'limit',
                 },
                 'location_map': {
                     'experience_id': 'path',
+                    'cursor': 'query',
+                    'limit': 'query',
                 },
                 'collection_format_map': {
                 }
@@ -571,6 +619,7 @@ class WorldsRewardsApi(object):
                 'all': [
                     'experience_id',
                     'reward_id',
+                    'update_world_experience_reward_definition_request',
                 ],
                 'required': [
                     'experience_id',
@@ -593,6 +642,8 @@ class WorldsRewardsApi(object):
                         (str,),
                     'reward_id':
                         (str,),
+                    'update_world_experience_reward_definition_request':
+                        (UpdateWorldExperienceRewardDefinitionRequest,),
                 },
                 'attribute_map': {
                     'experience_id': 'experienceId',
@@ -601,6 +652,7 @@ class WorldsRewardsApi(object):
                 'location_map': {
                     'experience_id': 'path',
                     'reward_id': 'path',
+                    'update_world_experience_reward_definition_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -609,7 +661,9 @@ class WorldsRewardsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -627,6 +681,7 @@ class WorldsRewardsApi(object):
             params_map={
                 'all': [
                     'experience_id',
+                    'update_world_experience_reward_pool_request',
                 ],
                 'required': [
                     'experience_id',
@@ -646,12 +701,15 @@ class WorldsRewardsApi(object):
                 'openapi_types': {
                     'experience_id':
                         (str,),
+                    'update_world_experience_reward_pool_request':
+                        (UpdateWorldExperienceRewardPoolRequest,),
                 },
                 'attribute_map': {
                     'experience_id': 'experienceId',
                 },
                 'location_map': {
                     'experience_id': 'path',
+                    'update_world_experience_reward_pool_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -660,7 +718,9 @@ class WorldsRewardsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -759,6 +819,7 @@ class WorldsRewardsApi(object):
             experience_id (str):
 
         Keyword Args:
+            create_world_experience_reward_definition_request (CreateWorldExperienceRewardDefinitionRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -836,6 +897,7 @@ class WorldsRewardsApi(object):
             experience_id (str):
 
         Keyword Args:
+            create_world_experience_reward_deposit_request (CreateWorldExperienceRewardDepositRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -913,6 +975,7 @@ class WorldsRewardsApi(object):
             experience_id (str):
 
         Keyword Args:
+            create_funding_draw_quote_request (CreateFundingDrawQuoteRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -1221,6 +1284,9 @@ class WorldsRewardsApi(object):
             experience_id (str):
 
         Keyword Args:
+            cursor (str): [optional]
+            limit (float): [optional]
+            sub (str): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -1298,6 +1364,8 @@ class WorldsRewardsApi(object):
             experience_id (str):
 
         Keyword Args:
+            cursor (str): [optional]
+            limit (float): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -1454,6 +1522,7 @@ class WorldsRewardsApi(object):
             reward_id (str):
 
         Keyword Args:
+            update_world_experience_reward_definition_request (UpdateWorldExperienceRewardDefinitionRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -1533,6 +1602,7 @@ class WorldsRewardsApi(object):
             experience_id (str):
 
         Keyword Args:
+            update_world_experience_reward_pool_request (UpdateWorldExperienceRewardPoolRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object

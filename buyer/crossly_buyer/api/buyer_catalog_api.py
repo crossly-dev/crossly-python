@@ -21,11 +21,17 @@ from crossly_buyer.model_utils import (  # noqa: F401
     none_type,
     validate_and_convert_types
 )
+from crossly_buyer.model.common.create_buyer_identify_request import CreateBuyerIdentifyRequest
 from crossly_buyer.model.common.create_buyer_identify_response import CreateBuyerIdentifyResponse
+from crossly_buyer.model.lockon.create_buyer_lockon_confirm_request import CreateBuyerLockonConfirmRequest
 from crossly_buyer.model.lockon.create_buyer_lockon_confirm_response import CreateBuyerLockonConfirmResponse
+from crossly_buyer.model.lockon.create_buyer_lockon_observe_request import CreateBuyerLockonObserveRequest
+from crossly_buyer.model.lockon.create_buyer_lockon_request import CreateBuyerLockonRequest
 from crossly_buyer.model.lockon.create_buyer_lockon_response import CreateBuyerLockonResponse
+from crossly_buyer.model.scan.create_buyer_scan_request import CreateBuyerScanRequest
 from crossly_buyer.model.scan.create_buyer_scan_response import CreateBuyerScanResponse
 from crossly_buyer.model.scan.create_buyer_scan_session_end_response import CreateBuyerScanSessionEndResponse
+from crossly_buyer.model.scan.create_buyer_scan_session_request import CreateBuyerScanSessionRequest
 from crossly_buyer.model.scan.create_buyer_scan_session_response import CreateBuyerScanSessionResponse
 from crossly_buyer.model.common.error import Error
 from crossly_buyer.model.common.get_buyer_anywhere_response import GetBuyerAnywhereResponse
@@ -67,8 +73,11 @@ class BuyerCatalogApi(object):
             },
             params_map={
                 'all': [
+                    'create_buyer_identify_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_buyer_identify_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -82,10 +91,13 @@ class BuyerCatalogApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_buyer_identify_request':
+                        (CreateBuyerIdentifyRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_buyer_identify_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -94,7 +106,9 @@ class BuyerCatalogApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -111,8 +125,11 @@ class BuyerCatalogApi(object):
             },
             params_map={
                 'all': [
+                    'create_buyer_lockon_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_buyer_lockon_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -126,10 +143,13 @@ class BuyerCatalogApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_buyer_lockon_request':
+                        (CreateBuyerLockonRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_buyer_lockon_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -138,7 +158,9 @@ class BuyerCatalogApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -156,9 +178,11 @@ class BuyerCatalogApi(object):
             params_map={
                 'all': [
                     'id',
+                    'create_buyer_lockon_confirm_request',
                 ],
                 'required': [
                     'id',
+                    'create_buyer_lockon_confirm_request',
                 ],
                 'nullable': [
                 ],
@@ -175,12 +199,15 @@ class BuyerCatalogApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'create_buyer_lockon_confirm_request':
+                        (CreateBuyerLockonConfirmRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'create_buyer_lockon_confirm_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -189,7 +216,9 @@ class BuyerCatalogApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -207,6 +236,7 @@ class BuyerCatalogApi(object):
             params_map={
                 'all': [
                     'id',
+                    'create_buyer_lockon_observe_request',
                 ],
                 'required': [
                     'id',
@@ -226,12 +256,15 @@ class BuyerCatalogApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'create_buyer_lockon_observe_request':
+                        (CreateBuyerLockonObserveRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'create_buyer_lockon_observe_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -240,7 +273,9 @@ class BuyerCatalogApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -257,8 +292,11 @@ class BuyerCatalogApi(object):
             },
             params_map={
                 'all': [
+                    'create_buyer_scan_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_buyer_scan_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -272,10 +310,13 @@ class BuyerCatalogApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_buyer_scan_request':
+                        (CreateBuyerScanRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_buyer_scan_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -284,7 +325,9 @@ class BuyerCatalogApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -301,6 +344,7 @@ class BuyerCatalogApi(object):
             },
             params_map={
                 'all': [
+                    'create_buyer_scan_session_request',
                 ],
                 'required': [],
                 'nullable': [
@@ -316,10 +360,13 @@ class BuyerCatalogApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_buyer_scan_session_request':
+                        (CreateBuyerScanSessionRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_buyer_scan_session_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -328,7 +375,9 @@ class BuyerCatalogApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -396,11 +445,19 @@ class BuyerCatalogApi(object):
             },
             params_map={
                 'all': [
+                    'ns',
+                    'value',
+                    'page_price_cents',
+                    'currency',
                 ],
-                'required': [],
+                'required': [
+                    'ns',
+                    'value',
+                ],
                 'nullable': [
                 ],
                 'enum': [
+                    'ns',
                 ],
                 'validation': [
                 ]
@@ -409,12 +466,37 @@ class BuyerCatalogApi(object):
                 'validations': {
                 },
                 'allowed_values': {
+                    ('ns',): {
+
+                        "DISCOGS": "discogs",
+                        "TCGPLAYER": "tcgplayer",
+                        "GTIN": "gtin",
+                        "STYLE_CODE": "style_code",
+                        "LEGO_SET": "lego_set",
+                        "ASIN": "asin"
+                    },
                 },
                 'openapi_types': {
+                    'ns':
+                        (str,),
+                    'value':
+                        (str,),
+                    'page_price_cents':
+                        (float,),
+                    'currency':
+                        (str,),
                 },
                 'attribute_map': {
+                    'ns': 'ns',
+                    'value': 'value',
+                    'page_price_cents': 'pagePriceCents',
+                    'currency': 'currency',
                 },
                 'location_map': {
+                    'ns': 'query',
+                    'value': 'query',
+                    'page_price_cents': 'query',
+                    'currency': 'query',
                 },
                 'collection_format_map': {
                 }
@@ -861,6 +943,15 @@ class BuyerCatalogApi(object):
                     'max_price_cents',
                     'page',
                     'limit',
+                    'brand',
+                    'condition',
+                    'category',
+                    'subcategory',
+                    'free_shipping',
+                    'local_pickup',
+                    'deals',
+                    'state',
+                    'zip',
                 ],
                 'required': [],
                 'nullable': [
@@ -870,6 +961,9 @@ class BuyerCatalogApi(object):
                     'returns',
                     'sold',
                     'sort',
+                    'free_shipping',
+                    'local_pickup',
+                    'deals',
                 ],
                 'validation': [
                     'min_price_cents',
@@ -925,6 +1019,21 @@ class BuyerCatalogApi(object):
                         "POPULAR": "popular",
                         "ENDING_SOON": "ending_soon"
                     },
+                    ('free_shipping',): {
+
+                        "TRUE": "true",
+                        "FALSE": "false"
+                    },
+                    ('local_pickup',): {
+
+                        "TRUE": "true",
+                        "FALSE": "false"
+                    },
+                    ('deals',): {
+
+                        "TRUE": "true",
+                        "FALSE": "false"
+                    },
                 },
                 'openapi_types': {
                     'q':
@@ -951,6 +1060,24 @@ class BuyerCatalogApi(object):
                         (int,),
                     'limit':
                         (int,),
+                    'brand':
+                        (str,),
+                    'condition':
+                        (str,),
+                    'category':
+                        (str,),
+                    'subcategory':
+                        (str,),
+                    'free_shipping':
+                        (str,),
+                    'local_pickup':
+                        (str,),
+                    'deals':
+                        (str,),
+                    'state':
+                        (str,),
+                    'zip':
+                        (str,),
                 },
                 'attribute_map': {
                     'q': 'q',
@@ -965,6 +1092,15 @@ class BuyerCatalogApi(object):
                     'max_price_cents': 'maxPriceCents',
                     'page': 'page',
                     'limit': 'limit',
+                    'brand': 'brand',
+                    'condition': 'condition',
+                    'category': 'category',
+                    'subcategory': 'subcategory',
+                    'free_shipping': 'freeShipping',
+                    'local_pickup': 'localPickup',
+                    'deals': 'deals',
+                    'state': 'state',
+                    'zip': 'zip',
                 },
                 'location_map': {
                     'q': 'query',
@@ -979,6 +1115,15 @@ class BuyerCatalogApi(object):
                     'max_price_cents': 'query',
                     'page': 'query',
                     'limit': 'query',
+                    'brand': 'query',
+                    'condition': 'query',
+                    'category': 'query',
+                    'subcategory': 'query',
+                    'free_shipping': 'query',
+                    'local_pickup': 'query',
+                    'deals': 'query',
+                    'state': 'query',
+                    'zip': 'query',
                 },
                 'collection_format_map': {
                 }
@@ -1055,11 +1200,25 @@ class BuyerCatalogApi(object):
             },
             params_map={
                 'all': [
+                    'q',
+                    'brand',
+                    'category',
+                    'condition',
+                    'seller',
+                    'min_price_cents',
+                    'max_price_cents',
+                    'listed_after',
+                    'in_stock_only',
+                    'sort',
+                    'limit',
+                    'cursor',
                 ],
                 'required': [],
                 'nullable': [
                 ],
                 'enum': [
+                    'in_stock_only',
+                    'sort',
                 ],
                 'validation': [
                 ]
@@ -1068,12 +1227,71 @@ class BuyerCatalogApi(object):
                 'validations': {
                 },
                 'allowed_values': {
+                    ('in_stock_only',): {
+
+                        "TRUE": "true",
+                        "FALSE": "false"
+                    },
+                    ('sort',): {
+
+                        "NEWEST": "newest",
+                        "PRICE_LOW": "price_low",
+                        "PRICE_HIGH": "price_high"
+                    },
                 },
                 'openapi_types': {
+                    'q':
+                        (str,),
+                    'brand':
+                        (str,),
+                    'category':
+                        (str,),
+                    'condition':
+                        (str,),
+                    'seller':
+                        (str,),
+                    'min_price_cents':
+                        (float,),
+                    'max_price_cents':
+                        (float,),
+                    'listed_after':
+                        (str,),
+                    'in_stock_only':
+                        (str,),
+                    'sort':
+                        (str,),
+                    'limit':
+                        (float,),
+                    'cursor':
+                        (str,),
                 },
                 'attribute_map': {
+                    'q': 'q',
+                    'brand': 'brand',
+                    'category': 'category',
+                    'condition': 'condition',
+                    'seller': 'seller',
+                    'min_price_cents': 'minPriceCents',
+                    'max_price_cents': 'maxPriceCents',
+                    'listed_after': 'listedAfter',
+                    'in_stock_only': 'inStockOnly',
+                    'sort': 'sort',
+                    'limit': 'limit',
+                    'cursor': 'cursor',
                 },
                 'location_map': {
+                    'q': 'query',
+                    'brand': 'query',
+                    'category': 'query',
+                    'condition': 'query',
+                    'seller': 'query',
+                    'min_price_cents': 'query',
+                    'max_price_cents': 'query',
+                    'listed_after': 'query',
+                    'in_stock_only': 'query',
+                    'sort': 'query',
+                    'limit': 'query',
+                    'cursor': 'query',
                 },
                 'collection_format_map': {
                 }
@@ -1200,6 +1418,7 @@ class BuyerCatalogApi(object):
 
     def create_buyer_identify(
         self,
+        create_buyer_identify_request,
         **kwargs
     ):
         """Identify a held object and return a HUD-ready answer.  # noqa: E501
@@ -1208,9 +1427,11 @@ class BuyerCatalogApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_buyer_identify(async_req=True)
+        >>> thread = api.create_buyer_identify(create_buyer_identify_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_buyer_identify_request (CreateBuyerIdentifyRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -1269,10 +1490,13 @@ class BuyerCatalogApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_buyer_identify_request'] = \
+            create_buyer_identify_request
         return self.create_buyer_identify_endpoint.call_with_http_info(**kwargs)
 
     def create_buyer_lockon(
         self,
+        create_buyer_lockon_request,
         **kwargs
     ):
         """Lock on to an object the buyer is holding.  # noqa: E501
@@ -1281,9 +1505,11 @@ class BuyerCatalogApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_buyer_lockon(async_req=True)
+        >>> thread = api.create_buyer_lockon(create_buyer_lockon_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_buyer_lockon_request (CreateBuyerLockonRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -1342,11 +1568,14 @@ class BuyerCatalogApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_buyer_lockon_request'] = \
+            create_buyer_lockon_request
         return self.create_buyer_lockon_endpoint.call_with_http_info(**kwargs)
 
     def create_buyer_lockon_confirm(
         self,
         id,
+        create_buyer_lockon_confirm_request,
         **kwargs
     ):
         """The buyer picked one of the candidates.  # noqa: E501
@@ -1355,11 +1584,12 @@ class BuyerCatalogApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_buyer_lockon_confirm(id, async_req=True)
+        >>> thread = api.create_buyer_lockon_confirm(id, create_buyer_lockon_confirm_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             id (str):
+            create_buyer_lockon_confirm_request (CreateBuyerLockonConfirmRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -1420,6 +1650,8 @@ class BuyerCatalogApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['id'] = \
             id
+        kwargs['create_buyer_lockon_confirm_request'] = \
+            create_buyer_lockon_confirm_request
         return self.create_buyer_lockon_confirm_endpoint.call_with_http_info(**kwargs)
 
     def create_buyer_lockon_observe(
@@ -1440,6 +1672,7 @@ class BuyerCatalogApi(object):
             id (str):
 
         Keyword Args:
+            create_buyer_lockon_observe_request (CreateBuyerLockonObserveRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -1502,6 +1735,7 @@ class BuyerCatalogApi(object):
 
     def create_buyer_scan(
         self,
+        create_buyer_scan_request,
         **kwargs
     ):
         """Identify a physical item and find the cheapest place to buy it.  # noqa: E501
@@ -1510,9 +1744,11 @@ class BuyerCatalogApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_buyer_scan(async_req=True)
+        >>> thread = api.create_buyer_scan(create_buyer_scan_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_buyer_scan_request (CreateBuyerScanRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -1571,6 +1807,8 @@ class BuyerCatalogApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_buyer_scan_request'] = \
+            create_buyer_scan_request
         return self.create_buyer_scan_endpoint.call_with_http_info(**kwargs)
 
     def create_buyer_scan_session(
@@ -1588,6 +1826,7 @@ class BuyerCatalogApi(object):
 
 
         Keyword Args:
+            create_buyer_scan_session_request (CreateBuyerScanSessionRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -1725,6 +1964,8 @@ class BuyerCatalogApi(object):
 
     def get_buyer_anywhere(
         self,
+        ns,
+        value,
         **kwargs
     ):
         """Cheapest source for an item — Crossly first, then other retailers.  # noqa: E501
@@ -1733,11 +1974,16 @@ class BuyerCatalogApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.get_buyer_anywhere(async_req=True)
+        >>> thread = api.get_buyer_anywhere(ns, value, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            ns (str): An identifier the item actually carries. No free-text fallback, ever — see docs/IDENTIFIER-FIRST.md. A title-matched \"cheaper elsewhere\" is a claim about a different product.  The ALLOW-LIST, not a free string. `compare.ts` explains why: the namespace goes straight into a query, and an open passthrough lets a caller enumerate every namespace we hold — a map of the catalogue's provenance. Reusing the same list here keeps the two from drifting.
+            value (str):
 
         Keyword Args:
+            page_price_cents (float): What the buyer is looking at, so \"cheaper\" means cheaper than THAT.. [optional]
+            currency (str): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -1794,6 +2040,10 @@ class BuyerCatalogApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['ns'] = \
+            ns
+        kwargs['value'] = \
+            value
         return self.get_buyer_anywhere_endpoint.call_with_http_info(**kwargs)
 
     def get_buyer_catalog_facet(
@@ -2368,6 +2618,15 @@ class BuyerCatalogApi(object):
             max_price_cents (int): Highest price, in cents.. [optional]
             page (int): 1-indexed page.. [optional] if omitted the server will use the default value of 1
             limit (int): Rows per page.. [optional] if omitted the server will use the default value of 24
+            brand (str): [optional]
+            condition (str): [optional]
+            category (str): [optional]
+            subcategory (str): [optional]
+            free_shipping (str): [optional]
+            local_pickup (str): [optional]
+            deals (str): [optional]
+            state (str): [optional]
+            zip (str): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -2519,6 +2778,18 @@ class BuyerCatalogApi(object):
 
 
         Keyword Args:
+            q (str): [optional]
+            brand (str): [optional]
+            category (str): [optional]
+            condition (str): [optional]
+            seller (str): [optional]
+            min_price_cents (float): [optional]
+            max_price_cents (float): [optional]
+            listed_after (str): [optional]
+            in_stock_only (str): [optional]
+            sort (str): [optional]
+            limit (float): [optional]
+            cursor (str): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object

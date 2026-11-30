@@ -57,8 +57,8 @@ class CreateCbxRedemptionQuoteResponseData(ModelNormal):
     allowed_values = {
         ('service_kind',): {
             'GRADING': "grading",
-            'SUBSCRIPTION': "subscription",
             'AUTHENTICATION': "authentication",
+            'SUBSCRIPTION': "subscription",
         },
     }
 

@@ -161,6 +161,8 @@ class CreateListingByIdResponseItems(ModelNormal):
             'attributed_oauth_app_id': (str, none_type,),  # noqa: E501
             'attributed_grant_id': (str, none_type,),  # noqa: E501
             'quota_bucket': (str, none_type,),  # noqa: E501
+            'storefront_id': (str, none_type,),  # noqa: E501
+            'assignee_member_id': (str, none_type,),  # noqa: E501
         }
 
     @cached_property
@@ -244,6 +246,8 @@ class CreateListingByIdResponseItems(ModelNormal):
         'attributed_oauth_app_id': 'attributedOauthAppId',  # noqa: E501
         'attributed_grant_id': 'attributedGrantId',  # noqa: E501
         'quota_bucket': 'quotaBucket',  # noqa: E501
+        'storefront_id': 'storefrontId',  # noqa: E501
+        'assignee_member_id': 'assigneeMemberId',  # noqa: E501
     }
 
     read_only_vars = {
@@ -364,6 +368,8 @@ class CreateListingByIdResponseItems(ModelNormal):
             attributed_oauth_app_id (str, none_type): The third-party OAuth app that created this listing (via its access token), if any — the anchor for developer revenue-share: the app that created the item earns a cut of its sales. Stamped once at create time (first writer wins, never overwritten); null for the web app, a PAT, or anything first-party. `attributedGrantId` pins the specific install whose agreed terms apply. See services/developer-earnings/.. [optional]  # noqa: E501
             attributed_grant_id (str, none_type): [optional]  # noqa: E501
             quota_bucket (str, none_type): Which quota this listing is counted in (migration 1064): 'app_allowance' = the attributed app's per-seller allowance (services/app-allowance/), 'plan' = the seller's plan, null = created before allowances / by no app (plan rules). Stays 'app_allowance' after an unlink (grandfathered, no longer counted).. [optional]  # noqa: E501
+            storefront_id (str, none_type): The store this listing belongs to (STORE-SCOPE-PLAN D7, migration 1342): stamped at write time from the request store, the connection's home store or the default store. NULL = not stamped yet, which belongs to the owner's DEFAULT store (services/storefronts/scope.ts inStore) until backfill-store-usage.ts stamps it. Hot table: nullable, no default; the index is built CONCURRENTLY in 1343.. [optional]  # noqa: E501
+            assignee_member_id (str, none_type): The teammate this listing (or draft) is assigned to (team_members.id, migration 1613); NULL = unassigned. Written only through the work-assignment service (api-orders services/work-assignment). Hot table: nullable, no default; the partial index is built CONCURRENTLY in 1613.. [optional]  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)
@@ -549,6 +555,8 @@ class CreateListingByIdResponseItems(ModelNormal):
             attributed_oauth_app_id (str, none_type): The third-party OAuth app that created this listing (via its access token), if any — the anchor for developer revenue-share: the app that created the item earns a cut of its sales. Stamped once at create time (first writer wins, never overwritten); null for the web app, a PAT, or anything first-party. `attributedGrantId` pins the specific install whose agreed terms apply. See services/developer-earnings/.. [optional]  # noqa: E501
             attributed_grant_id (str, none_type): [optional]  # noqa: E501
             quota_bucket (str, none_type): Which quota this listing is counted in (migration 1064): 'app_allowance' = the attributed app's per-seller allowance (services/app-allowance/), 'plan' = the seller's plan, null = created before allowances / by no app (plan rules). Stays 'app_allowance' after an unlink (grandfathered, no longer counted).. [optional]  # noqa: E501
+            storefront_id (str, none_type): The store this listing belongs to (STORE-SCOPE-PLAN D7, migration 1342): stamped at write time from the request store, the connection's home store or the default store. NULL = not stamped yet, which belongs to the owner's DEFAULT store (services/storefronts/scope.ts inStore) until backfill-store-usage.ts stamps it. Hot table: nullable, no default; the index is built CONCURRENTLY in 1343.. [optional]  # noqa: E501
+            assignee_member_id (str, none_type): The teammate this listing (or draft) is assigned to (team_members.id, migration 1613); NULL = unassigned. Written only through the work-assignment service (api-orders services/work-assignment). Hot table: nullable, no default; the partial index is built CONCURRENTLY in 1613.. [optional]  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)

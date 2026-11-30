@@ -16,7 +16,7 @@ Method | HTTP request | Description
 
 
 # **create_group_buy**
-> CreateBreakResponse create_group_buy()
+> CreateBreakResponse create_group_buy(create_group_buy_request)
 
 Run a group buy on a listing with stock: price tiers by committed quantity, a goal and minimum to proceed, a per-buyer max, a deadline, authorize-now or pay-now-refund-the-difference, a goal-miss policy (cancel, proceed, extend once), visibility, placement and share copy. The original body (tiers by buyer count, minBuyers, days) is still accepted.
 
@@ -28,6 +28,7 @@ Run a group buy on a listing with stock: price tiers by committed quantity, a go
 import time
 import crossly
 from crossly.api import group_buys_api
+from crossly.model.group.create_group_buy_request import CreateGroupBuyRequest
 from crossly.model.common.error import Error
 from crossly.model.breaks.create_break_response import CreateBreakResponse
 from pprint import pprint
@@ -51,11 +52,22 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = group_buys_api.GroupBuysApi(api_client)
+    create_group_buy_request = CreateGroupBuyRequest(
+        listing_slug="listing_slug_example",
+        tiers=[
+            CreateGroupBuyRequestTiers(
+                min_buyers=3.14,
+                price_cents=3.14,
+            ),
+        ],
+        min_buyers=3.14,
+        days=3.14,
+    ) # CreateGroupBuyRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Run a group buy on a listing with stock: price tiers by committed quantity, a goal and minimum to proceed, a per-buyer max, a deadline, authorize-now or pay-now-refund-the-difference, a goal-miss policy (cancel, proceed, extend once), visibility, placement and share copy. The original body (tiers by buyer count, minBuyers, days) is still accepted.
-        api_response = api_instance.create_group_buy()
+        api_response = api_instance.create_group_buy(create_group_buy_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling GroupBuysApi->create_group_buy: %s\n" % e)
@@ -63,7 +75,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_group_buy_request** | **CreateGroupBuyRequest**|  |
 
 ### Return type
 
@@ -75,7 +90,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -271,6 +286,7 @@ import time
 import crossly
 from crossly.api import group_buys_api
 from crossly.model.common.error import Error
+from crossly.model.group.create_group_buy_extend_request import CreateGroupBuyExtendRequest
 from crossly.model.group.create_group_buy_extend_response import CreateGroupBuyExtendResponse
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -294,11 +310,23 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = group_buys_api.GroupBuysApi(api_client)
     id = "id_example" # str | 
+    create_group_buy_extend_request = CreateGroupBuyExtendRequest(
+        days=3.14,
+    ) # CreateGroupBuyExtendRequest |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # Move the deadline later by N days (authorize-now pools run at most 6 days, pay-now pools 30).
         api_response = api_instance.create_group_buy_extend(id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling GroupBuysApi->create_group_buy_extend: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Move the deadline later by N days (authorize-now pools run at most 6 days, pay-now pools 30).
+        api_response = api_instance.create_group_buy_extend(id, create_group_buy_extend_request=create_group_buy_extend_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling GroupBuysApi->create_group_buy_extend: %s\n" % e)
@@ -310,6 +338,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **create_group_buy_extend_request** | **CreateGroupBuyExtendRequest**|  | [optional]
 
 ### Return type
 
@@ -321,7 +350,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -352,6 +381,7 @@ Send a notification to every buyer committed to the group buy.
 import time
 import crossly
 from crossly.api import group_buys_api
+from crossly.model.group.create_group_buy_message_request import CreateGroupBuyMessageRequest
 from crossly.model.common.error import Error
 from crossly.model.group.create_group_buy_message_response import CreateGroupBuyMessageResponse
 from pprint import pprint
@@ -376,11 +406,24 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = group_buys_api.GroupBuysApi(api_client)
     id = "id_example" # str | 
+    create_group_buy_message_request = CreateGroupBuyMessageRequest(
+        title="title_example",
+        body="body_example",
+    ) # CreateGroupBuyMessageRequest |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # Send a notification to every buyer committed to the group buy.
         api_response = api_instance.create_group_buy_message(id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling GroupBuysApi->create_group_buy_message: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Send a notification to every buyer committed to the group buy.
+        api_response = api_instance.create_group_buy_message(id, create_group_buy_message_request=create_group_buy_message_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling GroupBuysApi->create_group_buy_message: %s\n" % e)
@@ -392,6 +435,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **create_group_buy_message_request** | **CreateGroupBuyMessageRequest**|  | [optional]
 
 ### Return type
 
@@ -403,7 +447,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -676,6 +720,7 @@ import time
 import crossly
 from crossly.api import group_buys_api
 from crossly.model.group.update_group_buy_response import UpdateGroupBuyResponse
+from crossly.model.group.update_group_buy_request import UpdateGroupBuyRequest
 from crossly.model.common.error import Error
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -699,11 +744,46 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = group_buys_api.GroupBuysApi(api_client)
     id = "id_example" # str | 
+    update_group_buy_request = UpdateGroupBuyRequest(
+        title="title_example",
+        description="description_example",
+        tiers=[
+            MinQtyPriceCents(
+                min_qty=3.14,
+                price_cents=3.14,
+            ),
+        ],
+        goal_qty=3.14,
+        min_qty_to_proceed=3.14,
+        per_buyer_max=3.14,
+        payment_mode="authorize",
+        goal_miss="cancel",
+        extend_days=3.14,
+        visibility="link",
+        visibility_tier_id="visibility_tier_id_example",
+        placement=GetGroupBuyResponseDataPlacement(
+            storefront=True,
+            site=True,
+            marketplace=True,
+            pinned=True,
+        ),
+        share_copy="share_copy_example",
+        share_image_url="share_image_url_example",
+    ) # UpdateGroupBuyRequest |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # Edit a group buy. Copy, visibility, placement and the per-buyer max change any time; tiers, goal, minimum, payment mode and goal-miss policy only before anyone commits.
         api_response = api_instance.update_group_buy(id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling GroupBuysApi->update_group_buy: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Edit a group buy. Copy, visibility, placement and the per-buyer max change any time; tiers, goal, minimum, payment mode and goal-miss policy only before anyone commits.
+        api_response = api_instance.update_group_buy(id, update_group_buy_request=update_group_buy_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling GroupBuysApi->update_group_buy: %s\n" % e)
@@ -715,6 +795,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **update_group_buy_request** | **UpdateGroupBuyRequest**|  | [optional]
 
 ### Return type
 
@@ -726,7 +807,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 

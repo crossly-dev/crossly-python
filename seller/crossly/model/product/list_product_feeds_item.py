@@ -31,15 +31,15 @@ from crossly.exceptions import ApiAttributeError
 
 def lazy_import():
     from crossly.model.product.list_product_feeds_item_filters import ListProductFeedsItemFilters
+    from crossly.model.product.list_product_feeds_item_format_labels import ListProductFeedsItemFormatLabels
     from crossly.model.product.list_product_feeds_item_formats_item import ListProductFeedsItemFormatsItem
     from crossly.model.product.list_product_feeds_item_last_stats import ListProductFeedsItemLastStats
     from crossly.model.product.list_product_feeds_item_settings import ListProductFeedsItemSettings
-    from crossly.model.product.list_product_feeds_item_urls import ListProductFeedsItemUrls
     globals()['ListProductFeedsItemFilters'] = ListProductFeedsItemFilters
+    globals()['ListProductFeedsItemFormatLabels'] = ListProductFeedsItemFormatLabels
     globals()['ListProductFeedsItemFormatsItem'] = ListProductFeedsItemFormatsItem
     globals()['ListProductFeedsItemLastStats'] = ListProductFeedsItemLastStats
     globals()['ListProductFeedsItemSettings'] = ListProductFeedsItemSettings
-    globals()['ListProductFeedsItemUrls'] = ListProductFeedsItemUrls
 
 
 class ListProductFeedsItem(ModelNormal):
@@ -68,14 +68,26 @@ class ListProductFeedsItem(ModelNormal):
 
     allowed_values = {
         ('channel',): {
+            'JSON': "json",
             'GOOGLE': "google",
-            'META': "meta",
             'TIKTOK': "tiktok",
+            'META': "meta",
+            'PINTEREST': "pinterest",
+            'BING': "bing",
+            'SNAPCHAT': "snapchat",
+            'RSS': "rss",
+            'CSV': "csv",
+        },
+        ('kind',): {
+            'MARKETPLACE': "marketplace",
+            'GENERIC': "generic",
         },
         ('format',): {
+            'JSON': "json",
+            'CSV': "csv",
             'XML': "xml",
             'TSV': "tsv",
-            'CSV': "csv",
+            'ATOM': "atom",
         },
     }
 
@@ -101,19 +113,24 @@ class ListProductFeedsItem(ModelNormal):
             'id': (str,),  # noqa: E501
             'channel': (str,),  # noqa: E501
             'channel_label': (str,),  # noqa: E501
+            'kind': (str,),  # noqa: E501
             'name': (str,),  # noqa: E501
             'format': (str,),  # noqa: E501
             'formats': ([ListProductFeedsItemFormatsItem],),  # noqa: E501
+            'format_labels': (ListProductFeedsItemFormatLabels,),  # noqa: E501
             'enabled': (bool,),  # noqa: E501
             'url': (str,),  # noqa: E501
-            'urls': (ListProductFeedsItemUrls,),  # noqa: E501
+            'urls': (ListProductFeedsItemFormatLabels,),  # noqa: E501
             'destination': (str,),  # noqa: E501
+            'recommended_schedule': (str,),  # noqa: E501
             'filters': (ListProductFeedsItemFilters,),  # noqa: E501
             'settings': (ListProductFeedsItemSettings,),  # noqa: E501
             'fetch_count': (float,),  # noqa: E501
             'created_at': (str,),  # noqa: E501
             'updated_at': (str,),  # noqa: E501
+            'storefront_id': (str, none_type,),  # noqa: E501
             'token_rotated_at': (str, none_type,),  # noqa: E501
+            'previous_url_expires_at': (str, none_type,),  # noqa: E501
             'last_fetched_at': (str, none_type,),  # noqa: E501
             'last_fetched_by': (str, none_type,),  # noqa: E501
             'last_item_count': (float, none_type,),  # noqa: E501
@@ -129,19 +146,24 @@ class ListProductFeedsItem(ModelNormal):
         'id': 'id',  # noqa: E501
         'channel': 'channel',  # noqa: E501
         'channel_label': 'channelLabel',  # noqa: E501
+        'kind': 'kind',  # noqa: E501
         'name': 'name',  # noqa: E501
         'format': 'format',  # noqa: E501
         'formats': 'formats',  # noqa: E501
+        'format_labels': 'formatLabels',  # noqa: E501
         'enabled': 'enabled',  # noqa: E501
         'url': 'url',  # noqa: E501
         'urls': 'urls',  # noqa: E501
         'destination': 'destination',  # noqa: E501
+        'recommended_schedule': 'recommendedSchedule',  # noqa: E501
         'filters': 'filters',  # noqa: E501
         'settings': 'settings',  # noqa: E501
         'fetch_count': 'fetchCount',  # noqa: E501
         'created_at': 'createdAt',  # noqa: E501
         'updated_at': 'updatedAt',  # noqa: E501
+        'storefront_id': 'storefrontId',  # noqa: E501
         'token_rotated_at': 'tokenRotatedAt',  # noqa: E501
+        'previous_url_expires_at': 'previousUrlExpiresAt',  # noqa: E501
         'last_fetched_at': 'lastFetchedAt',  # noqa: E501
         'last_fetched_by': 'lastFetchedBy',  # noqa: E501
         'last_item_count': 'lastItemCount',  # noqa: E501
@@ -155,20 +177,23 @@ class ListProductFeedsItem(ModelNormal):
 
     @classmethod
     @convert_js_args_to_python_args
-    def _from_openapi_data(cls, id, channel, channel_label, name, format, formats, enabled, url, urls, destination, filters, settings, fetch_count, created_at, updated_at, *args, **kwargs):  # noqa: E501
+    def _from_openapi_data(cls, id, channel, channel_label, kind, name, format, formats, format_labels, enabled, url, urls, destination, recommended_schedule, filters, settings, fetch_count, created_at, updated_at, *args, **kwargs):  # noqa: E501
         """ListProductFeedsItem - a model defined in OpenAPI
 
         Args:
             id (str):
             channel (str):
             channel_label (str):
+            kind (str):
             name (str):
             format (str):
             formats ([ListProductFeedsItemFormatsItem]):
+            format_labels (ListProductFeedsItemFormatLabels):
             enabled (bool):
             url (str):
-            urls (ListProductFeedsItemUrls):
+            urls (ListProductFeedsItemFormatLabels):
             destination (str):
+            recommended_schedule (str):
             filters (ListProductFeedsItemFilters):
             settings (ListProductFeedsItemSettings):
             fetch_count (float):
@@ -206,7 +231,9 @@ class ListProductFeedsItem(ModelNormal):
                                 Animal class but this time we won't travel
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
+            storefront_id (str, none_type): [optional]  # noqa: E501
             token_rotated_at (str, none_type): [optional]  # noqa: E501
+            previous_url_expires_at (str, none_type): While the previous URL still answers (a rotation's grace window), its end.. [optional]  # noqa: E501
             last_fetched_at (str, none_type): [optional]  # noqa: E501
             last_fetched_by (str, none_type): [optional]  # noqa: E501
             last_item_count (float, none_type): [optional]  # noqa: E501
@@ -241,13 +268,16 @@ class ListProductFeedsItem(ModelNormal):
         self.id = id
         self.channel = channel
         self.channel_label = channel_label
+        self.kind = kind
         self.name = name
         self.format = format
         self.formats = formats
+        self.format_labels = format_labels
         self.enabled = enabled
         self.url = url
         self.urls = urls
         self.destination = destination
+        self.recommended_schedule = recommended_schedule
         self.filters = filters
         self.settings = settings
         self.fetch_count = fetch_count
@@ -273,20 +303,23 @@ class ListProductFeedsItem(ModelNormal):
     ])
 
     @convert_js_args_to_python_args
-    def __init__(self, id, channel, channel_label, name, format, formats, enabled, url, urls, destination, filters, settings, fetch_count, created_at, updated_at, *args, **kwargs):  # noqa: E501
+    def __init__(self, id, channel, channel_label, kind, name, format, formats, format_labels, enabled, url, urls, destination, recommended_schedule, filters, settings, fetch_count, created_at, updated_at, *args, **kwargs):  # noqa: E501
         """ListProductFeedsItem - a model defined in OpenAPI
 
         Args:
             id (str):
             channel (str):
             channel_label (str):
+            kind (str):
             name (str):
             format (str):
             formats ([ListProductFeedsItemFormatsItem]):
+            format_labels (ListProductFeedsItemFormatLabels):
             enabled (bool):
             url (str):
-            urls (ListProductFeedsItemUrls):
+            urls (ListProductFeedsItemFormatLabels):
             destination (str):
+            recommended_schedule (str):
             filters (ListProductFeedsItemFilters):
             settings (ListProductFeedsItemSettings):
             fetch_count (float):
@@ -324,7 +357,9 @@ class ListProductFeedsItem(ModelNormal):
                                 Animal class but this time we won't travel
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
+            storefront_id (str, none_type): [optional]  # noqa: E501
             token_rotated_at (str, none_type): [optional]  # noqa: E501
+            previous_url_expires_at (str, none_type): While the previous URL still answers (a rotation's grace window), its end.. [optional]  # noqa: E501
             last_fetched_at (str, none_type): [optional]  # noqa: E501
             last_fetched_by (str, none_type): [optional]  # noqa: E501
             last_item_count (float, none_type): [optional]  # noqa: E501
@@ -357,13 +392,16 @@ class ListProductFeedsItem(ModelNormal):
         self.id = id
         self.channel = channel
         self.channel_label = channel_label
+        self.kind = kind
         self.name = name
         self.format = format
         self.formats = formats
+        self.format_labels = format_labels
         self.enabled = enabled
         self.url = url
         self.urls = urls
         self.destination = destination
+        self.recommended_schedule = recommended_schedule
         self.filters = filters
         self.settings = settings
         self.fetch_count = fetch_count

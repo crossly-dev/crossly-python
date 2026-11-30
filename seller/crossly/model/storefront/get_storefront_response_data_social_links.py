@@ -75,11 +75,11 @@ class GetStorefrontResponseDataSocialLinks(ModelNormal):
                 and the value is attribute type.
         """
         return {
+            'facebook': (str, none_type,),  # noqa: E501
             'website': (str, none_type,),  # noqa: E501
             'x': (str, none_type,),  # noqa: E501
-            'facebook': (str, none_type,),  # noqa: E501
-            'tiktok': (str, none_type,),  # noqa: E501
             'instagram': (str, none_type,),  # noqa: E501
+            'tiktok': (str, none_type,),  # noqa: E501
             'youtube': (str, none_type,),  # noqa: E501
             'pinterest': (str, none_type,),  # noqa: E501
         }
@@ -90,11 +90,11 @@ class GetStorefrontResponseDataSocialLinks(ModelNormal):
 
 
     attribute_map = {
+        'facebook': 'facebook',  # noqa: E501
         'website': 'website',  # noqa: E501
         'x': 'x',  # noqa: E501
-        'facebook': 'facebook',  # noqa: E501
-        'tiktok': 'tiktok',  # noqa: E501
         'instagram': 'instagram',  # noqa: E501
+        'tiktok': 'tiktok',  # noqa: E501
         'youtube': 'youtube',  # noqa: E501
         'pinterest': 'pinterest',  # noqa: E501
     }
@@ -140,11 +140,11 @@ class GetStorefrontResponseDataSocialLinks(ModelNormal):
                                 Animal class but this time we won't travel
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
+            facebook (str, none_type): [optional]  # noqa: E501
             website (str, none_type): [optional]  # noqa: E501
             x (str, none_type): [optional]  # noqa: E501
-            facebook (str, none_type): [optional]  # noqa: E501
-            tiktok (str, none_type): [optional]  # noqa: E501
             instagram (str, none_type): [optional]  # noqa: E501
+            tiktok (str, none_type): [optional]  # noqa: E501
             youtube (str, none_type): [optional]  # noqa: E501
             pinterest (str, none_type): [optional]  # noqa: E501
         """
@@ -228,11 +228,11 @@ class GetStorefrontResponseDataSocialLinks(ModelNormal):
                                 Animal class but this time we won't travel
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
+            facebook (str, none_type): [optional]  # noqa: E501
             website (str, none_type): [optional]  # noqa: E501
             x (str, none_type): [optional]  # noqa: E501
-            facebook (str, none_type): [optional]  # noqa: E501
-            tiktok (str, none_type): [optional]  # noqa: E501
             instagram (str, none_type): [optional]  # noqa: E501
+            tiktok (str, none_type): [optional]  # noqa: E501
             youtube (str, none_type): [optional]  # noqa: E501
             pinterest (str, none_type): [optional]  # noqa: E501
         """

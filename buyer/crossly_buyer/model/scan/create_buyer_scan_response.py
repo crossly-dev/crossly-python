@@ -34,12 +34,12 @@ def lazy_import():
     from crossly_buyer.model.lockon.create_buyer_lockon_confirm_response_coupon import CreateBuyerLockonConfirmResponseCoupon
     from crossly_buyer.model.lockon.create_buyer_lockon_confirm_response_crossly import CreateBuyerLockonConfirmResponseCrossly
     from crossly_buyer.model.lockon.create_buyer_lockon_confirm_response_offsite import CreateBuyerLockonConfirmResponseOffsite
-    from crossly_buyer.model.scan.create_buyer_scan_response_identifier import CreateBuyerScanResponseIdentifier
+    from crossly_buyer.model.common.ns_value import NsValue
     globals()['CreateBuyerLockonConfirmResponseAlternates'] = CreateBuyerLockonConfirmResponseAlternates
     globals()['CreateBuyerLockonConfirmResponseCoupon'] = CreateBuyerLockonConfirmResponseCoupon
     globals()['CreateBuyerLockonConfirmResponseCrossly'] = CreateBuyerLockonConfirmResponseCrossly
     globals()['CreateBuyerLockonConfirmResponseOffsite'] = CreateBuyerLockonConfirmResponseOffsite
-    globals()['CreateBuyerScanResponseIdentifier'] = CreateBuyerScanResponseIdentifier
+    globals()['NsValue'] = NsValue
 
 
 class CreateBuyerScanResponse(ModelNormal):
@@ -105,7 +105,7 @@ class CreateBuyerScanResponse(ModelNormal):
             'match_method': (str,),  # noqa: E501
             'comparable': (bool,),  # noqa: E501
             'confidence': (float,),  # noqa: E501
-            'identifier': (CreateBuyerScanResponseIdentifier,),  # noqa: E501
+            'identifier': (NsValue,),  # noqa: E501
             'visual_matches': ([bool, date, datetime, dict, float, int, list, str, none_type],),  # noqa: E501
             'recommended': (str, none_type,),  # noqa: E501
             'crossly': (CreateBuyerLockonConfirmResponseCrossly,),  # noqa: E501
@@ -152,7 +152,7 @@ class CreateBuyerScanResponse(ModelNormal):
             match_method (str):
             comparable (bool):
             confidence (float):
-            identifier (CreateBuyerScanResponseIdentifier):
+            identifier (NsValue):
             visual_matches ([bool, date, datetime, dict, float, int, list, str, none_type]):
 
         Keyword Args:
@@ -256,7 +256,7 @@ class CreateBuyerScanResponse(ModelNormal):
             match_method (str):
             comparable (bool):
             confidence (float):
-            identifier (CreateBuyerScanResponseIdentifier):
+            identifier (NsValue):
             visual_matches ([bool, date, datetime, dict, float, int, list, str, none_type]):
 
         Keyword Args:

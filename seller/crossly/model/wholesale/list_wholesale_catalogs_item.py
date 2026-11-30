@@ -91,13 +91,13 @@ class ListWholesaleCatalogsItem(ModelNormal):
             'requires_business_verification': (bool,),  # noqa: E501
             'directory_categories': ([str],),  # noqa: E501
             'description': (str, none_type,),  # noqa: E501
-            'listed_at': (datetime, none_type,),  # noqa: E501
             'storefront_id': (str, none_type,),  # noqa: E501
+            'listed_at': (datetime, none_type,),  # noqa: E501
             'min_order_quantity': (float, none_type,),  # noqa: E501
             'cover_image_url': (str, none_type,),  # noqa: E501
             'min_order_cents': (float, none_type,),  # noqa: E501
-            'return_preset_id': (str, none_type,),  # noqa: E501
             'shipping_preset_id': (str, none_type,),  # noqa: E501
+            'return_preset_id': (str, none_type,),  # noqa: E501
             'payment_preset_id': (str, none_type,),  # noqa: E501
             'ships_from_region': (str, none_type,),  # noqa: E501
             'directory_blurb': (str, none_type,),  # noqa: E501
@@ -133,13 +133,13 @@ class ListWholesaleCatalogsItem(ModelNormal):
         'requires_business_verification': 'requiresBusinessVerification',  # noqa: E501
         'directory_categories': 'directoryCategories',  # noqa: E501
         'description': 'description',  # noqa: E501
-        'listed_at': 'listedAt',  # noqa: E501
         'storefront_id': 'storefrontId',  # noqa: E501
+        'listed_at': 'listedAt',  # noqa: E501
         'min_order_quantity': 'minOrderQuantity',  # noqa: E501
         'cover_image_url': 'coverImageUrl',  # noqa: E501
         'min_order_cents': 'minOrderCents',  # noqa: E501
-        'return_preset_id': 'returnPresetId',  # noqa: E501
         'shipping_preset_id': 'shippingPresetId',  # noqa: E501
+        'return_preset_id': 'returnPresetId',  # noqa: E501
         'payment_preset_id': 'paymentPresetId',  # noqa: E501
         'ships_from_region': 'shipsFromRegion',  # noqa: E501
         'directory_blurb': 'directoryBlurb',  # noqa: E501
@@ -212,13 +212,13 @@ class ListWholesaleCatalogsItem(ModelNormal):
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
             description (str, none_type): [optional]  # noqa: E501
-            listed_at (datetime, none_type): [optional]  # noqa: E501
             storefront_id (str, none_type): [optional]  # noqa: E501
+            listed_at (datetime, none_type): [optional]  # noqa: E501
             min_order_quantity (float, none_type): [optional]  # noqa: E501
             cover_image_url (str, none_type): [optional]  # noqa: E501
             min_order_cents (float, none_type): [optional]  # noqa: E501
-            return_preset_id (str, none_type): [optional]  # noqa: E501
             shipping_preset_id (str, none_type): [optional]  # noqa: E501
+            return_preset_id (str, none_type): [optional]  # noqa: E501
             payment_preset_id (str, none_type): [optional]  # noqa: E501
             ships_from_region (str, none_type): [optional]  # noqa: E501
             directory_blurb (str, none_type): [optional]  # noqa: E501
@@ -344,13 +344,13 @@ class ListWholesaleCatalogsItem(ModelNormal):
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
             description (str, none_type): [optional]  # noqa: E501
-            listed_at (datetime, none_type): [optional]  # noqa: E501
             storefront_id (str, none_type): [optional]  # noqa: E501
+            listed_at (datetime, none_type): [optional]  # noqa: E501
             min_order_quantity (float, none_type): [optional]  # noqa: E501
             cover_image_url (str, none_type): [optional]  # noqa: E501
             min_order_cents (float, none_type): [optional]  # noqa: E501
-            return_preset_id (str, none_type): [optional]  # noqa: E501
             shipping_preset_id (str, none_type): [optional]  # noqa: E501
+            return_preset_id (str, none_type): [optional]  # noqa: E501
             payment_preset_id (str, none_type): [optional]  # noqa: E501
             ships_from_region (str, none_type): [optional]  # noqa: E501
             directory_blurb (str, none_type): [optional]  # noqa: E501

@@ -89,14 +89,15 @@ class ListSalesItem(ModelNormal):
             'detected_at': (datetime,),  # noqa: E501
             'details_pending': (bool,),  # noqa: E501
             'app_share': (GetOrderResponseAppShare,),  # noqa: E501
+            'currency': (str, none_type,),  # noqa: E501
+            'storefront_id': (str, none_type,),  # noqa: E501
+            'variant_id': (str, none_type,),  # noqa: E501
             'net_profit': (str, none_type,),  # noqa: E501
             'shipping_cost': (str, none_type,),  # noqa: E501
             'shipping_charged': (str, none_type,),  # noqa: E501
             'inventory_item_id': (str, none_type,),  # noqa: E501
-            'currency': (str, none_type,),  # noqa: E501
             'listing_id': (str, none_type,),  # noqa: E501
             'platform_listing_id': (str, none_type,),  # noqa: E501
-            'storefront_id': (str, none_type,),  # noqa: E501
             'platform_order_id': (str, none_type,),  # noqa: E501
             'cost_of_goods': (str, none_type,),  # noqa: E501
             'cancelled_at': (datetime, none_type,),  # noqa: E501
@@ -109,7 +110,6 @@ class ListSalesItem(ModelNormal):
             'documents': ([ListSalesItemDocuments], none_type,),  # noqa: E501
             'refunded_amount': (str, none_type,),  # noqa: E501
             'variant_sku': (str, none_type,),  # noqa: E501
-            'variant_id': (str, none_type,),  # noqa: E501
         }
 
     @cached_property
@@ -125,14 +125,15 @@ class ListSalesItem(ModelNormal):
         'detected_at': 'detectedAt',  # noqa: E501
         'details_pending': 'detailsPending',  # noqa: E501
         'app_share': 'appShare',  # noqa: E501
+        'currency': 'currency',  # noqa: E501
+        'storefront_id': 'storefrontId',  # noqa: E501
+        'variant_id': 'variantId',  # noqa: E501
         'net_profit': 'netProfit',  # noqa: E501
         'shipping_cost': 'shippingCost',  # noqa: E501
         'shipping_charged': 'shippingCharged',  # noqa: E501
         'inventory_item_id': 'inventoryItemId',  # noqa: E501
-        'currency': 'currency',  # noqa: E501
         'listing_id': 'listingId',  # noqa: E501
         'platform_listing_id': 'platformListingId',  # noqa: E501
-        'storefront_id': 'storefrontId',  # noqa: E501
         'platform_order_id': 'platformOrderId',  # noqa: E501
         'cost_of_goods': 'costOfGoods',  # noqa: E501
         'cancelled_at': 'cancelledAt',  # noqa: E501
@@ -145,7 +146,6 @@ class ListSalesItem(ModelNormal):
         'documents': 'documents',  # noqa: E501
         'refunded_amount': 'refundedAmount',  # noqa: E501
         'variant_sku': 'variantSku',  # noqa: E501
-        'variant_id': 'variantId',  # noqa: E501
     }
 
     read_only_vars = {
@@ -198,14 +198,15 @@ class ListSalesItem(ModelNormal):
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
             app_share (GetOrderResponseAppShare): [optional]  # noqa: E501
+            currency (str, none_type): [optional]  # noqa: E501
+            storefront_id (str, none_type): [optional]  # noqa: E501
+            variant_id (str, none_type): [optional]  # noqa: E501
             net_profit (str, none_type): [optional]  # noqa: E501
             shipping_cost (str, none_type): [optional]  # noqa: E501
             shipping_charged (str, none_type): [optional]  # noqa: E501
             inventory_item_id (str, none_type): [optional]  # noqa: E501
-            currency (str, none_type): [optional]  # noqa: E501
             listing_id (str, none_type): [optional]  # noqa: E501
             platform_listing_id (str, none_type): [optional]  # noqa: E501
-            storefront_id (str, none_type): [optional]  # noqa: E501
             platform_order_id (str, none_type): [optional]  # noqa: E501
             cost_of_goods (str, none_type): [optional]  # noqa: E501
             cancelled_at (datetime, none_type): [optional]  # noqa: E501
@@ -218,7 +219,6 @@ class ListSalesItem(ModelNormal):
             documents ([ListSalesItemDocuments], none_type): [optional]  # noqa: E501
             refunded_amount (str, none_type): [optional]  # noqa: E501
             variant_sku (str, none_type): [optional]  # noqa: E501
-            variant_id (str, none_type): [optional]  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)
@@ -315,14 +315,15 @@ class ListSalesItem(ModelNormal):
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
             app_share (GetOrderResponseAppShare): [optional]  # noqa: E501
+            currency (str, none_type): [optional]  # noqa: E501
+            storefront_id (str, none_type): [optional]  # noqa: E501
+            variant_id (str, none_type): [optional]  # noqa: E501
             net_profit (str, none_type): [optional]  # noqa: E501
             shipping_cost (str, none_type): [optional]  # noqa: E501
             shipping_charged (str, none_type): [optional]  # noqa: E501
             inventory_item_id (str, none_type): [optional]  # noqa: E501
-            currency (str, none_type): [optional]  # noqa: E501
             listing_id (str, none_type): [optional]  # noqa: E501
             platform_listing_id (str, none_type): [optional]  # noqa: E501
-            storefront_id (str, none_type): [optional]  # noqa: E501
             platform_order_id (str, none_type): [optional]  # noqa: E501
             cost_of_goods (str, none_type): [optional]  # noqa: E501
             cancelled_at (datetime, none_type): [optional]  # noqa: E501
@@ -335,7 +336,6 @@ class ListSalesItem(ModelNormal):
             documents ([ListSalesItemDocuments], none_type): [optional]  # noqa: E501
             refunded_amount (str, none_type): [optional]  # noqa: E501
             variant_sku (str, none_type): [optional]  # noqa: E501
-            variant_id (str, none_type): [optional]  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)

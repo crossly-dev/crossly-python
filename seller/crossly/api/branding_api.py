@@ -21,20 +21,36 @@ from crossly.model_utils import (  # noqa: F401
     none_type,
     validate_and_convert_types
 )
+from crossly.model.branding.create_branding_drop_control_request import CreateBrandingDropControlRequest
 from crossly.model.branding.create_branding_drop_publish_response import CreateBrandingDropPublishResponse
+from crossly.model.branding.create_branding_drop_request import CreateBrandingDropRequest
 from crossly.model.branding.create_branding_drop_response import CreateBrandingDropResponse
+from crossly.model.branding.create_branding_drop_restock_run_request import CreateBrandingDropRestockRunRequest
+from crossly.model.branding.create_branding_drop_restock_run_response import CreateBrandingDropRestockRunResponse
 from crossly.model.branding.create_branding_event_cancel_response import CreateBrandingEventCancelResponse
+from crossly.model.branding.create_branding_event_check_in_request import CreateBrandingEventCheckInRequest
 from crossly.model.branding.create_branding_event_check_in_response import CreateBrandingEventCheckInResponse
+from crossly.model.branding.create_branding_event_message_request import CreateBrandingEventMessageRequest
 from crossly.model.branding.create_branding_event_message_response import CreateBrandingEventMessageResponse
 from crossly.model.branding.delete_branding_drop_response import DeleteBrandingDropResponse
 from crossly.model.common.error import Error
 from crossly.model.branding.get_branding_brand_response import GetBrandingBrandResponse
+from crossly.model.branding.get_branding_brand_term_response import GetBrandingBrandTermResponse
 from crossly.model.branding.get_branding_business_verification_response import GetBrandingBusinessVerificationResponse
 from crossly.model.branding.get_branding_drop_response import GetBrandingDropResponse
 from crossly.model.branding.get_branding_event_response import GetBrandingEventResponse
 from crossly.model.branding.get_branding_setting_response import GetBrandingSettingResponse
+from crossly.model.branding.list_branding_brand_seller_search_response import ListBrandingBrandSellerSearchResponse
+from crossly.model.branding.list_branding_brand_sellers_response import ListBrandingBrandSellersResponse
+from crossly.model.branding.list_branding_drop_buyers_response import ListBrandingDropBuyersResponse
 from crossly.model.branding.list_branding_drops_response import ListBrandingDropsResponse
+from crossly.model.common.reason_request import ReasonRequest
+from crossly.model.branding.update_branding_brand_seller_request import UpdateBrandingBrandSellerRequest
+from crossly.model.branding.update_branding_brand_seller_response import UpdateBrandingBrandSellerResponse
+from crossly.model.branding.update_branding_drop_request import UpdateBrandingDropRequest
+from crossly.model.branding.update_branding_event_setting_request import UpdateBrandingEventSettingRequest
 from crossly.model.branding.update_branding_event_setting_response import UpdateBrandingEventSettingResponse
+from crossly.model.branding.update_branding_setting_request import UpdateBrandingSettingRequest
 
 
 class BrandingApi(object):
@@ -61,8 +77,11 @@ class BrandingApi(object):
             },
             params_map={
                 'all': [
+                    'create_branding_drop_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_branding_drop_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -76,10 +95,13 @@ class BrandingApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_branding_drop_request':
+                        (CreateBrandingDropRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_branding_drop_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -88,7 +110,9 @@ class BrandingApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -107,6 +131,7 @@ class BrandingApi(object):
                 'all': [
                     'id',
                     'control',
+                    'create_branding_drop_control_request',
                 ],
                 'required': [
                     'id',
@@ -129,6 +154,8 @@ class BrandingApi(object):
                         (str,),
                     'control':
                         (str,),
+                    'create_branding_drop_control_request':
+                        (CreateBrandingDropControlRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
@@ -137,6 +164,7 @@ class BrandingApi(object):
                 'location_map': {
                     'id': 'path',
                     'control': 'path',
+                    'create_branding_drop_control_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -145,7 +173,9 @@ class BrandingApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -200,20 +230,21 @@ class BrandingApi(object):
             },
             api_client=api_client
         )
-        self.create_branding_event_cancel_endpoint = _Endpoint(
+        self.create_branding_drop_restock_run_endpoint = _Endpoint(
             settings={
-                'response_type': (CreateBrandingEventCancelResponse,),
+                'response_type': (CreateBrandingDropRestockRunResponse,),
                 'auth': [
                     'PersonalAccessToken'
                 ],
-                'endpoint_path': '/v1/branding/events/{id}/cancel',
-                'operation_id': 'create_branding_event_cancel',
+                'endpoint_path': '/v1/branding/drops/{id}/restock-run',
+                'operation_id': 'create_branding_drop_restock_run',
                 'http_method': 'POST',
                 'servers': None,
             },
             params_map={
                 'all': [
                     'id',
+                    'create_branding_drop_restock_run_request',
                 ],
                 'required': [
                     'id',
@@ -233,12 +264,15 @@ class BrandingApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'create_branding_drop_restock_run_request':
+                        (CreateBrandingDropRestockRunRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'create_branding_drop_restock_run_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -247,7 +281,67 @@ class BrandingApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
+            },
+            api_client=api_client
+        )
+        self.create_branding_event_cancel_endpoint = _Endpoint(
+            settings={
+                'response_type': (CreateBrandingEventCancelResponse,),
+                'auth': [
+                    'PersonalAccessToken'
+                ],
+                'endpoint_path': '/v1/branding/events/{id}/cancel',
+                'operation_id': 'create_branding_event_cancel',
+                'http_method': 'POST',
+                'servers': None,
+            },
+            params_map={
+                'all': [
+                    'id',
+                    'reason_request',
+                ],
+                'required': [
+                    'id',
+                    'reason_request',
+                ],
+                'nullable': [
+                ],
+                'enum': [
+                ],
+                'validation': [
+                ]
+            },
+            root_map={
+                'validations': {
+                },
+                'allowed_values': {
+                },
+                'openapi_types': {
+                    'id':
+                        (str,),
+                    'reason_request':
+                        (ReasonRequest,),
+                },
+                'attribute_map': {
+                    'id': 'id',
+                },
+                'location_map': {
+                    'id': 'path',
+                    'reason_request': 'body',
+                },
+                'collection_format_map': {
+                }
+            },
+            headers_map={
+                'accept': [
+                    'application/json'
+                ],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -265,9 +359,11 @@ class BrandingApi(object):
             params_map={
                 'all': [
                     'id',
+                    'create_branding_event_check_in_request',
                 ],
                 'required': [
                     'id',
+                    'create_branding_event_check_in_request',
                 ],
                 'nullable': [
                 ],
@@ -284,12 +380,15 @@ class BrandingApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'create_branding_event_check_in_request':
+                        (CreateBrandingEventCheckInRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'create_branding_event_check_in_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -298,7 +397,9 @@ class BrandingApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -316,9 +417,11 @@ class BrandingApi(object):
             params_map={
                 'all': [
                     'id',
+                    'create_branding_event_message_request',
                 ],
                 'required': [
                     'id',
+                    'create_branding_event_message_request',
                 ],
                 'nullable': [
                 ],
@@ -335,12 +438,15 @@ class BrandingApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'create_branding_event_message_request':
+                        (CreateBrandingEventMessageRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'create_branding_event_message_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -349,7 +455,9 @@ class BrandingApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -412,6 +520,50 @@ class BrandingApi(object):
                 ],
                 'endpoint_path': '/v1/branding/brand',
                 'operation_id': 'get_branding_brand',
+                'http_method': 'GET',
+                'servers': None,
+            },
+            params_map={
+                'all': [
+                ],
+                'required': [],
+                'nullable': [
+                ],
+                'enum': [
+                ],
+                'validation': [
+                ]
+            },
+            root_map={
+                'validations': {
+                },
+                'allowed_values': {
+                },
+                'openapi_types': {
+                },
+                'attribute_map': {
+                },
+                'location_map': {
+                },
+                'collection_format_map': {
+                }
+            },
+            headers_map={
+                'accept': [
+                    'application/json'
+                ],
+                'content_type': [],
+            },
+            api_client=api_client
+        )
+        self.get_branding_brand_term_endpoint = _Endpoint(
+            settings={
+                'response_type': (GetBrandingBrandTermResponse,),
+                'auth': [
+                    'PersonalAccessToken'
+                ],
+                'endpoint_path': '/v1/branding/brand/terms',
+                'operation_id': 'get_branding_brand_term',
                 'http_method': 'GET',
                 'servers': None,
             },
@@ -556,11 +708,13 @@ class BrandingApi(object):
             },
             params_map={
                 'all': [
+                    'scope',
                 ],
                 'required': [],
                 'nullable': [
                 ],
                 'enum': [
+                    'scope',
                 ],
                 'validation': [
                 ]
@@ -569,12 +723,21 @@ class BrandingApi(object):
                 'validations': {
                 },
                 'allowed_values': {
+                    ('scope',): {
+
+                        "UPCOMING": "upcoming",
+                        "PAST": "past"
+                    },
                 },
                 'openapi_types': {
+                    'scope':
+                        (str,),
                 },
                 'attribute_map': {
+                    'scope': 'scope',
                 },
                 'location_map': {
+                    'scope': 'query',
                 },
                 'collection_format_map': {
                 }
@@ -631,14 +794,63 @@ class BrandingApi(object):
             },
             api_client=api_client
         )
-        self.list_branding_drops_endpoint = _Endpoint(
+        self.list_branding_brand_seller_search_endpoint = _Endpoint(
             settings={
-                'response_type': (ListBrandingDropsResponse,),
+                'response_type': (ListBrandingBrandSellerSearchResponse,),
                 'auth': [
                     'PersonalAccessToken'
                 ],
-                'endpoint_path': '/v1/branding/drops',
-                'operation_id': 'list_branding_drops',
+                'endpoint_path': '/v1/branding/brand/sellers/search',
+                'operation_id': 'list_branding_brand_seller_search',
+                'http_method': 'GET',
+                'servers': None,
+            },
+            params_map={
+                'all': [
+                    'q',
+                ],
+                'required': [],
+                'nullable': [
+                ],
+                'enum': [
+                ],
+                'validation': [
+                ]
+            },
+            root_map={
+                'validations': {
+                },
+                'allowed_values': {
+                },
+                'openapi_types': {
+                    'q':
+                        (str,),
+                },
+                'attribute_map': {
+                    'q': 'q',
+                },
+                'location_map': {
+                    'q': 'query',
+                },
+                'collection_format_map': {
+                }
+            },
+            headers_map={
+                'accept': [
+                    'application/json'
+                ],
+                'content_type': [],
+            },
+            api_client=api_client
+        )
+        self.list_branding_brand_sellers_endpoint = _Endpoint(
+            settings={
+                'response_type': (ListBrandingBrandSellersResponse,),
+                'auth': [
+                    'PersonalAccessToken'
+                ],
+                'endpoint_path': '/v1/branding/brand/sellers',
+                'operation_id': 'list_branding_brand_sellers',
                 'http_method': 'GET',
                 'servers': None,
             },
@@ -663,6 +875,125 @@ class BrandingApi(object):
                 'attribute_map': {
                 },
                 'location_map': {
+                },
+                'collection_format_map': {
+                }
+            },
+            headers_map={
+                'accept': [
+                    'application/json'
+                ],
+                'content_type': [],
+            },
+            api_client=api_client
+        )
+        self.list_branding_drop_buyers_endpoint = _Endpoint(
+            settings={
+                'response_type': (ListBrandingDropBuyersResponse,),
+                'auth': [
+                    'PersonalAccessToken'
+                ],
+                'endpoint_path': '/v1/branding/drops/{id}/buyers',
+                'operation_id': 'list_branding_drop_buyers',
+                'http_method': 'GET',
+                'servers': None,
+            },
+            params_map={
+                'all': [
+                    'id',
+                ],
+                'required': [
+                    'id',
+                ],
+                'nullable': [
+                ],
+                'enum': [
+                ],
+                'validation': [
+                ]
+            },
+            root_map={
+                'validations': {
+                },
+                'allowed_values': {
+                },
+                'openapi_types': {
+                    'id':
+                        (str,),
+                },
+                'attribute_map': {
+                    'id': 'id',
+                },
+                'location_map': {
+                    'id': 'path',
+                },
+                'collection_format_map': {
+                }
+            },
+            headers_map={
+                'accept': [
+                    'application/json'
+                ],
+                'content_type': [],
+            },
+            api_client=api_client
+        )
+        self.list_branding_drops_endpoint = _Endpoint(
+            settings={
+                'response_type': (ListBrandingDropsResponse,),
+                'auth': [
+                    'PersonalAccessToken'
+                ],
+                'endpoint_path': '/v1/branding/drops',
+                'operation_id': 'list_branding_drops',
+                'http_method': 'GET',
+                'servers': None,
+            },
+            params_map={
+                'all': [
+                    'scope',
+                    'limit',
+                    'cursor',
+                ],
+                'required': [],
+                'nullable': [
+                ],
+                'enum': [
+                    'scope',
+                ],
+                'validation': [
+                ]
+            },
+            root_map={
+                'validations': {
+                },
+                'allowed_values': {
+                    ('scope',): {
+
+                        "ALL": "all",
+                        "LIVE": "live",
+                        "UPCOMING": "upcoming",
+                        "PAST": "past",
+                        "DRAFTS": "drafts"
+                    },
+                },
+                'openapi_types': {
+                    'scope':
+                        (str,),
+                    'limit':
+                        (float,),
+                    'cursor':
+                        (str,),
+                },
+                'attribute_map': {
+                    'scope': 'scope',
+                    'limit': 'limit',
+                    'cursor': 'cursor',
+                },
+                'location_map': {
+                    'scope': 'query',
+                    'limit': 'query',
+                    'cursor': 'query',
                 },
                 'collection_format_map': {
                 }
@@ -719,6 +1050,58 @@ class BrandingApi(object):
             },
             api_client=api_client
         )
+        self.update_branding_brand_seller_endpoint = _Endpoint(
+            settings={
+                'response_type': (UpdateBrandingBrandSellerResponse,),
+                'auth': [
+                    'PersonalAccessToken'
+                ],
+                'endpoint_path': '/v1/branding/brand/sellers',
+                'operation_id': 'update_branding_brand_seller',
+                'http_method': 'PUT',
+                'servers': None,
+            },
+            params_map={
+                'all': [
+                    'update_branding_brand_seller_request',
+                ],
+                'required': [
+                    'update_branding_brand_seller_request',
+                ],
+                'nullable': [
+                ],
+                'enum': [
+                ],
+                'validation': [
+                ]
+            },
+            root_map={
+                'validations': {
+                },
+                'allowed_values': {
+                },
+                'openapi_types': {
+                    'update_branding_brand_seller_request':
+                        (UpdateBrandingBrandSellerRequest,),
+                },
+                'attribute_map': {
+                },
+                'location_map': {
+                    'update_branding_brand_seller_request': 'body',
+                },
+                'collection_format_map': {
+                }
+            },
+            headers_map={
+                'accept': [
+                    'application/json'
+                ],
+                'content_type': [
+                    'application/json'
+                ]
+            },
+            api_client=api_client
+        )
         self.update_branding_drop_endpoint = _Endpoint(
             settings={
                 'response_type': (CreateBrandingDropResponse,),
@@ -733,9 +1116,11 @@ class BrandingApi(object):
             params_map={
                 'all': [
                     'id',
+                    'update_branding_drop_request',
                 ],
                 'required': [
                     'id',
+                    'update_branding_drop_request',
                 ],
                 'nullable': [
                 ],
@@ -752,12 +1137,15 @@ class BrandingApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'update_branding_drop_request':
+                        (UpdateBrandingDropRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'update_branding_drop_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -766,7 +1154,9 @@ class BrandingApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -784,9 +1174,11 @@ class BrandingApi(object):
             params_map={
                 'all': [
                     'id',
+                    'update_branding_event_setting_request',
                 ],
                 'required': [
                     'id',
+                    'update_branding_event_setting_request',
                 ],
                 'nullable': [
                 ],
@@ -803,12 +1195,15 @@ class BrandingApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'update_branding_event_setting_request':
+                        (UpdateBrandingEventSettingRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'update_branding_event_setting_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -817,7 +1212,9 @@ class BrandingApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -834,6 +1231,7 @@ class BrandingApi(object):
             },
             params_map={
                 'all': [
+                    'update_branding_setting_request',
                 ],
                 'required': [],
                 'nullable': [
@@ -849,10 +1247,13 @@ class BrandingApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'update_branding_setting_request':
+                        (UpdateBrandingSettingRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'update_branding_setting_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -861,13 +1262,16 @@ class BrandingApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
 
     def create_branding_drop(
         self,
+        create_branding_drop_request,
         **kwargs
     ):
         """Create a drop as a draft. `config` is the full drop config (what, where: shop|world|live|storefront|featured, format, access, limits, pricing, schedule, promotion, fulfilment). Returns rule problems to fix before publishing.  # noqa: E501
@@ -875,9 +1279,11 @@ class BrandingApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_branding_drop(async_req=True)
+        >>> thread = api.create_branding_drop(create_branding_drop_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_branding_drop_request (CreateBrandingDropRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -936,6 +1342,8 @@ class BrandingApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_branding_drop_request'] = \
+            create_branding_drop_request
         return self.create_branding_drop_endpoint.call_with_http_info(**kwargs)
 
     def create_branding_drop_control(
@@ -957,6 +1365,7 @@ class BrandingApi(object):
             control (str):
 
         Keyword Args:
+            create_branding_drop_control_request (CreateBrandingDropControlRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -1096,9 +1505,88 @@ class BrandingApi(object):
             id
         return self.create_branding_drop_publish_endpoint.call_with_http_info(**kwargs)
 
+    def create_branding_drop_restock_run(
+        self,
+        id,
+        **kwargs
+    ):
+        """Restock run for a sold-out or ended drop: a link-only group buy on one of its restocked listings ({ platformListingId?, tiers, goalQty?, minQtyToProceed?, perBuyerMax?, days?, paymentMode?, priorityHours?, title?, description?, shareCopy? }). Waitlisted, raffle-losing and notify entrants of the drop are told and join first for priorityHours. One run per drop (409 after).  # noqa: E501
+
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.create_branding_drop_restock_run(id, async_req=True)
+        >>> result = thread.get()
+
+        Args:
+            id (str):
+
+        Keyword Args:
+            create_branding_drop_restock_run_request (CreateBrandingDropRestockRunRequest): [optional]
+            _return_http_data_only (bool): response data without head status
+                code and headers. Default is True.
+            _preload_content (bool): if False, the urllib3.HTTPResponse object
+                will be returned without reading/decoding response data.
+                Default is True.
+            _request_timeout (int/float/tuple): timeout setting for this request. If
+                one number provided, it will be total request timeout. It can also
+                be a pair (tuple) of (connection, read) timeouts.
+                Default is None.
+            _check_input_type (bool): specifies if type checking
+                should be done one the data sent to the server.
+                Default is True.
+            _check_return_type (bool): specifies if type checking
+                should be done one the data received from the server.
+                Default is True.
+            _spec_property_naming (bool): True if the variable names in the input data
+                are serialized names, as specified in the OpenAPI document.
+                False if the variable names in the input data
+                are pythonic names, e.g. snake case (default)
+            _content_type (str/None): force body content-type.
+                Default is None and content-type will be predicted by allowed
+                content-types and body.
+            _host_index (int/None): specifies the index of the server
+                that we want to use.
+                Default is read from the configuration.
+            async_req (bool): execute request asynchronously
+
+        Returns:
+            CreateBrandingDropRestockRunResponse
+                If the method is called asynchronously, returns the request
+                thread.
+        """
+        kwargs['async_req'] = kwargs.get(
+            'async_req', False
+        )
+        kwargs['_return_http_data_only'] = kwargs.get(
+            '_return_http_data_only', True
+        )
+        kwargs['_preload_content'] = kwargs.get(
+            '_preload_content', True
+        )
+        kwargs['_request_timeout'] = kwargs.get(
+            '_request_timeout', None
+        )
+        kwargs['_check_input_type'] = kwargs.get(
+            '_check_input_type', True
+        )
+        kwargs['_check_return_type'] = kwargs.get(
+            '_check_return_type', True
+        )
+        kwargs['_spec_property_naming'] = kwargs.get(
+            '_spec_property_naming', False
+        )
+        kwargs['_content_type'] = kwargs.get(
+            '_content_type')
+        kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['id'] = \
+            id
+        return self.create_branding_drop_restock_run_endpoint.call_with_http_info(**kwargs)
+
     def create_branding_event_cancel(
         self,
         id,
+        reason_request,
         **kwargs
     ):
         """Cancel a published event with the reason attendees see.  # noqa: E501
@@ -1106,11 +1594,12 @@ class BrandingApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_branding_event_cancel(id, async_req=True)
+        >>> thread = api.create_branding_event_cancel(id, reason_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             id (str):
+            reason_request (ReasonRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -1171,11 +1660,14 @@ class BrandingApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['id'] = \
             id
+        kwargs['reason_request'] = \
+            reason_request
         return self.create_branding_event_cancel_endpoint.call_with_http_info(**kwargs)
 
     def create_branding_event_check_in(
         self,
         id,
+        create_branding_event_check_in_request,
         **kwargs
     ):
         """Check a ticket in at the door by its QR token.  # noqa: E501
@@ -1183,11 +1675,12 @@ class BrandingApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_branding_event_check_in(id, async_req=True)
+        >>> thread = api.create_branding_event_check_in(id, create_branding_event_check_in_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             id (str):
+            create_branding_event_check_in_request (CreateBrandingEventCheckInRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -1248,11 +1741,14 @@ class BrandingApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['id'] = \
             id
+        kwargs['create_branding_event_check_in_request'] = \
+            create_branding_event_check_in_request
         return self.create_branding_event_check_in_endpoint.call_with_http_info(**kwargs)
 
     def create_branding_event_message(
         self,
         id,
+        create_branding_event_message_request,
         **kwargs
     ):
         """Message the event's attendees: all, going, or ticketed.  # noqa: E501
@@ -1260,11 +1756,12 @@ class BrandingApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_branding_event_message(id, async_req=True)
+        >>> thread = api.create_branding_event_message(id, create_branding_event_message_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             id (str):
+            create_branding_event_message_request (CreateBrandingEventMessageRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -1325,6 +1822,8 @@ class BrandingApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['id'] = \
             id
+        kwargs['create_branding_event_message_request'] = \
+            create_branding_event_message_request
         return self.create_branding_event_message_endpoint.call_with_http_info(**kwargs)
 
     def delete_branding_drop(
@@ -1475,6 +1974,78 @@ class BrandingApi(object):
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
         return self.get_branding_brand_endpoint.call_with_http_info(**kwargs)
+
+    def get_branding_brand_term(
+        self,
+        **kwargs
+    ):
+        """Your partner terms (fee, drops per month, units per drop, self-publish, pre-bids, promotion tier), this month's drop usage and the terms history.  # noqa: E501
+
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.get_branding_brand_term(async_req=True)
+        >>> result = thread.get()
+
+
+        Keyword Args:
+            _return_http_data_only (bool): response data without head status
+                code and headers. Default is True.
+            _preload_content (bool): if False, the urllib3.HTTPResponse object
+                will be returned without reading/decoding response data.
+                Default is True.
+            _request_timeout (int/float/tuple): timeout setting for this request. If
+                one number provided, it will be total request timeout. It can also
+                be a pair (tuple) of (connection, read) timeouts.
+                Default is None.
+            _check_input_type (bool): specifies if type checking
+                should be done one the data sent to the server.
+                Default is True.
+            _check_return_type (bool): specifies if type checking
+                should be done one the data received from the server.
+                Default is True.
+            _spec_property_naming (bool): True if the variable names in the input data
+                are serialized names, as specified in the OpenAPI document.
+                False if the variable names in the input data
+                are pythonic names, e.g. snake case (default)
+            _content_type (str/None): force body content-type.
+                Default is None and content-type will be predicted by allowed
+                content-types and body.
+            _host_index (int/None): specifies the index of the server
+                that we want to use.
+                Default is read from the configuration.
+            async_req (bool): execute request asynchronously
+
+        Returns:
+            GetBrandingBrandTermResponse
+                If the method is called asynchronously, returns the request
+                thread.
+        """
+        kwargs['async_req'] = kwargs.get(
+            'async_req', False
+        )
+        kwargs['_return_http_data_only'] = kwargs.get(
+            '_return_http_data_only', True
+        )
+        kwargs['_preload_content'] = kwargs.get(
+            '_preload_content', True
+        )
+        kwargs['_request_timeout'] = kwargs.get(
+            '_request_timeout', None
+        )
+        kwargs['_check_input_type'] = kwargs.get(
+            '_check_input_type', True
+        )
+        kwargs['_check_return_type'] = kwargs.get(
+            '_check_return_type', True
+        )
+        kwargs['_spec_property_naming'] = kwargs.get(
+            '_spec_property_naming', False
+        )
+        kwargs['_content_type'] = kwargs.get(
+            '_content_type')
+        kwargs['_host_index'] = kwargs.get('_host_index')
+        return self.get_branding_brand_term_endpoint.call_with_http_info(**kwargs)
 
     def get_branding_business_verification(
         self,
@@ -1639,6 +2210,7 @@ class BrandingApi(object):
 
 
         Keyword Args:
+            scope (str): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -1769,6 +2341,228 @@ class BrandingApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         return self.get_branding_setting_endpoint.call_with_http_info(**kwargs)
 
+    def list_branding_brand_seller_search(
+        self,
+        **kwargs
+    ):
+        """Find a store to authorise by its name or slug (?q=, at least 2 characters).  # noqa: E501
+
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.list_branding_brand_seller_search(async_req=True)
+        >>> result = thread.get()
+
+
+        Keyword Args:
+            q (str): [optional]
+            _return_http_data_only (bool): response data without head status
+                code and headers. Default is True.
+            _preload_content (bool): if False, the urllib3.HTTPResponse object
+                will be returned without reading/decoding response data.
+                Default is True.
+            _request_timeout (int/float/tuple): timeout setting for this request. If
+                one number provided, it will be total request timeout. It can also
+                be a pair (tuple) of (connection, read) timeouts.
+                Default is None.
+            _check_input_type (bool): specifies if type checking
+                should be done one the data sent to the server.
+                Default is True.
+            _check_return_type (bool): specifies if type checking
+                should be done one the data received from the server.
+                Default is True.
+            _spec_property_naming (bool): True if the variable names in the input data
+                are serialized names, as specified in the OpenAPI document.
+                False if the variable names in the input data
+                are pythonic names, e.g. snake case (default)
+            _content_type (str/None): force body content-type.
+                Default is None and content-type will be predicted by allowed
+                content-types and body.
+            _host_index (int/None): specifies the index of the server
+                that we want to use.
+                Default is read from the configuration.
+            async_req (bool): execute request asynchronously
+
+        Returns:
+            ListBrandingBrandSellerSearchResponse
+                If the method is called asynchronously, returns the request
+                thread.
+        """
+        kwargs['async_req'] = kwargs.get(
+            'async_req', False
+        )
+        kwargs['_return_http_data_only'] = kwargs.get(
+            '_return_http_data_only', True
+        )
+        kwargs['_preload_content'] = kwargs.get(
+            '_preload_content', True
+        )
+        kwargs['_request_timeout'] = kwargs.get(
+            '_request_timeout', None
+        )
+        kwargs['_check_input_type'] = kwargs.get(
+            '_check_input_type', True
+        )
+        kwargs['_check_return_type'] = kwargs.get(
+            '_check_return_type', True
+        )
+        kwargs['_spec_property_naming'] = kwargs.get(
+            '_spec_property_naming', False
+        )
+        kwargs['_content_type'] = kwargs.get(
+            '_content_type')
+        kwargs['_host_index'] = kwargs.get('_host_index')
+        return self.list_branding_brand_seller_search_endpoint.call_with_http_info(**kwargs)
+
+    def list_branding_brand_sellers(
+        self,
+        **kwargs
+    ):
+        """Your authorised sellers (approved brand partners), each with its store name and status.  # noqa: E501
+
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.list_branding_brand_sellers(async_req=True)
+        >>> result = thread.get()
+
+
+        Keyword Args:
+            _return_http_data_only (bool): response data without head status
+                code and headers. Default is True.
+            _preload_content (bool): if False, the urllib3.HTTPResponse object
+                will be returned without reading/decoding response data.
+                Default is True.
+            _request_timeout (int/float/tuple): timeout setting for this request. If
+                one number provided, it will be total request timeout. It can also
+                be a pair (tuple) of (connection, read) timeouts.
+                Default is None.
+            _check_input_type (bool): specifies if type checking
+                should be done one the data sent to the server.
+                Default is True.
+            _check_return_type (bool): specifies if type checking
+                should be done one the data received from the server.
+                Default is True.
+            _spec_property_naming (bool): True if the variable names in the input data
+                are serialized names, as specified in the OpenAPI document.
+                False if the variable names in the input data
+                are pythonic names, e.g. snake case (default)
+            _content_type (str/None): force body content-type.
+                Default is None and content-type will be predicted by allowed
+                content-types and body.
+            _host_index (int/None): specifies the index of the server
+                that we want to use.
+                Default is read from the configuration.
+            async_req (bool): execute request asynchronously
+
+        Returns:
+            ListBrandingBrandSellersResponse
+                If the method is called asynchronously, returns the request
+                thread.
+        """
+        kwargs['async_req'] = kwargs.get(
+            'async_req', False
+        )
+        kwargs['_return_http_data_only'] = kwargs.get(
+            '_return_http_data_only', True
+        )
+        kwargs['_preload_content'] = kwargs.get(
+            '_preload_content', True
+        )
+        kwargs['_request_timeout'] = kwargs.get(
+            '_request_timeout', None
+        )
+        kwargs['_check_input_type'] = kwargs.get(
+            '_check_input_type', True
+        )
+        kwargs['_check_return_type'] = kwargs.get(
+            '_check_return_type', True
+        )
+        kwargs['_spec_property_naming'] = kwargs.get(
+            '_spec_property_naming', False
+        )
+        kwargs['_content_type'] = kwargs.get(
+            '_content_type')
+        kwargs['_host_index'] = kwargs.get('_host_index')
+        return self.list_branding_brand_sellers_endpoint.call_with_http_info(**kwargs)
+
+    def list_branding_drop_buyers(
+        self,
+        id,
+        **kwargs
+    ):
+        """A drop's buyers: public username, units claimed, order id and when, oldest first.  # noqa: E501
+
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.list_branding_drop_buyers(id, async_req=True)
+        >>> result = thread.get()
+
+        Args:
+            id (str):
+
+        Keyword Args:
+            _return_http_data_only (bool): response data without head status
+                code and headers. Default is True.
+            _preload_content (bool): if False, the urllib3.HTTPResponse object
+                will be returned without reading/decoding response data.
+                Default is True.
+            _request_timeout (int/float/tuple): timeout setting for this request. If
+                one number provided, it will be total request timeout. It can also
+                be a pair (tuple) of (connection, read) timeouts.
+                Default is None.
+            _check_input_type (bool): specifies if type checking
+                should be done one the data sent to the server.
+                Default is True.
+            _check_return_type (bool): specifies if type checking
+                should be done one the data received from the server.
+                Default is True.
+            _spec_property_naming (bool): True if the variable names in the input data
+                are serialized names, as specified in the OpenAPI document.
+                False if the variable names in the input data
+                are pythonic names, e.g. snake case (default)
+            _content_type (str/None): force body content-type.
+                Default is None and content-type will be predicted by allowed
+                content-types and body.
+            _host_index (int/None): specifies the index of the server
+                that we want to use.
+                Default is read from the configuration.
+            async_req (bool): execute request asynchronously
+
+        Returns:
+            ListBrandingDropBuyersResponse
+                If the method is called asynchronously, returns the request
+                thread.
+        """
+        kwargs['async_req'] = kwargs.get(
+            'async_req', False
+        )
+        kwargs['_return_http_data_only'] = kwargs.get(
+            '_return_http_data_only', True
+        )
+        kwargs['_preload_content'] = kwargs.get(
+            '_preload_content', True
+        )
+        kwargs['_request_timeout'] = kwargs.get(
+            '_request_timeout', None
+        )
+        kwargs['_check_input_type'] = kwargs.get(
+            '_check_input_type', True
+        )
+        kwargs['_check_return_type'] = kwargs.get(
+            '_check_return_type', True
+        )
+        kwargs['_spec_property_naming'] = kwargs.get(
+            '_spec_property_naming', False
+        )
+        kwargs['_content_type'] = kwargs.get(
+            '_content_type')
+        kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['id'] = \
+            id
+        return self.list_branding_drop_buyers_endpoint.call_with_http_info(**kwargs)
+
     def list_branding_drops(
         self,
         **kwargs
@@ -1783,6 +2577,9 @@ class BrandingApi(object):
 
 
         Keyword Args:
+            scope (str): [optional]
+            limit (float): [optional]
+            cursor (str): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -1913,9 +2710,87 @@ class BrandingApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         return self.update_branding_brand_endpoint.call_with_http_info(**kwargs)
 
+    def update_branding_brand_seller(
+        self,
+        update_branding_brand_seller_request,
+        **kwargs
+    ):
+        """Authorise a seller to sell your brand, or revoke them: { sellerUserId, status: active|revoked, note? }.  # noqa: E501
+
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.update_branding_brand_seller(update_branding_brand_seller_request, async_req=True)
+        >>> result = thread.get()
+
+        Args:
+            update_branding_brand_seller_request (UpdateBrandingBrandSellerRequest):
+
+        Keyword Args:
+            _return_http_data_only (bool): response data without head status
+                code and headers. Default is True.
+            _preload_content (bool): if False, the urllib3.HTTPResponse object
+                will be returned without reading/decoding response data.
+                Default is True.
+            _request_timeout (int/float/tuple): timeout setting for this request. If
+                one number provided, it will be total request timeout. It can also
+                be a pair (tuple) of (connection, read) timeouts.
+                Default is None.
+            _check_input_type (bool): specifies if type checking
+                should be done one the data sent to the server.
+                Default is True.
+            _check_return_type (bool): specifies if type checking
+                should be done one the data received from the server.
+                Default is True.
+            _spec_property_naming (bool): True if the variable names in the input data
+                are serialized names, as specified in the OpenAPI document.
+                False if the variable names in the input data
+                are pythonic names, e.g. snake case (default)
+            _content_type (str/None): force body content-type.
+                Default is None and content-type will be predicted by allowed
+                content-types and body.
+            _host_index (int/None): specifies the index of the server
+                that we want to use.
+                Default is read from the configuration.
+            async_req (bool): execute request asynchronously
+
+        Returns:
+            UpdateBrandingBrandSellerResponse
+                If the method is called asynchronously, returns the request
+                thread.
+        """
+        kwargs['async_req'] = kwargs.get(
+            'async_req', False
+        )
+        kwargs['_return_http_data_only'] = kwargs.get(
+            '_return_http_data_only', True
+        )
+        kwargs['_preload_content'] = kwargs.get(
+            '_preload_content', True
+        )
+        kwargs['_request_timeout'] = kwargs.get(
+            '_request_timeout', None
+        )
+        kwargs['_check_input_type'] = kwargs.get(
+            '_check_input_type', True
+        )
+        kwargs['_check_return_type'] = kwargs.get(
+            '_check_return_type', True
+        )
+        kwargs['_spec_property_naming'] = kwargs.get(
+            '_spec_property_naming', False
+        )
+        kwargs['_content_type'] = kwargs.get(
+            '_content_type')
+        kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['update_branding_brand_seller_request'] = \
+            update_branding_brand_seller_request
+        return self.update_branding_brand_seller_endpoint.call_with_http_info(**kwargs)
+
     def update_branding_drop(
         self,
         id,
+        update_branding_drop_request,
         **kwargs
     ):
         """Edit a drop that is not live yet. A published drop refuses rule problems (400 drop_config_problems).  # noqa: E501
@@ -1923,11 +2798,12 @@ class BrandingApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.update_branding_drop(id, async_req=True)
+        >>> thread = api.update_branding_drop(id, update_branding_drop_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             id (str):
+            update_branding_drop_request (UpdateBrandingDropRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -1988,11 +2864,14 @@ class BrandingApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['id'] = \
             id
+        kwargs['update_branding_drop_request'] = \
+            update_branding_drop_request
         return self.update_branding_drop_endpoint.call_with_http_info(**kwargs)
 
     def update_branding_event_setting(
         self,
         id,
+        update_branding_event_setting_request,
         **kwargs
     ):
         """Save an event's full settings (where, access, reminders, check-in, recording, linked drops) and ticket tiers.  # noqa: E501
@@ -2000,11 +2879,12 @@ class BrandingApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.update_branding_event_setting(id, async_req=True)
+        >>> thread = api.update_branding_event_setting(id, update_branding_event_setting_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             id (str):
+            update_branding_event_setting_request (UpdateBrandingEventSettingRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -2065,6 +2945,8 @@ class BrandingApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['id'] = \
             id
+        kwargs['update_branding_event_setting_request'] = \
+            update_branding_event_setting_request
         return self.update_branding_event_setting_endpoint.call_with_http_info(**kwargs)
 
     def update_branding_setting(
@@ -2081,6 +2963,7 @@ class BrandingApi(object):
 
 
         Keyword Args:
+            update_branding_setting_request (UpdateBrandingSettingRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object

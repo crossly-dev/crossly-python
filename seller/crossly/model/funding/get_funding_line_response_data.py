@@ -30,10 +30,12 @@ from crossly.exceptions import ApiAttributeError
 
 
 def lazy_import():
+    from crossly.model.funding.get_funding_line_response_data_late_rules import GetFundingLineResponseDataLateRules
     from crossly.model.funding.get_funding_line_response_data_line import GetFundingLineResponseDataLine
     from crossly.model.funding.get_funding_line_response_data_next_due import GetFundingLineResponseDataNextDue
     from crossly.model.funding.get_funding_line_response_data_overdue import GetFundingLineResponseDataOverdue
     from crossly.model.funding.get_funding_line_response_data_schedule import GetFundingLineResponseDataSchedule
+    globals()['GetFundingLineResponseDataLateRules'] = GetFundingLineResponseDataLateRules
     globals()['GetFundingLineResponseDataLine'] = GetFundingLineResponseDataLine
     globals()['GetFundingLineResponseDataNextDue'] = GetFundingLineResponseDataNextDue
     globals()['GetFundingLineResponseDataOverdue'] = GetFundingLineResponseDataOverdue
@@ -95,6 +97,7 @@ class GetFundingLineResponseData(ModelNormal):
             'utilization_bps': (float,),  # noqa: E501
             'schedule': ([GetFundingLineResponseDataSchedule],),  # noqa: E501
             'autorepay_pct': (float,),  # noqa: E501
+            'late_rules': (GetFundingLineResponseDataLateRules,),  # noqa: E501
             'line': (GetFundingLineResponseDataLine,),  # noqa: E501
             'next_due': (GetFundingLineResponseDataNextDue,),  # noqa: E501
             'overdue': (GetFundingLineResponseDataOverdue,),  # noqa: E501
@@ -115,6 +118,7 @@ class GetFundingLineResponseData(ModelNormal):
         'utilization_bps': 'utilizationBps',  # noqa: E501
         'schedule': 'schedule',  # noqa: E501
         'autorepay_pct': 'autorepayPct',  # noqa: E501
+        'late_rules': 'lateRules',  # noqa: E501
         'line': 'line',  # noqa: E501
         'next_due': 'nextDue',  # noqa: E501
         'overdue': 'overdue',  # noqa: E501
@@ -127,7 +131,7 @@ class GetFundingLineResponseData(ModelNormal):
 
     @classmethod
     @convert_js_args_to_python_args
-    def _from_openapi_data(cls, merchant_id, outstanding_cents, principal_outstanding_cents, interest_outstanding_cents, accrued_interest_cents, payoff_cents, utilization_bps, schedule, autorepay_pct, *args, **kwargs):  # noqa: E501
+    def _from_openapi_data(cls, merchant_id, outstanding_cents, principal_outstanding_cents, interest_outstanding_cents, accrued_interest_cents, payoff_cents, utilization_bps, schedule, autorepay_pct, late_rules, *args, **kwargs):  # noqa: E501
         """GetFundingLineResponseData - a model defined in OpenAPI
 
         Args:
@@ -140,6 +144,7 @@ class GetFundingLineResponseData(ModelNormal):
             utilization_bps (float):
             schedule ([GetFundingLineResponseDataSchedule]):
             autorepay_pct (float):
+            late_rules (GetFundingLineResponseDataLateRules):
 
         Keyword Args:
             _check_type (bool): if True, values for parameters in openapi_types
@@ -211,6 +216,7 @@ class GetFundingLineResponseData(ModelNormal):
         self.utilization_bps = utilization_bps
         self.schedule = schedule
         self.autorepay_pct = autorepay_pct
+        self.late_rules = late_rules
         for var_name, var_value in kwargs.items():
             if var_name not in self.attribute_map and \
                         self._configuration is not None and \
@@ -231,7 +237,7 @@ class GetFundingLineResponseData(ModelNormal):
     ])
 
     @convert_js_args_to_python_args
-    def __init__(self, merchant_id, outstanding_cents, principal_outstanding_cents, interest_outstanding_cents, accrued_interest_cents, payoff_cents, utilization_bps, schedule, autorepay_pct, *args, **kwargs):  # noqa: E501
+    def __init__(self, merchant_id, outstanding_cents, principal_outstanding_cents, interest_outstanding_cents, accrued_interest_cents, payoff_cents, utilization_bps, schedule, autorepay_pct, late_rules, *args, **kwargs):  # noqa: E501
         """GetFundingLineResponseData - a model defined in OpenAPI
 
         Args:
@@ -244,6 +250,7 @@ class GetFundingLineResponseData(ModelNormal):
             utilization_bps (float):
             schedule ([GetFundingLineResponseDataSchedule]):
             autorepay_pct (float):
+            late_rules (GetFundingLineResponseDataLateRules):
 
         Keyword Args:
             _check_type (bool): if True, values for parameters in openapi_types
@@ -313,6 +320,7 @@ class GetFundingLineResponseData(ModelNormal):
         self.utilization_bps = utilization_bps
         self.schedule = schedule
         self.autorepay_pct = autorepay_pct
+        self.late_rules = late_rules
         for var_name, var_value in kwargs.items():
             if var_name not in self.attribute_map and \
                         self._configuration is not None and \

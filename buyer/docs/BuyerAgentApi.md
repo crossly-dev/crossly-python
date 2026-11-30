@@ -92,7 +92,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_buyer_agent_session_act**
-> CreateBuyerAgentSessionActResponse create_buyer_agent_session_act(id)
+> CreateBuyerAgentSessionActResponse create_buyer_agent_session_act(id, create_buyer_agent_session_act_request)
 
 Act on an option: save, cart, alert, registry, price (real-sales check), offer (prepare / confirm), or buy (quote — complete with POST /api/v1/buyer/checkout). Needs the action’s own scope too.
 
@@ -105,6 +105,7 @@ import time
 import crossly_buyer
 from crossly_buyer.api import buyer_agent_api
 from crossly_buyer.model.agent.create_buyer_agent_session_act_response import CreateBuyerAgentSessionActResponse
+from crossly_buyer.model.agent.create_buyer_agent_session_act_request import CreateBuyerAgentSessionActRequest
 from crossly_buyer.model.common.error import Error
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -128,11 +129,16 @@ with crossly_buyer.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = buyer_agent_api.BuyerAgentApi(api_client)
     id = "id_example" # str | 
+    create_buyer_agent_session_act_request = CreateBuyerAgentSessionActRequest(
+        type="price",
+        slug="slug_example",
+        amount_cents=3.14,
+    ) # CreateBuyerAgentSessionActRequest | 
 
     # example passing only required values which don't have defaults set
     try:
         # Act on an option: save, cart, alert, registry, price (real-sales check), offer (prepare / confirm), or buy (quote — complete with POST /api/v1/buyer/checkout). Needs the action’s own scope too.
-        api_response = api_instance.create_buyer_agent_session_act(id)
+        api_response = api_instance.create_buyer_agent_session_act(id, create_buyer_agent_session_act_request)
         pprint(api_response)
     except crossly_buyer.ApiException as e:
         print("Exception when calling BuyerAgentApi->create_buyer_agent_session_act: %s\n" % e)
@@ -144,6 +150,7 @@ with crossly_buyer.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **create_buyer_agent_session_act_request** | **CreateBuyerAgentSessionActRequest**|  |
 
 ### Return type
 
@@ -155,7 +162,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -174,7 +181,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_buyer_agent_session_react**
-> DeleteBuyerAgentSessionResponse create_buyer_agent_session_react(id)
+> DeleteBuyerAgentSessionResponse create_buyer_agent_session_react(id, create_buyer_agent_session_react_request)
 
 Like or dislike an option; the next search leans toward likes and drops dislikes.
 
@@ -188,6 +195,7 @@ import crossly_buyer
 from crossly_buyer.api import buyer_agent_api
 from crossly_buyer.model.agent.delete_buyer_agent_session_response import DeleteBuyerAgentSessionResponse
 from crossly_buyer.model.common.error import Error
+from crossly_buyer.model.agent.create_buyer_agent_session_react_request import CreateBuyerAgentSessionReactRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -210,11 +218,15 @@ with crossly_buyer.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = buyer_agent_api.BuyerAgentApi(api_client)
     id = "id_example" # str | 
+    create_buyer_agent_session_react_request = CreateBuyerAgentSessionReactRequest(
+        slug="slug_example",
+        reaction="like",
+    ) # CreateBuyerAgentSessionReactRequest | 
 
     # example passing only required values which don't have defaults set
     try:
         # Like or dislike an option; the next search leans toward likes and drops dislikes.
-        api_response = api_instance.create_buyer_agent_session_react(id)
+        api_response = api_instance.create_buyer_agent_session_react(id, create_buyer_agent_session_react_request)
         pprint(api_response)
     except crossly_buyer.ApiException as e:
         print("Exception when calling BuyerAgentApi->create_buyer_agent_session_react: %s\n" % e)
@@ -226,6 +238,7 @@ with crossly_buyer.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **create_buyer_agent_session_react_request** | **CreateBuyerAgentSessionReactRequest**|  |
 
 ### Return type
 
@@ -237,7 +250,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -256,7 +269,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_buyer_agent_session_turn**
-> CreateBuyerAgentSessionTurnResponse create_buyer_agent_session_turn(id)
+> CreateBuyerAgentSessionTurnResponse create_buyer_agent_session_turn(id, create_buyer_agent_session_turn_request)
 
 Say something to the agent: what you want, a critique of the options (\"cheaper\", \"more like #2\"), or send a photo (imageBase64) to find things like it. Returns its reply and the new numbered options.
 
@@ -268,6 +281,7 @@ Say something to the agent: what you want, a critique of the options (\"cheaper\
 import time
 import crossly_buyer
 from crossly_buyer.api import buyer_agent_api
+from crossly_buyer.model.agent.create_buyer_agent_session_turn_request import CreateBuyerAgentSessionTurnRequest
 from crossly_buyer.model.common.error import Error
 from crossly_buyer.model.agent.create_buyer_agent_session_turn_response import CreateBuyerAgentSessionTurnResponse
 from pprint import pprint
@@ -292,11 +306,15 @@ with crossly_buyer.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = buyer_agent_api.BuyerAgentApi(api_client)
     id = "id_example" # str | 
+    create_buyer_agent_session_turn_request = CreateBuyerAgentSessionTurnRequest(
+        text="text_example",
+        image_base64="image_base64_example",
+    ) # CreateBuyerAgentSessionTurnRequest | 
 
     # example passing only required values which don't have defaults set
     try:
         # Say something to the agent: what you want, a critique of the options (\"cheaper\", \"more like #2\"), or send a photo (imageBase64) to find things like it. Returns its reply and the new numbered options.
-        api_response = api_instance.create_buyer_agent_session_turn(id)
+        api_response = api_instance.create_buyer_agent_session_turn(id, create_buyer_agent_session_turn_request)
         pprint(api_response)
     except crossly_buyer.ApiException as e:
         print("Exception when calling BuyerAgentApi->create_buyer_agent_session_turn: %s\n" % e)
@@ -308,6 +326,7 @@ with crossly_buyer.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **create_buyer_agent_session_turn_request** | **CreateBuyerAgentSessionTurnRequest**|  |
 
 ### Return type
 
@@ -319,7 +338,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 

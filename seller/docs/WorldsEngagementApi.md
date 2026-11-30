@@ -36,6 +36,7 @@ import time
 import crossly
 from crossly.api import worlds_engagement_api
 from crossly.model.common.error import Error
+from crossly.model.world.create_world_experience_experience_event_request import CreateWorldExperienceExperienceEventRequest
 from crossly.model.common.world_experience_experience_event_response import WorldExperienceExperienceEventResponse
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -59,11 +60,29 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = worlds_engagement_api.WorldsEngagementApi(api_client)
     experience_id = "experienceId_example" # str | 
+    create_world_experience_experience_event_request = CreateWorldExperienceExperienceEventRequest(
+        title="title_example",
+        description="description_example",
+        starts_at="starts_at_example",
+        ends_at="ends_at_example",
+        thumbnail_url="thumbnail_url_example",
+        place_id="place_id_example",
+        live_event_id="live_event_id_example",
+    ) # CreateWorldExperienceExperienceEventRequest |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # Schedule an Experience Event shown on the game's card: title, description, start/end (5 min–14 days, ≤ 180 days ahead), thumbnail, place. With liveEventId it follows that live-ops event's schedule.
         api_response = api_instance.create_world_experience_experience_event(experience_id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling WorldsEngagementApi->create_world_experience_experience_event: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Schedule an Experience Event shown on the game's card: title, description, start/end (5 min–14 days, ≤ 180 days ahead), thumbnail, place. With liveEventId it follows that live-ops event's schedule.
+        api_response = api_instance.create_world_experience_experience_event(experience_id, create_world_experience_experience_event_request=create_world_experience_experience_event_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldsEngagementApi->create_world_experience_experience_event: %s\n" % e)
@@ -75,6 +94,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **str**|  |
+ **create_world_experience_experience_event_request** | **CreateWorldExperienceExperienceEventRequest**|  | [optional]
 
 ### Return type
 
@@ -86,7 +106,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -202,6 +222,7 @@ import time
 import crossly
 from crossly.api import worlds_engagement_api
 from crossly.model.common.error import Error
+from crossly.model.world.create_world_experience_experience_event_rsvp_request import CreateWorldExperienceExperienceEventRsvpRequest
 from crossly.model.common.world_experience_experience_event_response import WorldExperienceExperienceEventResponse
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -226,11 +247,25 @@ with crossly.ApiClient(configuration) as api_client:
     api_instance = worlds_engagement_api.WorldsEngagementApi(api_client)
     experience_id = "experienceId_example" # str | 
     event_id = "eventId_example" # str | 
+    create_world_experience_experience_event_rsvp_request = CreateWorldExperienceExperienceEventRsvpRequest(
+        going=True,
+        remind=True,
+        time_zone="time_zone_example",
+    ) # CreateWorldExperienceExperienceEventRsvpRequest |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # RSVP (going: true) or take it back. remind: true also turns the experience's notifications on, so the 15-minute reminder can reach you.
         api_response = api_instance.create_world_experience_experience_event_rsvp(experience_id, event_id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling WorldsEngagementApi->create_world_experience_experience_event_rsvp: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # RSVP (going: true) or take it back. remind: true also turns the experience's notifications on, so the 15-minute reminder can reach you.
+        api_response = api_instance.create_world_experience_experience_event_rsvp(experience_id, event_id, create_world_experience_experience_event_rsvp_request=create_world_experience_experience_event_rsvp_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldsEngagementApi->create_world_experience_experience_event_rsvp: %s\n" % e)
@@ -243,6 +278,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **str**|  |
  **event_id** | **str**|  |
+ **create_world_experience_experience_event_rsvp_request** | **CreateWorldExperienceExperienceEventRsvpRequest**|  | [optional]
 
 ### Return type
 
@@ -254,7 +290,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -285,6 +321,7 @@ Send an approved template to one player (sub) or up to 100 (subs). Only players 
 import time
 import crossly
 from crossly.api import worlds_engagement_api
+from crossly.model.world.create_world_experience_notification_request import CreateWorldExperienceNotificationRequest
 from crossly.model.common.error import Error
 from crossly.model.world.create_world_experience_notification_response import CreateWorldExperienceNotificationResponse
 from pprint import pprint
@@ -309,11 +346,30 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = worlds_engagement_api.WorldsEngagementApi(api_client)
     experience_id = "experienceId_example" # str | 
+    create_world_experience_notification_request = CreateWorldExperienceNotificationRequest(
+        template_key="template_key_example",
+        sub="sub_example",
+        subs=[
+            "subs_example",
+        ],
+        vars={
+            "key": None,
+        },
+    ) # CreateWorldExperienceNotificationRequest |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # Send an approved template to one player (sub) or up to 100 (subs). Only players who turned notifications on, 13+, not banned, at most 2 a day per player and outside their quiet hours receive it; every other send is logged as suppressed with its reason.
         api_response = api_instance.create_world_experience_notification(experience_id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling WorldsEngagementApi->create_world_experience_notification: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Send an approved template to one player (sub) or up to 100 (subs). Only players who turned notifications on, 13+, not banned, at most 2 a day per player and outside their quiet hours receive it; every other send is logged as suppressed with its reason.
+        api_response = api_instance.create_world_experience_notification(experience_id, create_world_experience_notification_request=create_world_experience_notification_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldsEngagementApi->create_world_experience_notification: %s\n" % e)
@@ -325,6 +381,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **str**|  |
+ **create_world_experience_notification_request** | **CreateWorldExperienceNotificationRequest**|  | [optional]
 
 ### Return type
 
@@ -336,7 +393,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -557,11 +614,21 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = worlds_engagement_api.WorldsEngagementApi(api_client)
     experience_id = "experienceId_example" # str | 
+    days = 3.14 # float |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # Sends over the last N days (default 7, max 90): delivered, suppressed by reason, per template, and how many players turned notifications on.
         api_response = api_instance.get_world_experience_notification_report(experience_id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling WorldsEngagementApi->get_world_experience_notification_report: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Sends over the last N days (default 7, max 90): delivered, suppressed by reason, per template, and how many players turned notifications on.
+        api_response = api_instance.get_world_experience_notification_report(experience_id, days=days)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldsEngagementApi->get_world_experience_notification_report: %s\n" % e)
@@ -573,6 +640,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **str**|  |
+ **days** | **float**|  | [optional]
 
 ### Return type
 
@@ -638,11 +706,13 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = worlds_engagement_api.WorldsEngagementApi(api_client)
+    limit = 3.14 # float |  (optional)
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
+    # and optional values
     try:
         # Events across public experiences in the next 7 days (and live now), soonest first — the Carnival Plaza's \"Coming up\" board.
-        api_response = api_instance.list_world_experience_event_upcoming()
+        api_response = api_instance.list_world_experience_event_upcoming(limit=limit)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldsEngagementApi->list_world_experience_event_upcoming: %s\n" % e)
@@ -650,7 +720,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **limit** | **float**|  | [optional]
 
 ### Return type
 
@@ -1095,6 +1168,7 @@ Change an event. A started event keeps its start; a new start time earns RSVPs a
 import time
 import crossly
 from crossly.api import worlds_engagement_api
+from crossly.model.world.update_world_experience_experience_event_request import UpdateWorldExperienceExperienceEventRequest
 from crossly.model.common.error import Error
 from crossly.model.common.world_experience_experience_event_response import WorldExperienceExperienceEventResponse
 from pprint import pprint
@@ -1120,11 +1194,29 @@ with crossly.ApiClient(configuration) as api_client:
     api_instance = worlds_engagement_api.WorldsEngagementApi(api_client)
     experience_id = "experienceId_example" # str | 
     event_id = "eventId_example" # str | 
+    update_world_experience_experience_event_request = UpdateWorldExperienceExperienceEventRequest(
+        title="title_example",
+        description="description_example",
+        starts_at="starts_at_example",
+        ends_at="ends_at_example",
+        thumbnail_url="thumbnail_url_example",
+        place_id="place_id_example",
+        live_event_id="live_event_id_example",
+    ) # UpdateWorldExperienceExperienceEventRequest |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # Change an event. A started event keeps its start; a new start time earns RSVPs a new reminder.
         api_response = api_instance.update_world_experience_experience_event(experience_id, event_id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling WorldsEngagementApi->update_world_experience_experience_event: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Change an event. A started event keeps its start; a new start time earns RSVPs a new reminder.
+        api_response = api_instance.update_world_experience_experience_event(experience_id, event_id, update_world_experience_experience_event_request=update_world_experience_experience_event_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldsEngagementApi->update_world_experience_experience_event: %s\n" % e)
@@ -1137,6 +1229,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **str**|  |
  **event_id** | **str**|  |
+ **update_world_experience_experience_event_request** | **UpdateWorldExperienceExperienceEventRequest**|  | [optional]
 
 ### Return type
 
@@ -1148,7 +1241,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -1180,6 +1273,7 @@ import time
 import crossly
 from crossly.api import worlds_engagement_api
 from crossly.model.world.get_world_experience_notification_opt_in_response import GetWorldExperienceNotificationOptInResponse
+from crossly.model.world.update_world_experience_notification_opt_in_request import UpdateWorldExperienceNotificationOptInRequest
 from crossly.model.common.error import Error
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -1203,11 +1297,25 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = worlds_engagement_api.WorldsEngagementApi(api_client)
     experience_id = "experienceId_example" # str | 
+    update_world_experience_notification_opt_in_request = UpdateWorldExperienceNotificationOptInRequest(
+        opted_in=True,
+        source="settings",
+        time_zone="time_zone_example",
+    ) # UpdateWorldExperienceNotificationOptInRequest |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # Turn this experience's notifications on or off for you. timeZone (IANA) keeps them out of your night.
         api_response = api_instance.update_world_experience_notification_opt_in(experience_id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling WorldsEngagementApi->update_world_experience_notification_opt_in: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Turn this experience's notifications on or off for you. timeZone (IANA) keeps them out of your night.
+        api_response = api_instance.update_world_experience_notification_opt_in(experience_id, update_world_experience_notification_opt_in_request=update_world_experience_notification_opt_in_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldsEngagementApi->update_world_experience_notification_opt_in: %s\n" % e)
@@ -1219,6 +1327,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **str**|  |
+ **update_world_experience_notification_opt_in_request** | **UpdateWorldExperienceNotificationOptInRequest**|  | [optional]
 
 ### Return type
 
@@ -1230,7 +1339,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -1261,6 +1370,7 @@ Create or reword a template. Clean words with no link are approved at once; anyt
 import time
 import crossly
 from crossly.api import worlds_engagement_api
+from crossly.model.group.create_group_buy_message_request import CreateGroupBuyMessageRequest
 from crossly.model.common.error import Error
 from crossly.model.world.update_world_experience_notification_template_response import UpdateWorldExperienceNotificationTemplateResponse
 from pprint import pprint
@@ -1286,11 +1396,24 @@ with crossly.ApiClient(configuration) as api_client:
     api_instance = worlds_engagement_api.WorldsEngagementApi(api_client)
     experience_id = "experienceId_example" # str | 
     key = "key_example" # str | 
+    create_group_buy_message_request = CreateGroupBuyMessageRequest(
+        title="title_example",
+        body="body_example",
+    ) # CreateGroupBuyMessageRequest |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # Create or reword a template. Clean words with no link are approved at once; anything the text filter flags, or any link, waits for Crossly review (24 h). Rewording re-reviews.
         api_response = api_instance.update_world_experience_notification_template(experience_id, key)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling WorldsEngagementApi->update_world_experience_notification_template: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Create or reword a template. Clean words with no link are approved at once; anything the text filter flags, or any link, waits for Crossly review (24 h). Rewording re-reviews.
+        api_response = api_instance.update_world_experience_notification_template(experience_id, key, create_group_buy_message_request=create_group_buy_message_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldsEngagementApi->update_world_experience_notification_template: %s\n" % e)
@@ -1303,6 +1426,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **str**|  |
  **key** | **str**|  |
+ **create_group_buy_message_request** | **CreateGroupBuyMessageRequest**|  | [optional]
 
 ### Return type
 
@@ -1314,7 +1438,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 

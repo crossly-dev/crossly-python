@@ -91,8 +91,8 @@ class UpdateStorefrontSettingResponseData(ModelNormal):
         return {
             'store_policies': (UpdateStorefrontSettingResponseDataStorePolicies,),  # noqa: E501
             'updated_at': (datetime,),  # noqa: E501
-            'published': (bool,),  # noqa: E501
             'storefront_id': (str,),  # noqa: E501
+            'published': (bool,),  # noqa: E501
             'bundle_discount_bps': (float,),  # noqa: E501
             'accepts_custom_orders': (bool,),  # noqa: E501
             'match_own_prices': (bool,),  # noqa: E501
@@ -116,15 +116,12 @@ class UpdateStorefrontSettingResponseData(ModelNormal):
             'bio': (str, none_type,),  # noqa: E501
             'tagline': (str, none_type,),  # noqa: E501
             'banner_image_url': (str, none_type,),  # noqa: E501
-            'return_preset_id': (str, none_type,),  # noqa: E501
-            'shipping_preset_id': (str, none_type,),  # noqa: E501
-            'payment_preset_id': (str, none_type,),  # noqa: E501
-            'custom_domain': (str, none_type,),  # noqa: E501
             'featured_listing_ids': ([str], none_type,),  # noqa: E501
             'ship_from_city': (str, none_type,),  # noqa: E501
             'ship_from_state': (str, none_type,),  # noqa: E501
             'ship_from_zip': (str, none_type,),  # noqa: E501
             'ship_from_country': (str, none_type,),  # noqa: E501
+            'custom_domain': (str, none_type,),  # noqa: E501
             'custom_domain_verified_at': (datetime, none_type,),  # noqa: E501
             'logo_image_url': (str, none_type,),  # noqa: E501
             'seo_title': (str, none_type,),  # noqa: E501
@@ -140,6 +137,9 @@ class UpdateStorefrontSettingResponseData(ModelNormal):
             'return_country': (str, none_type,),  # noqa: E501
             'ship_from_address_id': (str, none_type,),  # noqa: E501
             'return_address_id': (str, none_type,),  # noqa: E501
+            'shipping_preset_id': (str, none_type,),  # noqa: E501
+            'return_preset_id': (str, none_type,),  # noqa: E501
+            'payment_preset_id': (str, none_type,),  # noqa: E501
             'site_published_at': (datetime, none_type,),  # noqa: E501
             'site_draft_updated_at': (datetime, none_type,),  # noqa: E501
             'trade_site_published_at': (datetime, none_type,),  # noqa: E501
@@ -154,8 +154,8 @@ class UpdateStorefrontSettingResponseData(ModelNormal):
     attribute_map = {
         'store_policies': 'storePolicies',  # noqa: E501
         'updated_at': 'updatedAt',  # noqa: E501
-        'published': 'published',  # noqa: E501
         'storefront_id': 'storefrontId',  # noqa: E501
+        'published': 'published',  # noqa: E501
         'bundle_discount_bps': 'bundleDiscountBps',  # noqa: E501
         'accepts_custom_orders': 'acceptsCustomOrders',  # noqa: E501
         'match_own_prices': 'matchOwnPrices',  # noqa: E501
@@ -179,15 +179,12 @@ class UpdateStorefrontSettingResponseData(ModelNormal):
         'bio': 'bio',  # noqa: E501
         'tagline': 'tagline',  # noqa: E501
         'banner_image_url': 'bannerImageUrl',  # noqa: E501
-        'return_preset_id': 'returnPresetId',  # noqa: E501
-        'shipping_preset_id': 'shippingPresetId',  # noqa: E501
-        'payment_preset_id': 'paymentPresetId',  # noqa: E501
-        'custom_domain': 'customDomain',  # noqa: E501
         'featured_listing_ids': 'featuredListingIds',  # noqa: E501
         'ship_from_city': 'shipFromCity',  # noqa: E501
         'ship_from_state': 'shipFromState',  # noqa: E501
         'ship_from_zip': 'shipFromZip',  # noqa: E501
         'ship_from_country': 'shipFromCountry',  # noqa: E501
+        'custom_domain': 'customDomain',  # noqa: E501
         'custom_domain_verified_at': 'customDomainVerifiedAt',  # noqa: E501
         'logo_image_url': 'logoImageUrl',  # noqa: E501
         'seo_title': 'seoTitle',  # noqa: E501
@@ -203,6 +200,9 @@ class UpdateStorefrontSettingResponseData(ModelNormal):
         'return_country': 'returnCountry',  # noqa: E501
         'ship_from_address_id': 'shipFromAddressId',  # noqa: E501
         'return_address_id': 'returnAddressId',  # noqa: E501
+        'shipping_preset_id': 'shippingPresetId',  # noqa: E501
+        'return_preset_id': 'returnPresetId',  # noqa: E501
+        'payment_preset_id': 'paymentPresetId',  # noqa: E501
         'site_published_at': 'sitePublishedAt',  # noqa: E501
         'site_draft_updated_at': 'siteDraftUpdatedAt',  # noqa: E501
         'trade_site_published_at': 'tradeSitePublishedAt',  # noqa: E501
@@ -216,14 +216,14 @@ class UpdateStorefrontSettingResponseData(ModelNormal):
 
     @classmethod
     @convert_js_args_to_python_args
-    def _from_openapi_data(cls, store_policies, updated_at, published, storefront_id, bundle_discount_bps, accepts_custom_orders, match_own_prices, site_enabled, branding_defaults, trade_site_enabled, trade_site_gating, policy_summary, policy_source, uses_own_policy, *args, **kwargs):  # noqa: E501
+    def _from_openapi_data(cls, store_policies, updated_at, storefront_id, published, bundle_discount_bps, accepts_custom_orders, match_own_prices, site_enabled, branding_defaults, trade_site_enabled, trade_site_gating, policy_summary, policy_source, uses_own_policy, *args, **kwargs):  # noqa: E501
         """UpdateStorefrontSettingResponseData - a model defined in OpenAPI
 
         Args:
             store_policies (UpdateStorefrontSettingResponseDataStorePolicies):
             updated_at (datetime):
-            published (bool):
             storefront_id (str):
+            published (bool):
             bundle_discount_bps (float):
             accepts_custom_orders (bool):
             match_own_prices (bool):
@@ -279,15 +279,12 @@ class UpdateStorefrontSettingResponseData(ModelNormal):
             bio (str, none_type): [optional]  # noqa: E501
             tagline (str, none_type): [optional]  # noqa: E501
             banner_image_url (str, none_type): [optional]  # noqa: E501
-            return_preset_id (str, none_type): [optional]  # noqa: E501
-            shipping_preset_id (str, none_type): [optional]  # noqa: E501
-            payment_preset_id (str, none_type): [optional]  # noqa: E501
-            custom_domain (str, none_type): [optional]  # noqa: E501
             featured_listing_ids ([str], none_type): [optional]  # noqa: E501
             ship_from_city (str, none_type): [optional]  # noqa: E501
             ship_from_state (str, none_type): [optional]  # noqa: E501
             ship_from_zip (str, none_type): [optional]  # noqa: E501
             ship_from_country (str, none_type): [optional]  # noqa: E501
+            custom_domain (str, none_type): [optional]  # noqa: E501
             custom_domain_verified_at (datetime, none_type): [optional]  # noqa: E501
             logo_image_url (str, none_type): [optional]  # noqa: E501
             seo_title (str, none_type): [optional]  # noqa: E501
@@ -303,6 +300,9 @@ class UpdateStorefrontSettingResponseData(ModelNormal):
             return_country (str, none_type): [optional]  # noqa: E501
             ship_from_address_id (str, none_type): [optional]  # noqa: E501
             return_address_id (str, none_type): [optional]  # noqa: E501
+            shipping_preset_id (str, none_type): [optional]  # noqa: E501
+            return_preset_id (str, none_type): [optional]  # noqa: E501
+            payment_preset_id (str, none_type): [optional]  # noqa: E501
             site_published_at (datetime, none_type): [optional]  # noqa: E501
             site_draft_updated_at (datetime, none_type): [optional]  # noqa: E501
             trade_site_published_at (datetime, none_type): [optional]  # noqa: E501
@@ -336,8 +336,8 @@ class UpdateStorefrontSettingResponseData(ModelNormal):
 
         self.store_policies = store_policies
         self.updated_at = updated_at
-        self.published = published
         self.storefront_id = storefront_id
+        self.published = published
         self.bundle_discount_bps = bundle_discount_bps
         self.accepts_custom_orders = accepts_custom_orders
         self.match_own_prices = match_own_prices
@@ -368,14 +368,14 @@ class UpdateStorefrontSettingResponseData(ModelNormal):
     ])
 
     @convert_js_args_to_python_args
-    def __init__(self, store_policies, updated_at, published, storefront_id, bundle_discount_bps, accepts_custom_orders, match_own_prices, site_enabled, branding_defaults, trade_site_enabled, trade_site_gating, policy_summary, policy_source, uses_own_policy, *args, **kwargs):  # noqa: E501
+    def __init__(self, store_policies, updated_at, storefront_id, published, bundle_discount_bps, accepts_custom_orders, match_own_prices, site_enabled, branding_defaults, trade_site_enabled, trade_site_gating, policy_summary, policy_source, uses_own_policy, *args, **kwargs):  # noqa: E501
         """UpdateStorefrontSettingResponseData - a model defined in OpenAPI
 
         Args:
             store_policies (UpdateStorefrontSettingResponseDataStorePolicies):
             updated_at (datetime):
-            published (bool):
             storefront_id (str):
+            published (bool):
             bundle_discount_bps (float):
             accepts_custom_orders (bool):
             match_own_prices (bool):
@@ -431,15 +431,12 @@ class UpdateStorefrontSettingResponseData(ModelNormal):
             bio (str, none_type): [optional]  # noqa: E501
             tagline (str, none_type): [optional]  # noqa: E501
             banner_image_url (str, none_type): [optional]  # noqa: E501
-            return_preset_id (str, none_type): [optional]  # noqa: E501
-            shipping_preset_id (str, none_type): [optional]  # noqa: E501
-            payment_preset_id (str, none_type): [optional]  # noqa: E501
-            custom_domain (str, none_type): [optional]  # noqa: E501
             featured_listing_ids ([str], none_type): [optional]  # noqa: E501
             ship_from_city (str, none_type): [optional]  # noqa: E501
             ship_from_state (str, none_type): [optional]  # noqa: E501
             ship_from_zip (str, none_type): [optional]  # noqa: E501
             ship_from_country (str, none_type): [optional]  # noqa: E501
+            custom_domain (str, none_type): [optional]  # noqa: E501
             custom_domain_verified_at (datetime, none_type): [optional]  # noqa: E501
             logo_image_url (str, none_type): [optional]  # noqa: E501
             seo_title (str, none_type): [optional]  # noqa: E501
@@ -455,6 +452,9 @@ class UpdateStorefrontSettingResponseData(ModelNormal):
             return_country (str, none_type): [optional]  # noqa: E501
             ship_from_address_id (str, none_type): [optional]  # noqa: E501
             return_address_id (str, none_type): [optional]  # noqa: E501
+            shipping_preset_id (str, none_type): [optional]  # noqa: E501
+            return_preset_id (str, none_type): [optional]  # noqa: E501
+            payment_preset_id (str, none_type): [optional]  # noqa: E501
             site_published_at (datetime, none_type): [optional]  # noqa: E501
             site_draft_updated_at (datetime, none_type): [optional]  # noqa: E501
             trade_site_published_at (datetime, none_type): [optional]  # noqa: E501
@@ -486,8 +486,8 @@ class UpdateStorefrontSettingResponseData(ModelNormal):
 
         self.store_policies = store_policies
         self.updated_at = updated_at
-        self.published = published
         self.storefront_id = storefront_id
+        self.published = published
         self.bundle_discount_bps = bundle_discount_bps
         self.accepts_custom_orders = accepts_custom_orders
         self.match_own_prices = match_own_prices

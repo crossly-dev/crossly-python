@@ -21,9 +21,14 @@ from crossly.model_utils import (  # noqa: F401
     none_type,
     validate_and_convert_types
 )
+from crossly.model.world.create_world_experience_place_package_request import CreateWorldExperiencePlacePackageRequest
 from crossly.model.world.create_world_experience_place_package_response import CreateWorldExperiencePlacePackageResponse
+from crossly.model.world.create_world_experience_place_package_update_request import CreateWorldExperiencePlacePackageUpdateRequest
 from crossly.model.world.create_world_experience_place_package_update_response import CreateWorldExperiencePlacePackageUpdateResponse
+from crossly.model.world.create_world_package_request import CreateWorldPackageRequest
+from crossly.model.world.create_world_package_toolbox_request import CreateWorldPackageToolboxRequest
 from crossly.model.world.create_world_package_toolbox_response import CreateWorldPackageToolboxResponse
+from crossly.model.world.create_world_package_version_request import CreateWorldPackageVersionRequest
 from crossly.model.world.create_world_package_version_response import CreateWorldPackageVersionResponse
 from crossly.model.world.delete_world_package_response import DeleteWorldPackageResponse
 from crossly.model.common.error import Error
@@ -31,7 +36,9 @@ from crossly.model.world.get_world_package_response import GetWorldPackageRespon
 from crossly.model.world.get_world_package_version_response import GetWorldPackageVersionResponse
 from crossly.model.world.list_world_experience_place_packages_response import ListWorldExperiencePlacePackagesResponse
 from crossly.model.world.list_world_packages_response import ListWorldPackagesResponse
+from crossly.model.world.update_world_experience_place_package_request import UpdateWorldExperiencePlacePackageRequest
 from crossly.model.world.update_world_experience_place_package_response import UpdateWorldExperiencePlacePackageResponse
+from crossly.model.world.update_world_package_request import UpdateWorldPackageRequest
 
 
 class WorldsPackagesApi(object):
@@ -60,6 +67,7 @@ class WorldsPackagesApi(object):
                 'all': [
                     'experience_id',
                     'place_id',
+                    'create_world_experience_place_package_request',
                 ],
                 'required': [
                     'experience_id',
@@ -82,6 +90,8 @@ class WorldsPackagesApi(object):
                         (str,),
                     'place_id':
                         (str,),
+                    'create_world_experience_place_package_request':
+                        (CreateWorldExperiencePlacePackageRequest,),
                 },
                 'attribute_map': {
                     'experience_id': 'experienceId',
@@ -90,6 +100,7 @@ class WorldsPackagesApi(object):
                 'location_map': {
                     'experience_id': 'path',
                     'place_id': 'path',
+                    'create_world_experience_place_package_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -98,7 +109,9 @@ class WorldsPackagesApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -118,6 +131,7 @@ class WorldsPackagesApi(object):
                     'experience_id',
                     'place_id',
                     'node_id',
+                    'create_world_experience_place_package_update_request',
                 ],
                 'required': [
                     'experience_id',
@@ -143,6 +157,8 @@ class WorldsPackagesApi(object):
                         (str,),
                     'node_id':
                         (str,),
+                    'create_world_experience_place_package_update_request':
+                        (CreateWorldExperiencePlacePackageUpdateRequest,),
                 },
                 'attribute_map': {
                     'experience_id': 'experienceId',
@@ -153,6 +169,7 @@ class WorldsPackagesApi(object):
                     'experience_id': 'path',
                     'place_id': 'path',
                     'node_id': 'path',
+                    'create_world_experience_place_package_update_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -161,7 +178,9 @@ class WorldsPackagesApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -178,6 +197,7 @@ class WorldsPackagesApi(object):
             },
             params_map={
                 'all': [
+                    'create_world_package_request',
                 ],
                 'required': [],
                 'nullable': [
@@ -193,10 +213,13 @@ class WorldsPackagesApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_world_package_request':
+                        (CreateWorldPackageRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_world_package_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -205,7 +228,9 @@ class WorldsPackagesApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -223,6 +248,7 @@ class WorldsPackagesApi(object):
             params_map={
                 'all': [
                     'package_id',
+                    'create_world_package_toolbox_request',
                 ],
                 'required': [
                     'package_id',
@@ -242,12 +268,15 @@ class WorldsPackagesApi(object):
                 'openapi_types': {
                     'package_id':
                         (str,),
+                    'create_world_package_toolbox_request':
+                        (CreateWorldPackageToolboxRequest,),
                 },
                 'attribute_map': {
                     'package_id': 'packageId',
                 },
                 'location_map': {
                     'package_id': 'path',
+                    'create_world_package_toolbox_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -256,7 +285,9 @@ class WorldsPackagesApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -274,6 +305,7 @@ class WorldsPackagesApi(object):
             params_map={
                 'all': [
                     'package_id',
+                    'create_world_package_version_request',
                 ],
                 'required': [
                     'package_id',
@@ -293,12 +325,15 @@ class WorldsPackagesApi(object):
                 'openapi_types': {
                     'package_id':
                         (str,),
+                    'create_world_package_version_request':
+                        (CreateWorldPackageVersionRequest,),
                 },
                 'attribute_map': {
                     'package_id': 'packageId',
                 },
                 'location_map': {
                     'package_id': 'path',
+                    'create_world_package_version_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -307,7 +342,9 @@ class WorldsPackagesApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -540,11 +577,13 @@ class WorldsPackagesApi(object):
             },
             params_map={
                 'all': [
+                    'archived',
                 ],
                 'required': [],
                 'nullable': [
                 ],
                 'enum': [
+                    'archived',
                 ],
                 'validation': [
                 ]
@@ -553,12 +592,21 @@ class WorldsPackagesApi(object):
                 'validations': {
                 },
                 'allowed_values': {
+                    ('archived',): {
+
+                        "TRUE": "true",
+                        "FALSE": "false"
+                    },
                 },
                 'openapi_types': {
+                    'archived':
+                        (str,),
                 },
                 'attribute_map': {
+                    'archived': 'archived',
                 },
                 'location_map': {
+                    'archived': 'query',
                 },
                 'collection_format_map': {
                 }
@@ -587,6 +635,7 @@ class WorldsPackagesApi(object):
                     'experience_id',
                     'place_id',
                     'node_id',
+                    'update_world_experience_place_package_request',
                 ],
                 'required': [
                     'experience_id',
@@ -612,6 +661,8 @@ class WorldsPackagesApi(object):
                         (str,),
                     'node_id':
                         (str,),
+                    'update_world_experience_place_package_request':
+                        (UpdateWorldExperiencePlacePackageRequest,),
                 },
                 'attribute_map': {
                     'experience_id': 'experienceId',
@@ -622,6 +673,7 @@ class WorldsPackagesApi(object):
                     'experience_id': 'path',
                     'place_id': 'path',
                     'node_id': 'path',
+                    'update_world_experience_place_package_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -630,7 +682,9 @@ class WorldsPackagesApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -648,6 +702,7 @@ class WorldsPackagesApi(object):
             params_map={
                 'all': [
                     'package_id',
+                    'update_world_package_request',
                 ],
                 'required': [
                     'package_id',
@@ -667,12 +722,15 @@ class WorldsPackagesApi(object):
                 'openapi_types': {
                     'package_id':
                         (str,),
+                    'update_world_package_request':
+                        (UpdateWorldPackageRequest,),
                 },
                 'attribute_map': {
                     'package_id': 'packageId',
                 },
                 'location_map': {
                     'package_id': 'path',
+                    'update_world_package_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -681,7 +739,9 @@ class WorldsPackagesApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -705,6 +765,7 @@ class WorldsPackagesApi(object):
             place_id (str):
 
         Keyword Args:
+            create_world_experience_place_package_request (CreateWorldExperiencePlacePackageRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -788,6 +849,7 @@ class WorldsPackagesApi(object):
             node_id (str):
 
         Keyword Args:
+            create_world_experience_place_package_update_request (CreateWorldExperiencePlacePackageUpdateRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -866,6 +928,7 @@ class WorldsPackagesApi(object):
 
 
         Keyword Args:
+            create_world_package_request (CreateWorldPackageRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -941,6 +1004,7 @@ class WorldsPackagesApi(object):
             package_id (str):
 
         Keyword Args:
+            create_world_package_toolbox_request (CreateWorldPackageToolboxRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -1018,6 +1082,7 @@ class WorldsPackagesApi(object):
             package_id (str):
 
         Keyword Args:
+            create_world_package_version_request (CreateWorldPackageVersionRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -1408,6 +1473,7 @@ class WorldsPackagesApi(object):
 
 
         Keyword Args:
+            archived (str): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -1487,6 +1553,7 @@ class WorldsPackagesApi(object):
             node_id (str):
 
         Keyword Args:
+            update_world_experience_place_package_request (UpdateWorldExperiencePlacePackageRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -1568,6 +1635,7 @@ class WorldsPackagesApi(object):
             package_id (str):
 
         Keyword Args:
+            update_world_package_request (UpdateWorldPackageRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object

@@ -73,6 +73,10 @@ class GetProductFeedReportResponseSample(ModelNormal):
     }
 
     validations = {
+        ('custom_labels',): {
+            'max_items': 5,
+            'min_items': 5,
+        },
     }
 
     additional_properties_type = None
@@ -99,6 +103,10 @@ class GetProductFeedReportResponseSample(ModelNormal):
             'quantity': (float,),  # noqa: E501
             'condition': (str,),  # noqa: E501
             'identifier_exists': (bool,),  # noqa: E501
+            'custom_labels': ([str, none_type],),  # noqa: E501
+            'shipping': ([{str: (bool, date, datetime, dict, float, int, list, str, none_type)}],),  # noqa: E501
+            'tags': ([str],),  # noqa: E501
+            'extra': ({str: (bool, date, datetime, dict, float, int, list, str, none_type)},),  # noqa: E501
             'issues': ([{str: (bool, date, datetime, dict, float, int, list, str, none_type)}],),  # noqa: E501
             'image_link': (str, none_type,),  # noqa: E501
             'price': (str, none_type,),  # noqa: E501
@@ -110,11 +118,14 @@ class GetProductFeedReportResponseSample(ModelNormal):
             'google_product_category': (str, none_type,),  # noqa: E501
             'product_type': (str, none_type,),  # noqa: E501
             'item_group_id': (str, none_type,),  # noqa: E501
+            'sku': (str, none_type,),  # noqa: E501
             'color': (str, none_type,),  # noqa: E501
             'size': (str, none_type,),  # noqa: E501
             'material': (str, none_type,),  # noqa: E501
             'gender': (str, none_type,),  # noqa: E501
             'shipping_weight': (str, none_type,),  # noqa: E501
+            'published_at': (str, none_type,),  # noqa: E501
+            'updated_at': (str, none_type,),  # noqa: E501
         }
 
     @cached_property
@@ -132,6 +143,10 @@ class GetProductFeedReportResponseSample(ModelNormal):
         'quantity': 'quantity',  # noqa: E501
         'condition': 'condition',  # noqa: E501
         'identifier_exists': 'identifierExists',  # noqa: E501
+        'custom_labels': 'customLabels',  # noqa: E501
+        'shipping': 'shipping',  # noqa: E501
+        'tags': 'tags',  # noqa: E501
+        'extra': 'extra',  # noqa: E501
         'issues': 'issues',  # noqa: E501
         'image_link': 'imageLink',  # noqa: E501
         'price': 'price',  # noqa: E501
@@ -143,11 +158,14 @@ class GetProductFeedReportResponseSample(ModelNormal):
         'google_product_category': 'googleProductCategory',  # noqa: E501
         'product_type': 'productType',  # noqa: E501
         'item_group_id': 'itemGroupId',  # noqa: E501
+        'sku': 'sku',  # noqa: E501
         'color': 'color',  # noqa: E501
         'size': 'size',  # noqa: E501
         'material': 'material',  # noqa: E501
         'gender': 'gender',  # noqa: E501
         'shipping_weight': 'shippingWeight',  # noqa: E501
+        'published_at': 'publishedAt',  # noqa: E501
+        'updated_at': 'updatedAt',  # noqa: E501
     }
 
     read_only_vars = {
@@ -157,7 +175,7 @@ class GetProductFeedReportResponseSample(ModelNormal):
 
     @classmethod
     @convert_js_args_to_python_args
-    def _from_openapi_data(cls, id, title, description, link, additional_image_links, availability, quantity, condition, identifier_exists, issues, *args, **kwargs):  # noqa: E501
+    def _from_openapi_data(cls, id, title, description, link, additional_image_links, availability, quantity, condition, identifier_exists, custom_labels, shipping, tags, extra, issues, *args, **kwargs):  # noqa: E501
         """GetProductFeedReportResponseSample - a model defined in OpenAPI
 
         Args:
@@ -170,6 +188,10 @@ class GetProductFeedReportResponseSample(ModelNormal):
             quantity (float):
             condition (str):
             identifier_exists (bool):
+            custom_labels ([str, none_type]): custom_label_0..4 (mapping or per-item override).
+            shipping ([{str: (bool, date, datetime, dict, float, int, list, str, none_type)}]): Per-item shipping rates, already in the feed's currency (\"4.95 USD\").
+            tags ([str]): The listing's tags and dates, for generic feeds.
+            extra ({str: (bool, date, datetime, dict, float, int, list, str, none_type)}): Values a field mapping produced for columns that have no typed field (generic feeds).
             issues ([{str: (bool, date, datetime, dict, float, int, list, str, none_type)}]):
 
         Keyword Args:
@@ -204,7 +226,7 @@ class GetProductFeedReportResponseSample(ModelNormal):
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
             image_link (str, none_type): [optional]  # noqa: E501
-            price (str, none_type): \"12.50 USD\".. [optional]  # noqa: E501
+            price (str, none_type): \"12.50 USD\" (or the feed's currency).. [optional]  # noqa: E501
             sale_price (str, none_type): [optional]  # noqa: E501
             sale_price_effective_date (str, none_type): ISO 8601 interval \"start/end\" when a sale runs.. [optional]  # noqa: E501
             brand (str, none_type): [optional]  # noqa: E501
@@ -213,11 +235,14 @@ class GetProductFeedReportResponseSample(ModelNormal):
             google_product_category (str, none_type): Google's taxonomy id when our category maps to one.. [optional]  # noqa: E501
             product_type (str, none_type): Our own category path, \"Main > Sub > Leaf\".. [optional]  # noqa: E501
             item_group_id (str, none_type): [optional]  # noqa: E501
+            sku (str, none_type): [optional]  # noqa: E501
             color (str, none_type): [optional]  # noqa: E501
             size (str, none_type): [optional]  # noqa: E501
             material (str, none_type): [optional]  # noqa: E501
             gender (str, none_type): [optional]  # noqa: E501
             shipping_weight (str, none_type): \"1.5 lb\".. [optional]  # noqa: E501
+            published_at (str, none_type): [optional]  # noqa: E501
+            updated_at (str, none_type): [optional]  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)
@@ -254,6 +279,10 @@ class GetProductFeedReportResponseSample(ModelNormal):
         self.quantity = quantity
         self.condition = condition
         self.identifier_exists = identifier_exists
+        self.custom_labels = custom_labels
+        self.shipping = shipping
+        self.tags = tags
+        self.extra = extra
         self.issues = issues
         for var_name, var_value in kwargs.items():
             if var_name not in self.attribute_map and \
@@ -275,7 +304,7 @@ class GetProductFeedReportResponseSample(ModelNormal):
     ])
 
     @convert_js_args_to_python_args
-    def __init__(self, id, title, description, link, additional_image_links, availability, quantity, condition, identifier_exists, issues, *args, **kwargs):  # noqa: E501
+    def __init__(self, id, title, description, link, additional_image_links, availability, quantity, condition, identifier_exists, custom_labels, shipping, tags, extra, issues, *args, **kwargs):  # noqa: E501
         """GetProductFeedReportResponseSample - a model defined in OpenAPI
 
         Args:
@@ -288,6 +317,10 @@ class GetProductFeedReportResponseSample(ModelNormal):
             quantity (float):
             condition (str):
             identifier_exists (bool):
+            custom_labels ([str, none_type]): custom_label_0..4 (mapping or per-item override).
+            shipping ([{str: (bool, date, datetime, dict, float, int, list, str, none_type)}]): Per-item shipping rates, already in the feed's currency (\"4.95 USD\").
+            tags ([str]): The listing's tags and dates, for generic feeds.
+            extra ({str: (bool, date, datetime, dict, float, int, list, str, none_type)}): Values a field mapping produced for columns that have no typed field (generic feeds).
             issues ([{str: (bool, date, datetime, dict, float, int, list, str, none_type)}]):
 
         Keyword Args:
@@ -322,7 +355,7 @@ class GetProductFeedReportResponseSample(ModelNormal):
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
             image_link (str, none_type): [optional]  # noqa: E501
-            price (str, none_type): \"12.50 USD\".. [optional]  # noqa: E501
+            price (str, none_type): \"12.50 USD\" (or the feed's currency).. [optional]  # noqa: E501
             sale_price (str, none_type): [optional]  # noqa: E501
             sale_price_effective_date (str, none_type): ISO 8601 interval \"start/end\" when a sale runs.. [optional]  # noqa: E501
             brand (str, none_type): [optional]  # noqa: E501
@@ -331,11 +364,14 @@ class GetProductFeedReportResponseSample(ModelNormal):
             google_product_category (str, none_type): Google's taxonomy id when our category maps to one.. [optional]  # noqa: E501
             product_type (str, none_type): Our own category path, \"Main > Sub > Leaf\".. [optional]  # noqa: E501
             item_group_id (str, none_type): [optional]  # noqa: E501
+            sku (str, none_type): [optional]  # noqa: E501
             color (str, none_type): [optional]  # noqa: E501
             size (str, none_type): [optional]  # noqa: E501
             material (str, none_type): [optional]  # noqa: E501
             gender (str, none_type): [optional]  # noqa: E501
             shipping_weight (str, none_type): \"1.5 lb\".. [optional]  # noqa: E501
+            published_at (str, none_type): [optional]  # noqa: E501
+            updated_at (str, none_type): [optional]  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)
@@ -370,6 +406,10 @@ class GetProductFeedReportResponseSample(ModelNormal):
         self.quantity = quantity
         self.condition = condition
         self.identifier_exists = identifier_exists
+        self.custom_labels = custom_labels
+        self.shipping = shipping
+        self.tags = tags
+        self.extra = extra
         self.issues = issues
         for var_name, var_value in kwargs.items():
             if var_name not in self.attribute_map and \

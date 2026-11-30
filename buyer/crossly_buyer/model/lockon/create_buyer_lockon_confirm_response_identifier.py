@@ -56,11 +56,11 @@ class CreateBuyerLockonConfirmResponseIdentifier(ModelNormal):
 
     allowed_values = {
         ('ns',): {
+            'DISCOGS': "discogs",
+            'TCGPLAYER': "tcgplayer",
             'GTIN': "gtin",
             'STYLE_CODE': "style_code",
             'LEGO_SET': "lego_set",
-            'TCGPLAYER': "tcgplayer",
-            'DISCOGS': "discogs",
             'ASIN': "asin",
         },
     }

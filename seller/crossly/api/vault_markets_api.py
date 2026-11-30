@@ -21,6 +21,8 @@ from crossly.model_utils import (  # noqa: F401
     none_type,
     validate_and_convert_types
 )
+from crossly.model.common.body_request import BodyRequest
+from crossly.model.grading.create_grading_submission_shipped_request import CreateGradingSubmissionShippedRequest
 from crossly.model.vault.create_vault_lend_response import CreateVaultLendResponse
 from crossly.model.vault.create_vault_market_admin_mark_response import CreateVaultMarketAdminMarkResponse
 from crossly.model.vault.create_vault_market_advance_relist_response import CreateVaultMarketAdvanceRelistResponse
@@ -32,21 +34,31 @@ from crossly.model.vault.create_vault_market_auction_lot_response import CreateV
 from crossly.model.vault.create_vault_market_auto_buy_pause_response import CreateVaultMarketAutoBuyPauseResponse
 from crossly.model.vault.create_vault_market_auto_buy_resume_response import CreateVaultMarketAutoBuyResumeResponse
 from crossly.model.vault.create_vault_market_block_allocate_response import CreateVaultMarketBlockAllocateResponse
+from crossly.model.vault.create_vault_market_block_request import CreateVaultMarketBlockRequest
 from crossly.model.vault.create_vault_market_collection_worth_watch_response import CreateVaultMarketCollectionWorthWatchResponse
 from crossly.model.vault.create_vault_market_creator_attribution_response import CreateVaultMarketCreatorAttributionResponse
 from crossly.model.vault.create_vault_market_creator_cohost_invite_respond_response import CreateVaultMarketCreatorCohostInviteRespondResponse
 from crossly.model.vault.create_vault_market_credit_repay_response import CreateVaultMarketCreditRepayResponse
+from crossly.model.vault.create_vault_market_dcm_link_request import CreateVaultMarketDcmLinkRequest
 from crossly.model.vault.create_vault_market_dcm_link_response import CreateVaultMarketDcmLinkResponse
+from crossly.model.vault.create_vault_market_dcm_unlink_request import CreateVaultMarketDcmUnlinkRequest
 from crossly.model.vault.create_vault_market_dcm_unlink_response import CreateVaultMarketDcmUnlinkResponse
 from crossly.model.vault.create_vault_market_dealer_apply_response import CreateVaultMarketDealerApplyResponse
 from crossly.model.vault.create_vault_market_dealer_pool_preview_response import CreateVaultMarketDealerPoolPreviewResponse
 from crossly.model.vault.create_vault_market_deposit_response import CreateVaultMarketDepositResponse
 from crossly.model.vault.create_vault_market_donation_response import CreateVaultMarketDonationResponse
+from crossly.model.vault.create_vault_market_entity_halt_request import CreateVaultMarketEntityHaltRequest
 from crossly.model.vault.create_vault_market_entity_halt_response import CreateVaultMarketEntityHaltResponse
 from crossly.model.vault.create_vault_market_entity_kyb_response import CreateVaultMarketEntityKybResponse
+from crossly.model.vault.create_vault_market_entity_member_request import CreateVaultMarketEntityMemberRequest
+from crossly.model.vault.create_vault_market_entity_request import CreateVaultMarketEntityRequest
 from crossly.model.vault.create_vault_market_entity_response import CreateVaultMarketEntityResponse
+from crossly.model.vault.create_vault_market_entity_subaccount_request import CreateVaultMarketEntitySubaccountRequest
 from crossly.model.vault.create_vault_market_follow_copy_watch_alert_read_response import CreateVaultMarketFollowCopyWatchAlertReadResponse
 from crossly.model.vault.create_vault_market_gift_response import CreateVaultMarketGiftResponse
+from crossly.model.vault.create_vault_market_grade_to_vault_book_request import CreateVaultMarketGradeToVaultBookRequest
+from crossly.model.vault.create_vault_market_grade_to_vault_list_request import CreateVaultMarketGradeToVaultListRequest
+from crossly.model.vault.create_vault_market_grade_to_vault_request import CreateVaultMarketGradeToVaultRequest
 from crossly.model.vault.create_vault_market_grading_response import CreateVaultMarketGradingResponse
 from crossly.model.vault.create_vault_market_hall_loan_credit_response import CreateVaultMarketHallLoanCreditResponse
 from crossly.model.vault.create_vault_market_hall_loan_opt_out_response import CreateVaultMarketHallLoanOptOutResponse
@@ -72,22 +84,32 @@ from crossly.model.vault.create_vault_market_long_response import CreateVaultMar
 from crossly.model.vault.create_vault_market_mm_lp_response import CreateVaultMarketMmLpResponse
 from crossly.model.vault.create_vault_market_mm_mass_cancel_response import CreateVaultMarketMmMassCancelResponse
 from crossly.model.vault.create_vault_market_opening_waitlist_response import CreateVaultMarketOpeningWaitlistResponse
+from crossly.model.vault.create_vault_market_option_combo_request import CreateVaultMarketOptionComboRequest
 from crossly.model.vault.create_vault_market_option_combo_response import CreateVaultMarketOptionComboResponse
 from crossly.model.vault.create_vault_market_option_combo_rfq_accept_response import CreateVaultMarketOptionComboRfqAcceptResponse
 from crossly.model.vault.create_vault_market_option_combo_rfq_response import CreateVaultMarketOptionComboRfqResponse
 from crossly.model.vault.create_vault_market_option_covered_call_release_response import CreateVaultMarketOptionCoveredCallReleaseResponse
+from crossly.model.vault.create_vault_market_option_covered_call_request import CreateVaultMarketOptionCoveredCallRequest
 from crossly.model.vault.create_vault_market_option_covered_call_response import CreateVaultMarketOptionCoveredCallResponse
 from crossly.model.vault.create_vault_market_option_mm_heartbeat_response import CreateVaultMarketOptionMmHeartbeatResponse
 from crossly.model.vault.create_vault_market_option_mm_quote_response import CreateVaultMarketOptionMmQuoteResponse
 from crossly.model.vault.create_vault_market_option_order_cancel_response import CreateVaultMarketOptionOrderCancelResponse
+from crossly.model.vault.create_vault_market_option_order_request import CreateVaultMarketOptionOrderRequest
 from crossly.model.vault.create_vault_market_option_order_response import CreateVaultMarketOptionOrderResponse
 from crossly.model.vault.create_vault_market_option_practice_combo_response import CreateVaultMarketOptionPracticeComboResponse
 from crossly.model.vault.create_vault_market_option_practice_order_response import CreateVaultMarketOptionPracticeOrderResponse
+from crossly.model.vault.create_vault_market_option_quote_request import CreateVaultMarketOptionQuoteRequest
 from crossly.model.vault.create_vault_market_option_quote_response import CreateVaultMarketOptionQuoteResponse
 from crossly.model.vault.create_vault_market_option_rfq_accept_response import CreateVaultMarketOptionRfqAcceptResponse
 from crossly.model.vault.create_vault_market_option_rfq_respond_response import CreateVaultMarketOptionRfqRespondResponse
+from crossly.model.vault.create_vault_market_option_roll_request import CreateVaultMarketOptionRollRequest
 from crossly.model.vault.create_vault_market_option_roll_response import CreateVaultMarketOptionRollResponse
 from crossly.model.vault.create_vault_market_option_strategy_preview_response import CreateVaultMarketOptionStrategyPreviewResponse
+from crossly.model.vault.create_vault_market_p2p_loan_refi_auction_request import CreateVaultMarketP2pLoanRefiAuctionRequest
+from crossly.model.vault.create_vault_market_p2p_loan_refinance_request import CreateVaultMarketP2pLoanRefinanceRequest
+from crossly.model.vault.create_vault_market_p2p_loan_repay_request import CreateVaultMarketP2pLoanRepayRequest
+from crossly.model.vault.create_vault_market_p2p_offer_request import CreateVaultMarketP2pOfferRequest
+from crossly.model.vault.create_vault_market_p2p_offer_take_request import CreateVaultMarketP2pOfferTakeRequest
 from crossly.model.vault.create_vault_market_paper_mission_mark_check_response import CreateVaultMarketPaperMissionMarkCheckResponse
 from crossly.model.vault.create_vault_market_paper_order_cancel_response import CreateVaultMarketPaperOrderCancelResponse
 from crossly.model.vault.create_vault_market_paper_order_response import CreateVaultMarketPaperOrderResponse
@@ -97,6 +119,7 @@ from crossly.model.vault.create_vault_market_partner_batch_response import Creat
 from crossly.model.vault.create_vault_market_pool_stake_response import CreateVaultMarketPoolStakeResponse
 from crossly.model.vault.create_vault_market_pool_stake_unstake_response import CreateVaultMarketPoolStakeUnstakeResponse
 from crossly.model.vault.create_vault_market_portfolio_margin_enroll_response import CreateVaultMarketPortfolioMarginEnrollResponse
+from crossly.model.vault.create_vault_market_portfolio_margin_leave_request import CreateVaultMarketPortfolioMarginLeaveRequest
 from crossly.model.vault.create_vault_market_portfolio_margin_leave_response import CreateVaultMarketPortfolioMarginLeaveResponse
 from crossly.model.vault.create_vault_market_portfolio_margin_what_if_response import CreateVaultMarketPortfolioMarginWhatIfResponse
 from crossly.model.vault.create_vault_market_position_close_response import CreateVaultMarketPositionCloseResponse
@@ -124,7 +147,9 @@ from crossly.model.vault.create_vault_market_prediction_term_response import Cre
 from crossly.model.vault.create_vault_market_price_widget_preview_response import CreateVaultMarketPriceWidgetPreviewResponse
 from crossly.model.vault.create_vault_market_pro_bracket_response import CreateVaultMarketProBracketResponse
 from crossly.model.vault.create_vault_market_pro_oco_response import CreateVaultMarketProOcoResponse
+from crossly.model.vault.create_vault_market_pro_order_cancel_all_request import CreateVaultMarketProOrderCancelAllRequest
 from crossly.model.vault.create_vault_market_pro_order_cancel_all_response import CreateVaultMarketProOrderCancelAllResponse
+from crossly.model.vault.create_vault_market_pro_order_request import CreateVaultMarketProOrderRequest
 from crossly.model.vault.create_vault_market_pro_order_response import CreateVaultMarketProOrderResponse
 from crossly.model.vault.create_vault_market_pro_quote_response import CreateVaultMarketProQuoteResponse
 from crossly.model.vault.create_vault_market_pro_trailing_stop_response import CreateVaultMarketProTrailingStopResponse
@@ -132,29 +157,54 @@ from crossly.model.vault.create_vault_market_profile_follow_response import Crea
 from crossly.model.vault.create_vault_market_rfq_accept_response import CreateVaultMarketRfqAcceptResponse
 from crossly.model.vault.create_vault_market_rfq_respond_response import CreateVaultMarketRfqRespondResponse
 from crossly.model.vault.create_vault_market_rfq_response import CreateVaultMarketRfqResponse
+from crossly.model.vault.create_vault_market_share_auto_invest_request import CreateVaultMarketShareAutoInvestRequest
 from crossly.model.vault.create_vault_market_share_auto_invest_run_response import CreateVaultMarketShareAutoInvestRunResponse
+from crossly.model.vault.create_vault_market_share_auto_invest_update_request import CreateVaultMarketShareAutoInvestUpdateRequest
+from crossly.model.vault.create_vault_market_share_basket_buy_request import CreateVaultMarketShareBasketBuyRequest
 from crossly.model.vault.create_vault_market_share_basket_buy_response import CreateVaultMarketShareBasketBuyResponse
 from crossly.model.vault.create_vault_market_share_buyout_fund_response import CreateVaultMarketShareBuyoutFundResponse
+from crossly.model.vault.create_vault_market_share_buyout_vote_request import CreateVaultMarketShareBuyoutVoteRequest
+from crossly.model.vault.create_vault_market_share_investor_request import CreateVaultMarketShareInvestorRequest
 from crossly.model.vault.create_vault_market_share_paper_sery_order_response import CreateVaultMarketSharePaperSeryOrderResponse
+from crossly.model.vault.create_vault_market_share_paper_sery_subscribe_request import CreateVaultMarketSharePaperSerySubscribeRequest
 from crossly.model.vault.create_vault_market_share_room_hide_response import CreateVaultMarketShareRoomHideResponse
+from crossly.model.vault.create_vault_market_share_sery_buyout_request import CreateVaultMarketShareSeryBuyoutRequest
+from crossly.model.vault.create_vault_market_share_sery_gift_request import CreateVaultMarketShareSeryGiftRequest
+from crossly.model.vault.create_vault_market_share_sery_order_request import CreateVaultMarketShareSeryOrderRequest
+from crossly.model.vault.create_vault_market_share_sery_recombine_request import CreateVaultMarketShareSeryRecombineRequest
 from crossly.model.vault.create_vault_market_share_sery_recombine_response import CreateVaultMarketShareSeryRecombineResponse
+from crossly.model.vault.create_vault_market_share_sery_request import CreateVaultMarketShareSeryRequest
 from crossly.model.vault.create_vault_market_share_sery_room_response import CreateVaultMarketShareSeryRoomResponse
+from crossly.model.vault.create_vault_market_share_sery_subscribe_request import CreateVaultMarketShareSerySubscribeRequest
+from crossly.model.vault.create_vault_market_share_sery_unwatch_request import CreateVaultMarketShareSeryUnwatchRequest
+from crossly.model.vault.create_vault_market_share_sery_update_request import CreateVaultMarketShareSeryUpdateRequest
+from crossly.model.vault.create_vault_market_share_sery_watch_request import CreateVaultMarketShareSeryWatchRequest
 from crossly.model.vault.create_vault_market_share_sery_watch_response import CreateVaultMarketShareSeryWatchResponse
+from crossly.model.vault.create_vault_market_share_viewing_book_request import CreateVaultMarketShareViewingBookRequest
 from crossly.model.vault.create_vault_market_share_viewing_book_response import CreateVaultMarketShareViewingBookResponse
 from crossly.model.vault.create_vault_market_share_viewing_booking_cancel_response import CreateVaultMarketShareViewingBookingCancelResponse
+from crossly.model.vault.create_vault_market_supply_batch_label_request import CreateVaultMarketSupplyBatchLabelRequest
+from crossly.model.vault.create_vault_market_supply_send_in_request import CreateVaultMarketSupplySendInRequest
 from crossly.model.vault.create_vault_market_supply_send_in_response import CreateVaultMarketSupplySendInResponse
+from crossly.model.vault.create_vault_market_supply_send_request import CreateVaultMarketSupplySendRequest
 from crossly.model.vault.create_vault_market_supply_send_response import CreateVaultMarketSupplySendResponse
 from crossly.model.vault.create_vault_market_tod_claim_object_response import CreateVaultMarketTodClaimObjectResponse
 from crossly.model.vault.create_vault_market_tod_my_claim_document_response import CreateVaultMarketTodMyClaimDocumentResponse
 from crossly.model.vault.create_vault_market_tod_my_claim_response import CreateVaultMarketTodMyClaimResponse
+from crossly.model.vault.create_vault_market_valuation_statement_request import CreateVaultMarketValuationStatementRequest
 from crossly.model.vault.create_vault_market_valuation_statement_response import CreateVaultMarketValuationStatementResponse
 from crossly.model.vault.create_vault_market_watchlist_response import CreateVaultMarketWatchlistResponse
+from crossly.model.vault.create_vault_market_widget_token_request import CreateVaultMarketWidgetTokenRequest
 from crossly.model.vault.create_vault_market_widget_token_response import CreateVaultMarketWidgetTokenResponse
+from crossly.model.vault.create_vault_receipt_token_confirm_request import CreateVaultReceiptTokenConfirmRequest
 from crossly.model.vault.create_vault_receipt_token_confirm_response import CreateVaultReceiptTokenConfirmResponse
+from crossly.model.vault.create_vault_receipt_token_export_request import CreateVaultReceiptTokenExportRequest
 from crossly.model.vault.create_vault_receipt_token_export_response import CreateVaultReceiptTokenExportResponse
 from crossly.model.vault.create_vault_receipt_token_redeem_confirm_response import CreateVaultReceiptTokenRedeemConfirmResponse
+from crossly.model.vault.create_vault_receipt_token_redeem_request import CreateVaultReceiptTokenRedeemRequest
 from crossly.model.vault.create_vault_receipt_token_redeem_response import CreateVaultReceiptTokenRedeemResponse
 from crossly.model.vault.create_vault_receipt_token_wallet_allow_response import CreateVaultReceiptTokenWalletAllowResponse
+from crossly.model.world.create_world_space_request_by_user_id_request import CreateWorldSpaceRequestByUserIdRequest
 from crossly.model.vault.delete_vault_market_auto_buy_response import DeleteVaultMarketAutoBuyResponse
 from crossly.model.vault.delete_vault_market_follow_copy_watch_response import DeleteVaultMarketFollowCopyWatchResponse
 from crossly.model.vault.delete_vault_market_opening_waitlist_response import DeleteVaultMarketOpeningWaitlistResponse
@@ -533,14 +583,24 @@ from crossly.model.vault.list_vault_receipt_tokens_response import ListVaultRece
 from crossly.model.vault.list_vault_receipts_response import ListVaultReceiptsResponse
 from crossly.model.vault.list_vault_unit_list_response import ListVaultUnitListResponse
 from crossly.model.common.ok_response import OkResponse
+from crossly.model.common.reason_request import ReasonRequest
 from crossly.model.common.status_response import StatusResponse
 from crossly.model.common.terms_version_response import TermsVersionResponse
+from crossly.model.vault.update_vault_market_auto_buy_request import UpdateVaultMarketAutoBuyRequest
 from crossly.model.vault.update_vault_market_auto_buy_response import UpdateVaultMarketAutoBuyResponse
+from crossly.model.vault.update_vault_market_block_allocation_request import UpdateVaultMarketBlockAllocationRequest
+from crossly.model.vault.update_vault_market_entity_member_request import UpdateVaultMarketEntityMemberRequest
+from crossly.model.vault.update_vault_market_entity_subaccount_limit_request import UpdateVaultMarketEntitySubaccountLimitRequest
+from crossly.model.vault.update_vault_market_entity_usd_election_request import UpdateVaultMarketEntityUsdElectionRequest
 from crossly.model.vault.update_vault_market_home_unit_response import UpdateVaultMarketHomeUnitResponse
+from crossly.model.vault.update_vault_market_item_sell_from_request import UpdateVaultMarketItemSellFromRequest
 from crossly.model.vault.update_vault_market_offer_alert_response import UpdateVaultMarketOfferAlertResponse
 from crossly.model.vault.update_vault_market_paper_leaderboard_response import UpdateVaultMarketPaperLeaderboardResponse
+from crossly.model.vault.update_vault_market_partner_me_request import UpdateVaultMarketPartnerMeRequest
 from crossly.model.vault.update_vault_market_partner_me_response import UpdateVaultMarketPartnerMeResponse
 from crossly.model.vault.update_vault_market_position_exit_response import UpdateVaultMarketPositionExitResponse
+from crossly.model.vault.update_vault_market_setting_request import UpdateVaultMarketSettingRequest
+from crossly.model.vault.update_vault_market_supply_deposit_request import UpdateVaultMarketSupplyDepositRequest
 from crossly.model.vault.update_vault_market_supply_deposit_response import UpdateVaultMarketSupplyDepositResponse
 from crossly.model.vault.update_vault_market_tod_beneficiary_response import UpdateVaultMarketTodBeneficiaryResponse
 from crossly.model.vault.update_vault_market_tod_designation_response import UpdateVaultMarketTodDesignationResponse
@@ -1222,8 +1282,11 @@ class VaultMarketsApi(object):
             },
             params_map={
                 'all': [
+                    'create_vault_market_block_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_vault_market_block_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -1237,10 +1300,13 @@ class VaultMarketsApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_vault_market_block_request':
+                        (CreateVaultMarketBlockRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_vault_market_block_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -1249,7 +1315,9 @@ class VaultMarketsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -1595,8 +1663,11 @@ class VaultMarketsApi(object):
             },
             params_map={
                 'all': [
+                    'create_vault_market_dcm_link_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_vault_market_dcm_link_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -1610,10 +1681,13 @@ class VaultMarketsApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_vault_market_dcm_link_request':
+                        (CreateVaultMarketDcmLinkRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_vault_market_dcm_link_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -1622,7 +1696,9 @@ class VaultMarketsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -1639,6 +1715,7 @@ class VaultMarketsApi(object):
             },
             params_map={
                 'all': [
+                    'create_vault_market_dcm_unlink_request',
                 ],
                 'required': [],
                 'nullable': [
@@ -1654,10 +1731,13 @@ class VaultMarketsApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_vault_market_dcm_unlink_request':
+                        (CreateVaultMarketDcmUnlinkRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_vault_market_dcm_unlink_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -1666,7 +1746,9 @@ class VaultMarketsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -1998,8 +2080,11 @@ class VaultMarketsApi(object):
             },
             params_map={
                 'all': [
+                    'create_vault_market_entity_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_vault_market_entity_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -2013,10 +2098,13 @@ class VaultMarketsApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_vault_market_entity_request':
+                        (CreateVaultMarketEntityRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_vault_market_entity_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -2025,7 +2113,9 @@ class VaultMarketsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -2094,9 +2184,11 @@ class VaultMarketsApi(object):
             params_map={
                 'all': [
                     'id',
+                    'create_vault_market_entity_halt_request',
                 ],
                 'required': [
                     'id',
+                    'create_vault_market_entity_halt_request',
                 ],
                 'nullable': [
                 ],
@@ -2113,12 +2205,15 @@ class VaultMarketsApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'create_vault_market_entity_halt_request':
+                        (CreateVaultMarketEntityHaltRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'create_vault_market_entity_halt_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -2127,7 +2222,9 @@ class VaultMarketsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -2202,9 +2299,11 @@ class VaultMarketsApi(object):
             params_map={
                 'all': [
                     'id',
+                    'create_world_space_request_by_user_id_request',
                 ],
                 'required': [
                     'id',
+                    'create_world_space_request_by_user_id_request',
                 ],
                 'nullable': [
                 ],
@@ -2221,12 +2320,15 @@ class VaultMarketsApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'create_world_space_request_by_user_id_request':
+                        (CreateWorldSpaceRequestByUserIdRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'create_world_space_request_by_user_id_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -2235,7 +2337,9 @@ class VaultMarketsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -2304,9 +2408,11 @@ class VaultMarketsApi(object):
             params_map={
                 'all': [
                     'id',
+                    'create_vault_market_entity_member_request',
                 ],
                 'required': [
                     'id',
+                    'create_vault_market_entity_member_request',
                 ],
                 'nullable': [
                 ],
@@ -2323,12 +2429,15 @@ class VaultMarketsApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'create_vault_market_entity_member_request':
+                        (CreateVaultMarketEntityMemberRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'create_vault_market_entity_member_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -2337,7 +2446,9 @@ class VaultMarketsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -2355,9 +2466,11 @@ class VaultMarketsApi(object):
             params_map={
                 'all': [
                     'id',
+                    'create_vault_market_entity_subaccount_request',
                 ],
                 'required': [
                     'id',
+                    'create_vault_market_entity_subaccount_request',
                 ],
                 'nullable': [
                 ],
@@ -2374,12 +2487,15 @@ class VaultMarketsApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'create_vault_market_entity_subaccount_request':
+                        (CreateVaultMarketEntitySubaccountRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'create_vault_market_entity_subaccount_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -2388,7 +2504,9 @@ class VaultMarketsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -2703,6 +2821,7 @@ class VaultMarketsApi(object):
             },
             params_map={
                 'all': [
+                    'create_vault_market_grade_to_vault_request',
                 ],
                 'required': [],
                 'nullable': [
@@ -2718,10 +2837,13 @@ class VaultMarketsApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_vault_market_grade_to_vault_request':
+                        (CreateVaultMarketGradeToVaultRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_vault_market_grade_to_vault_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -2730,7 +2852,9 @@ class VaultMarketsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -2748,6 +2872,7 @@ class VaultMarketsApi(object):
             params_map={
                 'all': [
                     'id',
+                    'create_vault_market_grade_to_vault_book_request',
                 ],
                 'required': [
                     'id',
@@ -2767,12 +2892,15 @@ class VaultMarketsApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'create_vault_market_grade_to_vault_book_request':
+                        (CreateVaultMarketGradeToVaultBookRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'create_vault_market_grade_to_vault_book_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -2781,7 +2909,9 @@ class VaultMarketsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -2901,6 +3031,7 @@ class VaultMarketsApi(object):
             params_map={
                 'all': [
                     'id',
+                    'create_vault_market_grade_to_vault_list_request',
                 ],
                 'required': [
                     'id',
@@ -2920,12 +3051,15 @@ class VaultMarketsApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'create_vault_market_grade_to_vault_list_request':
+                        (CreateVaultMarketGradeToVaultListRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'create_vault_market_grade_to_vault_list_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -2934,7 +3068,9 @@ class VaultMarketsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -2952,6 +3088,7 @@ class VaultMarketsApi(object):
             params_map={
                 'all': [
                     'id',
+                    'create_grading_submission_shipped_request',
                 ],
                 'required': [
                     'id',
@@ -2971,12 +3108,15 @@ class VaultMarketsApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'create_grading_submission_shipped_request':
+                        (CreateGradingSubmissionShippedRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'create_grading_submission_shipped_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -2985,7 +3125,9 @@ class VaultMarketsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -4967,8 +5109,11 @@ class VaultMarketsApi(object):
             },
             params_map={
                 'all': [
+                    'create_vault_market_option_combo_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_vault_market_option_combo_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -4982,10 +5127,13 @@ class VaultMarketsApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_vault_market_option_combo_request':
+                        (CreateVaultMarketOptionComboRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_vault_market_option_combo_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -4994,7 +5142,9 @@ class VaultMarketsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -5310,8 +5460,11 @@ class VaultMarketsApi(object):
             },
             params_map={
                 'all': [
+                    'create_vault_market_option_covered_call_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_vault_market_option_covered_call_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -5325,10 +5478,13 @@ class VaultMarketsApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_vault_market_option_covered_call_request':
+                        (CreateVaultMarketOptionCoveredCallRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_vault_market_option_covered_call_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -5337,7 +5493,9 @@ class VaultMarketsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -5537,8 +5695,11 @@ class VaultMarketsApi(object):
             },
             params_map={
                 'all': [
+                    'create_vault_market_option_order_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_vault_market_option_order_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -5552,10 +5713,13 @@ class VaultMarketsApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_vault_market_option_order_request':
+                        (CreateVaultMarketOptionOrderRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_vault_market_option_order_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -5564,7 +5728,9 @@ class VaultMarketsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -5815,8 +5981,11 @@ class VaultMarketsApi(object):
             },
             params_map={
                 'all': [
+                    'create_vault_market_option_quote_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_vault_market_option_quote_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -5830,10 +5999,13 @@ class VaultMarketsApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_vault_market_option_quote_request':
+                        (CreateVaultMarketOptionQuoteRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_vault_market_option_quote_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -5842,7 +6014,9 @@ class VaultMarketsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -6107,8 +6281,11 @@ class VaultMarketsApi(object):
             },
             params_map={
                 'all': [
+                    'create_vault_market_option_roll_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_vault_market_option_roll_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -6122,10 +6299,13 @@ class VaultMarketsApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_vault_market_option_roll_request':
+                        (CreateVaultMarketOptionRollRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_vault_market_option_roll_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -6134,7 +6314,9 @@ class VaultMarketsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -6298,6 +6480,7 @@ class VaultMarketsApi(object):
             params_map={
                 'all': [
                     'id',
+                    'create_vault_market_p2p_loan_refi_auction_request',
                 ],
                 'required': [
                     'id',
@@ -6317,12 +6500,15 @@ class VaultMarketsApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'create_vault_market_p2p_loan_refi_auction_request':
+                        (CreateVaultMarketP2pLoanRefiAuctionRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'create_vault_market_p2p_loan_refi_auction_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -6331,7 +6517,9 @@ class VaultMarketsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -6400,6 +6588,7 @@ class VaultMarketsApi(object):
             params_map={
                 'all': [
                     'id',
+                    'create_vault_market_p2p_loan_refinance_request',
                 ],
                 'required': [
                     'id',
@@ -6419,12 +6608,15 @@ class VaultMarketsApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'create_vault_market_p2p_loan_refinance_request':
+                        (CreateVaultMarketP2pLoanRefinanceRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'create_vault_market_p2p_loan_refinance_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -6433,7 +6625,9 @@ class VaultMarketsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -6451,6 +6645,7 @@ class VaultMarketsApi(object):
             params_map={
                 'all': [
                     'id',
+                    'create_vault_market_p2p_loan_repay_request',
                 ],
                 'required': [
                     'id',
@@ -6470,12 +6665,15 @@ class VaultMarketsApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'create_vault_market_p2p_loan_repay_request':
+                        (CreateVaultMarketP2pLoanRepayRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'create_vault_market_p2p_loan_repay_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -6484,7 +6682,9 @@ class VaultMarketsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -6501,8 +6701,11 @@ class VaultMarketsApi(object):
             },
             params_map={
                 'all': [
+                    'create_vault_market_p2p_offer_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_vault_market_p2p_offer_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -6516,10 +6719,13 @@ class VaultMarketsApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_vault_market_p2p_offer_request':
+                        (CreateVaultMarketP2pOfferRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_vault_market_p2p_offer_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -6528,7 +6734,9 @@ class VaultMarketsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -6597,9 +6805,11 @@ class VaultMarketsApi(object):
             params_map={
                 'all': [
                     'id',
+                    'create_vault_market_p2p_offer_take_request',
                 ],
                 'required': [
                     'id',
+                    'create_vault_market_p2p_offer_take_request',
                 ],
                 'nullable': [
                 ],
@@ -6616,12 +6826,15 @@ class VaultMarketsApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'create_vault_market_p2p_offer_take_request':
+                        (CreateVaultMarketP2pOfferTakeRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'create_vault_market_p2p_offer_take_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -6630,7 +6843,9 @@ class VaultMarketsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -7013,8 +7228,11 @@ class VaultMarketsApi(object):
             },
             params_map={
                 'all': [
+                    'create_vault_market_portfolio_margin_leave_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_vault_market_portfolio_margin_leave_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -7028,10 +7246,13 @@ class VaultMarketsApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_vault_market_portfolio_margin_leave_request':
+                        (CreateVaultMarketPortfolioMarginLeaveRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_vault_market_portfolio_margin_leave_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -7040,7 +7261,9 @@ class VaultMarketsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -7057,8 +7280,11 @@ class VaultMarketsApi(object):
             },
             params_map={
                 'all': [
+                    'create_vault_market_portfolio_margin_leave_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_vault_market_portfolio_margin_leave_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -7072,10 +7298,13 @@ class VaultMarketsApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_vault_market_portfolio_margin_leave_request':
+                        (CreateVaultMarketPortfolioMarginLeaveRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_vault_market_portfolio_margin_leave_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -7084,7 +7313,9 @@ class VaultMarketsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -8871,8 +9102,11 @@ class VaultMarketsApi(object):
             },
             params_map={
                 'all': [
+                    'create_vault_market_pro_order_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_vault_market_pro_order_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -8886,10 +9120,13 @@ class VaultMarketsApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_vault_market_pro_order_request':
+                        (CreateVaultMarketProOrderRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_vault_market_pro_order_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -8898,7 +9135,9 @@ class VaultMarketsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -8966,6 +9205,7 @@ class VaultMarketsApi(object):
             },
             params_map={
                 'all': [
+                    'create_vault_market_pro_order_cancel_all_request',
                 ],
                 'required': [],
                 'nullable': [
@@ -8981,10 +9221,13 @@ class VaultMarketsApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_vault_market_pro_order_cancel_all_request':
+                        (CreateVaultMarketProOrderCancelAllRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_vault_market_pro_order_cancel_all_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -8993,7 +9236,9 @@ class VaultMarketsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -9682,8 +9927,11 @@ class VaultMarketsApi(object):
             },
             params_map={
                 'all': [
+                    'create_vault_market_share_auto_invest_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_vault_market_share_auto_invest_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -9697,10 +9945,13 @@ class VaultMarketsApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_vault_market_share_auto_invest_request':
+                        (CreateVaultMarketShareAutoInvestRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_vault_market_share_auto_invest_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -9709,7 +9960,9 @@ class VaultMarketsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -9778,9 +10031,11 @@ class VaultMarketsApi(object):
             params_map={
                 'all': [
                     'id',
+                    'create_vault_market_share_auto_invest_update_request',
                 ],
                 'required': [
                     'id',
+                    'create_vault_market_share_auto_invest_update_request',
                 ],
                 'nullable': [
                 ],
@@ -9797,12 +10052,15 @@ class VaultMarketsApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'create_vault_market_share_auto_invest_update_request':
+                        (CreateVaultMarketShareAutoInvestUpdateRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'create_vault_market_share_auto_invest_update_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -9811,7 +10069,9 @@ class VaultMarketsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -9829,9 +10089,11 @@ class VaultMarketsApi(object):
             params_map={
                 'all': [
                     'id',
+                    'create_vault_market_share_basket_buy_request',
                 ],
                 'required': [
                     'id',
+                    'create_vault_market_share_basket_buy_request',
                 ],
                 'nullable': [
                 ],
@@ -9848,12 +10110,15 @@ class VaultMarketsApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'create_vault_market_share_basket_buy_request':
+                        (CreateVaultMarketShareBasketBuyRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'create_vault_market_share_basket_buy_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -9862,7 +10127,9 @@ class VaultMarketsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -9931,9 +10198,11 @@ class VaultMarketsApi(object):
             params_map={
                 'all': [
                     'id',
+                    'create_vault_market_share_buyout_vote_request',
                 ],
                 'required': [
                     'id',
+                    'create_vault_market_share_buyout_vote_request',
                 ],
                 'nullable': [
                 ],
@@ -9950,12 +10219,15 @@ class VaultMarketsApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'create_vault_market_share_buyout_vote_request':
+                        (CreateVaultMarketShareBuyoutVoteRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'create_vault_market_share_buyout_vote_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -9964,7 +10236,9 @@ class VaultMarketsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -10229,8 +10503,11 @@ class VaultMarketsApi(object):
             },
             params_map={
                 'all': [
+                    'create_vault_market_share_investor_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_vault_market_share_investor_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -10244,10 +10521,13 @@ class VaultMarketsApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_vault_market_share_investor_request':
+                        (CreateVaultMarketShareInvestorRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_vault_market_share_investor_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -10256,7 +10536,9 @@ class VaultMarketsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -10420,9 +10702,11 @@ class VaultMarketsApi(object):
             params_map={
                 'all': [
                     'id',
+                    'create_vault_market_share_sery_order_request',
                 ],
                 'required': [
                     'id',
+                    'create_vault_market_share_sery_order_request',
                 ],
                 'nullable': [
                 ],
@@ -10439,12 +10723,15 @@ class VaultMarketsApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'create_vault_market_share_sery_order_request':
+                        (CreateVaultMarketShareSeryOrderRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'create_vault_market_share_sery_order_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -10453,7 +10740,9 @@ class VaultMarketsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -10471,9 +10760,11 @@ class VaultMarketsApi(object):
             params_map={
                 'all': [
                     'id',
+                    'create_vault_market_share_paper_sery_subscribe_request',
                 ],
                 'required': [
                     'id',
+                    'create_vault_market_share_paper_sery_subscribe_request',
                 ],
                 'nullable': [
                 ],
@@ -10490,12 +10781,15 @@ class VaultMarketsApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'create_vault_market_share_paper_sery_subscribe_request':
+                        (CreateVaultMarketSharePaperSerySubscribeRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'create_vault_market_share_paper_sery_subscribe_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -10504,7 +10798,9 @@ class VaultMarketsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -10522,9 +10818,11 @@ class VaultMarketsApi(object):
             params_map={
                 'all': [
                     'id',
+                    'reason_request',
                 ],
                 'required': [
                     'id',
+                    'reason_request',
                 ],
                 'nullable': [
                 ],
@@ -10541,12 +10839,15 @@ class VaultMarketsApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'reason_request':
+                        (ReasonRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'reason_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -10555,7 +10856,9 @@ class VaultMarketsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -10572,8 +10875,11 @@ class VaultMarketsApi(object):
             },
             params_map={
                 'all': [
+                    'create_vault_market_share_sery_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_vault_market_share_sery_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -10587,10 +10893,13 @@ class VaultMarketsApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_vault_market_share_sery_request':
+                        (CreateVaultMarketShareSeryRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_vault_market_share_sery_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -10599,7 +10908,9 @@ class VaultMarketsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -10617,9 +10928,11 @@ class VaultMarketsApi(object):
             params_map={
                 'all': [
                     'id',
+                    'create_vault_market_share_sery_buyout_request',
                 ],
                 'required': [
                     'id',
+                    'create_vault_market_share_sery_buyout_request',
                 ],
                 'nullable': [
                 ],
@@ -10636,12 +10949,15 @@ class VaultMarketsApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'create_vault_market_share_sery_buyout_request':
+                        (CreateVaultMarketShareSeryBuyoutRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'create_vault_market_share_sery_buyout_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -10650,7 +10966,9 @@ class VaultMarketsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -10668,9 +10986,11 @@ class VaultMarketsApi(object):
             params_map={
                 'all': [
                     'id',
+                    'create_vault_market_share_sery_gift_request',
                 ],
                 'required': [
                     'id',
+                    'create_vault_market_share_sery_gift_request',
                 ],
                 'nullable': [
                 ],
@@ -10687,12 +11007,15 @@ class VaultMarketsApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'create_vault_market_share_sery_gift_request':
+                        (CreateVaultMarketShareSeryGiftRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'create_vault_market_share_sery_gift_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -10701,7 +11024,9 @@ class VaultMarketsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -10719,9 +11044,11 @@ class VaultMarketsApi(object):
             params_map={
                 'all': [
                     'id',
+                    'create_vault_market_share_sery_order_request',
                 ],
                 'required': [
                     'id',
+                    'create_vault_market_share_sery_order_request',
                 ],
                 'nullable': [
                 ],
@@ -10738,12 +11065,15 @@ class VaultMarketsApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'create_vault_market_share_sery_order_request':
+                        (CreateVaultMarketShareSeryOrderRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'create_vault_market_share_sery_order_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -10752,7 +11082,9 @@ class VaultMarketsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -10770,6 +11102,7 @@ class VaultMarketsApi(object):
             params_map={
                 'all': [
                     'id',
+                    'create_vault_market_share_sery_recombine_request',
                 ],
                 'required': [
                     'id',
@@ -10789,12 +11122,15 @@ class VaultMarketsApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'create_vault_market_share_sery_recombine_request':
+                        (CreateVaultMarketShareSeryRecombineRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'create_vault_market_share_sery_recombine_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -10803,7 +11139,9 @@ class VaultMarketsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -10821,9 +11159,11 @@ class VaultMarketsApi(object):
             params_map={
                 'all': [
                     'id',
+                    'body_request',
                 ],
                 'required': [
                     'id',
+                    'body_request',
                 ],
                 'nullable': [
                 ],
@@ -10840,12 +11180,15 @@ class VaultMarketsApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'body_request':
+                        (BodyRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'body_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -10854,7 +11197,9 @@ class VaultMarketsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -10872,9 +11217,11 @@ class VaultMarketsApi(object):
             params_map={
                 'all': [
                     'id',
+                    'create_vault_market_share_sery_subscribe_request',
                 ],
                 'required': [
                     'id',
+                    'create_vault_market_share_sery_subscribe_request',
                 ],
                 'nullable': [
                 ],
@@ -10891,12 +11238,15 @@ class VaultMarketsApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'create_vault_market_share_sery_subscribe_request':
+                        (CreateVaultMarketShareSerySubscribeRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'create_vault_market_share_sery_subscribe_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -10905,7 +11255,9 @@ class VaultMarketsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -10923,6 +11275,7 @@ class VaultMarketsApi(object):
             params_map={
                 'all': [
                     'id',
+                    'create_vault_market_share_sery_unwatch_request',
                 ],
                 'required': [
                     'id',
@@ -10942,12 +11295,15 @@ class VaultMarketsApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'create_vault_market_share_sery_unwatch_request':
+                        (CreateVaultMarketShareSeryUnwatchRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'create_vault_market_share_sery_unwatch_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -10956,7 +11312,9 @@ class VaultMarketsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -10974,9 +11332,11 @@ class VaultMarketsApi(object):
             params_map={
                 'all': [
                     'id',
+                    'create_vault_market_share_sery_update_request',
                 ],
                 'required': [
                     'id',
+                    'create_vault_market_share_sery_update_request',
                 ],
                 'nullable': [
                 ],
@@ -10993,12 +11353,15 @@ class VaultMarketsApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'create_vault_market_share_sery_update_request':
+                        (CreateVaultMarketShareSeryUpdateRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'create_vault_market_share_sery_update_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -11007,7 +11370,9 @@ class VaultMarketsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -11025,9 +11390,11 @@ class VaultMarketsApi(object):
             params_map={
                 'all': [
                     'id',
+                    'create_vault_market_share_sery_watch_request',
                 ],
                 'required': [
                     'id',
+                    'create_vault_market_share_sery_watch_request',
                 ],
                 'nullable': [
                 ],
@@ -11044,12 +11411,15 @@ class VaultMarketsApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'create_vault_market_share_sery_watch_request':
+                        (CreateVaultMarketShareSeryWatchRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'create_vault_market_share_sery_watch_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -11058,7 +11428,9 @@ class VaultMarketsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -11178,6 +11550,7 @@ class VaultMarketsApi(object):
             params_map={
                 'all': [
                     'id',
+                    'create_vault_market_share_viewing_book_request',
                 ],
                 'required': [
                     'id',
@@ -11197,12 +11570,15 @@ class VaultMarketsApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'create_vault_market_share_viewing_book_request':
+                        (CreateVaultMarketShareViewingBookRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'create_vault_market_share_viewing_book_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -11211,7 +11587,9 @@ class VaultMarketsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -11324,6 +11702,7 @@ class VaultMarketsApi(object):
             params_map={
                 'all': [
                     'id',
+                    'create_vault_market_supply_batch_label_request',
                 ],
                 'required': [
                     'id',
@@ -11343,12 +11722,15 @@ class VaultMarketsApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'create_vault_market_supply_batch_label_request':
+                        (CreateVaultMarketSupplyBatchLabelRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'create_vault_market_supply_batch_label_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -11357,7 +11739,9 @@ class VaultMarketsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -11425,8 +11809,11 @@ class VaultMarketsApi(object):
             },
             params_map={
                 'all': [
+                    'create_vault_market_supply_send_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_vault_market_supply_send_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -11440,10 +11827,13 @@ class VaultMarketsApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_vault_market_supply_send_request':
+                        (CreateVaultMarketSupplySendRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_vault_market_supply_send_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -11452,7 +11842,9 @@ class VaultMarketsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -11469,8 +11861,11 @@ class VaultMarketsApi(object):
             },
             params_map={
                 'all': [
+                    'create_vault_market_supply_send_in_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_vault_market_supply_send_in_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -11484,10 +11879,13 @@ class VaultMarketsApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_vault_market_supply_send_in_request':
+                        (CreateVaultMarketSupplySendInRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_vault_market_supply_send_in_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -11496,7 +11894,9 @@ class VaultMarketsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -11951,8 +12351,11 @@ class VaultMarketsApi(object):
             },
             params_map={
                 'all': [
+                    'create_vault_market_valuation_statement_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_vault_market_valuation_statement_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -11966,10 +12369,13 @@ class VaultMarketsApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_vault_market_valuation_statement_request':
+                        (CreateVaultMarketValuationStatementRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_vault_market_valuation_statement_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -11978,7 +12384,9 @@ class VaultMarketsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -12039,6 +12447,7 @@ class VaultMarketsApi(object):
             },
             params_map={
                 'all': [
+                    'create_vault_market_widget_token_request',
                 ],
                 'required': [],
                 'nullable': [
@@ -12054,10 +12463,13 @@ class VaultMarketsApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_vault_market_widget_token_request':
+                        (CreateVaultMarketWidgetTokenRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_vault_market_widget_token_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -12066,7 +12478,9 @@ class VaultMarketsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -12084,6 +12498,7 @@ class VaultMarketsApi(object):
             params_map={
                 'all': [
                     'id',
+                    'create_vault_receipt_token_confirm_request',
                 ],
                 'required': [
                     'id',
@@ -12103,12 +12518,15 @@ class VaultMarketsApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'create_vault_receipt_token_confirm_request':
+                        (CreateVaultReceiptTokenConfirmRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'create_vault_receipt_token_confirm_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -12117,7 +12535,9 @@ class VaultMarketsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -12134,8 +12554,11 @@ class VaultMarketsApi(object):
             },
             params_map={
                 'all': [
+                    'create_vault_receipt_token_export_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_vault_receipt_token_export_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -12149,10 +12572,13 @@ class VaultMarketsApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_vault_receipt_token_export_request':
+                        (CreateVaultReceiptTokenExportRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_vault_receipt_token_export_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -12161,7 +12587,9 @@ class VaultMarketsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -12179,9 +12607,11 @@ class VaultMarketsApi(object):
             params_map={
                 'all': [
                     'id',
+                    'create_vault_receipt_token_redeem_request',
                 ],
                 'required': [
                     'id',
+                    'create_vault_receipt_token_redeem_request',
                 ],
                 'nullable': [
                 ],
@@ -12198,12 +12628,15 @@ class VaultMarketsApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'create_vault_receipt_token_redeem_request':
+                        (CreateVaultReceiptTokenRedeemRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'create_vault_receipt_token_redeem_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -12212,7 +12645,9 @@ class VaultMarketsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -12230,6 +12665,7 @@ class VaultMarketsApi(object):
             params_map={
                 'all': [
                     'id',
+                    'create_vault_receipt_token_confirm_request',
                 ],
                 'required': [
                     'id',
@@ -12249,12 +12685,15 @@ class VaultMarketsApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'create_vault_receipt_token_confirm_request':
+                        (CreateVaultReceiptTokenConfirmRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'create_vault_receipt_token_confirm_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -12263,7 +12702,9 @@ class VaultMarketsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -12280,8 +12721,11 @@ class VaultMarketsApi(object):
             },
             params_map={
                 'all': [
+                    'create_vault_receipt_token_redeem_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_vault_receipt_token_redeem_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -12295,10 +12739,13 @@ class VaultMarketsApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_vault_receipt_token_redeem_request':
+                        (CreateVaultReceiptTokenRedeemRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_vault_receipt_token_redeem_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -12307,7 +12754,9 @@ class VaultMarketsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -16215,9 +16664,12 @@ class VaultMarketsApi(object):
             params_map={
                 'all': [
                     'slug',
+                    'premium_bps',
+                    'interest_bps',
                 ],
                 'required': [
                     'slug',
+                    'premium_bps',
                 ],
                 'nullable': [
                 ],
@@ -16234,12 +16686,20 @@ class VaultMarketsApi(object):
                 'openapi_types': {
                     'slug':
                         (str,),
+                    'premium_bps':
+                        (float,),
+                    'interest_bps':
+                        (float,),
                 },
                 'attribute_map': {
                     'slug': 'slug',
+                    'premium_bps': 'premiumBps',
+                    'interest_bps': 'interestBps',
                 },
                 'location_map': {
                     'slug': 'path',
+                    'premium_bps': 'query',
+                    'interest_bps': 'query',
                 },
                 'collection_format_map': {
                 }
@@ -16266,6 +16726,7 @@ class VaultMarketsApi(object):
             params_map={
                 'all': [
                     'slug',
+                    'days',
                 ],
                 'required': [
                     'slug',
@@ -16285,12 +16746,16 @@ class VaultMarketsApi(object):
                 'openapi_types': {
                     'slug':
                         (str,),
+                    'days':
+                        (float,),
                 },
                 'attribute_map': {
                     'slug': 'slug',
+                    'days': 'days',
                 },
                 'location_map': {
                     'slug': 'path',
+                    'days': 'query',
                 },
                 'collection_format_map': {
                 }
@@ -20128,8 +20593,11 @@ class VaultMarketsApi(object):
             },
             params_map={
                 'all': [
+                    'markets',
                 ],
-                'required': [],
+                'required': [
+                    'markets',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -20143,10 +20611,14 @@ class VaultMarketsApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'markets':
+                        (str,),
                 },
                 'attribute_map': {
+                    'markets': 'markets',
                 },
                 'location_map': {
+                    'markets': 'query',
                 },
                 'collection_format_map': {
                 }
@@ -20539,8 +21011,11 @@ class VaultMarketsApi(object):
             },
             params_map={
                 'all': [
+                    'book_key',
                 ],
-                'required': [],
+                'required': [
+                    'book_key',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -20554,10 +21029,14 @@ class VaultMarketsApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'book_key':
+                        (str,),
                 },
                 'attribute_map': {
+                    'book_key': 'bookKey',
                 },
                 'location_map': {
+                    'book_key': 'query',
                 },
                 'collection_format_map': {
                 }
@@ -25159,11 +25638,13 @@ class VaultMarketsApi(object):
             },
             params_map={
                 'all': [
+                    'live',
                 ],
                 'required': [],
                 'nullable': [
                 ],
                 'enum': [
+                    'live',
                 ],
                 'validation': [
                 ]
@@ -25172,12 +25653,21 @@ class VaultMarketsApi(object):
                 'validations': {
                 },
                 'allowed_values': {
+                    ('live',): {
+
+                        "0": "0",
+                        "1": "1"
+                    },
                 },
                 'openapi_types': {
+                    'live':
+                        (str,),
                 },
                 'attribute_map': {
+                    'live': 'live',
                 },
                 'location_map': {
+                    'live': 'query',
                 },
                 'collection_format_map': {
                 }
@@ -27540,11 +28030,14 @@ class VaultMarketsApi(object):
             },
             params_map={
                 'all': [
+                    'postal_code',
+                    'service',
                 ],
                 'required': [],
                 'nullable': [
                 ],
                 'enum': [
+                    'service',
                 ],
                 'validation': [
                 ]
@@ -27553,12 +28046,28 @@ class VaultMarketsApi(object):
                 'validations': {
                 },
                 'allowed_values': {
+                    ('service',): {
+
+                        "CONSIGNMENT": "consignment",
+                        "PHOTOGRAPHY": "photography",
+                        "AUTHENTICATION": "authentication",
+                        "WALK_IN": "walk_in",
+                        "GRADING_PREP": "grading_prep"
+                    },
                 },
                 'openapi_types': {
+                    'postal_code':
+                        (str,),
+                    'service':
+                        (str,),
                 },
                 'attribute_map': {
+                    'postal_code': 'postalCode',
+                    'service': 'service',
                 },
                 'location_map': {
+                    'postal_code': 'query',
+                    'service': 'query',
                 },
                 'collection_format_map': {
                 }
@@ -29840,6 +30349,7 @@ class VaultMarketsApi(object):
             },
             params_map={
                 'all': [
+                    'inventory_item_ids',
                 ],
                 'required': [],
                 'nullable': [
@@ -29855,10 +30365,14 @@ class VaultMarketsApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'inventory_item_ids':
+                        (str,),
                 },
                 'attribute_map': {
+                    'inventory_item_ids': 'inventoryItemIds',
                 },
                 'location_map': {
+                    'inventory_item_ids': 'query',
                 },
                 'collection_format_map': {
                 }
@@ -29884,6 +30398,7 @@ class VaultMarketsApi(object):
             },
             params_map={
                 'all': [
+                    'inventory_item_ids',
                 ],
                 'required': [],
                 'nullable': [
@@ -29899,10 +30414,14 @@ class VaultMarketsApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'inventory_item_ids':
+                        (str,),
                 },
                 'attribute_map': {
+                    'inventory_item_ids': 'inventoryItemIds',
                 },
                 'location_map': {
+                    'inventory_item_ids': 'query',
                 },
                 'collection_format_map': {
                 }
@@ -29928,6 +30447,8 @@ class VaultMarketsApi(object):
             },
             params_map={
                 'all': [
+                    'inventory_item_ids',
+                    'listing_id',
                 ],
                 'required': [],
                 'nullable': [
@@ -29943,10 +30464,18 @@ class VaultMarketsApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'inventory_item_ids':
+                        (str,),
+                    'listing_id':
+                        (str,),
                 },
                 'attribute_map': {
+                    'inventory_item_ids': 'inventoryItemIds',
+                    'listing_id': 'listingId',
                 },
                 'location_map': {
+                    'inventory_item_ids': 'query',
+                    'listing_id': 'query',
                 },
                 'collection_format_map': {
                 }
@@ -30588,8 +31117,11 @@ class VaultMarketsApi(object):
             },
             params_map={
                 'all': [
+                    'update_vault_market_auto_buy_request',
                 ],
-                'required': [],
+                'required': [
+                    'update_vault_market_auto_buy_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -30603,10 +31135,13 @@ class VaultMarketsApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'update_vault_market_auto_buy_request':
+                        (UpdateVaultMarketAutoBuyRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'update_vault_market_auto_buy_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -30615,7 +31150,9 @@ class VaultMarketsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -30633,9 +31170,11 @@ class VaultMarketsApi(object):
             params_map={
                 'all': [
                     'order_id',
+                    'update_vault_market_block_allocation_request',
                 ],
                 'required': [
                     'order_id',
+                    'update_vault_market_block_allocation_request',
                 ],
                 'nullable': [
                 ],
@@ -30652,12 +31191,15 @@ class VaultMarketsApi(object):
                 'openapi_types': {
                     'order_id':
                         (str,),
+                    'update_vault_market_block_allocation_request':
+                        (UpdateVaultMarketBlockAllocationRequest,),
                 },
                 'attribute_map': {
                     'order_id': 'orderId',
                 },
                 'location_map': {
                     'order_id': 'path',
+                    'update_vault_market_block_allocation_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -30666,7 +31208,9 @@ class VaultMarketsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -30824,6 +31368,7 @@ class VaultMarketsApi(object):
                 'all': [
                     'id',
                     'member_id',
+                    'update_vault_market_entity_member_request',
                 ],
                 'required': [
                     'id',
@@ -30846,6 +31391,8 @@ class VaultMarketsApi(object):
                         (str,),
                     'member_id':
                         (str,),
+                    'update_vault_market_entity_member_request':
+                        (UpdateVaultMarketEntityMemberRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
@@ -30854,6 +31401,7 @@ class VaultMarketsApi(object):
                 'location_map': {
                     'id': 'path',
                     'member_id': 'path',
+                    'update_vault_market_entity_member_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -30862,7 +31410,9 @@ class VaultMarketsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -30881,10 +31431,12 @@ class VaultMarketsApi(object):
                 'all': [
                     'id',
                     'sub_id',
+                    'update_vault_market_entity_subaccount_limit_request',
                 ],
                 'required': [
                     'id',
                     'sub_id',
+                    'update_vault_market_entity_subaccount_limit_request',
                 ],
                 'nullable': [
                 ],
@@ -30903,6 +31455,8 @@ class VaultMarketsApi(object):
                         (str,),
                     'sub_id':
                         (str,),
+                    'update_vault_market_entity_subaccount_limit_request':
+                        (UpdateVaultMarketEntitySubaccountLimitRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
@@ -30911,6 +31465,7 @@ class VaultMarketsApi(object):
                 'location_map': {
                     'id': 'path',
                     'sub_id': 'path',
+                    'update_vault_market_entity_subaccount_limit_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -30919,7 +31474,9 @@ class VaultMarketsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -30937,9 +31494,11 @@ class VaultMarketsApi(object):
             params_map={
                 'all': [
                     'id',
+                    'update_vault_market_entity_usd_election_request',
                 ],
                 'required': [
                     'id',
+                    'update_vault_market_entity_usd_election_request',
                 ],
                 'nullable': [
                 ],
@@ -30956,12 +31515,15 @@ class VaultMarketsApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'update_vault_market_entity_usd_election_request':
+                        (UpdateVaultMarketEntityUsdElectionRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'update_vault_market_entity_usd_election_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -30970,7 +31532,9 @@ class VaultMarketsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -31178,9 +31742,11 @@ class VaultMarketsApi(object):
             params_map={
                 'all': [
                     'inventory_item_id',
+                    'update_vault_market_item_sell_from_request',
                 ],
                 'required': [
                     'inventory_item_id',
+                    'update_vault_market_item_sell_from_request',
                 ],
                 'nullable': [
                 ],
@@ -31197,12 +31763,15 @@ class VaultMarketsApi(object):
                 'openapi_types': {
                     'inventory_item_id':
                         (str,),
+                    'update_vault_market_item_sell_from_request':
+                        (UpdateVaultMarketItemSellFromRequest,),
                 },
                 'attribute_map': {
                     'inventory_item_id': 'inventoryItemId',
                 },
                 'location_map': {
                     'inventory_item_id': 'path',
+                    'update_vault_market_item_sell_from_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -31211,7 +31780,9 @@ class VaultMarketsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -31492,6 +32063,7 @@ class VaultMarketsApi(object):
             },
             params_map={
                 'all': [
+                    'update_vault_market_partner_me_request',
                 ],
                 'required': [],
                 'nullable': [
@@ -31507,10 +32079,13 @@ class VaultMarketsApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'update_vault_market_partner_me_request':
+                        (UpdateVaultMarketPartnerMeRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'update_vault_market_partner_me_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -31519,7 +32094,9 @@ class VaultMarketsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -31923,6 +32500,7 @@ class VaultMarketsApi(object):
             },
             params_map={
                 'all': [
+                    'update_vault_market_setting_request',
                 ],
                 'required': [],
                 'nullable': [
@@ -31938,10 +32516,13 @@ class VaultMarketsApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'update_vault_market_setting_request':
+                        (UpdateVaultMarketSettingRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'update_vault_market_setting_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -31950,7 +32531,9 @@ class VaultMarketsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -32019,9 +32602,11 @@ class VaultMarketsApi(object):
             params_map={
                 'all': [
                     'id',
+                    'update_vault_market_supply_deposit_request',
                 ],
                 'required': [
                     'id',
+                    'update_vault_market_supply_deposit_request',
                 ],
                 'nullable': [
                 ],
@@ -32038,12 +32623,15 @@ class VaultMarketsApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'update_vault_market_supply_deposit_request':
+                        (UpdateVaultMarketSupplyDepositRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'update_vault_market_supply_deposit_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -32052,7 +32640,9 @@ class VaultMarketsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -33326,6 +33916,7 @@ class VaultMarketsApi(object):
 
     def create_vault_market_block(
         self,
+        create_vault_market_block_request,
         **kwargs
     ):
         """Place a block buy for an entity: one order booked to the first sub-account in `plan` (it pays from its custodian account), split across every sub-account in the plan at the average price, fees included, once it is done and the custodian confirmed each payment. Each share's cash moves between the entity's own custodian accounts; its units move only after that settles. Every sub-account must be one you may trade, and its share must fit its limits.  # noqa: E501
@@ -33333,9 +33924,11 @@ class VaultMarketsApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_vault_market_block(async_req=True)
+        >>> thread = api.create_vault_market_block(create_vault_market_block_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_vault_market_block_request (CreateVaultMarketBlockRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -33394,6 +33987,8 @@ class VaultMarketsApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_vault_market_block_request'] = \
+            create_vault_market_block_request
         return self.create_vault_market_block_endpoint.call_with_http_info(**kwargs)
 
     def create_vault_market_block_allocate(
@@ -33917,6 +34512,7 @@ class VaultMarketsApi(object):
 
     def create_vault_market_dcm_link(
         self,
+        create_vault_market_dcm_link_request,
         **kwargs
     ):
         """Link a partner exchange account to your account (or to a firm sub-account you manage, `subaccountId`) so Crossly can show its positions: `accountRef` (the account id there) and `code` (the one-time link code it gave you). The partner must confirm the code; the code is never stored. Read-only: Crossly never trades on it.  # noqa: E501
@@ -33924,9 +34520,11 @@ class VaultMarketsApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_vault_market_dcm_link(async_req=True)
+        >>> thread = api.create_vault_market_dcm_link(create_vault_market_dcm_link_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_vault_market_dcm_link_request (CreateVaultMarketDcmLinkRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -33985,6 +34583,8 @@ class VaultMarketsApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_vault_market_dcm_link_request'] = \
+            create_vault_market_dcm_link_request
         return self.create_vault_market_dcm_link_endpoint.call_with_http_info(**kwargs)
 
     def create_vault_market_dcm_unlink(
@@ -34001,6 +34601,7 @@ class VaultMarketsApi(object):
 
 
         Keyword Args:
+            create_vault_market_dcm_unlink_request (CreateVaultMarketDcmUnlinkRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -34570,6 +35171,7 @@ class VaultMarketsApi(object):
 
     def create_vault_market_entity(
         self,
+        create_vault_market_entity_request,
         **kwargs
     ):
         """Open an entity account: you become its admin and the custodian partner starts KYB (its own flow; Crossly keeps only its reference). Needs a verified ID and the custodian (503 names what is missing).  # noqa: E501
@@ -34577,9 +35179,11 @@ class VaultMarketsApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_vault_market_entity(async_req=True)
+        >>> thread = api.create_vault_market_entity(create_vault_market_entity_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_vault_market_entity_request (CreateVaultMarketEntityRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -34638,6 +35242,8 @@ class VaultMarketsApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_vault_market_entity_request'] = \
+            create_vault_market_entity_request
         return self.create_vault_market_entity_endpoint.call_with_http_info(**kwargs)
 
     def create_vault_market_entity_ecp(
@@ -34720,6 +35326,7 @@ class VaultMarketsApi(object):
     def create_vault_market_entity_halt(
         self,
         id,
+        create_vault_market_entity_halt_request,
         **kwargs
     ):
         """Admin or risk: the firm kill switch. Halts the entity (no `subaccountId`) or one sub-account: open orders on it are cancelled and no new ones are placed until cleared.  # noqa: E501
@@ -34727,11 +35334,12 @@ class VaultMarketsApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_vault_market_entity_halt(id, async_req=True)
+        >>> thread = api.create_vault_market_entity_halt(id, create_vault_market_entity_halt_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             id (str):
+            create_vault_market_entity_halt_request (CreateVaultMarketEntityHaltRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -34792,6 +35400,8 @@ class VaultMarketsApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['id'] = \
             id
+        kwargs['create_vault_market_entity_halt_request'] = \
+            create_vault_market_entity_halt_request
         return self.create_vault_market_entity_halt_endpoint.call_with_http_info(**kwargs)
 
     def create_vault_market_entity_halt_clear(
@@ -34878,6 +35488,7 @@ class VaultMarketsApi(object):
     def create_vault_market_entity_invitation(
         self,
         id,
+        create_world_space_request_by_user_id_request,
         **kwargs
     ):
         """Accept or decline an invitation (`accept`). Trading, admin and risk roles need a verified ID to accept.  # noqa: E501
@@ -34885,11 +35496,12 @@ class VaultMarketsApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_vault_market_entity_invitation(id, async_req=True)
+        >>> thread = api.create_vault_market_entity_invitation(id, create_world_space_request_by_user_id_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             id (str):
+            create_world_space_request_by_user_id_request (CreateWorldSpaceRequestByUserIdRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -34950,6 +35562,8 @@ class VaultMarketsApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['id'] = \
             id
+        kwargs['create_world_space_request_by_user_id_request'] = \
+            create_world_space_request_by_user_id_request
         return self.create_vault_market_entity_invitation_endpoint.call_with_http_info(**kwargs)
 
     def create_vault_market_entity_kyb(
@@ -35032,6 +35646,7 @@ class VaultMarketsApi(object):
     def create_vault_market_entity_member(
         self,
         id,
+        create_vault_market_entity_member_request,
         **kwargs
     ):
         """Admin: invite a Crossly user by email as admin, trader, risk, ops or viewer (a viewer can never place an order), with optional limits and sub-accounts.  # noqa: E501
@@ -35039,11 +35654,12 @@ class VaultMarketsApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_vault_market_entity_member(id, async_req=True)
+        >>> thread = api.create_vault_market_entity_member(id, create_vault_market_entity_member_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             id (str):
+            create_vault_market_entity_member_request (CreateVaultMarketEntityMemberRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -35104,11 +35720,14 @@ class VaultMarketsApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['id'] = \
             id
+        kwargs['create_vault_market_entity_member_request'] = \
+            create_vault_market_entity_member_request
         return self.create_vault_market_entity_member_endpoint.call_with_http_info(**kwargs)
 
     def create_vault_market_entity_subaccount(
         self,
         id,
+        create_vault_market_entity_subaccount_request,
         **kwargs
     ):
         """Admin: open a sub-account once the custodian approved the entity; its limits are held to the entity's caps.  # noqa: E501
@@ -35116,11 +35735,12 @@ class VaultMarketsApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_vault_market_entity_subaccount(id, async_req=True)
+        >>> thread = api.create_vault_market_entity_subaccount(id, create_vault_market_entity_subaccount_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             id (str):
+            create_vault_market_entity_subaccount_request (CreateVaultMarketEntitySubaccountRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -35181,6 +35801,8 @@ class VaultMarketsApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['id'] = \
             id
+        kwargs['create_vault_market_entity_subaccount_request'] = \
+            create_vault_market_entity_subaccount_request
         return self.create_vault_market_entity_subaccount_endpoint.call_with_http_info(**kwargs)
 
     def create_vault_market_entity_subaccount_close(
@@ -35653,6 +36275,7 @@ class VaultMarketsApi(object):
 
 
         Keyword Args:
+            create_vault_market_grade_to_vault_request (CreateVaultMarketGradeToVaultRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -35728,6 +36351,7 @@ class VaultMarketsApi(object):
             id (str):
 
         Keyword Args:
+            create_vault_market_grade_to_vault_book_request (CreateVaultMarketGradeToVaultBookRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -35959,6 +36583,7 @@ class VaultMarketsApi(object):
             id (str):
 
         Keyword Args:
+            create_vault_market_grade_to_vault_list_request (CreateVaultMarketGradeToVaultListRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -36036,6 +36661,7 @@ class VaultMarketsApi(object):
             id (str):
 
         Keyword Args:
+            create_grading_submission_shipped_request (CreateGradingSubmissionShippedRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -39123,6 +39749,7 @@ class VaultMarketsApi(object):
 
     def create_vault_market_option_combo(
         self,
+        create_vault_market_option_combo_request,
         **kwargs
     ):
         """Place a strategy: 2 to 4 legs on one underlying with ratios, a quantity (units, three decimals) and ONE signed net limit per unit (+ the most you pay, - the least credit you take). Margined on the combined scenario loss of all its legs; matched against the combo book, then the legs' own books; every leg fills at once or none does. Crossly venue only (409 combos_self_venue_only on the partner venue).  # noqa: E501
@@ -39130,9 +39757,11 @@ class VaultMarketsApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_vault_market_option_combo(async_req=True)
+        >>> thread = api.create_vault_market_option_combo(create_vault_market_option_combo_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_vault_market_option_combo_request (CreateVaultMarketOptionComboRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -39191,6 +39820,8 @@ class VaultMarketsApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_vault_market_option_combo_request'] = \
+            create_vault_market_option_combo_request
         return self.create_vault_market_option_combo_endpoint.call_with_http_info(**kwargs)
 
     def create_vault_market_option_combo_cancel(
@@ -39652,6 +40283,7 @@ class VaultMarketsApi(object):
 
     def create_vault_market_option_covered_call(
         self,
+        create_vault_market_option_covered_call_request,
         **kwargs
     ):
         """Write a covered call: lock a stored vault unit (`vaultItemId`) as collateral and sell up to one call on its own key (`contractId`, `quantity` <= 1) at a price or an implied vol. The unit cannot be sold, moved, lent or withdrawn until the call is bought back or expires; if assigned you pay cash, or the unit sells at the vault auction to cover.  # noqa: E501
@@ -39659,9 +40291,11 @@ class VaultMarketsApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_vault_market_option_covered_call(async_req=True)
+        >>> thread = api.create_vault_market_option_covered_call(create_vault_market_option_covered_call_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_vault_market_option_covered_call_request (CreateVaultMarketOptionCoveredCallRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -39720,6 +40354,8 @@ class VaultMarketsApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_vault_market_option_covered_call_request'] = \
+            create_vault_market_option_covered_call_request
         return self.create_vault_market_option_covered_call_endpoint.call_with_http_info(**kwargs)
 
     def create_vault_market_option_covered_call_release(
@@ -40017,6 +40653,7 @@ class VaultMarketsApi(object):
 
     def create_vault_market_option_order(
         self,
+        create_vault_market_option_order_request,
         **kwargs
     ):
         """Place an options order: `contractId`, `side`, `quantity` in contracts (three decimals), a `priceCents` or an `iv` (`quoteMode`), `tif` gtc / gtd (with `expiresAt`) / ioc, `postOnly`. Idempotent on `clientOrderId`. On the Crossly venue it matches price-time with self-trade prevention after a scenario-margin check; on the partner venue it routes to the partner (accept its `termsVersion`). `subaccountId` trades for a firm sub-account you may trade.  # noqa: E501
@@ -40024,9 +40661,11 @@ class VaultMarketsApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_vault_market_option_order(async_req=True)
+        >>> thread = api.create_vault_market_option_order(create_vault_market_option_order_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_vault_market_option_order_request (CreateVaultMarketOptionOrderRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -40085,6 +40724,8 @@ class VaultMarketsApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_vault_market_option_order_request'] = \
+            create_vault_market_option_order_request
         return self.create_vault_market_option_order_endpoint.call_with_http_info(**kwargs)
 
     def create_vault_market_option_order_cancel(
@@ -40459,6 +41100,7 @@ class VaultMarketsApi(object):
 
     def create_vault_market_option_quote(
         self,
+        create_vault_market_option_quote_request,
         **kwargs
     ):
         """Price a ticket without placing it: give a price per contract or an implied vol (`quoteMode`), get the other back, the premium and fee, the Greeks for your size, the payoff at expiry and the margin it would need on your account (authoritative on the Crossly venue, an estimate when the partner clears). A bad entry is reported, not thrown.  # noqa: E501
@@ -40466,9 +41108,11 @@ class VaultMarketsApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_vault_market_option_quote(async_req=True)
+        >>> thread = api.create_vault_market_option_quote(create_vault_market_option_quote_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_vault_market_option_quote_request (CreateVaultMarketOptionQuoteRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -40527,6 +41171,8 @@ class VaultMarketsApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_vault_market_option_quote_request'] = \
+            create_vault_market_option_quote_request
         return self.create_vault_market_option_quote_endpoint.call_with_http_info(**kwargs)
 
     def create_vault_market_option_rfq(
@@ -40911,6 +41557,7 @@ class VaultMarketsApi(object):
 
     def create_vault_market_option_roll(
         self,
+        create_vault_market_option_roll_request,
         **kwargs
     ):
         """Roll a position to another contract as one strategy order at one net price (+ you pay, - you receive): the close and the open fill together or not at all. `practice` rolls a practice position.  # noqa: E501
@@ -40918,9 +41565,11 @@ class VaultMarketsApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_vault_market_option_roll(async_req=True)
+        >>> thread = api.create_vault_market_option_roll(create_vault_market_option_roll_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_vault_market_option_roll_request (CreateVaultMarketOptionRollRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -40979,6 +41628,8 @@ class VaultMarketsApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_vault_market_option_roll_request'] = \
+            create_vault_market_option_roll_request
         return self.create_vault_market_option_roll_endpoint.call_with_http_info(**kwargs)
 
     def create_vault_market_option_strategy_preview(
@@ -41224,6 +41875,7 @@ class VaultMarketsApi(object):
             id (str):
 
         Keyword Args:
+            create_vault_market_p2p_loan_refi_auction_request (CreateVaultMarketP2pLoanRefiAuctionRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -41378,6 +42030,7 @@ class VaultMarketsApi(object):
             id (str):
 
         Keyword Args:
+            create_vault_market_p2p_loan_refinance_request (CreateVaultMarketP2pLoanRefinanceRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -41455,6 +42108,7 @@ class VaultMarketsApi(object):
             id (str):
 
         Keyword Args:
+            create_vault_market_p2p_loan_repay_request (CreateVaultMarketP2pLoanRepayRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -41517,6 +42171,7 @@ class VaultMarketsApi(object):
 
     def create_vault_market_p2p_offer(
         self,
+        create_vault_market_p2p_offer_request,
         **kwargs
     ):
         """Offer to lend: `principalCents` per loan at `aprBps` a year against an item (`bookKey`) or one unit (`vaultItemId`), for up to `maxLoans` loans, lasting `expiresInDays` (default 90). Nothing is held: the custodian pays from your own account when a borrower takes it. Needs a verified ID, an active account and the current lending terms.  # noqa: E501
@@ -41524,9 +42179,11 @@ class VaultMarketsApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_vault_market_p2p_offer(async_req=True)
+        >>> thread = api.create_vault_market_p2p_offer(create_vault_market_p2p_offer_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_vault_market_p2p_offer_request (CreateVaultMarketP2pOfferRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -41585,6 +42242,8 @@ class VaultMarketsApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_vault_market_p2p_offer_request'] = \
+            create_vault_market_p2p_offer_request
         return self.create_vault_market_p2p_offer_endpoint.call_with_http_info(**kwargs)
 
     def create_vault_market_p2p_offer_cancel(
@@ -41667,6 +42326,7 @@ class VaultMarketsApi(object):
     def create_vault_market_p2p_offer_take(
         self,
         id,
+        create_vault_market_p2p_offer_take_request,
         **kwargs
     ):
         """Borrow: take an offer against one of your stored vault units (`vaultItemId`). The unit is pledged (no listing, lending or withdrawal) and the principal is paid into your custodian account. Interest accrues by the second; repay any time. Pass `requestId` to make a retry safe.  # noqa: E501
@@ -41674,11 +42334,12 @@ class VaultMarketsApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_vault_market_p2p_offer_take(id, async_req=True)
+        >>> thread = api.create_vault_market_p2p_offer_take(id, create_vault_market_p2p_offer_take_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             id (str):
+            create_vault_market_p2p_offer_take_request (CreateVaultMarketP2pOfferTakeRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -41739,6 +42400,8 @@ class VaultMarketsApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['id'] = \
             id
+        kwargs['create_vault_market_p2p_offer_take_request'] = \
+            create_vault_market_p2p_offer_take_request
         return self.create_vault_market_p2p_offer_take_endpoint.call_with_http_info(**kwargs)
 
     def create_vault_market_paper_mission_mark_check(
@@ -42329,6 +42992,7 @@ class VaultMarketsApi(object):
 
     def create_vault_market_portfolio_margin_enroll(
         self,
+        create_vault_market_portfolio_margin_leave_request,
         **kwargs
     ):
         """Admin: put a firm sub-account under portfolio margin. Needs VAULT_LEVERAGE_VENUE, your ID, an ECP-attested entity that passed KYB, and the minimum equity. Its positions are then margined on the whole account, recalculated every 5 minutes; calls and auctions are unchanged. Audited.  # noqa: E501
@@ -42336,9 +43000,11 @@ class VaultMarketsApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_vault_market_portfolio_margin_enroll(async_req=True)
+        >>> thread = api.create_vault_market_portfolio_margin_enroll(create_vault_market_portfolio_margin_leave_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_vault_market_portfolio_margin_leave_request (CreateVaultMarketPortfolioMarginLeaveRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -42397,10 +43063,13 @@ class VaultMarketsApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_vault_market_portfolio_margin_leave_request'] = \
+            create_vault_market_portfolio_margin_leave_request
         return self.create_vault_market_portfolio_margin_enroll_endpoint.call_with_http_info(**kwargs)
 
     def create_vault_market_portfolio_margin_leave(
         self,
+        create_vault_market_portfolio_margin_leave_request,
         **kwargs
     ):
         """Admin: take a firm sub-account off portfolio margin. Each position is then held to its own tier floors again and may be called at once. Audited.  # noqa: E501
@@ -42408,9 +43077,11 @@ class VaultMarketsApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_vault_market_portfolio_margin_leave(async_req=True)
+        >>> thread = api.create_vault_market_portfolio_margin_leave(create_vault_market_portfolio_margin_leave_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_vault_market_portfolio_margin_leave_request (CreateVaultMarketPortfolioMarginLeaveRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -42469,6 +43140,8 @@ class VaultMarketsApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_vault_market_portfolio_margin_leave_request'] = \
+            create_vault_market_portfolio_margin_leave_request
         return self.create_vault_market_portfolio_margin_leave_endpoint.call_with_http_info(**kwargs)
 
     def create_vault_market_portfolio_margin_what_if(
@@ -45279,6 +45952,7 @@ class VaultMarketsApi(object):
 
     def create_vault_market_pro_order(
         self,
+        create_vault_market_pro_order_request,
         **kwargs
     ):
         """Place an order on a vault book: limit, market (protected, IOC), stop or stop-limit; GTC, GTD, IOC or FOK; post-only; an iceberg `displayQuantity`; a TWAP or VWAP algo over a window. Idempotent on `clientOrderId`. `subaccountId` trades for a firm sub-account you may trade (your role, its KYB, its limits, no firm halt; buys pay from its custodian account and land in it).  # noqa: E501
@@ -45286,9 +45960,11 @@ class VaultMarketsApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_vault_market_pro_order(async_req=True)
+        >>> thread = api.create_vault_market_pro_order(create_vault_market_pro_order_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_vault_market_pro_order_request (CreateVaultMarketProOrderRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -45347,6 +46023,8 @@ class VaultMarketsApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_vault_market_pro_order_request'] = \
+            create_vault_market_pro_order_request
         return self.create_vault_market_pro_order_endpoint.call_with_http_info(**kwargs)
 
     def create_vault_market_pro_order_cancel(
@@ -45440,6 +46118,7 @@ class VaultMarketsApi(object):
 
 
         Keyword Args:
+            create_vault_market_pro_order_cancel_all_request (CreateVaultMarketProOrderCancelAllRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -46548,6 +47227,7 @@ class VaultMarketsApi(object):
 
     def create_vault_market_share_auto_invest(
         self,
+        create_vault_market_share_auto_invest_request,
         **kwargs
     ):
         """Start auto-invest: `amountCents` ($5-$10,000) `every` week or month into `seriesIds` (equal weights) or `targets` (seriesId + weightBps summing to 10,000) or a `basketId` (with `rebalance` to keep your own shares on its weights). Whole shares only; the rest rolls over. Offerings are subscribed at their price; trading books are bought at the best ask up to `maxPremiumBps` over the indicative value. `practice` runs it on paper.  # noqa: E501
@@ -46555,9 +47235,11 @@ class VaultMarketsApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_vault_market_share_auto_invest(async_req=True)
+        >>> thread = api.create_vault_market_share_auto_invest(create_vault_market_share_auto_invest_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_vault_market_share_auto_invest_request (CreateVaultMarketShareAutoInvestRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -46616,6 +47298,8 @@ class VaultMarketsApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_vault_market_share_auto_invest_request'] = \
+            create_vault_market_share_auto_invest_request
         return self.create_vault_market_share_auto_invest_endpoint.call_with_http_info(**kwargs)
 
     def create_vault_market_share_auto_invest_run(
@@ -46698,6 +47382,7 @@ class VaultMarketsApi(object):
     def create_vault_market_share_auto_invest_update(
         self,
         id,
+        create_vault_market_share_auto_invest_update_request,
         **kwargs
     ):
         """Change a plan (amount, cadence, series or weights, cap, rebalance) or set its `status` active, paused or cancelled.  # noqa: E501
@@ -46705,11 +47390,12 @@ class VaultMarketsApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_vault_market_share_auto_invest_update(id, async_req=True)
+        >>> thread = api.create_vault_market_share_auto_invest_update(id, create_vault_market_share_auto_invest_update_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             id (str):
+            create_vault_market_share_auto_invest_update_request (CreateVaultMarketShareAutoInvestUpdateRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -46770,11 +47456,14 @@ class VaultMarketsApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['id'] = \
             id
+        kwargs['create_vault_market_share_auto_invest_update_request'] = \
+            create_vault_market_share_auto_invest_update_request
         return self.create_vault_market_share_auto_invest_update_endpoint.call_with_http_info(**kwargs)
 
     def create_vault_market_share_basket_buy(
         self,
         id,
+        create_vault_market_share_basket_buy_request,
         **kwargs
     ):
         """Buy a basket once: `amountCents` split by its live weights into whole shares of each series, in your own name (offerings subscribed, trading books at the best ask up to `maxPremiumBps`). `practice` buys on paper.  # noqa: E501
@@ -46782,11 +47471,12 @@ class VaultMarketsApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_vault_market_share_basket_buy(id, async_req=True)
+        >>> thread = api.create_vault_market_share_basket_buy(id, create_vault_market_share_basket_buy_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             id (str):
+            create_vault_market_share_basket_buy_request (CreateVaultMarketShareBasketBuyRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -46847,6 +47537,8 @@ class VaultMarketsApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['id'] = \
             id
+        kwargs['create_vault_market_share_basket_buy_request'] = \
+            create_vault_market_share_basket_buy_request
         return self.create_vault_market_share_basket_buy_endpoint.call_with_http_info(**kwargs)
 
     def create_vault_market_share_buyout_fund(
@@ -46929,6 +47621,7 @@ class VaultMarketsApi(object):
     def create_vault_market_share_buyout_vote(
         self,
         id,
+        create_vault_market_share_buyout_vote_request,
         **kwargs
     ):
         """Vote `yes` or `no` on a buyout with the shares you held when the vote opened. You can change your vote while it is open.  # noqa: E501
@@ -46936,11 +47629,12 @@ class VaultMarketsApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_vault_market_share_buyout_vote(id, async_req=True)
+        >>> thread = api.create_vault_market_share_buyout_vote(id, create_vault_market_share_buyout_vote_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             id (str):
+            create_vault_market_share_buyout_vote_request (CreateVaultMarketShareBuyoutVoteRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -47001,6 +47695,8 @@ class VaultMarketsApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['id'] = \
             id
+        kwargs['create_vault_market_share_buyout_vote_request'] = \
+            create_vault_market_share_buyout_vote_request
         return self.create_vault_market_share_buyout_vote_endpoint.call_with_http_info(**kwargs)
 
     def create_vault_market_share_buyout_withdraw(
@@ -47385,6 +48081,7 @@ class VaultMarketsApi(object):
 
     def create_vault_market_share_investor(
         self,
+        create_vault_market_share_investor_request,
         **kwargs
     ):
         """Open or update your investor account at the venue: accept the current investor terms (`acceptTerms`), and state accredited status or your annual income and net worth for the Reg A+ limit. Needs a verified ID.  # noqa: E501
@@ -47392,9 +48089,11 @@ class VaultMarketsApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_vault_market_share_investor(async_req=True)
+        >>> thread = api.create_vault_market_share_investor(create_vault_market_share_investor_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_vault_market_share_investor_request (CreateVaultMarketShareInvestorRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -47453,6 +48152,8 @@ class VaultMarketsApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_vault_market_share_investor_request'] = \
+            create_vault_market_share_investor_request
         return self.create_vault_market_share_investor_endpoint.call_with_http_info(**kwargs)
 
     def create_vault_market_share_order_cancel(
@@ -47684,6 +48385,7 @@ class VaultMarketsApi(object):
     def create_vault_market_share_paper_sery_order(
         self,
         id,
+        create_vault_market_share_sery_order_request,
         **kwargs
     ):
         """Place a practice order (play money) with the same rules as the real share book.  # noqa: E501
@@ -47691,11 +48393,12 @@ class VaultMarketsApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_vault_market_share_paper_sery_order(id, async_req=True)
+        >>> thread = api.create_vault_market_share_paper_sery_order(id, create_vault_market_share_sery_order_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             id (str):
+            create_vault_market_share_sery_order_request (CreateVaultMarketShareSeryOrderRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -47756,11 +48459,14 @@ class VaultMarketsApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['id'] = \
             id
+        kwargs['create_vault_market_share_sery_order_request'] = \
+            create_vault_market_share_sery_order_request
         return self.create_vault_market_share_paper_sery_order_endpoint.call_with_http_info(**kwargs)
 
     def create_vault_market_share_paper_sery_subscribe(
         self,
         id,
+        create_vault_market_share_paper_sery_subscribe_request,
         **kwargs
     ):
         """Subscribe with play money to a practice series’ offering.  # noqa: E501
@@ -47768,11 +48474,12 @@ class VaultMarketsApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_vault_market_share_paper_sery_subscribe(id, async_req=True)
+        >>> thread = api.create_vault_market_share_paper_sery_subscribe(id, create_vault_market_share_paper_sery_subscribe_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             id (str):
+            create_vault_market_share_paper_sery_subscribe_request (CreateVaultMarketSharePaperSerySubscribeRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -47833,11 +48540,14 @@ class VaultMarketsApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['id'] = \
             id
+        kwargs['create_vault_market_share_paper_sery_subscribe_request'] = \
+            create_vault_market_share_paper_sery_subscribe_request
         return self.create_vault_market_share_paper_sery_subscribe_endpoint.call_with_http_info(**kwargs)
 
     def create_vault_market_share_room_hide(
         self,
         id,
+        reason_request,
         **kwargs
     ):
         """Take down one of your own holder-room posts (`reason`).  # noqa: E501
@@ -47845,11 +48555,12 @@ class VaultMarketsApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_vault_market_share_room_hide(id, async_req=True)
+        >>> thread = api.create_vault_market_share_room_hide(id, reason_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             id (str):
+            reason_request (ReasonRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -47910,10 +48621,13 @@ class VaultMarketsApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['id'] = \
             id
+        kwargs['reason_request'] = \
+            reason_request
         return self.create_vault_market_share_room_hide_endpoint.call_with_http_info(**kwargs)
 
     def create_vault_market_share_sery(
         self,
+        create_vault_market_share_sery_request,
         **kwargs
     ):
         """Propose a Vault Shares series for one of your units (`vaultItemId`), keeping `retainedShares` (0-50%), with an optional minimum raise, offering length (7-60 days) and reserve. Ops then qualify it, attach the offering circular and open the offering. With no venue it is a practice series. Pass `requestId` to make a retry safe.  # noqa: E501
@@ -47921,9 +48635,11 @@ class VaultMarketsApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_vault_market_share_sery(async_req=True)
+        >>> thread = api.create_vault_market_share_sery(create_vault_market_share_sery_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_vault_market_share_sery_request (CreateVaultMarketShareSeryRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -47982,11 +48698,14 @@ class VaultMarketsApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_vault_market_share_sery_request'] = \
+            create_vault_market_share_sery_request
         return self.create_vault_market_share_sery_endpoint.call_with_http_info(**kwargs)
 
     def create_vault_market_share_sery_buyout(
         self,
         id,
+        create_vault_market_share_sery_buyout_request,
         **kwargs
     ):
         """Bid for the whole item (`offerCents`, at least the mark x 1.10). The bid is escrowed at the venue, then holders vote by shares: two-thirds yes accepts, a majority against rejects, 14 days with no majority against accepts. Accepted, the item is yours and the price is paid out pro rata after storage and insurance.  # noqa: E501
@@ -47994,11 +48713,12 @@ class VaultMarketsApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_vault_market_share_sery_buyout(id, async_req=True)
+        >>> thread = api.create_vault_market_share_sery_buyout(id, create_vault_market_share_sery_buyout_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             id (str):
+            create_vault_market_share_sery_buyout_request (CreateVaultMarketShareSeryBuyoutRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -48059,11 +48779,14 @@ class VaultMarketsApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['id'] = \
             id
+        kwargs['create_vault_market_share_sery_buyout_request'] = \
+            create_vault_market_share_sery_buyout_request
         return self.create_vault_market_share_sery_buyout_endpoint.call_with_http_info(**kwargs)
 
     def create_vault_market_share_sery_gift(
         self,
         id,
+        create_vault_market_share_sery_gift_request,
         **kwargs
     ):
         """Give whole `shares` of a series to someone (`to`: their @handle, email or user id), with an optional `message`. The shares are set aside until they accept (14 days). On acceptance the broker-dealer or transfer agent verifies them and moves the shares on the register: no money moves, and your cost basis and holding date carry over.  # noqa: E501
@@ -48071,11 +48794,12 @@ class VaultMarketsApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_vault_market_share_sery_gift(id, async_req=True)
+        >>> thread = api.create_vault_market_share_sery_gift(id, create_vault_market_share_sery_gift_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             id (str):
+            create_vault_market_share_sery_gift_request (CreateVaultMarketShareSeryGiftRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -48136,11 +48860,14 @@ class VaultMarketsApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['id'] = \
             id
+        kwargs['create_vault_market_share_sery_gift_request'] = \
+            create_vault_market_share_sery_gift_request
         return self.create_vault_market_share_sery_gift_endpoint.call_with_http_info(**kwargs)
 
     def create_vault_market_share_sery_order(
         self,
         id,
+        create_vault_market_share_sery_order_request,
         **kwargs
     ):
         """Place an order on a series’ share book: `side`, `type` limit or market (immediate-or-cancel inside a 10% band), `tif` gtc / gtd (`expiresAt`) / ioc, whole `shares` or a buy’s `amountCents` (turned into whole shares at the most it could pay), integer `limitCents` a share, `postOnly`. Fees: maker 0, taker 100 bps plus the broker-dealer pass-through. Self-trades are prevented. Pass `requestId` to make a retry safe.  # noqa: E501
@@ -48148,11 +48875,12 @@ class VaultMarketsApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_vault_market_share_sery_order(id, async_req=True)
+        >>> thread = api.create_vault_market_share_sery_order(id, create_vault_market_share_sery_order_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             id (str):
+            create_vault_market_share_sery_order_request (CreateVaultMarketShareSeryOrderRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -48213,6 +48941,8 @@ class VaultMarketsApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['id'] = \
             id
+        kwargs['create_vault_market_share_sery_order_request'] = \
+            create_vault_market_share_sery_order_request
         return self.create_vault_market_share_sery_order_endpoint.call_with_http_info(**kwargs)
 
     def create_vault_market_share_sery_recombine(
@@ -48232,6 +48962,7 @@ class VaultMarketsApi(object):
             id (str):
 
         Keyword Args:
+            create_vault_market_share_sery_recombine_request (CreateVaultMarketShareSeryRecombineRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -48295,6 +49026,7 @@ class VaultMarketsApi(object):
     def create_vault_market_share_sery_room(
         self,
         id,
+        body_request,
         **kwargs
     ):
         """Post in the holder room (shareholders only), up to 1,000 characters.  # noqa: E501
@@ -48302,11 +49034,12 @@ class VaultMarketsApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_vault_market_share_sery_room(id, async_req=True)
+        >>> thread = api.create_vault_market_share_sery_room(id, body_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             id (str):
+            body_request (BodyRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -48367,11 +49100,14 @@ class VaultMarketsApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['id'] = \
             id
+        kwargs['body_request'] = \
+            body_request
         return self.create_vault_market_share_sery_room_endpoint.call_with_http_info(**kwargs)
 
     def create_vault_market_share_sery_subscribe(
         self,
         id,
+        create_vault_market_share_sery_subscribe_request,
         **kwargs
     ):
         """Subscribe for whole `shares` in an open offering at its fixed price. The money goes into the venue’s escrow in your own name and is refunded if the offering misses its minimum. Reg A+ limits apply. A joint vault member with trade rights may pass `jointVaultId`. Pass `requestId` to make a retry safe.  # noqa: E501
@@ -48379,11 +49115,12 @@ class VaultMarketsApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_vault_market_share_sery_subscribe(id, async_req=True)
+        >>> thread = api.create_vault_market_share_sery_subscribe(id, create_vault_market_share_sery_subscribe_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             id (str):
+            create_vault_market_share_sery_subscribe_request (CreateVaultMarketShareSerySubscribeRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -48444,6 +49181,8 @@ class VaultMarketsApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['id'] = \
             id
+        kwargs['create_vault_market_share_sery_subscribe_request'] = \
+            create_vault_market_share_sery_subscribe_request
         return self.create_vault_market_share_sery_subscribe_endpoint.call_with_http_info(**kwargs)
 
     def create_vault_market_share_sery_unwatch(
@@ -48463,6 +49202,7 @@ class VaultMarketsApi(object):
             id (str):
 
         Keyword Args:
+            create_vault_market_share_sery_unwatch_request (CreateVaultMarketShareSeryUnwatchRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -48526,6 +49266,7 @@ class VaultMarketsApi(object):
     def create_vault_market_share_sery_update(
         self,
         id,
+        create_vault_market_share_sery_update_request,
         **kwargs
     ):
         """Post an update on your own item’s series (you are its originator): `kind` story, provenance, condition, appraisal, exhibition or event, a `title`, a `body`, an optional https `mediaUrl`, `holdersOnly`. Holders are told.  # noqa: E501
@@ -48533,11 +49274,12 @@ class VaultMarketsApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_vault_market_share_sery_update(id, async_req=True)
+        >>> thread = api.create_vault_market_share_sery_update(id, create_vault_market_share_sery_update_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             id (str):
+            create_vault_market_share_sery_update_request (CreateVaultMarketShareSeryUpdateRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -48598,11 +49340,14 @@ class VaultMarketsApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['id'] = \
             id
+        kwargs['create_vault_market_share_sery_update_request'] = \
+            create_vault_market_share_sery_update_request
         return self.create_vault_market_share_sery_update_endpoint.call_with_http_info(**kwargs)
 
     def create_vault_market_share_sery_watch(
         self,
         id,
+        create_vault_market_share_sery_watch_request,
         **kwargs
     ):
         """Ask to be told about a drop (`kind` notify: when your early access opens and when it opens to everyone) or join the waitlist of a sold-out first-come offering (`kind` waitlist, with the `shares` you want).  # noqa: E501
@@ -48610,11 +49355,12 @@ class VaultMarketsApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_vault_market_share_sery_watch(id, async_req=True)
+        >>> thread = api.create_vault_market_share_sery_watch(id, create_vault_market_share_sery_watch_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             id (str):
+            create_vault_market_share_sery_watch_request (CreateVaultMarketShareSeryWatchRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -48675,6 +49421,8 @@ class VaultMarketsApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['id'] = \
             id
+        kwargs['create_vault_market_share_sery_watch_request'] = \
+            create_vault_market_share_sery_watch_request
         return self.create_vault_market_share_sery_watch_endpoint.call_with_http_info(**kwargs)
 
     def create_vault_market_share_sery_withdraw_proposal(
@@ -48848,6 +49596,7 @@ class VaultMarketsApi(object):
             id (str):
 
         Keyword Args:
+            create_vault_market_share_viewing_book_request (CreateVaultMarketShareViewingBookRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -49074,6 +49823,7 @@ class VaultMarketsApi(object):
             id (str):
 
         Keyword Args:
+            create_vault_market_supply_batch_label_request (CreateVaultMarketSupplyBatchLabelRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -49213,6 +49963,7 @@ class VaultMarketsApi(object):
 
     def create_vault_market_supply_send(
         self,
+        create_vault_market_supply_send_request,
         **kwargs
     ):
         """Send inventory items matched to a catalogue variant to the vault as one box: each becomes an inbound vault unit, and the box gets one prepaid inbound label (a PDF to print). Optional: auto-list each unit in the vault book at a share of the mark once stored, and lend when idle. Items that cannot go say why. Crosslisted listings stay live.  # noqa: E501
@@ -49220,9 +49971,11 @@ class VaultMarketsApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_vault_market_supply_send(async_req=True)
+        >>> thread = api.create_vault_market_supply_send(create_vault_market_supply_send_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_vault_market_supply_send_request (CreateVaultMarketSupplySendRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -49281,10 +50034,13 @@ class VaultMarketsApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_vault_market_supply_send_request'] = \
+            create_vault_market_supply_send_request
         return self.create_vault_market_supply_send_endpoint.call_with_http_info(**kwargs)
 
     def create_vault_market_supply_send_in(
         self,
+        create_vault_market_supply_send_in_request,
         **kwargs
     ):
         """Send inventory items to the vault: `method: label` (one box on a prepaid label) or `dropoff` at a partner (`partnerId`, from the finder; you get a counter code). Each item can carry its declared value; `insured` insures the box for it.  # noqa: E501
@@ -49292,9 +50048,11 @@ class VaultMarketsApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_vault_market_supply_send_in(async_req=True)
+        >>> thread = api.create_vault_market_supply_send_in(create_vault_market_supply_send_in_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_vault_market_supply_send_in_request (CreateVaultMarketSupplySendInRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -49353,6 +50111,8 @@ class VaultMarketsApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_vault_market_supply_send_in_request'] = \
+            create_vault_market_supply_send_in_request
         return self.create_vault_market_supply_send_in_endpoint.call_with_http_info(**kwargs)
 
     def create_vault_market_term(
@@ -50035,6 +50795,7 @@ class VaultMarketsApi(object):
 
     def create_vault_market_valuation_statement(
         self,
+        create_vault_market_valuation_statement_request,
         **kwargs
     ):
         """Issue an insurance or appraisal statement for a day: frozen with the sha256 of its record, sealed in the Crossly audit chain, with a public verify link. preparedFor and policyRef are printed on it and never shown on verify. Moves no money.  # noqa: E501
@@ -50042,9 +50803,11 @@ class VaultMarketsApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_vault_market_valuation_statement(async_req=True)
+        >>> thread = api.create_vault_market_valuation_statement(create_vault_market_valuation_statement_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_vault_market_valuation_statement_request (CreateVaultMarketValuationStatementRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -50103,6 +50866,8 @@ class VaultMarketsApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_vault_market_valuation_statement_request'] = \
+            create_vault_market_valuation_statement_request
         return self.create_vault_market_valuation_statement_endpoint.call_with_http_info(**kwargs)
 
     def create_vault_market_watchlist(
@@ -50191,6 +50956,7 @@ class VaultMarketsApi(object):
 
 
         Keyword Args:
+            create_vault_market_widget_token_request (CreateVaultMarketWidgetTokenRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -50266,6 +51032,7 @@ class VaultMarketsApi(object):
             id (str):
 
         Keyword Args:
+            create_vault_receipt_token_confirm_request (CreateVaultReceiptTokenConfirmRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -50328,6 +51095,7 @@ class VaultMarketsApi(object):
 
     def create_vault_receipt_token_export(
         self,
+        create_vault_receipt_token_export_request,
         **kwargs
     ):
         """Send one unit (`vaultItemId`) warehouse receipt to one of your verified Solana wallets (`wallet`) as a token, accepting the current terms (`acceptTerms`). Returns a base64 transaction already signed by the new mint and the receipts authority: your wallet pays the rent and must sign and send it within about two minutes, then call confirm. Nothing is minted until it does. Needs a verified ID; the unit must be stored, unpledged, not lent and not for sale.  # noqa: E501
@@ -50335,9 +51103,11 @@ class VaultMarketsApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_vault_receipt_token_export(async_req=True)
+        >>> thread = api.create_vault_receipt_token_export(create_vault_receipt_token_export_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_vault_receipt_token_export_request (CreateVaultReceiptTokenExportRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -50396,11 +51166,14 @@ class VaultMarketsApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_vault_receipt_token_export_request'] = \
+            create_vault_receipt_token_export_request
         return self.create_vault_receipt_token_export_endpoint.call_with_http_info(**kwargs)
 
     def create_vault_receipt_token_redeem(
         self,
         id,
+        create_vault_receipt_token_redeem_request,
         **kwargs
     ):
         """Redeem a receipt token held in one of your verified Solana wallets (`wallet`): returns an unsigned base64 burn your wallet signs and sends (it also closes the token account and returns its rent to you). Once it lands, call redeem/confirm and the unit is yours in the vault. Refused while the token is frozen.  # noqa: E501
@@ -50408,11 +51181,12 @@ class VaultMarketsApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_vault_receipt_token_redeem(id, async_req=True)
+        >>> thread = api.create_vault_receipt_token_redeem(id, create_vault_receipt_token_redeem_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             id (str):
+            create_vault_receipt_token_redeem_request (CreateVaultReceiptTokenRedeemRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -50473,6 +51247,8 @@ class VaultMarketsApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['id'] = \
             id
+        kwargs['create_vault_receipt_token_redeem_request'] = \
+            create_vault_receipt_token_redeem_request
         return self.create_vault_receipt_token_redeem_endpoint.call_with_http_info(**kwargs)
 
     def create_vault_receipt_token_redeem_confirm(
@@ -50492,6 +51268,7 @@ class VaultMarketsApi(object):
             id (str):
 
         Keyword Args:
+            create_vault_receipt_token_confirm_request (CreateVaultReceiptTokenConfirmRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -50554,6 +51331,7 @@ class VaultMarketsApi(object):
 
     def create_vault_receipt_token_wallet_allow(
         self,
+        create_vault_receipt_token_redeem_request,
         **kwargs
     ):
         """Put one of your verified Solana wallets (`wallet`) on the receipt-token allow-list so it can hold and receive receipt tokens. Returns a base64 transaction already signed by the receipts authority: the wallet pays the small rent (about 0.001 SOL) and must sign and send it within about two minutes. Needs a verified ID and a wallet that passes the sanctions screen.  # noqa: E501
@@ -50561,9 +51339,11 @@ class VaultMarketsApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_vault_receipt_token_wallet_allow(async_req=True)
+        >>> thread = api.create_vault_receipt_token_wallet_allow(create_vault_receipt_token_redeem_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_vault_receipt_token_redeem_request (CreateVaultReceiptTokenRedeemRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -50622,6 +51402,8 @@ class VaultMarketsApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_vault_receipt_token_redeem_request'] = \
+            create_vault_receipt_token_redeem_request
         return self.create_vault_receipt_token_wallet_allow_endpoint.call_with_http_info(**kwargs)
 
     def delete_vault_market_agent_watch(
@@ -56686,6 +57468,7 @@ class VaultMarketsApi(object):
     def get_vault_market_index_feed_funding(
         self,
         slug,
+        premium_bps,
         **kwargs
     ):
         """Reference funding for a perpetual-style future on the index: your premium `premiumBps` (TWAP of (impact mid - index)/index) through F = P + clamp(I - P, ±0.05%) per 8 h, |F| capped at 0.5%/day, with the index level it is relative to. The partner DCM computes and settles funding; this is the reference math.  # noqa: E501
@@ -56693,13 +57476,15 @@ class VaultMarketsApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.get_vault_market_index_feed_funding(slug, async_req=True)
+        >>> thread = api.get_vault_market_index_feed_funding(slug, premium_bps, async_req=True)
         >>> result = thread.get()
 
         Args:
             slug (str):
+            premium_bps (float):
 
         Keyword Args:
+            interest_bps (float): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -56758,6 +57543,8 @@ class VaultMarketsApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['slug'] = \
             slug
+        kwargs['premium_bps'] = \
+            premium_bps
         return self.get_vault_market_index_feed_funding_endpoint.call_with_http_info(**kwargs)
 
     def get_vault_market_index_feed_settlement(
@@ -56777,6 +57564,7 @@ class VaultMarketsApi(object):
             slug (str):
 
         Keyword Args:
+            days (float): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -62845,6 +63633,7 @@ class VaultMarketsApi(object):
 
     def get_vault_market_prediction_stream(
         self,
+        markets,
         **kwargs
     ):
         """A server-sent event stream for up to 50 markets (`markets`=id,id): `ready`, then `pm_depth`, `pm_trades`, `pm_probability`, `pm_status` and `pm_settlement`, each carrying its marketId.  # noqa: E501
@@ -62852,9 +63641,11 @@ class VaultMarketsApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.get_vault_market_prediction_stream(async_req=True)
+        >>> thread = api.get_vault_market_prediction_stream(markets, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            markets (str):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -62913,6 +63704,8 @@ class VaultMarketsApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['markets'] = \
+            markets
         return self.get_vault_market_prediction_stream_endpoint.call_with_http_info(**kwargs)
 
     def get_vault_market_prediction_venue(
@@ -63503,6 +64296,7 @@ class VaultMarketsApi(object):
 
     def get_vault_market_pro_stream(
         self,
+        book_key,
         **kwargs
     ):
         """A long-lived text/event-stream for a book key: `snapshot` first, then `depth`, `trades`, `mark` and `halt` events as they change.  # noqa: E501
@@ -63510,9 +64304,11 @@ class VaultMarketsApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.get_vault_market_pro_stream(async_req=True)
+        >>> thread = api.get_vault_market_pro_stream(book_key, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            book_key (str):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -63571,6 +64367,8 @@ class VaultMarketsApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['book_key'] = \
+            book_key
         return self.get_vault_market_pro_stream_endpoint.call_with_http_info(**kwargs)
 
     def get_vault_market_profile(
@@ -70827,6 +71625,7 @@ class VaultMarketsApi(object):
 
 
         Keyword Args:
+            live (str): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -74678,6 +75477,8 @@ class VaultMarketsApi(object):
 
 
         Keyword Args:
+            postal_code (str): [optional]
+            service (str): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -78390,6 +79191,7 @@ class VaultMarketsApi(object):
 
 
         Keyword Args:
+            inventory_item_ids (str): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -78462,6 +79264,7 @@ class VaultMarketsApi(object):
 
 
         Keyword Args:
+            inventory_item_ids (str): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -78534,6 +79337,8 @@ class VaultMarketsApi(object):
 
 
         Keyword Args:
+            inventory_item_ids (str): [optional]
+            listing_id (str): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -79602,6 +80407,7 @@ class VaultMarketsApi(object):
 
     def update_vault_market_auto_buy(
         self,
+        update_vault_market_auto_buy_request,
         **kwargs
     ):
         """Set up or change Auto-buy with payouts: `shareBps` (1–50%) and the whole want list in order, each with an optional `maxPriceCents` (fee included).  # noqa: E501
@@ -79609,9 +80415,11 @@ class VaultMarketsApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.update_vault_market_auto_buy(async_req=True)
+        >>> thread = api.update_vault_market_auto_buy(update_vault_market_auto_buy_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            update_vault_market_auto_buy_request (UpdateVaultMarketAutoBuyRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -79670,11 +80478,14 @@ class VaultMarketsApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['update_vault_market_auto_buy_request'] = \
+            update_vault_market_auto_buy_request
         return self.update_vault_market_auto_buy_endpoint.call_with_http_info(**kwargs)
 
     def update_vault_market_block_allocation(
         self,
         order_id,
+        update_vault_market_block_allocation_request,
         **kwargs
     ):
         """Post-trade allocation: set or replace the plan for a buy you placed for one of the entity's sub-accounts (that sub-account leads). Refused once any share has moved.  # noqa: E501
@@ -79682,11 +80493,12 @@ class VaultMarketsApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.update_vault_market_block_allocation(order_id, async_req=True)
+        >>> thread = api.update_vault_market_block_allocation(order_id, update_vault_market_block_allocation_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             order_id (str):
+            update_vault_market_block_allocation_request (UpdateVaultMarketBlockAllocationRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -79747,6 +80559,8 @@ class VaultMarketsApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['order_id'] = \
             order_id
+        kwargs['update_vault_market_block_allocation_request'] = \
+            update_vault_market_block_allocation_request
         return self.update_vault_market_block_allocation_endpoint.call_with_http_info(**kwargs)
 
     def update_vault_market_channel(
@@ -79989,6 +80803,7 @@ class VaultMarketsApi(object):
             member_id (str):
 
         Keyword Args:
+            update_vault_market_entity_member_request (UpdateVaultMarketEntityMemberRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -80055,6 +80870,7 @@ class VaultMarketsApi(object):
         self,
         id,
         sub_id,
+        update_vault_market_entity_subaccount_limit_request,
         **kwargs
     ):
         """Admin: set a sub-account's limits (per-order notional, units per key, gross, net, leverage), held to the entity's caps. `limits: null` clears them.  # noqa: E501
@@ -80062,12 +80878,13 @@ class VaultMarketsApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.update_vault_market_entity_subaccount_limit(id, sub_id, async_req=True)
+        >>> thread = api.update_vault_market_entity_subaccount_limit(id, sub_id, update_vault_market_entity_subaccount_limit_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             id (str):
             sub_id (str):
+            update_vault_market_entity_subaccount_limit_request (UpdateVaultMarketEntitySubaccountLimitRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -80130,11 +80947,14 @@ class VaultMarketsApi(object):
             id
         kwargs['sub_id'] = \
             sub_id
+        kwargs['update_vault_market_entity_subaccount_limit_request'] = \
+            update_vault_market_entity_subaccount_limit_request
         return self.update_vault_market_entity_subaccount_limit_endpoint.call_with_http_info(**kwargs)
 
     def update_vault_market_entity_usd_election(
         self,
         id,
+        update_vault_market_entity_usd_election_request,
         **kwargs
     ):
         """Admin: elect USD for the entity (`usdOnly`). Its sub-accounts then post collateral in USD only and pay every fee in USD, and any CBX reward paid to one of them is converted to USD by the custodian in that account. Audited; it can be turned off again.  # noqa: E501
@@ -80142,11 +80962,12 @@ class VaultMarketsApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.update_vault_market_entity_usd_election(id, async_req=True)
+        >>> thread = api.update_vault_market_entity_usd_election(id, update_vault_market_entity_usd_election_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             id (str):
+            update_vault_market_entity_usd_election_request (UpdateVaultMarketEntityUsdElectionRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -80207,6 +81028,8 @@ class VaultMarketsApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['id'] = \
             id
+        kwargs['update_vault_market_entity_usd_election_request'] = \
+            update_vault_market_entity_usd_election_request
         return self.update_vault_market_entity_usd_election_endpoint.call_with_http_info(**kwargs)
 
     def update_vault_market_follow_copy_watch(
@@ -80510,6 +81333,7 @@ class VaultMarketsApi(object):
     def update_vault_market_item_sell_from(
         self,
         inventory_item_id,
+        update_vault_market_item_sell_from_request,
         **kwargs
     ):
         """Set which unit a sale of this item ships first: `vault_first`, `warehouse_first` or `cheapest` (to ship); null = your default. Quantities stay the same on every channel: only who ships changes.  # noqa: E501
@@ -80517,11 +81341,12 @@ class VaultMarketsApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.update_vault_market_item_sell_from(inventory_item_id, async_req=True)
+        >>> thread = api.update_vault_market_item_sell_from(inventory_item_id, update_vault_market_item_sell_from_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             inventory_item_id (str):
+            update_vault_market_item_sell_from_request (UpdateVaultMarketItemSellFromRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -80582,6 +81407,8 @@ class VaultMarketsApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['inventory_item_id'] = \
             inventory_item_id
+        kwargs['update_vault_market_item_sell_from_request'] = \
+            update_vault_market_item_sell_from_request
         return self.update_vault_market_item_sell_from_endpoint.call_with_http_info(**kwargs)
 
     def update_vault_market_lending_election(
@@ -81030,6 +81857,7 @@ class VaultMarketsApi(object):
 
 
         Keyword Args:
+            update_vault_market_partner_me_request (UpdateVaultMarketPartnerMeRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -81703,6 +82531,7 @@ class VaultMarketsApi(object):
 
 
         Keyword Args:
+            update_vault_market_setting_request (UpdateVaultMarketSettingRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -81841,6 +82670,7 @@ class VaultMarketsApi(object):
     def update_vault_market_supply_deposit(
         self,
         id,
+        update_vault_market_supply_deposit_request,
         **kwargs
     ):
         """Change a deposit's toggles: `autoListBps` (list at that share of the mark once stored; null = do not) and `lendWhenIdle`.  # noqa: E501
@@ -81848,11 +82678,12 @@ class VaultMarketsApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.update_vault_market_supply_deposit(id, async_req=True)
+        >>> thread = api.update_vault_market_supply_deposit(id, update_vault_market_supply_deposit_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             id (str):
+            update_vault_market_supply_deposit_request (UpdateVaultMarketSupplyDepositRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -81913,6 +82744,8 @@ class VaultMarketsApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['id'] = \
             id
+        kwargs['update_vault_market_supply_deposit_request'] = \
+            update_vault_market_supply_deposit_request
         return self.update_vault_market_supply_deposit_endpoint.call_with_http_info(**kwargs)
 
     def update_vault_market_supply_round_up(

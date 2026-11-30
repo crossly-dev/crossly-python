@@ -30,9 +30,13 @@ from crossly.exceptions import ApiAttributeError
 
 
 def lazy_import():
+    from crossly.model.loyalty.get_loyalty_program_response_data_earn_rules import GetLoyaltyProgramResponseDataEarnRules
     from crossly.model.loyalty.get_loyalty_program_response_data_paid_membership import GetLoyaltyProgramResponseDataPaidMembership
+    from crossly.model.loyalty.get_loyalty_program_response_data_rewards import GetLoyaltyProgramResponseDataRewards
     from crossly.model.loyalty.get_loyalty_program_response_data_tiers import GetLoyaltyProgramResponseDataTiers
+    globals()['GetLoyaltyProgramResponseDataEarnRules'] = GetLoyaltyProgramResponseDataEarnRules
     globals()['GetLoyaltyProgramResponseDataPaidMembership'] = GetLoyaltyProgramResponseDataPaidMembership
+    globals()['GetLoyaltyProgramResponseDataRewards'] = GetLoyaltyProgramResponseDataRewards
     globals()['GetLoyaltyProgramResponseDataTiers'] = GetLoyaltyProgramResponseDataTiers
 
 
@@ -97,6 +101,8 @@ class UpdateLoyaltyProgramResponseData(ModelNormal):
             'downgrade': (str,),  # noqa: E501
             'grace_days': (float,),  # noqa: E501
             'paid_membership': (GetLoyaltyProgramResponseDataPaidMembership,),  # noqa: E501
+            'earn_rules': (GetLoyaltyProgramResponseDataEarnRules,),  # noqa: E501
+            'rewards': ([GetLoyaltyProgramResponseDataRewards],),  # noqa: E501
             'member_count': (float,),  # noqa: E501
             'tiers': ([GetLoyaltyProgramResponseDataTiers],),  # noqa: E501
             'description': (str, none_type,),  # noqa: E501
@@ -119,6 +125,8 @@ class UpdateLoyaltyProgramResponseData(ModelNormal):
         'downgrade': 'downgrade',  # noqa: E501
         'grace_days': 'graceDays',  # noqa: E501
         'paid_membership': 'paidMembership',  # noqa: E501
+        'earn_rules': 'earnRules',  # noqa: E501
+        'rewards': 'rewards',  # noqa: E501
         'member_count': 'memberCount',  # noqa: E501
         'tiers': 'tiers',  # noqa: E501
         'description': 'description',  # noqa: E501
@@ -132,7 +140,7 @@ class UpdateLoyaltyProgramResponseData(ModelNormal):
 
     @classmethod
     @convert_js_args_to_python_args
-    def _from_openapi_data(cls, id, name, active, qualification, window, points_per_dollar, join_mode, downgrade, grace_days, paid_membership, member_count, tiers, *args, **kwargs):  # noqa: E501
+    def _from_openapi_data(cls, id, name, active, qualification, window, points_per_dollar, join_mode, downgrade, grace_days, paid_membership, earn_rules, rewards, member_count, tiers, *args, **kwargs):  # noqa: E501
         """UpdateLoyaltyProgramResponseData - a model defined in OpenAPI
 
         Args:
@@ -146,6 +154,8 @@ class UpdateLoyaltyProgramResponseData(ModelNormal):
             downgrade (str):
             grace_days (float):
             paid_membership (GetLoyaltyProgramResponseDataPaidMembership):
+            earn_rules (GetLoyaltyProgramResponseDataEarnRules):
+            rewards ([GetLoyaltyProgramResponseDataRewards]): E3: the rewards shelf (edited on its own page, saved by ./rewards.ts).
             member_count (float):
             tiers ([GetLoyaltyProgramResponseDataTiers]):
 
@@ -219,6 +229,8 @@ class UpdateLoyaltyProgramResponseData(ModelNormal):
         self.downgrade = downgrade
         self.grace_days = grace_days
         self.paid_membership = paid_membership
+        self.earn_rules = earn_rules
+        self.rewards = rewards
         self.member_count = member_count
         self.tiers = tiers
         for var_name, var_value in kwargs.items():
@@ -241,7 +253,7 @@ class UpdateLoyaltyProgramResponseData(ModelNormal):
     ])
 
     @convert_js_args_to_python_args
-    def __init__(self, id, name, active, qualification, window, points_per_dollar, join_mode, downgrade, grace_days, paid_membership, member_count, tiers, *args, **kwargs):  # noqa: E501
+    def __init__(self, id, name, active, qualification, window, points_per_dollar, join_mode, downgrade, grace_days, paid_membership, earn_rules, rewards, member_count, tiers, *args, **kwargs):  # noqa: E501
         """UpdateLoyaltyProgramResponseData - a model defined in OpenAPI
 
         Args:
@@ -255,6 +267,8 @@ class UpdateLoyaltyProgramResponseData(ModelNormal):
             downgrade (str):
             grace_days (float):
             paid_membership (GetLoyaltyProgramResponseDataPaidMembership):
+            earn_rules (GetLoyaltyProgramResponseDataEarnRules):
+            rewards ([GetLoyaltyProgramResponseDataRewards]): E3: the rewards shelf (edited on its own page, saved by ./rewards.ts).
             member_count (float):
             tiers ([GetLoyaltyProgramResponseDataTiers]):
 
@@ -326,6 +340,8 @@ class UpdateLoyaltyProgramResponseData(ModelNormal):
         self.downgrade = downgrade
         self.grace_days = grace_days
         self.paid_membership = paid_membership
+        self.earn_rules = earn_rules
+        self.rewards = rewards
         self.member_count = member_count
         self.tiers = tiers
         for var_name, var_value in kwargs.items():

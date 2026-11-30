@@ -27,6 +27,7 @@ from crossly.api import creator_api
 from crossly.model.creator.create_creator_experience_key_response import CreateCreatorExperienceKeyResponse
 from crossly.model.common.error import Error
 from crossly.model.creator.create_creator_experience_key_response_n201 import CreateCreatorExperienceKeyResponseN201
+from crossly.model.creator.create_creator_experience_key_request import CreateCreatorExperienceKeyRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -48,11 +49,26 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = creator_api.CreatorApi(api_client)
+    create_creator_experience_key_request = CreateCreatorExperienceKeyRequest(
+        name="name_example",
+        scopes=[
+            "scopes_example",
+        ],
+        ip_allowlist=[
+            "ip_allowlist_example",
+        ],
+        experience_ids=[
+            "experience_ids_example",
+        ],
+        environment="live",
+        expires_in_days=3.14,
+    ) # CreateCreatorExperienceKeyRequest |  (optional)
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
+    # and optional values
     try:
         # Issue an experience API key for a back-end or CI: name, creator scopes (worlds:*, items:write — only ones your token holds), an IP allowlist (CIDRs; 0.0.0.0/0 + ::/0 for anywhere), optional experienceIds and expiresInDays. The token is in the response ONCE.
-        api_response = api_instance.create_creator_experience_key()
+        api_response = api_instance.create_creator_experience_key(create_creator_experience_key_request=create_creator_experience_key_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling CreatorApi->create_creator_experience_key: %s\n" % e)
@@ -60,7 +76,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_creator_experience_key_request** | **CreateCreatorExperienceKeyRequest**|  | [optional]
 
 ### Return type
 
@@ -72,7 +91,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -104,6 +123,7 @@ Rotate a key: a replacement with the same settings (its token shown ONCE); the o
 import time
 import crossly
 from crossly.api import creator_api
+from crossly.model.creator.create_creator_experience_key_rotate_request import CreateCreatorExperienceKeyRotateRequest
 from crossly.model.creator.create_creator_experience_key_rotate_response_n201 import CreateCreatorExperienceKeyRotateResponseN201
 from crossly.model.common.error import Error
 from crossly.model.creator.create_creator_experience_key_rotate_response import CreateCreatorExperienceKeyRotateResponse
@@ -129,11 +149,23 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = creator_api.CreatorApi(api_client)
     id = "id_example" # str | 
+    create_creator_experience_key_rotate_request = CreateCreatorExperienceKeyRotateRequest(
+        overlap_hours=3.14,
+    ) # CreateCreatorExperienceKeyRotateRequest |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # Rotate a key: a replacement with the same settings (its token shown ONCE); the old key keeps working for overlapHours (default 24, 0 = revoke now, max 168).
         api_response = api_instance.create_creator_experience_key_rotate(id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling CreatorApi->create_creator_experience_key_rotate: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Rotate a key: a replacement with the same settings (its token shown ONCE); the old key keeps working for overlapHours (default 24, 0 = revoke now, max 168).
+        api_response = api_instance.create_creator_experience_key_rotate(id, create_creator_experience_key_rotate_request=create_creator_experience_key_rotate_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling CreatorApi->create_creator_experience_key_rotate: %s\n" % e)
@@ -145,6 +177,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **create_creator_experience_key_rotate_request** | **CreateCreatorExperienceKeyRotateRequest**|  | [optional]
 
 ### Return type
 
@@ -156,7 +189,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -371,11 +404,14 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = creator_api.CreatorApi(api_client)
+    include_revoked = "true" # str |  (optional)
+    experience_id = "experienceId_example" # str |  (optional)
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
+    # and optional values
     try:
         # Your experience API keys, newest first (never the secret). ?includeRevoked=true for the history; ?experienceId= for the keys that reach one game (a game's own keys are narrowed to it alone). Cursor-paged: pass pagination.nextCursor back as ?cursor=.
-        api_response = api_instance.list_creator_experience_keys()
+        api_response = api_instance.list_creator_experience_keys(include_revoked=include_revoked, experience_id=experience_id)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling CreatorApi->list_creator_experience_keys: %s\n" % e)
@@ -383,7 +419,11 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **include_revoked** | **str**|  | [optional]
+ **experience_id** | **str**|  | [optional]
 
 ### Return type
 

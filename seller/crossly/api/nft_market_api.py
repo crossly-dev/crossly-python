@@ -21,10 +21,13 @@ from crossly.model_utils import (  # noqa: F401
     none_type,
     validate_and_convert_types
 )
-from crossly.model.common.create_nft_market_external_resale_response import CreateNftMarketExternalResaleResponse
-from crossly.model.common.create_nft_market_listing_response import CreateNftMarketListingResponse
+from crossly.model.nft.create_nft_market_external_resale_request import CreateNftMarketExternalResaleRequest
+from crossly.model.nft.create_nft_market_external_resale_response import CreateNftMarketExternalResaleResponse
+from crossly.model.nft.create_nft_market_listing_confirm_sale_request import CreateNftMarketListingConfirmSaleRequest
+from crossly.model.nft.create_nft_market_listing_request import CreateNftMarketListingRequest
+from crossly.model.nft.create_nft_market_listing_response import CreateNftMarketListingResponse
 from crossly.model.common.error import Error
-from crossly.model.common.get_nft_market_listing_response import GetNftMarketListingResponse
+from crossly.model.nft.get_nft_market_listing_response import GetNftMarketListingResponse
 from crossly.model.common.ok_response import OkResponse
 
 
@@ -52,8 +55,11 @@ class NFTMarketApi(object):
             },
             params_map={
                 'all': [
+                    'create_nft_market_external_resale_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_nft_market_external_resale_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -67,10 +73,13 @@ class NFTMarketApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_nft_market_external_resale_request':
+                        (CreateNftMarketExternalResaleRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_nft_market_external_resale_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -79,7 +88,9 @@ class NFTMarketApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -96,8 +107,11 @@ class NFTMarketApi(object):
             },
             params_map={
                 'all': [
+                    'create_nft_market_listing_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_nft_market_listing_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -111,10 +125,13 @@ class NFTMarketApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_nft_market_listing_request':
+                        (CreateNftMarketListingRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_nft_market_listing_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -123,7 +140,9 @@ class NFTMarketApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -192,9 +211,11 @@ class NFTMarketApi(object):
             params_map={
                 'all': [
                     'id',
+                    'create_nft_market_listing_confirm_sale_request',
                 ],
                 'required': [
                     'id',
+                    'create_nft_market_listing_confirm_sale_request',
                 ],
                 'nullable': [
                 ],
@@ -211,12 +232,15 @@ class NFTMarketApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'create_nft_market_listing_confirm_sale_request':
+                        (CreateNftMarketListingConfirmSaleRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'create_nft_market_listing_confirm_sale_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -225,7 +249,9 @@ class NFTMarketApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -276,6 +302,7 @@ class NFTMarketApi(object):
 
     def create_nft_market_external_resale(
         self,
+        create_nft_market_external_resale_request,
         **kwargs
     ):
         """Ops: record a Crossly NFT resold on ANY marketplace — maps mint → design and funds the pot. Admin PAT only.  # noqa: E501
@@ -283,9 +310,11 @@ class NFTMarketApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_nft_market_external_resale(async_req=True)
+        >>> thread = api.create_nft_market_external_resale(create_nft_market_external_resale_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_nft_market_external_resale_request (CreateNftMarketExternalResaleRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -344,10 +373,13 @@ class NFTMarketApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_nft_market_external_resale_request'] = \
+            create_nft_market_external_resale_request
         return self.create_nft_market_external_resale_endpoint.call_with_http_info(**kwargs)
 
     def create_nft_market_listing(
         self,
+        create_nft_market_listing_request,
         **kwargs
     ):
         """List an NFT you own for resale on the Crossly marketplace.  # noqa: E501
@@ -355,9 +387,11 @@ class NFTMarketApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_nft_market_listing(async_req=True)
+        >>> thread = api.create_nft_market_listing(create_nft_market_listing_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_nft_market_listing_request (CreateNftMarketListingRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -416,6 +450,8 @@ class NFTMarketApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_nft_market_listing_request'] = \
+            create_nft_market_listing_request
         return self.create_nft_market_listing_endpoint.call_with_http_info(**kwargs)
 
     def create_nft_market_listing_cancel(
@@ -498,6 +534,7 @@ class NFTMarketApi(object):
     def create_nft_market_listing_confirm_sale(
         self,
         id,
+        create_nft_market_listing_confirm_sale_request,
         **kwargs
     ):
         """Ops: record a finalized on-Crossly NFT sale (verifies the royalty landed, funds the pot). Admin PAT only.  # noqa: E501
@@ -505,11 +542,12 @@ class NFTMarketApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_nft_market_listing_confirm_sale(id, async_req=True)
+        >>> thread = api.create_nft_market_listing_confirm_sale(id, create_nft_market_listing_confirm_sale_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             id (str):
+            create_nft_market_listing_confirm_sale_request (CreateNftMarketListingConfirmSaleRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -570,6 +608,8 @@ class NFTMarketApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['id'] = \
             id
+        kwargs['create_nft_market_listing_confirm_sale_request'] = \
+            create_nft_market_listing_confirm_sale_request
         return self.create_nft_market_listing_confirm_sale_endpoint.call_with_http_info(**kwargs)
 
     def get_nft_market_listing(

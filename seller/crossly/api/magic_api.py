@@ -22,10 +22,15 @@ from crossly.model_utils import (  # noqa: F401
     validate_and_convert_types
 )
 from crossly.model.magic.create_magic_auto_decision_undo_response import CreateMagicAutoDecisionUndoResponse
+from crossly.model.magic.create_magic_auto_item_request import CreateMagicAutoItemRequest
 from crossly.model.magic.create_magic_auto_item_response import CreateMagicAutoItemResponse
+from crossly.model.magic.create_magic_auto_run_request import CreateMagicAutoRunRequest
 from crossly.model.magic.create_magic_auto_run_response import CreateMagicAutoRunResponse
+from crossly.model.magic.create_magic_auto_run_swipe_request import CreateMagicAutoRunSwipeRequest
 from crossly.model.magic.create_magic_auto_run_swipe_response import CreateMagicAutoRunSwipeResponse
+from crossly.model.magic.create_magic_scan_request import CreateMagicScanRequest
 from crossly.model.magic.create_magic_scan_response import CreateMagicScanResponse
+from crossly.model.magic.create_magic_scan_synthesize_request import CreateMagicScanSynthesizeRequest
 from crossly.model.magic.create_magic_scan_synthesize_response import CreateMagicScanSynthesizeResponse
 from crossly.model.common.error import Error
 from crossly.model.magic.get_magic_auto_setting_response import GetMagicAutoSettingResponse
@@ -110,8 +115,11 @@ class MagicApi(object):
             },
             params_map={
                 'all': [
+                    'create_magic_auto_item_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_magic_auto_item_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -125,10 +133,13 @@ class MagicApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_magic_auto_item_request':
+                        (CreateMagicAutoItemRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_magic_auto_item_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -137,7 +148,9 @@ class MagicApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -155,6 +168,7 @@ class MagicApi(object):
             params_map={
                 'all': [
                     'run_id',
+                    'create_magic_auto_run_request',
                 ],
                 'required': [
                     'run_id',
@@ -174,12 +188,15 @@ class MagicApi(object):
                 'openapi_types': {
                     'run_id':
                         (str,),
+                    'create_magic_auto_run_request':
+                        (CreateMagicAutoRunRequest,),
                 },
                 'attribute_map': {
                     'run_id': 'runId',
                 },
                 'location_map': {
                     'run_id': 'path',
+                    'create_magic_auto_run_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -188,7 +205,9 @@ class MagicApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -206,6 +225,7 @@ class MagicApi(object):
             params_map={
                 'all': [
                     'run_id',
+                    'create_magic_auto_run_swipe_request',
                 ],
                 'required': [
                     'run_id',
@@ -225,12 +245,15 @@ class MagicApi(object):
                 'openapi_types': {
                     'run_id':
                         (str,),
+                    'create_magic_auto_run_swipe_request':
+                        (CreateMagicAutoRunSwipeRequest,),
                 },
                 'attribute_map': {
                     'run_id': 'runId',
                 },
                 'location_map': {
                     'run_id': 'path',
+                    'create_magic_auto_run_swipe_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -239,7 +262,9 @@ class MagicApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -256,8 +281,11 @@ class MagicApi(object):
             },
             params_map={
                 'all': [
+                    'create_magic_scan_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_magic_scan_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -271,10 +299,13 @@ class MagicApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_magic_scan_request':
+                        (CreateMagicScanRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_magic_scan_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -283,7 +314,9 @@ class MagicApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -301,9 +334,11 @@ class MagicApi(object):
             params_map={
                 'all': [
                     'run_id',
+                    'create_magic_scan_synthesize_request',
                 ],
                 'required': [
                     'run_id',
+                    'create_magic_scan_synthesize_request',
                 ],
                 'nullable': [
                 ],
@@ -320,12 +355,15 @@ class MagicApi(object):
                 'openapi_types': {
                     'run_id':
                         (str,),
+                    'create_magic_scan_synthesize_request':
+                        (CreateMagicScanSynthesizeRequest,),
                 },
                 'attribute_map': {
                     'run_id': 'runId',
                 },
                 'location_map': {
                     'run_id': 'path',
+                    'create_magic_scan_synthesize_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -334,7 +372,9 @@ class MagicApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -660,6 +700,7 @@ class MagicApi(object):
 
     def create_magic_auto_item(
         self,
+        create_magic_auto_item_request,
         **kwargs
     ):
         """Scan one item and match it automatically (drafts only, never publishes).  # noqa: E501
@@ -667,9 +708,11 @@ class MagicApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_magic_auto_item(async_req=True)
+        >>> thread = api.create_magic_auto_item(create_magic_auto_item_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_magic_auto_item_request (CreateMagicAutoItemRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -728,6 +771,8 @@ class MagicApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_magic_auto_item_request'] = \
+            create_magic_auto_item_request
         return self.create_magic_auto_item_endpoint.call_with_http_info(**kwargs)
 
     def create_magic_auto_run(
@@ -747,6 +792,7 @@ class MagicApi(object):
             run_id (str):
 
         Keyword Args:
+            create_magic_auto_run_request (CreateMagicAutoRunRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -824,6 +870,7 @@ class MagicApi(object):
             run_id (str):
 
         Keyword Args:
+            create_magic_auto_run_swipe_request (CreateMagicAutoRunSwipeRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -886,16 +933,19 @@ class MagicApi(object):
 
     def create_magic_scan(
         self,
+        create_magic_scan_request,
         **kwargs
     ):
-        """Run a Magic List image scan.  # noqa: E501
+        """Run a Magic List image scan. Optional matchMode (off | auto | review_all) sets this scan's automated matching; omitted = your remembered default.  # noqa: E501
 
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_magic_scan(async_req=True)
+        >>> thread = api.create_magic_scan(create_magic_scan_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_magic_scan_request (CreateMagicScanRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -954,11 +1004,14 @@ class MagicApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_magic_scan_request'] = \
+            create_magic_scan_request
         return self.create_magic_scan_endpoint.call_with_http_info(**kwargs)
 
     def create_magic_scan_synthesize(
         self,
         run_id,
+        create_magic_scan_synthesize_request,
         **kwargs
     ):
         """Synthesize a draft from confirmed matches.  # noqa: E501
@@ -966,11 +1019,12 @@ class MagicApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_magic_scan_synthesize(run_id, async_req=True)
+        >>> thread = api.create_magic_scan_synthesize(run_id, create_magic_scan_synthesize_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             run_id (str):
+            create_magic_scan_synthesize_request (CreateMagicScanSynthesizeRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -1031,6 +1085,8 @@ class MagicApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['run_id'] = \
             run_id
+        kwargs['create_magic_scan_synthesize_request'] = \
+            create_magic_scan_synthesize_request
         return self.create_magic_scan_synthesize_endpoint.call_with_http_info(**kwargs)
 
     def get_magic_auto_setting(

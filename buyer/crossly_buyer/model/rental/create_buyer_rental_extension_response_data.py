@@ -84,7 +84,9 @@ class CreateBuyerRentalExtensionResponseData(ModelNormal):
             'extension_id': (str,),  # noqa: E501
             'status': (str,),  # noqa: E501
             'cents': (float,),  # noqa: E501
+            'free_days': (float,),  # noqa: E501
             'client_secret': (bool, date, datetime, dict, float, int, list, str, none_type,),  # noqa: E501
+            'note': (str,),  # noqa: E501
         }
 
     @cached_property
@@ -96,7 +98,9 @@ class CreateBuyerRentalExtensionResponseData(ModelNormal):
         'extension_id': 'extensionId',  # noqa: E501
         'status': 'status',  # noqa: E501
         'cents': 'cents',  # noqa: E501
+        'free_days': 'freeDays',  # noqa: E501
         'client_secret': 'clientSecret',  # noqa: E501
+        'note': 'note',  # noqa: E501
     }
 
     read_only_vars = {
@@ -106,13 +110,14 @@ class CreateBuyerRentalExtensionResponseData(ModelNormal):
 
     @classmethod
     @convert_js_args_to_python_args
-    def _from_openapi_data(cls, extension_id, status, cents, *args, **kwargs):  # noqa: E501
+    def _from_openapi_data(cls, extension_id, status, cents, free_days, *args, **kwargs):  # noqa: E501
         """CreateBuyerRentalExtensionResponseData - a model defined in OpenAPI
 
         Args:
             extension_id (str):
             status (str):
             cents (float):
+            free_days (float):
 
         Keyword Args:
             _check_type (bool): if True, values for parameters in openapi_types
@@ -146,6 +151,7 @@ class CreateBuyerRentalExtensionResponseData(ModelNormal):
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
             client_secret (bool, date, datetime, dict, float, int, list, str, none_type): [optional]  # noqa: E501
+            note (str): [optional]  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)
@@ -176,6 +182,7 @@ class CreateBuyerRentalExtensionResponseData(ModelNormal):
         self.extension_id = extension_id
         self.status = status
         self.cents = cents
+        self.free_days = free_days
         for var_name, var_value in kwargs.items():
             if var_name not in self.attribute_map and \
                         self._configuration is not None and \
@@ -196,13 +203,14 @@ class CreateBuyerRentalExtensionResponseData(ModelNormal):
     ])
 
     @convert_js_args_to_python_args
-    def __init__(self, extension_id, status, cents, *args, **kwargs):  # noqa: E501
+    def __init__(self, extension_id, status, cents, free_days, *args, **kwargs):  # noqa: E501
         """CreateBuyerRentalExtensionResponseData - a model defined in OpenAPI
 
         Args:
             extension_id (str):
             status (str):
             cents (float):
+            free_days (float):
 
         Keyword Args:
             _check_type (bool): if True, values for parameters in openapi_types
@@ -236,6 +244,7 @@ class CreateBuyerRentalExtensionResponseData(ModelNormal):
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
             client_secret (bool, date, datetime, dict, float, int, list, str, none_type): [optional]  # noqa: E501
+            note (str): [optional]  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)
@@ -264,6 +273,7 @@ class CreateBuyerRentalExtensionResponseData(ModelNormal):
         self.extension_id = extension_id
         self.status = status
         self.cents = cents
+        self.free_days = free_days
         for var_name, var_value in kwargs.items():
             if var_name not in self.attribute_map and \
                         self._configuration is not None and \

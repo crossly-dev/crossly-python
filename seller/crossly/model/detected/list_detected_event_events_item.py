@@ -67,6 +67,7 @@ class ListDetectedEventEventsItem(ModelNormal):
     allowed_values = {
         ('status',): {
             'CONFIRMED': "confirmed",
+            'DISMISSED': "dismissed",
             'FAILED': "failed",
             'ACTED': "acted",
             'HELD': "held",
@@ -108,6 +109,10 @@ class ListDetectedEventEventsItem(ModelNormal):
             'rule_name': (str, none_type,),  # noqa: E501
             'candidate_titles': ({str: (bool, date, datetime, dict, float, int, list, str, none_type)}, none_type,),  # noqa: E501
             'title': (str, none_type,),  # noqa: E501
+            'legacy': (bool, none_type,),  # noqa: E501
+            'dismissed_at': (str, none_type,),  # noqa: E501
+            'order_id': (str, none_type,),  # noqa: E501
+            'listing_id': (str, none_type,),  # noqa: E501
         }
 
     @cached_property
@@ -129,6 +134,10 @@ class ListDetectedEventEventsItem(ModelNormal):
         'rule_name': 'ruleName',  # noqa: E501
         'candidate_titles': 'candidateTitles',  # noqa: E501
         'title': 'title',  # noqa: E501
+        'legacy': 'legacy',  # noqa: E501
+        'dismissed_at': 'dismissedAt',  # noqa: E501
+        'order_id': 'orderId',  # noqa: E501
+        'listing_id': 'listingId',  # noqa: E501
     }
 
     read_only_vars = {
@@ -187,6 +196,10 @@ class ListDetectedEventEventsItem(ModelNormal):
             rule_name (str, none_type): [optional]  # noqa: E501
             candidate_titles ({str: (bool, date, datetime, dict, float, int, list, str, none_type)}, none_type): [optional]  # noqa: E501
             title (str, none_type): [optional]  # noqa: E501
+            legacy (bool, none_type): A legacy event_policy_decisions row shown in History (read-only, no actions).. [optional]  # noqa: E501
+            dismissed_at (str, none_type): Dismiss on an ask (status dismissed).. [optional]  # noqa: E501
+            order_id (str, none_type): orders.id the event is about (1460).. [optional]  # noqa: E501
+            listing_id (str, none_type): listings.id (the master listing, not the platform row) the event is about: the event page links to it.. [optional]  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)
@@ -292,6 +305,10 @@ class ListDetectedEventEventsItem(ModelNormal):
             rule_name (str, none_type): [optional]  # noqa: E501
             candidate_titles ({str: (bool, date, datetime, dict, float, int, list, str, none_type)}, none_type): [optional]  # noqa: E501
             title (str, none_type): [optional]  # noqa: E501
+            legacy (bool, none_type): A legacy event_policy_decisions row shown in History (read-only, no actions).. [optional]  # noqa: E501
+            dismissed_at (str, none_type): Dismiss on an ask (status dismissed).. [optional]  # noqa: E501
+            order_id (str, none_type): orders.id the event is about (1460).. [optional]  # noqa: E501
+            listing_id (str, none_type): listings.id (the master listing, not the platform row) the event is about: the event page links to it.. [optional]  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)

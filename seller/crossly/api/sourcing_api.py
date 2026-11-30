@@ -21,6 +21,7 @@ from crossly.model_utils import (  # noqa: F401
     none_type,
     validate_and_convert_types
 )
+from crossly.model.sourcing.create_sourcing_receipt_request import CreateSourcingReceiptRequest
 from crossly.model.sourcing.create_sourcing_receipt_response import CreateSourcingReceiptResponse
 from crossly.model.common.error import Error
 from crossly.model.sourcing.get_sourcing_receipt_response import GetSourcingReceiptResponse
@@ -52,8 +53,11 @@ class SourcingApi(object):
             },
             params_map={
                 'all': [
+                    'create_sourcing_receipt_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_sourcing_receipt_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -67,10 +71,13 @@ class SourcingApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_sourcing_receipt_request':
+                        (CreateSourcingReceiptRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_sourcing_receipt_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -79,7 +86,9 @@ class SourcingApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -282,6 +291,7 @@ class SourcingApi(object):
 
     def create_sourcing_receipt(
         self,
+        create_sourcing_receipt_request,
         **kwargs
     ):
         """Append a parsed receipt to the sourcing ledger.  # noqa: E501
@@ -289,9 +299,11 @@ class SourcingApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_sourcing_receipt(async_req=True)
+        >>> thread = api.create_sourcing_receipt(create_sourcing_receipt_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_sourcing_receipt_request (CreateSourcingReceiptRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -350,6 +362,8 @@ class SourcingApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_sourcing_receipt_request'] = \
+            create_sourcing_receipt_request
         return self.create_sourcing_receipt_endpoint.call_with_http_info(**kwargs)
 
     def get_sourcing_receipt(

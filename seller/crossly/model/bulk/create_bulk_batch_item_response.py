@@ -90,12 +90,12 @@ class CreateBulkBatchItemResponse(ModelNormal):
             'position': (float,),  # noqa: E501
             'source_image_url': (str,),  # noqa: E501
             'image_urls': ([str],),  # noqa: E501
+            'variant_id': (str, none_type,),  # noqa: E501
             'condition': (str, none_type,),  # noqa: E501
             'grading': (CreateBulkBatchItemResponseGrading,),  # noqa: E501
             'cost_basis_cents': (float, none_type,),  # noqa: E501
             'title': (str, none_type,),  # noqa: E501
             'listing_id': (str, none_type,),  # noqa: E501
-            'variant_id': (str, none_type,),  # noqa: E501
             'error': (str, none_type,),  # noqa: E501
             'identify_route': (str, none_type,),  # noqa: E501
             'cell_region': (CreateBulkBatchItemResponseCellRegion,),  # noqa: E501
@@ -130,12 +130,12 @@ class CreateBulkBatchItemResponse(ModelNormal):
         'position': 'position',  # noqa: E501
         'source_image_url': 'sourceImageUrl',  # noqa: E501
         'image_urls': 'imageUrls',  # noqa: E501
+        'variant_id': 'variantId',  # noqa: E501
         'condition': 'condition',  # noqa: E501
         'grading': 'grading',  # noqa: E501
         'cost_basis_cents': 'costBasisCents',  # noqa: E501
         'title': 'title',  # noqa: E501
         'listing_id': 'listingId',  # noqa: E501
-        'variant_id': 'variantId',  # noqa: E501
         'error': 'error',  # noqa: E501
         'identify_route': 'identifyRoute',  # noqa: E501
         'cell_region': 'cellRegion',  # noqa: E501
@@ -207,12 +207,12 @@ class CreateBulkBatchItemResponse(ModelNormal):
                                 Animal class but this time we won't travel
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
+            variant_id (str, none_type): [optional]  # noqa: E501
             condition (str, none_type): [optional]  # noqa: E501
             grading (CreateBulkBatchItemResponseGrading): [optional]  # noqa: E501
             cost_basis_cents (float, none_type): [optional]  # noqa: E501
             title (str, none_type): [optional]  # noqa: E501
             listing_id (str, none_type): [optional]  # noqa: E501
-            variant_id (str, none_type): [optional]  # noqa: E501
             error (str, none_type): [optional]  # noqa: E501
             identify_route (str, none_type): [optional]  # noqa: E501
             cell_region (CreateBulkBatchItemResponseCellRegion): [optional]  # noqa: E501
@@ -330,12 +330,12 @@ class CreateBulkBatchItemResponse(ModelNormal):
                                 Animal class but this time we won't travel
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
+            variant_id (str, none_type): [optional]  # noqa: E501
             condition (str, none_type): [optional]  # noqa: E501
             grading (CreateBulkBatchItemResponseGrading): [optional]  # noqa: E501
             cost_basis_cents (float, none_type): [optional]  # noqa: E501
             title (str, none_type): [optional]  # noqa: E501
             listing_id (str, none_type): [optional]  # noqa: E501
-            variant_id (str, none_type): [optional]  # noqa: E501
             error (str, none_type): [optional]  # noqa: E501
             identify_route (str, none_type): [optional]  # noqa: E501
             cell_region (CreateBulkBatchItemResponseCellRegion): [optional]  # noqa: E501

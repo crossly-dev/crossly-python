@@ -12,7 +12,7 @@ Method | HTTP request | Description
 
 
 # **create_buyer_monitor**
-> ListBuyerMonitorsItem create_buyer_monitor()
+> ListBuyerMonitorsItem create_buyer_monitor(create_buyer_monitor_request)
 
 Watch a search, and be told when it matches.
 
@@ -26,7 +26,8 @@ Works immediately — there is no review step. The signing secret is returned ON
 import time
 import crossly_buyer
 from crossly_buyer.api import buyer_monitors_api
-from crossly_buyer.model.common.list_buyer_monitors_item import ListBuyerMonitorsItem
+from crossly_buyer.model.monitor.create_buyer_monitor_request import CreateBuyerMonitorRequest
+from crossly_buyer.model.monitor.list_buyer_monitors_item import ListBuyerMonitorsItem
 from crossly_buyer.model.common.error import Error
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -49,11 +50,27 @@ configuration = crossly_buyer.Configuration(
 with crossly_buyer.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = buyer_monitors_api.BuyerMonitorsApi(api_client)
+    create_buyer_monitor_request = CreateBuyerMonitorRequest(
+        name="name_example",
+        kind="new_listing",
+        query=CreateBuyerMonitorRequestQuery(
+            slug="slug_example",
+            q="q_example",
+            brand="brand_example",
+            category="category_example",
+            condition="condition_example",
+            seller="seller_example",
+            min_price_cents=3.14,
+            max_price_cents=3.14,
+        ),
+        delivery="webhook",
+        webhook_url="webhook_url_example",
+    ) # CreateBuyerMonitorRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Watch a search, and be told when it matches.
-        api_response = api_instance.create_buyer_monitor()
+        api_response = api_instance.create_buyer_monitor(create_buyer_monitor_request)
         pprint(api_response)
     except crossly_buyer.ApiException as e:
         print("Exception when calling BuyerMonitorsApi->create_buyer_monitor: %s\n" % e)
@@ -61,7 +78,10 @@ with crossly_buyer.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_buyer_monitor_request** | **CreateBuyerMonitorRequest**|  |
 
 ### Return type
 
@@ -73,7 +93,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -186,7 +206,7 @@ The read side of a `poll` monitor, and an audit trail for a `webhook` one — so
 import time
 import crossly_buyer
 from crossly_buyer.api import buyer_monitors_api
-from crossly_buyer.model.common.list_buyer_monitor_matches_response import ListBuyerMonitorMatchesResponse
+from crossly_buyer.model.monitor.list_buyer_monitor_matches_response import ListBuyerMonitorMatchesResponse
 from crossly_buyer.model.common.error import Error
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -268,7 +288,7 @@ Your monitors.
 import time
 import crossly_buyer
 from crossly_buyer.api import buyer_monitors_api
-from crossly_buyer.model.common.list_buyer_monitors_response import ListBuyerMonitorsResponse
+from crossly_buyer.model.monitor.list_buyer_monitors_response import ListBuyerMonitorsResponse
 from crossly_buyer.model.common.error import Error
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -346,7 +366,8 @@ Pause, resume or rename a monitor.
 import time
 import crossly_buyer
 from crossly_buyer.api import buyer_monitors_api
-from crossly_buyer.model.common.list_buyer_monitors_item import ListBuyerMonitorsItem
+from crossly_buyer.model.monitor.update_buyer_monitor_request import UpdateBuyerMonitorRequest
+from crossly_buyer.model.monitor.list_buyer_monitors_item import ListBuyerMonitorsItem
 from crossly_buyer.model.common.error import Error
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -370,11 +391,24 @@ with crossly_buyer.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = buyer_monitors_api.BuyerMonitorsApi(api_client)
     id = "id_example" # str | 
+    update_buyer_monitor_request = UpdateBuyerMonitorRequest(
+        name="name_example",
+        active=True,
+    ) # UpdateBuyerMonitorRequest |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # Pause, resume or rename a monitor.
         api_response = api_instance.update_buyer_monitor(id)
+        pprint(api_response)
+    except crossly_buyer.ApiException as e:
+        print("Exception when calling BuyerMonitorsApi->update_buyer_monitor: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Pause, resume or rename a monitor.
+        api_response = api_instance.update_buyer_monitor(id, update_buyer_monitor_request=update_buyer_monitor_request)
         pprint(api_response)
     except crossly_buyer.ApiException as e:
         print("Exception when calling BuyerMonitorsApi->update_buyer_monitor: %s\n" % e)
@@ -386,6 +420,7 @@ with crossly_buyer.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **update_buyer_monitor_request** | **UpdateBuyerMonitorRequest**|  | [optional]
 
 ### Return type
 
@@ -397,7 +432,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 

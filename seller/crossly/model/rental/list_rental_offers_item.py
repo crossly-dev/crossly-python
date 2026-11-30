@@ -30,7 +30,9 @@ from crossly.exceptions import ApiAttributeError
 
 
 def lazy_import():
+    from crossly.model.rental.get_rental_policy_response_data import GetRentalPolicyResponseData
     from crossly.model.common.start_end import StartEnd
+    globals()['GetRentalPolicyResponseData'] = GetRentalPolicyResponseData
     globals()['StartEnd'] = StartEnd
 
 
@@ -99,6 +101,7 @@ class ListRentalOffersItem(ModelNormal):
             'rent_only': (bool,),  # noqa: E501
             'require_approval': (bool,),  # noqa: E501
             'blackout_ranges': ([StartEnd],),  # noqa: E501
+            'policy': (GetRentalPolicyResponseData,),  # noqa: E501
             'storefront_id': (str, none_type,),  # noqa: E501
             'weekly_cents': (float, none_type,),  # noqa: E501
             'return_policy': (str, none_type,),  # noqa: E501
@@ -129,6 +132,7 @@ class ListRentalOffersItem(ModelNormal):
         'rent_only': 'rentOnly',  # noqa: E501
         'require_approval': 'requireApproval',  # noqa: E501
         'blackout_ranges': 'blackoutRanges',  # noqa: E501
+        'policy': 'policy',  # noqa: E501
         'storefront_id': 'storefrontId',  # noqa: E501
         'weekly_cents': 'weeklyCents',  # noqa: E501
         'return_policy': 'returnPolicy',  # noqa: E501
@@ -196,6 +200,7 @@ class ListRentalOffersItem(ModelNormal):
                                 Animal class but this time we won't travel
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
+            policy (GetRentalPolicyResponseData): [optional]  # noqa: E501
             storefront_id (str, none_type): [optional]  # noqa: E501
             weekly_cents (float, none_type): [optional]  # noqa: E501
             return_policy (str, none_type): [optional]  # noqa: E501
@@ -320,6 +325,7 @@ class ListRentalOffersItem(ModelNormal):
                                 Animal class but this time we won't travel
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
+            policy (GetRentalPolicyResponseData): [optional]  # noqa: E501
             storefront_id (str, none_type): [optional]  # noqa: E501
             weekly_cents (float, none_type): [optional]  # noqa: E501
             return_policy (str, none_type): [optional]  # noqa: E501

@@ -30,8 +30,8 @@ from crossly.exceptions import ApiAttributeError
 
 
 def lazy_import():
-    from crossly.model.event.list_events_item_drop_ref import ListEventsItemDropRef
-    globals()['ListEventsItemDropRef'] = ListEventsItemDropRef
+    from crossly.model.common.type_id2 import TypeId2
+    globals()['TypeId2'] = TypeId2
 
 
 class ListEventsItem(ModelNormal):
@@ -109,7 +109,7 @@ class ListEventsItem(ModelNormal):
             'location_url': (str, none_type,),  # noqa: E501
             'capacity': (float, none_type,),  # noqa: E501
             'live_stream_id': (str, none_type,),  # noqa: E501
-            'drop_ref': (ListEventsItemDropRef,),  # noqa: E501
+            'drop_ref': (TypeId2,),  # noqa: E501
             'discount_code_id': (str, none_type,),  # noqa: E501
             'notified_at': (str, none_type,),  # noqa: E501
         }
@@ -216,7 +216,7 @@ class ListEventsItem(ModelNormal):
             location_url (str, none_type): [optional]  # noqa: E501
             capacity (float, none_type): [optional]  # noqa: E501
             live_stream_id (str, none_type): [optional]  # noqa: E501
-            drop_ref (ListEventsItemDropRef): [optional]  # noqa: E501
+            drop_ref (TypeId2): [optional]  # noqa: E501
             discount_code_id (str, none_type): [optional]  # noqa: E501
             notified_at (str, none_type): [optional]  # noqa: E501
         """
@@ -343,7 +343,7 @@ class ListEventsItem(ModelNormal):
             location_url (str, none_type): [optional]  # noqa: E501
             capacity (float, none_type): [optional]  # noqa: E501
             live_stream_id (str, none_type): [optional]  # noqa: E501
-            drop_ref (ListEventsItemDropRef): [optional]  # noqa: E501
+            drop_ref (TypeId2): [optional]  # noqa: E501
             discount_code_id (str, none_type): [optional]  # noqa: E501
             notified_at (str, none_type): [optional]  # noqa: E501
         """

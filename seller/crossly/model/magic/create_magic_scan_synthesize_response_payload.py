@@ -31,13 +31,13 @@ from crossly.exceptions import ApiAttributeError
 
 def lazy_import():
     from crossly.model.bulk.create_bulk_batch_item_response_grading import CreateBulkBatchItemResponseGrading
-    from crossly.model.magic.create_magic_scan_synthesize_response_payload_category import CreateMagicScanSynthesizeResponsePayloadCategory
-    from crossly.model.magic.create_magic_scan_synthesize_response_payload_dimensions import CreateMagicScanSynthesizeResponsePayloadDimensions
     from crossly.model.magic.create_magic_scan_synthesize_response_payload_section_applicability import CreateMagicScanSynthesizeResponsePayloadSectionApplicability
+    from crossly.model.me.create_me_template_request_category_path import CreateMeTemplateRequestCategoryPath
+    from crossly.model.me.create_me_template_request_dimensions import CreateMeTemplateRequestDimensions
     globals()['CreateBulkBatchItemResponseGrading'] = CreateBulkBatchItemResponseGrading
-    globals()['CreateMagicScanSynthesizeResponsePayloadCategory'] = CreateMagicScanSynthesizeResponsePayloadCategory
-    globals()['CreateMagicScanSynthesizeResponsePayloadDimensions'] = CreateMagicScanSynthesizeResponsePayloadDimensions
     globals()['CreateMagicScanSynthesizeResponsePayloadSectionApplicability'] = CreateMagicScanSynthesizeResponsePayloadSectionApplicability
+    globals()['CreateMeTemplateRequestCategoryPath'] = CreateMeTemplateRequestCategoryPath
+    globals()['CreateMeTemplateRequestDimensions'] = CreateMeTemplateRequestDimensions
 
 
 class CreateMagicScanSynthesizeResponsePayload(ModelNormal):
@@ -117,7 +117,7 @@ class CreateMagicScanSynthesizeResponsePayload(ModelNormal):
             'size': (str, none_type,),  # noqa: E501
             'size_system': (str, none_type,),  # noqa: E501
             'weight_oz': (float, none_type,),  # noqa: E501
-            'dimensions': (CreateMagicScanSynthesizeResponsePayloadDimensions,),  # noqa: E501
+            'dimensions': (CreateMeTemplateRequestDimensions,),  # noqa: E501
             'price_cents': (float, none_type,),  # noqa: E501
             'seller_note': (str, none_type,),  # noqa: E501
             'price_low_cents': (float, none_type,),  # noqa: E501
@@ -128,9 +128,9 @@ class CreateMagicScanSynthesizeResponsePayload(ModelNormal):
             'inventory_quantity': (float, none_type,),  # noqa: E501
             'units_per_listing': (float, none_type,),  # noqa: E501
             'cost_basis_cents': (float, none_type,),  # noqa: E501
-            'chosen_dimensions': (CreateMagicScanSynthesizeResponsePayloadDimensions,),  # noqa: E501
+            'chosen_dimensions': (CreateMeTemplateRequestDimensions,),  # noqa: E501
             'image_urls': ([str], none_type,),  # noqa: E501
-            'category': (CreateMagicScanSynthesizeResponsePayloadCategory,),  # noqa: E501
+            'category': (CreateMeTemplateRequestCategoryPath,),  # noqa: E501
             'department': (str, none_type,),  # noqa: E501
             'gender': (str, none_type,),  # noqa: E501
             'style': (str, none_type,),  # noqa: E501
@@ -250,7 +250,7 @@ class CreateMagicScanSynthesizeResponsePayload(ModelNormal):
             size (str, none_type): [optional]  # noqa: E501
             size_system (str, none_type): Poshmark/Vestiaire size system — \"US\", \"EU\", \"UK\", etc.. [optional]  # noqa: E501
             weight_oz (float, none_type): [optional]  # noqa: E501
-            dimensions (CreateMagicScanSynthesizeResponsePayloadDimensions): [optional]  # noqa: E501
+            dimensions (CreateMeTemplateRequestDimensions): [optional]  # noqa: E501
             price_cents (float, none_type): Echoed user-selected price (cents). Set on every synthesize call so the master form's defaultPrice input gets populated regardless of which path (AI or heuristic) generated the rest.. [optional]  # noqa: E501
             seller_note (str, none_type): The seller's own words about this item — the pre-scan hint, or the post-scan note that supersedes it (see synthesize/seller-note.ts). Carried on the payload so the TAXONOMY resolvers see it too: category and facet picking happen in their own LLM calls, which never saw the note even after the main synthesis prompt did. A seller correcting the variant was still getting the category of the wrong one.. [optional]  # noqa: E501
             price_low_cents (float, none_type): Comp price band (cents), outlier-trimmed — low/median/high across the matched comps. The UI surfaces the range so the seller prices strategically instead of trusting one number; priceCents defaults to the median when the seller hasn't picked.. [optional]  # noqa: E501
@@ -261,9 +261,9 @@ class CreateMagicScanSynthesizeResponsePayload(ModelNormal):
             inventory_quantity (float, none_type): Physical units the seller actually has in stock — becomes the auto- created inventory item's quantity/quantityAvailable. Distinct from `quantity` (advertised stock) and `unitsPerListing` (composition). Undefined = fall back to `quantity`.. [optional]  # noqa: E501
             units_per_listing (float, none_type): How many physical units are bundled inside ONE listing (composition; e.g. a pack of 4). Becomes listing_inventory_items.quantity so the multi-channel fulfillable = floor(inventoryQuantity / unitsPerListing). Undefined = 1.. [optional]  # noqa: E501
             cost_basis_cents (float, none_type): What the seller paid, per physical unit, in cents — the auto-created inventory item's `costBasisCents`. Nothing wrote that column from any create path, so every Magic List item had a NULL cost basis and every sale of one reported its full sale price as profit. Undefined = unknown, which stays NULL (0 would be a claim that the item was free).. [optional]  # noqa: E501
-            chosen_dimensions (CreateMagicScanSynthesizeResponsePayloadDimensions): [optional]  # noqa: E501
+            chosen_dimensions (CreateMeTemplateRequestDimensions): [optional]  # noqa: E501
             image_urls ([str], none_type): Every photo the seller uploaded for the source scan, primary first. The NewListingPage hydrator drops these straight into the form's images state so the seller doesn't have to re-upload.. [optional]  # noqa: E501
-            category (CreateMagicScanSynthesizeResponsePayloadCategory): [optional]  # noqa: E501
+            category (CreateMeTemplateRequestCategoryPath): [optional]  # noqa: E501
             department (str, none_type): eBay item-specifics: Department/Gender/Style/Pattern/Type. These drive the eBay-required aspects on the form's Item Details section. Mostly only eBay matches have them.. [optional]  # noqa: E501
             gender (str, none_type): [optional]  # noqa: E501
             style (str, none_type): [optional]  # noqa: E501
@@ -377,7 +377,7 @@ class CreateMagicScanSynthesizeResponsePayload(ModelNormal):
             size (str, none_type): [optional]  # noqa: E501
             size_system (str, none_type): Poshmark/Vestiaire size system — \"US\", \"EU\", \"UK\", etc.. [optional]  # noqa: E501
             weight_oz (float, none_type): [optional]  # noqa: E501
-            dimensions (CreateMagicScanSynthesizeResponsePayloadDimensions): [optional]  # noqa: E501
+            dimensions (CreateMeTemplateRequestDimensions): [optional]  # noqa: E501
             price_cents (float, none_type): Echoed user-selected price (cents). Set on every synthesize call so the master form's defaultPrice input gets populated regardless of which path (AI or heuristic) generated the rest.. [optional]  # noqa: E501
             seller_note (str, none_type): The seller's own words about this item — the pre-scan hint, or the post-scan note that supersedes it (see synthesize/seller-note.ts). Carried on the payload so the TAXONOMY resolvers see it too: category and facet picking happen in their own LLM calls, which never saw the note even after the main synthesis prompt did. A seller correcting the variant was still getting the category of the wrong one.. [optional]  # noqa: E501
             price_low_cents (float, none_type): Comp price band (cents), outlier-trimmed — low/median/high across the matched comps. The UI surfaces the range so the seller prices strategically instead of trusting one number; priceCents defaults to the median when the seller hasn't picked.. [optional]  # noqa: E501
@@ -388,9 +388,9 @@ class CreateMagicScanSynthesizeResponsePayload(ModelNormal):
             inventory_quantity (float, none_type): Physical units the seller actually has in stock — becomes the auto- created inventory item's quantity/quantityAvailable. Distinct from `quantity` (advertised stock) and `unitsPerListing` (composition). Undefined = fall back to `quantity`.. [optional]  # noqa: E501
             units_per_listing (float, none_type): How many physical units are bundled inside ONE listing (composition; e.g. a pack of 4). Becomes listing_inventory_items.quantity so the multi-channel fulfillable = floor(inventoryQuantity / unitsPerListing). Undefined = 1.. [optional]  # noqa: E501
             cost_basis_cents (float, none_type): What the seller paid, per physical unit, in cents — the auto-created inventory item's `costBasisCents`. Nothing wrote that column from any create path, so every Magic List item had a NULL cost basis and every sale of one reported its full sale price as profit. Undefined = unknown, which stays NULL (0 would be a claim that the item was free).. [optional]  # noqa: E501
-            chosen_dimensions (CreateMagicScanSynthesizeResponsePayloadDimensions): [optional]  # noqa: E501
+            chosen_dimensions (CreateMeTemplateRequestDimensions): [optional]  # noqa: E501
             image_urls ([str], none_type): Every photo the seller uploaded for the source scan, primary first. The NewListingPage hydrator drops these straight into the form's images state so the seller doesn't have to re-upload.. [optional]  # noqa: E501
-            category (CreateMagicScanSynthesizeResponsePayloadCategory): [optional]  # noqa: E501
+            category (CreateMeTemplateRequestCategoryPath): [optional]  # noqa: E501
             department (str, none_type): eBay item-specifics: Department/Gender/Style/Pattern/Type. These drive the eBay-required aspects on the form's Item Details section. Mostly only eBay matches have them.. [optional]  # noqa: E501
             gender (str, none_type): [optional]  # noqa: E501
             style (str, none_type): [optional]  # noqa: E501

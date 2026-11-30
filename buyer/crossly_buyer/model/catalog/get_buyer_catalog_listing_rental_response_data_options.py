@@ -39,6 +39,7 @@ def lazy_import():
     from crossly_buyer.model.catalog.get_buyer_catalog_listing_rental_response_data_options_last_minute import GetBuyerCatalogListingRentalResponseDataOptionsLastMinute
     from crossly_buyer.model.catalog.get_buyer_catalog_listing_rental_response_data_options_late_escalation import GetBuyerCatalogListingRentalResponseDataOptionsLateEscalation
     from crossly_buyer.model.catalog.get_buyer_catalog_listing_rental_response_data_options_length_discounts import GetBuyerCatalogListingRentalResponseDataOptionsLengthDiscounts
+    from crossly_buyer.model.catalog.get_buyer_catalog_listing_rental_response_data_options_photos_back import GetBuyerCatalogListingRentalResponseDataOptionsPhotosBack
     from crossly_buyer.model.catalog.get_buyer_catalog_listing_rental_response_data_options_photos_out import GetBuyerCatalogListingRentalResponseDataOptionsPhotosOut
     from crossly_buyer.model.catalog.get_buyer_catalog_listing_rental_response_data_options_pickup import GetBuyerCatalogListingRentalResponseDataOptionsPickup
     from crossly_buyer.model.catalog.get_buyer_catalog_listing_rental_response_data_options_seasonal import GetBuyerCatalogListingRentalResponseDataOptionsSeasonal
@@ -51,6 +52,7 @@ def lazy_import():
     globals()['GetBuyerCatalogListingRentalResponseDataOptionsLastMinute'] = GetBuyerCatalogListingRentalResponseDataOptionsLastMinute
     globals()['GetBuyerCatalogListingRentalResponseDataOptionsLateEscalation'] = GetBuyerCatalogListingRentalResponseDataOptionsLateEscalation
     globals()['GetBuyerCatalogListingRentalResponseDataOptionsLengthDiscounts'] = GetBuyerCatalogListingRentalResponseDataOptionsLengthDiscounts
+    globals()['GetBuyerCatalogListingRentalResponseDataOptionsPhotosBack'] = GetBuyerCatalogListingRentalResponseDataOptionsPhotosBack
     globals()['GetBuyerCatalogListingRentalResponseDataOptionsPhotosOut'] = GetBuyerCatalogListingRentalResponseDataOptionsPhotosOut
     globals()['GetBuyerCatalogListingRentalResponseDataOptionsPickup'] = GetBuyerCatalogListingRentalResponseDataOptionsPickup
     globals()['GetBuyerCatalogListingRentalResponseDataOptionsSeasonal'] = GetBuyerCatalogListingRentalResponseDataOptionsSeasonal
@@ -95,8 +97,8 @@ class GetBuyerCatalogListingRentalResponseDataOptions(ModelNormal):
             'RENTER': "renter",
         },
         ('approval',): {
-            'APPROVAL': "approval",
             'INSTANT': "instant",
+            'APPROVAL': "approval",
         },
     }
 
@@ -149,6 +151,7 @@ class GetBuyerCatalogListingRentalResponseDataOptions(ModelNormal):
             'photos_out': (GetBuyerCatalogListingRentalResponseDataOptionsPhotosOut,),  # noqa: E501
             'photos_arrival': (bool,),  # noqa: E501
             'photos_return': (bool,),  # noqa: E501
+            'photos_back': (GetBuyerCatalogListingRentalResponseDataOptionsPhotosBack,),  # noqa: E501
             'checklist': ([str],),  # noqa: E501
             'extensions': (GetBuyerCatalogListingRentalResponseDataOptionsExtensions,),  # noqa: E501
             'buyout': (CreateBuyerCatalogListingRentalQuoteResponseDataBuyout,),  # noqa: E501
@@ -199,6 +202,7 @@ class GetBuyerCatalogListingRentalResponseDataOptions(ModelNormal):
         'photos_out': 'photosOut',  # noqa: E501
         'photos_arrival': 'photosArrival',  # noqa: E501
         'photos_return': 'photosReturn',  # noqa: E501
+        'photos_back': 'photosBack',  # noqa: E501
         'checklist': 'checklist',  # noqa: E501
         'extensions': 'extensions',  # noqa: E501
         'buyout': 'buyout',  # noqa: E501
@@ -220,7 +224,7 @@ class GetBuyerCatalogListingRentalResponseDataOptions(ModelNormal):
 
     @classmethod
     @convert_js_args_to_python_args
-    def _from_openapi_data(cls, tier_only, mode, daily_cents, min_days, max_days, length_discounts, seasonal, early_return, deposit, deposit_waive_repeat_renters, damage_waiver, cleaning_fee_cents, late_fee_per_day_cents, late_grace_hours, quantity, buffer_before_days, buffer_after_days, blackouts, lead_days, advance_days, start_days, shipping, pickup, shipping_paid_by, insurance, new_renter_max_concurrent, approval, photos_out, photos_arrival, photos_return, checklist, extensions, buyout, cancellation, late_escalation, *args, **kwargs):  # noqa: E501
+    def _from_openapi_data(cls, tier_only, mode, daily_cents, min_days, max_days, length_discounts, seasonal, early_return, deposit, deposit_waive_repeat_renters, damage_waiver, cleaning_fee_cents, late_fee_per_day_cents, late_grace_hours, quantity, buffer_before_days, buffer_after_days, blackouts, lead_days, advance_days, start_days, shipping, pickup, shipping_paid_by, insurance, new_renter_max_concurrent, approval, photos_out, photos_arrival, photos_return, photos_back, checklist, extensions, buyout, cancellation, late_escalation, *args, **kwargs):  # noqa: E501
         """GetBuyerCatalogListingRentalResponseDataOptions - a model defined in OpenAPI
 
         Args:
@@ -254,6 +258,7 @@ class GetBuyerCatalogListingRentalResponseDataOptions(ModelNormal):
             photos_out (GetBuyerCatalogListingRentalResponseDataOptionsPhotosOut):
             photos_arrival (bool):
             photos_return (bool):
+            photos_back (GetBuyerCatalogListingRentalResponseDataOptionsPhotosBack):
             checklist ([str]): A checklist the seller ticks at inspection (e.g. \"lens cap\", \"strap\").
             extensions (GetBuyerCatalogListingRentalResponseDataOptionsExtensions):
             buyout (CreateBuyerCatalogListingRentalQuoteResponseDataBuyout):
@@ -355,6 +360,7 @@ class GetBuyerCatalogListingRentalResponseDataOptions(ModelNormal):
         self.photos_out = photos_out
         self.photos_arrival = photos_arrival
         self.photos_return = photos_return
+        self.photos_back = photos_back
         self.checklist = checklist
         self.extensions = extensions
         self.buyout = buyout
@@ -380,7 +386,7 @@ class GetBuyerCatalogListingRentalResponseDataOptions(ModelNormal):
     ])
 
     @convert_js_args_to_python_args
-    def __init__(self, tier_only, mode, daily_cents, min_days, max_days, length_discounts, seasonal, early_return, deposit, deposit_waive_repeat_renters, damage_waiver, cleaning_fee_cents, late_fee_per_day_cents, late_grace_hours, quantity, buffer_before_days, buffer_after_days, blackouts, lead_days, advance_days, start_days, shipping, pickup, shipping_paid_by, insurance, new_renter_max_concurrent, approval, photos_out, photos_arrival, photos_return, checklist, extensions, buyout, cancellation, late_escalation, *args, **kwargs):  # noqa: E501
+    def __init__(self, tier_only, mode, daily_cents, min_days, max_days, length_discounts, seasonal, early_return, deposit, deposit_waive_repeat_renters, damage_waiver, cleaning_fee_cents, late_fee_per_day_cents, late_grace_hours, quantity, buffer_before_days, buffer_after_days, blackouts, lead_days, advance_days, start_days, shipping, pickup, shipping_paid_by, insurance, new_renter_max_concurrent, approval, photos_out, photos_arrival, photos_return, photos_back, checklist, extensions, buyout, cancellation, late_escalation, *args, **kwargs):  # noqa: E501
         """GetBuyerCatalogListingRentalResponseDataOptions - a model defined in OpenAPI
 
         Args:
@@ -414,6 +420,7 @@ class GetBuyerCatalogListingRentalResponseDataOptions(ModelNormal):
             photos_out (GetBuyerCatalogListingRentalResponseDataOptionsPhotosOut):
             photos_arrival (bool):
             photos_return (bool):
+            photos_back (GetBuyerCatalogListingRentalResponseDataOptionsPhotosBack):
             checklist ([str]): A checklist the seller ticks at inspection (e.g. \"lens cap\", \"strap\").
             extensions (GetBuyerCatalogListingRentalResponseDataOptionsExtensions):
             buyout (CreateBuyerCatalogListingRentalQuoteResponseDataBuyout):
@@ -513,6 +520,7 @@ class GetBuyerCatalogListingRentalResponseDataOptions(ModelNormal):
         self.photos_out = photos_out
         self.photos_arrival = photos_arrival
         self.photos_return = photos_return
+        self.photos_back = photos_back
         self.checklist = checklist
         self.extensions = extensions
         self.buyout = buyout

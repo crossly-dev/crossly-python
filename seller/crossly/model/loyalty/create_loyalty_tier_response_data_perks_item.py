@@ -109,6 +109,7 @@ class CreateLoyaltyTierResponseDataPerksItem(ModelNormal):
             'item_id': (str,),  # noqa: E501
             'event_id': (str,),  # noqa: E501
             'bonus_bps': (float,),  # noqa: E501
+            'days': (float,),  # noqa: E501
         }
 
     @cached_property
@@ -141,6 +142,7 @@ class CreateLoyaltyTierResponseDataPerksItem(ModelNormal):
         'item_id': 'itemId',  # noqa: E501
         'event_id': 'eventId',  # noqa: E501
         'bonus_bps': 'bonusBps',  # noqa: E501
+        'days': 'days',  # noqa: E501
     }
 
     read_only_vars = {
@@ -210,6 +212,7 @@ class CreateLoyaltyTierResponseDataPerksItem(ModelNormal):
             item_id (str): [optional]  # noqa: E501
             event_id (str): [optional]  # noqa: E501
             bonus_bps (float): [optional]  # noqa: E501
+            days (float): [optional]  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)
@@ -319,6 +322,7 @@ class CreateLoyaltyTierResponseDataPerksItem(ModelNormal):
             item_id (str): [optional]  # noqa: E501
             event_id (str): [optional]  # noqa: E501
             bonus_bps (float): [optional]  # noqa: E501
+            days (float): [optional]  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)

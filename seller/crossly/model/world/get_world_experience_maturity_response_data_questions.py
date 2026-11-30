@@ -56,12 +56,12 @@ class GetWorldExperienceMaturityResponseDataQuestions(ModelNormal):
 
     allowed_values = {
         ('key',): {
+            'LANGUAGE': "language",
             'PURCHASES': "purchases",
             'VIOLENCE': "violence",
             'BLOOD': "blood",
             'FEAR': "fear",
             'CRUDEHUMOUR': "crudeHumour",
-            'LANGUAGE': "language",
             'ROMANCE': "romance",
             'NUDITY': "nudity",
             'SUBSTANCES': "substances",

@@ -24,11 +24,15 @@ from crossly.model_utils import (  # noqa: F401
 from crossly.model.breaks.create_break_response import CreateBreakResponse
 from crossly.model.group.create_group_buy_cancel_response import CreateGroupBuyCancelResponse
 from crossly.model.group.create_group_buy_close_response import CreateGroupBuyCloseResponse
+from crossly.model.group.create_group_buy_extend_request import CreateGroupBuyExtendRequest
 from crossly.model.group.create_group_buy_extend_response import CreateGroupBuyExtendResponse
+from crossly.model.group.create_group_buy_message_request import CreateGroupBuyMessageRequest
 from crossly.model.group.create_group_buy_message_response import CreateGroupBuyMessageResponse
+from crossly.model.group.create_group_buy_request import CreateGroupBuyRequest
 from crossly.model.common.error import Error
 from crossly.model.group.get_group_buy_response import GetGroupBuyResponse
 from crossly.model.group.list_group_buys_response import ListGroupBuysResponse
+from crossly.model.group.update_group_buy_request import UpdateGroupBuyRequest
 from crossly.model.group.update_group_buy_response import UpdateGroupBuyResponse
 
 
@@ -56,8 +60,11 @@ class GroupBuysApi(object):
             },
             params_map={
                 'all': [
+                    'create_group_buy_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_group_buy_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -71,10 +78,13 @@ class GroupBuysApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_group_buy_request':
+                        (CreateGroupBuyRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_group_buy_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -83,7 +93,9 @@ class GroupBuysApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -203,6 +215,7 @@ class GroupBuysApi(object):
             params_map={
                 'all': [
                     'id',
+                    'create_group_buy_extend_request',
                 ],
                 'required': [
                     'id',
@@ -222,12 +235,15 @@ class GroupBuysApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'create_group_buy_extend_request':
+                        (CreateGroupBuyExtendRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'create_group_buy_extend_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -236,7 +252,9 @@ class GroupBuysApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -254,6 +272,7 @@ class GroupBuysApi(object):
             params_map={
                 'all': [
                     'id',
+                    'create_group_buy_message_request',
                 ],
                 'required': [
                     'id',
@@ -273,12 +292,15 @@ class GroupBuysApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'create_group_buy_message_request':
+                        (CreateGroupBuyMessageRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'create_group_buy_message_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -287,7 +309,9 @@ class GroupBuysApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -451,6 +475,7 @@ class GroupBuysApi(object):
             params_map={
                 'all': [
                     'id',
+                    'update_group_buy_request',
                 ],
                 'required': [
                     'id',
@@ -470,12 +495,15 @@ class GroupBuysApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'update_group_buy_request':
+                        (UpdateGroupBuyRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'update_group_buy_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -484,13 +512,16 @@ class GroupBuysApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
 
     def create_group_buy(
         self,
+        create_group_buy_request,
         **kwargs
     ):
         """Run a group buy on a listing with stock: price tiers by committed quantity, a goal and minimum to proceed, a per-buyer max, a deadline, authorize-now or pay-now-refund-the-difference, a goal-miss policy (cancel, proceed, extend once), visibility, placement and share copy. The original body (tiers by buyer count, minBuyers, days) is still accepted.  # noqa: E501
@@ -498,9 +529,11 @@ class GroupBuysApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_group_buy(async_req=True)
+        >>> thread = api.create_group_buy(create_group_buy_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_group_buy_request (CreateGroupBuyRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -559,6 +592,8 @@ class GroupBuysApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_group_buy_request'] = \
+            create_group_buy_request
         return self.create_group_buy_endpoint.call_with_http_info(**kwargs)
 
     def create_group_buy_cancel(
@@ -732,6 +767,7 @@ class GroupBuysApi(object):
             id (str):
 
         Keyword Args:
+            create_group_buy_extend_request (CreateGroupBuyExtendRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -809,6 +845,7 @@ class GroupBuysApi(object):
             id (str):
 
         Keyword Args:
+            create_group_buy_message_request (CreateGroupBuyMessageRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -1112,6 +1149,7 @@ class GroupBuysApi(object):
             id (str):
 
         Keyword Args:
+            update_group_buy_request (UpdateGroupBuyRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object

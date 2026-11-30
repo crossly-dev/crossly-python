@@ -56,10 +56,10 @@ class GetAnalyticOverviewResponseDataKpisNetSalesDelta(ModelNormal):
 
     allowed_values = {
         ('state',): {
+            'FLAT': "flat",
             'NONE': "none",
             'UP': "up",
             'DOWN': "down",
-            'FLAT': "flat",
             'NEW': "new",
             'INSUFFICIENT': "insufficient",
         },

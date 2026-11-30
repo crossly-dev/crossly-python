@@ -107,7 +107,7 @@ class CreatePlatformAccountRefreshStatusResponseResults(ModelNormal):
             id (str):
             platform (str):
             status (str):
-            checked (bool):
+            checked (bool): A probe ran and the platform answered (false: no healthcheck action, archived, or the call never got through).
 
         Keyword Args:
             _check_type (bool): if True, values for parameters in openapi_types
@@ -198,7 +198,7 @@ class CreatePlatformAccountRefreshStatusResponseResults(ModelNormal):
             id (str):
             platform (str):
             status (str):
-            checked (bool):
+            checked (bool): A probe ran and the platform answered (false: no healthcheck action, archived, or the call never got through).
 
         Keyword Args:
             _check_type (bool): if True, values for parameters in openapi_types

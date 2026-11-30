@@ -21,11 +21,18 @@ from crossly.model_utils import (  # noqa: F401
     none_type,
     validate_and_convert_types
 )
+from crossly.model.grading.create_grading_run_reserve_request import CreateGradingRunReserveRequest
+from crossly.model.grading.create_grading_submission_shipped_request import CreateGradingSubmissionShippedRequest
+from crossly.model.grading.create_grading_verify_cert_request import CreateGradingVerifyCertRequest
 from crossly.model.grading.create_grading_verify_cert_response import CreateGradingVerifyCertResponse
+from crossly.model.vault.create_vault_market_grading_order_pay_confirm_request import CreateVaultMarketGradingOrderPayConfirmRequest
+from crossly.model.vault.create_vault_market_grading_order_pay_request import CreateVaultMarketGradingOrderPayRequest
 from crossly.model.vault.create_vault_market_grading_order_pay_response import CreateVaultMarketGradingOrderPayResponse
+from crossly.model.vault.create_vault_market_grading_order_request import CreateVaultMarketGradingOrderRequest
 from crossly.model.vault.create_vault_market_grading_order_response import CreateVaultMarketGradingOrderResponse
 from crossly.model.common.error import Error
 from crossly.model.grading.get_grading_price_book_response import GetGradingPriceBookResponse
+from crossly.model.grading.get_grading_setting_response import GetGradingSettingResponse
 from crossly.model.grading.get_grading_worth_response import GetGradingWorthResponse
 from crossly.model.vault.get_vault_market_grading_order_response import GetVaultMarketGradingOrderResponse
 from crossly.model.common.id_response import IdResponse
@@ -36,6 +43,7 @@ from crossly.model.vault.list_vault_market_grading_candidates_response import Li
 from crossly.model.vault.list_vault_market_grading_orders_response import ListVaultMarketGradingOrdersResponse
 from crossly.model.common.ok_response import OkResponse
 from crossly.model.common.status_response import StatusResponse
+from crossly.model.grading.update_grading_setting_request import UpdateGradingSettingRequest
 
 
 class GradingApi(object):
@@ -63,6 +71,7 @@ class GradingApi(object):
             params_map={
                 'all': [
                     'id',
+                    'create_grading_run_reserve_request',
                 ],
                 'required': [
                     'id',
@@ -82,12 +91,15 @@ class GradingApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'create_grading_run_reserve_request':
+                        (CreateGradingRunReserveRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'create_grading_run_reserve_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -96,7 +108,9 @@ class GradingApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -165,6 +179,7 @@ class GradingApi(object):
             params_map={
                 'all': [
                     'id',
+                    'create_grading_submission_shipped_request',
                 ],
                 'required': [
                     'id',
@@ -184,12 +199,15 @@ class GradingApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'create_grading_submission_shipped_request':
+                        (CreateGradingSubmissionShippedRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'create_grading_submission_shipped_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -198,7 +216,9 @@ class GradingApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -215,6 +235,7 @@ class GradingApi(object):
             },
             params_map={
                 'all': [
+                    'create_grading_verify_cert_request',
                 ],
                 'required': [],
                 'nullable': [
@@ -230,10 +251,13 @@ class GradingApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_grading_verify_cert_request':
+                        (CreateGradingVerifyCertRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_grading_verify_cert_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -242,7 +266,9 @@ class GradingApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -259,6 +285,7 @@ class GradingApi(object):
             },
             params_map={
                 'all': [
+                    'create_vault_market_grading_order_request',
                 ],
                 'required': [],
                 'nullable': [
@@ -274,10 +301,13 @@ class GradingApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_vault_market_grading_order_request':
+                        (CreateVaultMarketGradingOrderRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_vault_market_grading_order_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -286,7 +316,9 @@ class GradingApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -355,6 +387,7 @@ class GradingApi(object):
             params_map={
                 'all': [
                     'id',
+                    'create_vault_market_grading_order_pay_request',
                 ],
                 'required': [
                     'id',
@@ -374,12 +407,15 @@ class GradingApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'create_vault_market_grading_order_pay_request':
+                        (CreateVaultMarketGradingOrderPayRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'create_vault_market_grading_order_pay_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -388,7 +424,9 @@ class GradingApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -406,6 +444,7 @@ class GradingApi(object):
             params_map={
                 'all': [
                     'id',
+                    'create_vault_market_grading_order_pay_confirm_request',
                 ],
                 'required': [
                     'id',
@@ -425,12 +464,61 @@ class GradingApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'create_vault_market_grading_order_pay_confirm_request':
+                        (CreateVaultMarketGradingOrderPayConfirmRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'create_vault_market_grading_order_pay_confirm_request': 'body',
+                },
+                'collection_format_map': {
+                }
+            },
+            headers_map={
+                'accept': [
+                    'application/json'
+                ],
+                'content_type': [
+                    'application/json'
+                ]
+            },
+            api_client=api_client
+        )
+        self.get_grading_price_book_endpoint = _Endpoint(
+            settings={
+                'response_type': (GetGradingPriceBookResponse,),
+                'auth': [
+                    'PersonalAccessToken'
+                ],
+                'endpoint_path': '/v1/grading/price-book',
+                'operation_id': 'get_grading_price_book',
+                'http_method': 'GET',
+                'servers': None,
+            },
+            params_map={
+                'all': [
+                ],
+                'required': [],
+                'nullable': [
+                ],
+                'enum': [
+                ],
+                'validation': [
+                ]
+            },
+            root_map={
+                'validations': {
+                },
+                'allowed_values': {
+                },
+                'openapi_types': {
+                },
+                'attribute_map': {
+                },
+                'location_map': {
                 },
                 'collection_format_map': {
                 }
@@ -443,14 +531,14 @@ class GradingApi(object):
             },
             api_client=api_client
         )
-        self.get_grading_price_book_endpoint = _Endpoint(
+        self.get_grading_setting_endpoint = _Endpoint(
             settings={
-                'response_type': (GetGradingPriceBookResponse,),
+                'response_type': (GetGradingSettingResponse,),
                 'auth': [
                     'PersonalAccessToken'
                 ],
-                'endpoint_path': '/v1/grading/price-book',
-                'operation_id': 'get_grading_price_book',
+                'endpoint_path': '/v1/grading/settings',
+                'operation_id': 'get_grading_setting',
                 'http_method': 'GET',
                 'servers': None,
             },
@@ -747,6 +835,7 @@ class GradingApi(object):
             },
             params_map={
                 'all': [
+                    'q',
                 ],
                 'required': [],
                 'nullable': [
@@ -762,10 +851,14 @@ class GradingApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'q':
+                        (str,),
                 },
                 'attribute_map': {
+                    'q': 'q',
                 },
                 'location_map': {
+                    'q': 'query',
                 },
                 'collection_format_map': {
                 }
@@ -791,6 +884,116 @@ class GradingApi(object):
             },
             params_map={
                 'all': [
+                    'status',
+                    'active',
+                    'grader',
+                    'tier',
+                    'q',
+                    '_from',
+                    'to',
+                    'limit',
+                    'offset',
+                ],
+                'required': [],
+                'nullable': [
+                ],
+                'enum': [
+                    'status',
+                    'active',
+                ],
+                'validation': [
+                ]
+            },
+            root_map={
+                'validations': {
+                },
+                'allowed_values': {
+                    ('status',): {
+
+                        "DRAFT": "draft",
+                        "GRADING": "grading",
+                        "CANCELLED": "cancelled",
+                        "PAID": "paid",
+                        "RECEIVED": "received",
+                        "GRADED": "graded",
+                        "RETURNED": "returned",
+                        "SHIPPED_TO_GRADER": "shipped_to_grader"
+                    },
+                    ('active',): {
+
+                        "0": "0",
+                        "1": "1",
+                        "TRUE": "true",
+                        "FALSE": "false"
+                    },
+                },
+                'openapi_types': {
+                    'status':
+                        (str,),
+                    'active':
+                        (str,),
+                    'grader':
+                        (str,),
+                    'tier':
+                        (str,),
+                    'q':
+                        (str,),
+                    '_from':
+                        (str,),
+                    'to':
+                        (str,),
+                    'limit':
+                        (float,),
+                    'offset':
+                        (float,),
+                },
+                'attribute_map': {
+                    'status': 'status',
+                    'active': 'active',
+                    'grader': 'grader',
+                    'tier': 'tier',
+                    'q': 'q',
+                    '_from': 'from',
+                    'to': 'to',
+                    'limit': 'limit',
+                    'offset': 'offset',
+                },
+                'location_map': {
+                    'status': 'query',
+                    'active': 'query',
+                    'grader': 'query',
+                    'tier': 'query',
+                    'q': 'query',
+                    '_from': 'query',
+                    'to': 'query',
+                    'limit': 'query',
+                    'offset': 'query',
+                },
+                'collection_format_map': {
+                }
+            },
+            headers_map={
+                'accept': [
+                    'application/json'
+                ],
+                'content_type': [],
+            },
+            api_client=api_client
+        )
+        self.update_grading_setting_endpoint = _Endpoint(
+            settings={
+                'response_type': (GetGradingSettingResponse,),
+                'auth': [
+                    'PersonalAccessToken'
+                ],
+                'endpoint_path': '/v1/grading/settings',
+                'operation_id': 'update_grading_setting',
+                'http_method': 'PUT',
+                'servers': None,
+            },
+            params_map={
+                'all': [
+                    'update_grading_setting_request',
                 ],
                 'required': [],
                 'nullable': [
@@ -806,10 +1009,13 @@ class GradingApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'update_grading_setting_request':
+                        (UpdateGradingSettingRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'update_grading_setting_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -818,7 +1024,9 @@ class GradingApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -840,6 +1048,7 @@ class GradingApi(object):
             id (str):
 
         Keyword Args:
+            create_grading_run_reserve_request (CreateGradingRunReserveRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -994,6 +1203,7 @@ class GradingApi(object):
             id (str):
 
         Keyword Args:
+            create_grading_submission_shipped_request (CreateGradingSubmissionShippedRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -1068,6 +1278,7 @@ class GradingApi(object):
 
 
         Keyword Args:
+            create_grading_verify_cert_request (CreateGradingVerifyCertRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -1140,6 +1351,7 @@ class GradingApi(object):
 
 
         Keyword Args:
+            create_vault_market_grading_order_request (CreateVaultMarketGradingOrderRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -1292,6 +1504,7 @@ class GradingApi(object):
             id (str):
 
         Keyword Args:
+            create_vault_market_grading_order_pay_request (CreateVaultMarketGradingOrderPayRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -1369,6 +1582,7 @@ class GradingApi(object):
             id (str):
 
         Keyword Args:
+            create_vault_market_grading_order_pay_confirm_request (CreateVaultMarketGradingOrderPayConfirmRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -1500,6 +1714,78 @@ class GradingApi(object):
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
         return self.get_grading_price_book_endpoint.call_with_http_info(**kwargs)
+
+    def get_grading_setting(
+        self,
+        **kwargs
+    ):
+        """Your grading defaults: defaultGrader (null = ask each time), defaultMissMode (roll_over | release, if a run does not fill), defaultReturnMode (always vault: every graded card goes into your vault) and defaultPrescreen.  # noqa: E501
+
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.get_grading_setting(async_req=True)
+        >>> result = thread.get()
+
+
+        Keyword Args:
+            _return_http_data_only (bool): response data without head status
+                code and headers. Default is True.
+            _preload_content (bool): if False, the urllib3.HTTPResponse object
+                will be returned without reading/decoding response data.
+                Default is True.
+            _request_timeout (int/float/tuple): timeout setting for this request. If
+                one number provided, it will be total request timeout. It can also
+                be a pair (tuple) of (connection, read) timeouts.
+                Default is None.
+            _check_input_type (bool): specifies if type checking
+                should be done one the data sent to the server.
+                Default is True.
+            _check_return_type (bool): specifies if type checking
+                should be done one the data received from the server.
+                Default is True.
+            _spec_property_naming (bool): True if the variable names in the input data
+                are serialized names, as specified in the OpenAPI document.
+                False if the variable names in the input data
+                are pythonic names, e.g. snake case (default)
+            _content_type (str/None): force body content-type.
+                Default is None and content-type will be predicted by allowed
+                content-types and body.
+            _host_index (int/None): specifies the index of the server
+                that we want to use.
+                Default is read from the configuration.
+            async_req (bool): execute request asynchronously
+
+        Returns:
+            GetGradingSettingResponse
+                If the method is called asynchronously, returns the request
+                thread.
+        """
+        kwargs['async_req'] = kwargs.get(
+            'async_req', False
+        )
+        kwargs['_return_http_data_only'] = kwargs.get(
+            '_return_http_data_only', True
+        )
+        kwargs['_preload_content'] = kwargs.get(
+            '_preload_content', True
+        )
+        kwargs['_request_timeout'] = kwargs.get(
+            '_request_timeout', None
+        )
+        kwargs['_check_input_type'] = kwargs.get(
+            '_check_input_type', True
+        )
+        kwargs['_check_return_type'] = kwargs.get(
+            '_check_return_type', True
+        )
+        kwargs['_spec_property_naming'] = kwargs.get(
+            '_spec_property_naming', False
+        )
+        kwargs['_content_type'] = kwargs.get(
+            '_content_type')
+        kwargs['_host_index'] = kwargs.get('_host_index')
+        return self.get_grading_setting_endpoint.call_with_http_info(**kwargs)
 
     def get_grading_worth(
         self,
@@ -1886,6 +2172,7 @@ class GradingApi(object):
 
 
         Keyword Args:
+            q (str): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -1958,6 +2245,15 @@ class GradingApi(object):
 
 
         Keyword Args:
+            status (str): [optional]
+            active (str): [optional]
+            grader (str): [optional]
+            tier (str): [optional]
+            q (str): [optional]
+            _from (str): [optional]
+            to (str): [optional]
+            limit (float): [optional]
+            offset (float): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -2015,4 +2311,77 @@ class GradingApi(object):
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
         return self.list_vault_market_grading_orders_endpoint.call_with_http_info(**kwargs)
+
+    def update_grading_setting(
+        self,
+        **kwargs
+    ):
+        """Change your grading defaults (any of defaultGrader, defaultMissMode, defaultPrescreen; defaultReturnMode is always vault, and an old \"return\" is saved as vault). Logged to Activity. Returns the saved defaults.  # noqa: E501
+
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.update_grading_setting(async_req=True)
+        >>> result = thread.get()
+
+
+        Keyword Args:
+            update_grading_setting_request (UpdateGradingSettingRequest): [optional]
+            _return_http_data_only (bool): response data without head status
+                code and headers. Default is True.
+            _preload_content (bool): if False, the urllib3.HTTPResponse object
+                will be returned without reading/decoding response data.
+                Default is True.
+            _request_timeout (int/float/tuple): timeout setting for this request. If
+                one number provided, it will be total request timeout. It can also
+                be a pair (tuple) of (connection, read) timeouts.
+                Default is None.
+            _check_input_type (bool): specifies if type checking
+                should be done one the data sent to the server.
+                Default is True.
+            _check_return_type (bool): specifies if type checking
+                should be done one the data received from the server.
+                Default is True.
+            _spec_property_naming (bool): True if the variable names in the input data
+                are serialized names, as specified in the OpenAPI document.
+                False if the variable names in the input data
+                are pythonic names, e.g. snake case (default)
+            _content_type (str/None): force body content-type.
+                Default is None and content-type will be predicted by allowed
+                content-types and body.
+            _host_index (int/None): specifies the index of the server
+                that we want to use.
+                Default is read from the configuration.
+            async_req (bool): execute request asynchronously
+
+        Returns:
+            GetGradingSettingResponse
+                If the method is called asynchronously, returns the request
+                thread.
+        """
+        kwargs['async_req'] = kwargs.get(
+            'async_req', False
+        )
+        kwargs['_return_http_data_only'] = kwargs.get(
+            '_return_http_data_only', True
+        )
+        kwargs['_preload_content'] = kwargs.get(
+            '_preload_content', True
+        )
+        kwargs['_request_timeout'] = kwargs.get(
+            '_request_timeout', None
+        )
+        kwargs['_check_input_type'] = kwargs.get(
+            '_check_input_type', True
+        )
+        kwargs['_check_return_type'] = kwargs.get(
+            '_check_return_type', True
+        )
+        kwargs['_spec_property_naming'] = kwargs.get(
+            '_spec_property_naming', False
+        )
+        kwargs['_content_type'] = kwargs.get(
+            '_content_type')
+        kwargs['_host_index'] = kwargs.get('_host_index')
+        return self.update_grading_setting_endpoint.call_with_http_info(**kwargs)
 

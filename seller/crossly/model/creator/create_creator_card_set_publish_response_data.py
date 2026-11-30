@@ -30,10 +30,10 @@ from crossly.exceptions import ApiAttributeError
 
 
 def lazy_import():
-    from crossly.model.creator.create_creator_card_set_publish_response_data_submitted import CreateCreatorCardSetPublishResponseDataSubmitted
+    from crossly.model.creator.create_creator_card_game_publish_response_data_submitted import CreateCreatorCardGamePublishResponseDataSubmitted
     from crossly.model.common.creator_card_set_response_data_check import CreatorCardSetResponseDataCheck
     from crossly.model.common.creator_card_set_response_data_draft import CreatorCardSetResponseDataDraft
-    globals()['CreateCreatorCardSetPublishResponseDataSubmitted'] = CreateCreatorCardSetPublishResponseDataSubmitted
+    globals()['CreateCreatorCardGamePublishResponseDataSubmitted'] = CreateCreatorCardGamePublishResponseDataSubmitted
     globals()['CreatorCardSetResponseDataCheck'] = CreatorCardSetResponseDataCheck
     globals()['CreatorCardSetResponseDataDraft'] = CreatorCardSetResponseDataDraft
 
@@ -88,7 +88,7 @@ class CreateCreatorCardSetPublishResponseData(ModelNormal):
             'name': (str,),  # noqa: E501
             'updated_at': (str,),  # noqa: E501
             'check': (CreatorCardSetResponseDataCheck,),  # noqa: E501
-            'submitted': (CreateCreatorCardSetPublishResponseDataSubmitted,),  # noqa: E501
+            'submitted': (CreateCreatorCardGamePublishResponseDataSubmitted,),  # noqa: E501
             'game_id': (str,),  # noqa: E501
             'set_code': (str,),  # noqa: E501
             'draft': (CreatorCardSetResponseDataDraft,),  # noqa: E501
@@ -131,7 +131,7 @@ class CreateCreatorCardSetPublishResponseData(ModelNormal):
             name (str):
             updated_at (str):
             check (CreatorCardSetResponseDataCheck):
-            submitted (CreateCreatorCardSetPublishResponseDataSubmitted):
+            submitted (CreateCreatorCardGamePublishResponseDataSubmitted):
             game_id (str):
             set_code (str):
             draft (CreatorCardSetResponseDataDraft):
@@ -233,7 +233,7 @@ class CreateCreatorCardSetPublishResponseData(ModelNormal):
             name (str):
             updated_at (str):
             check (CreatorCardSetResponseDataCheck):
-            submitted (CreateCreatorCardSetPublishResponseDataSubmitted):
+            submitted (CreateCreatorCardGamePublishResponseDataSubmitted):
             game_id (str):
             set_code (str):
             draft (CreatorCardSetResponseDataDraft):

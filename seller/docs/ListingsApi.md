@@ -59,6 +59,7 @@ Method | HTTP request | Description
 [**get_event_analytic**](ListingsApi.md#get_event_analytic) | **GET** /v1/events/{id}/analytics | Views, RSVPs, and what the linked listings sold on Crossly during the event (orders, units, revenue in cents).
 [**get_listing**](ListingsApi.md#get_listing) | **GET** /v1/listings/{id} | Get one listing with its platform rows.
 [**get_listing_facet**](ListingsApi.md#get_listing_facet) | **GET** /v1/listings/facets | Distinct brands + categories across listings + inventory.
+[**get_listing_readiness**](ListingsApi.md#get_listing_readiness) | **GET** /v1/listings/{id}/readiness | Check whether a listing has everything each marketplace requires before publishing.
 [**get_listing_sku_exist**](ListingsApi.md#get_listing_sku_exist) | **GET** /v1/listings/sku-exists | Check whether a SKU is already used by one of this user&#39;s items.
 [**get_live_stream_recap**](ListingsApi.md#get_live_stream_recap) | **GET** /v1/live-streams/{id}/recap | The show’s numbers: duration, peak viewers, items sold and gross, tips, chat messages, auctions run, lineup size and the replay URL.
 [**get_passport**](ListingsApi.md#get_passport) | **GET** /v1/passports/{id} | One passport: its item and every listing of it, the event history (created, printed, tag bound, transferred, claimed…), scans per day for 30 days, custody, grading.
@@ -66,8 +67,11 @@ Method | HTTP request | Description
 [**get_passport_print**](ListingsApi.md#get_passport_print) | **GET** /v1/passports/print/{jobId} | Where a passport print job sent to your agent is: queued, sent, done, failed, expired or duplicate.
 [**get_pricing_setting**](ListingsApi.md#get_pricing_setting) | **GET** /v1/pricing/settings | Selling options: own-price match (Crossly sells your items at your own lower price for the same item on another marketplace; dollar-priced copies only) and layaway (buyers may put items on layaway). Both on by default.
 [**get_pricing_sold_comp**](ListingsApi.md#get_pricing_sold_comp) | **GET** /v1/pricing/sold-comps | What one catalog product (market_sku_id, in one condition) actually sold for across Crossly in the last 180 days: median, p25/p75, p10/p90 (null under 10 sales), sale count, last sold, and days from listing to sale (median, p25, p75). Pass marketSkuId (+ optional condition) or one of your listingIds. comps is null until there are 3+ sales from 2+ sellers; holdCode says why there is nothing (no_market_sku, mixed_inventory, below_privacy_floor) — the same reasons a sold_median reprice rule holds.
+[**get_rental_policy**](ListingsApi.md#get_rental_policy) | **GET** /v1/rentals/policy | The return and payment policies a rental inherits from Settings › Policies, resolved for the store (or for one listing with ?listingId): preset ids and names, the level each came from, the return line, protections, arrival photos, the deposit claim window in days, a required deposit in basis points, accepted methods, and editPath.
 [**get_rental_setting**](ListingsApi.md#get_rental_setting) | **GET** /v1/rentals/settings | The store’s rental defaults (every item inherits them) and its payout timing.
 [**get_shop_limit**](ListingsApi.md#get_shop_limit) | **GET** /v1/shop-limits | Your Crossly Shop selling limit: live listings and listed value, used of limit, per store, and the next step.
+[**get_stockx_catalog**](ListingsApi.md#get_stockx_catalog) | **GET** /v1/stockx/catalog | Search the StockX catalog (style code, SKU or words) to pick the product a StockX ask is on.
+[**get_stockx_catalog_variant_market_data**](ListingsApi.md#get_stockx_catalog_variant_market_data) | **GET** /v1/stockx/catalog/{productId}/variants/{variantId}/market-data | Lowest ask, highest bid and suggested prices for one StockX size.
 [**list_event_attendees**](ListingsApi.md#list_event_attendees) | **GET** /v1/events/{id}/attendees | Who RSVPd: display name, avatar, going or interested, and when. No contact details.
 [**list_events**](ListingsApi.md#list_events) | **GET** /v1/events | Your events (launches, sales, live shows, drops, meetups, pop-ups, workshops, parties): schedule, status, phase, and going/interested counts.
 [**list_listing_ai_detections**](ListingsApi.md#list_listing_ai_detections) | **GET** /v1/listings/{id}/ai-detections | Crossly&#39;s AI-image detections for a listing&#39;s photos.
@@ -80,11 +84,14 @@ Method | HTTP request | Description
 [**list_passport_events**](ListingsApi.md#list_passport_events) | **GET** /v1/passports/{id}/events | A passport’s event history, newest first (never a buyer or a price).
 [**list_passport_print_targets**](ListingsApi.md#list_passport_print_targets) | **GET** /v1/passports/print-targets | Your printer agents (online, printers, default) and the passport label templates each can print.
 [**list_passports**](ListingsApi.md#list_passports) | **GET** /v1/passports | Product passports you registered (optionally for one Crossly listing): the code and URL each tag carries.
-[**list_rental_offers**](ListingsApi.md#list_rental_offers) | **GET** /v1/rentals/offers | What you offer for rent.
+[**list_rental_offers**](ListingsApi.md#list_rental_offers) | **GET** /v1/rentals/offers | What you offer for rent. Each offer carries &#x60;policy&#x60;: the return and payment policies it inherits from Settings › Policies, resolved (preset ids and names, the level they came from, protections, claim window, deposit, accepted methods, and editPath), with &#x60;returnPolicyOverride&#x60; when the offer writes its own return text.
+[**list_stockx_catalog_variants**](ListingsApi.md#list_stockx_catalog_variants) | **GET** /v1/stockx/catalog/{productId}/variants | List the sizes (variants) of a StockX catalog product.
 [**list_stories**](ListingsApi.md#list_stories) | **GET** /v1/stories | Your active story slides (newest run first, each run in play order), with their overlays: text, listing stickers, @mentions, links, emoji and drawing.
 [**update_event**](ListingsApi.md#update_event) | **PATCH** /v1/events/{id} | Edit an event. Omitted fields are unchanged; null clears.
 [**update_hotspot**](ListingsApi.md#update_hotspot) | **PUT** /v1/hotspots | Tag your listings at points on a story or lookbook photo (shop the look). Replaces that photo’s tags; at most 12.
 [**update_listing**](ListingsApi.md#update_listing) | **PATCH** /v1/listings/{id} | Edit a listing and fan out update jobs to existing platform listings.
+[**update_listing_assignee**](ListingsApi.md#update_listing_assignee) | **PATCH** /v1/listings/assignee | Assign many listings to a teammate, round robin across several, or unassign them (null).
+[**update_listing_assignee_by_id**](ListingsApi.md#update_listing_assignee_by_id) | **PATCH** /v1/listings/{id}/assignee | Assign one listing to a teammate, or unassign it (null).
 [**update_listing_custom**](ListingsApi.md#update_listing_custom) | **PUT** /v1/listings/{id}/customs | Set a listing’s customs: HS code (6–10 digits), country of origin, and countries this item must not ship to on Crossly. Omitted fields are left alone; null (or [] for restrictedCountries) clears.
 [**update_listing_platform_listing**](ListingsApi.md#update_listing_platform_listing) | **PATCH** /v1/listings/{id}/platform-listings/{plId} | Set one marketplace copy&#39;s price (e.g. the ebay.com copy of a listing also live on ebay.co.uk), in that copy&#39;s own currency.
 [**update_live_stream**](ListingsApi.md#update_live_stream) | **PATCH** /v1/live-streams/{id} | Edit a show that has not ended: title, description, cover, category, start time (not once live) or connection method (browser | phone | encoder).
@@ -180,7 +187,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_event**
-> EventResponse create_event()
+> EventResponse create_event(create_event_request)
 
 Create an event. A draft unless publish:true. Linked listings, the live show, the drop and the discount code must all be yours.
 
@@ -192,6 +199,7 @@ Create an event. A draft unless publish:true. Linked listings, the live show, th
 import time
 import crossly
 from crossly.api import listings_api
+from crossly.model.event.create_event_request import CreateEventRequest
 from crossly.model.common.error import Error
 from crossly.model.common.event_response import EventResponse
 from pprint import pprint
@@ -215,11 +223,39 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = listings_api.ListingsApi(api_client)
+    create_event_request = CreateEventRequest(
+        kind="sale",
+        title="title_example",
+        starts_at="starts_at_example",
+        publish=True,
+        description="description_example",
+        cover_image_url="cover_image_url_example",
+        ends_at="ends_at_example",
+        location_type="online",
+        location_text="location_text_example",
+        location_url="location_url_example",
+        rsvp_enabled=True,
+        capacity=3.14,
+        listing_ids=[
+            "listing_ids_example",
+        ],
+        live_stream_id="live_stream_id_example",
+        drop_ref=TypeId2(
+            type="brand",
+            id="id_example",
+        ),
+        discount_code_id="discount_code_id_example",
+        feature_on_storefront=True,
+        notify_followers=True,
+        world_config={
+            "key": None,
+        },
+    ) # CreateEventRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Create an event. A draft unless publish:true. Linked listings, the live show, the drop and the discount code must all be yours.
-        api_response = api_instance.create_event()
+        api_response = api_instance.create_event(create_event_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling ListingsApi->create_event: %s\n" % e)
@@ -227,7 +263,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_event_request** | **CreateEventRequest**|  |
 
 ### Return type
 
@@ -239,7 +278,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -340,7 +379,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_listing**
-> CreateListingResponse create_listing()
+> CreateListingResponse create_listing(create_listing_request)
 
 Create a listing and fan out crosspost jobs across platforms.
 
@@ -354,6 +393,7 @@ Listing fields go in `data`. Channel apps can also send `categoryId` (GET /v1/ca
 import time
 import crossly
 from crossly.api import listings_api
+from crossly.model.listing.create_listing_request import CreateListingRequest
 from crossly.model.common.error import Error
 from crossly.model.listing.create_listing_response import CreateListingResponse
 from pprint import pprint
@@ -377,11 +417,76 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = listings_api.ListingsApi(api_client)
+    create_listing_request = CreateListingRequest(
+        platforms=[
+            "platforms_example",
+        ],
+        data={
+            "key": None,
+        },
+        client_reference_id="client_reference_id_example",
+        package_weight_and_size=None,
+        listing_policies=None,
+        shipping_details=None,
+        dispatch_time_max=None,
+        shipping_package_details=None,
+        policies=CreateListingRequestPolicies(
+            return_preset_id="return_preset_id_example",
+            shipping_preset_id="shipping_preset_id_example",
+            payment_preset_id="payment_preset_id_example",
+        ),
+        category_id="category_id_example",
+        item_specifics={
+            "key": None,
+        },
+        strict_item_specifics=True,
+        condition="new",
+        brand="brand_example",
+        overrides={
+            "key": None,
+        },
+        supplier=CreateListingRequestSupplier(
+            name="name_example",
+            kind="wholesale",
+            product_url="product_url_example",
+            product_id="product_id_example",
+            sku="sku_example",
+            handling_time_days=3.14,
+            ship_from_region="ship_from_region_example",
+        ),
+        ai_media_urls=[
+            "ai_media_urls_example",
+        ],
+        ai_media_declared=True,
+        inventory_item_id="inventory_item_id_example",
+        create_inventory_item=True,
+        inventory_item_quantity=3.14,
+        composition_quantity=3.14,
+        storefront_id="storefront_id_example",
+        automation_assigned_rule_ids=[
+            "automation_assigned_rule_ids_example",
+        ],
+        automation_blocked_rule_ids=[
+            "automation_blocked_rule_ids_example",
+        ],
+        automation_assigned_chain_ids=[
+            "automation_assigned_chain_ids_example",
+        ],
+        automation_blocked_chain_ids=[
+            "automation_blocked_chain_ids_example",
+        ],
+        workflow_assigned_ids=[
+            "workflow_assigned_ids_example",
+        ],
+        workflow_blocked_ids=[
+            "workflow_blocked_ids_example",
+        ],
+    ) # CreateListingRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Create a listing and fan out crosspost jobs across platforms.
-        api_response = api_instance.create_listing()
+        api_response = api_instance.create_listing(create_listing_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling ListingsApi->create_listing: %s\n" % e)
@@ -389,7 +494,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_listing_request** | **CreateListingRequest**|  |
 
 ### Return type
 
@@ -401,7 +509,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -420,7 +528,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_listing_bulk**
-> CreateListingBulkResponse create_listing_bulk()
+> CreateListingBulkResponse create_listing_bulk(create_listing_bulk_request)
 
 Create up to 50 listings in one call, with a result per item.
 
@@ -434,6 +542,7 @@ Each item is a POST /v1/listings body plus a required `clientReferenceId` (your 
 import time
 import crossly
 from crossly.api import listings_api
+from crossly.model.listing.create_listing_bulk_request import CreateListingBulkRequest
 from crossly.model.listing.create_listing_bulk_response import CreateListingBulkResponse
 from crossly.model.common.error import Error
 from pprint import pprint
@@ -457,11 +566,16 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = listings_api.ListingsApi(api_client)
+    create_listing_bulk_request = CreateListingBulkRequest(
+        items=[
+            None,
+        ],
+    ) # CreateListingBulkRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Create up to 50 listings in one call, with a result per item.
-        api_response = api_instance.create_listing_bulk()
+        api_response = api_instance.create_listing_bulk(create_listing_bulk_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling ListingsApi->create_listing_bulk: %s\n" % e)
@@ -469,7 +583,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_listing_bulk_request** | **CreateListingBulkRequest**|  |
 
 ### Return type
 
@@ -481,7 +598,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -500,7 +617,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_listing_bulk_check_status**
-> CreateListingBulkDeleteResponse create_listing_bulk_check_status()
+> CreateListingBulkDeleteResponse create_listing_bulk_check_status(create_listing_bulk_delete_request)
 
 Check listing status on platforms
 
@@ -514,6 +631,7 @@ import crossly
 from crossly.api import listings_api
 from crossly.model.listing.create_listing_bulk_delete_response import CreateListingBulkDeleteResponse
 from crossly.model.common.error import Error
+from crossly.model.listing.create_listing_bulk_delete_request import CreateListingBulkDeleteRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -535,11 +653,37 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = listings_api.ListingsApi(api_client)
+    create_listing_bulk_delete_request = CreateListingBulkDeleteRequest(
+        listing_ids=[
+            "listing_ids_example",
+        ],
+        allow_live=True,
+        dry_run=True,
+        filters=CreateListingBulkDeleteRequestFilters(
+            listed_more_than_days=3.14,
+            no_sale_days=3.14,
+            price_min=3.14,
+            price_max=3.14,
+            views_less_than=3.14,
+            favorites_less_than=3.14,
+            quantity_available_less_than_or_equal=3.14,
+            listed_on_less_than=3.14,
+            listed_on_at_least=3.14,
+            brand_contains="brand_contains_example",
+            has_any_labels=[
+                "has_any_labels_example",
+            ],
+            has_none_labels=[
+                "has_none_labels_example",
+            ],
+            condition="condition_example",
+        ),
+    ) # CreateListingBulkDeleteRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Check listing status on platforms
-        api_response = api_instance.create_listing_bulk_check_status()
+        api_response = api_instance.create_listing_bulk_check_status(create_listing_bulk_delete_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling ListingsApi->create_listing_bulk_check_status: %s\n" % e)
@@ -547,7 +691,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_listing_bulk_delete_request** | **CreateListingBulkDeleteRequest**|  |
 
 ### Return type
 
@@ -559,7 +706,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -578,7 +725,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_listing_bulk_crosspost**
-> CreateListingBulkDeleteResponse create_listing_bulk_crosspost()
+> CreateListingBulkDeleteResponse create_listing_bulk_crosspost(create_listing_bulk_relist_request)
 
 Bulk crosspost (no delist phase)
 
@@ -591,6 +738,7 @@ import time
 import crossly
 from crossly.api import listings_api
 from crossly.model.listing.create_listing_bulk_delete_response import CreateListingBulkDeleteResponse
+from crossly.model.listing.create_listing_bulk_relist_request import CreateListingBulkRelistRequest
 from crossly.model.common.error import Error
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -613,11 +761,39 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = listings_api.ListingsApi(api_client)
+    create_listing_bulk_relist_request = CreateListingBulkRelistRequest(
+        listing_ids=[
+            "listing_ids_example",
+        ],
+        platforms=[
+            "platforms_example",
+        ],
+        confirm_over_free_quota=True,
+        filters=CreateListingBulkDeleteRequestFilters(
+            listed_more_than_days=3.14,
+            no_sale_days=3.14,
+            price_min=3.14,
+            price_max=3.14,
+            views_less_than=3.14,
+            favorites_less_than=3.14,
+            quantity_available_less_than_or_equal=3.14,
+            listed_on_less_than=3.14,
+            listed_on_at_least=3.14,
+            brand_contains="brand_contains_example",
+            has_any_labels=[
+                "has_any_labels_example",
+            ],
+            has_none_labels=[
+                "has_none_labels_example",
+            ],
+            condition="condition_example",
+        ),
+    ) # CreateListingBulkRelistRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Bulk crosspost (no delist phase)
-        api_response = api_instance.create_listing_bulk_crosspost()
+        api_response = api_instance.create_listing_bulk_crosspost(create_listing_bulk_relist_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling ListingsApi->create_listing_bulk_crosspost: %s\n" % e)
@@ -625,7 +801,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_listing_bulk_relist_request** | **CreateListingBulkRelistRequest**|  |
 
 ### Return type
 
@@ -637,7 +816,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -656,7 +835,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_listing_bulk_delete**
-> CreateListingBulkDeleteResponse create_listing_bulk_delete()
+> CreateListingBulkDeleteResponse create_listing_bulk_delete(create_listing_bulk_delete_request)
 
 Bulk archive + delist
 
@@ -670,6 +849,7 @@ import crossly
 from crossly.api import listings_api
 from crossly.model.listing.create_listing_bulk_delete_response import CreateListingBulkDeleteResponse
 from crossly.model.common.error import Error
+from crossly.model.listing.create_listing_bulk_delete_request import CreateListingBulkDeleteRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -691,11 +871,37 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = listings_api.ListingsApi(api_client)
+    create_listing_bulk_delete_request = CreateListingBulkDeleteRequest(
+        listing_ids=[
+            "listing_ids_example",
+        ],
+        allow_live=True,
+        dry_run=True,
+        filters=CreateListingBulkDeleteRequestFilters(
+            listed_more_than_days=3.14,
+            no_sale_days=3.14,
+            price_min=3.14,
+            price_max=3.14,
+            views_less_than=3.14,
+            favorites_less_than=3.14,
+            quantity_available_less_than_or_equal=3.14,
+            listed_on_less_than=3.14,
+            listed_on_at_least=3.14,
+            brand_contains="brand_contains_example",
+            has_any_labels=[
+                "has_any_labels_example",
+            ],
+            has_none_labels=[
+                "has_none_labels_example",
+            ],
+            condition="condition_example",
+        ),
+    ) # CreateListingBulkDeleteRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Bulk archive + delist
-        api_response = api_instance.create_listing_bulk_delete()
+        api_response = api_instance.create_listing_bulk_delete(create_listing_bulk_delete_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling ListingsApi->create_listing_bulk_delete: %s\n" % e)
@@ -703,7 +909,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_listing_bulk_delete_request** | **CreateListingBulkDeleteRequest**|  |
 
 ### Return type
 
@@ -715,7 +924,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -734,7 +943,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_listing_bulk_delist**
-> CreateListingBulkDeleteResponse create_listing_bulk_delist()
+> CreateListingBulkDeleteResponse create_listing_bulk_delist(create_listing_bulk_delete_request)
 
 Bulk delist from platforms
 
@@ -748,6 +957,7 @@ import crossly
 from crossly.api import listings_api
 from crossly.model.listing.create_listing_bulk_delete_response import CreateListingBulkDeleteResponse
 from crossly.model.common.error import Error
+from crossly.model.listing.create_listing_bulk_delete_request import CreateListingBulkDeleteRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -769,11 +979,37 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = listings_api.ListingsApi(api_client)
+    create_listing_bulk_delete_request = CreateListingBulkDeleteRequest(
+        listing_ids=[
+            "listing_ids_example",
+        ],
+        allow_live=True,
+        dry_run=True,
+        filters=CreateListingBulkDeleteRequestFilters(
+            listed_more_than_days=3.14,
+            no_sale_days=3.14,
+            price_min=3.14,
+            price_max=3.14,
+            views_less_than=3.14,
+            favorites_less_than=3.14,
+            quantity_available_less_than_or_equal=3.14,
+            listed_on_less_than=3.14,
+            listed_on_at_least=3.14,
+            brand_contains="brand_contains_example",
+            has_any_labels=[
+                "has_any_labels_example",
+            ],
+            has_none_labels=[
+                "has_none_labels_example",
+            ],
+            condition="condition_example",
+        ),
+    ) # CreateListingBulkDeleteRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Bulk delist from platforms
-        api_response = api_instance.create_listing_bulk_delist()
+        api_response = api_instance.create_listing_bulk_delist(create_listing_bulk_delete_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling ListingsApi->create_listing_bulk_delist: %s\n" % e)
@@ -781,7 +1017,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_listing_bulk_delete_request** | **CreateListingBulkDeleteRequest**|  |
 
 ### Return type
 
@@ -793,7 +1032,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -812,7 +1051,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_listing_bulk_delist_preview**
-> CreateListingBulkDelistPreviewResponse create_listing_bulk_delist_preview()
+> CreateListingBulkDelistPreviewResponse create_listing_bulk_delist_preview(create_listing_bulk_delete_request)
 
 Preview which marketplaces a delist would touch
 
@@ -826,6 +1065,7 @@ import crossly
 from crossly.api import listings_api
 from crossly.model.listing.create_listing_bulk_delist_preview_response import CreateListingBulkDelistPreviewResponse
 from crossly.model.common.error import Error
+from crossly.model.listing.create_listing_bulk_delete_request import CreateListingBulkDeleteRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -847,11 +1087,37 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = listings_api.ListingsApi(api_client)
+    create_listing_bulk_delete_request = CreateListingBulkDeleteRequest(
+        listing_ids=[
+            "listing_ids_example",
+        ],
+        allow_live=True,
+        dry_run=True,
+        filters=CreateListingBulkDeleteRequestFilters(
+            listed_more_than_days=3.14,
+            no_sale_days=3.14,
+            price_min=3.14,
+            price_max=3.14,
+            views_less_than=3.14,
+            favorites_less_than=3.14,
+            quantity_available_less_than_or_equal=3.14,
+            listed_on_less_than=3.14,
+            listed_on_at_least=3.14,
+            brand_contains="brand_contains_example",
+            has_any_labels=[
+                "has_any_labels_example",
+            ],
+            has_none_labels=[
+                "has_none_labels_example",
+            ],
+            condition="condition_example",
+        ),
+    ) # CreateListingBulkDeleteRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Preview which marketplaces a delist would touch
-        api_response = api_instance.create_listing_bulk_delist_preview()
+        api_response = api_instance.create_listing_bulk_delist_preview(create_listing_bulk_delete_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling ListingsApi->create_listing_bulk_delist_preview: %s\n" % e)
@@ -859,7 +1125,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_listing_bulk_delete_request** | **CreateListingBulkDeleteRequest**|  |
 
 ### Return type
 
@@ -871,7 +1140,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -890,7 +1159,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_listing_bulk_hard_delete**
-> CreateListingBulkHardDeleteResponse create_listing_bulk_hard_delete()
+> CreateListingBulkHardDeleteResponse create_listing_bulk_hard_delete(create_listing_bulk_delete_request)
 
 Permanently delete listings (live ones need allowLive)
 
@@ -903,6 +1172,7 @@ import time
 import crossly
 from crossly.api import listings_api
 from crossly.model.common.error import Error
+from crossly.model.listing.create_listing_bulk_delete_request import CreateListingBulkDeleteRequest
 from crossly.model.listing.create_listing_bulk_hard_delete_response import CreateListingBulkHardDeleteResponse
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -925,11 +1195,37 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = listings_api.ListingsApi(api_client)
+    create_listing_bulk_delete_request = CreateListingBulkDeleteRequest(
+        listing_ids=[
+            "listing_ids_example",
+        ],
+        allow_live=True,
+        dry_run=True,
+        filters=CreateListingBulkDeleteRequestFilters(
+            listed_more_than_days=3.14,
+            no_sale_days=3.14,
+            price_min=3.14,
+            price_max=3.14,
+            views_less_than=3.14,
+            favorites_less_than=3.14,
+            quantity_available_less_than_or_equal=3.14,
+            listed_on_less_than=3.14,
+            listed_on_at_least=3.14,
+            brand_contains="brand_contains_example",
+            has_any_labels=[
+                "has_any_labels_example",
+            ],
+            has_none_labels=[
+                "has_none_labels_example",
+            ],
+            condition="condition_example",
+        ),
+    ) # CreateListingBulkDeleteRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Permanently delete listings (live ones need allowLive)
-        api_response = api_instance.create_listing_bulk_hard_delete()
+        api_response = api_instance.create_listing_bulk_hard_delete(create_listing_bulk_delete_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling ListingsApi->create_listing_bulk_hard_delete: %s\n" % e)
@@ -937,7 +1233,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_listing_bulk_delete_request** | **CreateListingBulkDeleteRequest**|  |
 
 ### Return type
 
@@ -949,7 +1248,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -968,7 +1267,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_listing_bulk_relist**
-> CreateListingBulkDeleteResponse create_listing_bulk_relist()
+> CreateListingBulkDeleteResponse create_listing_bulk_relist(create_listing_bulk_relist_request)
 
 Bulk relist across platforms
 
@@ -981,6 +1280,7 @@ import time
 import crossly
 from crossly.api import listings_api
 from crossly.model.listing.create_listing_bulk_delete_response import CreateListingBulkDeleteResponse
+from crossly.model.listing.create_listing_bulk_relist_request import CreateListingBulkRelistRequest
 from crossly.model.common.error import Error
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -1003,11 +1303,39 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = listings_api.ListingsApi(api_client)
+    create_listing_bulk_relist_request = CreateListingBulkRelistRequest(
+        listing_ids=[
+            "listing_ids_example",
+        ],
+        platforms=[
+            "platforms_example",
+        ],
+        confirm_over_free_quota=True,
+        filters=CreateListingBulkDeleteRequestFilters(
+            listed_more_than_days=3.14,
+            no_sale_days=3.14,
+            price_min=3.14,
+            price_max=3.14,
+            views_less_than=3.14,
+            favorites_less_than=3.14,
+            quantity_available_less_than_or_equal=3.14,
+            listed_on_less_than=3.14,
+            listed_on_at_least=3.14,
+            brand_contains="brand_contains_example",
+            has_any_labels=[
+                "has_any_labels_example",
+            ],
+            has_none_labels=[
+                "has_none_labels_example",
+            ],
+            condition="condition_example",
+        ),
+    ) # CreateListingBulkRelistRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Bulk relist across platforms
-        api_response = api_instance.create_listing_bulk_relist()
+        api_response = api_instance.create_listing_bulk_relist(create_listing_bulk_relist_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling ListingsApi->create_listing_bulk_relist: %s\n" % e)
@@ -1015,7 +1343,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_listing_bulk_relist_request** | **CreateListingBulkRelistRequest**|  |
 
 ### Return type
 
@@ -1027,7 +1358,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -1046,7 +1377,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_listing_bulk_update**
-> CreateListingBulkUpdateResponse create_listing_bulk_update()
+> CreateListingBulkUpdateResponse create_listing_bulk_update(create_listing_bulk_update_request)
 
 Bulk update listing fields
 
@@ -1060,6 +1391,7 @@ import crossly
 from crossly.api import listings_api
 from crossly.model.common.error import Error
 from crossly.model.listing.create_listing_bulk_update_response import CreateListingBulkUpdateResponse
+from crossly.model.listing.create_listing_bulk_update_request import CreateListingBulkUpdateRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -1081,11 +1413,56 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = listings_api.ListingsApi(api_client)
+    create_listing_bulk_update_request = CreateListingBulkUpdateRequest(
+        listing_ids=[
+            "listing_ids_example",
+        ],
+        updates=CreateListingBulkUpdateRequestUpdates(
+            title=CreateListingBulkUpdateRequestUpdatesTitle(
+                action="set",
+                value="value_example",
+                find="find_example",
+                replace="replace_example",
+            ),
+            description=CreateListingBulkUpdateRequestUpdatesTitle(
+                action="set",
+                value="value_example",
+                find="find_example",
+                replace="replace_example",
+            ),
+            price=CreateListingBulkUpdateRequestUpdatesPrice(
+                action="set",
+                value=3.14,
+                rounding="none",
+            ),
+        ),
+        allow_live=True,
+        dry_run=True,
+        filters=CreateListingBulkDeleteRequestFilters(
+            listed_more_than_days=3.14,
+            no_sale_days=3.14,
+            price_min=3.14,
+            price_max=3.14,
+            views_less_than=3.14,
+            favorites_less_than=3.14,
+            quantity_available_less_than_or_equal=3.14,
+            listed_on_less_than=3.14,
+            listed_on_at_least=3.14,
+            brand_contains="brand_contains_example",
+            has_any_labels=[
+                "has_any_labels_example",
+            ],
+            has_none_labels=[
+                "has_none_labels_example",
+            ],
+            condition="condition_example",
+        ),
+    ) # CreateListingBulkUpdateRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Bulk update listing fields
-        api_response = api_instance.create_listing_bulk_update()
+        api_response = api_instance.create_listing_bulk_update(create_listing_bulk_update_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling ListingsApi->create_listing_bulk_update: %s\n" % e)
@@ -1093,7 +1470,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_listing_bulk_update_request** | **CreateListingBulkUpdateRequest**|  |
 
 ### Return type
 
@@ -1105,7 +1485,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -1124,7 +1504,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_listing_by_id**
-> CreateListingByIdResponse create_listing_by_id()
+> CreateListingByIdResponse create_listing_by_id(create_listing_by_id_request)
 
 Fetch hydrated listings by ID
 
@@ -1137,6 +1517,7 @@ import time
 import crossly
 from crossly.api import listings_api
 from crossly.model.listing.create_listing_by_id_response import CreateListingByIdResponse
+from crossly.model.listing.create_listing_by_id_request import CreateListingByIdRequest
 from crossly.model.common.error import Error
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -1159,11 +1540,16 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = listings_api.ListingsApi(api_client)
+    create_listing_by_id_request = CreateListingByIdRequest(
+        ids=[
+            "ids_example",
+        ],
+    ) # CreateListingByIdRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Fetch hydrated listings by ID
-        api_response = api_instance.create_listing_by_id()
+        api_response = api_instance.create_listing_by_id(create_listing_by_id_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling ListingsApi->create_listing_by_id: %s\n" % e)
@@ -1171,7 +1557,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_listing_by_id_request** | **CreateListingByIdRequest**|  |
 
 ### Return type
 
@@ -1183,7 +1572,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -1214,6 +1603,7 @@ Check whether the seller already owns something matching this title/photo, and w
 import time
 import crossly
 from crossly.api import listings_api
+from crossly.model.listing.create_listing_check_duplicate_request import CreateListingCheckDuplicateRequest
 from crossly.model.common.error import Error
 from crossly.model.listing.create_listing_check_duplicate_response import CreateListingCheckDuplicateResponse
 from pprint import pprint
@@ -1237,11 +1627,19 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = listings_api.ListingsApi(api_client)
+    create_listing_check_duplicate_request = CreateListingCheckDuplicateRequest(
+        title="title_example",
+        images=[
+            "images_example",
+        ],
+        size="size_example",
+    ) # CreateListingCheckDuplicateRequest |  (optional)
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
+    # and optional values
     try:
         # Check whether the seller already owns something matching this title/photo, and what to do about it.
-        api_response = api_instance.create_listing_check_duplicate()
+        api_response = api_instance.create_listing_check_duplicate(create_listing_check_duplicate_request=create_listing_check_duplicate_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling ListingsApi->create_listing_check_duplicate: %s\n" % e)
@@ -1249,7 +1647,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_listing_check_duplicate_request** | **CreateListingCheckDuplicateRequest**|  | [optional]
 
 ### Return type
 
@@ -1261,7 +1662,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -1280,7 +1681,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_listing_combine**
-> CreateListingCombineResponse create_listing_combine()
+> CreateListingCombineResponse create_listing_combine(create_listing_merge_request)
 
 Combine duplicate listings into one: sums their stock, delists and archives the rest.
 
@@ -1293,6 +1694,7 @@ import time
 import crossly
 from crossly.api import listings_api
 from crossly.model.common.error import Error
+from crossly.model.listing.create_listing_merge_request import CreateListingMergeRequest
 from crossly.model.listing.create_listing_combine_response import CreateListingCombineResponse
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -1315,11 +1717,17 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = listings_api.ListingsApi(api_client)
+    create_listing_merge_request = CreateListingMergeRequest(
+        keep_listing_id="keep_listing_id_example",
+        merge_listing_ids=[
+            "merge_listing_ids_example",
+        ],
+    ) # CreateListingMergeRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Combine duplicate listings into one: sums their stock, delists and archives the rest.
-        api_response = api_instance.create_listing_combine()
+        api_response = api_instance.create_listing_combine(create_listing_merge_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling ListingsApi->create_listing_combine: %s\n" % e)
@@ -1327,7 +1735,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_listing_merge_request** | **CreateListingMergeRequest**|  |
 
 ### Return type
 
@@ -1339,7 +1750,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -1358,7 +1769,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_listing_discrepancy_resolve**
-> CreateListingDiscrepancyResolveResponse create_listing_discrepancy_resolve(id, discrepancy_id)
+> CreateListingDiscrepancyResolveResponse create_listing_discrepancy_resolve(id, discrepancy_id, create_listing_discrepancy_resolve_request)
 
 Resolve a detected marketplace-drift discrepancy: accept the platform value, push ours back, relist to apply it, or dismiss.
 
@@ -1371,6 +1782,7 @@ import time
 import crossly
 from crossly.api import listings_api
 from crossly.model.listing.create_listing_discrepancy_resolve_response import CreateListingDiscrepancyResolveResponse
+from crossly.model.listing.create_listing_discrepancy_resolve_request import CreateListingDiscrepancyResolveRequest
 from crossly.model.common.error import Error
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -1395,11 +1807,14 @@ with crossly.ApiClient(configuration) as api_client:
     api_instance = listings_api.ListingsApi(api_client)
     id = "id_example" # str | 
     discrepancy_id = "discrepancyId_example" # str | 
+    create_listing_discrepancy_resolve_request = CreateListingDiscrepancyResolveRequest(
+        action="relist",
+    ) # CreateListingDiscrepancyResolveRequest | 
 
     # example passing only required values which don't have defaults set
     try:
         # Resolve a detected marketplace-drift discrepancy: accept the platform value, push ours back, relist to apply it, or dismiss.
-        api_response = api_instance.create_listing_discrepancy_resolve(id, discrepancy_id)
+        api_response = api_instance.create_listing_discrepancy_resolve(id, discrepancy_id, create_listing_discrepancy_resolve_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling ListingsApi->create_listing_discrepancy_resolve: %s\n" % e)
@@ -1412,6 +1827,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
  **discrepancy_id** | **str**|  |
+ **create_listing_discrepancy_resolve_request** | **CreateListingDiscrepancyResolveRequest**|  |
 
 ### Return type
 
@@ -1423,7 +1839,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -1442,7 +1858,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_listing_import_by_url**
-> CreateListingImportByUrlResponse create_listing_import_by_url(id)
+> CreateListingImportByUrlResponse create_listing_import_by_url(id, create_listing_import_by_url_request)
 
 Attach a real platform listing to this listing by pasting its live URL.
 
@@ -1454,6 +1870,7 @@ Attach a real platform listing to this listing by pasting its live URL.
 import time
 import crossly
 from crossly.api import listings_api
+from crossly.model.listing.create_listing_import_by_url_request import CreateListingImportByUrlRequest
 from crossly.model.common.error import Error
 from crossly.model.listing.create_listing_import_by_url_response import CreateListingImportByUrlResponse
 from pprint import pprint
@@ -1478,11 +1895,16 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = listings_api.ListingsApi(api_client)
     id = "id_example" # str | 
+    create_listing_import_by_url_request = CreateListingImportByUrlRequest(
+        platform="platform_example",
+        url="url_example",
+        account_slot=3.14,
+    ) # CreateListingImportByUrlRequest | 
 
     # example passing only required values which don't have defaults set
     try:
         # Attach a real platform listing to this listing by pasting its live URL.
-        api_response = api_instance.create_listing_import_by_url(id)
+        api_response = api_instance.create_listing_import_by_url(id, create_listing_import_by_url_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling ListingsApi->create_listing_import_by_url: %s\n" % e)
@@ -1494,6 +1916,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **create_listing_import_by_url_request** | **CreateListingImportByUrlRequest**|  |
 
 ### Return type
 
@@ -1505,7 +1928,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -1524,7 +1947,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_listing_magic_fill**
-> CreateListingMagicFillResponse create_listing_magic_fill(id)
+> CreateListingMagicFillResponse create_listing_magic_fill(id, create_listing_magic_fill_request)
 
 Auto-fill empty fields on one platform tab from the master listing + AI/deterministic taxonomy resolution.
 
@@ -1537,6 +1960,7 @@ import time
 import crossly
 from crossly.api import listings_api
 from crossly.model.listing.create_listing_magic_fill_response import CreateListingMagicFillResponse
+from crossly.model.listing.create_listing_magic_fill_request import CreateListingMagicFillRequest
 from crossly.model.common.error import Error
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -1560,11 +1984,15 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = listings_api.ListingsApi(api_client)
     id = "id_example" # str | 
+    create_listing_magic_fill_request = CreateListingMagicFillRequest(
+        platform="platform_example",
+        note="note_example",
+    ) # CreateListingMagicFillRequest | 
 
     # example passing only required values which don't have defaults set
     try:
         # Auto-fill empty fields on one platform tab from the master listing + AI/deterministic taxonomy resolution.
-        api_response = api_instance.create_listing_magic_fill(id)
+        api_response = api_instance.create_listing_magic_fill(id, create_listing_magic_fill_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling ListingsApi->create_listing_magic_fill: %s\n" % e)
@@ -1576,6 +2004,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **create_listing_magic_fill_request** | **CreateListingMagicFillRequest**|  |
 
 ### Return type
 
@@ -1587,7 +2016,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -1606,7 +2035,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_listing_merge**
-> CreateListingMergeResponse create_listing_merge()
+> CreateListingMergeResponse create_listing_merge(create_listing_merge_request)
 
 Merge the same item listed on different marketplaces into one listing; all stay live.
 
@@ -1620,6 +2049,7 @@ import crossly
 from crossly.api import listings_api
 from crossly.model.common.error import Error
 from crossly.model.listing.create_listing_merge_response import CreateListingMergeResponse
+from crossly.model.listing.create_listing_merge_request import CreateListingMergeRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -1641,11 +2071,17 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = listings_api.ListingsApi(api_client)
+    create_listing_merge_request = CreateListingMergeRequest(
+        keep_listing_id="keep_listing_id_example",
+        merge_listing_ids=[
+            "merge_listing_ids_example",
+        ],
+    ) # CreateListingMergeRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Merge the same item listed on different marketplaces into one listing; all stay live.
-        api_response = api_instance.create_listing_merge()
+        api_response = api_instance.create_listing_merge(create_listing_merge_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling ListingsApi->create_listing_merge: %s\n" % e)
@@ -1653,7 +2089,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_listing_merge_request** | **CreateListingMergeRequest**|  |
 
 ### Return type
 
@@ -1665,7 +2104,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -1684,7 +2123,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_listing_tag_bulk**
-> CreateListingTagBulkResponse create_listing_tag_bulk()
+> CreateListingTagBulkResponse create_listing_tag_bulk(create_listing_tag_bulk_request)
 
 Add and/or remove tags on many listings (yours only; max 30 tags a listing, 40 chars a tag). `dryRun` reports what would change.
 
@@ -1696,6 +2135,7 @@ Add and/or remove tags on many listings (yours only; max 30 tags a listing, 40 c
 import time
 import crossly
 from crossly.api import listings_api
+from crossly.model.listing.create_listing_tag_bulk_request import CreateListingTagBulkRequest
 from crossly.model.listing.create_listing_tag_bulk_response import CreateListingTagBulkResponse
 from crossly.model.common.error import Error
 from pprint import pprint
@@ -1719,11 +2159,23 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = listings_api.ListingsApi(api_client)
+    create_listing_tag_bulk_request = CreateListingTagBulkRequest(
+        listing_ids=[
+            "listing_ids_example",
+        ],
+        add=[
+            "add_example",
+        ],
+        remove=[
+            "remove_example",
+        ],
+        dry_run=True,
+    ) # CreateListingTagBulkRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Add and/or remove tags on many listings (yours only; max 30 tags a listing, 40 chars a tag). `dryRun` reports what would change.
-        api_response = api_instance.create_listing_tag_bulk()
+        api_response = api_instance.create_listing_tag_bulk(create_listing_tag_bulk_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling ListingsApi->create_listing_tag_bulk: %s\n" % e)
@@ -1731,7 +2183,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_listing_tag_bulk_request** | **CreateListingTagBulkRequest**|  |
 
 ### Return type
 
@@ -1743,7 +2198,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -1762,7 +2217,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_listing_tag_rename**
-> CreateListingTagRenameResponse create_listing_tag_rename()
+> CreateListingTagRenameResponse create_listing_tag_rename(create_listing_tag_rename_request)
 
 Rename a tag on every listing; merges into `to` when it already exists.
 
@@ -1776,6 +2231,7 @@ import crossly
 from crossly.api import listings_api
 from crossly.model.listing.create_listing_tag_rename_response import CreateListingTagRenameResponse
 from crossly.model.common.error import Error
+from crossly.model.listing.create_listing_tag_rename_request import CreateListingTagRenameRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -1797,11 +2253,15 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = listings_api.ListingsApi(api_client)
+    create_listing_tag_rename_request = CreateListingTagRenameRequest(
+        _from="_from_example",
+        to="to_example",
+    ) # CreateListingTagRenameRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Rename a tag on every listing; merges into `to` when it already exists.
-        api_response = api_instance.create_listing_tag_rename()
+        api_response = api_instance.create_listing_tag_rename(create_listing_tag_rename_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling ListingsApi->create_listing_tag_rename: %s\n" % e)
@@ -1809,7 +2269,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_listing_tag_rename_request** | **CreateListingTagRenameRequest**|  |
 
 ### Return type
 
@@ -1821,7 +2284,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -1840,7 +2303,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_live_stream**
-> LiveStreamResponse create_live_stream()
+> LiveStreamResponse create_live_stream(create_live_stream_request)
 
 Schedule a live show: title, start time, optional cover, category and the listings to feature (becomes the lineup, in order).
 
@@ -1854,6 +2317,7 @@ import crossly
 from crossly.api import listings_api
 from crossly.model.common.error import Error
 from crossly.model.common.live_stream_response import LiveStreamResponse
+from crossly.model.live.create_live_stream_request import CreateLiveStreamRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -1875,11 +2339,21 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = listings_api.ListingsApi(api_client)
+    create_live_stream_request = CreateLiveStreamRequest(
+        title="title_example",
+        scheduled_at="scheduled_at_example",
+        description="description_example",
+        cover_image_url="cover_image_url_example",
+        category="category_example",
+        platform_listing_ids=[
+            "platform_listing_ids_example",
+        ],
+    ) # CreateLiveStreamRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Schedule a live show: title, start time, optional cover, category and the listings to feature (becomes the lineup, in order).
-        api_response = api_instance.create_live_stream()
+        api_response = api_instance.create_live_stream(create_live_stream_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling ListingsApi->create_live_stream: %s\n" % e)
@@ -1887,7 +2361,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_live_stream_request** | **CreateLiveStreamRequest**|  |
 
 ### Return type
 
@@ -1899,7 +2376,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -2328,7 +2805,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_passport**
-> PassportResponse create_passport()
+> PassportResponse create_passport(create_passport_request)
 
 Register a product passport for a Crossly listing or an inventory item you sell, optionally bound to an NFC tag UID (hex). Active at once. Returns the URL to write to the NFC tag or print as a QR; ownership then follows the item’s sales. For several items with photos and labels, use the drafts flow (POST /passports/drafts).
 
@@ -2342,6 +2819,7 @@ import crossly
 from crossly.api import listings_api
 from crossly.model.common.passport_response import PassportResponse
 from crossly.model.common.error import Error
+from crossly.model.passport.create_passport_request import CreatePassportRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -2363,11 +2841,16 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = listings_api.ListingsApi(api_client)
+    create_passport_request = CreatePassportRequest(
+        platform_listing_id="platform_listing_id_example",
+        inventory_item_id="inventory_item_id_example",
+        tag_uid="tag_uid_example",
+    ) # CreatePassportRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Register a product passport for a Crossly listing or an inventory item you sell, optionally bound to an NFC tag UID (hex). Active at once. Returns the URL to write to the NFC tag or print as a QR; ownership then follows the item’s sales. For several items with photos and labels, use the drafts flow (POST /passports/drafts).
-        api_response = api_instance.create_passport()
+        api_response = api_instance.create_passport(create_passport_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling ListingsApi->create_passport: %s\n" % e)
@@ -2375,7 +2858,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_passport_request** | **CreatePassportRequest**|  |
 
 ### Return type
 
@@ -2387,7 +2873,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -2420,6 +2906,7 @@ import crossly
 from crossly.api import listings_api
 from crossly.model.common.error import Error
 from crossly.model.common.passport_draft_response import PassportDraftResponse
+from crossly.model.passport.create_passport_draft_request import CreatePassportDraftRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -2441,11 +2928,20 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = listings_api.ListingsApi(api_client)
+    create_passport_draft_request = CreatePassportDraftRequest(
+        inventory_item_ids=[
+            "inventory_item_ids_example",
+        ],
+        platform_listing_ids=[
+            "platform_listing_ids_example",
+        ],
+    ) # CreatePassportDraftRequest |  (optional)
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
+    # and optional values
     try:
         # Start a passport draft for up to 100 inventory items (or Crossly listings): one draft passport per item with its code reserved. Items whose every unit already has a passport come back in skipped.
-        api_response = api_instance.create_passport_draft()
+        api_response = api_instance.create_passport_draft(create_passport_draft_request=create_passport_draft_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling ListingsApi->create_passport_draft: %s\n" % e)
@@ -2453,7 +2949,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_passport_draft_request** | **CreatePassportDraftRequest**|  | [optional]
 
 ### Return type
 
@@ -2465,7 +2964,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -2661,6 +3160,7 @@ import time
 import crossly
 from crossly.api import listings_api
 from crossly.model.common.error import Error
+from crossly.model.passport.create_passport_print_request import CreatePassportPrintRequest
 from crossly.model.passport.create_passport_print_response import CreatePassportPrintResponse
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -2683,11 +3183,22 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = listings_api.ListingsApi(api_client)
+    create_passport_print_request = CreatePassportPrintRequest(
+        passport_ids=[
+            "passport_ids_example",
+        ],
+        template="template_example",
+        agent_id="agent_id_example",
+        printer_name="printer_name_example",
+        copies=3.14,
+        pdf_only=True,
+    ) # CreatePassportPrintRequest |  (optional)
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
+    # and optional values
     try:
         # Print passport labels: sent to your printer agent (the Crossly desktop app includes one) when it is online and prints the template, else a signed PDF link with the reason. Templates: sticker-2in, sticker-1in, label-4x6, hang-tag, sheet-letter, sheet-a4, transfer-card.
-        api_response = api_instance.create_passport_print()
+        api_response = api_instance.create_passport_print(create_passport_print_request=create_passport_print_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling ListingsApi->create_passport_print: %s\n" % e)
@@ -2695,7 +3206,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_passport_print_request** | **CreatePassportPrintRequest**|  | [optional]
 
 ### Return type
 
@@ -2707,7 +3221,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -2808,7 +3322,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_passport_tag**
-> PassportResponse create_passport_tag(id)
+> PassportResponse create_passport_tag(id, create_passport_tag_request)
 
 Bind (or re-bind) a passport to the NFC tag you wrote its nfcUrl to: the tag UID (hex), and whether you locked the tag read-only. Refused once the item has sold, for a locked tag, or a tag already on another item.
 
@@ -2822,6 +3336,7 @@ import crossly
 from crossly.api import listings_api
 from crossly.model.common.passport_response import PassportResponse
 from crossly.model.common.error import Error
+from crossly.model.passport.create_passport_tag_request import CreatePassportTagRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -2844,11 +3359,16 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = listings_api.ListingsApi(api_client)
     id = "id_example" # str | 
+    create_passport_tag_request = CreatePassportTagRequest(
+        tag_uid="tag_uid_example",
+        locked=True,
+        written=True,
+    ) # CreatePassportTagRequest | 
 
     # example passing only required values which don't have defaults set
     try:
         # Bind (or re-bind) a passport to the NFC tag you wrote its nfcUrl to: the tag UID (hex), and whether you locked the tag read-only. Refused once the item has sold, for a locked tag, or a tag already on another item.
-        api_response = api_instance.create_passport_tag(id)
+        api_response = api_instance.create_passport_tag(id, create_passport_tag_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling ListingsApi->create_passport_tag: %s\n" % e)
@@ -2860,6 +3380,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **create_passport_tag_request** | **CreatePassportTagRequest**|  |
 
 ### Return type
 
@@ -2871,7 +3392,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -2890,7 +3411,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_rental_bulk_rentable**
-> CreateRentalBulkRentableResponse create_rental_bulk_rentable()
+> CreateRentalBulkRentableResponse create_rental_bulk_rentable(create_rental_bulk_rentable_request)
 
 Make up to 200 Crossly listings rentable with the same options (a day rate, or a share of each price).
 
@@ -2902,6 +3423,7 @@ Make up to 200 Crossly listings rentable with the same options (a day rate, or a
 import time
 import crossly
 from crossly.api import listings_api
+from crossly.model.rental.create_rental_bulk_rentable_request import CreateRentalBulkRentableRequest
 from crossly.model.common.error import Error
 from crossly.model.rental.create_rental_bulk_rentable_response import CreateRentalBulkRentableResponse
 from pprint import pprint
@@ -2925,11 +3447,20 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = listings_api.ListingsApi(api_client)
+    create_rental_bulk_rentable_request = CreateRentalBulkRentableRequest(
+        listing_ids=[
+            "listing_ids_example",
+        ],
+        options={
+            "key": None,
+        },
+        percent_of_price_bps=3.14,
+    ) # CreateRentalBulkRentableRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Make up to 200 Crossly listings rentable with the same options (a day rate, or a share of each price).
-        api_response = api_instance.create_rental_bulk_rentable()
+        api_response = api_instance.create_rental_bulk_rentable(create_rental_bulk_rentable_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling ListingsApi->create_rental_bulk_rentable: %s\n" % e)
@@ -2937,7 +3468,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_rental_bulk_rentable_request** | **CreateRentalBulkRentableRequest**|  |
 
 ### Return type
 
@@ -2949,7 +3483,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -3057,7 +3591,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_story**
-> CreateStoryResponse create_story()
+> CreateStoryResponse create_story(create_story_request)
 
 Share a story: 1–10 slides played in order. Each slide is a photo or video plus optional overlays (positions are fractions of the 9:16 frame). Listing stickers must be your own Crossly listings and also tag the slide; @mentions must be real shops. audience: everyone | followers; expiresInHours: 6, 12, 24 or 48.
 
@@ -3071,6 +3605,7 @@ import crossly
 from crossly.api import listings_api
 from crossly.model.common.error import Error
 from crossly.model.common.create_story_response import CreateStoryResponse
+from crossly.model.common.create_story_request import CreateStoryRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -3092,11 +3627,34 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = listings_api.ListingsApi(api_client)
+    create_story_request = CreateStoryRequest(
+        slides=[
+            CreateStoryRequestSlides(
+                media_url="media_url_example",
+                media_kind="image",
+                caption="caption_example",
+                tagged_listing_ids=[
+                    "tagged_listing_ids_example",
+                ],
+                overlays=[
+                    None,
+                ],
+                fit="cover",
+                media_transform=ListStorefrontHighlightsItemItemsMediaTransform(
+                    scale=3.14,
+                    x=3.14,
+                    y=3.14,
+                ),
+            ),
+        ],
+        audience="followers",
+        expires_in_hours=3.14,
+    ) # CreateStoryRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Share a story: 1–10 slides played in order. Each slide is a photo or video plus optional overlays (positions are fractions of the 9:16 frame). Listing stickers must be your own Crossly listings and also tag the slide; @mentions must be real shops. audience: everyone | followers; expiresInHours: 6, 12, 24 or 48.
-        api_response = api_instance.create_story()
+        api_response = api_instance.create_story(create_story_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling ListingsApi->create_story: %s\n" % e)
@@ -3104,7 +3662,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_story_request** | **CreateStoryRequest**|  |
 
 ### Return type
 
@@ -3116,7 +3677,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -3135,7 +3696,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_variation_group**
-> CreateVariationGroupResponse create_variation_group()
+> CreateVariationGroupResponse create_variation_group(create_variation_group_request)
 
 Group listings you already have: a variation (one product, an axis such as Size) or a purchase-rule group (\"buy any 3\").
 
@@ -3147,6 +3708,7 @@ Group listings you already have: a variation (one product, an axis such as Size)
 import time
 import crossly
 from crossly.api import listings_api
+from crossly.model.variation.create_variation_group_request import CreateVariationGroupRequest
 from crossly.model.common.error import Error
 from crossly.model.variation.create_variation_group_response import CreateVariationGroupResponse
 from pprint import pprint
@@ -3170,11 +3732,39 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = listings_api.ListingsApi(api_client)
+    create_variation_group_request = CreateVariationGroupRequest(
+        members=[
+            CreateVariationGroupRequestMembers(
+                listing_id="listing_id_example",
+                axis_value="axis_value_example",
+                options={
+                    "key": None,
+                },
+            ),
+        ],
+        kind="variation",
+        title="title_example",
+        axis_name="axis_name_example",
+        axes=[
+            CreateVariationGroupGenerateMatrixRequestAxes(
+                name="name_example",
+                values=[
+                    "values_example",
+                ],
+            ),
+        ],
+        rule=CreateVariationGroupRequestRule(
+            min_qty=3.14,
+            min_spend_cents=3.14,
+            note="note_example",
+            allow_pair_with_any_item=True,
+        ),
+    ) # CreateVariationGroupRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Group listings you already have: a variation (one product, an axis such as Size) or a purchase-rule group (\"buy any 3\").
-        api_response = api_instance.create_variation_group()
+        api_response = api_instance.create_variation_group(create_variation_group_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling ListingsApi->create_variation_group: %s\n" % e)
@@ -3182,7 +3772,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_variation_group_request** | **CreateVariationGroupRequest**|  |
 
 ### Return type
 
@@ -3194,7 +3787,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -3213,7 +3806,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_variation_group_generate**
-> CreateVariationGroupGenerateResponse create_variation_group_generate()
+> CreateVariationGroupGenerateResponse create_variation_group_generate(create_variation_group_generate_request)
 
 Turn one listing into a variation group: each new value becomes its own listing (a copy, with its own price, quantity and SKU) and all of them one group.
 
@@ -3226,6 +3819,7 @@ import time
 import crossly
 from crossly.api import listings_api
 from crossly.model.common.error import Error
+from crossly.model.variation.create_variation_group_generate_request import CreateVariationGroupGenerateRequest
 from crossly.model.variation.create_variation_group_generate_response import CreateVariationGroupGenerateResponse
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -3248,11 +3842,24 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = listings_api.ListingsApi(api_client)
+    create_variation_group_generate_request = CreateVariationGroupGenerateRequest(
+        source_listing_id="source_listing_id_example",
+        axis_name="axis_name_example",
+        source_value="source_value_example",
+        options=[
+            CreateVariationGroupGenerateRequestOptions(
+                value="value_example",
+                price=3.14,
+                quantity=3.14,
+                sku="sku_example",
+            ),
+        ],
+    ) # CreateVariationGroupGenerateRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Turn one listing into a variation group: each new value becomes its own listing (a copy, with its own price, quantity and SKU) and all of them one group.
-        api_response = api_instance.create_variation_group_generate()
+        api_response = api_instance.create_variation_group_generate(create_variation_group_generate_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling ListingsApi->create_variation_group_generate: %s\n" % e)
@@ -3260,7 +3867,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_variation_group_generate_request** | **CreateVariationGroupGenerateRequest**|  |
 
 ### Return type
 
@@ -3272,7 +3882,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -3291,7 +3901,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_variation_group_generate_matrix**
-> CreateVariationGroupGenerateMatrixResponse create_variation_group_generate_matrix()
+> CreateVariationGroupGenerateMatrixResponse create_variation_group_generate_matrix(create_variation_group_generate_matrix_request)
 
 Turn one listing into a variation group over up to three axes (Size × Color): each other cell is a listing you already have (listingId) or a new copy of this one with its own price, quantity and SKU.
 
@@ -3305,6 +3915,7 @@ import crossly
 from crossly.api import listings_api
 from crossly.model.common.error import Error
 from crossly.model.variation.create_variation_group_generate_matrix_response import CreateVariationGroupGenerateMatrixResponse
+from crossly.model.variation.create_variation_group_generate_matrix_request import CreateVariationGroupGenerateMatrixRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -3326,11 +3937,36 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = listings_api.ListingsApi(api_client)
+    create_variation_group_generate_matrix_request = CreateVariationGroupGenerateMatrixRequest(
+        source_listing_id="source_listing_id_example",
+        axes=[
+            CreateVariationGroupGenerateMatrixRequestAxes(
+                name="name_example",
+                values=[
+                    "values_example",
+                ],
+            ),
+        ],
+        source_options={
+            "key": None,
+        },
+        cells=[
+            CreateVariationGroupGenerateMatrixRequestCells(
+                options={
+                    "key": None,
+                },
+                listing_id="listing_id_example",
+                price=3.14,
+                quantity=3.14,
+                sku="sku_example",
+            ),
+        ],
+    ) # CreateVariationGroupGenerateMatrixRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Turn one listing into a variation group over up to three axes (Size × Color): each other cell is a listing you already have (listingId) or a new copy of this one with its own price, quantity and SKU.
-        api_response = api_instance.create_variation_group_generate_matrix()
+        api_response = api_instance.create_variation_group_generate_matrix(create_variation_group_generate_matrix_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling ListingsApi->create_variation_group_generate_matrix: %s\n" % e)
@@ -3338,7 +3974,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_variation_group_generate_matrix_request** | **CreateVariationGroupGenerateMatrixRequest**|  |
 
 ### Return type
 
@@ -3350,7 +3989,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -3369,7 +4008,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_variation_group_publish**
-> CreateVariationGroupPublishResponse create_variation_group_publish(id)
+> CreateVariationGroupPublishResponse create_variation_group_publish(id, create_variation_group_publish_request)
 
 Publish a variation group per platform: one listing with a variation picker where the platform supports it (eBay, Shopify, Etsy), one per option elsewhere. Each platform reports its own outcome.
 
@@ -3383,6 +4022,7 @@ import crossly
 from crossly.api import listings_api
 from crossly.model.variation.create_variation_group_publish_response import CreateVariationGroupPublishResponse
 from crossly.model.common.error import Error
+from crossly.model.variation.create_variation_group_publish_request import CreateVariationGroupPublishRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -3405,11 +4045,17 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = listings_api.ListingsApi(api_client)
     id = "id_example" # str | 
+    create_variation_group_publish_request = CreateVariationGroupPublishRequest(
+        platforms=[
+            "platforms_example",
+        ],
+        account_slot=3.14,
+    ) # CreateVariationGroupPublishRequest | 
 
     # example passing only required values which don't have defaults set
     try:
         # Publish a variation group per platform: one listing with a variation picker where the platform supports it (eBay, Shopify, Etsy), one per option elsewhere. Each platform reports its own outcome.
-        api_response = api_instance.create_variation_group_publish(id)
+        api_response = api_instance.create_variation_group_publish(id, create_variation_group_publish_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling ListingsApi->create_variation_group_publish: %s\n" % e)
@@ -3421,6 +4067,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **create_variation_group_publish_request** | **CreateVariationGroupPublishRequest**|  |
 
 ### Return type
 
@@ -3432,7 +4079,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -3465,6 +4112,7 @@ import crossly
 from crossly.api import listings_api
 from crossly.model.common.error import Error
 from crossly.model.video.create_video_studio_finalize_response import CreateVideoStudioFinalizeResponse
+from crossly.model.video.create_video_studio_finalize_request import CreateVideoStudioFinalizeRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -3486,11 +4134,20 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = listings_api.ListingsApi(api_client)
+    create_video_studio_finalize_request = CreateVideoStudioFinalizeRequest(
+        object_key="object_key_example",
+        listing_id="listing_id_example",
+        width=3.14,
+        height=3.14,
+        job_id="job_id_example",
+        credits=3.14,
+    ) # CreateVideoStudioFinalizeRequest |  (optional)
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
+    # and optional values
     try:
         # Check an uploaded listing video (exists, MP4, size) and, with listingId, set it as that listing's video.
-        api_response = api_instance.create_video_studio_finalize()
+        api_response = api_instance.create_video_studio_finalize(create_video_studio_finalize_request=create_video_studio_finalize_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling ListingsApi->create_video_studio_finalize: %s\n" % e)
@@ -3498,7 +4155,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_video_studio_finalize_request** | **CreateVideoStudioFinalizeRequest**|  | [optional]
 
 ### Return type
 
@@ -3510,7 +4170,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -4517,6 +5177,99 @@ This endpoint does not need any parameter.
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
+# **get_listing_readiness**
+> GetListingReadinessResponse get_listing_readiness(id)
+
+Check whether a listing has everything each marketplace requires before publishing.
+
+### Example
+
+* Bearer Authentication (PersonalAccessToken):
+
+```python
+import time
+import crossly
+from crossly.api import listings_api
+from crossly.model.common.error import Error
+from crossly.model.listing.get_listing_readiness_response import GetListingReadinessResponse
+from pprint import pprint
+# Defining the host is optional and defaults to https://crossly.net/api
+# See configuration.py for a list of all supported configuration parameters.
+configuration = crossly.Configuration(
+    host = "https://crossly.net/api"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure Bearer authorization: PersonalAccessToken
+configuration = crossly.Configuration(
+    access_token = 'YOUR_BEARER_TOKEN'
+)
+
+# Enter a context with an instance of the API client
+with crossly.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = listings_api.ListingsApi(api_client)
+    id = "id_example" # str | 
+    platforms = "platforms_example" # str | Comma-separated platform ids. (optional)
+
+    # example passing only required values which don't have defaults set
+    try:
+        # Check whether a listing has everything each marketplace requires before publishing.
+        api_response = api_instance.get_listing_readiness(id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling ListingsApi->get_listing_readiness: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Check whether a listing has everything each marketplace requires before publishing.
+        api_response = api_instance.get_listing_readiness(id, platforms=platforms)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling ListingsApi->get_listing_readiness: %s\n" % e)
+```
+
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **str**|  |
+ **platforms** | **str**| Comma-separated platform ids. | [optional]
+
+### Return type
+
+**GetListingReadinessResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**400** | Error |  -  |
+**401** | Error |  -  |
+**403** | Error |  -  |
+**404** | Error |  -  |
+**429** | Error |  -  |
+**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
 # **get_listing_sku_exist**
 > GetListingSkuExistResponse get_listing_sku_exist(sku)
 
@@ -5041,11 +5794,15 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = listings_api.ListingsApi(api_client)
+    market_sku_id = "marketSkuId_example" # str |  (optional)
+    condition = "condition_example" # str |  (optional)
+    listing_id = "listingId_example" # str |  (optional)
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
+    # and optional values
     try:
         # What one catalog product (market_sku_id, in one condition) actually sold for across Crossly in the last 180 days: median, p25/p75, p10/p90 (null under 10 sales), sale count, last sold, and days from listing to sale (median, p25, p75). Pass marketSkuId (+ optional condition) or one of your listingIds. comps is null until there are 3+ sales from 2+ sellers; holdCode says why there is nothing (no_market_sku, mixed_inventory, below_privacy_floor) — the same reasons a sold_median reprice rule holds.
-        api_response = api_instance.get_pricing_sold_comp()
+        api_response = api_instance.get_pricing_sold_comp(market_sku_id=market_sku_id, condition=condition, listing_id=listing_id)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling ListingsApi->get_pricing_sold_comp: %s\n" % e)
@@ -5053,11 +5810,99 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **market_sku_id** | **str**|  | [optional]
+ **condition** | **str**|  | [optional]
+ **listing_id** | **str**|  | [optional]
 
 ### Return type
 
 **GetPricingSoldCompResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**400** | Error |  -  |
+**401** | Error |  -  |
+**403** | Error |  -  |
+**404** | Error |  -  |
+**429** | Error |  -  |
+**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **get_rental_policy**
+> GetRentalPolicyResponse get_rental_policy()
+
+The return and payment policies a rental inherits from Settings › Policies, resolved for the store (or for one listing with ?listingId): preset ids and names, the level each came from, the return line, protections, arrival photos, the deposit claim window in days, a required deposit in basis points, accepted methods, and editPath.
+
+### Example
+
+* Bearer Authentication (PersonalAccessToken):
+
+```python
+import time
+import crossly
+from crossly.api import listings_api
+from crossly.model.common.error import Error
+from crossly.model.rental.get_rental_policy_response import GetRentalPolicyResponse
+from pprint import pprint
+# Defining the host is optional and defaults to https://crossly.net/api
+# See configuration.py for a list of all supported configuration parameters.
+configuration = crossly.Configuration(
+    host = "https://crossly.net/api"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure Bearer authorization: PersonalAccessToken
+configuration = crossly.Configuration(
+    access_token = 'YOUR_BEARER_TOKEN'
+)
+
+# Enter a context with an instance of the API client
+with crossly.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = listings_api.ListingsApi(api_client)
+    listing_id = "listingId_example" # str |  (optional)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # The return and payment policies a rental inherits from Settings › Policies, resolved for the store (or for one listing with ?listingId): preset ids and names, the level each came from, the return line, protections, arrival photos, the deposit claim window in days, a required deposit in basis points, accepted methods, and editPath.
+        api_response = api_instance.get_rental_policy(listing_id=listing_id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling ListingsApi->get_rental_policy: %s\n" % e)
+```
+
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **listing_id** | **str**|  | [optional]
+
+### Return type
+
+**GetRentalPolicyResponse**
 
 ### Authorization
 
@@ -5216,6 +6061,196 @@ This endpoint does not need any parameter.
 ### Return type
 
 **GetShopLimitResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**400** | Error |  -  |
+**401** | Error |  -  |
+**403** | Error |  -  |
+**404** | Error |  -  |
+**429** | Error |  -  |
+**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **get_stockx_catalog**
+> GetStockxCatalogResponse get_stockx_catalog(q)
+
+Search the StockX catalog (style code, SKU or words) to pick the product a StockX ask is on.
+
+### Example
+
+* Bearer Authentication (PersonalAccessToken):
+
+```python
+import time
+import crossly
+from crossly.api import listings_api
+from crossly.model.stockx.get_stockx_catalog_response import GetStockxCatalogResponse
+from crossly.model.common.error import Error
+from pprint import pprint
+# Defining the host is optional and defaults to https://crossly.net/api
+# See configuration.py for a list of all supported configuration parameters.
+configuration = crossly.Configuration(
+    host = "https://crossly.net/api"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure Bearer authorization: PersonalAccessToken
+configuration = crossly.Configuration(
+    access_token = 'YOUR_BEARER_TOKEN'
+)
+
+# Enter a context with an instance of the API client
+with crossly.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = listings_api.ListingsApi(api_client)
+    q = "q_example" # str | 
+    page = 1 # int |  (optional)
+    page_size = 1 # int |  (optional)
+
+    # example passing only required values which don't have defaults set
+    try:
+        # Search the StockX catalog (style code, SKU or words) to pick the product a StockX ask is on.
+        api_response = api_instance.get_stockx_catalog(q)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling ListingsApi->get_stockx_catalog: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Search the StockX catalog (style code, SKU or words) to pick the product a StockX ask is on.
+        api_response = api_instance.get_stockx_catalog(q, page=page, page_size=page_size)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling ListingsApi->get_stockx_catalog: %s\n" % e)
+```
+
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **q** | **str**|  |
+ **page** | **int**|  | [optional]
+ **page_size** | **int**|  | [optional]
+
+### Return type
+
+**GetStockxCatalogResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**400** | Error |  -  |
+**401** | Error |  -  |
+**403** | Error |  -  |
+**404** | Error |  -  |
+**429** | Error |  -  |
+**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **get_stockx_catalog_variant_market_data**
+> GetStockxCatalogVariantMarketDataResponse get_stockx_catalog_variant_market_data(product_id, variant_id)
+
+Lowest ask, highest bid and suggested prices for one StockX size.
+
+### Example
+
+* Bearer Authentication (PersonalAccessToken):
+
+```python
+import time
+import crossly
+from crossly.api import listings_api
+from crossly.model.stockx.get_stockx_catalog_variant_market_data_response import GetStockxCatalogVariantMarketDataResponse
+from crossly.model.common.error import Error
+from pprint import pprint
+# Defining the host is optional and defaults to https://crossly.net/api
+# See configuration.py for a list of all supported configuration parameters.
+configuration = crossly.Configuration(
+    host = "https://crossly.net/api"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure Bearer authorization: PersonalAccessToken
+configuration = crossly.Configuration(
+    access_token = 'YOUR_BEARER_TOKEN'
+)
+
+# Enter a context with an instance of the API client
+with crossly.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = listings_api.ListingsApi(api_client)
+    product_id = "productId_example" # str | 
+    variant_id = "variantId_example" # str | 
+    currency = "AEI" # str |  (optional)
+
+    # example passing only required values which don't have defaults set
+    try:
+        # Lowest ask, highest bid and suggested prices for one StockX size.
+        api_response = api_instance.get_stockx_catalog_variant_market_data(product_id, variant_id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling ListingsApi->get_stockx_catalog_variant_market_data: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Lowest ask, highest bid and suggested prices for one StockX size.
+        api_response = api_instance.get_stockx_catalog_variant_market_data(product_id, variant_id, currency=currency)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling ListingsApi->get_stockx_catalog_variant_market_data: %s\n" % e)
+```
+
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **product_id** | **str**|  |
+ **variant_id** | **str**|  |
+ **currency** | **str**|  | [optional]
+
+### Return type
+
+**GetStockxCatalogVariantMarketDataResponse**
 
 ### Authorization
 
@@ -5855,14 +6890,17 @@ with crossly.ApiClient(configuration) as api_client:
     sku = "sku_example" # str | Exact SKU match: look up the row a supplier product maps to. (optional)
     updated_since = dateutil_parser('1970-01-01T00:00:00.00Z') # datetime | Only rows created or changed at or after this time (ISO 8601), oldest change first. Poll with the updatedAt of the last row you saw. (optional)
     kind = "physical" # str | Physical goods or Web3 assets (NFT listings). Omit for both. (optional)
-    tag = None # bool, date, datetime, dict, float, int, list, str, none_type | Only listings carrying ANY of these tags (case-insensitive): repeat `tag` or comma-separate. (optional)
+    tag = [
+        "tag_example",
+    ] # [str] | Only listings carrying ANY of these tags (case-insensitive): repeat `tag` or comma-separate. (optional)
     still_live = True # bool | Only listings still active on at least one marketplace. With status=sold: sold items still buyable somewhere (a delist failed, is pending or never ran). (optional)
+    assignee = "assignee_example" # str | Work assignment: 'me' (your own seat), 'none' (unassigned), 'any' (assigned to someone) or a team member id. (optional)
 
     # example passing only required values which don't have defaults set
     # and optional values
     try:
         # List active platform listings.
-        api_response = api_instance.list_listings(page=page, limit=limit, platform=platform, status=status, sku=sku, updated_since=updated_since, kind=kind, tag=tag, still_live=still_live)
+        api_response = api_instance.list_listings(page=page, limit=limit, platform=platform, status=status, sku=sku, updated_since=updated_since, kind=kind, tag=tag, still_live=still_live, assignee=assignee)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling ListingsApi->list_listings: %s\n" % e)
@@ -5880,8 +6918,9 @@ Name | Type | Description  | Notes
  **sku** | **str**| Exact SKU match: look up the row a supplier product maps to. | [optional]
  **updated_since** | **datetime**| Only rows created or changed at or after this time (ISO 8601), oldest change first. Poll with the updatedAt of the last row you saw. | [optional]
  **kind** | **str**| Physical goods or Web3 assets (NFT listings). Omit for both. | [optional]
- **tag** | **bool, date, datetime, dict, float, int, list, str, none_type**| Only listings carrying ANY of these tags (case-insensitive): repeat &#x60;tag&#x60; or comma-separate. | [optional]
+ **tag** | **[str]**| Only listings carrying ANY of these tags (case-insensitive): repeat &#x60;tag&#x60; or comma-separate. | [optional]
  **still_live** | **bool**| Only listings still active on at least one marketplace. With status&#x3D;sold: sold items still buyable somewhere (a delist failed, is pending or never ran). | [optional]
+ **assignee** | **str**| Work assignment: &#39;me&#39; (your own seat), &#39;none&#39; (unassigned), &#39;any&#39; (assigned to someone) or a team member id. | [optional]
 
 ### Return type
 
@@ -6185,11 +7224,21 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = listings_api.ListingsApi(api_client)
+    q = "q_example" # str |  (optional)
+    status = "active" # str |  (optional)
+    custody = "in_vault" # str |  (optional)
+    tag = "none" # str |  (optional)
+    printed = "no" # str |  (optional)
+    item_id = "itemId_example" # str |  (optional)
+    platform_listing_id = "platformListingId_example" # str |  (optional)
+    cursor = "cursor_example" # str |  (optional)
+    limit = 3.14 # float |  (optional)
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
+    # and optional values
     try:
         # Product passports you registered (optionally for one Crossly listing): the code and URL each tag carries.
-        api_response = api_instance.list_passports()
+        api_response = api_instance.list_passports(q=q, status=status, custody=custody, tag=tag, printed=printed, item_id=item_id, platform_listing_id=platform_listing_id, cursor=cursor, limit=limit)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling ListingsApi->list_passports: %s\n" % e)
@@ -6197,7 +7246,18 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **q** | **str**|  | [optional]
+ **status** | **str**|  | [optional]
+ **custody** | **str**|  | [optional]
+ **tag** | **str**|  | [optional]
+ **printed** | **str**|  | [optional]
+ **item_id** | **str**|  | [optional]
+ **platform_listing_id** | **str**|  | [optional]
+ **cursor** | **str**|  | [optional]
+ **limit** | **float**|  | [optional]
 
 ### Return type
 
@@ -6230,7 +7290,7 @@ This endpoint does not need any parameter.
 # **list_rental_offers**
 > ListRentalOffersResponse list_rental_offers()
 
-What you offer for rent.
+What you offer for rent. Each offer carries `policy`: the return and payment policies it inherits from Settings › Policies, resolved (preset ids and names, the level they came from, protections, claim window, deposit, accepted methods, and editPath), with `returnPolicyOverride` when the offer writes its own return text.
 
 ### Example
 
@@ -6266,7 +7326,7 @@ with crossly.ApiClient(configuration) as api_client:
 
     # example, this endpoint has no required or optional parameters
     try:
-        # What you offer for rent.
+        # What you offer for rent. Each offer carries `policy`: the return and payment policies it inherits from Settings › Policies, resolved (preset ids and names, the level they came from, protections, claim window, deposit, accepted methods, and editPath), with `returnPolicyOverride` when the offer writes its own return text.
         api_response = api_instance.list_rental_offers()
         pprint(api_response)
     except crossly.ApiException as e:
@@ -6280,6 +7340,88 @@ This endpoint does not need any parameter.
 ### Return type
 
 **ListRentalOffersResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**400** | Error |  -  |
+**401** | Error |  -  |
+**403** | Error |  -  |
+**404** | Error |  -  |
+**429** | Error |  -  |
+**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **list_stockx_catalog_variants**
+> ListStockxCatalogVariantsResponse list_stockx_catalog_variants(product_id)
+
+List the sizes (variants) of a StockX catalog product.
+
+### Example
+
+* Bearer Authentication (PersonalAccessToken):
+
+```python
+import time
+import crossly
+from crossly.api import listings_api
+from crossly.model.common.error import Error
+from crossly.model.stockx.list_stockx_catalog_variants_response import ListStockxCatalogVariantsResponse
+from pprint import pprint
+# Defining the host is optional and defaults to https://crossly.net/api
+# See configuration.py for a list of all supported configuration parameters.
+configuration = crossly.Configuration(
+    host = "https://crossly.net/api"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure Bearer authorization: PersonalAccessToken
+configuration = crossly.Configuration(
+    access_token = 'YOUR_BEARER_TOKEN'
+)
+
+# Enter a context with an instance of the API client
+with crossly.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = listings_api.ListingsApi(api_client)
+    product_id = "productId_example" # str | 
+
+    # example passing only required values which don't have defaults set
+    try:
+        # List the sizes (variants) of a StockX catalog product.
+        api_response = api_instance.list_stockx_catalog_variants(product_id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling ListingsApi->list_stockx_catalog_variants: %s\n" % e)
+```
+
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **product_id** | **str**|  |
+
+### Return type
+
+**ListStockxCatalogVariantsResponse**
 
 ### Authorization
 
@@ -6384,7 +7526,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **update_event**
-> EventResponse update_event(id)
+> EventResponse update_event(id, update_event_request)
 
 Edit an event. Omitted fields are unchanged; null clears.
 
@@ -6397,6 +7539,7 @@ import time
 import crossly
 from crossly.api import listings_api
 from crossly.model.common.error import Error
+from crossly.model.event.update_event_request import UpdateEventRequest
 from crossly.model.common.event_response import EventResponse
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -6420,11 +7563,38 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = listings_api.ListingsApi(api_client)
     id = "id_example" # str | 
+    update_event_request = UpdateEventRequest(
+        kind="sale",
+        title="title_example",
+        description="description_example",
+        cover_image_url="cover_image_url_example",
+        starts_at="starts_at_example",
+        ends_at="ends_at_example",
+        location_type="online",
+        location_text="location_text_example",
+        location_url="location_url_example",
+        rsvp_enabled=True,
+        capacity=3.14,
+        listing_ids=[
+            "listing_ids_example",
+        ],
+        live_stream_id="live_stream_id_example",
+        drop_ref=TypeId2(
+            type="brand",
+            id="id_example",
+        ),
+        discount_code_id="discount_code_id_example",
+        feature_on_storefront=True,
+        notify_followers=True,
+        world_config={
+            "key": None,
+        },
+    ) # UpdateEventRequest | 
 
     # example passing only required values which don't have defaults set
     try:
         # Edit an event. Omitted fields are unchanged; null clears.
-        api_response = api_instance.update_event(id)
+        api_response = api_instance.update_event(id, update_event_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling ListingsApi->update_event: %s\n" % e)
@@ -6436,6 +7606,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **update_event_request** | **UpdateEventRequest**|  |
 
 ### Return type
 
@@ -6447,7 +7618,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -6466,7 +7637,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **update_hotspot**
-> UpdateHotspotResponse update_hotspot()
+> UpdateHotspotResponse update_hotspot(update_hotspot_request)
 
 Tag your listings at points on a story or lookbook photo (shop the look). Replaces that photo’s tags; at most 12.
 
@@ -6480,6 +7651,7 @@ import crossly
 from crossly.api import listings_api
 from crossly.model.common.error import Error
 from crossly.model.common.update_hotspot_response import UpdateHotspotResponse
+from crossly.model.common.update_hotspot_request import UpdateHotspotRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -6501,11 +7673,23 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = listings_api.ListingsApi(api_client)
+    update_hotspot_request = UpdateHotspotRequest(
+        target_type="story",
+        target_id="target_id_example",
+        spots=[
+            UpdateHotspotRequestSpots(
+                platform_listing_id="platform_listing_id_example",
+                x=3.14,
+                y=3.14,
+                label="label_example",
+            ),
+        ],
+    ) # UpdateHotspotRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Tag your listings at points on a story or lookbook photo (shop the look). Replaces that photo’s tags; at most 12.
-        api_response = api_instance.update_hotspot()
+        api_response = api_instance.update_hotspot(update_hotspot_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling ListingsApi->update_hotspot: %s\n" % e)
@@ -6513,7 +7697,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **update_hotspot_request** | **UpdateHotspotRequest**|  |
 
 ### Return type
 
@@ -6525,7 +7712,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -6627,10 +7814,10 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
-# **update_listing_custom**
-> UpdateListingCustomResponse update_listing_custom(id)
+# **update_listing_assignee**
+> UpdateOrderAssigneeResponse update_listing_assignee()
 
-Set a listing’s customs: HS code (6–10 digits), country of origin, and countries this item must not ship to on Crossly. Omitted fields are left alone; null (or [] for restrictedCountries) clears.
+Assign many listings to a teammate, round robin across several, or unassign them (null).
 
 ### Example
 
@@ -6640,8 +7827,8 @@ Set a listing’s customs: HS code (6–10 digits), country of origin, and count
 import time
 import crossly
 from crossly.api import listings_api
-from crossly.model.listing.update_listing_custom_response import UpdateListingCustomResponse
 from crossly.model.common.error import Error
+from crossly.model.order.update_order_assignee_response import UpdateOrderAssigneeResponse
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -6663,27 +7850,23 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = listings_api.ListingsApi(api_client)
-    id = "id_example" # str | 
 
-    # example passing only required values which don't have defaults set
+    # example, this endpoint has no required or optional parameters
     try:
-        # Set a listing’s customs: HS code (6–10 digits), country of origin, and countries this item must not ship to on Crossly. Omitted fields are left alone; null (or [] for restrictedCountries) clears.
-        api_response = api_instance.update_listing_custom(id)
+        # Assign many listings to a teammate, round robin across several, or unassign them (null).
+        api_response = api_instance.update_listing_assignee()
         pprint(api_response)
     except crossly.ApiException as e:
-        print("Exception when calling ListingsApi->update_listing_custom: %s\n" % e)
+        print("Exception when calling ListingsApi->update_listing_assignee: %s\n" % e)
 ```
 
 
 ### Parameters
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
- **id** | **str**|  |
+This endpoint does not need any parameter.
 
 ### Return type
 
-**UpdateListingCustomResponse**
+**UpdateOrderAssigneeResponse**
 
 ### Authorization
 
@@ -6709,8 +7892,181 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
+# **update_listing_assignee_by_id**
+> UpdateOrderAssigneeByIdResponse update_listing_assignee_by_id(id)
+
+Assign one listing to a teammate, or unassign it (null).
+
+### Example
+
+* Bearer Authentication (PersonalAccessToken):
+
+```python
+import time
+import crossly
+from crossly.api import listings_api
+from crossly.model.common.error import Error
+from crossly.model.order.update_order_assignee_by_id_response import UpdateOrderAssigneeByIdResponse
+from pprint import pprint
+# Defining the host is optional and defaults to https://crossly.net/api
+# See configuration.py for a list of all supported configuration parameters.
+configuration = crossly.Configuration(
+    host = "https://crossly.net/api"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure Bearer authorization: PersonalAccessToken
+configuration = crossly.Configuration(
+    access_token = 'YOUR_BEARER_TOKEN'
+)
+
+# Enter a context with an instance of the API client
+with crossly.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = listings_api.ListingsApi(api_client)
+    id = "id_example" # str | 
+
+    # example passing only required values which don't have defaults set
+    try:
+        # Assign one listing to a teammate, or unassign it (null).
+        api_response = api_instance.update_listing_assignee_by_id(id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling ListingsApi->update_listing_assignee_by_id: %s\n" % e)
+```
+
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **str**|  |
+
+### Return type
+
+**UpdateOrderAssigneeByIdResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**400** | Error |  -  |
+**401** | Error |  -  |
+**403** | Error |  -  |
+**404** | Error |  -  |
+**429** | Error |  -  |
+**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **update_listing_custom**
+> UpdateListingCustomResponse update_listing_custom(id, update_listing_custom_request)
+
+Set a listing’s customs: HS code (6–10 digits), country of origin, and countries this item must not ship to on Crossly. Omitted fields are left alone; null (or [] for restrictedCountries) clears.
+
+### Example
+
+* Bearer Authentication (PersonalAccessToken):
+
+```python
+import time
+import crossly
+from crossly.api import listings_api
+from crossly.model.listing.update_listing_custom_response import UpdateListingCustomResponse
+from crossly.model.common.error import Error
+from crossly.model.listing.update_listing_custom_request import UpdateListingCustomRequest
+from pprint import pprint
+# Defining the host is optional and defaults to https://crossly.net/api
+# See configuration.py for a list of all supported configuration parameters.
+configuration = crossly.Configuration(
+    host = "https://crossly.net/api"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure Bearer authorization: PersonalAccessToken
+configuration = crossly.Configuration(
+    access_token = 'YOUR_BEARER_TOKEN'
+)
+
+# Enter a context with an instance of the API client
+with crossly.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = listings_api.ListingsApi(api_client)
+    id = "id_example" # str | 
+    update_listing_custom_request = UpdateListingCustomRequest(
+        hs_code="hs_code_example",
+        country_of_origin="country_of_origin_example",
+        restricted_countries=[
+            "restricted_countries_example",
+        ],
+    ) # UpdateListingCustomRequest | 
+
+    # example passing only required values which don't have defaults set
+    try:
+        # Set a listing’s customs: HS code (6–10 digits), country of origin, and countries this item must not ship to on Crossly. Omitted fields are left alone; null (or [] for restrictedCountries) clears.
+        api_response = api_instance.update_listing_custom(id, update_listing_custom_request)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling ListingsApi->update_listing_custom: %s\n" % e)
+```
+
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **str**|  |
+ **update_listing_custom_request** | **UpdateListingCustomRequest**|  |
+
+### Return type
+
+**UpdateListingCustomResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**400** | Error |  -  |
+**401** | Error |  -  |
+**403** | Error |  -  |
+**404** | Error |  -  |
+**429** | Error |  -  |
+**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
 # **update_listing_platform_listing**
-> UpdateListingPlatformListingResponse update_listing_platform_listing(id, pl_id)
+> UpdateListingPlatformListingResponse update_listing_platform_listing(id, pl_id, update_listing_platform_listing_request)
 
 Set one marketplace copy's price (e.g. the ebay.com copy of a listing also live on ebay.co.uk), in that copy's own currency.
 
@@ -6723,6 +8079,7 @@ import time
 import crossly
 from crossly.api import listings_api
 from crossly.model.listing.update_listing_platform_listing_response import UpdateListingPlatformListingResponse
+from crossly.model.listing.update_listing_platform_listing_request import UpdateListingPlatformListingRequest
 from crossly.model.common.error import Error
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -6747,11 +8104,14 @@ with crossly.ApiClient(configuration) as api_client:
     api_instance = listings_api.ListingsApi(api_client)
     id = "id_example" # str | 
     pl_id = "plId_example" # str | 
+    update_listing_platform_listing_request = UpdateListingPlatformListingRequest(
+        price=3.14,
+    ) # UpdateListingPlatformListingRequest | 
 
     # example passing only required values which don't have defaults set
     try:
         # Set one marketplace copy's price (e.g. the ebay.com copy of a listing also live on ebay.co.uk), in that copy's own currency.
-        api_response = api_instance.update_listing_platform_listing(id, pl_id)
+        api_response = api_instance.update_listing_platform_listing(id, pl_id, update_listing_platform_listing_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling ListingsApi->update_listing_platform_listing: %s\n" % e)
@@ -6764,6 +8124,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
  **pl_id** | **str**|  |
+ **update_listing_platform_listing_request** | **UpdateListingPlatformListingRequest**|  |
 
 ### Return type
 
@@ -6775,7 +8136,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -6808,6 +8169,7 @@ import crossly
 from crossly.api import listings_api
 from crossly.model.common.error import Error
 from crossly.model.common.live_stream_response import LiveStreamResponse
+from crossly.model.live.update_live_stream_request import UpdateLiveStreamRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -6830,11 +8192,28 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = listings_api.ListingsApi(api_client)
     id = "id_example" # str | 
+    update_live_stream_request = UpdateLiveStreamRequest(
+        title="title_example",
+        description="description_example",
+        cover_image_url="cover_image_url_example",
+        category="category_example",
+        scheduled_at="scheduled_at_example",
+        connection_method="phone",
+    ) # UpdateLiveStreamRequest |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # Edit a show that has not ended: title, description, cover, category, start time (not once live) or connection method (browser | phone | encoder).
         api_response = api_instance.update_live_stream(id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling ListingsApi->update_live_stream: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Edit a show that has not ended: title, description, cover, category, start time (not once live) or connection method (browser | phone | encoder).
+        api_response = api_instance.update_live_stream(id, update_live_stream_request=update_live_stream_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling ListingsApi->update_live_stream: %s\n" % e)
@@ -6846,6 +8225,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **update_live_stream_request** | **UpdateLiveStreamRequest**|  | [optional]
 
 ### Return type
 
@@ -6857,7 +8237,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -6876,7 +8256,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **update_live_stream_lineup**
-> UpdateLiveStreamLineupResponse update_live_stream_lineup(id)
+> UpdateLiveStreamLineupResponse update_live_stream_lineup(id, update_live_stream_lineup_request)
 
 Set a live show’s lineup: your Crossly listings, in the order you will sell them. Buyers see it before they join; a sale of a lineup item while the show is live is recorded at its replay moment.
 
@@ -6889,6 +8269,7 @@ import time
 import crossly
 from crossly.api import listings_api
 from crossly.model.live.update_live_stream_lineup_response import UpdateLiveStreamLineupResponse
+from crossly.model.live.update_live_stream_lineup_request import UpdateLiveStreamLineupRequest
 from crossly.model.common.error import Error
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -6912,11 +8293,16 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = listings_api.ListingsApi(api_client)
     id = "id_example" # str | 
+    update_live_stream_lineup_request = UpdateLiveStreamLineupRequest(
+        platform_listing_ids=[
+            "platform_listing_ids_example",
+        ],
+    ) # UpdateLiveStreamLineupRequest | 
 
     # example passing only required values which don't have defaults set
     try:
         # Set a live show’s lineup: your Crossly listings, in the order you will sell them. Buyers see it before they join; a sale of a lineup item while the show is live is recorded at its replay moment.
-        api_response = api_instance.update_live_stream_lineup(id)
+        api_response = api_instance.update_live_stream_lineup(id, update_live_stream_lineup_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling ListingsApi->update_live_stream_lineup: %s\n" % e)
@@ -6928,6 +8314,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **update_live_stream_lineup_request** | **UpdateLiveStreamLineupRequest**|  |
 
 ### Return type
 
@@ -6939,7 +8326,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -6972,6 +8359,7 @@ import crossly
 from crossly.api import listings_api
 from crossly.model.passport.update_passport_response import UpdatePassportResponse
 from crossly.model.common.error import Error
+from crossly.model.passport.update_passport_request import UpdatePassportRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -6994,11 +8382,34 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = listings_api.ListingsApi(api_client)
     id = "id_example" # str | 
+    update_passport_request = UpdatePassportRequest(
+        details=PassportResponseDataDetails(
+            title="title_example",
+            serial="serial_example",
+            condition="condition_example",
+            maker="maker_example",
+            year="year_example",
+            materials="materials_example",
+            notes="notes_example",
+        ),
+        photos=[
+            "photos_example",
+        ],
+    ) # UpdatePassportRequest |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # Change what a passport says (title, condition, maker, year, materials, notes) or add photo URLs (photos append: a passport keeps the ones it was registered with).
         api_response = api_instance.update_passport(id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling ListingsApi->update_passport: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Change what a passport says (title, condition, maker, year, materials, notes) or add photo URLs (photos append: a passport keeps the ones it was registered with).
+        api_response = api_instance.update_passport(id, update_passport_request=update_passport_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling ListingsApi->update_passport: %s\n" % e)
@@ -7010,6 +8421,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **update_passport_request** | **UpdatePassportRequest**|  | [optional]
 
 ### Return type
 
@@ -7021,7 +8433,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -7052,6 +8464,7 @@ Move a draft to a step, pick its label template, add items or remove draft passp
 import time
 import crossly
 from crossly.api import listings_api
+from crossly.model.passport.update_passport_draft_request import UpdatePassportDraftRequest
 from crossly.model.common.error import Error
 from crossly.model.common.passport_draft_response import PassportDraftResponse
 from pprint import pprint
@@ -7076,11 +8489,30 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = listings_api.ListingsApi(api_client)
     id = "id_example" # str | 
+    update_passport_draft_request = UpdatePassportDraftRequest(
+        step="items",
+        template="template_example",
+        add_item_ids=[
+            "add_item_ids_example",
+        ],
+        remove_passport_ids=[
+            "remove_passport_ids_example",
+        ],
+    ) # UpdatePassportDraftRequest |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # Move a draft to a step, pick its label template, add items or remove draft passports.
         api_response = api_instance.update_passport_draft(id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling ListingsApi->update_passport_draft: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Move a draft to a step, pick its label template, add items or remove draft passports.
+        api_response = api_instance.update_passport_draft(id, update_passport_draft_request=update_passport_draft_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling ListingsApi->update_passport_draft: %s\n" % e)
@@ -7092,6 +8524,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **update_passport_draft_request** | **UpdatePassportDraftRequest**|  | [optional]
 
 ### Return type
 
@@ -7103,7 +8536,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -7122,7 +8555,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **update_pricing_setting**
-> GetPricingSettingResponse update_pricing_setting()
+> GetPricingSettingResponse update_pricing_setting(update_pricing_setting_request)
 
 Turn own-price match and/or layaway on or off for every one of your stores. One store: PUT /v1/storefronts/{id}/settings.
 
@@ -7136,6 +8569,7 @@ import crossly
 from crossly.api import listings_api
 from crossly.model.common.get_pricing_setting_response import GetPricingSettingResponse
 from crossly.model.common.error import Error
+from crossly.model.common.update_pricing_setting_request import UpdatePricingSettingRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -7157,11 +8591,15 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = listings_api.ListingsApi(api_client)
+    update_pricing_setting_request = UpdatePricingSettingRequest(
+        match_own_prices=True,
+        accepts_layaway=True,
+    ) # UpdatePricingSettingRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Turn own-price match and/or layaway on or off for every one of your stores. One store: PUT /v1/storefronts/{id}/settings.
-        api_response = api_instance.update_pricing_setting()
+        api_response = api_instance.update_pricing_setting(update_pricing_setting_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling ListingsApi->update_pricing_setting: %s\n" % e)
@@ -7169,7 +8607,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **update_pricing_setting_request** | **UpdatePricingSettingRequest**|  |
 
 ### Return type
 
@@ -7181,7 +8622,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -7200,7 +8641,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **update_rental_offer**
-> UpdateRentalOfferResponse update_rental_offer(platform_listing_id)
+> UpdateRentalOfferResponse update_rental_offer(platform_listing_id, update_rental_offer_request)
 
 Offer a Crossly listing for rent: day rate, optional week rate, deposit, min/max days, turnaround buffer, rent-only (off sale while offered), seller approval, unavailable date ranges (blackoutRanges, inclusive YYYY-MM-DD) and a return policy. Keeps the listing’s own rental terms in step. Needs a ship-from address.
 
@@ -7214,6 +8655,7 @@ import crossly
 from crossly.api import listings_api
 from crossly.model.rental.update_rental_offer_response import UpdateRentalOfferResponse
 from crossly.model.common.error import Error
+from crossly.model.rental.update_rental_offer_request import UpdateRentalOfferRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -7236,11 +8678,33 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = listings_api.ListingsApi(api_client)
     platform_listing_id = "platformListingId_example" # str | 
+    update_rental_offer_request = UpdateRentalOfferRequest(
+        daily_cents=3.14,
+        deposit_cents=3.14,
+        min_days=3.14,
+        max_days=3.14,
+        buffer_days=3.14,
+        weekly_cents=3.14,
+        rent_only=True,
+        require_approval=True,
+        active=True,
+        blackout_ranges=[
+            StartEnd(
+                start="start_example",
+                end="end_example",
+            ),
+        ],
+        return_policy="return_policy_example",
+        options={
+            "key": None,
+        },
+        quantity=3.14,
+    ) # UpdateRentalOfferRequest | 
 
     # example passing only required values which don't have defaults set
     try:
         # Offer a Crossly listing for rent: day rate, optional week rate, deposit, min/max days, turnaround buffer, rent-only (off sale while offered), seller approval, unavailable date ranges (blackoutRanges, inclusive YYYY-MM-DD) and a return policy. Keeps the listing’s own rental terms in step. Needs a ship-from address.
-        api_response = api_instance.update_rental_offer(platform_listing_id)
+        api_response = api_instance.update_rental_offer(platform_listing_id, update_rental_offer_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling ListingsApi->update_rental_offer: %s\n" % e)
@@ -7252,6 +8716,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **platform_listing_id** | **str**|  |
+ **update_rental_offer_request** | **UpdateRentalOfferRequest**|  |
 
 ### Return type
 
@@ -7263,7 +8728,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -7294,6 +8759,7 @@ Set the store’s rental defaults and payout timing (on_start needs 3 rentals th
 import time
 import crossly
 from crossly.api import listings_api
+from crossly.model.rental.update_rental_setting_request import UpdateRentalSettingRequest
 from crossly.model.common.error import Error
 from crossly.model.rental.get_rental_setting_response import GetRentalSettingResponse
 from pprint import pprint
@@ -7317,11 +8783,18 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = listings_api.ListingsApi(api_client)
+    update_rental_setting_request = UpdateRentalSettingRequest(
+        defaults={
+            "key": None,
+        },
+        payout_timing="on_start",
+    ) # UpdateRentalSettingRequest |  (optional)
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
+    # and optional values
     try:
         # Set the store’s rental defaults and payout timing (on_start needs 3 rentals that came back).
-        api_response = api_instance.update_rental_setting()
+        api_response = api_instance.update_rental_setting(update_rental_setting_request=update_rental_setting_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling ListingsApi->update_rental_setting: %s\n" % e)
@@ -7329,7 +8802,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **update_rental_setting_request** | **UpdateRentalSettingRequest**|  | [optional]
 
 ### Return type
 
@@ -7341,7 +8817,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -7372,6 +8848,7 @@ Retitle a group, rename its axis, or change a group's purchase rule (written int
 import time
 import crossly
 from crossly.api import listings_api
+from crossly.model.variation.update_variation_group_request import UpdateVariationGroupRequest
 from crossly.model.common.error import Error
 from crossly.model.variation.create_variation_group_response import CreateVariationGroupResponse
 from pprint import pprint
@@ -7396,11 +8873,30 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = listings_api.ListingsApi(api_client)
     id = "id_example" # str | 
+    update_variation_group_request = UpdateVariationGroupRequest(
+        title="title_example",
+        axis_name="axis_name_example",
+        rule=CreateVariationGroupRequestRule(
+            min_qty=3.14,
+            min_spend_cents=3.14,
+            note="note_example",
+            allow_pair_with_any_item=True,
+        ),
+    ) # UpdateVariationGroupRequest |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # Retitle a group, rename its axis, or change a group's purchase rule (written into every member's description).
         api_response = api_instance.update_variation_group(id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling ListingsApi->update_variation_group: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Retitle a group, rename its axis, or change a group's purchase rule (written into every member's description).
+        api_response = api_instance.update_variation_group(id, update_variation_group_request=update_variation_group_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling ListingsApi->update_variation_group: %s\n" % e)
@@ -7412,6 +8908,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **update_variation_group_request** | **UpdateVariationGroupRequest**|  | [optional]
 
 ### Return type
 
@@ -7423,7 +8920,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 

@@ -33,6 +33,7 @@ import crossly
 from crossly.api import worlds_packages_api
 from crossly.model.world.create_world_experience_place_package_response import CreateWorldExperiencePlacePackageResponse
 from crossly.model.common.error import Error
+from crossly.model.world.create_world_experience_place_package_request import CreateWorldExperiencePlacePackageRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -56,11 +57,26 @@ with crossly.ApiClient(configuration) as api_client:
     api_instance = worlds_packages_api.WorldsPackagesApi(api_client)
     experience_id = "experienceId_example" # str | 
     place_id = "placeId_example" # str | 
+    create_world_experience_place_package_request = CreateWorldExperiencePlacePackageRequest(
+        package_id="package_id_example",
+        version=3.14,
+        parent_id="parent_id_example",
+        auto_update=True,
+    ) # CreateWorldExperiencePlacePackageRequest |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # Insert a copy of a package (default: the newest version, auto-update on).
         api_response = api_instance.create_world_experience_place_package(experience_id, place_id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling WorldsPackagesApi->create_world_experience_place_package: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Insert a copy of a package (default: the newest version, auto-update on).
+        api_response = api_instance.create_world_experience_place_package(experience_id, place_id, create_world_experience_place_package_request=create_world_experience_place_package_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldsPackagesApi->create_world_experience_place_package: %s\n" % e)
@@ -73,6 +89,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **str**|  |
  **place_id** | **str**|  |
+ **create_world_experience_place_package_request** | **CreateWorldExperiencePlacePackageRequest**|  | [optional]
 
 ### Return type
 
@@ -84,7 +101,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -117,6 +134,7 @@ import crossly
 from crossly.api import worlds_packages_api
 from crossly.model.world.create_world_experience_place_package_update_response import CreateWorldExperiencePlacePackageUpdateResponse
 from crossly.model.common.error import Error
+from crossly.model.world.create_world_experience_place_package_update_request import CreateWorldExperiencePlacePackageUpdateRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -141,11 +159,24 @@ with crossly.ApiClient(configuration) as api_client:
     experience_id = "experienceId_example" # str | 
     place_id = "placeId_example" # str | 
     node_id = "nodeId_example" # str | 
+    create_world_experience_place_package_update_request = CreateWorldExperiencePlacePackageUpdateRequest(
+        version=3.14,
+        force=True,
+    ) # CreateWorldExperiencePlacePackageUpdateRequest |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # Update a copy to a version (default newest). A copy edited in the place needs force: true (its edits are replaced).
         api_response = api_instance.create_world_experience_place_package_update(experience_id, place_id, node_id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling WorldsPackagesApi->create_world_experience_place_package_update: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Update a copy to a version (default newest). A copy edited in the place needs force: true (its edits are replaced).
+        api_response = api_instance.create_world_experience_place_package_update(experience_id, place_id, node_id, create_world_experience_place_package_update_request=create_world_experience_place_package_update_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldsPackagesApi->create_world_experience_place_package_update: %s\n" % e)
@@ -159,6 +190,7 @@ Name | Type | Description  | Notes
  **experience_id** | **str**|  |
  **place_id** | **str**|  |
  **node_id** | **str**|  |
+ **create_world_experience_place_package_update_request** | **CreateWorldExperiencePlacePackageUpdateRequest**|  | [optional]
 
 ### Return type
 
@@ -170,7 +202,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -202,6 +234,7 @@ import time
 import crossly
 from crossly.api import worlds_packages_api
 from crossly.model.common.error import Error
+from crossly.model.world.create_world_package_request import CreateWorldPackageRequest
 from crossly.model.world.get_world_package_response import GetWorldPackageResponse
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -224,11 +257,23 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = worlds_packages_api.WorldsPackagesApi(api_client)
+    create_world_package_request = CreateWorldPackageRequest(
+        name="name_example",
+        description="description_example",
+        notes="notes_example",
+        node=None,
+        _from=CreateWorldPackageRequestFrom(
+            experience_id="experience_id_example",
+            place_id="place_id_example",
+            node_id="node_id_example",
+        ),
+    ) # CreateWorldPackageRequest |  (optional)
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
+    # and optional values
     try:
         # Create a package (v1) from one node (place JSON) or from a node in a place — which then becomes copy v1, auto-updating.
-        api_response = api_instance.create_world_package()
+        api_response = api_instance.create_world_package(create_world_package_request=create_world_package_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldsPackagesApi->create_world_package: %s\n" % e)
@@ -236,7 +281,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_world_package_request** | **CreateWorldPackageRequest**|  | [optional]
 
 ### Return type
 
@@ -248,7 +296,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -281,6 +329,7 @@ import crossly
 from crossly.api import worlds_packages_api
 from crossly.model.common.error import Error
 from crossly.model.world.create_world_package_toolbox_response import CreateWorldPackageToolboxResponse
+from crossly.model.world.create_world_package_toolbox_request import CreateWorldPackageToolboxRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -303,11 +352,27 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = worlds_packages_api.WorldsPackagesApi(api_client)
     package_id = "packageId_example" # str | 
+    create_world_package_toolbox_request = CreateWorldPackageToolboxRequest(
+        price_cents=3.14,
+        tags=[
+            "tags_example",
+        ],
+        notes="notes_example",
+    ) # CreateWorldPackageToolboxRequest |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # List the latest version in the Toolbox as an asset of kind package (Toolbox review and pricing rules apply).
         api_response = api_instance.create_world_package_toolbox(package_id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling WorldsPackagesApi->create_world_package_toolbox: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # List the latest version in the Toolbox as an asset of kind package (Toolbox review and pricing rules apply).
+        api_response = api_instance.create_world_package_toolbox(package_id, create_world_package_toolbox_request=create_world_package_toolbox_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldsPackagesApi->create_world_package_toolbox: %s\n" % e)
@@ -319,6 +384,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **package_id** | **str**|  |
+ **create_world_package_toolbox_request** | **CreateWorldPackageToolboxRequest**|  | [optional]
 
 ### Return type
 
@@ -330,7 +396,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -361,6 +427,7 @@ Publish a new version; every auto-updating, unmodified copy in your places is up
 import time
 import crossly
 from crossly.api import worlds_packages_api
+from crossly.model.world.create_world_package_version_request import CreateWorldPackageVersionRequest
 from crossly.model.common.error import Error
 from crossly.model.world.create_world_package_version_response import CreateWorldPackageVersionResponse
 from pprint import pprint
@@ -385,11 +452,29 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = worlds_packages_api.WorldsPackagesApi(api_client)
     package_id = "packageId_example" # str | 
+    create_world_package_version_request = CreateWorldPackageVersionRequest(
+        notes="notes_example",
+        node=None,
+        _from=CreateWorldPackageRequestFrom(
+            experience_id="experience_id_example",
+            place_id="place_id_example",
+            node_id="node_id_example",
+        ),
+    ) # CreateWorldPackageVersionRequest |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # Publish a new version; every auto-updating, unmodified copy in your places is updated through its co-editing session. Returns what happened per place.
         api_response = api_instance.create_world_package_version(package_id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling WorldsPackagesApi->create_world_package_version: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Publish a new version; every auto-updating, unmodified copy in your places is updated through its co-editing session. Returns what happened per place.
+        api_response = api_instance.create_world_package_version(package_id, create_world_package_version_request=create_world_package_version_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldsPackagesApi->create_world_package_version: %s\n" % e)
@@ -401,6 +486,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **package_id** | **str**|  |
+ **create_world_package_version_request** | **CreateWorldPackageVersionRequest**|  | [optional]
 
 ### Return type
 
@@ -412,7 +498,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -798,11 +884,13 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = worlds_packages_api.WorldsPackagesApi(api_client)
+    archived = "true" # str |  (optional)
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
+    # and optional values
     try:
         # Your package library: reusable models and modules, newest first, with how many places hold copies.
-        api_response = api_instance.list_world_packages()
+        api_response = api_instance.list_world_packages(archived=archived)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldsPackagesApi->list_world_packages: %s\n" % e)
@@ -810,7 +898,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **archived** | **str**|  | [optional]
 
 ### Return type
 
@@ -855,6 +946,7 @@ import crossly
 from crossly.api import worlds_packages_api
 from crossly.model.world.update_world_experience_place_package_response import UpdateWorldExperiencePlacePackageResponse
 from crossly.model.common.error import Error
+from crossly.model.world.update_world_experience_place_package_request import UpdateWorldExperiencePlacePackageRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -879,11 +971,23 @@ with crossly.ApiClient(configuration) as api_client:
     experience_id = "experienceId_example" # str | 
     place_id = "placeId_example" # str | 
     node_id = "nodeId_example" # str | 
+    update_world_experience_place_package_request = UpdateWorldExperiencePlacePackageRequest(
+        auto_update=True,
+    ) # UpdateWorldExperiencePlacePackageRequest |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # Turn auto-update on or off for one copy.
         api_response = api_instance.update_world_experience_place_package(experience_id, place_id, node_id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling WorldsPackagesApi->update_world_experience_place_package: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Turn auto-update on or off for one copy.
+        api_response = api_instance.update_world_experience_place_package(experience_id, place_id, node_id, update_world_experience_place_package_request=update_world_experience_place_package_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldsPackagesApi->update_world_experience_place_package: %s\n" % e)
@@ -897,6 +1001,7 @@ Name | Type | Description  | Notes
  **experience_id** | **str**|  |
  **place_id** | **str**|  |
  **node_id** | **str**|  |
+ **update_world_experience_place_package_request** | **UpdateWorldExperiencePlacePackageRequest**|  | [optional]
 
 ### Return type
 
@@ -908,7 +1013,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -939,6 +1044,7 @@ Rename a package or change its description.
 import time
 import crossly
 from crossly.api import worlds_packages_api
+from crossly.model.world.update_world_package_request import UpdateWorldPackageRequest
 from crossly.model.common.error import Error
 from crossly.model.world.delete_world_package_response import DeleteWorldPackageResponse
 from pprint import pprint
@@ -963,11 +1069,24 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = worlds_packages_api.WorldsPackagesApi(api_client)
     package_id = "packageId_example" # str | 
+    update_world_package_request = UpdateWorldPackageRequest(
+        name="name_example",
+        description="description_example",
+    ) # UpdateWorldPackageRequest |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # Rename a package or change its description.
         api_response = api_instance.update_world_package(package_id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling WorldsPackagesApi->update_world_package: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Rename a package or change its description.
+        api_response = api_instance.update_world_package(package_id, update_world_package_request=update_world_package_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldsPackagesApi->update_world_package: %s\n" % e)
@@ -979,6 +1098,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **package_id** | **str**|  |
+ **update_world_package_request** | **UpdateWorldPackageRequest**|  | [optional]
 
 ### Return type
 
@@ -990,7 +1110,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 

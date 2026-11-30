@@ -18,6 +18,7 @@ Method | HTTP request | Description
 [**list_lookbook_campaigns**](LookbooksApi.md#list_lookbook_campaigns) | **GET** /v1/lookbook-campaigns | Your lookbook campaigns, newest first, with sent / failed / skipped / opened / clicked / bounced / unsubscribed counts.
 [**list_lookbooks**](LookbooksApi.md#list_lookbooks) | **GET** /v1/lookbooks | Your lookbooks: id, slug, title, published, current design version and item count.
 [**list_print_mail_jobs**](LookbooksApi.md#list_print_mail_jobs) | **GET** /v1/print-mail/jobs | Print-and-mail jobs (beta): provider, format, pieces, estimate, status and per-piece results.
+[**update_email_provider_us**](LookbooksApi.md#update_email_provider_us) | **PUT** /v1/email-providers/{id}/uses | Set what an email provider sends: uses ⊆ [lookbooks, invoices, receipts]. lookbooks is always on; invoices &#x3D; wholesale invoices and quotes, receipts &#x3D; other buyer notices, sent from this address instead of from Crossly.
 [**update_lookbook_design**](LookbooksApi.md#update_lookbook_design) | **PUT** /v1/lookbooks/{id}/design | Save a new design version. Images must already be on the Crossly CDN; listings must be your own Crossly listings. Pass baseVersion to get a 409 instead of overwriting a newer save.
 
 
@@ -34,6 +35,7 @@ Create a lookbook. Pass templateId (classic, editorial, hero, magazine, drop, sa
 import time
 import crossly
 from crossly.api import lookbooks_api
+from crossly.model.lookbook.create_lookbook_request import CreateLookbookRequest
 from crossly.model.common.error import Error
 from crossly.model.lookbook.create_lookbook_response import CreateLookbookResponse
 from pprint import pprint
@@ -57,11 +59,18 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = lookbooks_api.LookbooksApi(api_client)
+    create_lookbook_request = CreateLookbookRequest(
+        title="title_example",
+        description="description_example",
+        template_id="template_id_example",
+        is_published=True,
+    ) # CreateLookbookRequest |  (optional)
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
+    # and optional values
     try:
         # Create a lookbook. Pass templateId (classic, editorial, hero, magazine, drop, sale, postcard) to start it from a template styled with your storefront brand kit.
-        api_response = api_instance.create_lookbook()
+        api_response = api_instance.create_lookbook(create_lookbook_request=create_lookbook_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling LookbooksApi->create_lookbook: %s\n" % e)
@@ -69,7 +78,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_lookbook_request** | **CreateLookbookRequest**|  | [optional]
 
 ### Return type
 
@@ -81,7 +93,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -114,6 +126,7 @@ import crossly
 from crossly.api import lookbooks_api
 from crossly.model.common.error import Error
 from crossly.model.common.lookbook_campaign_response import LookbookCampaignResponse
+from crossly.model.lookbook.create_lookbook_campaign_request import CreateLookbookCampaignRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -135,11 +148,25 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = lookbooks_api.LookbooksApi(api_client)
+    create_lookbook_campaign_request = CreateLookbookCampaignRequest(
+        collection_id="collection_id_example",
+        subject="subject_example",
+        footer_address="footer_address_example",
+        audience=CreateLookbookCampaignRequestAudience(
+            kind="repeat",
+        ),
+        credential_id="credential_id_example",
+        preheader="preheader_example",
+        intro="intro_example",
+        scheduled_at="scheduled_at_example",
+        idempotency_key="idempotency_key_example",
+    ) # CreateLookbookCampaignRequest |  (optional)
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
+    # and optional values
     try:
         # Email a lookbook to customers now or at scheduledAt. Audience kind subscribers | all | repeat | segment {filters} | handles {handles}; only people with marketing consent who have not unsubscribed receive it.
-        api_response = api_instance.create_lookbook_campaign()
+        api_response = api_instance.create_lookbook_campaign(create_lookbook_campaign_request=create_lookbook_campaign_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling LookbooksApi->create_lookbook_campaign: %s\n" % e)
@@ -147,7 +174,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_lookbook_campaign_request** | **CreateLookbookCampaignRequest**|  | [optional]
 
 ### Return type
 
@@ -159,7 +189,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -273,6 +303,7 @@ import time
 import crossly
 from crossly.api import lookbooks_api
 from crossly.model.common.error import Error
+from crossly.model.lookbook.create_lookbook_campaign_request import CreateLookbookCampaignRequest
 from crossly.model.lookbook.create_lookbook_campaign_preview_response import CreateLookbookCampaignPreviewResponse
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -295,11 +326,25 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = lookbooks_api.LookbooksApi(api_client)
+    create_lookbook_campaign_request = CreateLookbookCampaignRequest(
+        collection_id="collection_id_example",
+        subject="subject_example",
+        footer_address="footer_address_example",
+        audience=CreateLookbookCampaignRequestAudience(
+            kind="repeat",
+        ),
+        credential_id="credential_id_example",
+        preheader="preheader_example",
+        intro="intro_example",
+        scheduled_at="scheduled_at_example",
+        idempotency_key="idempotency_key_example",
+    ) # CreateLookbookCampaignRequest |  (optional)
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
+    # and optional values
     try:
         # Preview a lookbook email campaign without sending: how many of the audience can receive it (opted in, not suppressed) and the rendered HTML/text.
-        api_response = api_instance.create_lookbook_campaign_preview()
+        api_response = api_instance.create_lookbook_campaign_preview(create_lookbook_campaign_request=create_lookbook_campaign_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling LookbooksApi->create_lookbook_campaign_preview: %s\n" % e)
@@ -307,7 +352,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_lookbook_campaign_request** | **CreateLookbookCampaignRequest**|  | [optional]
 
 ### Return type
 
@@ -319,7 +367,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -350,6 +398,7 @@ Make a share link for someone without a Crossly login: role view, comment or edi
 import time
 import crossly
 from crossly.api import lookbooks_api
+from crossly.model.lookbook.create_lookbook_share_link_request import CreateLookbookShareLinkRequest
 from crossly.model.common.error import Error
 from crossly.model.lookbook.create_lookbook_share_link_response import CreateLookbookShareLinkResponse
 from pprint import pprint
@@ -374,11 +423,25 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = lookbooks_api.LookbooksApi(api_client)
     id = "id_example" # str | 
+    create_lookbook_share_link_request = CreateLookbookShareLinkRequest(
+        role="view",
+        label="label_example",
+        ttl_hours=3.14,
+    ) # CreateLookbookShareLinkRequest |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # Make a share link for someone without a Crossly login: role view, comment or edit; expires after ttlHours (1 to 2160, default 168). The url is shown once.
         api_response = api_instance.create_lookbook_share_link(id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling LookbooksApi->create_lookbook_share_link: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Make a share link for someone without a Crossly login: role view, comment or edit; expires after ttlHours (1 to 2160, default 168). The url is shown once.
+        api_response = api_instance.create_lookbook_share_link(id, create_lookbook_share_link_request=create_lookbook_share_link_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling LookbooksApi->create_lookbook_share_link: %s\n" % e)
@@ -390,6 +453,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **create_lookbook_share_link_request** | **CreateLookbookShareLinkRequest**|  | [optional]
 
 ### Return type
 
@@ -401,7 +465,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -433,6 +497,7 @@ import time
 import crossly
 from crossly.api import lookbooks_api
 from crossly.model.common.error import Error
+from crossly.model.print.create_print_mail_job_request import CreatePrintMailJobRequest
 from crossly.model.print.create_print_mail_job_response import CreatePrintMailJobResponse
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -455,11 +520,26 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = lookbooks_api.LookbooksApi(api_client)
+    create_print_mail_job_request = CreatePrintMailJobRequest(
+        collection_id="collection_id_example",
+        credential_id="credential_id_example",
+        format="postcard_4x6",
+        handles=[
+            "handles_example",
+        ],
+        addresses=[
+            {
+                "key": None,
+            },
+        ],
+        attest_addresses=True,
+    ) # CreatePrintMailJobRequest |  (optional)
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
+    # and optional values
     try:
         # Draft a printed lookbook mailing (beta): renders the print-ready PDF with bleed and estimates the cost from your per-piece price. Mails nothing until confirmed.
-        api_response = api_instance.create_print_mail_job()
+        api_response = api_instance.create_print_mail_job(create_print_mail_job_request=create_print_mail_job_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling LookbooksApi->create_print_mail_job: %s\n" % e)
@@ -467,7 +547,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_print_mail_job_request** | **CreatePrintMailJobRequest**|  | [optional]
 
 ### Return type
 
@@ -479,7 +562,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -512,6 +595,7 @@ import crossly
 from crossly.api import lookbooks_api
 from crossly.model.print.create_print_mail_job_confirm_response import CreatePrintMailJobConfirmResponse
 from crossly.model.common.error import Error
+from crossly.model.print.create_print_mail_job_confirm_request import CreatePrintMailJobConfirmRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -534,11 +618,24 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = lookbooks_api.LookbooksApi(api_client)
     id = "id_example" # str | 
+    create_print_mail_job_confirm_request = CreatePrintMailJobConfirmRequest(
+        acknowledge_charges=True,
+        pieces=3.14,
+    ) # CreatePrintMailJobConfirmRequest |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # Confirm a drafted print job: acknowledgeCharges must be true and pieces must equal the job's piece count. Your Lob or PostGrid account is billed.
         api_response = api_instance.create_print_mail_job_confirm(id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling LookbooksApi->create_print_mail_job_confirm: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Confirm a drafted print job: acknowledgeCharges must be true and pieces must equal the job's piece count. Your Lob or PostGrid account is billed.
+        api_response = api_instance.create_print_mail_job_confirm(id, create_print_mail_job_confirm_request=create_print_mail_job_confirm_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling LookbooksApi->create_print_mail_job_confirm: %s\n" % e)
@@ -550,6 +647,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **create_print_mail_job_confirm_request** | **CreatePrintMailJobConfirmRequest**|  | [optional]
 
 ### Return type
 
@@ -561,7 +659,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -858,11 +956,23 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = lookbooks_api.LookbooksApi(api_client)
     id = "id_example" # str | 
+    status = "skipped" # str |  (optional)
+    page = 3.14 # float |  (optional)
+    limit = 3.14 # float |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # Per-recipient results for a campaign: status (queued, sent, failed, skipped + reason), provider message id, opens, clicks, bounce, unsubscribe.
         api_response = api_instance.list_lookbook_campaign_recipients(id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling LookbooksApi->list_lookbook_campaign_recipients: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Per-recipient results for a campaign: status (queued, sent, failed, skipped + reason), provider message id, opens, clicks, bounce, unsubscribe.
+        api_response = api_instance.list_lookbook_campaign_recipients(id, status=status, page=page, limit=limit)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling LookbooksApi->list_lookbook_campaign_recipients: %s\n" % e)
@@ -874,6 +984,9 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **status** | **str**|  | [optional]
+ **page** | **float**|  | [optional]
+ **limit** | **float**|  | [optional]
 
 ### Return type
 
@@ -939,11 +1052,13 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = lookbooks_api.LookbooksApi(api_client)
+    collection_id = "collectionId_example" # str |  (optional)
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
+    # and optional values
     try:
         # Your lookbook campaigns, newest first, with sent / failed / skipped / opened / clicked / bounced / unsubscribed counts.
-        api_response = api_instance.list_lookbook_campaigns()
+        api_response = api_instance.list_lookbook_campaigns(collection_id=collection_id)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling LookbooksApi->list_lookbook_campaigns: %s\n" % e)
@@ -951,7 +1066,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **collection_id** | **str**|  | [optional]
 
 ### Return type
 
@@ -1137,10 +1255,10 @@ This endpoint does not need any parameter.
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
-# **update_lookbook_design**
-> UpdateLookbookDesignResponse update_lookbook_design(id)
+# **update_email_provider_us**
+> UpdateEmailProviderUsResponse update_email_provider_us(id)
 
-Save a new design version. Images must already be on the Crossly CDN; listings must be your own Crossly listings. Pass baseVersion to get a 409 instead of overwriting a newer save.
+Set what an email provider sends: uses ⊆ [lookbooks, invoices, receipts]. lookbooks is always on; invoices = wholesale invoices and quotes, receipts = other buyer notices, sent from this address instead of from Crossly.
 
 ### Example
 
@@ -1150,8 +1268,9 @@ Save a new design version. Images must already be on the Crossly CDN; listings m
 import time
 import crossly
 from crossly.api import lookbooks_api
-from crossly.model.lookbook.update_lookbook_design_response import UpdateLookbookDesignResponse
+from crossly.model.email.update_email_provider_us_response import UpdateEmailProviderUsResponse
 from crossly.model.common.error import Error
+from crossly.model.email.update_email_provider_us_request import UpdateEmailProviderUsRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -1174,11 +1293,122 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = lookbooks_api.LookbooksApi(api_client)
     id = "id_example" # str | 
+    update_email_provider_us_request = UpdateEmailProviderUsRequest(
+        uses=[
+            UpdateEmailProviderUsRequestUsesItem("invoices"),
+        ],
+    ) # UpdateEmailProviderUsRequest |  (optional)
+
+    # example passing only required values which don't have defaults set
+    try:
+        # Set what an email provider sends: uses ⊆ [lookbooks, invoices, receipts]. lookbooks is always on; invoices = wholesale invoices and quotes, receipts = other buyer notices, sent from this address instead of from Crossly.
+        api_response = api_instance.update_email_provider_us(id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling LookbooksApi->update_email_provider_us: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Set what an email provider sends: uses ⊆ [lookbooks, invoices, receipts]. lookbooks is always on; invoices = wholesale invoices and quotes, receipts = other buyer notices, sent from this address instead of from Crossly.
+        api_response = api_instance.update_email_provider_us(id, update_email_provider_us_request=update_email_provider_us_request)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling LookbooksApi->update_email_provider_us: %s\n" % e)
+```
+
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **str**|  |
+ **update_email_provider_us_request** | **UpdateEmailProviderUsRequest**|  | [optional]
+
+### Return type
+
+**UpdateEmailProviderUsResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**400** | Error |  -  |
+**401** | Error |  -  |
+**403** | Error |  -  |
+**404** | Error |  -  |
+**429** | Error |  -  |
+**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **update_lookbook_design**
+> UpdateLookbookDesignResponse update_lookbook_design(id)
+
+Save a new design version. Images must already be on the Crossly CDN; listings must be your own Crossly listings. Pass baseVersion to get a 409 instead of overwriting a newer save.
+
+### Example
+
+* Bearer Authentication (PersonalAccessToken):
+
+```python
+import time
+import crossly
+from crossly.api import lookbooks_api
+from crossly.model.lookbook.update_lookbook_design_response import UpdateLookbookDesignResponse
+from crossly.model.common.error import Error
+from crossly.model.lookbook.update_lookbook_design_request import UpdateLookbookDesignRequest
+from pprint import pprint
+# Defining the host is optional and defaults to https://crossly.net/api
+# See configuration.py for a list of all supported configuration parameters.
+configuration = crossly.Configuration(
+    host = "https://crossly.net/api"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure Bearer authorization: PersonalAccessToken
+configuration = crossly.Configuration(
+    access_token = 'YOUR_BEARER_TOKEN'
+)
+
+# Enter a context with an instance of the API client
+with crossly.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = lookbooks_api.LookbooksApi(api_client)
+    id = "id_example" # str | 
+    update_lookbook_design_request = UpdateLookbookDesignRequest(
+        document=None,
+        base_version=3.14,
+    ) # UpdateLookbookDesignRequest |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # Save a new design version. Images must already be on the Crossly CDN; listings must be your own Crossly listings. Pass baseVersion to get a 409 instead of overwriting a newer save.
         api_response = api_instance.update_lookbook_design(id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling LookbooksApi->update_lookbook_design: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Save a new design version. Images must already be on the Crossly CDN; listings must be your own Crossly listings. Pass baseVersion to get a 409 instead of overwriting a newer save.
+        api_response = api_instance.update_lookbook_design(id, update_lookbook_design_request=update_lookbook_design_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling LookbooksApi->update_lookbook_design: %s\n" % e)
@@ -1190,6 +1420,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **update_lookbook_design_request** | **UpdateLookbookDesignRequest**|  | [optional]
 
 ### Return type
 
@@ -1201,7 +1432,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 

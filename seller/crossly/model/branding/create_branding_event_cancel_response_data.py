@@ -84,9 +84,9 @@ class CreateBrandingEventCancelResponseData(ModelNormal):
             'created_at': (datetime,),  # noqa: E501
             'updated_at': (datetime,),  # noqa: E501
             'status': (str,),  # noqa: E501
-            'title': (str,),  # noqa: E501
             'slug': (str,),  # noqa: E501
             'kind': (str,),  # noqa: E501
+            'title': (str,),  # noqa: E501
             'config': ({str: (bool, date, datetime, dict, float, int, list, str, none_type)},),  # noqa: E501
             'seller_user_id': (str,),  # noqa: E501
             'view_count': (float,),  # noqa: E501
@@ -129,9 +129,9 @@ class CreateBrandingEventCancelResponseData(ModelNormal):
         'created_at': 'createdAt',  # noqa: E501
         'updated_at': 'updatedAt',  # noqa: E501
         'status': 'status',  # noqa: E501
-        'title': 'title',  # noqa: E501
         'slug': 'slug',  # noqa: E501
         'kind': 'kind',  # noqa: E501
+        'title': 'title',  # noqa: E501
         'config': 'config',  # noqa: E501
         'seller_user_id': 'sellerUserId',  # noqa: E501
         'view_count': 'viewCount',  # noqa: E501
@@ -171,7 +171,7 @@ class CreateBrandingEventCancelResponseData(ModelNormal):
 
     @classmethod
     @convert_js_args_to_python_args
-    def _from_openapi_data(cls, id, created_at, updated_at, status, title, slug, kind, config, seller_user_id, view_count, starts_at, listing_ids, location_type, rsvp_enabled, feature_on_storefront, notify_followers, cohost_user_ids, ticketing_enabled, check_in_enabled, reminders_sent, *args, **kwargs):  # noqa: E501
+    def _from_openapi_data(cls, id, created_at, updated_at, status, slug, kind, title, config, seller_user_id, view_count, starts_at, listing_ids, location_type, rsvp_enabled, feature_on_storefront, notify_followers, cohost_user_ids, ticketing_enabled, check_in_enabled, reminders_sent, *args, **kwargs):  # noqa: E501
         """CreateBrandingEventCancelResponseData - a model defined in OpenAPI
 
         Args:
@@ -179,9 +179,9 @@ class CreateBrandingEventCancelResponseData(ModelNormal):
             created_at (datetime):
             updated_at (datetime):
             status (str):
-            title (str):
             slug (str):
             kind (str):
+            title (str):
             config ({str: (bool, date, datetime, dict, float, int, list, str, none_type)}):
             seller_user_id (str):
             view_count (float):
@@ -275,9 +275,9 @@ class CreateBrandingEventCancelResponseData(ModelNormal):
         self.created_at = created_at
         self.updated_at = updated_at
         self.status = status
-        self.title = title
         self.slug = slug
         self.kind = kind
+        self.title = title
         self.config = config
         self.seller_user_id = seller_user_id
         self.view_count = view_count
@@ -311,7 +311,7 @@ class CreateBrandingEventCancelResponseData(ModelNormal):
     ])
 
     @convert_js_args_to_python_args
-    def __init__(self, id, created_at, updated_at, status, title, slug, kind, config, seller_user_id, view_count, starts_at, listing_ids, location_type, rsvp_enabled, feature_on_storefront, notify_followers, cohost_user_ids, ticketing_enabled, check_in_enabled, reminders_sent, *args, **kwargs):  # noqa: E501
+    def __init__(self, id, created_at, updated_at, status, slug, kind, title, config, seller_user_id, view_count, starts_at, listing_ids, location_type, rsvp_enabled, feature_on_storefront, notify_followers, cohost_user_ids, ticketing_enabled, check_in_enabled, reminders_sent, *args, **kwargs):  # noqa: E501
         """CreateBrandingEventCancelResponseData - a model defined in OpenAPI
 
         Args:
@@ -319,9 +319,9 @@ class CreateBrandingEventCancelResponseData(ModelNormal):
             created_at (datetime):
             updated_at (datetime):
             status (str):
-            title (str):
             slug (str):
             kind (str):
+            title (str):
             config ({str: (bool, date, datetime, dict, float, int, list, str, none_type)}):
             seller_user_id (str):
             view_count (float):
@@ -413,9 +413,9 @@ class CreateBrandingEventCancelResponseData(ModelNormal):
         self.created_at = created_at
         self.updated_at = updated_at
         self.status = status
-        self.title = title
         self.slug = slug
         self.kind = kind
+        self.title = title
         self.config = config
         self.seller_user_id = seller_user_id
         self.view_count = view_count

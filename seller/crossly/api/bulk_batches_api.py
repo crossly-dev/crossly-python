@@ -21,14 +21,20 @@ from crossly.model_utils import (  # noqa: F401
     none_type,
     validate_and_convert_types
 )
+from crossly.model.bulk.create_bulk_batch_identify_request import CreateBulkBatchIdentifyRequest
 from crossly.model.bulk.create_bulk_batch_identify_response import CreateBulkBatchIdentifyResponse
+from crossly.model.bulk.create_bulk_batch_item_bulk_request import CreateBulkBatchItemBulkRequest
+from crossly.model.bulk.create_bulk_batch_item_request import CreateBulkBatchItemRequest
 from crossly.model.bulk.create_bulk_batch_item_response import CreateBulkBatchItemResponse
+from crossly.model.bulk.create_bulk_batch_publish_request import CreateBulkBatchPublishRequest
 from crossly.model.bulk.create_bulk_batch_publish_response import CreateBulkBatchPublishResponse
 from crossly.model.common.error import Error
 from crossly.model.bulk.get_bulk_batch_response import GetBulkBatchResponse
 from crossly.model.bulk.list_bulk_batches_item import ListBulkBatchesItem
 from crossly.model.bulk.list_bulk_batches_response import ListBulkBatchesResponse
 from crossly.model.common.ok_response import OkResponse
+from crossly.model.bulk.update_bulk_batch_item_request import UpdateBulkBatchItemRequest
+from crossly.model.bulk.update_bulk_batch_request import UpdateBulkBatchRequest
 from crossly.model.common.updated_response import UpdatedResponse
 
 
@@ -101,6 +107,7 @@ class BulkBatchesApi(object):
             params_map={
                 'all': [
                     'id',
+                    'create_bulk_batch_identify_request',
                 ],
                 'required': [
                     'id',
@@ -120,12 +127,15 @@ class BulkBatchesApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'create_bulk_batch_identify_request':
+                        (CreateBulkBatchIdentifyRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'create_bulk_batch_identify_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -134,7 +144,9 @@ class BulkBatchesApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -152,9 +164,11 @@ class BulkBatchesApi(object):
             params_map={
                 'all': [
                     'id',
+                    'create_bulk_batch_item_request',
                 ],
                 'required': [
                     'id',
+                    'create_bulk_batch_item_request',
                 ],
                 'nullable': [
                 ],
@@ -171,12 +185,15 @@ class BulkBatchesApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'create_bulk_batch_item_request':
+                        (CreateBulkBatchItemRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'create_bulk_batch_item_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -185,7 +202,9 @@ class BulkBatchesApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -203,9 +222,11 @@ class BulkBatchesApi(object):
             params_map={
                 'all': [
                     'id',
+                    'create_bulk_batch_item_bulk_request',
                 ],
                 'required': [
                     'id',
+                    'create_bulk_batch_item_bulk_request',
                 ],
                 'nullable': [
                 ],
@@ -222,12 +243,15 @@ class BulkBatchesApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'create_bulk_batch_item_bulk_request':
+                        (CreateBulkBatchItemBulkRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'create_bulk_batch_item_bulk_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -236,7 +260,9 @@ class BulkBatchesApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -254,6 +280,7 @@ class BulkBatchesApi(object):
             params_map={
                 'all': [
                     'id',
+                    'create_bulk_batch_publish_request',
                 ],
                 'required': [
                     'id',
@@ -273,12 +300,15 @@ class BulkBatchesApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'create_bulk_batch_publish_request':
+                        (CreateBulkBatchPublishRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'create_bulk_batch_publish_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -287,7 +317,9 @@ class BulkBatchesApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -513,9 +545,11 @@ class BulkBatchesApi(object):
             params_map={
                 'all': [
                     'id',
+                    'update_bulk_batch_request',
                 ],
                 'required': [
                     'id',
+                    'update_bulk_batch_request',
                 ],
                 'nullable': [
                 ],
@@ -532,12 +566,15 @@ class BulkBatchesApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'update_bulk_batch_request':
+                        (UpdateBulkBatchRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'update_bulk_batch_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -546,7 +583,9 @@ class BulkBatchesApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -564,9 +603,11 @@ class BulkBatchesApi(object):
             params_map={
                 'all': [
                     'id',
+                    'update_bulk_batch_item_request',
                 ],
                 'required': [
                     'id',
+                    'update_bulk_batch_item_request',
                 ],
                 'nullable': [
                 ],
@@ -583,12 +624,15 @@ class BulkBatchesApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'update_bulk_batch_item_request':
+                        (UpdateBulkBatchItemRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'update_bulk_batch_item_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -597,7 +641,9 @@ class BulkBatchesApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -691,6 +737,7 @@ class BulkBatchesApi(object):
             id (str):
 
         Keyword Args:
+            create_bulk_batch_identify_request (CreateBulkBatchIdentifyRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -754,6 +801,7 @@ class BulkBatchesApi(object):
     def create_bulk_batch_item(
         self,
         id,
+        create_bulk_batch_item_request,
         **kwargs
     ):
         """Append one item (every photo of it, primary first).  # noqa: E501
@@ -761,11 +809,12 @@ class BulkBatchesApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_bulk_batch_item(id, async_req=True)
+        >>> thread = api.create_bulk_batch_item(id, create_bulk_batch_item_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             id (str):
+            create_bulk_batch_item_request (CreateBulkBatchItemRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -826,11 +875,14 @@ class BulkBatchesApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['id'] = \
             id
+        kwargs['create_bulk_batch_item_request'] = \
+            create_bulk_batch_item_request
         return self.create_bulk_batch_item_endpoint.call_with_http_info(**kwargs)
 
     def create_bulk_batch_item_bulk(
         self,
         id,
+        create_bulk_batch_item_bulk_request,
         **kwargs
     ):
         """Set price/quantity/condition/status on many items.  # noqa: E501
@@ -838,11 +890,12 @@ class BulkBatchesApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_bulk_batch_item_bulk(id, async_req=True)
+        >>> thread = api.create_bulk_batch_item_bulk(id, create_bulk_batch_item_bulk_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             id (str):
+            create_bulk_batch_item_bulk_request (CreateBulkBatchItemBulkRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -903,6 +956,8 @@ class BulkBatchesApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['id'] = \
             id
+        kwargs['create_bulk_batch_item_bulk_request'] = \
+            create_bulk_batch_item_bulk_request
         return self.create_bulk_batch_item_bulk_endpoint.call_with_http_info(**kwargs)
 
     def create_bulk_batch_publish(
@@ -922,6 +977,7 @@ class BulkBatchesApi(object):
             id (str):
 
         Keyword Args:
+            create_bulk_batch_publish_request (CreateBulkBatchPublishRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -1289,6 +1345,7 @@ class BulkBatchesApi(object):
     def update_bulk_batch(
         self,
         id,
+        update_bulk_batch_request,
         **kwargs
     ):
         """Change batch settings, or set stage \"identify\" when capture is done.  # noqa: E501
@@ -1296,11 +1353,12 @@ class BulkBatchesApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.update_bulk_batch(id, async_req=True)
+        >>> thread = api.update_bulk_batch(id, update_bulk_batch_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             id (str):
+            update_bulk_batch_request (UpdateBulkBatchRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -1361,11 +1419,14 @@ class BulkBatchesApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['id'] = \
             id
+        kwargs['update_bulk_batch_request'] = \
+            update_bulk_batch_request
         return self.update_bulk_batch_endpoint.call_with_http_info(**kwargs)
 
     def update_bulk_batch_item(
         self,
         id,
+        update_bulk_batch_item_request,
         **kwargs
     ):
         """Correct one item (match, title, price, photos…).  # noqa: E501
@@ -1373,11 +1434,12 @@ class BulkBatchesApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.update_bulk_batch_item(id, async_req=True)
+        >>> thread = api.update_bulk_batch_item(id, update_bulk_batch_item_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             id (str):
+            update_bulk_batch_item_request (UpdateBulkBatchItemRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -1438,5 +1500,7 @@ class BulkBatchesApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['id'] = \
             id
+        kwargs['update_bulk_batch_item_request'] = \
+            update_bulk_batch_item_request
         return self.update_bulk_batch_item_endpoint.call_with_http_info(**kwargs)
 

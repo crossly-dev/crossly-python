@@ -21,12 +21,20 @@ from crossly.model_utils import (  # noqa: F401
     none_type,
     validate_and_convert_types
 )
+from crossly.model.listing.create_listing_by_id_request import CreateListingByIdRequest
+from crossly.model.storefront.create_storefront_highlight_item_request import CreateStorefrontHighlightItemRequest
+from crossly.model.storefront.create_storefront_highlight_request import CreateStorefrontHighlightRequest
 from crossly.model.storefront.create_storefront_highlight_response import CreateStorefrontHighlightResponse
 from crossly.model.storefront.create_storefront_profile_suggest_shelve_response import CreateStorefrontProfileSuggestShelveResponse
+from crossly.model.storefront.create_storefront_section_request import CreateStorefrontSectionRequest
 from crossly.model.storefront.create_storefront_site_preview_response import CreateStorefrontSitePreviewResponse
 from crossly.model.storefront.create_storefront_site_resolve_response import CreateStorefrontSiteResolveResponse
 from crossly.model.storefront.create_storefront_site_suggest_response import CreateStorefrontSiteSuggestResponse
+from crossly.model.storefront.create_storefront_trade_site_publish_request import CreateStorefrontTradeSitePublishRequest
+from crossly.model.storefront.create_storefront_trade_site_resolve_request import CreateStorefrontTradeSiteResolveRequest
+from crossly.model.storefront.create_storefront_trade_site_starter_request import CreateStorefrontTradeSiteStarterRequest
 from crossly.model.common.delete_story_response import DeleteStoryResponse
+from crossly.model.common.enabled_request import EnabledRequest
 from crossly.model.common.error import Error
 from crossly.model.storefront.get_storefront_merch_response import GetStorefrontMerchResponse
 from crossly.model.storefront.get_storefront_profile_response import GetStorefrontProfileResponse
@@ -41,7 +49,13 @@ from crossly.model.common.storefront_response3 import StorefrontResponse3
 from crossly.model.common.storefront_response4 import StorefrontResponse4
 from crossly.model.common.storefront_section_response import StorefrontSectionResponse
 from crossly.model.group.update_group_buy_response import UpdateGroupBuyResponse
+from crossly.model.storefront.update_storefront_highlight_request import UpdateStorefrontHighlightRequest
 from crossly.model.storefront.update_storefront_profile_response import UpdateStorefrontProfileResponse
+from crossly.model.storefront.update_storefront_request import UpdateStorefrontRequest
+from crossly.model.storefront.update_storefront_section_request import UpdateStorefrontSectionRequest
+from crossly.model.storefront.update_storefront_shipping_request import UpdateStorefrontShippingRequest
+from crossly.model.storefront.update_storefront_trade_site_draft_request import UpdateStorefrontTradeSiteDraftRequest
+from crossly.model.storefront.update_storefront_trade_site_gating_request import UpdateStorefrontTradeSiteGatingRequest
 
 
 class StorefrontApi(object):
@@ -68,6 +82,7 @@ class StorefrontApi(object):
             },
             params_map={
                 'all': [
+                    'create_storefront_highlight_request',
                 ],
                 'required': [],
                 'nullable': [
@@ -83,10 +98,13 @@ class StorefrontApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_storefront_highlight_request':
+                        (CreateStorefrontHighlightRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_storefront_highlight_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -95,7 +113,9 @@ class StorefrontApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -113,6 +133,7 @@ class StorefrontApi(object):
             params_map={
                 'all': [
                     'id',
+                    'create_storefront_highlight_item_request',
                 ],
                 'required': [
                     'id',
@@ -132,12 +153,15 @@ class StorefrontApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'create_storefront_highlight_item_request':
+                        (CreateStorefrontHighlightItemRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'create_storefront_highlight_item_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -146,7 +170,9 @@ class StorefrontApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -207,6 +233,7 @@ class StorefrontApi(object):
             },
             params_map={
                 'all': [
+                    'create_storefront_section_request',
                 ],
                 'required': [],
                 'nullable': [
@@ -222,10 +249,13 @@ class StorefrontApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_storefront_section_request':
+                        (CreateStorefrontSectionRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_storefront_section_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -234,7 +264,9 @@ class StorefrontApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -522,6 +554,7 @@ class StorefrontApi(object):
             },
             params_map={
                 'all': [
+                    'create_storefront_trade_site_publish_request',
                 ],
                 'required': [],
                 'nullable': [
@@ -537,10 +570,13 @@ class StorefrontApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_storefront_trade_site_publish_request':
+                        (CreateStorefrontTradeSitePublishRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_storefront_trade_site_publish_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -549,7 +585,9 @@ class StorefrontApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -566,6 +604,7 @@ class StorefrontApi(object):
             },
             params_map={
                 'all': [
+                    'create_storefront_trade_site_resolve_request',
                 ],
                 'required': [],
                 'nullable': [
@@ -581,10 +620,13 @@ class StorefrontApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_storefront_trade_site_resolve_request':
+                        (CreateStorefrontTradeSiteResolveRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_storefront_trade_site_resolve_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -593,7 +635,9 @@ class StorefrontApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -610,6 +654,7 @@ class StorefrontApi(object):
             },
             params_map={
                 'all': [
+                    'create_storefront_trade_site_starter_request',
                 ],
                 'required': [],
                 'nullable': [
@@ -625,10 +670,13 @@ class StorefrontApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_storefront_trade_site_starter_request':
+                        (CreateStorefrontTradeSiteStarterRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_storefront_trade_site_starter_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -637,7 +685,9 @@ class StorefrontApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -1253,6 +1303,8 @@ class StorefrontApi(object):
             },
             params_map={
                 'all': [
+                    'before',
+                    'limit',
                 ],
                 'required': [],
                 'nullable': [
@@ -1268,10 +1320,18 @@ class StorefrontApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'before':
+                        (str,),
+                    'limit':
+                        (float,),
                 },
                 'attribute_map': {
+                    'before': 'before',
+                    'limit': 'limit',
                 },
                 'location_map': {
+                    'before': 'query',
+                    'limit': 'query',
                 },
                 'collection_format_map': {
                 }
@@ -1297,6 +1357,7 @@ class StorefrontApi(object):
             },
             params_map={
                 'all': [
+                    'update_storefront_request',
                 ],
                 'required': [],
                 'nullable': [
@@ -1312,10 +1373,13 @@ class StorefrontApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'update_storefront_request':
+                        (UpdateStorefrontRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'update_storefront_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -1324,7 +1388,9 @@ class StorefrontApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -1342,6 +1408,7 @@ class StorefrontApi(object):
             params_map={
                 'all': [
                     'id',
+                    'update_storefront_highlight_request',
                 ],
                 'required': [
                     'id',
@@ -1361,12 +1428,15 @@ class StorefrontApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'update_storefront_highlight_request':
+                        (UpdateStorefrontHighlightRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'update_storefront_highlight_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -1375,7 +1445,9 @@ class StorefrontApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -1393,6 +1465,7 @@ class StorefrontApi(object):
             params_map={
                 'all': [
                     'id',
+                    'create_listing_by_id_request',
                 ],
                 'required': [
                     'id',
@@ -1412,12 +1485,15 @@ class StorefrontApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'create_listing_by_id_request':
+                        (CreateListingByIdRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'create_listing_by_id_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -1426,7 +1502,9 @@ class StorefrontApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -1443,6 +1521,7 @@ class StorefrontApi(object):
             },
             params_map={
                 'all': [
+                    'create_listing_by_id_request',
                 ],
                 'required': [],
                 'nullable': [
@@ -1458,10 +1537,13 @@ class StorefrontApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_listing_by_id_request':
+                        (CreateListingByIdRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_listing_by_id_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -1470,7 +1552,9 @@ class StorefrontApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -1532,6 +1616,7 @@ class StorefrontApi(object):
             params_map={
                 'all': [
                     'id',
+                    'update_storefront_section_request',
                 ],
                 'required': [
                     'id',
@@ -1551,12 +1636,15 @@ class StorefrontApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'update_storefront_section_request':
+                        (UpdateStorefrontSectionRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'update_storefront_section_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -1565,7 +1653,9 @@ class StorefrontApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -1582,8 +1672,11 @@ class StorefrontApi(object):
             },
             params_map={
                 'all': [
+                    'create_listing_by_id_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_listing_by_id_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -1597,10 +1690,13 @@ class StorefrontApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_listing_by_id_request':
+                        (CreateListingByIdRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_listing_by_id_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -1609,7 +1705,9 @@ class StorefrontApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -1626,8 +1724,11 @@ class StorefrontApi(object):
             },
             params_map={
                 'all': [
+                    'update_storefront_shipping_request',
                 ],
-                'required': [],
+                'required': [
+                    'update_storefront_shipping_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -1641,10 +1742,13 @@ class StorefrontApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'update_storefront_shipping_request':
+                        (UpdateStorefrontShippingRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'update_storefront_shipping_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -1653,7 +1757,9 @@ class StorefrontApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -1758,6 +1864,7 @@ class StorefrontApi(object):
             },
             params_map={
                 'all': [
+                    'update_storefront_trade_site_draft_request',
                 ],
                 'required': [],
                 'nullable': [
@@ -1773,10 +1880,13 @@ class StorefrontApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'update_storefront_trade_site_draft_request':
+                        (UpdateStorefrontTradeSiteDraftRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'update_storefront_trade_site_draft_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -1785,7 +1895,9 @@ class StorefrontApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -1802,6 +1914,7 @@ class StorefrontApi(object):
             },
             params_map={
                 'all': [
+                    'enabled_request',
                 ],
                 'required': [],
                 'nullable': [
@@ -1817,10 +1930,13 @@ class StorefrontApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'enabled_request':
+                        (EnabledRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'enabled_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -1829,7 +1945,9 @@ class StorefrontApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -1846,6 +1964,7 @@ class StorefrontApi(object):
             },
             params_map={
                 'all': [
+                    'update_storefront_trade_site_gating_request',
                 ],
                 'required': [],
                 'nullable': [
@@ -1861,10 +1980,13 @@ class StorefrontApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'update_storefront_trade_site_gating_request':
+                        (UpdateStorefrontTradeSiteGatingRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'update_storefront_trade_site_gating_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -1873,7 +1995,9 @@ class StorefrontApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -1892,6 +2016,7 @@ class StorefrontApi(object):
 
 
         Keyword Args:
+            create_storefront_highlight_request (CreateStorefrontHighlightRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -1967,6 +2092,7 @@ class StorefrontApi(object):
             id (str):
 
         Keyword Args:
+            create_storefront_highlight_item_request (CreateStorefrontHighlightItemRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -2113,6 +2239,7 @@ class StorefrontApi(object):
 
 
         Keyword Args:
+            create_storefront_section_request (CreateStorefrontSectionRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -2622,6 +2749,7 @@ class StorefrontApi(object):
 
 
         Keyword Args:
+            create_storefront_trade_site_publish_request (CreateStorefrontTradeSitePublishRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -2694,6 +2822,7 @@ class StorefrontApi(object):
 
 
         Keyword Args:
+            create_storefront_trade_site_resolve_request (CreateStorefrontTradeSiteResolveRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -2766,6 +2895,7 @@ class StorefrontApi(object):
 
 
         Keyword Args:
+            create_storefront_trade_site_starter_request (CreateStorefrontTradeSiteStarterRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -3351,7 +3481,7 @@ class StorefrontApi(object):
         self,
         **kwargs
     ):
-        """Your Crossly shipping policy (domestic and international services, which countries you ship to) and your default ship-from address.  # noqa: E501
+        """Your Crossly shipping policy (domestic and international services, which countries you ship to) and the default ship-from address of the store named by X-Storefront-Id (else your default store).  # noqa: E501
 
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
@@ -3793,6 +3923,8 @@ class StorefrontApi(object):
 
 
         Keyword Args:
+            before (str): [optional]
+            limit (float): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -3865,6 +3997,7 @@ class StorefrontApi(object):
 
 
         Keyword Args:
+            update_storefront_request (UpdateStorefrontRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -3940,6 +4073,7 @@ class StorefrontApi(object):
             id (str):
 
         Keyword Args:
+            update_storefront_highlight_request (UpdateStorefrontHighlightRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -4017,6 +4151,7 @@ class StorefrontApi(object):
             id (str):
 
         Keyword Args:
+            create_listing_by_id_request (CreateListingByIdRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -4091,6 +4226,7 @@ class StorefrontApi(object):
 
 
         Keyword Args:
+            create_listing_by_id_request (CreateListingByIdRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -4238,6 +4374,7 @@ class StorefrontApi(object):
             id (str):
 
         Keyword Args:
+            update_storefront_section_request (UpdateStorefrontSectionRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -4300,6 +4437,7 @@ class StorefrontApi(object):
 
     def update_storefront_section_reorder(
         self,
+        create_listing_by_id_request,
         **kwargs
     ):
         """Set the section order in one atomic call: every section id, top to bottom.  # noqa: E501
@@ -4307,9 +4445,11 @@ class StorefrontApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.update_storefront_section_reorder(async_req=True)
+        >>> thread = api.update_storefront_section_reorder(create_listing_by_id_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_listing_by_id_request (CreateListingByIdRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -4368,20 +4508,25 @@ class StorefrontApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_listing_by_id_request'] = \
+            create_listing_by_id_request
         return self.update_storefront_section_reorder_endpoint.call_with_http_info(**kwargs)
 
     def update_storefront_shipping(
         self,
+        update_storefront_shipping_request,
         **kwargs
     ):
-        """Set your shipping policy (international.enabled, shipsTo worldwide or ISO codes, excludes) and/or your default ship-from address (any country; 422 for a sanctioned origin).  # noqa: E501
+        """Set your shipping policy (international.enabled, shipsTo worldwide or ISO codes, excludes) and/or the default ship-from address of the store named by X-Storefront-Id, else your default store (any country; 422 for a sanctioned origin).  # noqa: E501
 
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.update_storefront_shipping(async_req=True)
+        >>> thread = api.update_storefront_shipping(update_storefront_shipping_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            update_storefront_shipping_request (UpdateStorefrontShippingRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -4440,6 +4585,8 @@ class StorefrontApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['update_storefront_shipping_request'] = \
+            update_storefront_shipping_request
         return self.update_storefront_shipping_endpoint.call_with_http_info(**kwargs)
 
     def update_storefront_site_draft(
@@ -4600,6 +4747,7 @@ class StorefrontApi(object):
 
 
         Keyword Args:
+            update_storefront_trade_site_draft_request (UpdateStorefrontTradeSiteDraftRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -4672,6 +4820,7 @@ class StorefrontApi(object):
 
 
         Keyword Args:
+            enabled_request (EnabledRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -4744,6 +4893,7 @@ class StorefrontApi(object):
 
 
         Keyword Args:
+            update_storefront_trade_site_gating_request (UpdateStorefrontTradeSiteGatingRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object

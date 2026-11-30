@@ -21,6 +21,7 @@ from crossly.model_utils import (  # noqa: F401
     none_type,
     validate_and_convert_types
 )
+from crossly.model.common.create_restock_prompt_republish_request import CreateRestockPromptRepublishRequest
 from crossly.model.common.create_restock_prompt_republish_response import CreateRestockPromptRepublishResponse
 from crossly.model.common.error import Error
 from crossly.model.common.get_restock_prompt_setting_response import GetRestockPromptSettingResponse
@@ -104,9 +105,11 @@ class RestockPromptsApi(object):
             params_map={
                 'all': [
                     'id',
+                    'create_restock_prompt_republish_request',
                 ],
                 'required': [
                     'id',
+                    'create_restock_prompt_republish_request',
                 ],
                 'nullable': [
                 ],
@@ -123,12 +126,15 @@ class RestockPromptsApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'create_restock_prompt_republish_request':
+                        (CreateRestockPromptRepublishRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'create_restock_prompt_republish_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -137,7 +143,9 @@ class RestockPromptsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -362,6 +370,7 @@ class RestockPromptsApi(object):
     def create_restock_prompt_republish(
         self,
         id,
+        create_restock_prompt_republish_request,
         **kwargs
     ):
         """Republish a restock prompt to platforms.  # noqa: E501
@@ -369,11 +378,12 @@ class RestockPromptsApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_restock_prompt_republish(id, async_req=True)
+        >>> thread = api.create_restock_prompt_republish(id, create_restock_prompt_republish_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             id (str):
+            create_restock_prompt_republish_request (CreateRestockPromptRepublishRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -434,15 +444,17 @@ class RestockPromptsApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['id'] = \
             id
+        kwargs['create_restock_prompt_republish_request'] = \
+            create_restock_prompt_republish_request
         return self.create_restock_prompt_republish_endpoint.call_with_http_info(**kwargs)
 
     def get_restock_prompt_setting(
         self,
         **kwargs
     ):
-        """Whether restocked items are republished automatically.  # noqa: E501
+        """Deprecated: whether every platform account of the store republishes restocked items automatically.  # noqa: E501
 
-        autoRepublish (default true): when an item that sold out comes back in stock, Crossly republishes it to the marketplaces it came off without asking. False: a restock prompt is raised instead. A listing the seller ended by hand is never republished automatically.  # noqa: E501
+        autoRepublish (default true): when an item that sold out comes back in stock, Crossly republishes it to the marketplaces it came off without asking. False: a restock prompt is raised instead. A listing the seller ended by hand is never republished automatically. The setting is per platform account now (GET /api/v1/channel-accounts/:accountId/settings → restock.autoRepublish); this reads true only while every account of the store has it on. Removed next release.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
@@ -586,7 +598,7 @@ class RestockPromptsApi(object):
         get_restock_prompt_setting_response,
         **kwargs
     ):
-        """Turn automatic republish of restocked items on or off.  # noqa: E501
+        """Deprecated: turn automatic republish on or off for every platform account of the store at once. Use PUT /api/v1/channel-accounts/:accountId/settings { autoRepublish } per account (removed next release).  # noqa: E501
 
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True

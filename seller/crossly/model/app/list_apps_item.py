@@ -30,10 +30,10 @@ from crossly.exceptions import ApiAttributeError
 
 
 def lazy_import():
+    from crossly.model.common.label_url import LabelUrl
     from crossly.model.app.list_apps_item_capabilities import ListAppsItemCapabilities
-    from crossly.model.app.list_apps_item_docs_links import ListAppsItemDocsLinks
+    globals()['LabelUrl'] = LabelUrl
     globals()['ListAppsItemCapabilities'] = ListAppsItemCapabilities
-    globals()['ListAppsItemDocsLinks'] = ListAppsItemDocsLinks
 
 
 class ListAppsItem(ModelNormal):
@@ -96,7 +96,7 @@ class ListAppsItem(ModelNormal):
             'scopes': ([str],),  # noqa: E501
             'capabilities': ([ListAppsItemCapabilities],),  # noqa: E501
             'monetization': (str,),  # noqa: E501
-            'docs_links': ([ListAppsItemDocsLinks],),  # noqa: E501
+            'docs_links': ([LabelUrl],),  # noqa: E501
             'install_count': (float,),  # noqa: E501
             'profile_path': (str,),  # noqa: E501
             'slug': (str, none_type,),  # noqa: E501
@@ -183,7 +183,7 @@ class ListAppsItem(ModelNormal):
             scopes ([str]):
             capabilities ([ListAppsItemCapabilities]): \"What it can access\": each scope in the consent screen's own words.
             monetization (str):
-            docs_links ([ListAppsItemDocsLinks]):
+            docs_links ([LabelUrl]):
             install_count (float): Live connections (grants not revoked).
             profile_path (str): The canonical profile path, e.g. `/seller-apps/labelbot`.
 
@@ -311,7 +311,7 @@ class ListAppsItem(ModelNormal):
             scopes ([str]):
             capabilities ([ListAppsItemCapabilities]): \"What it can access\": each scope in the consent screen's own words.
             monetization (str):
-            docs_links ([ListAppsItemDocsLinks]):
+            docs_links ([LabelUrl]):
             install_count (float): Live connections (grants not revoked).
             profile_path (str): The canonical profile path, e.g. `/seller-apps/labelbot`.
 

@@ -30,8 +30,8 @@ from crossly.exceptions import ApiAttributeError
 
 
 def lazy_import():
-    from crossly.model.world.get_world_game_template_response_data_files import GetWorldGameTemplateResponseDataFiles
-    globals()['GetWorldGameTemplateResponseDataFiles'] = GetWorldGameTemplateResponseDataFiles
+    from crossly.model.common.path_base64 import PathBase64
+    globals()['PathBase64'] = PathBase64
 
 
 class GetWorldGameTemplateResponseData(ModelNormal):
@@ -81,7 +81,7 @@ class GetWorldGameTemplateResponseData(ModelNormal):
         lazy_import()
         return {
             'kind': (str,),  # noqa: E501
-            'files': ([GetWorldGameTemplateResponseDataFiles],),  # noqa: E501
+            'files': ([PathBase64],),  # noqa: E501
         }
 
     @cached_property
@@ -106,7 +106,7 @@ class GetWorldGameTemplateResponseData(ModelNormal):
 
         Args:
             kind (str):
-            files ([GetWorldGameTemplateResponseDataFiles]):
+            files ([PathBase64]):
 
         Keyword Args:
             _check_type (bool): if True, values for parameters in openapi_types
@@ -193,7 +193,7 @@ class GetWorldGameTemplateResponseData(ModelNormal):
 
         Args:
             kind (str):
-            files ([GetWorldGameTemplateResponseDataFiles]):
+            files ([PathBase64]):
 
         Keyword Args:
             _check_type (bool): if True, values for parameters in openapi_types

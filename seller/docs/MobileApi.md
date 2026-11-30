@@ -89,7 +89,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_mobile_push_token**
-> OkResponse create_mobile_push_token()
+> OkResponse create_mobile_push_token(create_mobile_push_token_request)
 
 Register an Expo push token for this user.
 
@@ -101,6 +101,7 @@ Register an Expo push token for this user.
 import time
 import crossly
 from crossly.api import mobile_api
+from crossly.model.common.create_mobile_push_token_request import CreateMobilePushTokenRequest
 from crossly.model.common.ok_response import OkResponse
 from crossly.model.common.error import Error
 from pprint import pprint
@@ -124,11 +125,15 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = mobile_api.MobileApi(api_client)
+    create_mobile_push_token_request = CreateMobilePushTokenRequest(
+        token="token_example",
+        platform="web",
+    ) # CreateMobilePushTokenRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Register an Expo push token for this user.
-        api_response = api_instance.create_mobile_push_token()
+        api_response = api_instance.create_mobile_push_token(create_mobile_push_token_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling MobileApi->create_mobile_push_token: %s\n" % e)
@@ -136,7 +141,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_mobile_push_token_request** | **CreateMobilePushTokenRequest**|  |
 
 ### Return type
 
@@ -148,7 +156,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 

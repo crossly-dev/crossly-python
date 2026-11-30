@@ -66,9 +66,9 @@ class ListVaultMarketAgentWatchesItem(ModelNormal):
             'BELOW': "below",
         },
         ('status',): {
+            'EXPIRED': "expired",
             'LIVE': "live",
             'CANCELLED': "cancelled",
-            'EXPIRED': "expired",
             'FIRED': "fired",
         },
     }

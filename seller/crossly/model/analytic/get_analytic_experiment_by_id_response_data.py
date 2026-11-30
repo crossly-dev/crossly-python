@@ -71,6 +71,10 @@ class GetAnalyticExperimentByIdResponseData(ModelNormal):
             'CONCLUDED': "concluded",
             'STOPPED': "stopped",
         },
+        ('kind',): {
+            'SPLIT': "split",
+            'SEQUENTIAL': "sequential",
+        },
         ('field',): {
             'DESCRIPTION': "description",
             'CATEGORY': "category",
@@ -80,10 +84,6 @@ class GetAnalyticExperimentByIdResponseData(ModelNormal):
             'PHOTOS': "photos",
             'MARKETPLACE': "marketplace",
             'OTHER': "other",
-        },
-        ('kind',): {
-            'SPLIT': "split",
-            'SEQUENTIAL': "sequential",
         },
         ('verdict',): {
             'INSUFFICIENT': "insufficient",
@@ -135,8 +135,8 @@ class GetAnalyticExperimentByIdResponseData(ModelNormal):
             'id': (str,),  # noqa: E501
             'name': (str,),  # noqa: E501
             'status': (str,),  # noqa: E501
-            'field': (str,),  # noqa: E501
             'kind': (str,),  # noqa: E501
+            'field': (str,),  # noqa: E501
             'verdict': (str,),  # noqa: E501
             'primary_metric': (str,),  # noqa: E501
             'days_running': (float,),  # noqa: E501
@@ -165,8 +165,8 @@ class GetAnalyticExperimentByIdResponseData(ModelNormal):
         'id': 'id',  # noqa: E501
         'name': 'name',  # noqa: E501
         'status': 'status',  # noqa: E501
-        'field': 'field',  # noqa: E501
         'kind': 'kind',  # noqa: E501
+        'field': 'field',  # noqa: E501
         'verdict': 'verdict',  # noqa: E501
         'primary_metric': 'primaryMetric',  # noqa: E501
         'days_running': 'daysRunning',  # noqa: E501
@@ -188,7 +188,7 @@ class GetAnalyticExperimentByIdResponseData(ModelNormal):
 
     @classmethod
     @convert_js_args_to_python_args
-    def _from_openapi_data(cls, arms, primary, guardrails, daily, recommendation, id, name, status, field, kind, verdict, primary_metric, days_running, *args, **kwargs):  # noqa: E501
+    def _from_openapi_data(cls, arms, primary, guardrails, daily, recommendation, id, name, status, kind, field, verdict, primary_metric, days_running, *args, **kwargs):  # noqa: E501
         """GetAnalyticExperimentByIdResponseData - a model defined in OpenAPI
 
         Args:
@@ -200,8 +200,8 @@ class GetAnalyticExperimentByIdResponseData(ModelNormal):
             id (str):
             name (str):
             status (str):
-            field (str):
             kind (str):
+            field (str):
             verdict (str):
             primary_metric (str):
             days_running (float):
@@ -281,8 +281,8 @@ class GetAnalyticExperimentByIdResponseData(ModelNormal):
         self.id = id
         self.name = name
         self.status = status
-        self.field = field
         self.kind = kind
+        self.field = field
         self.verdict = verdict
         self.primary_metric = primary_metric
         self.days_running = days_running
@@ -306,7 +306,7 @@ class GetAnalyticExperimentByIdResponseData(ModelNormal):
     ])
 
     @convert_js_args_to_python_args
-    def __init__(self, arms, primary, guardrails, daily, recommendation, id, name, status, field, kind, verdict, primary_metric, days_running, *args, **kwargs):  # noqa: E501
+    def __init__(self, arms, primary, guardrails, daily, recommendation, id, name, status, kind, field, verdict, primary_metric, days_running, *args, **kwargs):  # noqa: E501
         """GetAnalyticExperimentByIdResponseData - a model defined in OpenAPI
 
         Args:
@@ -318,8 +318,8 @@ class GetAnalyticExperimentByIdResponseData(ModelNormal):
             id (str):
             name (str):
             status (str):
-            field (str):
             kind (str):
+            field (str):
             verdict (str):
             primary_metric (str):
             days_running (float):
@@ -397,8 +397,8 @@ class GetAnalyticExperimentByIdResponseData(ModelNormal):
         self.id = id
         self.name = name
         self.status = status
-        self.field = field
         self.kind = kind
+        self.field = field
         self.verdict = verdict
         self.primary_metric = primary_metric
         self.days_running = days_running

@@ -60,8 +60,8 @@ class GetStallBookingCounterResponse(ModelNormal):
 
     allowed_values = {
         ('booth_kind',): {
-            'BOOTH': "booth",
             'CART': "cart",
+            'BOOTH': "booth",
             'PAVILION': "pavilion",
         },
     }

@@ -30,8 +30,8 @@ from crossly.exceptions import ApiAttributeError
 
 
 def lazy_import():
-    from crossly.model.vault.get_vault_market_alert_pref_response_matrix_account import GetVaultMarketAlertPrefResponseMatrixAccount
-    globals()['GetVaultMarketAlertPrefResponseMatrixAccount'] = GetVaultMarketAlertPrefResponseMatrixAccount
+    from crossly.model.vault.get_vault_market_alert_pref_response_matrix_fill import GetVaultMarketAlertPrefResponseMatrixFill
+    globals()['GetVaultMarketAlertPrefResponseMatrixFill'] = GetVaultMarketAlertPrefResponseMatrixFill
 
 
 class GetVaultMarketAlertPrefResponseMatrix(ModelNormal):
@@ -80,23 +80,23 @@ class GetVaultMarketAlertPrefResponseMatrix(ModelNormal):
         """
         lazy_import()
         return {
-            'account': (GetVaultMarketAlertPrefResponseMatrixAccount,),  # noqa: E501
-            'price': (GetVaultMarketAlertPrefResponseMatrixAccount,),  # noqa: E501
-            'fill': (GetVaultMarketAlertPrefResponseMatrixAccount,),  # noqa: E501
-            'auction': (GetVaultMarketAlertPrefResponseMatrixAccount,),  # noqa: E501
-            'prediction': (GetVaultMarketAlertPrefResponseMatrixAccount,),  # noqa: E501
-            'option_expiry': (GetVaultMarketAlertPrefResponseMatrixAccount,),  # noqa: E501
-            'margin_call': (GetVaultMarketAlertPrefResponseMatrixAccount,),  # noqa: E501
-            'adl': (GetVaultMarketAlertPrefResponseMatrixAccount,),  # noqa: E501
-            'p2p_loan': (GetVaultMarketAlertPrefResponseMatrixAccount,),  # noqa: E501
-            'market_open': (GetVaultMarketAlertPrefResponseMatrixAccount,),  # noqa: E501
-            'receipt_token': (GetVaultMarketAlertPrefResponseMatrixAccount,),  # noqa: E501
-            'set_goal': (GetVaultMarketAlertPrefResponseMatrixAccount,),  # noqa: E501
-            'follow': (GetVaultMarketAlertPrefResponseMatrixAccount,),  # noqa: E501
-            'share_offering': (GetVaultMarketAlertPrefResponseMatrixAccount,),  # noqa: E501
-            'share_vote': (GetVaultMarketAlertPrefResponseMatrixAccount,),  # noqa: E501
-            'option_settlement': (GetVaultMarketAlertPrefResponseMatrixAccount,),  # noqa: E501
-            'prediction_odds': (GetVaultMarketAlertPrefResponseMatrixAccount,),  # noqa: E501
+            'fill': (GetVaultMarketAlertPrefResponseMatrixFill,),  # noqa: E501
+            'account': (GetVaultMarketAlertPrefResponseMatrixFill,),  # noqa: E501
+            'price': (GetVaultMarketAlertPrefResponseMatrixFill,),  # noqa: E501
+            'auction': (GetVaultMarketAlertPrefResponseMatrixFill,),  # noqa: E501
+            'follow': (GetVaultMarketAlertPrefResponseMatrixFill,),  # noqa: E501
+            'prediction': (GetVaultMarketAlertPrefResponseMatrixFill,),  # noqa: E501
+            'option_expiry': (GetVaultMarketAlertPrefResponseMatrixFill,),  # noqa: E501
+            'margin_call': (GetVaultMarketAlertPrefResponseMatrixFill,),  # noqa: E501
+            'adl': (GetVaultMarketAlertPrefResponseMatrixFill,),  # noqa: E501
+            'p2p_loan': (GetVaultMarketAlertPrefResponseMatrixFill,),  # noqa: E501
+            'market_open': (GetVaultMarketAlertPrefResponseMatrixFill,),  # noqa: E501
+            'receipt_token': (GetVaultMarketAlertPrefResponseMatrixFill,),  # noqa: E501
+            'set_goal': (GetVaultMarketAlertPrefResponseMatrixFill,),  # noqa: E501
+            'share_offering': (GetVaultMarketAlertPrefResponseMatrixFill,),  # noqa: E501
+            'share_vote': (GetVaultMarketAlertPrefResponseMatrixFill,),  # noqa: E501
+            'option_settlement': (GetVaultMarketAlertPrefResponseMatrixFill,),  # noqa: E501
+            'prediction_odds': (GetVaultMarketAlertPrefResponseMatrixFill,),  # noqa: E501
         }
 
     @cached_property
@@ -105,10 +105,11 @@ class GetVaultMarketAlertPrefResponseMatrix(ModelNormal):
 
 
     attribute_map = {
+        'fill': 'fill',  # noqa: E501
         'account': 'account',  # noqa: E501
         'price': 'price',  # noqa: E501
-        'fill': 'fill',  # noqa: E501
         'auction': 'auction',  # noqa: E501
+        'follow': 'follow',  # noqa: E501
         'prediction': 'prediction',  # noqa: E501
         'option_expiry': 'option_expiry',  # noqa: E501
         'margin_call': 'margin_call',  # noqa: E501
@@ -117,7 +118,6 @@ class GetVaultMarketAlertPrefResponseMatrix(ModelNormal):
         'market_open': 'market_open',  # noqa: E501
         'receipt_token': 'receipt_token',  # noqa: E501
         'set_goal': 'set_goal',  # noqa: E501
-        'follow': 'follow',  # noqa: E501
         'share_offering': 'share_offering',  # noqa: E501
         'share_vote': 'share_vote',  # noqa: E501
         'option_settlement': 'option_settlement',  # noqa: E501
@@ -131,27 +131,27 @@ class GetVaultMarketAlertPrefResponseMatrix(ModelNormal):
 
     @classmethod
     @convert_js_args_to_python_args
-    def _from_openapi_data(cls, account, price, fill, auction, prediction, option_expiry, margin_call, adl, p2p_loan, market_open, receipt_token, set_goal, follow, share_offering, share_vote, option_settlement, prediction_odds, *args, **kwargs):  # noqa: E501
+    def _from_openapi_data(cls, fill, account, price, auction, follow, prediction, option_expiry, margin_call, adl, p2p_loan, market_open, receipt_token, set_goal, share_offering, share_vote, option_settlement, prediction_odds, *args, **kwargs):  # noqa: E501
         """GetVaultMarketAlertPrefResponseMatrix - a model defined in OpenAPI
 
         Args:
-            account (GetVaultMarketAlertPrefResponseMatrixAccount):
-            price (GetVaultMarketAlertPrefResponseMatrixAccount):
-            fill (GetVaultMarketAlertPrefResponseMatrixAccount):
-            auction (GetVaultMarketAlertPrefResponseMatrixAccount):
-            prediction (GetVaultMarketAlertPrefResponseMatrixAccount):
-            option_expiry (GetVaultMarketAlertPrefResponseMatrixAccount):
-            margin_call (GetVaultMarketAlertPrefResponseMatrixAccount):
-            adl (GetVaultMarketAlertPrefResponseMatrixAccount):
-            p2p_loan (GetVaultMarketAlertPrefResponseMatrixAccount):
-            market_open (GetVaultMarketAlertPrefResponseMatrixAccount):
-            receipt_token (GetVaultMarketAlertPrefResponseMatrixAccount):
-            set_goal (GetVaultMarketAlertPrefResponseMatrixAccount):
-            follow (GetVaultMarketAlertPrefResponseMatrixAccount):
-            share_offering (GetVaultMarketAlertPrefResponseMatrixAccount):
-            share_vote (GetVaultMarketAlertPrefResponseMatrixAccount):
-            option_settlement (GetVaultMarketAlertPrefResponseMatrixAccount):
-            prediction_odds (GetVaultMarketAlertPrefResponseMatrixAccount):
+            fill (GetVaultMarketAlertPrefResponseMatrixFill):
+            account (GetVaultMarketAlertPrefResponseMatrixFill):
+            price (GetVaultMarketAlertPrefResponseMatrixFill):
+            auction (GetVaultMarketAlertPrefResponseMatrixFill):
+            follow (GetVaultMarketAlertPrefResponseMatrixFill):
+            prediction (GetVaultMarketAlertPrefResponseMatrixFill):
+            option_expiry (GetVaultMarketAlertPrefResponseMatrixFill):
+            margin_call (GetVaultMarketAlertPrefResponseMatrixFill):
+            adl (GetVaultMarketAlertPrefResponseMatrixFill):
+            p2p_loan (GetVaultMarketAlertPrefResponseMatrixFill):
+            market_open (GetVaultMarketAlertPrefResponseMatrixFill):
+            receipt_token (GetVaultMarketAlertPrefResponseMatrixFill):
+            set_goal (GetVaultMarketAlertPrefResponseMatrixFill):
+            share_offering (GetVaultMarketAlertPrefResponseMatrixFill):
+            share_vote (GetVaultMarketAlertPrefResponseMatrixFill):
+            option_settlement (GetVaultMarketAlertPrefResponseMatrixFill):
+            prediction_odds (GetVaultMarketAlertPrefResponseMatrixFill):
 
         Keyword Args:
             _check_type (bool): if True, values for parameters in openapi_types
@@ -211,10 +211,11 @@ class GetVaultMarketAlertPrefResponseMatrix(ModelNormal):
         self._configuration = _configuration
         self._visited_composed_classes = _visited_composed_classes + (self.__class__,)
 
+        self.fill = fill
         self.account = account
         self.price = price
-        self.fill = fill
         self.auction = auction
+        self.follow = follow
         self.prediction = prediction
         self.option_expiry = option_expiry
         self.margin_call = margin_call
@@ -223,7 +224,6 @@ class GetVaultMarketAlertPrefResponseMatrix(ModelNormal):
         self.market_open = market_open
         self.receipt_token = receipt_token
         self.set_goal = set_goal
-        self.follow = follow
         self.share_offering = share_offering
         self.share_vote = share_vote
         self.option_settlement = option_settlement
@@ -248,27 +248,27 @@ class GetVaultMarketAlertPrefResponseMatrix(ModelNormal):
     ])
 
     @convert_js_args_to_python_args
-    def __init__(self, account, price, fill, auction, prediction, option_expiry, margin_call, adl, p2p_loan, market_open, receipt_token, set_goal, follow, share_offering, share_vote, option_settlement, prediction_odds, *args, **kwargs):  # noqa: E501
+    def __init__(self, fill, account, price, auction, follow, prediction, option_expiry, margin_call, adl, p2p_loan, market_open, receipt_token, set_goal, share_offering, share_vote, option_settlement, prediction_odds, *args, **kwargs):  # noqa: E501
         """GetVaultMarketAlertPrefResponseMatrix - a model defined in OpenAPI
 
         Args:
-            account (GetVaultMarketAlertPrefResponseMatrixAccount):
-            price (GetVaultMarketAlertPrefResponseMatrixAccount):
-            fill (GetVaultMarketAlertPrefResponseMatrixAccount):
-            auction (GetVaultMarketAlertPrefResponseMatrixAccount):
-            prediction (GetVaultMarketAlertPrefResponseMatrixAccount):
-            option_expiry (GetVaultMarketAlertPrefResponseMatrixAccount):
-            margin_call (GetVaultMarketAlertPrefResponseMatrixAccount):
-            adl (GetVaultMarketAlertPrefResponseMatrixAccount):
-            p2p_loan (GetVaultMarketAlertPrefResponseMatrixAccount):
-            market_open (GetVaultMarketAlertPrefResponseMatrixAccount):
-            receipt_token (GetVaultMarketAlertPrefResponseMatrixAccount):
-            set_goal (GetVaultMarketAlertPrefResponseMatrixAccount):
-            follow (GetVaultMarketAlertPrefResponseMatrixAccount):
-            share_offering (GetVaultMarketAlertPrefResponseMatrixAccount):
-            share_vote (GetVaultMarketAlertPrefResponseMatrixAccount):
-            option_settlement (GetVaultMarketAlertPrefResponseMatrixAccount):
-            prediction_odds (GetVaultMarketAlertPrefResponseMatrixAccount):
+            fill (GetVaultMarketAlertPrefResponseMatrixFill):
+            account (GetVaultMarketAlertPrefResponseMatrixFill):
+            price (GetVaultMarketAlertPrefResponseMatrixFill):
+            auction (GetVaultMarketAlertPrefResponseMatrixFill):
+            follow (GetVaultMarketAlertPrefResponseMatrixFill):
+            prediction (GetVaultMarketAlertPrefResponseMatrixFill):
+            option_expiry (GetVaultMarketAlertPrefResponseMatrixFill):
+            margin_call (GetVaultMarketAlertPrefResponseMatrixFill):
+            adl (GetVaultMarketAlertPrefResponseMatrixFill):
+            p2p_loan (GetVaultMarketAlertPrefResponseMatrixFill):
+            market_open (GetVaultMarketAlertPrefResponseMatrixFill):
+            receipt_token (GetVaultMarketAlertPrefResponseMatrixFill):
+            set_goal (GetVaultMarketAlertPrefResponseMatrixFill):
+            share_offering (GetVaultMarketAlertPrefResponseMatrixFill):
+            share_vote (GetVaultMarketAlertPrefResponseMatrixFill):
+            option_settlement (GetVaultMarketAlertPrefResponseMatrixFill):
+            prediction_odds (GetVaultMarketAlertPrefResponseMatrixFill):
 
         Keyword Args:
             _check_type (bool): if True, values for parameters in openapi_types
@@ -326,10 +326,11 @@ class GetVaultMarketAlertPrefResponseMatrix(ModelNormal):
         self._configuration = _configuration
         self._visited_composed_classes = _visited_composed_classes + (self.__class__,)
 
+        self.fill = fill
         self.account = account
         self.price = price
-        self.fill = fill
         self.auction = auction
+        self.follow = follow
         self.prediction = prediction
         self.option_expiry = option_expiry
         self.margin_call = margin_call
@@ -338,7 +339,6 @@ class GetVaultMarketAlertPrefResponseMatrix(ModelNormal):
         self.market_open = market_open
         self.receipt_token = receipt_token
         self.set_goal = set_goal
-        self.follow = follow
         self.share_offering = share_offering
         self.share_vote = share_vote
         self.option_settlement = option_settlement

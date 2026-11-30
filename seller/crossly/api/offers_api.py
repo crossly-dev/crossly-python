@@ -24,6 +24,7 @@ from crossly.model_utils import (  # noqa: F401
 from crossly.model.common.create_offer_respond_request import CreateOfferRespondRequest
 from crossly.model.common.create_offer_respond_response import CreateOfferRespondResponse
 from crossly.model.common.error import Error
+from crossly.model.listing.get_listing_offer_floor_response import GetListingOfferFloorResponse
 from crossly.model.common.get_offer_response import GetOfferResponse
 
 
@@ -93,6 +94,63 @@ class OffersApi(object):
                 'content_type': [
                     'application/json'
                 ]
+            },
+            api_client=api_client
+        )
+        self.get_listing_offer_floor_endpoint = _Endpoint(
+            settings={
+                'response_type': (GetListingOfferFloorResponse,),
+                'auth': [
+                    'PersonalAccessToken'
+                ],
+                'endpoint_path': '/v1/listings/{id}/offer-floor',
+                'operation_id': 'get_listing_offer_floor',
+                'http_method': 'GET',
+                'servers': None,
+            },
+            params_map={
+                'all': [
+                    'platform',
+                    'id',
+                ],
+                'required': [
+                    'platform',
+                    'id',
+                ],
+                'nullable': [
+                ],
+                'enum': [
+                ],
+                'validation': [
+                ]
+            },
+            root_map={
+                'validations': {
+                },
+                'allowed_values': {
+                },
+                'openapi_types': {
+                    'platform':
+                        (str,),
+                    'id':
+                        (str,),
+                },
+                'attribute_map': {
+                    'platform': 'platform',
+                    'id': 'id',
+                },
+                'location_map': {
+                    'platform': 'query',
+                    'id': 'path',
+                },
+                'collection_format_map': {
+                }
+            },
+            headers_map={
+                'accept': [
+                    'application/json'
+                ],
+                'content_type': [],
             },
             api_client=api_client
         )
@@ -173,7 +231,7 @@ class OffersApi(object):
         create_offer_respond_request,
         **kwargs
     ):
-        """Accept, decline, or counter a buyer offer on a Crossly marketplace listing.  # noqa: E501
+        """Accept, decline, or counter a buyer offer on a Crossly marketplace listing. The response carries floorCents and floorSource (listing | item | break_even | null): your floor for that listing, null for a bundle.  # noqa: E501
 
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
@@ -247,6 +305,87 @@ class OffersApi(object):
         kwargs['create_offer_respond_request'] = \
             create_offer_respond_request
         return self.create_offer_respond_endpoint.call_with_http_info(**kwargs)
+
+    def get_listing_offer_floor(
+        self,
+        platform,
+        id,
+        **kwargs
+    ):
+        """The lowest price an offer may be accepted or countered at for this listing on a platform: grossCents, origin (listing | item | break_even | null), text, and the same as floorCents + floorSource.  # noqa: E501
+
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.get_listing_offer_floor(platform, id, async_req=True)
+        >>> result = thread.get()
+
+        Args:
+            platform (str):
+            id (str):
+
+        Keyword Args:
+            _return_http_data_only (bool): response data without head status
+                code and headers. Default is True.
+            _preload_content (bool): if False, the urllib3.HTTPResponse object
+                will be returned without reading/decoding response data.
+                Default is True.
+            _request_timeout (int/float/tuple): timeout setting for this request. If
+                one number provided, it will be total request timeout. It can also
+                be a pair (tuple) of (connection, read) timeouts.
+                Default is None.
+            _check_input_type (bool): specifies if type checking
+                should be done one the data sent to the server.
+                Default is True.
+            _check_return_type (bool): specifies if type checking
+                should be done one the data received from the server.
+                Default is True.
+            _spec_property_naming (bool): True if the variable names in the input data
+                are serialized names, as specified in the OpenAPI document.
+                False if the variable names in the input data
+                are pythonic names, e.g. snake case (default)
+            _content_type (str/None): force body content-type.
+                Default is None and content-type will be predicted by allowed
+                content-types and body.
+            _host_index (int/None): specifies the index of the server
+                that we want to use.
+                Default is read from the configuration.
+            async_req (bool): execute request asynchronously
+
+        Returns:
+            GetListingOfferFloorResponse
+                If the method is called asynchronously, returns the request
+                thread.
+        """
+        kwargs['async_req'] = kwargs.get(
+            'async_req', False
+        )
+        kwargs['_return_http_data_only'] = kwargs.get(
+            '_return_http_data_only', True
+        )
+        kwargs['_preload_content'] = kwargs.get(
+            '_preload_content', True
+        )
+        kwargs['_request_timeout'] = kwargs.get(
+            '_request_timeout', None
+        )
+        kwargs['_check_input_type'] = kwargs.get(
+            '_check_input_type', True
+        )
+        kwargs['_check_return_type'] = kwargs.get(
+            '_check_return_type', True
+        )
+        kwargs['_spec_property_naming'] = kwargs.get(
+            '_spec_property_naming', False
+        )
+        kwargs['_content_type'] = kwargs.get(
+            '_content_type')
+        kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['platform'] = \
+            platform
+        kwargs['id'] = \
+            id
+        return self.get_listing_offer_floor_endpoint.call_with_http_info(**kwargs)
 
     def get_offer(
         self,

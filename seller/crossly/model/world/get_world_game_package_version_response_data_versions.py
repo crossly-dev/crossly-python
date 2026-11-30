@@ -56,8 +56,8 @@ class GetWorldGamePackageVersionResponseDataVersions(ModelNormal):
 
     allowed_values = {
         ('state',): {
-            'PENDING': "pending",
             'DRAFT': "draft",
+            'PENDING': "pending",
             'CANCELLED': "cancelled",
             'REJECTED': "rejected",
             'APPROVED': "approved",

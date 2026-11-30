@@ -64,8 +64,8 @@ class GetVaultMarketOptionChainResponseRowsCall(ModelNormal):
             'WEEKLY': "weekly",
         },
         ('status',): {
-            'OPEN': "open",
             'EXPIRED': "expired",
+            'OPEN': "open",
             'DELISTED': "delisted",
             'SETTLED': "settled",
             'FROZEN': "frozen",

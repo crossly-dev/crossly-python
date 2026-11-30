@@ -14,7 +14,7 @@ Method | HTTP request | Description
 
 
 # **create_brand_drop**
-> BrandDropResponse create_brand_drop()
+> BrandDropResponse create_brand_drop(create_brand_drop_request)
 
 Create a brand drop as a draft (name, dropAt in the future, optional description, cover image and Crossly platform-listing ids). Approved partners only (403 drop_partner_required); counts against your monthly allowance (403 drop_quota_exhausted).
 
@@ -28,6 +28,7 @@ import crossly
 from crossly.api import brand_drops_api
 from crossly.model.common.brand_drop_response import BrandDropResponse
 from crossly.model.common.error import Error
+from crossly.model.brand.create_brand_drop_request import CreateBrandDropRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -49,11 +50,20 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = brand_drops_api.BrandDropsApi(api_client)
+    create_brand_drop_request = CreateBrandDropRequest(
+        name="name_example",
+        drop_at="drop_at_example",
+        description="description_example",
+        cover_image_url="cover_image_url_example",
+        platform_listing_ids=[
+            "platform_listing_ids_example",
+        ],
+    ) # CreateBrandDropRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Create a brand drop as a draft (name, dropAt in the future, optional description, cover image and Crossly platform-listing ids). Approved partners only (403 drop_partner_required); counts against your monthly allowance (403 drop_quota_exhausted).
-        api_response = api_instance.create_brand_drop()
+        api_response = api_instance.create_brand_drop(create_brand_drop_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling BrandDropsApi->create_brand_drop: %s\n" % e)
@@ -61,7 +71,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_brand_drop_request** | **CreateBrandDropRequest**|  |
 
 ### Return type
 
@@ -73,7 +86,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -369,11 +382,14 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = brand_drops_api.BrandDropsApi(api_client)
+    status = "draft" # str |  (optional)
+    limit = 3.14 # float |  (optional)
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
+    # and optional values
     try:
         # Your brand drops, newest start time first. Filter with ?status=draft|pending_review|scheduled|live|sold_out|ended|cancelled. Empty when you are not a partner.
-        api_response = api_instance.list_brand_drops()
+        api_response = api_instance.list_brand_drops(status=status, limit=limit)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling BrandDropsApi->list_brand_drops: %s\n" % e)
@@ -381,7 +397,11 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **status** | **str**|  | [optional]
+ **limit** | **float**|  | [optional]
 
 ### Return type
 
@@ -426,6 +446,7 @@ import crossly
 from crossly.api import brand_drops_api
 from crossly.model.common.brand_drop_response import BrandDropResponse
 from crossly.model.common.error import Error
+from crossly.model.brand.update_brand_drop_request import UpdateBrandDropRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -448,11 +469,31 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = brand_drops_api.BrandDropsApi(api_client)
     id = "id_example" # str | 
+    update_brand_drop_request = UpdateBrandDropRequest(
+        name="name_example",
+        description="description_example",
+        cover_image_url="cover_image_url_example",
+        drop_at="drop_at_example",
+        buyer_api_enabled=True,
+        per_customer_limit=3.14,
+        preview_from="preview_from_example",
+        ends_at="ends_at_example",
+        status="draft",
+    ) # UpdateBrandDropRequest |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # Edit a brand drop and/or change its status: draft (withdraw / unschedule), pending_review (submit for review), scheduled (only with canSelfPublish — 403 drop_review_required otherwise), cancelled. Editing name, time or description of a reviewed drop sends it back to review. Live and finished drops cannot be changed.
         api_response = api_instance.update_brand_drop(id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling BrandDropsApi->update_brand_drop: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Edit a brand drop and/or change its status: draft (withdraw / unschedule), pending_review (submit for review), scheduled (only with canSelfPublish — 403 drop_review_required otherwise), cancelled. Editing name, time or description of a reviewed drop sends it back to review. Live and finished drops cannot be changed.
+        api_response = api_instance.update_brand_drop(id, update_brand_drop_request=update_brand_drop_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling BrandDropsApi->update_brand_drop: %s\n" % e)
@@ -464,6 +505,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **update_brand_drop_request** | **UpdateBrandDropRequest**|  | [optional]
 
 ### Return type
 
@@ -475,7 +517,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -494,7 +536,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **update_brand_drop_listing**
-> ListBrandDropListingsResponse update_brand_drop_listing(id)
+> ListBrandDropListingsResponse update_brand_drop_listing(id, update_brand_drop_listing_request)
 
 Replace the listings a brand drop releases, by master listing id (up to 100). Each must already be listed on Crossly — otherwise 400 listing_not_on_crossly naming them. Not allowed once the drop is live or finished.
 
@@ -506,6 +548,7 @@ Replace the listings a brand drop releases, by master listing id (up to 100). Ea
 import time
 import crossly
 from crossly.api import brand_drops_api
+from crossly.model.brand.update_brand_drop_listing_request import UpdateBrandDropListingRequest
 from crossly.model.brand.list_brand_drop_listings_response import ListBrandDropListingsResponse
 from crossly.model.common.error import Error
 from pprint import pprint
@@ -530,11 +573,16 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = brand_drops_api.BrandDropsApi(api_client)
     id = "id_example" # str | 
+    update_brand_drop_listing_request = UpdateBrandDropListingRequest(
+        listing_ids=[
+            "listing_ids_example",
+        ],
+    ) # UpdateBrandDropListingRequest | 
 
     # example passing only required values which don't have defaults set
     try:
         # Replace the listings a brand drop releases, by master listing id (up to 100). Each must already be listed on Crossly — otherwise 400 listing_not_on_crossly naming them. Not allowed once the drop is live or finished.
-        api_response = api_instance.update_brand_drop_listing(id)
+        api_response = api_instance.update_brand_drop_listing(id, update_brand_drop_listing_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling BrandDropsApi->update_brand_drop_listing: %s\n" % e)
@@ -546,6 +594,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **update_brand_drop_listing_request** | **UpdateBrandDropListingRequest**|  |
 
 ### Return type
 
@@ -557,7 +606,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 

@@ -76,8 +76,8 @@ class ListEventPolicyDecisionsItem(ModelNormal):
             'LISTING_ENDED': "listing_ended",
         },
         ('ownership',): {
-            'IMPORTED': "imported",
             'CROSSLY': "crossly",
+            'IMPORTED': "imported",
             'OTHER_TOOL': "other_tool",
             'APP_MANAGED': "app_managed",
             'UNTRACKED': "untracked",
@@ -110,8 +110,8 @@ class ListEventPolicyDecisionsItem(ModelNormal):
         },
         ('scope',): {
             'DEFAULT': "default",
-            'PLATFORM': "platform",
             'APP': "app",
+            'PLATFORM': "platform",
             'GLOBAL': "global",
         },
         ('outcome',): {

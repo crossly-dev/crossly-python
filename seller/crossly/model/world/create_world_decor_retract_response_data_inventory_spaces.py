@@ -57,8 +57,8 @@ class CreateWorldDecorRetractResponseDataInventorySpaces(ModelNormal):
     allowed_values = {
         ('kind',): {
             'HOME': "home",
-            'STREET': "street",
             'SHOP': "shop",
+            'STREET': "street",
             'STALL': "stall",
         },
     }

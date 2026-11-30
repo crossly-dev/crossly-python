@@ -83,8 +83,8 @@ class GetEventPolicyResponseDataMatrixEffective(ModelNormal):
         },
         ('scope',): {
             'DEFAULT': "default",
-            'PLATFORM': "platform",
             'APP': "app",
+            'PLATFORM': "platform",
             'GLOBAL': "global",
         },
     }

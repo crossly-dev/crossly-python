@@ -30,8 +30,8 @@ from crossly.exceptions import ApiAttributeError
 
 
 def lazy_import():
-    from crossly.model.dao.delete_dao_proposal_response_data import DeleteDaoProposalResponseData
-    globals()['DeleteDaoProposalResponseData'] = DeleteDaoProposalResponseData
+    from crossly.model.common.withdrawn_object import WithdrawnObject
+    globals()['WithdrawnObject'] = WithdrawnObject
 
 
 class DeleteDaoProposalResponse(ModelNormal):
@@ -80,7 +80,7 @@ class DeleteDaoProposalResponse(ModelNormal):
         """
         lazy_import()
         return {
-            'data': (DeleteDaoProposalResponseData,),  # noqa: E501
+            'data': (WithdrawnObject,),  # noqa: E501
         }
 
     @cached_property
@@ -103,7 +103,7 @@ class DeleteDaoProposalResponse(ModelNormal):
         """DeleteDaoProposalResponse - a model defined in OpenAPI
 
         Args:
-            data (DeleteDaoProposalResponseData):
+            data (WithdrawnObject):
 
         Keyword Args:
             _check_type (bool): if True, values for parameters in openapi_types
@@ -188,7 +188,7 @@ class DeleteDaoProposalResponse(ModelNormal):
         """DeleteDaoProposalResponse - a model defined in OpenAPI
 
         Args:
-            data (DeleteDaoProposalResponseData):
+            data (WithdrawnObject):
 
         Keyword Args:
             _check_type (bool): if True, values for parameters in openapi_types

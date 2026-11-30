@@ -58,10 +58,10 @@ class GetStorefrontResponseDataTheme(ModelNormal):
         ('font',): {
             'None': None,
             'SYSTEM': "system",
+            'ROUNDED': "rounded",
             'DISPLAY': "display",
             'MONO': "mono",
             'SERIF': "serif",
-            'ROUNDED': "rounded",
         },
         ('density',): {
             'None': None,
@@ -72,8 +72,8 @@ class GetStorefrontResponseDataTheme(ModelNormal):
         ('button_style',): {
             'None': None,
             'SQUARE': "square",
-            'ROUNDED': "rounded",
             'PILL': "pill",
+            'ROUNDED': "rounded",
         },
     }
 

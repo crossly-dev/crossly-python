@@ -21,20 +21,28 @@ from crossly.model_utils import (  # noqa: F401
     none_type,
     validate_and_convert_types
 )
+from crossly.model.automation.create_automation_rule_import_request import CreateAutomationRuleImportRequest
 from crossly.model.automation.create_automation_rule_import_response import CreateAutomationRuleImportResponse
 from crossly.model.automation.create_automation_rule_run_now_response import CreateAutomationRuleRunNowResponse
+from crossly.model.automation.create_automation_rule_validate_recipe_request import CreateAutomationRuleValidateRecipeRequest
 from crossly.model.automation.create_automation_rule_validate_recipe_response import CreateAutomationRuleValidateRecipeResponse
 from crossly.model.common.create_reprice_event_skip_response import CreateRepriceEventSkipResponse
+from crossly.model.repricing.create_repricing_assignment_request import CreateRepricingAssignmentRequest
+from crossly.model.repricing.create_repricing_assignment_response import CreateRepricingAssignmentResponse
+from crossly.model.common.delete_story_response import DeleteStoryResponse
 from crossly.model.common.error import Error
 from crossly.model.automation.get_automation_catalog_response import GetAutomationCatalogResponse
 from crossly.model.automation.get_automation_rule_export_by_id_response import GetAutomationRuleExportByIdResponse
 from crossly.model.automation.get_automation_rule_export_response import GetAutomationRuleExportResponse
 from crossly.model.automation.get_automation_rule_response import GetAutomationRuleResponse
+from crossly.model.repricing.get_repricing_strategy_response import GetRepricingStrategyResponse
 from crossly.model.automation.list_automation_rules_item import ListAutomationRulesItem
 from crossly.model.automation.list_automation_rules_response import ListAutomationRulesResponse
 from crossly.model.automation.list_automation_runs_response import ListAutomationRunsResponse
 from crossly.model.common.list_reprice_events_response import ListRepriceEventsResponse
+from crossly.model.repricing.list_repricing_assignments_response import ListRepricingAssignmentsResponse
 from crossly.model.common.ok_response import OkResponse
+from crossly.model.repricing.update_repricing_assignment_request import UpdateRepricingAssignmentRequest
 
 
 class AutomationApi(object):
@@ -105,9 +113,12 @@ class AutomationApi(object):
             },
             params_map={
                 'all': [
+                    'create_automation_rule_import_request',
                     'activate',
                 ],
-                'required': [],
+                'required': [
+                    'create_automation_rule_import_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -121,6 +132,8 @@ class AutomationApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_automation_rule_import_request':
+                        (CreateAutomationRuleImportRequest,),
                     'activate':
                         (bool,),
                 },
@@ -128,6 +141,7 @@ class AutomationApi(object):
                     'activate': 'activate',
                 },
                 'location_map': {
+                    'create_automation_rule_import_request': 'body',
                     'activate': 'query',
                 },
                 'collection_format_map': {
@@ -137,7 +151,9 @@ class AutomationApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -256,8 +272,11 @@ class AutomationApi(object):
             },
             params_map={
                 'all': [
+                    'create_automation_rule_validate_recipe_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_automation_rule_validate_recipe_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -271,10 +290,13 @@ class AutomationApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_automation_rule_validate_recipe_request':
+                        (CreateAutomationRuleValidateRecipeRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_automation_rule_validate_recipe_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -283,7 +305,9 @@ class AutomationApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -389,6 +413,56 @@ class AutomationApi(object):
             },
             api_client=api_client
         )
+        self.create_repricing_assignment_endpoint = _Endpoint(
+            settings={
+                'response_type': (CreateRepricingAssignmentResponse,),
+                'auth': [
+                    'PersonalAccessToken'
+                ],
+                'endpoint_path': '/v1/repricing/assignments',
+                'operation_id': 'create_repricing_assignment',
+                'http_method': 'POST',
+                'servers': None,
+            },
+            params_map={
+                'all': [
+                    'create_repricing_assignment_request',
+                ],
+                'required': [],
+                'nullable': [
+                ],
+                'enum': [
+                ],
+                'validation': [
+                ]
+            },
+            root_map={
+                'validations': {
+                },
+                'allowed_values': {
+                },
+                'openapi_types': {
+                    'create_repricing_assignment_request':
+                        (CreateRepricingAssignmentRequest,),
+                },
+                'attribute_map': {
+                },
+                'location_map': {
+                    'create_repricing_assignment_request': 'body',
+                },
+                'collection_format_map': {
+                }
+            },
+            headers_map={
+                'accept': [
+                    'application/json'
+                ],
+                'content_type': [
+                    'application/json'
+                ]
+            },
+            api_client=api_client
+        )
         self.delete_automation_rule_endpoint = _Endpoint(
             settings={
                 'response_type': (OkResponse,),
@@ -397,6 +471,57 @@ class AutomationApi(object):
                 ],
                 'endpoint_path': '/v1/automation/rules/{id}',
                 'operation_id': 'delete_automation_rule',
+                'http_method': 'DELETE',
+                'servers': None,
+            },
+            params_map={
+                'all': [
+                    'id',
+                ],
+                'required': [
+                    'id',
+                ],
+                'nullable': [
+                ],
+                'enum': [
+                ],
+                'validation': [
+                ]
+            },
+            root_map={
+                'validations': {
+                },
+                'allowed_values': {
+                },
+                'openapi_types': {
+                    'id':
+                        (str,),
+                },
+                'attribute_map': {
+                    'id': 'id',
+                },
+                'location_map': {
+                    'id': 'path',
+                },
+                'collection_format_map': {
+                }
+            },
+            headers_map={
+                'accept': [
+                    'application/json'
+                ],
+                'content_type': [],
+            },
+            api_client=api_client
+        )
+        self.delete_repricing_assignment_endpoint = _Endpoint(
+            settings={
+                'response_type': (DeleteStoryResponse,),
+                'auth': [
+                    'PersonalAccessToken'
+                ],
+                'endpoint_path': '/v1/repricing/assignments/{id}',
+                'operation_id': 'delete_repricing_assignment',
                 'http_method': 'DELETE',
                 'servers': None,
             },
@@ -630,6 +755,50 @@ class AutomationApi(object):
             },
             api_client=api_client
         )
+        self.get_repricing_strategy_endpoint = _Endpoint(
+            settings={
+                'response_type': (GetRepricingStrategyResponse,),
+                'auth': [
+                    'PersonalAccessToken'
+                ],
+                'endpoint_path': '/v1/repricing/strategies',
+                'operation_id': 'get_repricing_strategy',
+                'http_method': 'GET',
+                'servers': None,
+            },
+            params_map={
+                'all': [
+                ],
+                'required': [],
+                'nullable': [
+                ],
+                'enum': [
+                ],
+                'validation': [
+                ]
+            },
+            root_map={
+                'validations': {
+                },
+                'allowed_values': {
+                },
+                'openapi_types': {
+                },
+                'attribute_map': {
+                },
+                'location_map': {
+                },
+                'collection_format_map': {
+                }
+            },
+            headers_map={
+                'accept': [
+                    'application/json'
+                ],
+                'content_type': [],
+            },
+            api_client=api_client
+        )
         self.list_automation_rules_endpoint = _Endpoint(
             settings={
                 'response_type': (ListAutomationRulesResponse,),
@@ -752,6 +921,71 @@ class AutomationApi(object):
             },
             params_map={
                 'all': [
+                    'pending',
+                    'listing_id',
+                    'limit',
+                ],
+                'required': [],
+                'nullable': [
+                ],
+                'enum': [
+                    'pending',
+                ],
+                'validation': [
+                ]
+            },
+            root_map={
+                'validations': {
+                },
+                'allowed_values': {
+                    ('pending',): {
+
+                        "TRUE": "true",
+                        "FALSE": "false"
+                    },
+                },
+                'openapi_types': {
+                    'pending':
+                        (str,),
+                    'listing_id':
+                        (str,),
+                    'limit':
+                        (float,),
+                },
+                'attribute_map': {
+                    'pending': 'pending',
+                    'listing_id': 'listingId',
+                    'limit': 'limit',
+                },
+                'location_map': {
+                    'pending': 'query',
+                    'listing_id': 'query',
+                    'limit': 'query',
+                },
+                'collection_format_map': {
+                }
+            },
+            headers_map={
+                'accept': [
+                    'application/json'
+                ],
+                'content_type': [],
+            },
+            api_client=api_client
+        )
+        self.list_repricing_assignments_endpoint = _Endpoint(
+            settings={
+                'response_type': (ListRepricingAssignmentsResponse,),
+                'auth': [
+                    'PersonalAccessToken'
+                ],
+                'endpoint_path': '/v1/repricing/assignments',
+                'operation_id': 'list_repricing_assignments',
+                'http_method': 'GET',
+                'servers': None,
+            },
+            params_map={
+                'all': [
                 ],
                 'required': [],
                 'nullable': [
@@ -834,6 +1068,63 @@ class AutomationApi(object):
             },
             api_client=api_client
         )
+        self.update_repricing_assignment_endpoint = _Endpoint(
+            settings={
+                'response_type': (CreateRepricingAssignmentResponse,),
+                'auth': [
+                    'PersonalAccessToken'
+                ],
+                'endpoint_path': '/v1/repricing/assignments/{id}',
+                'operation_id': 'update_repricing_assignment',
+                'http_method': 'PATCH',
+                'servers': None,
+            },
+            params_map={
+                'all': [
+                    'id',
+                    'update_repricing_assignment_request',
+                ],
+                'required': [
+                    'id',
+                ],
+                'nullable': [
+                ],
+                'enum': [
+                ],
+                'validation': [
+                ]
+            },
+            root_map={
+                'validations': {
+                },
+                'allowed_values': {
+                },
+                'openapi_types': {
+                    'id':
+                        (str,),
+                    'update_repricing_assignment_request':
+                        (UpdateRepricingAssignmentRequest,),
+                },
+                'attribute_map': {
+                    'id': 'id',
+                },
+                'location_map': {
+                    'id': 'path',
+                    'update_repricing_assignment_request': 'body',
+                },
+                'collection_format_map': {
+                }
+            },
+            headers_map={
+                'accept': [
+                    'application/json'
+                ],
+                'content_type': [
+                    'application/json'
+                ]
+            },
+            api_client=api_client
+        )
 
     def create_automation_rule(
         self,
@@ -910,6 +1201,7 @@ class AutomationApi(object):
 
     def create_automation_rule_import(
         self,
+        create_automation_rule_import_request,
         **kwargs
     ):
         """Import one or more rules from recipe JSON (single or bundle).  # noqa: E501
@@ -918,9 +1210,11 @@ class AutomationApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_automation_rule_import(async_req=True)
+        >>> thread = api.create_automation_rule_import(create_automation_rule_import_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_automation_rule_import_request (CreateAutomationRuleImportRequest):
 
         Keyword Args:
             activate (bool): [optional] if omitted the server will use the default value of False
@@ -980,6 +1274,8 @@ class AutomationApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_automation_rule_import_request'] = \
+            create_automation_rule_import_request
         return self.create_automation_rule_import_endpoint.call_with_http_info(**kwargs)
 
     def create_automation_rule_run_now(
@@ -1140,6 +1436,7 @@ class AutomationApi(object):
 
     def create_automation_rule_validate_recipe(
         self,
+        create_automation_rule_validate_recipe_request,
         **kwargs
     ):
         """Dry-run validate one or more recipes against the live catalog.  # noqa: E501
@@ -1148,9 +1445,11 @@ class AutomationApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_automation_rule_validate_recipe(async_req=True)
+        >>> thread = api.create_automation_rule_validate_recipe(create_automation_rule_validate_recipe_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_automation_rule_validate_recipe_request (CreateAutomationRuleValidateRecipeRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -1209,6 +1508,8 @@ class AutomationApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_automation_rule_validate_recipe_request'] = \
+            create_automation_rule_validate_recipe_request
         return self.create_automation_rule_validate_recipe_endpoint.call_with_http_info(**kwargs)
 
     def create_reprice_event_approve(
@@ -1365,6 +1666,79 @@ class AutomationApi(object):
             id
         return self.create_reprice_event_skip_endpoint.call_with_http_info(**kwargs)
 
+    def create_repricing_assignment(
+        self,
+        **kwargs
+    ):
+        """Reprice a listing set, a saved listings view or a category with one strategy. The floor is never breached (breakEvenFloor raises it to cover cost); approvalMode \"ask\" records each change for approval instead of applying it.  # noqa: E501
+
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.create_repricing_assignment(async_req=True)
+        >>> result = thread.get()
+
+
+        Keyword Args:
+            create_repricing_assignment_request (CreateRepricingAssignmentRequest): [optional]
+            _return_http_data_only (bool): response data without head status
+                code and headers. Default is True.
+            _preload_content (bool): if False, the urllib3.HTTPResponse object
+                will be returned without reading/decoding response data.
+                Default is True.
+            _request_timeout (int/float/tuple): timeout setting for this request. If
+                one number provided, it will be total request timeout. It can also
+                be a pair (tuple) of (connection, read) timeouts.
+                Default is None.
+            _check_input_type (bool): specifies if type checking
+                should be done one the data sent to the server.
+                Default is True.
+            _check_return_type (bool): specifies if type checking
+                should be done one the data received from the server.
+                Default is True.
+            _spec_property_naming (bool): True if the variable names in the input data
+                are serialized names, as specified in the OpenAPI document.
+                False if the variable names in the input data
+                are pythonic names, e.g. snake case (default)
+            _content_type (str/None): force body content-type.
+                Default is None and content-type will be predicted by allowed
+                content-types and body.
+            _host_index (int/None): specifies the index of the server
+                that we want to use.
+                Default is read from the configuration.
+            async_req (bool): execute request asynchronously
+
+        Returns:
+            CreateRepricingAssignmentResponse
+                If the method is called asynchronously, returns the request
+                thread.
+        """
+        kwargs['async_req'] = kwargs.get(
+            'async_req', False
+        )
+        kwargs['_return_http_data_only'] = kwargs.get(
+            '_return_http_data_only', True
+        )
+        kwargs['_preload_content'] = kwargs.get(
+            '_preload_content', True
+        )
+        kwargs['_request_timeout'] = kwargs.get(
+            '_request_timeout', None
+        )
+        kwargs['_check_input_type'] = kwargs.get(
+            '_check_input_type', True
+        )
+        kwargs['_check_return_type'] = kwargs.get(
+            '_check_return_type', True
+        )
+        kwargs['_spec_property_naming'] = kwargs.get(
+            '_spec_property_naming', False
+        )
+        kwargs['_content_type'] = kwargs.get(
+            '_content_type')
+        kwargs['_host_index'] = kwargs.get('_host_index')
+        return self.create_repricing_assignment_endpoint.call_with_http_info(**kwargs)
+
     def delete_automation_rule(
         self,
         id,
@@ -1442,6 +1816,83 @@ class AutomationApi(object):
         kwargs['id'] = \
             id
         return self.delete_automation_rule_endpoint.call_with_http_info(**kwargs)
+
+    def delete_repricing_assignment(
+        self,
+        id,
+        **kwargs
+    ):
+        """Stop a repricing assignment. Its past decisions stay in /v1/reprice-events.  # noqa: E501
+
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.delete_repricing_assignment(id, async_req=True)
+        >>> result = thread.get()
+
+        Args:
+            id (str):
+
+        Keyword Args:
+            _return_http_data_only (bool): response data without head status
+                code and headers. Default is True.
+            _preload_content (bool): if False, the urllib3.HTTPResponse object
+                will be returned without reading/decoding response data.
+                Default is True.
+            _request_timeout (int/float/tuple): timeout setting for this request. If
+                one number provided, it will be total request timeout. It can also
+                be a pair (tuple) of (connection, read) timeouts.
+                Default is None.
+            _check_input_type (bool): specifies if type checking
+                should be done one the data sent to the server.
+                Default is True.
+            _check_return_type (bool): specifies if type checking
+                should be done one the data received from the server.
+                Default is True.
+            _spec_property_naming (bool): True if the variable names in the input data
+                are serialized names, as specified in the OpenAPI document.
+                False if the variable names in the input data
+                are pythonic names, e.g. snake case (default)
+            _content_type (str/None): force body content-type.
+                Default is None and content-type will be predicted by allowed
+                content-types and body.
+            _host_index (int/None): specifies the index of the server
+                that we want to use.
+                Default is read from the configuration.
+            async_req (bool): execute request asynchronously
+
+        Returns:
+            DeleteStoryResponse
+                If the method is called asynchronously, returns the request
+                thread.
+        """
+        kwargs['async_req'] = kwargs.get(
+            'async_req', False
+        )
+        kwargs['_return_http_data_only'] = kwargs.get(
+            '_return_http_data_only', True
+        )
+        kwargs['_preload_content'] = kwargs.get(
+            '_preload_content', True
+        )
+        kwargs['_request_timeout'] = kwargs.get(
+            '_request_timeout', None
+        )
+        kwargs['_check_input_type'] = kwargs.get(
+            '_check_input_type', True
+        )
+        kwargs['_check_return_type'] = kwargs.get(
+            '_check_return_type', True
+        )
+        kwargs['_spec_property_naming'] = kwargs.get(
+            '_spec_property_naming', False
+        )
+        kwargs['_content_type'] = kwargs.get(
+            '_content_type')
+        kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['id'] = \
+            id
+        return self.delete_repricing_assignment_endpoint.call_with_http_info(**kwargs)
 
     def get_automation_catalog(
         self,
@@ -1744,6 +2195,78 @@ class AutomationApi(object):
             id
         return self.get_automation_rule_export_by_id_endpoint.call_with_http_info(**kwargs)
 
+    def get_repricing_strategy(
+        self,
+        **kwargs
+    ):
+        """The repricing strategies with the settings each takes, the settings every strategy takes, how often an assignment can check, and the approval modes.  # noqa: E501
+
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.get_repricing_strategy(async_req=True)
+        >>> result = thread.get()
+
+
+        Keyword Args:
+            _return_http_data_only (bool): response data without head status
+                code and headers. Default is True.
+            _preload_content (bool): if False, the urllib3.HTTPResponse object
+                will be returned without reading/decoding response data.
+                Default is True.
+            _request_timeout (int/float/tuple): timeout setting for this request. If
+                one number provided, it will be total request timeout. It can also
+                be a pair (tuple) of (connection, read) timeouts.
+                Default is None.
+            _check_input_type (bool): specifies if type checking
+                should be done one the data sent to the server.
+                Default is True.
+            _check_return_type (bool): specifies if type checking
+                should be done one the data received from the server.
+                Default is True.
+            _spec_property_naming (bool): True if the variable names in the input data
+                are serialized names, as specified in the OpenAPI document.
+                False if the variable names in the input data
+                are pythonic names, e.g. snake case (default)
+            _content_type (str/None): force body content-type.
+                Default is None and content-type will be predicted by allowed
+                content-types and body.
+            _host_index (int/None): specifies the index of the server
+                that we want to use.
+                Default is read from the configuration.
+            async_req (bool): execute request asynchronously
+
+        Returns:
+            GetRepricingStrategyResponse
+                If the method is called asynchronously, returns the request
+                thread.
+        """
+        kwargs['async_req'] = kwargs.get(
+            'async_req', False
+        )
+        kwargs['_return_http_data_only'] = kwargs.get(
+            '_return_http_data_only', True
+        )
+        kwargs['_preload_content'] = kwargs.get(
+            '_preload_content', True
+        )
+        kwargs['_request_timeout'] = kwargs.get(
+            '_request_timeout', None
+        )
+        kwargs['_check_input_type'] = kwargs.get(
+            '_check_input_type', True
+        )
+        kwargs['_check_return_type'] = kwargs.get(
+            '_check_return_type', True
+        )
+        kwargs['_spec_property_naming'] = kwargs.get(
+            '_spec_property_naming', False
+        )
+        kwargs['_content_type'] = kwargs.get(
+            '_content_type')
+        kwargs['_host_index'] = kwargs.get('_host_index')
+        return self.get_repricing_strategy_endpoint.call_with_http_info(**kwargs)
+
     def list_automation_rules(
         self,
         **kwargs
@@ -1907,6 +2430,9 @@ class AutomationApi(object):
 
 
         Keyword Args:
+            pending (str): [optional]
+            listing_id (str): [optional]
+            limit (float): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -1964,6 +2490,78 @@ class AutomationApi(object):
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
         return self.list_reprice_events_endpoint.call_with_http_info(**kwargs)
+
+    def list_repricing_assignments(
+        self,
+        **kwargs
+    ):
+        """Repricing assignments: which listings are repriced with which strategy, floor and approval mode, with the last price moved, the next check and how many changes wait for approval.  # noqa: E501
+
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.list_repricing_assignments(async_req=True)
+        >>> result = thread.get()
+
+
+        Keyword Args:
+            _return_http_data_only (bool): response data without head status
+                code and headers. Default is True.
+            _preload_content (bool): if False, the urllib3.HTTPResponse object
+                will be returned without reading/decoding response data.
+                Default is True.
+            _request_timeout (int/float/tuple): timeout setting for this request. If
+                one number provided, it will be total request timeout. It can also
+                be a pair (tuple) of (connection, read) timeouts.
+                Default is None.
+            _check_input_type (bool): specifies if type checking
+                should be done one the data sent to the server.
+                Default is True.
+            _check_return_type (bool): specifies if type checking
+                should be done one the data received from the server.
+                Default is True.
+            _spec_property_naming (bool): True if the variable names in the input data
+                are serialized names, as specified in the OpenAPI document.
+                False if the variable names in the input data
+                are pythonic names, e.g. snake case (default)
+            _content_type (str/None): force body content-type.
+                Default is None and content-type will be predicted by allowed
+                content-types and body.
+            _host_index (int/None): specifies the index of the server
+                that we want to use.
+                Default is read from the configuration.
+            async_req (bool): execute request asynchronously
+
+        Returns:
+            ListRepricingAssignmentsResponse
+                If the method is called asynchronously, returns the request
+                thread.
+        """
+        kwargs['async_req'] = kwargs.get(
+            'async_req', False
+        )
+        kwargs['_return_http_data_only'] = kwargs.get(
+            '_return_http_data_only', True
+        )
+        kwargs['_preload_content'] = kwargs.get(
+            '_preload_content', True
+        )
+        kwargs['_request_timeout'] = kwargs.get(
+            '_request_timeout', None
+        )
+        kwargs['_check_input_type'] = kwargs.get(
+            '_check_input_type', True
+        )
+        kwargs['_check_return_type'] = kwargs.get(
+            '_check_return_type', True
+        )
+        kwargs['_spec_property_naming'] = kwargs.get(
+            '_spec_property_naming', False
+        )
+        kwargs['_content_type'] = kwargs.get(
+            '_content_type')
+        kwargs['_host_index'] = kwargs.get('_host_index')
+        return self.list_repricing_assignments_endpoint.call_with_http_info(**kwargs)
 
     def update_automation_rule(
         self,
@@ -2042,4 +2640,82 @@ class AutomationApi(object):
         kwargs['id'] = \
             id
         return self.update_automation_rule_endpoint.call_with_http_info(**kwargs)
+
+    def update_repricing_assignment(
+        self,
+        id,
+        **kwargs
+    ):
+        """Change a repricing assignment (any field; a new strategy starts from the params sent with it), or pause / resume it with enabled.  # noqa: E501
+
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.update_repricing_assignment(id, async_req=True)
+        >>> result = thread.get()
+
+        Args:
+            id (str):
+
+        Keyword Args:
+            update_repricing_assignment_request (UpdateRepricingAssignmentRequest): [optional]
+            _return_http_data_only (bool): response data without head status
+                code and headers. Default is True.
+            _preload_content (bool): if False, the urllib3.HTTPResponse object
+                will be returned without reading/decoding response data.
+                Default is True.
+            _request_timeout (int/float/tuple): timeout setting for this request. If
+                one number provided, it will be total request timeout. It can also
+                be a pair (tuple) of (connection, read) timeouts.
+                Default is None.
+            _check_input_type (bool): specifies if type checking
+                should be done one the data sent to the server.
+                Default is True.
+            _check_return_type (bool): specifies if type checking
+                should be done one the data received from the server.
+                Default is True.
+            _spec_property_naming (bool): True if the variable names in the input data
+                are serialized names, as specified in the OpenAPI document.
+                False if the variable names in the input data
+                are pythonic names, e.g. snake case (default)
+            _content_type (str/None): force body content-type.
+                Default is None and content-type will be predicted by allowed
+                content-types and body.
+            _host_index (int/None): specifies the index of the server
+                that we want to use.
+                Default is read from the configuration.
+            async_req (bool): execute request asynchronously
+
+        Returns:
+            CreateRepricingAssignmentResponse
+                If the method is called asynchronously, returns the request
+                thread.
+        """
+        kwargs['async_req'] = kwargs.get(
+            'async_req', False
+        )
+        kwargs['_return_http_data_only'] = kwargs.get(
+            '_return_http_data_only', True
+        )
+        kwargs['_preload_content'] = kwargs.get(
+            '_preload_content', True
+        )
+        kwargs['_request_timeout'] = kwargs.get(
+            '_request_timeout', None
+        )
+        kwargs['_check_input_type'] = kwargs.get(
+            '_check_input_type', True
+        )
+        kwargs['_check_return_type'] = kwargs.get(
+            '_check_return_type', True
+        )
+        kwargs['_spec_property_naming'] = kwargs.get(
+            '_spec_property_naming', False
+        )
+        kwargs['_content_type'] = kwargs.get(
+            '_content_type')
+        kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['id'] = \
+            id
+        return self.update_repricing_assignment_endpoint.call_with_http_info(**kwargs)
 

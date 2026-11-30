@@ -30,12 +30,12 @@ from crossly.exceptions import ApiAttributeError
 
 
 def lazy_import():
-    from crossly.model.ai.get_ai_status_response_capabilities import GetAiStatusResponseCapabilities
-    from crossly.model.ai.get_ai_status_response_custom_config import GetAiStatusResponseCustomConfig
-    from crossly.model.ai.get_ai_status_response_image import GetAiStatusResponseImage
-    globals()['GetAiStatusResponseCapabilities'] = GetAiStatusResponseCapabilities
-    globals()['GetAiStatusResponseCustomConfig'] = GetAiStatusResponseCustomConfig
-    globals()['GetAiStatusResponseImage'] = GetAiStatusResponseImage
+    from crossly.model.ai.create_ai_key_response_key_custom_config import CreateAiKeyResponseKeyCustomConfig
+    from crossly.model.ai.get_ai_routing_response_image import GetAiRoutingResponseImage
+    from crossly.model.ai.get_ai_status_response_one_of_capabilities import GetAiStatusResponseOneOfCapabilities
+    globals()['CreateAiKeyResponseKeyCustomConfig'] = CreateAiKeyResponseKeyCustomConfig
+    globals()['GetAiRoutingResponseImage'] = GetAiRoutingResponseImage
+    globals()['GetAiStatusResponseOneOfCapabilities'] = GetAiStatusResponseOneOfCapabilities
 
 
 class GetAiStatusResponse(ModelNormal):
@@ -64,6 +64,7 @@ class GetAiStatusResponse(ModelNormal):
 
     allowed_values = {
         ('active_provider',): {
+            'None': None,
             'CUSTOM': "custom",
             'OPENAI': "openai",
             'ANTHROPIC': "anthropic",
@@ -78,7 +79,14 @@ class GetAiStatusResponse(ModelNormal):
     validations = {
     }
 
-    additional_properties_type = None
+    @cached_property
+    def additional_properties_type():
+        """
+        This must be a method because a model may have properties that are
+        of type self, this must run after the class is loaded
+        """
+        lazy_import()
+        return (bool, date, datetime, dict, float, int, list, str, none_type,)  # noqa: E501
 
     _nullable = False
 
@@ -96,11 +104,13 @@ class GetAiStatusResponse(ModelNormal):
         return {
             'has_key': (bool,),  # noqa: E501
             'ai_enabled': (bool,),  # noqa: E501
-            'active_provider': (str,),  # noqa: E501
+            'capabilities': (GetAiStatusResponseOneOfCapabilities,),  # noqa: E501
+            'actions': (bool, date, datetime, dict, float, int, list, str, none_type,),  # noqa: E501
+            'active_provider': (str, none_type,),  # noqa: E501
+            'limited': (bool,),  # noqa: E501
             'providers': ({str: (bool, date, datetime, dict, float, int, list, str, none_type)},),  # noqa: E501
-            'capabilities': (GetAiStatusResponseCapabilities,),  # noqa: E501
-            'image': (GetAiStatusResponseImage,),  # noqa: E501
-            'custom_config': (GetAiStatusResponseCustomConfig,),  # noqa: E501
+            'custom_config': (CreateAiKeyResponseKeyCustomConfig,),  # noqa: E501
+            'image': (GetAiRoutingResponseImage,),  # noqa: E501
         }
 
     @cached_property
@@ -111,11 +121,13 @@ class GetAiStatusResponse(ModelNormal):
     attribute_map = {
         'has_key': 'hasKey',  # noqa: E501
         'ai_enabled': 'aiEnabled',  # noqa: E501
-        'active_provider': 'activeProvider',  # noqa: E501
-        'providers': 'providers',  # noqa: E501
         'capabilities': 'capabilities',  # noqa: E501
-        'image': 'image',  # noqa: E501
+        'actions': 'actions',  # noqa: E501
+        'active_provider': 'activeProvider',  # noqa: E501
+        'limited': 'limited',  # noqa: E501
+        'providers': 'providers',  # noqa: E501
         'custom_config': 'customConfig',  # noqa: E501
+        'image': 'image',  # noqa: E501
     }
 
     read_only_vars = {
@@ -125,16 +137,14 @@ class GetAiStatusResponse(ModelNormal):
 
     @classmethod
     @convert_js_args_to_python_args
-    def _from_openapi_data(cls, has_key, ai_enabled, active_provider, providers, capabilities, image, *args, **kwargs):  # noqa: E501
+    def _from_openapi_data(cls, has_key, ai_enabled, capabilities, actions, *args, **kwargs):  # noqa: E501
         """GetAiStatusResponse - a model defined in OpenAPI
 
         Args:
             has_key (bool):
             ai_enabled (bool):
-            active_provider (str):
-            providers ({str: (bool, date, datetime, dict, float, int, list, str, none_type)}):
-            capabilities (GetAiStatusResponseCapabilities):
-            image (GetAiStatusResponseImage):
+            capabilities (GetAiStatusResponseOneOfCapabilities):
+            actions (bool, date, datetime, dict, float, int, list, str, none_type):
 
         Keyword Args:
             _check_type (bool): if True, values for parameters in openapi_types
@@ -167,7 +177,11 @@ class GetAiStatusResponse(ModelNormal):
                                 Animal class but this time we won't travel
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
-            custom_config (GetAiStatusResponseCustomConfig): [optional]  # noqa: E501
+            active_provider (str, none_type): [optional]  # noqa: E501
+            limited (bool): [optional]  # noqa: E501
+            providers ({str: (bool, date, datetime, dict, float, int, list, str, none_type)}): [optional]  # noqa: E501
+            custom_config (CreateAiKeyResponseKeyCustomConfig): [optional]  # noqa: E501
+            image (GetAiRoutingResponseImage): [optional]  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)
@@ -197,10 +211,8 @@ class GetAiStatusResponse(ModelNormal):
 
         self.has_key = has_key
         self.ai_enabled = ai_enabled
-        self.active_provider = active_provider
-        self.providers = providers
         self.capabilities = capabilities
-        self.image = image
+        self.actions = actions
         for var_name, var_value in kwargs.items():
             if var_name not in self.attribute_map and \
                         self._configuration is not None and \
@@ -221,16 +233,14 @@ class GetAiStatusResponse(ModelNormal):
     ])
 
     @convert_js_args_to_python_args
-    def __init__(self, has_key, ai_enabled, active_provider, providers, capabilities, image, *args, **kwargs):  # noqa: E501
+    def __init__(self, has_key, ai_enabled, capabilities, actions, *args, **kwargs):  # noqa: E501
         """GetAiStatusResponse - a model defined in OpenAPI
 
         Args:
             has_key (bool):
             ai_enabled (bool):
-            active_provider (str):
-            providers ({str: (bool, date, datetime, dict, float, int, list, str, none_type)}):
-            capabilities (GetAiStatusResponseCapabilities):
-            image (GetAiStatusResponseImage):
+            capabilities (GetAiStatusResponseOneOfCapabilities):
+            actions (bool, date, datetime, dict, float, int, list, str, none_type):
 
         Keyword Args:
             _check_type (bool): if True, values for parameters in openapi_types
@@ -263,7 +273,11 @@ class GetAiStatusResponse(ModelNormal):
                                 Animal class but this time we won't travel
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
-            custom_config (GetAiStatusResponseCustomConfig): [optional]  # noqa: E501
+            active_provider (str, none_type): [optional]  # noqa: E501
+            limited (bool): [optional]  # noqa: E501
+            providers ({str: (bool, date, datetime, dict, float, int, list, str, none_type)}): [optional]  # noqa: E501
+            custom_config (CreateAiKeyResponseKeyCustomConfig): [optional]  # noqa: E501
+            image (GetAiRoutingResponseImage): [optional]  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)
@@ -291,10 +305,8 @@ class GetAiStatusResponse(ModelNormal):
 
         self.has_key = has_key
         self.ai_enabled = ai_enabled
-        self.active_provider = active_provider
-        self.providers = providers
         self.capabilities = capabilities
-        self.image = image
+        self.actions = actions
         for var_name, var_value in kwargs.items():
             if var_name not in self.attribute_map and \
                         self._configuration is not None and \

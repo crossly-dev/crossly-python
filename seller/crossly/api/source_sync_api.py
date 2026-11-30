@@ -28,6 +28,7 @@ from crossly.model.source.list_source_sync_events_response import ListSourceSync
 from crossly.model.source.list_source_sync_item import ListSourceSyncItem
 from crossly.model.source.list_source_sync_response import ListSourceSyncResponse
 from crossly.model.source.update_source_sync_location_request import UpdateSourceSyncLocationRequest
+from crossly.model.source.update_source_sync_request import UpdateSourceSyncRequest
 
 
 class SourceSyncApi(object):
@@ -292,6 +293,7 @@ class SourceSyncApi(object):
             params_map={
                 'all': [
                     'platform',
+                    'update_source_sync_request',
                 ],
                 'required': [
                     'platform',
@@ -323,12 +325,15 @@ class SourceSyncApi(object):
                 'openapi_types': {
                     'platform':
                         (str,),
+                    'update_source_sync_request':
+                        (UpdateSourceSyncRequest,),
                 },
                 'attribute_map': {
                     'platform': 'platform',
                 },
                 'location_map': {
                     'platform': 'path',
+                    'update_source_sync_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -337,7 +342,9 @@ class SourceSyncApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -724,6 +731,7 @@ class SourceSyncApi(object):
             platform (str):
 
         Keyword Args:
+            update_source_sync_request (UpdateSourceSyncRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object

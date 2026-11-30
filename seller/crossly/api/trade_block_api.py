@@ -22,8 +22,12 @@ from crossly.model_utils import (  # noqa: F401
     validate_and_convert_types
 )
 from crossly.model.trade.create_trade_block_evolution_claim_response import CreateTradeBlockEvolutionClaimResponse
+from crossly.model.trade.create_trade_block_evolution_recipe_request import CreateTradeBlockEvolutionRecipeRequest
 from crossly.model.trade.create_trade_block_evolution_recipe_response import CreateTradeBlockEvolutionRecipeResponse
+from crossly.model.trade.create_trade_block_offer_respond_request import CreateTradeBlockOfferRespondRequest
 from crossly.model.trade.create_trade_block_offer_respond_response import CreateTradeBlockOfferRespondResponse
+from crossly.model.trade.create_trade_block_post_offer_request import CreateTradeBlockPostOfferRequest
+from crossly.model.trade.create_trade_block_set_recipe_request import CreateTradeBlockSetRecipeRequest
 from crossly.model.trade.create_trade_block_set_recipe_response import CreateTradeBlockSetRecipeResponse
 from crossly.model.common.error import Error
 from crossly.model.trade.get_trade_block_evolution_response import GetTradeBlockEvolutionResponse
@@ -109,8 +113,11 @@ class TradeBlockApi(object):
             },
             params_map={
                 'all': [
+                    'create_trade_block_evolution_recipe_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_trade_block_evolution_recipe_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -124,10 +131,13 @@ class TradeBlockApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_trade_block_evolution_recipe_request':
+                        (CreateTradeBlockEvolutionRecipeRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_trade_block_evolution_recipe_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -136,7 +146,9 @@ class TradeBlockApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -154,9 +166,11 @@ class TradeBlockApi(object):
             params_map={
                 'all': [
                     'id',
+                    'create_trade_block_offer_respond_request',
                 ],
                 'required': [
                     'id',
+                    'create_trade_block_offer_respond_request',
                 ],
                 'nullable': [
                 ],
@@ -173,12 +187,15 @@ class TradeBlockApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'create_trade_block_offer_respond_request':
+                        (CreateTradeBlockOfferRespondRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'create_trade_block_offer_respond_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -187,7 +204,9 @@ class TradeBlockApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -256,9 +275,11 @@ class TradeBlockApi(object):
             params_map={
                 'all': [
                     'id',
+                    'create_trade_block_post_offer_request',
                 ],
                 'required': [
                     'id',
+                    'create_trade_block_post_offer_request',
                 ],
                 'nullable': [
                 ],
@@ -275,12 +296,15 @@ class TradeBlockApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'create_trade_block_post_offer_request':
+                        (CreateTradeBlockPostOfferRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'create_trade_block_post_offer_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -289,7 +313,9 @@ class TradeBlockApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -306,8 +332,11 @@ class TradeBlockApi(object):
             },
             params_map={
                 'all': [
+                    'create_trade_block_set_recipe_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_trade_block_set_recipe_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -321,10 +350,13 @@ class TradeBlockApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_trade_block_set_recipe_request':
+                        (CreateTradeBlockSetRecipeRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_trade_block_set_recipe_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -333,7 +365,9 @@ class TradeBlockApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -652,6 +686,7 @@ class TradeBlockApi(object):
 
     def create_trade_block_evolution_recipe(
         self,
+        create_trade_block_evolution_recipe_request,
         **kwargs
     ):
         """Author a Trade Evolution recipe (a graded item or pair that, when swapped, unlocks a cosmetic you designed). Born unreviewed until ops approves.  # noqa: E501
@@ -659,9 +694,11 @@ class TradeBlockApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_trade_block_evolution_recipe(async_req=True)
+        >>> thread = api.create_trade_block_evolution_recipe(create_trade_block_evolution_recipe_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_trade_block_evolution_recipe_request (CreateTradeBlockEvolutionRecipeRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -720,11 +757,14 @@ class TradeBlockApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_trade_block_evolution_recipe_request'] = \
+            create_trade_block_evolution_recipe_request
         return self.create_trade_block_evolution_recipe_endpoint.call_with_http_info(**kwargs)
 
     def create_trade_block_offer_respond(
         self,
         id,
+        create_trade_block_offer_respond_request,
         **kwargs
     ):
         """Accept, decline, counter, or withdraw a Trade Block offer.  # noqa: E501
@@ -732,11 +772,12 @@ class TradeBlockApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_trade_block_offer_respond(id, async_req=True)
+        >>> thread = api.create_trade_block_offer_respond(id, create_trade_block_offer_respond_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             id (str):
+            create_trade_block_offer_respond_request (CreateTradeBlockOfferRespondRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -797,6 +838,8 @@ class TradeBlockApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['id'] = \
             id
+        kwargs['create_trade_block_offer_respond_request'] = \
+            create_trade_block_offer_respond_request
         return self.create_trade_block_offer_respond_endpoint.call_with_http_info(**kwargs)
 
     def create_trade_block_post_close(
@@ -879,6 +922,7 @@ class TradeBlockApi(object):
     def create_trade_block_post_offer(
         self,
         id,
+        create_trade_block_post_offer_request,
         **kwargs
     ):
         """Respond to a post with a concrete swap: items on each side (0..N), optional cash.  # noqa: E501
@@ -886,11 +930,12 @@ class TradeBlockApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_trade_block_post_offer(id, async_req=True)
+        >>> thread = api.create_trade_block_post_offer(id, create_trade_block_post_offer_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             id (str):
+            create_trade_block_post_offer_request (CreateTradeBlockPostOfferRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -951,10 +996,13 @@ class TradeBlockApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['id'] = \
             id
+        kwargs['create_trade_block_post_offer_request'] = \
+            create_trade_block_post_offer_request
         return self.create_trade_block_post_offer_endpoint.call_with_http_info(**kwargs)
 
     def create_trade_block_set_recipe(
         self,
+        create_trade_block_set_recipe_request,
         **kwargs
     ):
         """Author a set-completion recipe (a set of items that, once assembled through trading, unlocks a set-master cosmetic you designed). Born unreviewed until ops approves.  # noqa: E501
@@ -962,9 +1010,11 @@ class TradeBlockApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_trade_block_set_recipe(async_req=True)
+        >>> thread = api.create_trade_block_set_recipe(create_trade_block_set_recipe_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_trade_block_set_recipe_request (CreateTradeBlockSetRecipeRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -1023,6 +1073,8 @@ class TradeBlockApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_trade_block_set_recipe_request'] = \
+            create_trade_block_set_recipe_request
         return self.create_trade_block_set_recipe_endpoint.call_with_http_info(**kwargs)
 
     def get_trade_block_evolution(

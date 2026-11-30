@@ -32,8 +32,10 @@ from crossly_buyer.exceptions import ApiAttributeError
 def lazy_import():
     from crossly_buyer.model.catalog.get_buyer_catalog_listing_rental_response_data_booked import GetBuyerCatalogListingRentalResponseDataBooked
     from crossly_buyer.model.catalog.get_buyer_catalog_listing_rental_response_data_options import GetBuyerCatalogListingRentalResponseDataOptions
+    from crossly_buyer.model.catalog.get_buyer_catalog_listing_rental_response_data_policy import GetBuyerCatalogListingRentalResponseDataPolicy
     globals()['GetBuyerCatalogListingRentalResponseDataBooked'] = GetBuyerCatalogListingRentalResponseDataBooked
     globals()['GetBuyerCatalogListingRentalResponseDataOptions'] = GetBuyerCatalogListingRentalResponseDataOptions
+    globals()['GetBuyerCatalogListingRentalResponseDataPolicy'] = GetBuyerCatalogListingRentalResponseDataPolicy
 
 
 class GetBuyerCatalogListingRentalResponseData(ModelNormal):
@@ -95,6 +97,7 @@ class GetBuyerCatalogListingRentalResponseData(ModelNormal):
             'weekly_cents': (float, none_type,),  # noqa: E501
             'deposit_cents': (float, none_type,),  # noqa: E501
             'return_policy': (str, none_type,),  # noqa: E501
+            'policy': (GetBuyerCatalogListingRentalResponseDataPolicy,),  # noqa: E501
         }
 
     @cached_property
@@ -116,6 +119,7 @@ class GetBuyerCatalogListingRentalResponseData(ModelNormal):
         'weekly_cents': 'weeklyCents',  # noqa: E501
         'deposit_cents': 'depositCents',  # noqa: E501
         'return_policy': 'returnPolicy',  # noqa: E501
+        'policy': 'policy',  # noqa: E501
     }
 
     read_only_vars = {
@@ -174,6 +178,7 @@ class GetBuyerCatalogListingRentalResponseData(ModelNormal):
             weekly_cents (float, none_type): [optional]  # noqa: E501
             deposit_cents (float, none_type): [optional]  # noqa: E501
             return_policy (str, none_type): [optional]  # noqa: E501
+            policy (GetBuyerCatalogListingRentalResponseDataPolicy): [optional]  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)
@@ -280,6 +285,7 @@ class GetBuyerCatalogListingRentalResponseData(ModelNormal):
             weekly_cents (float, none_type): [optional]  # noqa: E501
             deposit_cents (float, none_type): [optional]  # noqa: E501
             return_policy (str, none_type): [optional]  # noqa: E501
+            policy (GetBuyerCatalogListingRentalResponseDataPolicy): [optional]  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)

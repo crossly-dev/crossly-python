@@ -116,6 +116,9 @@ class ListListingsItem(ModelNormal):
             'brand': (str, none_type,),  # noqa: E501
             'name': (str, none_type,),  # noqa: E501
             'description': (str, none_type,),  # noqa: E501
+            'currency': (str, none_type,),  # noqa: E501
+            'storefront_id': (str, none_type,),  # noqa: E501
+            'images': ([str], none_type,),  # noqa: E501
             'sku': (str, none_type,),  # noqa: E501
             'condition': (str, none_type,),  # noqa: E501
             'size': (str, none_type,),  # noqa: E501
@@ -126,7 +129,6 @@ class ListListingsItem(ModelNormal):
             'gender': (str, none_type,),  # noqa: E501
             'item_type': (str, none_type,),  # noqa: E501
             'size_system': (str, none_type,),  # noqa: E501
-            'images': ([str], none_type,),  # noqa: E501
             'video_url': (str, none_type,),  # noqa: E501
             'grade_key': (str, none_type,),  # noqa: E501
             'grading': (CreateBulkBatchItemResponseGrading,),  # noqa: E501
@@ -136,10 +138,10 @@ class ListListingsItem(ModelNormal):
             'dimension_lin': (str, none_type,),  # noqa: E501
             'dimension_win': (str, none_type,),  # noqa: E501
             'dimension_hin': (str, none_type,),  # noqa: E501
+            'assignee_member_id': (str, none_type,),  # noqa: E501
             'title': (str, none_type,),  # noqa: E501
             'description_html': (str, none_type,),  # noqa: E501
             'price': (str, none_type,),  # noqa: E501
-            'currency': (str, none_type,),  # noqa: E501
             'publish_at': (datetime, none_type,),  # noqa: E501
             'scheduled_platforms': ([str], none_type,),  # noqa: E501
             'parent_listing_id': (str, none_type,),  # noqa: E501
@@ -190,6 +192,9 @@ class ListListingsItem(ModelNormal):
         'brand': 'brand',  # noqa: E501
         'name': 'name',  # noqa: E501
         'description': 'description',  # noqa: E501
+        'currency': 'currency',  # noqa: E501
+        'storefront_id': 'storefrontId',  # noqa: E501
+        'images': 'images',  # noqa: E501
         'sku': 'sku',  # noqa: E501
         'condition': 'condition',  # noqa: E501
         'size': 'size',  # noqa: E501
@@ -200,7 +205,6 @@ class ListListingsItem(ModelNormal):
         'gender': 'gender',  # noqa: E501
         'item_type': 'itemType',  # noqa: E501
         'size_system': 'sizeSystem',  # noqa: E501
-        'images': 'images',  # noqa: E501
         'video_url': 'videoUrl',  # noqa: E501
         'grade_key': 'gradeKey',  # noqa: E501
         'grading': 'grading',  # noqa: E501
@@ -210,10 +214,10 @@ class ListListingsItem(ModelNormal):
         'dimension_lin': 'dimensionLIn',  # noqa: E501
         'dimension_win': 'dimensionWIn',  # noqa: E501
         'dimension_hin': 'dimensionHIn',  # noqa: E501
+        'assignee_member_id': 'assigneeMemberId',  # noqa: E501
         'title': 'title',  # noqa: E501
         'description_html': 'descriptionHtml',  # noqa: E501
         'price': 'price',  # noqa: E501
-        'currency': 'currency',  # noqa: E501
         'publish_at': 'publishAt',  # noqa: E501
         'scheduled_platforms': 'scheduledPlatforms',  # noqa: E501
         'parent_listing_id': 'parentListingId',  # noqa: E501
@@ -301,6 +305,9 @@ class ListListingsItem(ModelNormal):
             brand (str, none_type): [optional]  # noqa: E501
             name (str, none_type): [optional]  # noqa: E501
             description (str, none_type): [optional]  # noqa: E501
+            currency (str, none_type): [optional]  # noqa: E501
+            storefront_id (str, none_type): [optional]  # noqa: E501
+            images ([str], none_type): [optional]  # noqa: E501
             sku (str, none_type): [optional]  # noqa: E501
             condition (str, none_type): [optional]  # noqa: E501
             size (str, none_type): [optional]  # noqa: E501
@@ -311,7 +318,6 @@ class ListListingsItem(ModelNormal):
             gender (str, none_type): [optional]  # noqa: E501
             item_type (str, none_type): [optional]  # noqa: E501
             size_system (str, none_type): [optional]  # noqa: E501
-            images ([str], none_type): [optional]  # noqa: E501
             video_url (str, none_type): [optional]  # noqa: E501
             grade_key (str, none_type): [optional]  # noqa: E501
             grading (CreateBulkBatchItemResponseGrading): [optional]  # noqa: E501
@@ -321,10 +327,10 @@ class ListListingsItem(ModelNormal):
             dimension_lin (str, none_type): [optional]  # noqa: E501
             dimension_win (str, none_type): [optional]  # noqa: E501
             dimension_hin (str, none_type): [optional]  # noqa: E501
+            assignee_member_id (str, none_type): [optional]  # noqa: E501
             title (str, none_type): [optional]  # noqa: E501
             description_html (str, none_type): [optional]  # noqa: E501
             price (str, none_type): [optional]  # noqa: E501
-            currency (str, none_type): [optional]  # noqa: E501
             publish_at (datetime, none_type): [optional]  # noqa: E501
             scheduled_platforms ([str], none_type): [optional]  # noqa: E501
             parent_listing_id (str, none_type): [optional]  # noqa: E501
@@ -475,6 +481,9 @@ class ListListingsItem(ModelNormal):
             brand (str, none_type): [optional]  # noqa: E501
             name (str, none_type): [optional]  # noqa: E501
             description (str, none_type): [optional]  # noqa: E501
+            currency (str, none_type): [optional]  # noqa: E501
+            storefront_id (str, none_type): [optional]  # noqa: E501
+            images ([str], none_type): [optional]  # noqa: E501
             sku (str, none_type): [optional]  # noqa: E501
             condition (str, none_type): [optional]  # noqa: E501
             size (str, none_type): [optional]  # noqa: E501
@@ -485,7 +494,6 @@ class ListListingsItem(ModelNormal):
             gender (str, none_type): [optional]  # noqa: E501
             item_type (str, none_type): [optional]  # noqa: E501
             size_system (str, none_type): [optional]  # noqa: E501
-            images ([str], none_type): [optional]  # noqa: E501
             video_url (str, none_type): [optional]  # noqa: E501
             grade_key (str, none_type): [optional]  # noqa: E501
             grading (CreateBulkBatchItemResponseGrading): [optional]  # noqa: E501
@@ -495,10 +503,10 @@ class ListListingsItem(ModelNormal):
             dimension_lin (str, none_type): [optional]  # noqa: E501
             dimension_win (str, none_type): [optional]  # noqa: E501
             dimension_hin (str, none_type): [optional]  # noqa: E501
+            assignee_member_id (str, none_type): [optional]  # noqa: E501
             title (str, none_type): [optional]  # noqa: E501
             description_html (str, none_type): [optional]  # noqa: E501
             price (str, none_type): [optional]  # noqa: E501
-            currency (str, none_type): [optional]  # noqa: E501
             publish_at (datetime, none_type): [optional]  # noqa: E501
             scheduled_platforms ([str], none_type): [optional]  # noqa: E501
             parent_listing_id (str, none_type): [optional]  # noqa: E501

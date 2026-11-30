@@ -121,6 +121,7 @@ Declare a drop table for a paid random item: cosmetic or in-experience outcomes 
 import time
 import crossly
 from crossly.api import worlds_money_api
+from crossly.model.world.create_world_experience_drop_table_request import CreateWorldExperienceDropTableRequest
 from crossly.model.common.error import Error
 from crossly.model.world.create_world_experience_drop_table_response import CreateWorldExperienceDropTableResponse
 from pprint import pprint
@@ -145,11 +146,28 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = worlds_money_api.WorldsMoneyApi(api_client)
     experience_id = "experienceId_example" # str | 
+    create_world_experience_drop_table_request = CreateWorldExperienceDropTableRequest(
+        name="name_example",
+        entries=[
+            {
+                "key": None,
+            },
+        ],
+    ) # CreateWorldExperienceDropTableRequest |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # Declare a drop table for a paid random item: cosmetic or in-experience outcomes only. Crossly pre-simulates and hashes it.
         api_response = api_instance.create_world_experience_drop_table(experience_id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling WorldsMoneyApi->create_world_experience_drop_table: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Declare a drop table for a paid random item: cosmetic or in-experience outcomes only. Crossly pre-simulates and hashes it.
+        api_response = api_instance.create_world_experience_drop_table(experience_id, create_world_experience_drop_table_request=create_world_experience_drop_table_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldsMoneyApi->create_world_experience_drop_table: %s\n" % e)
@@ -161,6 +179,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **str**|  |
+ **create_world_experience_drop_table_request** | **CreateWorldExperienceDropTableRequest**|  | [optional]
 
 ### Return type
 
@@ -172,7 +191,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -205,6 +224,7 @@ import crossly
 from crossly.api import worlds_money_api
 from crossly.model.common.error import Error
 from crossly.model.common.world_experience_product_response import WorldExperienceProductResponse
+from crossly.model.world.create_world_experience_product_request import CreateWorldExperienceProductRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -227,11 +247,36 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = worlds_money_api.WorldsMoneyApi(api_client)
     experience_id = "experienceId_example" # str | 
+    create_world_experience_product_request = CreateWorldExperienceProductRequest(
+        kind="product",
+        name="name_example",
+        price_cents=3.14,
+        description="description_example",
+        icon_url="icon_url_example",
+        regional_prices={
+            "key": None,
+        },
+        place_id="place_id_example",
+        paid_random=True,
+        drop_table_id="drop_table_id_example",
+        hourly_limit=3.14,
+        active=True,
+        tradeable=True,
+    ) # CreateWorldExperienceProductRequest |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # Create a product: price 50-100,000 cents (a private server may be free), optional per-country prices. Paid random items need an approved drop table and are never tradeable.
         api_response = api_instance.create_world_experience_product(experience_id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling WorldsMoneyApi->create_world_experience_product: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Create a product: price 50-100,000 cents (a private server may be free), optional per-country prices. Paid random items need an approved drop table and are never tradeable.
+        api_response = api_instance.create_world_experience_product(experience_id, create_world_experience_product_request=create_world_experience_product_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldsMoneyApi->create_world_experience_product: %s\n" % e)
@@ -243,6 +288,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **str**|  |
+ **create_world_experience_product_request** | **CreateWorldExperienceProductRequest**|  | [optional]
 
 ### Return type
 
@@ -254,7 +300,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -369,6 +415,7 @@ Open a purchase sheet for a product (paid access, a pass…). Returns checkoutPa
 import time
 import crossly
 from crossly.api import worlds_money_api
+from crossly.model.world.create_world_experience_purchase_request import CreateWorldExperiencePurchaseRequest
 from crossly.model.common.error import Error
 from crossly.model.world.create_world_experience_purchase_response import CreateWorldExperiencePurchaseResponse
 from pprint import pprint
@@ -393,11 +440,23 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = worlds_money_api.WorldsMoneyApi(api_client)
     experience_id = "experienceId_example" # str | 
+    create_world_experience_purchase_request = CreateWorldExperiencePurchaseRequest(
+        product_id="product_id_example",
+    ) # CreateWorldExperiencePurchaseRequest |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # Open a purchase sheet for a product (paid access, a pass…). Returns checkoutPath: the player pays only in the Crossly checkout.
         api_response = api_instance.create_world_experience_purchase(experience_id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling WorldsMoneyApi->create_world_experience_purchase: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Open a purchase sheet for a product (paid access, a pass…). Returns checkoutPath: the player pays only in the Crossly checkout.
+        api_response = api_instance.create_world_experience_purchase(experience_id, create_world_experience_purchase_request=create_world_experience_purchase_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldsMoneyApi->create_world_experience_purchase: %s\n" % e)
@@ -409,6 +468,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **str**|  |
+ **create_world_experience_purchase_request** | **CreateWorldExperiencePurchaseRequest**|  | [optional]
 
 ### Return type
 
@@ -420,7 +480,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -1444,11 +1504,14 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = worlds_money_api.WorldsMoneyApi(api_client)
+    cursor = "cursor_example" # str |  (optional)
+    limit = 3.14 # float |  (optional)
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
+    # and optional values
     try:
         # Your creator ledger, newest first: every earning and reversal. Cursor-paged.
-        api_response = api_instance.list_world_earning_ledger()
+        api_response = api_instance.list_world_earning_ledger(cursor=cursor, limit=limit)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldsMoneyApi->list_world_earning_ledger: %s\n" % e)
@@ -1456,7 +1519,11 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **cursor** | **str**|  | [optional]
+ **limit** | **float**|  | [optional]
 
 ### Return type
 
@@ -1765,11 +1832,23 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = worlds_money_api.WorldsMoneyApi(api_client)
     experience_id = "experienceId_example" # str | 
+    cursor = "cursor_example" # str |  (optional)
+    limit = 3.14 # float |  (optional)
+    since = "since_example" # str |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # Every purchase: orderId, sub, product, price, net, state (paid/delivered/granted/refunded/revoked). Cursor-paged; ?since=.
         api_response = api_instance.list_world_experience_receipts(experience_id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling WorldsMoneyApi->list_world_experience_receipts: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Every purchase: orderId, sub, product, price, net, state (paid/delivered/granted/refunded/revoked). Cursor-paged; ?since=.
+        api_response = api_instance.list_world_experience_receipts(experience_id, cursor=cursor, limit=limit, since=since)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldsMoneyApi->list_world_experience_receipts: %s\n" % e)
@@ -1781,6 +1860,9 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **str**|  |
+ **cursor** | **str**|  | [optional]
+ **limit** | **float**|  | [optional]
+ **since** | **str**|  | [optional]
 
 ### Return type
 
@@ -1901,6 +1983,7 @@ Edit a product: name, description, icon, price, regional prices, hourly limit, o
 import time
 import crossly
 from crossly.api import worlds_money_api
+from crossly.model.world.update_world_experience_product_request import UpdateWorldExperienceProductRequest
 from crossly.model.common.error import Error
 from crossly.model.common.world_experience_product_response import WorldExperienceProductResponse
 from pprint import pprint
@@ -1926,11 +2009,36 @@ with crossly.ApiClient(configuration) as api_client:
     api_instance = worlds_money_api.WorldsMoneyApi(api_client)
     experience_id = "experienceId_example" # str | 
     product_id = "productId_example" # str | 
+    update_world_experience_product_request = UpdateWorldExperienceProductRequest(
+        kind="product",
+        name="name_example",
+        description="description_example",
+        icon_url="icon_url_example",
+        price_cents=3.14,
+        regional_prices={
+            "key": None,
+        },
+        place_id="place_id_example",
+        paid_random=True,
+        hourly_limit=3.14,
+        active=True,
+        tradeable=True,
+        drop_table_id="drop_table_id_example",
+    ) # UpdateWorldExperienceProductRequest |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # Edit a product: name, description, icon, price, regional prices, hourly limit, on/off sale. Kind and place never change.
         api_response = api_instance.update_world_experience_product(experience_id, product_id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling WorldsMoneyApi->update_world_experience_product: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Edit a product: name, description, icon, price, regional prices, hourly limit, on/off sale. Kind and place never change.
+        api_response = api_instance.update_world_experience_product(experience_id, product_id, update_world_experience_product_request=update_world_experience_product_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldsMoneyApi->update_world_experience_product: %s\n" % e)
@@ -1943,6 +2051,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **str**|  |
  **product_id** | **str**|  |
+ **update_world_experience_product_request** | **UpdateWorldExperienceProductRequest**|  | [optional]
 
 ### Return type
 
@@ -1954,7 +2063,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 

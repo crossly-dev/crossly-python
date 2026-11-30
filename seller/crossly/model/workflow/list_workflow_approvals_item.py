@@ -60,8 +60,8 @@ class ListWorkflowApprovalsItem(ModelNormal):
 
     allowed_values = {
         ('status',): {
-            'PENDING': "pending",
             'EXPIRED': "expired",
+            'PENDING': "pending",
             'REJECTED': "rejected",
             'APPROVED': "approved",
         },

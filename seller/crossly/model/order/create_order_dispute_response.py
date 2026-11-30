@@ -30,8 +30,8 @@ from crossly.exceptions import ApiAttributeError
 
 
 def lazy_import():
-    from crossly.model.order.create_order_dispute_response_error import CreateOrderDisputeResponseError
-    globals()['CreateOrderDisputeResponseError'] = CreateOrderDisputeResponseError
+    from crossly.model.order.create_order_pack_scan_request import CreateOrderPackScanRequest
+    globals()['CreateOrderPackScanRequest'] = CreateOrderPackScanRequest
 
 
 class CreateOrderDisputeResponse(ModelNormal):
@@ -80,7 +80,7 @@ class CreateOrderDisputeResponse(ModelNormal):
         """
         lazy_import()
         return {
-            'error': (CreateOrderDisputeResponseError,),  # noqa: E501
+            'error': (CreateOrderPackScanRequest,),  # noqa: E501
         }
 
     @cached_property
@@ -103,7 +103,7 @@ class CreateOrderDisputeResponse(ModelNormal):
         """CreateOrderDisputeResponse - a model defined in OpenAPI
 
         Args:
-            error (CreateOrderDisputeResponseError):
+            error (CreateOrderPackScanRequest):
 
         Keyword Args:
             _check_type (bool): if True, values for parameters in openapi_types
@@ -188,7 +188,7 @@ class CreateOrderDisputeResponse(ModelNormal):
         """CreateOrderDisputeResponse - a model defined in OpenAPI
 
         Args:
-            error (CreateOrderDisputeResponseError):
+            error (CreateOrderPackScanRequest):
 
         Keyword Args:
             _check_type (bool): if True, values for parameters in openapi_types

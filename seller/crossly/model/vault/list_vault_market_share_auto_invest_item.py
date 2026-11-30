@@ -30,8 +30,8 @@ from crossly.exceptions import ApiAttributeError
 
 
 def lazy_import():
-    from crossly.model.vault.list_vault_market_share_auto_invest_item_targets import ListVaultMarketShareAutoInvestItemTargets
-    globals()['ListVaultMarketShareAutoInvestItemTargets'] = ListVaultMarketShareAutoInvestItemTargets
+    from crossly.model.common.series_id_weight_bps import SeriesIdWeightBps
+    globals()['SeriesIdWeightBps'] = SeriesIdWeightBps
 
 
 class ListVaultMarketShareAutoInvestItem(ModelNormal):
@@ -97,7 +97,7 @@ class ListVaultMarketShareAutoInvestItem(ModelNormal):
             'venue': (str,),  # noqa: E501
             'practice': (bool,),  # noqa: E501
             'target_kind': (str,),  # noqa: E501
-            'targets': ([ListVaultMarketShareAutoInvestItemTargets],),  # noqa: E501
+            'targets': ([SeriesIdWeightBps],),  # noqa: E501
             'amount_cents': (float,),  # noqa: E501
             'every': (str,),  # noqa: E501
             'carry_cents': (float,),  # noqa: E501
@@ -150,7 +150,7 @@ class ListVaultMarketShareAutoInvestItem(ModelNormal):
             venue (str):
             practice (bool):
             target_kind (str):
-            targets ([ListVaultMarketShareAutoInvestItemTargets]):
+            targets ([SeriesIdWeightBps]):
             amount_cents (float):
             every (str):
             carry_cents (float):
@@ -262,7 +262,7 @@ class ListVaultMarketShareAutoInvestItem(ModelNormal):
             venue (str):
             practice (bool):
             target_kind (str):
-            targets ([ListVaultMarketShareAutoInvestItemTargets]):
+            targets ([SeriesIdWeightBps]):
             amount_cents (float):
             every (str):
             carry_cents (float):

@@ -22,32 +22,58 @@ from crossly.model_utils import (  # noqa: F401
     validate_and_convert_types
 )
 from crossly.model.ai.create_ai_detection_dispute_response import CreateAiDetectionDisputeResponse
+from crossly.model.event.create_event_request import CreateEventRequest
+from crossly.model.listing.create_listing_bulk_delete_request import CreateListingBulkDeleteRequest
 from crossly.model.listing.create_listing_bulk_delete_response import CreateListingBulkDeleteResponse
 from crossly.model.listing.create_listing_bulk_delist_preview_response import CreateListingBulkDelistPreviewResponse
 from crossly.model.listing.create_listing_bulk_hard_delete_response import CreateListingBulkHardDeleteResponse
+from crossly.model.listing.create_listing_bulk_relist_request import CreateListingBulkRelistRequest
+from crossly.model.listing.create_listing_bulk_request import CreateListingBulkRequest
 from crossly.model.listing.create_listing_bulk_response import CreateListingBulkResponse
+from crossly.model.listing.create_listing_bulk_update_request import CreateListingBulkUpdateRequest
 from crossly.model.listing.create_listing_bulk_update_response import CreateListingBulkUpdateResponse
+from crossly.model.listing.create_listing_by_id_request import CreateListingByIdRequest
 from crossly.model.listing.create_listing_by_id_response import CreateListingByIdResponse
+from crossly.model.listing.create_listing_check_duplicate_request import CreateListingCheckDuplicateRequest
 from crossly.model.listing.create_listing_check_duplicate_response import CreateListingCheckDuplicateResponse
 from crossly.model.listing.create_listing_combine_response import CreateListingCombineResponse
+from crossly.model.listing.create_listing_discrepancy_resolve_request import CreateListingDiscrepancyResolveRequest
 from crossly.model.listing.create_listing_discrepancy_resolve_response import CreateListingDiscrepancyResolveResponse
+from crossly.model.listing.create_listing_import_by_url_request import CreateListingImportByUrlRequest
 from crossly.model.listing.create_listing_import_by_url_response import CreateListingImportByUrlResponse
+from crossly.model.listing.create_listing_magic_fill_request import CreateListingMagicFillRequest
 from crossly.model.listing.create_listing_magic_fill_response import CreateListingMagicFillResponse
+from crossly.model.listing.create_listing_merge_request import CreateListingMergeRequest
 from crossly.model.listing.create_listing_merge_response import CreateListingMergeResponse
+from crossly.model.listing.create_listing_request import CreateListingRequest
 from crossly.model.listing.create_listing_response import CreateListingResponse
+from crossly.model.listing.create_listing_tag_bulk_request import CreateListingTagBulkRequest
 from crossly.model.listing.create_listing_tag_bulk_response import CreateListingTagBulkResponse
+from crossly.model.listing.create_listing_tag_rename_request import CreateListingTagRenameRequest
 from crossly.model.listing.create_listing_tag_rename_response import CreateListingTagRenameResponse
 from crossly.model.live.create_live_stream_connection_response import CreateLiveStreamConnectionResponse
+from crossly.model.live.create_live_stream_request import CreateLiveStreamRequest
 from crossly.model.passport.create_passport_draft_capture_link_response import CreatePassportDraftCaptureLinkResponse
+from crossly.model.passport.create_passport_draft_request import CreatePassportDraftRequest
+from crossly.model.passport.create_passport_print_request import CreatePassportPrintRequest
 from crossly.model.passport.create_passport_print_response import CreatePassportPrintResponse
+from crossly.model.passport.create_passport_request import CreatePassportRequest
+from crossly.model.passport.create_passport_tag_request import CreatePassportTagRequest
+from crossly.model.rental.create_rental_bulk_rentable_request import CreateRentalBulkRentableRequest
 from crossly.model.rental.create_rental_bulk_rentable_response import CreateRentalBulkRentableResponse
 from crossly.model.shop.create_shop_limit_request_request import CreateShopLimitRequestRequest
 from crossly.model.shop.create_shop_limit_request_response import CreateShopLimitRequestResponse
+from crossly.model.common.create_story_request import CreateStoryRequest
 from crossly.model.common.create_story_response import CreateStoryResponse
+from crossly.model.variation.create_variation_group_generate_matrix_request import CreateVariationGroupGenerateMatrixRequest
 from crossly.model.variation.create_variation_group_generate_matrix_response import CreateVariationGroupGenerateMatrixResponse
+from crossly.model.variation.create_variation_group_generate_request import CreateVariationGroupGenerateRequest
 from crossly.model.variation.create_variation_group_generate_response import CreateVariationGroupGenerateResponse
+from crossly.model.variation.create_variation_group_publish_request import CreateVariationGroupPublishRequest
 from crossly.model.variation.create_variation_group_publish_response import CreateVariationGroupPublishResponse
+from crossly.model.variation.create_variation_group_request import CreateVariationGroupRequest
 from crossly.model.variation.create_variation_group_response import CreateVariationGroupResponse
+from crossly.model.video.create_video_studio_finalize_request import CreateVideoStudioFinalizeRequest
 from crossly.model.video.create_video_studio_finalize_response import CreateVideoStudioFinalizeResponse
 from crossly.model.video.create_video_studio_upload_url_response import CreateVideoStudioUploadUrlResponse
 from crossly.model.event.delete_event_response import DeleteEventResponse
@@ -57,6 +83,7 @@ from crossly.model.common.error import Error
 from crossly.model.common.event_response import EventResponse
 from crossly.model.event.get_event_analytic_response import GetEventAnalyticResponse
 from crossly.model.listing.get_listing_facet_response import GetListingFacetResponse
+from crossly.model.listing.get_listing_readiness_response import GetListingReadinessResponse
 from crossly.model.listing.get_listing_response import GetListingResponse
 from crossly.model.listing.get_listing_sku_exist_response import GetListingSkuExistResponse
 from crossly.model.live.get_live_stream_recap_response import GetLiveStreamRecapResponse
@@ -64,8 +91,11 @@ from crossly.model.passport.get_passport_print_response import GetPassportPrintR
 from crossly.model.passport.get_passport_response import GetPassportResponse
 from crossly.model.common.get_pricing_setting_response import GetPricingSettingResponse
 from crossly.model.common.get_pricing_sold_comp_response import GetPricingSoldCompResponse
+from crossly.model.rental.get_rental_policy_response import GetRentalPolicyResponse
 from crossly.model.rental.get_rental_setting_response import GetRentalSettingResponse
 from crossly.model.shop.get_shop_limit_response import GetShopLimitResponse
+from crossly.model.stockx.get_stockx_catalog_response import GetStockxCatalogResponse
+from crossly.model.stockx.get_stockx_catalog_variant_market_data_response import GetStockxCatalogVariantMarketDataResponse
 from crossly.model.event.list_event_attendees_response import ListEventAttendeesResponse
 from crossly.model.event.list_events_response import ListEventsResponse
 from crossly.model.listing.list_listing_ai_detections_response import ListListingAiDetectionsResponse
@@ -79,19 +109,34 @@ from crossly.model.passport.list_passport_events_response import ListPassportEve
 from crossly.model.passport.list_passport_print_targets_response import ListPassportPrintTargetsResponse
 from crossly.model.passport.list_passports_response import ListPassportsResponse
 from crossly.model.rental.list_rental_offers_response import ListRentalOffersResponse
+from crossly.model.stockx.list_stockx_catalog_variants_response import ListStockxCatalogVariantsResponse
 from crossly.model.common.list_stories_response import ListStoriesResponse
 from crossly.model.common.live_stream_response import LiveStreamResponse
 from crossly.model.common.ok_response import OkResponse
 from crossly.model.common.passport_draft_response import PassportDraftResponse
 from crossly.model.common.passport_response import PassportResponse
+from crossly.model.event.update_event_request import UpdateEventRequest
 from crossly.model.group.update_group_buy_response import UpdateGroupBuyResponse
+from crossly.model.common.update_hotspot_request import UpdateHotspotRequest
 from crossly.model.common.update_hotspot_response import UpdateHotspotResponse
+from crossly.model.listing.update_listing_custom_request import UpdateListingCustomRequest
 from crossly.model.listing.update_listing_custom_response import UpdateListingCustomResponse
+from crossly.model.listing.update_listing_platform_listing_request import UpdateListingPlatformListingRequest
 from crossly.model.listing.update_listing_platform_listing_response import UpdateListingPlatformListingResponse
 from crossly.model.listing.update_listing_response import UpdateListingResponse
+from crossly.model.live.update_live_stream_lineup_request import UpdateLiveStreamLineupRequest
 from crossly.model.live.update_live_stream_lineup_response import UpdateLiveStreamLineupResponse
+from crossly.model.live.update_live_stream_request import UpdateLiveStreamRequest
+from crossly.model.order.update_order_assignee_by_id_response import UpdateOrderAssigneeByIdResponse
+from crossly.model.order.update_order_assignee_response import UpdateOrderAssigneeResponse
+from crossly.model.passport.update_passport_draft_request import UpdatePassportDraftRequest
+from crossly.model.passport.update_passport_request import UpdatePassportRequest
 from crossly.model.passport.update_passport_response import UpdatePassportResponse
+from crossly.model.common.update_pricing_setting_request import UpdatePricingSettingRequest
+from crossly.model.rental.update_rental_offer_request import UpdateRentalOfferRequest
 from crossly.model.rental.update_rental_offer_response import UpdateRentalOfferResponse
+from crossly.model.rental.update_rental_setting_request import UpdateRentalSettingRequest
+from crossly.model.variation.update_variation_group_request import UpdateVariationGroupRequest
 from crossly.model.common.updated_response import UpdatedResponse
 
 
@@ -170,8 +215,11 @@ class ListingsApi(object):
             },
             params_map={
                 'all': [
+                    'create_event_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_event_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -185,10 +233,13 @@ class ListingsApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_event_request':
+                        (CreateEventRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_event_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -197,7 +248,9 @@ class ListingsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -265,8 +318,11 @@ class ListingsApi(object):
             },
             params_map={
                 'all': [
+                    'create_listing_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_listing_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -280,10 +336,13 @@ class ListingsApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_listing_request':
+                        (CreateListingRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_listing_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -292,7 +351,9 @@ class ListingsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -309,8 +370,11 @@ class ListingsApi(object):
             },
             params_map={
                 'all': [
+                    'create_listing_bulk_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_listing_bulk_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -324,10 +388,13 @@ class ListingsApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_listing_bulk_request':
+                        (CreateListingBulkRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_listing_bulk_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -336,7 +403,9 @@ class ListingsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -353,8 +422,11 @@ class ListingsApi(object):
             },
             params_map={
                 'all': [
+                    'create_listing_bulk_delete_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_listing_bulk_delete_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -368,10 +440,13 @@ class ListingsApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_listing_bulk_delete_request':
+                        (CreateListingBulkDeleteRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_listing_bulk_delete_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -380,7 +455,9 @@ class ListingsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -397,8 +474,11 @@ class ListingsApi(object):
             },
             params_map={
                 'all': [
+                    'create_listing_bulk_relist_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_listing_bulk_relist_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -412,10 +492,13 @@ class ListingsApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_listing_bulk_relist_request':
+                        (CreateListingBulkRelistRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_listing_bulk_relist_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -424,7 +507,9 @@ class ListingsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -441,8 +526,11 @@ class ListingsApi(object):
             },
             params_map={
                 'all': [
+                    'create_listing_bulk_delete_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_listing_bulk_delete_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -456,10 +544,13 @@ class ListingsApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_listing_bulk_delete_request':
+                        (CreateListingBulkDeleteRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_listing_bulk_delete_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -468,7 +559,9 @@ class ListingsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -485,8 +578,11 @@ class ListingsApi(object):
             },
             params_map={
                 'all': [
+                    'create_listing_bulk_delete_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_listing_bulk_delete_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -500,10 +596,13 @@ class ListingsApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_listing_bulk_delete_request':
+                        (CreateListingBulkDeleteRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_listing_bulk_delete_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -512,7 +611,9 @@ class ListingsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -529,8 +630,11 @@ class ListingsApi(object):
             },
             params_map={
                 'all': [
+                    'create_listing_bulk_delete_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_listing_bulk_delete_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -544,10 +648,13 @@ class ListingsApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_listing_bulk_delete_request':
+                        (CreateListingBulkDeleteRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_listing_bulk_delete_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -556,7 +663,9 @@ class ListingsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -573,8 +682,11 @@ class ListingsApi(object):
             },
             params_map={
                 'all': [
+                    'create_listing_bulk_delete_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_listing_bulk_delete_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -588,10 +700,13 @@ class ListingsApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_listing_bulk_delete_request':
+                        (CreateListingBulkDeleteRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_listing_bulk_delete_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -600,7 +715,9 @@ class ListingsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -617,8 +734,11 @@ class ListingsApi(object):
             },
             params_map={
                 'all': [
+                    'create_listing_bulk_relist_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_listing_bulk_relist_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -632,10 +752,13 @@ class ListingsApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_listing_bulk_relist_request':
+                        (CreateListingBulkRelistRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_listing_bulk_relist_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -644,7 +767,9 @@ class ListingsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -661,8 +786,11 @@ class ListingsApi(object):
             },
             params_map={
                 'all': [
+                    'create_listing_bulk_update_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_listing_bulk_update_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -676,10 +804,13 @@ class ListingsApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_listing_bulk_update_request':
+                        (CreateListingBulkUpdateRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_listing_bulk_update_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -688,7 +819,9 @@ class ListingsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -705,8 +838,11 @@ class ListingsApi(object):
             },
             params_map={
                 'all': [
+                    'create_listing_by_id_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_listing_by_id_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -720,10 +856,13 @@ class ListingsApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_listing_by_id_request':
+                        (CreateListingByIdRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_listing_by_id_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -732,7 +871,9 @@ class ListingsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -749,6 +890,7 @@ class ListingsApi(object):
             },
             params_map={
                 'all': [
+                    'create_listing_check_duplicate_request',
                 ],
                 'required': [],
                 'nullable': [
@@ -764,10 +906,13 @@ class ListingsApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_listing_check_duplicate_request':
+                        (CreateListingCheckDuplicateRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_listing_check_duplicate_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -776,7 +921,9 @@ class ListingsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -793,8 +940,11 @@ class ListingsApi(object):
             },
             params_map={
                 'all': [
+                    'create_listing_merge_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_listing_merge_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -808,10 +958,13 @@ class ListingsApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_listing_merge_request':
+                        (CreateListingMergeRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_listing_merge_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -820,7 +973,9 @@ class ListingsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -839,10 +994,12 @@ class ListingsApi(object):
                 'all': [
                     'id',
                     'discrepancy_id',
+                    'create_listing_discrepancy_resolve_request',
                 ],
                 'required': [
                     'id',
                     'discrepancy_id',
+                    'create_listing_discrepancy_resolve_request',
                 ],
                 'nullable': [
                 ],
@@ -861,6 +1018,8 @@ class ListingsApi(object):
                         (str,),
                     'discrepancy_id':
                         (str,),
+                    'create_listing_discrepancy_resolve_request':
+                        (CreateListingDiscrepancyResolveRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
@@ -869,6 +1028,7 @@ class ListingsApi(object):
                 'location_map': {
                     'id': 'path',
                     'discrepancy_id': 'path',
+                    'create_listing_discrepancy_resolve_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -877,7 +1037,9 @@ class ListingsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -895,9 +1057,11 @@ class ListingsApi(object):
             params_map={
                 'all': [
                     'id',
+                    'create_listing_import_by_url_request',
                 ],
                 'required': [
                     'id',
+                    'create_listing_import_by_url_request',
                 ],
                 'nullable': [
                 ],
@@ -914,12 +1078,15 @@ class ListingsApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'create_listing_import_by_url_request':
+                        (CreateListingImportByUrlRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'create_listing_import_by_url_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -928,7 +1095,9 @@ class ListingsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -946,9 +1115,11 @@ class ListingsApi(object):
             params_map={
                 'all': [
                     'id',
+                    'create_listing_magic_fill_request',
                 ],
                 'required': [
                     'id',
+                    'create_listing_magic_fill_request',
                 ],
                 'nullable': [
                 ],
@@ -965,12 +1136,15 @@ class ListingsApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'create_listing_magic_fill_request':
+                        (CreateListingMagicFillRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'create_listing_magic_fill_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -979,7 +1153,9 @@ class ListingsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -996,8 +1172,11 @@ class ListingsApi(object):
             },
             params_map={
                 'all': [
+                    'create_listing_merge_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_listing_merge_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -1011,10 +1190,13 @@ class ListingsApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_listing_merge_request':
+                        (CreateListingMergeRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_listing_merge_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -1023,7 +1205,9 @@ class ListingsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -1040,8 +1224,11 @@ class ListingsApi(object):
             },
             params_map={
                 'all': [
+                    'create_listing_tag_bulk_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_listing_tag_bulk_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -1055,10 +1242,13 @@ class ListingsApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_listing_tag_bulk_request':
+                        (CreateListingTagBulkRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_listing_tag_bulk_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -1067,7 +1257,9 @@ class ListingsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -1084,8 +1276,11 @@ class ListingsApi(object):
             },
             params_map={
                 'all': [
+                    'create_listing_tag_rename_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_listing_tag_rename_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -1099,10 +1294,13 @@ class ListingsApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_listing_tag_rename_request':
+                        (CreateListingTagRenameRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_listing_tag_rename_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -1111,7 +1309,9 @@ class ListingsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -1128,8 +1328,11 @@ class ListingsApi(object):
             },
             params_map={
                 'all': [
+                    'create_live_stream_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_live_stream_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -1143,10 +1346,13 @@ class ListingsApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_live_stream_request':
+                        (CreateLiveStreamRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_live_stream_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -1155,7 +1361,9 @@ class ListingsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -1427,8 +1635,11 @@ class ListingsApi(object):
             },
             params_map={
                 'all': [
+                    'create_passport_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_passport_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -1442,10 +1653,13 @@ class ListingsApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_passport_request':
+                        (CreatePassportRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_passport_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -1454,7 +1668,9 @@ class ListingsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -1471,6 +1687,7 @@ class ListingsApi(object):
             },
             params_map={
                 'all': [
+                    'create_passport_draft_request',
                 ],
                 'required': [],
                 'nullable': [
@@ -1486,10 +1703,13 @@ class ListingsApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_passport_draft_request':
+                        (CreatePassportDraftRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_passport_draft_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -1498,7 +1718,9 @@ class ListingsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -1617,6 +1839,7 @@ class ListingsApi(object):
             },
             params_map={
                 'all': [
+                    'create_passport_print_request',
                 ],
                 'required': [],
                 'nullable': [
@@ -1632,10 +1855,13 @@ class ListingsApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_passport_print_request':
+                        (CreatePassportPrintRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_passport_print_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -1644,7 +1870,9 @@ class ListingsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -1713,9 +1941,11 @@ class ListingsApi(object):
             params_map={
                 'all': [
                     'id',
+                    'create_passport_tag_request',
                 ],
                 'required': [
                     'id',
+                    'create_passport_tag_request',
                 ],
                 'nullable': [
                 ],
@@ -1732,12 +1962,15 @@ class ListingsApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'create_passport_tag_request':
+                        (CreatePassportTagRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'create_passport_tag_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -1746,7 +1979,9 @@ class ListingsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -1763,8 +1998,11 @@ class ListingsApi(object):
             },
             params_map={
                 'all': [
+                    'create_rental_bulk_rentable_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_rental_bulk_rentable_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -1778,10 +2016,13 @@ class ListingsApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_rental_bulk_rentable_request':
+                        (CreateRentalBulkRentableRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_rental_bulk_rentable_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -1790,7 +2031,9 @@ class ListingsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -1859,8 +2102,11 @@ class ListingsApi(object):
             },
             params_map={
                 'all': [
+                    'create_story_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_story_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -1874,10 +2120,13 @@ class ListingsApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_story_request':
+                        (CreateStoryRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_story_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -1886,7 +2135,9 @@ class ListingsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -1903,8 +2154,11 @@ class ListingsApi(object):
             },
             params_map={
                 'all': [
+                    'create_variation_group_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_variation_group_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -1918,10 +2172,13 @@ class ListingsApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_variation_group_request':
+                        (CreateVariationGroupRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_variation_group_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -1930,7 +2187,9 @@ class ListingsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -1947,8 +2206,11 @@ class ListingsApi(object):
             },
             params_map={
                 'all': [
+                    'create_variation_group_generate_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_variation_group_generate_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -1962,10 +2224,13 @@ class ListingsApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_variation_group_generate_request':
+                        (CreateVariationGroupGenerateRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_variation_group_generate_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -1974,7 +2239,9 @@ class ListingsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -1991,8 +2258,11 @@ class ListingsApi(object):
             },
             params_map={
                 'all': [
+                    'create_variation_group_generate_matrix_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_variation_group_generate_matrix_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -2006,10 +2276,13 @@ class ListingsApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_variation_group_generate_matrix_request':
+                        (CreateVariationGroupGenerateMatrixRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_variation_group_generate_matrix_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -2018,7 +2291,9 @@ class ListingsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -2036,9 +2311,11 @@ class ListingsApi(object):
             params_map={
                 'all': [
                     'id',
+                    'create_variation_group_publish_request',
                 ],
                 'required': [
                     'id',
+                    'create_variation_group_publish_request',
                 ],
                 'nullable': [
                 ],
@@ -2055,12 +2332,15 @@ class ListingsApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'create_variation_group_publish_request':
+                        (CreateVariationGroupPublishRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'create_variation_group_publish_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -2069,7 +2349,9 @@ class ListingsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -2086,6 +2368,7 @@ class ListingsApi(object):
             },
             params_map={
                 'all': [
+                    'create_video_studio_finalize_request',
                 ],
                 'required': [],
                 'nullable': [
@@ -2101,10 +2384,13 @@ class ListingsApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_video_studio_finalize_request':
+                        (CreateVideoStudioFinalizeRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_video_studio_finalize_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -2113,7 +2399,9 @@ class ListingsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -2730,6 +3018,62 @@ class ListingsApi(object):
             },
             api_client=api_client
         )
+        self.get_listing_readiness_endpoint = _Endpoint(
+            settings={
+                'response_type': (GetListingReadinessResponse,),
+                'auth': [
+                    'PersonalAccessToken'
+                ],
+                'endpoint_path': '/v1/listings/{id}/readiness',
+                'operation_id': 'get_listing_readiness',
+                'http_method': 'GET',
+                'servers': None,
+            },
+            params_map={
+                'all': [
+                    'id',
+                    'platforms',
+                ],
+                'required': [
+                    'id',
+                ],
+                'nullable': [
+                ],
+                'enum': [
+                ],
+                'validation': [
+                ]
+            },
+            root_map={
+                'validations': {
+                },
+                'allowed_values': {
+                },
+                'openapi_types': {
+                    'id':
+                        (str,),
+                    'platforms':
+                        (str,),
+                },
+                'attribute_map': {
+                    'id': 'id',
+                    'platforms': 'platforms',
+                },
+                'location_map': {
+                    'id': 'path',
+                    'platforms': 'query',
+                },
+                'collection_format_map': {
+                }
+            },
+            headers_map={
+                'accept': [
+                    'application/json'
+                ],
+                'content_type': [],
+            },
+            api_client=api_client
+        )
         self.get_listing_sku_exist_endpoint = _Endpoint(
             settings={
                 'response_type': (GetListingSkuExistResponse,),
@@ -3042,6 +3386,9 @@ class ListingsApi(object):
             },
             params_map={
                 'all': [
+                    'market_sku_id',
+                    'condition',
+                    'listing_id',
                 ],
                 'required': [],
                 'nullable': [
@@ -3057,10 +3404,71 @@ class ListingsApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'market_sku_id':
+                        (str,),
+                    'condition':
+                        (str,),
+                    'listing_id':
+                        (str,),
                 },
                 'attribute_map': {
+                    'market_sku_id': 'marketSkuId',
+                    'condition': 'condition',
+                    'listing_id': 'listingId',
                 },
                 'location_map': {
+                    'market_sku_id': 'query',
+                    'condition': 'query',
+                    'listing_id': 'query',
+                },
+                'collection_format_map': {
+                }
+            },
+            headers_map={
+                'accept': [
+                    'application/json'
+                ],
+                'content_type': [],
+            },
+            api_client=api_client
+        )
+        self.get_rental_policy_endpoint = _Endpoint(
+            settings={
+                'response_type': (GetRentalPolicyResponse,),
+                'auth': [
+                    'PersonalAccessToken'
+                ],
+                'endpoint_path': '/v1/rentals/policy',
+                'operation_id': 'get_rental_policy',
+                'http_method': 'GET',
+                'servers': None,
+            },
+            params_map={
+                'all': [
+                    'listing_id',
+                ],
+                'required': [],
+                'nullable': [
+                ],
+                'enum': [
+                ],
+                'validation': [
+                ]
+            },
+            root_map={
+                'validations': {
+                },
+                'allowed_values': {
+                },
+                'openapi_types': {
+                    'listing_id':
+                        (str,),
+                },
+                'attribute_map': {
+                    'listing_id': 'listingId',
+                },
+                'location_map': {
+                    'listing_id': 'query',
                 },
                 'collection_format_map': {
                 }
@@ -3149,6 +3557,152 @@ class ListingsApi(object):
                 'attribute_map': {
                 },
                 'location_map': {
+                },
+                'collection_format_map': {
+                }
+            },
+            headers_map={
+                'accept': [
+                    'application/json'
+                ],
+                'content_type': [],
+            },
+            api_client=api_client
+        )
+        self.get_stockx_catalog_endpoint = _Endpoint(
+            settings={
+                'response_type': (GetStockxCatalogResponse,),
+                'auth': [
+                    'PersonalAccessToken'
+                ],
+                'endpoint_path': '/v1/stockx/catalog',
+                'operation_id': 'get_stockx_catalog',
+                'http_method': 'GET',
+                'servers': None,
+            },
+            params_map={
+                'all': [
+                    'q',
+                    'page',
+                    'page_size',
+                ],
+                'required': [
+                    'q',
+                ],
+                'nullable': [
+                ],
+                'enum': [
+                ],
+                'validation': [
+                    'q',
+                    'page',
+                    'page_size',
+                ]
+            },
+            root_map={
+                'validations': {
+                    ('q',): {
+                        'max_length': 120,
+                        'min_length': 2,
+                    },
+                    ('page',): {
+
+                        'inclusive_minimum': 1,
+                    },
+                    ('page_size',): {
+
+                        'inclusive_maximum': 50,
+                        'inclusive_minimum': 1,
+                    },
+                },
+                'allowed_values': {
+                },
+                'openapi_types': {
+                    'q':
+                        (str,),
+                    'page':
+                        (int,),
+                    'page_size':
+                        (int,),
+                },
+                'attribute_map': {
+                    'q': 'q',
+                    'page': 'page',
+                    'page_size': 'pageSize',
+                },
+                'location_map': {
+                    'q': 'query',
+                    'page': 'query',
+                    'page_size': 'query',
+                },
+                'collection_format_map': {
+                }
+            },
+            headers_map={
+                'accept': [
+                    'application/json'
+                ],
+                'content_type': [],
+            },
+            api_client=api_client
+        )
+        self.get_stockx_catalog_variant_market_data_endpoint = _Endpoint(
+            settings={
+                'response_type': (GetStockxCatalogVariantMarketDataResponse,),
+                'auth': [
+                    'PersonalAccessToken'
+                ],
+                'endpoint_path': '/v1/stockx/catalog/{productId}/variants/{variantId}/market-data',
+                'operation_id': 'get_stockx_catalog_variant_market_data',
+                'http_method': 'GET',
+                'servers': None,
+            },
+            params_map={
+                'all': [
+                    'product_id',
+                    'variant_id',
+                    'currency',
+                ],
+                'required': [
+                    'product_id',
+                    'variant_id',
+                ],
+                'nullable': [
+                ],
+                'enum': [
+                ],
+                'validation': [
+                    'currency',
+                ]
+            },
+            root_map={
+                'validations': {
+                    ('currency',): {
+
+                        'regex': {
+                            'pattern': r'^[A-Z]{3}$',  # noqa: E501
+                        },
+                    },
+                },
+                'allowed_values': {
+                },
+                'openapi_types': {
+                    'product_id':
+                        (str,),
+                    'variant_id':
+                        (str,),
+                    'currency':
+                        (str,),
+                },
+                'attribute_map': {
+                    'product_id': 'productId',
+                    'variant_id': 'variantId',
+                    'currency': 'currency',
+                },
+                'location_map': {
+                    'product_id': 'path',
+                    'variant_id': 'path',
+                    'currency': 'query',
                 },
                 'collection_format_map': {
                 }
@@ -3535,6 +4089,7 @@ class ListingsApi(object):
                     'kind',
                     'tag',
                     'still_live',
+                    'assignee',
                 ],
                 'required': [],
                 'nullable': [
@@ -3586,9 +4141,11 @@ class ListingsApi(object):
                     'kind':
                         (str,),
                     'tag':
-                        (bool, date, datetime, dict, float, int, list, str, none_type,),
+                        ([str],),
                     'still_live':
                         (bool,),
+                    'assignee':
+                        (str,),
                 },
                 'attribute_map': {
                     'page': 'page',
@@ -3600,6 +4157,7 @@ class ListingsApi(object):
                     'kind': 'kind',
                     'tag': 'tag',
                     'still_live': 'stillLive',
+                    'assignee': 'assignee',
                 },
                 'location_map': {
                     'page': 'query',
@@ -3611,8 +4169,10 @@ class ListingsApi(object):
                     'kind': 'query',
                     'tag': 'query',
                     'still_live': 'query',
+                    'assignee': 'query',
                 },
                 'collection_format_map': {
+                    'tag': 'multi',
                 }
             },
             headers_map={
@@ -3775,11 +4335,24 @@ class ListingsApi(object):
             },
             params_map={
                 'all': [
+                    'q',
+                    'status',
+                    'custody',
+                    'tag',
+                    'printed',
+                    'item_id',
+                    'platform_listing_id',
+                    'cursor',
+                    'limit',
                 ],
                 'required': [],
                 'nullable': [
                 ],
                 'enum': [
+                    'status',
+                    'custody',
+                    'tag',
+                    'printed',
                 ],
                 'validation': [
                 ]
@@ -3788,12 +4361,71 @@ class ListingsApi(object):
                 'validations': {
                 },
                 'allowed_values': {
+                    ('status',): {
+
+                        "ACTIVE": "active",
+                        "DRAFT": "draft",
+                        "REVOKED": "revoked"
+                    },
+                    ('custody',): {
+
+                        "IN_VAULT": "in_vault",
+                        "WITH_SELLER": "with_seller",
+                        "TO_VAULT": "to_vault",
+                        "WITH_OWNER": "with_owner"
+                    },
+                    ('tag',): {
+
+                        "NONE": "none",
+                        "BOUND": "bound"
+                    },
+                    ('printed',): {
+
+                        "NO": "no",
+                        "YES": "yes"
+                    },
                 },
                 'openapi_types': {
+                    'q':
+                        (str,),
+                    'status':
+                        (str,),
+                    'custody':
+                        (str,),
+                    'tag':
+                        (str,),
+                    'printed':
+                        (str,),
+                    'item_id':
+                        (str,),
+                    'platform_listing_id':
+                        (str,),
+                    'cursor':
+                        (str,),
+                    'limit':
+                        (float,),
                 },
                 'attribute_map': {
+                    'q': 'q',
+                    'status': 'status',
+                    'custody': 'custody',
+                    'tag': 'tag',
+                    'printed': 'printed',
+                    'item_id': 'itemId',
+                    'platform_listing_id': 'platformListingId',
+                    'cursor': 'cursor',
+                    'limit': 'limit',
                 },
                 'location_map': {
+                    'q': 'query',
+                    'status': 'query',
+                    'custody': 'query',
+                    'tag': 'query',
+                    'printed': 'query',
+                    'item_id': 'query',
+                    'platform_listing_id': 'query',
+                    'cursor': 'query',
+                    'limit': 'query',
                 },
                 'collection_format_map': {
                 }
@@ -3838,6 +4470,57 @@ class ListingsApi(object):
                 'attribute_map': {
                 },
                 'location_map': {
+                },
+                'collection_format_map': {
+                }
+            },
+            headers_map={
+                'accept': [
+                    'application/json'
+                ],
+                'content_type': [],
+            },
+            api_client=api_client
+        )
+        self.list_stockx_catalog_variants_endpoint = _Endpoint(
+            settings={
+                'response_type': (ListStockxCatalogVariantsResponse,),
+                'auth': [
+                    'PersonalAccessToken'
+                ],
+                'endpoint_path': '/v1/stockx/catalog/{productId}/variants',
+                'operation_id': 'list_stockx_catalog_variants',
+                'http_method': 'GET',
+                'servers': None,
+            },
+            params_map={
+                'all': [
+                    'product_id',
+                ],
+                'required': [
+                    'product_id',
+                ],
+                'nullable': [
+                ],
+                'enum': [
+                ],
+                'validation': [
+                ]
+            },
+            root_map={
+                'validations': {
+                },
+                'allowed_values': {
+                },
+                'openapi_types': {
+                    'product_id':
+                        (str,),
+                },
+                'attribute_map': {
+                    'product_id': 'productId',
+                },
+                'location_map': {
+                    'product_id': 'path',
                 },
                 'collection_format_map': {
                 }
@@ -3908,6 +4591,116 @@ class ListingsApi(object):
             params_map={
                 'all': [
                     'id',
+                    'update_event_request',
+                ],
+                'required': [
+                    'id',
+                    'update_event_request',
+                ],
+                'nullable': [
+                ],
+                'enum': [
+                ],
+                'validation': [
+                ]
+            },
+            root_map={
+                'validations': {
+                },
+                'allowed_values': {
+                },
+                'openapi_types': {
+                    'id':
+                        (str,),
+                    'update_event_request':
+                        (UpdateEventRequest,),
+                },
+                'attribute_map': {
+                    'id': 'id',
+                },
+                'location_map': {
+                    'id': 'path',
+                    'update_event_request': 'body',
+                },
+                'collection_format_map': {
+                }
+            },
+            headers_map={
+                'accept': [
+                    'application/json'
+                ],
+                'content_type': [
+                    'application/json'
+                ]
+            },
+            api_client=api_client
+        )
+        self.update_hotspot_endpoint = _Endpoint(
+            settings={
+                'response_type': (UpdateHotspotResponse,),
+                'auth': [
+                    'PersonalAccessToken'
+                ],
+                'endpoint_path': '/v1/hotspots',
+                'operation_id': 'update_hotspot',
+                'http_method': 'PUT',
+                'servers': None,
+            },
+            params_map={
+                'all': [
+                    'update_hotspot_request',
+                ],
+                'required': [
+                    'update_hotspot_request',
+                ],
+                'nullable': [
+                ],
+                'enum': [
+                ],
+                'validation': [
+                ]
+            },
+            root_map={
+                'validations': {
+                },
+                'allowed_values': {
+                },
+                'openapi_types': {
+                    'update_hotspot_request':
+                        (UpdateHotspotRequest,),
+                },
+                'attribute_map': {
+                },
+                'location_map': {
+                    'update_hotspot_request': 'body',
+                },
+                'collection_format_map': {
+                }
+            },
+            headers_map={
+                'accept': [
+                    'application/json'
+                ],
+                'content_type': [
+                    'application/json'
+                ]
+            },
+            api_client=api_client
+        )
+        self.update_listing_endpoint = _Endpoint(
+            settings={
+                'response_type': (UpdateListingResponse,),
+                'auth': [
+                    'PersonalAccessToken'
+                ],
+                'endpoint_path': '/v1/listings/{id}',
+                'operation_id': 'update_listing',
+                'http_method': 'PATCH',
+                'servers': None,
+            },
+            params_map={
+                'all': [
+                    'id',
                 ],
                 'required': [
                     'id',
@@ -3945,15 +4738,15 @@ class ListingsApi(object):
             },
             api_client=api_client
         )
-        self.update_hotspot_endpoint = _Endpoint(
+        self.update_listing_assignee_endpoint = _Endpoint(
             settings={
-                'response_type': (UpdateHotspotResponse,),
+                'response_type': (UpdateOrderAssigneeResponse,),
                 'auth': [
                     'PersonalAccessToken'
                 ],
-                'endpoint_path': '/v1/hotspots',
-                'operation_id': 'update_hotspot',
-                'http_method': 'PUT',
+                'endpoint_path': '/v1/listings/assignee',
+                'operation_id': 'update_listing_assignee',
+                'http_method': 'PATCH',
                 'servers': None,
             },
             params_map={
@@ -3989,14 +4782,14 @@ class ListingsApi(object):
             },
             api_client=api_client
         )
-        self.update_listing_endpoint = _Endpoint(
+        self.update_listing_assignee_by_id_endpoint = _Endpoint(
             settings={
-                'response_type': (UpdateListingResponse,),
+                'response_type': (UpdateOrderAssigneeByIdResponse,),
                 'auth': [
                     'PersonalAccessToken'
                 ],
-                'endpoint_path': '/v1/listings/{id}',
-                'operation_id': 'update_listing',
+                'endpoint_path': '/v1/listings/{id}/assignee',
+                'operation_id': 'update_listing_assignee_by_id',
                 'http_method': 'PATCH',
                 'servers': None,
             },
@@ -4054,9 +4847,11 @@ class ListingsApi(object):
             params_map={
                 'all': [
                     'id',
+                    'update_listing_custom_request',
                 ],
                 'required': [
                     'id',
+                    'update_listing_custom_request',
                 ],
                 'nullable': [
                 ],
@@ -4073,12 +4868,15 @@ class ListingsApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'update_listing_custom_request':
+                        (UpdateListingCustomRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'update_listing_custom_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -4087,7 +4885,9 @@ class ListingsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -4106,10 +4906,12 @@ class ListingsApi(object):
                 'all': [
                     'id',
                     'pl_id',
+                    'update_listing_platform_listing_request',
                 ],
                 'required': [
                     'id',
                     'pl_id',
+                    'update_listing_platform_listing_request',
                 ],
                 'nullable': [
                 ],
@@ -4128,6 +4930,8 @@ class ListingsApi(object):
                         (str,),
                     'pl_id':
                         (str,),
+                    'update_listing_platform_listing_request':
+                        (UpdateListingPlatformListingRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
@@ -4136,6 +4940,7 @@ class ListingsApi(object):
                 'location_map': {
                     'id': 'path',
                     'pl_id': 'path',
+                    'update_listing_platform_listing_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -4144,7 +4949,9 @@ class ListingsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -4162,6 +4969,7 @@ class ListingsApi(object):
             params_map={
                 'all': [
                     'id',
+                    'update_live_stream_request',
                 ],
                 'required': [
                     'id',
@@ -4181,12 +4989,15 @@ class ListingsApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'update_live_stream_request':
+                        (UpdateLiveStreamRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'update_live_stream_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -4195,7 +5006,9 @@ class ListingsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -4213,9 +5026,11 @@ class ListingsApi(object):
             params_map={
                 'all': [
                     'id',
+                    'update_live_stream_lineup_request',
                 ],
                 'required': [
                     'id',
+                    'update_live_stream_lineup_request',
                 ],
                 'nullable': [
                 ],
@@ -4232,12 +5047,15 @@ class ListingsApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'update_live_stream_lineup_request':
+                        (UpdateLiveStreamLineupRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'update_live_stream_lineup_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -4246,7 +5064,9 @@ class ListingsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -4264,6 +5084,7 @@ class ListingsApi(object):
             params_map={
                 'all': [
                     'id',
+                    'update_passport_request',
                 ],
                 'required': [
                     'id',
@@ -4283,12 +5104,15 @@ class ListingsApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'update_passport_request':
+                        (UpdatePassportRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'update_passport_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -4297,7 +5121,9 @@ class ListingsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -4315,6 +5141,7 @@ class ListingsApi(object):
             params_map={
                 'all': [
                     'id',
+                    'update_passport_draft_request',
                 ],
                 'required': [
                     'id',
@@ -4334,12 +5161,15 @@ class ListingsApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'update_passport_draft_request':
+                        (UpdatePassportDraftRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'update_passport_draft_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -4348,7 +5178,9 @@ class ListingsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -4365,8 +5197,11 @@ class ListingsApi(object):
             },
             params_map={
                 'all': [
+                    'update_pricing_setting_request',
                 ],
-                'required': [],
+                'required': [
+                    'update_pricing_setting_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -4380,10 +5215,13 @@ class ListingsApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'update_pricing_setting_request':
+                        (UpdatePricingSettingRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'update_pricing_setting_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -4392,7 +5230,9 @@ class ListingsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -4410,9 +5250,11 @@ class ListingsApi(object):
             params_map={
                 'all': [
                     'platform_listing_id',
+                    'update_rental_offer_request',
                 ],
                 'required': [
                     'platform_listing_id',
+                    'update_rental_offer_request',
                 ],
                 'nullable': [
                 ],
@@ -4429,12 +5271,15 @@ class ListingsApi(object):
                 'openapi_types': {
                     'platform_listing_id':
                         (str,),
+                    'update_rental_offer_request':
+                        (UpdateRentalOfferRequest,),
                 },
                 'attribute_map': {
                     'platform_listing_id': 'platformListingId',
                 },
                 'location_map': {
                     'platform_listing_id': 'path',
+                    'update_rental_offer_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -4443,7 +5288,9 @@ class ListingsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -4460,6 +5307,7 @@ class ListingsApi(object):
             },
             params_map={
                 'all': [
+                    'update_rental_setting_request',
                 ],
                 'required': [],
                 'nullable': [
@@ -4475,10 +5323,13 @@ class ListingsApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'update_rental_setting_request':
+                        (UpdateRentalSettingRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'update_rental_setting_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -4487,7 +5338,9 @@ class ListingsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -4505,6 +5358,7 @@ class ListingsApi(object):
             params_map={
                 'all': [
                     'id',
+                    'update_variation_group_request',
                 ],
                 'required': [
                     'id',
@@ -4524,12 +5378,15 @@ class ListingsApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'update_variation_group_request':
+                        (UpdateVariationGroupRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'update_variation_group_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -4538,7 +5395,9 @@ class ListingsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -4622,6 +5481,7 @@ class ListingsApi(object):
 
     def create_event(
         self,
+        create_event_request,
         **kwargs
     ):
         """Create an event. A draft unless publish:true. Linked listings, the live show, the drop and the discount code must all be yours.  # noqa: E501
@@ -4629,9 +5489,11 @@ class ListingsApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_event(async_req=True)
+        >>> thread = api.create_event(create_event_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_event_request (CreateEventRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -4690,6 +5552,8 @@ class ListingsApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_event_request'] = \
+            create_event_request
         return self.create_event_endpoint.call_with_http_info(**kwargs)
 
     def create_event_publish(
@@ -4771,6 +5635,7 @@ class ListingsApi(object):
 
     def create_listing(
         self,
+        create_listing_request,
         **kwargs
     ):
         """Create a listing and fan out crosspost jobs across platforms.  # noqa: E501
@@ -4779,9 +5644,11 @@ class ListingsApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_listing(async_req=True)
+        >>> thread = api.create_listing(create_listing_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_listing_request (CreateListingRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -4840,10 +5707,13 @@ class ListingsApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_listing_request'] = \
+            create_listing_request
         return self.create_listing_endpoint.call_with_http_info(**kwargs)
 
     def create_listing_bulk(
         self,
+        create_listing_bulk_request,
         **kwargs
     ):
         """Create up to 50 listings in one call, with a result per item.  # noqa: E501
@@ -4852,9 +5722,11 @@ class ListingsApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_listing_bulk(async_req=True)
+        >>> thread = api.create_listing_bulk(create_listing_bulk_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_listing_bulk_request (CreateListingBulkRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -4913,10 +5785,13 @@ class ListingsApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_listing_bulk_request'] = \
+            create_listing_bulk_request
         return self.create_listing_bulk_endpoint.call_with_http_info(**kwargs)
 
     def create_listing_bulk_check_status(
         self,
+        create_listing_bulk_delete_request,
         **kwargs
     ):
         """Check listing status on platforms  # noqa: E501
@@ -4924,9 +5799,11 @@ class ListingsApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_listing_bulk_check_status(async_req=True)
+        >>> thread = api.create_listing_bulk_check_status(create_listing_bulk_delete_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_listing_bulk_delete_request (CreateListingBulkDeleteRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -4985,10 +5862,13 @@ class ListingsApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_listing_bulk_delete_request'] = \
+            create_listing_bulk_delete_request
         return self.create_listing_bulk_check_status_endpoint.call_with_http_info(**kwargs)
 
     def create_listing_bulk_crosspost(
         self,
+        create_listing_bulk_relist_request,
         **kwargs
     ):
         """Bulk crosspost (no delist phase)  # noqa: E501
@@ -4996,9 +5876,11 @@ class ListingsApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_listing_bulk_crosspost(async_req=True)
+        >>> thread = api.create_listing_bulk_crosspost(create_listing_bulk_relist_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_listing_bulk_relist_request (CreateListingBulkRelistRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -5057,10 +5939,13 @@ class ListingsApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_listing_bulk_relist_request'] = \
+            create_listing_bulk_relist_request
         return self.create_listing_bulk_crosspost_endpoint.call_with_http_info(**kwargs)
 
     def create_listing_bulk_delete(
         self,
+        create_listing_bulk_delete_request,
         **kwargs
     ):
         """Bulk archive + delist  # noqa: E501
@@ -5068,9 +5953,11 @@ class ListingsApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_listing_bulk_delete(async_req=True)
+        >>> thread = api.create_listing_bulk_delete(create_listing_bulk_delete_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_listing_bulk_delete_request (CreateListingBulkDeleteRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -5129,10 +6016,13 @@ class ListingsApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_listing_bulk_delete_request'] = \
+            create_listing_bulk_delete_request
         return self.create_listing_bulk_delete_endpoint.call_with_http_info(**kwargs)
 
     def create_listing_bulk_delist(
         self,
+        create_listing_bulk_delete_request,
         **kwargs
     ):
         """Bulk delist from platforms  # noqa: E501
@@ -5140,9 +6030,11 @@ class ListingsApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_listing_bulk_delist(async_req=True)
+        >>> thread = api.create_listing_bulk_delist(create_listing_bulk_delete_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_listing_bulk_delete_request (CreateListingBulkDeleteRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -5201,10 +6093,13 @@ class ListingsApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_listing_bulk_delete_request'] = \
+            create_listing_bulk_delete_request
         return self.create_listing_bulk_delist_endpoint.call_with_http_info(**kwargs)
 
     def create_listing_bulk_delist_preview(
         self,
+        create_listing_bulk_delete_request,
         **kwargs
     ):
         """Preview which marketplaces a delist would touch  # noqa: E501
@@ -5212,9 +6107,11 @@ class ListingsApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_listing_bulk_delist_preview(async_req=True)
+        >>> thread = api.create_listing_bulk_delist_preview(create_listing_bulk_delete_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_listing_bulk_delete_request (CreateListingBulkDeleteRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -5273,10 +6170,13 @@ class ListingsApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_listing_bulk_delete_request'] = \
+            create_listing_bulk_delete_request
         return self.create_listing_bulk_delist_preview_endpoint.call_with_http_info(**kwargs)
 
     def create_listing_bulk_hard_delete(
         self,
+        create_listing_bulk_delete_request,
         **kwargs
     ):
         """Permanently delete listings (live ones need allowLive)  # noqa: E501
@@ -5284,9 +6184,11 @@ class ListingsApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_listing_bulk_hard_delete(async_req=True)
+        >>> thread = api.create_listing_bulk_hard_delete(create_listing_bulk_delete_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_listing_bulk_delete_request (CreateListingBulkDeleteRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -5345,10 +6247,13 @@ class ListingsApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_listing_bulk_delete_request'] = \
+            create_listing_bulk_delete_request
         return self.create_listing_bulk_hard_delete_endpoint.call_with_http_info(**kwargs)
 
     def create_listing_bulk_relist(
         self,
+        create_listing_bulk_relist_request,
         **kwargs
     ):
         """Bulk relist across platforms  # noqa: E501
@@ -5356,9 +6261,11 @@ class ListingsApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_listing_bulk_relist(async_req=True)
+        >>> thread = api.create_listing_bulk_relist(create_listing_bulk_relist_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_listing_bulk_relist_request (CreateListingBulkRelistRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -5417,10 +6324,13 @@ class ListingsApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_listing_bulk_relist_request'] = \
+            create_listing_bulk_relist_request
         return self.create_listing_bulk_relist_endpoint.call_with_http_info(**kwargs)
 
     def create_listing_bulk_update(
         self,
+        create_listing_bulk_update_request,
         **kwargs
     ):
         """Bulk update listing fields  # noqa: E501
@@ -5428,9 +6338,11 @@ class ListingsApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_listing_bulk_update(async_req=True)
+        >>> thread = api.create_listing_bulk_update(create_listing_bulk_update_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_listing_bulk_update_request (CreateListingBulkUpdateRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -5489,10 +6401,13 @@ class ListingsApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_listing_bulk_update_request'] = \
+            create_listing_bulk_update_request
         return self.create_listing_bulk_update_endpoint.call_with_http_info(**kwargs)
 
     def create_listing_by_id(
         self,
+        create_listing_by_id_request,
         **kwargs
     ):
         """Fetch hydrated listings by ID  # noqa: E501
@@ -5500,9 +6415,11 @@ class ListingsApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_listing_by_id(async_req=True)
+        >>> thread = api.create_listing_by_id(create_listing_by_id_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_listing_by_id_request (CreateListingByIdRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -5561,6 +6478,8 @@ class ListingsApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_listing_by_id_request'] = \
+            create_listing_by_id_request
         return self.create_listing_by_id_endpoint.call_with_http_info(**kwargs)
 
     def create_listing_check_duplicate(
@@ -5577,6 +6496,7 @@ class ListingsApi(object):
 
 
         Keyword Args:
+            create_listing_check_duplicate_request (CreateListingCheckDuplicateRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -5637,6 +6557,7 @@ class ListingsApi(object):
 
     def create_listing_combine(
         self,
+        create_listing_merge_request,
         **kwargs
     ):
         """Combine duplicate listings into one: sums their stock, delists and archives the rest.  # noqa: E501
@@ -5644,9 +6565,11 @@ class ListingsApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_listing_combine(async_req=True)
+        >>> thread = api.create_listing_combine(create_listing_merge_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_listing_merge_request (CreateListingMergeRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -5705,12 +6628,15 @@ class ListingsApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_listing_merge_request'] = \
+            create_listing_merge_request
         return self.create_listing_combine_endpoint.call_with_http_info(**kwargs)
 
     def create_listing_discrepancy_resolve(
         self,
         id,
         discrepancy_id,
+        create_listing_discrepancy_resolve_request,
         **kwargs
     ):
         """Resolve a detected marketplace-drift discrepancy: accept the platform value, push ours back, relist to apply it, or dismiss.  # noqa: E501
@@ -5718,12 +6644,13 @@ class ListingsApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_listing_discrepancy_resolve(id, discrepancy_id, async_req=True)
+        >>> thread = api.create_listing_discrepancy_resolve(id, discrepancy_id, create_listing_discrepancy_resolve_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             id (str):
             discrepancy_id (str):
+            create_listing_discrepancy_resolve_request (CreateListingDiscrepancyResolveRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -5786,11 +6713,14 @@ class ListingsApi(object):
             id
         kwargs['discrepancy_id'] = \
             discrepancy_id
+        kwargs['create_listing_discrepancy_resolve_request'] = \
+            create_listing_discrepancy_resolve_request
         return self.create_listing_discrepancy_resolve_endpoint.call_with_http_info(**kwargs)
 
     def create_listing_import_by_url(
         self,
         id,
+        create_listing_import_by_url_request,
         **kwargs
     ):
         """Attach a real platform listing to this listing by pasting its live URL.  # noqa: E501
@@ -5798,11 +6728,12 @@ class ListingsApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_listing_import_by_url(id, async_req=True)
+        >>> thread = api.create_listing_import_by_url(id, create_listing_import_by_url_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             id (str):
+            create_listing_import_by_url_request (CreateListingImportByUrlRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -5863,11 +6794,14 @@ class ListingsApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['id'] = \
             id
+        kwargs['create_listing_import_by_url_request'] = \
+            create_listing_import_by_url_request
         return self.create_listing_import_by_url_endpoint.call_with_http_info(**kwargs)
 
     def create_listing_magic_fill(
         self,
         id,
+        create_listing_magic_fill_request,
         **kwargs
     ):
         """Auto-fill empty fields on one platform tab from the master listing + AI/deterministic taxonomy resolution.  # noqa: E501
@@ -5875,11 +6809,12 @@ class ListingsApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_listing_magic_fill(id, async_req=True)
+        >>> thread = api.create_listing_magic_fill(id, create_listing_magic_fill_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             id (str):
+            create_listing_magic_fill_request (CreateListingMagicFillRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -5940,10 +6875,13 @@ class ListingsApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['id'] = \
             id
+        kwargs['create_listing_magic_fill_request'] = \
+            create_listing_magic_fill_request
         return self.create_listing_magic_fill_endpoint.call_with_http_info(**kwargs)
 
     def create_listing_merge(
         self,
+        create_listing_merge_request,
         **kwargs
     ):
         """Merge the same item listed on different marketplaces into one listing; all stay live.  # noqa: E501
@@ -5951,9 +6889,11 @@ class ListingsApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_listing_merge(async_req=True)
+        >>> thread = api.create_listing_merge(create_listing_merge_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_listing_merge_request (CreateListingMergeRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -6012,10 +6952,13 @@ class ListingsApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_listing_merge_request'] = \
+            create_listing_merge_request
         return self.create_listing_merge_endpoint.call_with_http_info(**kwargs)
 
     def create_listing_tag_bulk(
         self,
+        create_listing_tag_bulk_request,
         **kwargs
     ):
         """Add and/or remove tags on many listings (yours only; max 30 tags a listing, 40 chars a tag). `dryRun` reports what would change.  # noqa: E501
@@ -6023,9 +6966,11 @@ class ListingsApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_listing_tag_bulk(async_req=True)
+        >>> thread = api.create_listing_tag_bulk(create_listing_tag_bulk_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_listing_tag_bulk_request (CreateListingTagBulkRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -6084,10 +7029,13 @@ class ListingsApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_listing_tag_bulk_request'] = \
+            create_listing_tag_bulk_request
         return self.create_listing_tag_bulk_endpoint.call_with_http_info(**kwargs)
 
     def create_listing_tag_rename(
         self,
+        create_listing_tag_rename_request,
         **kwargs
     ):
         """Rename a tag on every listing; merges into `to` when it already exists.  # noqa: E501
@@ -6095,9 +7043,11 @@ class ListingsApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_listing_tag_rename(async_req=True)
+        >>> thread = api.create_listing_tag_rename(create_listing_tag_rename_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_listing_tag_rename_request (CreateListingTagRenameRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -6156,10 +7106,13 @@ class ListingsApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_listing_tag_rename_request'] = \
+            create_listing_tag_rename_request
         return self.create_listing_tag_rename_endpoint.call_with_http_info(**kwargs)
 
     def create_live_stream(
         self,
+        create_live_stream_request,
         **kwargs
     ):
         """Schedule a live show: title, start time, optional cover, category and the listings to feature (becomes the lineup, in order).  # noqa: E501
@@ -6167,9 +7120,11 @@ class ListingsApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_live_stream(async_req=True)
+        >>> thread = api.create_live_stream(create_live_stream_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_live_stream_request (CreateLiveStreamRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -6228,6 +7183,8 @@ class ListingsApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_live_stream_request'] = \
+            create_live_stream_request
         return self.create_live_stream_endpoint.call_with_http_info(**kwargs)
 
     def create_live_stream_connection(
@@ -6617,6 +7574,7 @@ class ListingsApi(object):
 
     def create_passport(
         self,
+        create_passport_request,
         **kwargs
     ):
         """Register a product passport for a Crossly listing or an inventory item you sell, optionally bound to an NFC tag UID (hex). Active at once. Returns the URL to write to the NFC tag or print as a QR; ownership then follows the item’s sales. For several items with photos and labels, use the drafts flow (POST /passports/drafts).  # noqa: E501
@@ -6624,9 +7582,11 @@ class ListingsApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_passport(async_req=True)
+        >>> thread = api.create_passport(create_passport_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_passport_request (CreatePassportRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -6685,6 +7645,8 @@ class ListingsApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_passport_request'] = \
+            create_passport_request
         return self.create_passport_endpoint.call_with_http_info(**kwargs)
 
     def create_passport_draft(
@@ -6701,6 +7663,7 @@ class ListingsApi(object):
 
 
         Keyword Args:
+            create_passport_draft_request (CreatePassportDraftRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -6927,6 +7890,7 @@ class ListingsApi(object):
 
 
         Keyword Args:
+            create_passport_print_request (CreatePassportPrintRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -7065,6 +8029,7 @@ class ListingsApi(object):
     def create_passport_tag(
         self,
         id,
+        create_passport_tag_request,
         **kwargs
     ):
         """Bind (or re-bind) a passport to the NFC tag you wrote its nfcUrl to: the tag UID (hex), and whether you locked the tag read-only. Refused once the item has sold, for a locked tag, or a tag already on another item.  # noqa: E501
@@ -7072,11 +8037,12 @@ class ListingsApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_passport_tag(id, async_req=True)
+        >>> thread = api.create_passport_tag(id, create_passport_tag_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             id (str):
+            create_passport_tag_request (CreatePassportTagRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -7137,10 +8103,13 @@ class ListingsApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['id'] = \
             id
+        kwargs['create_passport_tag_request'] = \
+            create_passport_tag_request
         return self.create_passport_tag_endpoint.call_with_http_info(**kwargs)
 
     def create_rental_bulk_rentable(
         self,
+        create_rental_bulk_rentable_request,
         **kwargs
     ):
         """Make up to 200 Crossly listings rentable with the same options (a day rate, or a share of each price).  # noqa: E501
@@ -7148,9 +8117,11 @@ class ListingsApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_rental_bulk_rentable(async_req=True)
+        >>> thread = api.create_rental_bulk_rentable(create_rental_bulk_rentable_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_rental_bulk_rentable_request (CreateRentalBulkRentableRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -7209,6 +8180,8 @@ class ListingsApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_rental_bulk_rentable_request'] = \
+            create_rental_bulk_rentable_request
         return self.create_rental_bulk_rentable_endpoint.call_with_http_info(**kwargs)
 
     def create_shop_limit_request(
@@ -7291,6 +8264,7 @@ class ListingsApi(object):
 
     def create_story(
         self,
+        create_story_request,
         **kwargs
     ):
         """Share a story: 1–10 slides played in order. Each slide is a photo or video plus optional overlays (positions are fractions of the 9:16 frame). Listing stickers must be your own Crossly listings and also tag the slide; @mentions must be real shops. audience: everyone | followers; expiresInHours: 6, 12, 24 or 48.  # noqa: E501
@@ -7298,9 +8272,11 @@ class ListingsApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_story(async_req=True)
+        >>> thread = api.create_story(create_story_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_story_request (CreateStoryRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -7359,10 +8335,13 @@ class ListingsApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_story_request'] = \
+            create_story_request
         return self.create_story_endpoint.call_with_http_info(**kwargs)
 
     def create_variation_group(
         self,
+        create_variation_group_request,
         **kwargs
     ):
         """Group listings you already have: a variation (one product, an axis such as Size) or a purchase-rule group (\"buy any 3\").  # noqa: E501
@@ -7370,9 +8349,11 @@ class ListingsApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_variation_group(async_req=True)
+        >>> thread = api.create_variation_group(create_variation_group_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_variation_group_request (CreateVariationGroupRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -7431,10 +8412,13 @@ class ListingsApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_variation_group_request'] = \
+            create_variation_group_request
         return self.create_variation_group_endpoint.call_with_http_info(**kwargs)
 
     def create_variation_group_generate(
         self,
+        create_variation_group_generate_request,
         **kwargs
     ):
         """Turn one listing into a variation group: each new value becomes its own listing (a copy, with its own price, quantity and SKU) and all of them one group.  # noqa: E501
@@ -7442,9 +8426,11 @@ class ListingsApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_variation_group_generate(async_req=True)
+        >>> thread = api.create_variation_group_generate(create_variation_group_generate_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_variation_group_generate_request (CreateVariationGroupGenerateRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -7503,10 +8489,13 @@ class ListingsApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_variation_group_generate_request'] = \
+            create_variation_group_generate_request
         return self.create_variation_group_generate_endpoint.call_with_http_info(**kwargs)
 
     def create_variation_group_generate_matrix(
         self,
+        create_variation_group_generate_matrix_request,
         **kwargs
     ):
         """Turn one listing into a variation group over up to three axes (Size × Color): each other cell is a listing you already have (listingId) or a new copy of this one with its own price, quantity and SKU.  # noqa: E501
@@ -7514,9 +8503,11 @@ class ListingsApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_variation_group_generate_matrix(async_req=True)
+        >>> thread = api.create_variation_group_generate_matrix(create_variation_group_generate_matrix_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_variation_group_generate_matrix_request (CreateVariationGroupGenerateMatrixRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -7575,11 +8566,14 @@ class ListingsApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_variation_group_generate_matrix_request'] = \
+            create_variation_group_generate_matrix_request
         return self.create_variation_group_generate_matrix_endpoint.call_with_http_info(**kwargs)
 
     def create_variation_group_publish(
         self,
         id,
+        create_variation_group_publish_request,
         **kwargs
     ):
         """Publish a variation group per platform: one listing with a variation picker where the platform supports it (eBay, Shopify, Etsy), one per option elsewhere. Each platform reports its own outcome.  # noqa: E501
@@ -7587,11 +8581,12 @@ class ListingsApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_variation_group_publish(id, async_req=True)
+        >>> thread = api.create_variation_group_publish(id, create_variation_group_publish_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             id (str):
+            create_variation_group_publish_request (CreateVariationGroupPublishRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -7652,6 +8647,8 @@ class ListingsApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['id'] = \
             id
+        kwargs['create_variation_group_publish_request'] = \
+            create_variation_group_publish_request
         return self.create_variation_group_publish_endpoint.call_with_http_info(**kwargs)
 
     def create_video_studio_finalize(
@@ -7668,6 +8665,7 @@ class ListingsApi(object):
 
 
         Keyword Args:
+            create_video_studio_finalize_request (CreateVideoStudioFinalizeRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -8642,6 +9640,84 @@ class ListingsApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         return self.get_listing_facet_endpoint.call_with_http_info(**kwargs)
 
+    def get_listing_readiness(
+        self,
+        id,
+        **kwargs
+    ):
+        """Check whether a listing has everything each marketplace requires before publishing.  # noqa: E501
+
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.get_listing_readiness(id, async_req=True)
+        >>> result = thread.get()
+
+        Args:
+            id (str):
+
+        Keyword Args:
+            platforms (str): Comma-separated platform ids.. [optional]
+            _return_http_data_only (bool): response data without head status
+                code and headers. Default is True.
+            _preload_content (bool): if False, the urllib3.HTTPResponse object
+                will be returned without reading/decoding response data.
+                Default is True.
+            _request_timeout (int/float/tuple): timeout setting for this request. If
+                one number provided, it will be total request timeout. It can also
+                be a pair (tuple) of (connection, read) timeouts.
+                Default is None.
+            _check_input_type (bool): specifies if type checking
+                should be done one the data sent to the server.
+                Default is True.
+            _check_return_type (bool): specifies if type checking
+                should be done one the data received from the server.
+                Default is True.
+            _spec_property_naming (bool): True if the variable names in the input data
+                are serialized names, as specified in the OpenAPI document.
+                False if the variable names in the input data
+                are pythonic names, e.g. snake case (default)
+            _content_type (str/None): force body content-type.
+                Default is None and content-type will be predicted by allowed
+                content-types and body.
+            _host_index (int/None): specifies the index of the server
+                that we want to use.
+                Default is read from the configuration.
+            async_req (bool): execute request asynchronously
+
+        Returns:
+            GetListingReadinessResponse
+                If the method is called asynchronously, returns the request
+                thread.
+        """
+        kwargs['async_req'] = kwargs.get(
+            'async_req', False
+        )
+        kwargs['_return_http_data_only'] = kwargs.get(
+            '_return_http_data_only', True
+        )
+        kwargs['_preload_content'] = kwargs.get(
+            '_preload_content', True
+        )
+        kwargs['_request_timeout'] = kwargs.get(
+            '_request_timeout', None
+        )
+        kwargs['_check_input_type'] = kwargs.get(
+            '_check_input_type', True
+        )
+        kwargs['_check_return_type'] = kwargs.get(
+            '_check_return_type', True
+        )
+        kwargs['_spec_property_naming'] = kwargs.get(
+            '_spec_property_naming', False
+        )
+        kwargs['_content_type'] = kwargs.get(
+            '_content_type')
+        kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['id'] = \
+            id
+        return self.get_listing_readiness_endpoint.call_with_http_info(**kwargs)
+
     def get_listing_sku_exist(
         self,
         sku,
@@ -9113,6 +10189,9 @@ class ListingsApi(object):
 
 
         Keyword Args:
+            market_sku_id (str): [optional]
+            condition (str): [optional]
+            listing_id (str): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -9170,6 +10249,79 @@ class ListingsApi(object):
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
         return self.get_pricing_sold_comp_endpoint.call_with_http_info(**kwargs)
+
+    def get_rental_policy(
+        self,
+        **kwargs
+    ):
+        """The return and payment policies a rental inherits from Settings › Policies, resolved for the store (or for one listing with ?listingId): preset ids and names, the level each came from, the return line, protections, arrival photos, the deposit claim window in days, a required deposit in basis points, accepted methods, and editPath.  # noqa: E501
+
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.get_rental_policy(async_req=True)
+        >>> result = thread.get()
+
+
+        Keyword Args:
+            listing_id (str): [optional]
+            _return_http_data_only (bool): response data without head status
+                code and headers. Default is True.
+            _preload_content (bool): if False, the urllib3.HTTPResponse object
+                will be returned without reading/decoding response data.
+                Default is True.
+            _request_timeout (int/float/tuple): timeout setting for this request. If
+                one number provided, it will be total request timeout. It can also
+                be a pair (tuple) of (connection, read) timeouts.
+                Default is None.
+            _check_input_type (bool): specifies if type checking
+                should be done one the data sent to the server.
+                Default is True.
+            _check_return_type (bool): specifies if type checking
+                should be done one the data received from the server.
+                Default is True.
+            _spec_property_naming (bool): True if the variable names in the input data
+                are serialized names, as specified in the OpenAPI document.
+                False if the variable names in the input data
+                are pythonic names, e.g. snake case (default)
+            _content_type (str/None): force body content-type.
+                Default is None and content-type will be predicted by allowed
+                content-types and body.
+            _host_index (int/None): specifies the index of the server
+                that we want to use.
+                Default is read from the configuration.
+            async_req (bool): execute request asynchronously
+
+        Returns:
+            GetRentalPolicyResponse
+                If the method is called asynchronously, returns the request
+                thread.
+        """
+        kwargs['async_req'] = kwargs.get(
+            'async_req', False
+        )
+        kwargs['_return_http_data_only'] = kwargs.get(
+            '_return_http_data_only', True
+        )
+        kwargs['_preload_content'] = kwargs.get(
+            '_preload_content', True
+        )
+        kwargs['_request_timeout'] = kwargs.get(
+            '_request_timeout', None
+        )
+        kwargs['_check_input_type'] = kwargs.get(
+            '_check_input_type', True
+        )
+        kwargs['_check_return_type'] = kwargs.get(
+            '_check_return_type', True
+        )
+        kwargs['_spec_property_naming'] = kwargs.get(
+            '_spec_property_naming', False
+        )
+        kwargs['_content_type'] = kwargs.get(
+            '_content_type')
+        kwargs['_host_index'] = kwargs.get('_host_index')
+        return self.get_rental_policy_endpoint.call_with_http_info(**kwargs)
 
     def get_rental_setting(
         self,
@@ -9315,6 +10467,167 @@ class ListingsApi(object):
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
         return self.get_shop_limit_endpoint.call_with_http_info(**kwargs)
+
+    def get_stockx_catalog(
+        self,
+        q,
+        **kwargs
+    ):
+        """Search the StockX catalog (style code, SKU or words) to pick the product a StockX ask is on.  # noqa: E501
+
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.get_stockx_catalog(q, async_req=True)
+        >>> result = thread.get()
+
+        Args:
+            q (str):
+
+        Keyword Args:
+            page (int): [optional]
+            page_size (int): [optional]
+            _return_http_data_only (bool): response data without head status
+                code and headers. Default is True.
+            _preload_content (bool): if False, the urllib3.HTTPResponse object
+                will be returned without reading/decoding response data.
+                Default is True.
+            _request_timeout (int/float/tuple): timeout setting for this request. If
+                one number provided, it will be total request timeout. It can also
+                be a pair (tuple) of (connection, read) timeouts.
+                Default is None.
+            _check_input_type (bool): specifies if type checking
+                should be done one the data sent to the server.
+                Default is True.
+            _check_return_type (bool): specifies if type checking
+                should be done one the data received from the server.
+                Default is True.
+            _spec_property_naming (bool): True if the variable names in the input data
+                are serialized names, as specified in the OpenAPI document.
+                False if the variable names in the input data
+                are pythonic names, e.g. snake case (default)
+            _content_type (str/None): force body content-type.
+                Default is None and content-type will be predicted by allowed
+                content-types and body.
+            _host_index (int/None): specifies the index of the server
+                that we want to use.
+                Default is read from the configuration.
+            async_req (bool): execute request asynchronously
+
+        Returns:
+            GetStockxCatalogResponse
+                If the method is called asynchronously, returns the request
+                thread.
+        """
+        kwargs['async_req'] = kwargs.get(
+            'async_req', False
+        )
+        kwargs['_return_http_data_only'] = kwargs.get(
+            '_return_http_data_only', True
+        )
+        kwargs['_preload_content'] = kwargs.get(
+            '_preload_content', True
+        )
+        kwargs['_request_timeout'] = kwargs.get(
+            '_request_timeout', None
+        )
+        kwargs['_check_input_type'] = kwargs.get(
+            '_check_input_type', True
+        )
+        kwargs['_check_return_type'] = kwargs.get(
+            '_check_return_type', True
+        )
+        kwargs['_spec_property_naming'] = kwargs.get(
+            '_spec_property_naming', False
+        )
+        kwargs['_content_type'] = kwargs.get(
+            '_content_type')
+        kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['q'] = \
+            q
+        return self.get_stockx_catalog_endpoint.call_with_http_info(**kwargs)
+
+    def get_stockx_catalog_variant_market_data(
+        self,
+        product_id,
+        variant_id,
+        **kwargs
+    ):
+        """Lowest ask, highest bid and suggested prices for one StockX size.  # noqa: E501
+
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.get_stockx_catalog_variant_market_data(product_id, variant_id, async_req=True)
+        >>> result = thread.get()
+
+        Args:
+            product_id (str):
+            variant_id (str):
+
+        Keyword Args:
+            currency (str): [optional]
+            _return_http_data_only (bool): response data without head status
+                code and headers. Default is True.
+            _preload_content (bool): if False, the urllib3.HTTPResponse object
+                will be returned without reading/decoding response data.
+                Default is True.
+            _request_timeout (int/float/tuple): timeout setting for this request. If
+                one number provided, it will be total request timeout. It can also
+                be a pair (tuple) of (connection, read) timeouts.
+                Default is None.
+            _check_input_type (bool): specifies if type checking
+                should be done one the data sent to the server.
+                Default is True.
+            _check_return_type (bool): specifies if type checking
+                should be done one the data received from the server.
+                Default is True.
+            _spec_property_naming (bool): True if the variable names in the input data
+                are serialized names, as specified in the OpenAPI document.
+                False if the variable names in the input data
+                are pythonic names, e.g. snake case (default)
+            _content_type (str/None): force body content-type.
+                Default is None and content-type will be predicted by allowed
+                content-types and body.
+            _host_index (int/None): specifies the index of the server
+                that we want to use.
+                Default is read from the configuration.
+            async_req (bool): execute request asynchronously
+
+        Returns:
+            GetStockxCatalogVariantMarketDataResponse
+                If the method is called asynchronously, returns the request
+                thread.
+        """
+        kwargs['async_req'] = kwargs.get(
+            'async_req', False
+        )
+        kwargs['_return_http_data_only'] = kwargs.get(
+            '_return_http_data_only', True
+        )
+        kwargs['_preload_content'] = kwargs.get(
+            '_preload_content', True
+        )
+        kwargs['_request_timeout'] = kwargs.get(
+            '_request_timeout', None
+        )
+        kwargs['_check_input_type'] = kwargs.get(
+            '_check_input_type', True
+        )
+        kwargs['_check_return_type'] = kwargs.get(
+            '_check_return_type', True
+        )
+        kwargs['_spec_property_naming'] = kwargs.get(
+            '_spec_property_naming', False
+        )
+        kwargs['_content_type'] = kwargs.get(
+            '_content_type')
+        kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['product_id'] = \
+            product_id
+        kwargs['variant_id'] = \
+            variant_id
+        return self.get_stockx_catalog_variant_market_data_endpoint.call_with_http_info(**kwargs)
 
     def list_event_attendees(
         self,
@@ -9864,8 +11177,9 @@ class ListingsApi(object):
             sku (str): Exact SKU match: look up the row a supplier product maps to.. [optional]
             updated_since (datetime): Only rows created or changed at or after this time (ISO 8601), oldest change first. Poll with the updatedAt of the last row you saw.. [optional]
             kind (str): Physical goods or Web3 assets (NFT listings). Omit for both.. [optional]
-            tag (bool, date, datetime, dict, float, int, list, str, none_type): Only listings carrying ANY of these tags (case-insensitive): repeat `tag` or comma-separate.. [optional]
+            tag ([str]): Only listings carrying ANY of these tags (case-insensitive): repeat `tag` or comma-separate.. [optional]
             still_live (bool): Only listings still active on at least one marketplace. With status=sold: sold items still buyable somewhere (a delist failed, is pending or never ran).. [optional]
+            assignee (str): Work assignment: 'me' (your own seat), 'none' (unassigned), 'any' (assigned to someone) or a team member id.. [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -10159,6 +11473,15 @@ class ListingsApi(object):
 
 
         Keyword Args:
+            q (str): [optional]
+            status (str): [optional]
+            custody (str): [optional]
+            tag (str): [optional]
+            printed (str): [optional]
+            item_id (str): [optional]
+            platform_listing_id (str): [optional]
+            cursor (str): [optional]
+            limit (float): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -10221,7 +11544,7 @@ class ListingsApi(object):
         self,
         **kwargs
     ):
-        """What you offer for rent.  # noqa: E501
+        """What you offer for rent. Each offer carries `policy`: the return and payment policies it inherits from Settings › Policies, resolved (preset ids and names, the level they came from, protections, claim window, deposit, accepted methods, and editPath), with `returnPolicyOverride` when the offer writes its own return text.  # noqa: E501
 
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
@@ -10288,6 +11611,83 @@ class ListingsApi(object):
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
         return self.list_rental_offers_endpoint.call_with_http_info(**kwargs)
+
+    def list_stockx_catalog_variants(
+        self,
+        product_id,
+        **kwargs
+    ):
+        """List the sizes (variants) of a StockX catalog product.  # noqa: E501
+
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.list_stockx_catalog_variants(product_id, async_req=True)
+        >>> result = thread.get()
+
+        Args:
+            product_id (str):
+
+        Keyword Args:
+            _return_http_data_only (bool): response data without head status
+                code and headers. Default is True.
+            _preload_content (bool): if False, the urllib3.HTTPResponse object
+                will be returned without reading/decoding response data.
+                Default is True.
+            _request_timeout (int/float/tuple): timeout setting for this request. If
+                one number provided, it will be total request timeout. It can also
+                be a pair (tuple) of (connection, read) timeouts.
+                Default is None.
+            _check_input_type (bool): specifies if type checking
+                should be done one the data sent to the server.
+                Default is True.
+            _check_return_type (bool): specifies if type checking
+                should be done one the data received from the server.
+                Default is True.
+            _spec_property_naming (bool): True if the variable names in the input data
+                are serialized names, as specified in the OpenAPI document.
+                False if the variable names in the input data
+                are pythonic names, e.g. snake case (default)
+            _content_type (str/None): force body content-type.
+                Default is None and content-type will be predicted by allowed
+                content-types and body.
+            _host_index (int/None): specifies the index of the server
+                that we want to use.
+                Default is read from the configuration.
+            async_req (bool): execute request asynchronously
+
+        Returns:
+            ListStockxCatalogVariantsResponse
+                If the method is called asynchronously, returns the request
+                thread.
+        """
+        kwargs['async_req'] = kwargs.get(
+            'async_req', False
+        )
+        kwargs['_return_http_data_only'] = kwargs.get(
+            '_return_http_data_only', True
+        )
+        kwargs['_preload_content'] = kwargs.get(
+            '_preload_content', True
+        )
+        kwargs['_request_timeout'] = kwargs.get(
+            '_request_timeout', None
+        )
+        kwargs['_check_input_type'] = kwargs.get(
+            '_check_input_type', True
+        )
+        kwargs['_check_return_type'] = kwargs.get(
+            '_check_return_type', True
+        )
+        kwargs['_spec_property_naming'] = kwargs.get(
+            '_spec_property_naming', False
+        )
+        kwargs['_content_type'] = kwargs.get(
+            '_content_type')
+        kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['product_id'] = \
+            product_id
+        return self.list_stockx_catalog_variants_endpoint.call_with_http_info(**kwargs)
 
     def list_stories(
         self,
@@ -10364,6 +11764,7 @@ class ListingsApi(object):
     def update_event(
         self,
         id,
+        update_event_request,
         **kwargs
     ):
         """Edit an event. Omitted fields are unchanged; null clears.  # noqa: E501
@@ -10371,11 +11772,12 @@ class ListingsApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.update_event(id, async_req=True)
+        >>> thread = api.update_event(id, update_event_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             id (str):
+            update_event_request (UpdateEventRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -10436,10 +11838,13 @@ class ListingsApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['id'] = \
             id
+        kwargs['update_event_request'] = \
+            update_event_request
         return self.update_event_endpoint.call_with_http_info(**kwargs)
 
     def update_hotspot(
         self,
+        update_hotspot_request,
         **kwargs
     ):
         """Tag your listings at points on a story or lookbook photo (shop the look). Replaces that photo’s tags; at most 12.  # noqa: E501
@@ -10447,9 +11852,11 @@ class ListingsApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.update_hotspot(async_req=True)
+        >>> thread = api.update_hotspot(update_hotspot_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            update_hotspot_request (UpdateHotspotRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -10508,6 +11915,8 @@ class ListingsApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['update_hotspot_request'] = \
+            update_hotspot_request
         return self.update_hotspot_endpoint.call_with_http_info(**kwargs)
 
     def update_listing(
@@ -10588,9 +11997,159 @@ class ListingsApi(object):
             id
         return self.update_listing_endpoint.call_with_http_info(**kwargs)
 
+    def update_listing_assignee(
+        self,
+        **kwargs
+    ):
+        """Assign many listings to a teammate, round robin across several, or unassign them (null).  # noqa: E501
+
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.update_listing_assignee(async_req=True)
+        >>> result = thread.get()
+
+
+        Keyword Args:
+            _return_http_data_only (bool): response data without head status
+                code and headers. Default is True.
+            _preload_content (bool): if False, the urllib3.HTTPResponse object
+                will be returned without reading/decoding response data.
+                Default is True.
+            _request_timeout (int/float/tuple): timeout setting for this request. If
+                one number provided, it will be total request timeout. It can also
+                be a pair (tuple) of (connection, read) timeouts.
+                Default is None.
+            _check_input_type (bool): specifies if type checking
+                should be done one the data sent to the server.
+                Default is True.
+            _check_return_type (bool): specifies if type checking
+                should be done one the data received from the server.
+                Default is True.
+            _spec_property_naming (bool): True if the variable names in the input data
+                are serialized names, as specified in the OpenAPI document.
+                False if the variable names in the input data
+                are pythonic names, e.g. snake case (default)
+            _content_type (str/None): force body content-type.
+                Default is None and content-type will be predicted by allowed
+                content-types and body.
+            _host_index (int/None): specifies the index of the server
+                that we want to use.
+                Default is read from the configuration.
+            async_req (bool): execute request asynchronously
+
+        Returns:
+            UpdateOrderAssigneeResponse
+                If the method is called asynchronously, returns the request
+                thread.
+        """
+        kwargs['async_req'] = kwargs.get(
+            'async_req', False
+        )
+        kwargs['_return_http_data_only'] = kwargs.get(
+            '_return_http_data_only', True
+        )
+        kwargs['_preload_content'] = kwargs.get(
+            '_preload_content', True
+        )
+        kwargs['_request_timeout'] = kwargs.get(
+            '_request_timeout', None
+        )
+        kwargs['_check_input_type'] = kwargs.get(
+            '_check_input_type', True
+        )
+        kwargs['_check_return_type'] = kwargs.get(
+            '_check_return_type', True
+        )
+        kwargs['_spec_property_naming'] = kwargs.get(
+            '_spec_property_naming', False
+        )
+        kwargs['_content_type'] = kwargs.get(
+            '_content_type')
+        kwargs['_host_index'] = kwargs.get('_host_index')
+        return self.update_listing_assignee_endpoint.call_with_http_info(**kwargs)
+
+    def update_listing_assignee_by_id(
+        self,
+        id,
+        **kwargs
+    ):
+        """Assign one listing to a teammate, or unassign it (null).  # noqa: E501
+
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.update_listing_assignee_by_id(id, async_req=True)
+        >>> result = thread.get()
+
+        Args:
+            id (str):
+
+        Keyword Args:
+            _return_http_data_only (bool): response data without head status
+                code and headers. Default is True.
+            _preload_content (bool): if False, the urllib3.HTTPResponse object
+                will be returned without reading/decoding response data.
+                Default is True.
+            _request_timeout (int/float/tuple): timeout setting for this request. If
+                one number provided, it will be total request timeout. It can also
+                be a pair (tuple) of (connection, read) timeouts.
+                Default is None.
+            _check_input_type (bool): specifies if type checking
+                should be done one the data sent to the server.
+                Default is True.
+            _check_return_type (bool): specifies if type checking
+                should be done one the data received from the server.
+                Default is True.
+            _spec_property_naming (bool): True if the variable names in the input data
+                are serialized names, as specified in the OpenAPI document.
+                False if the variable names in the input data
+                are pythonic names, e.g. snake case (default)
+            _content_type (str/None): force body content-type.
+                Default is None and content-type will be predicted by allowed
+                content-types and body.
+            _host_index (int/None): specifies the index of the server
+                that we want to use.
+                Default is read from the configuration.
+            async_req (bool): execute request asynchronously
+
+        Returns:
+            UpdateOrderAssigneeByIdResponse
+                If the method is called asynchronously, returns the request
+                thread.
+        """
+        kwargs['async_req'] = kwargs.get(
+            'async_req', False
+        )
+        kwargs['_return_http_data_only'] = kwargs.get(
+            '_return_http_data_only', True
+        )
+        kwargs['_preload_content'] = kwargs.get(
+            '_preload_content', True
+        )
+        kwargs['_request_timeout'] = kwargs.get(
+            '_request_timeout', None
+        )
+        kwargs['_check_input_type'] = kwargs.get(
+            '_check_input_type', True
+        )
+        kwargs['_check_return_type'] = kwargs.get(
+            '_check_return_type', True
+        )
+        kwargs['_spec_property_naming'] = kwargs.get(
+            '_spec_property_naming', False
+        )
+        kwargs['_content_type'] = kwargs.get(
+            '_content_type')
+        kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['id'] = \
+            id
+        return self.update_listing_assignee_by_id_endpoint.call_with_http_info(**kwargs)
+
     def update_listing_custom(
         self,
         id,
+        update_listing_custom_request,
         **kwargs
     ):
         """Set a listing’s customs: HS code (6–10 digits), country of origin, and countries this item must not ship to on Crossly. Omitted fields are left alone; null (or [] for restrictedCountries) clears.  # noqa: E501
@@ -10598,11 +12157,12 @@ class ListingsApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.update_listing_custom(id, async_req=True)
+        >>> thread = api.update_listing_custom(id, update_listing_custom_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             id (str):
+            update_listing_custom_request (UpdateListingCustomRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -10663,12 +12223,15 @@ class ListingsApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['id'] = \
             id
+        kwargs['update_listing_custom_request'] = \
+            update_listing_custom_request
         return self.update_listing_custom_endpoint.call_with_http_info(**kwargs)
 
     def update_listing_platform_listing(
         self,
         id,
         pl_id,
+        update_listing_platform_listing_request,
         **kwargs
     ):
         """Set one marketplace copy's price (e.g. the ebay.com copy of a listing also live on ebay.co.uk), in that copy's own currency.  # noqa: E501
@@ -10676,12 +12239,13 @@ class ListingsApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.update_listing_platform_listing(id, pl_id, async_req=True)
+        >>> thread = api.update_listing_platform_listing(id, pl_id, update_listing_platform_listing_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             id (str):
             pl_id (str):
+            update_listing_platform_listing_request (UpdateListingPlatformListingRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -10744,6 +12308,8 @@ class ListingsApi(object):
             id
         kwargs['pl_id'] = \
             pl_id
+        kwargs['update_listing_platform_listing_request'] = \
+            update_listing_platform_listing_request
         return self.update_listing_platform_listing_endpoint.call_with_http_info(**kwargs)
 
     def update_live_stream(
@@ -10763,6 +12329,7 @@ class ListingsApi(object):
             id (str):
 
         Keyword Args:
+            update_live_stream_request (UpdateLiveStreamRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -10826,6 +12393,7 @@ class ListingsApi(object):
     def update_live_stream_lineup(
         self,
         id,
+        update_live_stream_lineup_request,
         **kwargs
     ):
         """Set a live show’s lineup: your Crossly listings, in the order you will sell them. Buyers see it before they join; a sale of a lineup item while the show is live is recorded at its replay moment.  # noqa: E501
@@ -10833,11 +12401,12 @@ class ListingsApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.update_live_stream_lineup(id, async_req=True)
+        >>> thread = api.update_live_stream_lineup(id, update_live_stream_lineup_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             id (str):
+            update_live_stream_lineup_request (UpdateLiveStreamLineupRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -10898,6 +12467,8 @@ class ListingsApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['id'] = \
             id
+        kwargs['update_live_stream_lineup_request'] = \
+            update_live_stream_lineup_request
         return self.update_live_stream_lineup_endpoint.call_with_http_info(**kwargs)
 
     def update_passport(
@@ -10917,6 +12488,7 @@ class ListingsApi(object):
             id (str):
 
         Keyword Args:
+            update_passport_request (UpdatePassportRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -10994,6 +12566,7 @@ class ListingsApi(object):
             id (str):
 
         Keyword Args:
+            update_passport_draft_request (UpdatePassportDraftRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -11056,6 +12629,7 @@ class ListingsApi(object):
 
     def update_pricing_setting(
         self,
+        update_pricing_setting_request,
         **kwargs
     ):
         """Turn own-price match and/or layaway on or off for every one of your stores. One store: PUT /v1/storefronts/{id}/settings.  # noqa: E501
@@ -11063,9 +12637,11 @@ class ListingsApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.update_pricing_setting(async_req=True)
+        >>> thread = api.update_pricing_setting(update_pricing_setting_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            update_pricing_setting_request (UpdatePricingSettingRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -11124,11 +12700,14 @@ class ListingsApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['update_pricing_setting_request'] = \
+            update_pricing_setting_request
         return self.update_pricing_setting_endpoint.call_with_http_info(**kwargs)
 
     def update_rental_offer(
         self,
         platform_listing_id,
+        update_rental_offer_request,
         **kwargs
     ):
         """Offer a Crossly listing for rent: day rate, optional week rate, deposit, min/max days, turnaround buffer, rent-only (off sale while offered), seller approval, unavailable date ranges (blackoutRanges, inclusive YYYY-MM-DD) and a return policy. Keeps the listing’s own rental terms in step. Needs a ship-from address.  # noqa: E501
@@ -11136,11 +12715,12 @@ class ListingsApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.update_rental_offer(platform_listing_id, async_req=True)
+        >>> thread = api.update_rental_offer(platform_listing_id, update_rental_offer_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             platform_listing_id (str):
+            update_rental_offer_request (UpdateRentalOfferRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -11201,6 +12781,8 @@ class ListingsApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['platform_listing_id'] = \
             platform_listing_id
+        kwargs['update_rental_offer_request'] = \
+            update_rental_offer_request
         return self.update_rental_offer_endpoint.call_with_http_info(**kwargs)
 
     def update_rental_setting(
@@ -11217,6 +12799,7 @@ class ListingsApi(object):
 
 
         Keyword Args:
+            update_rental_setting_request (UpdateRentalSettingRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -11292,6 +12875,7 @@ class ListingsApi(object):
             id (str):
 
         Keyword Args:
+            update_variation_group_request (UpdateVariationGroupRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object

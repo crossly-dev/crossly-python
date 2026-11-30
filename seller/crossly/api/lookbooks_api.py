@@ -22,9 +22,14 @@ from crossly.model_utils import (  # noqa: F401
     validate_and_convert_types
 )
 from crossly.model.lookbook.create_lookbook_campaign_preview_response import CreateLookbookCampaignPreviewResponse
+from crossly.model.lookbook.create_lookbook_campaign_request import CreateLookbookCampaignRequest
+from crossly.model.lookbook.create_lookbook_request import CreateLookbookRequest
 from crossly.model.lookbook.create_lookbook_response import CreateLookbookResponse
+from crossly.model.lookbook.create_lookbook_share_link_request import CreateLookbookShareLinkRequest
 from crossly.model.lookbook.create_lookbook_share_link_response import CreateLookbookShareLinkResponse
+from crossly.model.print.create_print_mail_job_confirm_request import CreatePrintMailJobConfirmRequest
 from crossly.model.print.create_print_mail_job_confirm_response import CreatePrintMailJobConfirmResponse
+from crossly.model.print.create_print_mail_job_request import CreatePrintMailJobRequest
 from crossly.model.print.create_print_mail_job_response import CreatePrintMailJobResponse
 from crossly.model.common.error import Error
 from crossly.model.lookbook.get_lookbook_design_response import GetLookbookDesignResponse
@@ -34,6 +39,9 @@ from crossly.model.lookbook.list_lookbook_campaigns_response import ListLookbook
 from crossly.model.lookbook.list_lookbooks_response import ListLookbooksResponse
 from crossly.model.print.list_print_mail_jobs_response import ListPrintMailJobsResponse
 from crossly.model.common.lookbook_campaign_response import LookbookCampaignResponse
+from crossly.model.email.update_email_provider_us_request import UpdateEmailProviderUsRequest
+from crossly.model.email.update_email_provider_us_response import UpdateEmailProviderUsResponse
+from crossly.model.lookbook.update_lookbook_design_request import UpdateLookbookDesignRequest
 from crossly.model.lookbook.update_lookbook_design_response import UpdateLookbookDesignResponse
 
 
@@ -61,6 +69,7 @@ class LookbooksApi(object):
             },
             params_map={
                 'all': [
+                    'create_lookbook_request',
                 ],
                 'required': [],
                 'nullable': [
@@ -76,10 +85,13 @@ class LookbooksApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_lookbook_request':
+                        (CreateLookbookRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_lookbook_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -88,7 +100,9 @@ class LookbooksApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -105,6 +119,7 @@ class LookbooksApi(object):
             },
             params_map={
                 'all': [
+                    'create_lookbook_campaign_request',
                 ],
                 'required': [],
                 'nullable': [
@@ -120,10 +135,13 @@ class LookbooksApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_lookbook_campaign_request':
+                        (CreateLookbookCampaignRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_lookbook_campaign_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -132,7 +150,9 @@ class LookbooksApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -200,6 +220,7 @@ class LookbooksApi(object):
             },
             params_map={
                 'all': [
+                    'create_lookbook_campaign_request',
                 ],
                 'required': [],
                 'nullable': [
@@ -215,10 +236,13 @@ class LookbooksApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_lookbook_campaign_request':
+                        (CreateLookbookCampaignRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_lookbook_campaign_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -227,7 +251,9 @@ class LookbooksApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -245,6 +271,7 @@ class LookbooksApi(object):
             params_map={
                 'all': [
                     'id',
+                    'create_lookbook_share_link_request',
                 ],
                 'required': [
                     'id',
@@ -264,12 +291,15 @@ class LookbooksApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'create_lookbook_share_link_request':
+                        (CreateLookbookShareLinkRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'create_lookbook_share_link_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -278,7 +308,9 @@ class LookbooksApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -295,6 +327,7 @@ class LookbooksApi(object):
             },
             params_map={
                 'all': [
+                    'create_print_mail_job_request',
                 ],
                 'required': [],
                 'nullable': [
@@ -310,10 +343,13 @@ class LookbooksApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_print_mail_job_request':
+                        (CreatePrintMailJobRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_print_mail_job_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -322,7 +358,9 @@ class LookbooksApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -340,6 +378,7 @@ class LookbooksApi(object):
             params_map={
                 'all': [
                     'id',
+                    'create_print_mail_job_confirm_request',
                 ],
                 'required': [
                     'id',
@@ -359,12 +398,15 @@ class LookbooksApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'create_print_mail_job_confirm_request':
+                        (CreatePrintMailJobConfirmRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'create_print_mail_job_confirm_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -373,7 +415,9 @@ class LookbooksApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -537,6 +581,9 @@ class LookbooksApi(object):
             params_map={
                 'all': [
                     'id',
+                    'status',
+                    'page',
+                    'limit',
                 ],
                 'required': [
                     'id',
@@ -544,6 +591,7 @@ class LookbooksApi(object):
                 'nullable': [
                 ],
                 'enum': [
+                    'status',
                 ],
                 'validation': [
                 ]
@@ -552,16 +600,35 @@ class LookbooksApi(object):
                 'validations': {
                 },
                 'allowed_values': {
+                    ('status',): {
+
+                        "SKIPPED": "skipped",
+                        "SENT": "sent",
+                        "FAILED": "failed",
+                        "QUEUED": "queued"
+                    },
                 },
                 'openapi_types': {
                     'id':
                         (str,),
+                    'status':
+                        (str,),
+                    'page':
+                        (float,),
+                    'limit':
+                        (float,),
                 },
                 'attribute_map': {
                     'id': 'id',
+                    'status': 'status',
+                    'page': 'page',
+                    'limit': 'limit',
                 },
                 'location_map': {
                     'id': 'path',
+                    'status': 'query',
+                    'page': 'query',
+                    'limit': 'query',
                 },
                 'collection_format_map': {
                 }
@@ -587,6 +654,7 @@ class LookbooksApi(object):
             },
             params_map={
                 'all': [
+                    'collection_id',
                 ],
                 'required': [],
                 'nullable': [
@@ -602,10 +670,14 @@ class LookbooksApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'collection_id':
+                        (str,),
                 },
                 'attribute_map': {
+                    'collection_id': 'collectionId',
                 },
                 'location_map': {
+                    'collection_id': 'query',
                 },
                 'collection_format_map': {
                 }
@@ -706,20 +778,21 @@ class LookbooksApi(object):
             },
             api_client=api_client
         )
-        self.update_lookbook_design_endpoint = _Endpoint(
+        self.update_email_provider_us_endpoint = _Endpoint(
             settings={
-                'response_type': (UpdateLookbookDesignResponse,),
+                'response_type': (UpdateEmailProviderUsResponse,),
                 'auth': [
                     'PersonalAccessToken'
                 ],
-                'endpoint_path': '/v1/lookbooks/{id}/design',
-                'operation_id': 'update_lookbook_design',
+                'endpoint_path': '/v1/email-providers/{id}/uses',
+                'operation_id': 'update_email_provider_us',
                 'http_method': 'PUT',
                 'servers': None,
             },
             params_map={
                 'all': [
                     'id',
+                    'update_email_provider_us_request',
                 ],
                 'required': [
                     'id',
@@ -739,12 +812,15 @@ class LookbooksApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'update_email_provider_us_request':
+                        (UpdateEmailProviderUsRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'update_email_provider_us_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -753,7 +829,66 @@ class LookbooksApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
+            },
+            api_client=api_client
+        )
+        self.update_lookbook_design_endpoint = _Endpoint(
+            settings={
+                'response_type': (UpdateLookbookDesignResponse,),
+                'auth': [
+                    'PersonalAccessToken'
+                ],
+                'endpoint_path': '/v1/lookbooks/{id}/design',
+                'operation_id': 'update_lookbook_design',
+                'http_method': 'PUT',
+                'servers': None,
+            },
+            params_map={
+                'all': [
+                    'id',
+                    'update_lookbook_design_request',
+                ],
+                'required': [
+                    'id',
+                ],
+                'nullable': [
+                ],
+                'enum': [
+                ],
+                'validation': [
+                ]
+            },
+            root_map={
+                'validations': {
+                },
+                'allowed_values': {
+                },
+                'openapi_types': {
+                    'id':
+                        (str,),
+                    'update_lookbook_design_request':
+                        (UpdateLookbookDesignRequest,),
+                },
+                'attribute_map': {
+                    'id': 'id',
+                },
+                'location_map': {
+                    'id': 'path',
+                    'update_lookbook_design_request': 'body',
+                },
+                'collection_format_map': {
+                }
+            },
+            headers_map={
+                'accept': [
+                    'application/json'
+                ],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -772,6 +907,7 @@ class LookbooksApi(object):
 
 
         Keyword Args:
+            create_lookbook_request (CreateLookbookRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -844,6 +980,7 @@ class LookbooksApi(object):
 
 
         Keyword Args:
+            create_lookbook_campaign_request (CreateLookbookCampaignRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -993,6 +1130,7 @@ class LookbooksApi(object):
 
 
         Keyword Args:
+            create_lookbook_campaign_request (CreateLookbookCampaignRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -1068,6 +1206,7 @@ class LookbooksApi(object):
             id (str):
 
         Keyword Args:
+            create_lookbook_share_link_request (CreateLookbookShareLinkRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -1142,6 +1281,7 @@ class LookbooksApi(object):
 
 
         Keyword Args:
+            create_print_mail_job_request (CreatePrintMailJobRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -1217,6 +1357,7 @@ class LookbooksApi(object):
             id (str):
 
         Keyword Args:
+            create_print_mail_job_confirm_request (CreatePrintMailJobConfirmRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -1520,6 +1661,9 @@ class LookbooksApi(object):
             id (str):
 
         Keyword Args:
+            status (str): [optional]
+            page (float): [optional]
+            limit (float): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -1594,6 +1738,7 @@ class LookbooksApi(object):
 
 
         Keyword Args:
+            collection_id (str): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -1796,6 +1941,84 @@ class LookbooksApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         return self.list_print_mail_jobs_endpoint.call_with_http_info(**kwargs)
 
+    def update_email_provider_us(
+        self,
+        id,
+        **kwargs
+    ):
+        """Set what an email provider sends: uses ⊆ [lookbooks, invoices, receipts]. lookbooks is always on; invoices = wholesale invoices and quotes, receipts = other buyer notices, sent from this address instead of from Crossly.  # noqa: E501
+
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.update_email_provider_us(id, async_req=True)
+        >>> result = thread.get()
+
+        Args:
+            id (str):
+
+        Keyword Args:
+            update_email_provider_us_request (UpdateEmailProviderUsRequest): [optional]
+            _return_http_data_only (bool): response data without head status
+                code and headers. Default is True.
+            _preload_content (bool): if False, the urllib3.HTTPResponse object
+                will be returned without reading/decoding response data.
+                Default is True.
+            _request_timeout (int/float/tuple): timeout setting for this request. If
+                one number provided, it will be total request timeout. It can also
+                be a pair (tuple) of (connection, read) timeouts.
+                Default is None.
+            _check_input_type (bool): specifies if type checking
+                should be done one the data sent to the server.
+                Default is True.
+            _check_return_type (bool): specifies if type checking
+                should be done one the data received from the server.
+                Default is True.
+            _spec_property_naming (bool): True if the variable names in the input data
+                are serialized names, as specified in the OpenAPI document.
+                False if the variable names in the input data
+                are pythonic names, e.g. snake case (default)
+            _content_type (str/None): force body content-type.
+                Default is None and content-type will be predicted by allowed
+                content-types and body.
+            _host_index (int/None): specifies the index of the server
+                that we want to use.
+                Default is read from the configuration.
+            async_req (bool): execute request asynchronously
+
+        Returns:
+            UpdateEmailProviderUsResponse
+                If the method is called asynchronously, returns the request
+                thread.
+        """
+        kwargs['async_req'] = kwargs.get(
+            'async_req', False
+        )
+        kwargs['_return_http_data_only'] = kwargs.get(
+            '_return_http_data_only', True
+        )
+        kwargs['_preload_content'] = kwargs.get(
+            '_preload_content', True
+        )
+        kwargs['_request_timeout'] = kwargs.get(
+            '_request_timeout', None
+        )
+        kwargs['_check_input_type'] = kwargs.get(
+            '_check_input_type', True
+        )
+        kwargs['_check_return_type'] = kwargs.get(
+            '_check_return_type', True
+        )
+        kwargs['_spec_property_naming'] = kwargs.get(
+            '_spec_property_naming', False
+        )
+        kwargs['_content_type'] = kwargs.get(
+            '_content_type')
+        kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['id'] = \
+            id
+        return self.update_email_provider_us_endpoint.call_with_http_info(**kwargs)
+
     def update_lookbook_design(
         self,
         id,
@@ -1813,6 +2036,7 @@ class LookbooksApi(object):
             id (str):
 
         Keyword Args:
+            update_lookbook_design_request (UpdateLookbookDesignRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object

@@ -63,9 +63,9 @@ class ListConnectionPolicyManagementItem(ModelNormal):
             'EBAY': "ebay",
             'ETSY': "etsy",
             'SHOPIFY': "shopify",
+            'GOOGLE_SHOPPING': "google_shopping",
             'ALLEGRO': "allegro",
             'TRADEME': "trademe",
-            'GOOGLE_SHOPPING': "google_shopping",
         },
         ('ineligible_reason',): {
             'None': None,

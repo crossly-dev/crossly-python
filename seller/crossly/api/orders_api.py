@@ -21,37 +21,69 @@ from crossly.model_utils import (  # noqa: F401
     none_type,
     validate_and_convert_types
 )
+from crossly.model.live.create_live_shipment_ship_request import CreateLiveShipmentShipRequest
 from crossly.model.live.create_live_shipment_ship_response import CreateLiveShipmentShipResponse
+from crossly.model.order.create_order_bulk_delete_request import CreateOrderBulkDeleteRequest
 from crossly.model.order.create_order_bulk_delete_response import CreateOrderBulkDeleteResponse
+from crossly.model.order.create_order_bulk_export_request import CreateOrderBulkExportRequest
+from crossly.model.order.create_order_bulk_mark_disputed_request import CreateOrderBulkMarkDisputedRequest
+from crossly.model.order.create_order_bulk_mark_shipped_request import CreateOrderBulkMarkShippedRequest
 from crossly.model.order.create_order_bulk_mark_shipped_response import CreateOrderBulkMarkShippedResponse
+from crossly.model.order.create_order_cancel_request import CreateOrderCancelRequest
 from crossly.model.order.create_order_cancel_response import CreateOrderCancelResponse
+from crossly.model.order.create_order_correct_tracking_request import CreateOrderCorrectTrackingRequest
 from crossly.model.order.create_order_correct_tracking_response import CreateOrderCorrectTrackingResponse
+from crossly.model.order.create_order_dispute_request import CreateOrderDisputeRequest
 from crossly.model.order.create_order_dispute_response import CreateOrderDisputeResponse
+from crossly.model.order.create_order_import_request import CreateOrderImportRequest
 from crossly.model.order.create_order_import_response import CreateOrderImportResponse
+from crossly.model.order.create_order_label_print_request import CreateOrderLabelPrintRequest
+from crossly.model.order.create_order_label_print_response import CreateOrderLabelPrintResponse
+from crossly.model.order.create_order_label_request import CreateOrderLabelRequest
 from crossly.model.order.create_order_label_response import CreateOrderLabelResponse
 from crossly.model.order.create_order_label_void_response import CreateOrderLabelVoidResponse
+from crossly.model.order.create_order_link_listing_request import CreateOrderLinkListingRequest
 from crossly.model.order.create_order_link_listing_response import CreateOrderLinkListingResponse
+from crossly.model.order.create_order_message_request import CreateOrderMessageRequest
 from crossly.model.order.create_order_message_response import CreateOrderMessageResponse
 from crossly.model.order.create_order_order_chat_request import CreateOrderOrderChatRequest
+from crossly.model.order.create_order_pack_scan_request import CreateOrderPackScanRequest
+from crossly.model.order.create_order_pack_scan_response import CreateOrderPackScanResponse
+from crossly.model.order.create_order_pickup_label_request import CreateOrderPickupLabelRequest
 from crossly.model.order.create_order_pickup_label_response import CreateOrderPickupLabelResponse
+from crossly.model.order.create_order_pickup_request import CreateOrderPickupRequest
 from crossly.model.order.create_order_pickup_response import CreateOrderPickupResponse
 from crossly.model.order.create_order_platform_label_pull_response import CreateOrderPlatformLabelPullResponse
 from crossly.model.order.create_order_platform_label_purchase_response import CreateOrderPlatformLabelPurchaseResponse
 from crossly.model.order.create_order_platform_label_quote_response import CreateOrderPlatformLabelQuoteResponse
 from crossly.model.order.create_order_pull_platform_label_response import CreateOrderPullPlatformLabelResponse
+from crossly.model.order.create_order_rate_request import CreateOrderRateRequest
 from crossly.model.order.create_order_rate_response import CreateOrderRateResponse
+from crossly.model.order.create_order_refund_by_id_request import CreateOrderRefundByIdRequest
 from crossly.model.order.create_order_refund_by_id_response import CreateOrderRefundByIdResponse
+from crossly.model.order.create_order_refund_request import CreateOrderRefundRequest
+from crossly.model.order.create_order_refund_resolve_request import CreateOrderRefundResolveRequest
 from crossly.model.order.create_order_refund_response import CreateOrderRefundResponse
+from crossly.model.order.create_order_scan_form_request import CreateOrderScanFormRequest
 from crossly.model.order.create_order_scan_form_response import CreateOrderScanFormResponse
+from crossly.model.order.create_order_tracking_request import CreateOrderTrackingRequest
 from crossly.model.order.create_order_tracking_response import CreateOrderTrackingResponse
+from crossly.model.order.create_order_whatnot_label_request import CreateOrderWhatnotLabelRequest
 from crossly.model.order.create_order_whatnot_label_response import CreateOrderWhatnotLabelResponse
 from crossly.model.order.create_order_whatnot_package_quote_response import CreateOrderWhatnotPackageQuoteResponse
+from crossly.model.order.create_order_whatnot_package_request import CreateOrderWhatnotPackageRequest
+from crossly.model.rental.create_rental_claim_request import CreateRentalClaimRequest
+from crossly.model.rental.create_rental_extension_decide_request import CreateRentalExtensionDecideRequest
 from crossly.model.rental.create_rental_extension_decide_response import CreateRentalExtensionDecideResponse
+from crossly.model.rental.create_rental_inspect_request import CreateRentalInspectRequest
+from crossly.model.rental.create_rental_shipped_request import CreateRentalShippedRequest
 from crossly.model.common.error import Error
+from crossly.model.device.get_device_scale_response import GetDeviceScaleResponse
 from crossly.model.order.get_order_cancel_eligibility_response import GetOrderCancelEligibilityResponse
 from crossly.model.order.get_order_delivery_photo_response import GetOrderDeliveryPhotoResponse
 from crossly.model.order.get_order_evidence_response import GetOrderEvidenceResponse
 from crossly.model.order.get_order_order_chat_response import GetOrderOrderChatResponse
+from crossly.model.order.get_order_pick_list_response import GetOrderPickListResponse
 from crossly.model.order.get_order_platform_label_option_response import GetOrderPlatformLabelOptionResponse
 from crossly.model.order.get_order_proof_of_delivery_response import GetOrderProofOfDeliveryResponse
 from crossly.model.order.get_order_refund_option_response import GetOrderRefundOptionResponse
@@ -59,8 +91,10 @@ from crossly.model.order.get_order_response import GetOrderResponse
 from crossly.model.order.get_order_sales_tax_response import GetOrderSalesTaxResponse
 from crossly.model.order.get_order_scan_form_response import GetOrderScanFormResponse
 from crossly.model.order.get_order_shipment_response import GetOrderShipmentResponse
+from crossly.model.order.get_order_suggested_parcel_response import GetOrderSuggestedParcelResponse
 from crossly.model.order.get_order_whatnot_shipment_response import GetOrderWhatnotShipmentResponse
 from crossly.model.rental.get_rental_calendar_response import GetRentalCalendarResponse
+from crossly.model.rental.get_rental_inventory_response import GetRentalInventoryResponse
 from crossly.model.rental.get_rental_response import GetRentalResponse
 from crossly.model.common.list_layaways_response import ListLayawaysResponse
 from crossly.model.live.list_live_shipments_response import ListLiveShipmentsResponse
@@ -75,6 +109,9 @@ from crossly.model.rental.list_rental_history_response import ListRentalHistoryR
 from crossly.model.rental.list_rentals_response import ListRentalsResponse
 from crossly.model.common.ok_response import OkResponse
 from crossly.model.common.rental_response import RentalResponse
+from crossly.model.order.update_order_assignee_by_id_response import UpdateOrderAssigneeByIdResponse
+from crossly.model.order.update_order_assignee_response import UpdateOrderAssigneeResponse
+from crossly.model.order.update_order_request import UpdateOrderRequest
 from crossly.model.order.update_order_response import UpdateOrderResponse
 from crossly.model.common.updated_response import UpdatedResponse
 from crossly.model.common.url_expires_in_seconds_response import UrlExpiresInSecondsResponse
@@ -156,9 +193,11 @@ class OrdersApi(object):
             params_map={
                 'all': [
                     'id',
+                    'create_live_shipment_ship_request',
                 ],
                 'required': [
                     'id',
+                    'create_live_shipment_ship_request',
                 ],
                 'nullable': [
                 ],
@@ -175,12 +214,15 @@ class OrdersApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'create_live_shipment_ship_request':
+                        (CreateLiveShipmentShipRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'create_live_shipment_ship_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -189,7 +231,9 @@ class OrdersApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -206,8 +250,11 @@ class OrdersApi(object):
             },
             params_map={
                 'all': [
+                    'create_order_bulk_delete_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_order_bulk_delete_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -221,10 +268,13 @@ class OrdersApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_order_bulk_delete_request':
+                        (CreateOrderBulkDeleteRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_order_bulk_delete_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -233,7 +283,9 @@ class OrdersApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -250,8 +302,11 @@ class OrdersApi(object):
             },
             params_map={
                 'all': [
+                    'create_order_bulk_export_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_order_bulk_export_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -265,10 +320,13 @@ class OrdersApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_order_bulk_export_request':
+                        (CreateOrderBulkExportRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_order_bulk_export_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -277,7 +335,9 @@ class OrdersApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -294,8 +354,11 @@ class OrdersApi(object):
             },
             params_map={
                 'all': [
+                    'create_order_bulk_mark_disputed_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_order_bulk_mark_disputed_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -309,10 +372,13 @@ class OrdersApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_order_bulk_mark_disputed_request':
+                        (CreateOrderBulkMarkDisputedRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_order_bulk_mark_disputed_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -321,7 +387,9 @@ class OrdersApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -338,8 +406,11 @@ class OrdersApi(object):
             },
             params_map={
                 'all': [
+                    'create_order_bulk_mark_shipped_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_order_bulk_mark_shipped_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -353,10 +424,13 @@ class OrdersApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_order_bulk_mark_shipped_request':
+                        (CreateOrderBulkMarkShippedRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_order_bulk_mark_shipped_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -365,7 +439,9 @@ class OrdersApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -382,8 +458,11 @@ class OrdersApi(object):
             },
             params_map={
                 'all': [
+                    'create_order_bulk_export_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_order_bulk_export_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -397,10 +476,13 @@ class OrdersApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_order_bulk_export_request':
+                        (CreateOrderBulkExportRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_order_bulk_export_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -410,7 +492,9 @@ class OrdersApi(object):
                     'application/pdf',
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -428,6 +512,7 @@ class OrdersApi(object):
             params_map={
                 'all': [
                     'id',
+                    'create_order_cancel_request',
                 ],
                 'required': [
                     'id',
@@ -447,12 +532,15 @@ class OrdersApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'create_order_cancel_request':
+                        (CreateOrderCancelRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'create_order_cancel_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -461,7 +549,9 @@ class OrdersApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -479,6 +569,7 @@ class OrdersApi(object):
             params_map={
                 'all': [
                     'id',
+                    'create_order_correct_tracking_request',
                 ],
                 'required': [
                     'id',
@@ -498,12 +589,15 @@ class OrdersApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'create_order_correct_tracking_request':
+                        (CreateOrderCorrectTrackingRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'create_order_correct_tracking_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -512,7 +606,9 @@ class OrdersApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -530,9 +626,11 @@ class OrdersApi(object):
             params_map={
                 'all': [
                     'id',
+                    'create_order_dispute_request',
                 ],
                 'required': [
                     'id',
+                    'create_order_dispute_request',
                 ],
                 'nullable': [
                 ],
@@ -549,12 +647,15 @@ class OrdersApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'create_order_dispute_request':
+                        (CreateOrderDisputeRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'create_order_dispute_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -563,7 +664,9 @@ class OrdersApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -580,8 +683,11 @@ class OrdersApi(object):
             },
             params_map={
                 'all': [
+                    'create_order_import_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_order_import_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -595,10 +701,13 @@ class OrdersApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_order_import_request':
+                        (CreateOrderImportRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_order_import_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -607,7 +716,9 @@ class OrdersApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -625,6 +736,65 @@ class OrdersApi(object):
             params_map={
                 'all': [
                     'id',
+                    'create_order_label_request',
+                ],
+                'required': [
+                    'id',
+                    'create_order_label_request',
+                ],
+                'nullable': [
+                ],
+                'enum': [
+                ],
+                'validation': [
+                ]
+            },
+            root_map={
+                'validations': {
+                },
+                'allowed_values': {
+                },
+                'openapi_types': {
+                    'id':
+                        (str,),
+                    'create_order_label_request':
+                        (CreateOrderLabelRequest,),
+                },
+                'attribute_map': {
+                    'id': 'id',
+                },
+                'location_map': {
+                    'id': 'path',
+                    'create_order_label_request': 'body',
+                },
+                'collection_format_map': {
+                }
+            },
+            headers_map={
+                'accept': [
+                    'application/json'
+                ],
+                'content_type': [
+                    'application/json'
+                ]
+            },
+            api_client=api_client
+        )
+        self.create_order_label_print_endpoint = _Endpoint(
+            settings={
+                'response_type': (CreateOrderLabelPrintResponse,),
+                'auth': [
+                    'PersonalAccessToken'
+                ],
+                'endpoint_path': '/v1/orders/{id}/label/print',
+                'operation_id': 'create_order_label_print',
+                'http_method': 'POST',
+                'servers': None,
+            },
+            params_map={
+                'all': [
+                    'id',
+                    'create_order_label_print_request',
                 ],
                 'required': [
                     'id',
@@ -644,12 +814,15 @@ class OrdersApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'create_order_label_print_request':
+                        (CreateOrderLabelPrintRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'create_order_label_print_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -658,7 +831,9 @@ class OrdersApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -727,9 +902,11 @@ class OrdersApi(object):
             params_map={
                 'all': [
                     'id',
+                    'create_order_link_listing_request',
                 ],
                 'required': [
                     'id',
+                    'create_order_link_listing_request',
                 ],
                 'nullable': [
                 ],
@@ -746,12 +923,15 @@ class OrdersApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'create_order_link_listing_request':
+                        (CreateOrderLinkListingRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'create_order_link_listing_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -760,7 +940,9 @@ class OrdersApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -778,9 +960,11 @@ class OrdersApi(object):
             params_map={
                 'all': [
                     'id',
+                    'create_order_message_request',
                 ],
                 'required': [
                     'id',
+                    'create_order_message_request',
                 ],
                 'nullable': [
                 ],
@@ -797,12 +981,15 @@ class OrdersApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'create_order_message_request':
+                        (CreateOrderMessageRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'create_order_message_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -811,7 +998,9 @@ class OrdersApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -873,64 +1062,21 @@ class OrdersApi(object):
             },
             api_client=api_client
         )
-        self.create_order_pickup_endpoint = _Endpoint(
+        self.create_order_pack_scan_endpoint = _Endpoint(
             settings={
-                'response_type': (CreateOrderPickupResponse,),
+                'response_type': (CreateOrderPackScanResponse,),
                 'auth': [
                     'PersonalAccessToken'
                 ],
-                'endpoint_path': '/v1/orders/pickups',
-                'operation_id': 'create_order_pickup',
-                'http_method': 'POST',
-                'servers': None,
-            },
-            params_map={
-                'all': [
-                ],
-                'required': [],
-                'nullable': [
-                ],
-                'enum': [
-                ],
-                'validation': [
-                ]
-            },
-            root_map={
-                'validations': {
-                },
-                'allowed_values': {
-                },
-                'openapi_types': {
-                },
-                'attribute_map': {
-                },
-                'location_map': {
-                },
-                'collection_format_map': {
-                }
-            },
-            headers_map={
-                'accept': [
-                    'application/json'
-                ],
-                'content_type': [],
-            },
-            api_client=api_client
-        )
-        self.create_order_pickup_label_endpoint = _Endpoint(
-            settings={
-                'response_type': (CreateOrderPickupLabelResponse,),
-                'auth': [
-                    'PersonalAccessToken'
-                ],
-                'endpoint_path': '/v1/orders/{id}/pickup-label',
-                'operation_id': 'create_order_pickup_label',
+                'endpoint_path': '/v1/orders/{id}/pack-scan',
+                'operation_id': 'create_order_pack_scan',
                 'http_method': 'POST',
                 'servers': None,
             },
             params_map={
                 'all': [
                     'id',
+                    'create_order_pack_scan_request',
                 ],
                 'required': [
                     'id',
@@ -950,12 +1096,15 @@ class OrdersApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'create_order_pack_scan_request':
+                        (CreateOrderPackScanRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'create_order_pack_scan_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -964,7 +1113,118 @@ class OrdersApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
+            },
+            api_client=api_client
+        )
+        self.create_order_pickup_endpoint = _Endpoint(
+            settings={
+                'response_type': (CreateOrderPickupResponse,),
+                'auth': [
+                    'PersonalAccessToken'
+                ],
+                'endpoint_path': '/v1/orders/pickups',
+                'operation_id': 'create_order_pickup',
+                'http_method': 'POST',
+                'servers': None,
+            },
+            params_map={
+                'all': [
+                    'create_order_pickup_request',
+                ],
+                'required': [
+                    'create_order_pickup_request',
+                ],
+                'nullable': [
+                ],
+                'enum': [
+                ],
+                'validation': [
+                ]
+            },
+            root_map={
+                'validations': {
+                },
+                'allowed_values': {
+                },
+                'openapi_types': {
+                    'create_order_pickup_request':
+                        (CreateOrderPickupRequest,),
+                },
+                'attribute_map': {
+                },
+                'location_map': {
+                    'create_order_pickup_request': 'body',
+                },
+                'collection_format_map': {
+                }
+            },
+            headers_map={
+                'accept': [
+                    'application/json'
+                ],
+                'content_type': [
+                    'application/json'
+                ]
+            },
+            api_client=api_client
+        )
+        self.create_order_pickup_label_endpoint = _Endpoint(
+            settings={
+                'response_type': (CreateOrderPickupLabelResponse,),
+                'auth': [
+                    'PersonalAccessToken'
+                ],
+                'endpoint_path': '/v1/orders/{id}/pickup-label',
+                'operation_id': 'create_order_pickup_label',
+                'http_method': 'POST',
+                'servers': None,
+            },
+            params_map={
+                'all': [
+                    'id',
+                    'create_order_pickup_label_request',
+                ],
+                'required': [
+                    'id',
+                ],
+                'nullable': [
+                ],
+                'enum': [
+                ],
+                'validation': [
+                ]
+            },
+            root_map={
+                'validations': {
+                },
+                'allowed_values': {
+                },
+                'openapi_types': {
+                    'id':
+                        (str,),
+                    'create_order_pickup_label_request':
+                        (CreateOrderPickupLabelRequest,),
+                },
+                'attribute_map': {
+                    'id': 'id',
+                },
+                'location_map': {
+                    'id': 'path',
+                    'create_order_pickup_label_request': 'body',
+                },
+                'collection_format_map': {
+                }
+            },
+            headers_map={
+                'accept': [
+                    'application/json'
+                ],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -1288,9 +1548,11 @@ class OrdersApi(object):
             params_map={
                 'all': [
                     'id',
+                    'create_order_rate_request',
                 ],
                 'required': [
                     'id',
+                    'create_order_rate_request',
                 ],
                 'nullable': [
                 ],
@@ -1307,12 +1569,15 @@ class OrdersApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'create_order_rate_request':
+                        (CreateOrderRateRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'create_order_rate_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -1321,7 +1586,9 @@ class OrdersApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -1339,6 +1606,7 @@ class OrdersApi(object):
             params_map={
                 'all': [
                     'id',
+                    'create_order_refund_request',
                 ],
                 'required': [
                     'id',
@@ -1358,12 +1626,15 @@ class OrdersApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'create_order_refund_request':
+                        (CreateOrderRefundRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'create_order_refund_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -1372,7 +1643,9 @@ class OrdersApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -1390,6 +1663,7 @@ class OrdersApi(object):
             params_map={
                 'all': [
                     'id',
+                    'create_order_refund_by_id_request',
                 ],
                 'required': [
                     'id',
@@ -1409,12 +1683,15 @@ class OrdersApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'create_order_refund_by_id_request':
+                        (CreateOrderRefundByIdRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'create_order_refund_by_id_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -1423,7 +1700,9 @@ class OrdersApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -1442,6 +1721,7 @@ class OrdersApi(object):
                 'all': [
                     'id',
                     'refund_id',
+                    'create_order_refund_resolve_request',
                 ],
                 'required': [
                     'id',
@@ -1464,6 +1744,8 @@ class OrdersApi(object):
                         (str,),
                     'refund_id':
                         (str,),
+                    'create_order_refund_resolve_request':
+                        (CreateOrderRefundResolveRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
@@ -1472,6 +1754,7 @@ class OrdersApi(object):
                 'location_map': {
                     'id': 'path',
                     'refund_id': 'path',
+                    'create_order_refund_resolve_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -1480,7 +1763,9 @@ class OrdersApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -1497,6 +1782,7 @@ class OrdersApi(object):
             },
             params_map={
                 'all': [
+                    'create_order_scan_form_request',
                 ],
                 'required': [],
                 'nullable': [
@@ -1512,10 +1798,13 @@ class OrdersApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_order_scan_form_request':
+                        (CreateOrderScanFormRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_order_scan_form_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -1524,7 +1813,9 @@ class OrdersApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -1542,9 +1833,11 @@ class OrdersApi(object):
             params_map={
                 'all': [
                     'id',
+                    'create_order_tracking_request',
                 ],
                 'required': [
                     'id',
+                    'create_order_tracking_request',
                 ],
                 'nullable': [
                 ],
@@ -1561,12 +1854,15 @@ class OrdersApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'create_order_tracking_request':
+                        (CreateOrderTrackingRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'create_order_tracking_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -1575,7 +1871,9 @@ class OrdersApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -1593,6 +1891,7 @@ class OrdersApi(object):
             params_map={
                 'all': [
                     'id',
+                    'create_order_whatnot_label_request',
                 ],
                 'required': [
                     'id',
@@ -1612,12 +1911,15 @@ class OrdersApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'create_order_whatnot_label_request':
+                        (CreateOrderWhatnotLabelRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'create_order_whatnot_label_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -1626,7 +1928,9 @@ class OrdersApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -1644,9 +1948,11 @@ class OrdersApi(object):
             params_map={
                 'all': [
                     'id',
+                    'create_order_whatnot_package_request',
                 ],
                 'required': [
                     'id',
+                    'create_order_whatnot_package_request',
                 ],
                 'nullable': [
                 ],
@@ -1663,12 +1969,15 @@ class OrdersApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'create_order_whatnot_package_request':
+                        (CreateOrderWhatnotPackageRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'create_order_whatnot_package_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -1677,7 +1986,9 @@ class OrdersApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -1695,9 +2006,11 @@ class OrdersApi(object):
             params_map={
                 'all': [
                     'id',
+                    'create_order_whatnot_package_request',
                 ],
                 'required': [
                     'id',
+                    'create_order_whatnot_package_request',
                 ],
                 'nullable': [
                 ],
@@ -1714,12 +2027,15 @@ class OrdersApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'create_order_whatnot_package_request':
+                        (CreateOrderWhatnotPackageRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'create_order_whatnot_package_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -1728,7 +2044,9 @@ class OrdersApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -1848,9 +2166,11 @@ class OrdersApi(object):
             params_map={
                 'all': [
                     'id',
+                    'create_rental_claim_request',
                 ],
                 'required': [
                     'id',
+                    'create_rental_claim_request',
                 ],
                 'nullable': [
                 ],
@@ -1867,12 +2187,15 @@ class OrdersApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'create_rental_claim_request':
+                        (CreateRentalClaimRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'create_rental_claim_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -1881,7 +2204,9 @@ class OrdersApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -2002,10 +2327,12 @@ class OrdersApi(object):
                 'all': [
                     'id',
                     'extension_id',
+                    'create_rental_extension_decide_request',
                 ],
                 'required': [
                     'id',
                     'extension_id',
+                    'create_rental_extension_decide_request',
                 ],
                 'nullable': [
                 ],
@@ -2024,6 +2351,8 @@ class OrdersApi(object):
                         (str,),
                     'extension_id':
                         (str,),
+                    'create_rental_extension_decide_request':
+                        (CreateRentalExtensionDecideRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
@@ -2032,6 +2361,7 @@ class OrdersApi(object):
                 'location_map': {
                     'id': 'path',
                     'extension_id': 'path',
+                    'create_rental_extension_decide_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -2040,7 +2370,9 @@ class OrdersApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -2058,6 +2390,7 @@ class OrdersApi(object):
             params_map={
                 'all': [
                     'id',
+                    'create_rental_inspect_request',
                 ],
                 'required': [
                     'id',
@@ -2077,12 +2410,15 @@ class OrdersApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'create_rental_inspect_request':
+                        (CreateRentalInspectRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'create_rental_inspect_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -2091,7 +2427,9 @@ class OrdersApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -2313,6 +2651,7 @@ class OrdersApi(object):
             params_map={
                 'all': [
                     'id',
+                    'create_rental_shipped_request',
                 ],
                 'required': [
                     'id',
@@ -2332,12 +2671,71 @@ class OrdersApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'create_rental_shipped_request':
+                        (CreateRentalShippedRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'create_rental_shipped_request': 'body',
+                },
+                'collection_format_map': {
+                }
+            },
+            headers_map={
+                'accept': [
+                    'application/json'
+                ],
+                'content_type': [
+                    'application/json'
+                ]
+            },
+            api_client=api_client
+        )
+        self.get_device_scale_endpoint = _Endpoint(
+            settings={
+                'response_type': (GetDeviceScaleResponse,),
+                'auth': [
+                    'PersonalAccessToken'
+                ],
+                'endpoint_path': '/v1/devices/scale',
+                'operation_id': 'get_device_scale',
+                'http_method': 'GET',
+                'servers': None,
+            },
+            params_map={
+                'all': [
+                    'agent_id',
+                    'timeout_ms',
+                ],
+                'required': [],
+                'nullable': [
+                ],
+                'enum': [
+                ],
+                'validation': [
+                ]
+            },
+            root_map={
+                'validations': {
+                },
+                'allowed_values': {
+                },
+                'openapi_types': {
+                    'agent_id':
+                        (str,),
+                    'timeout_ms':
+                        (int,),
+                },
+                'attribute_map': {
+                    'agent_id': 'agentId',
+                    'timeout_ms': 'timeoutMs',
+                },
+                'location_map': {
+                    'agent_id': 'query',
+                    'timeout_ms': 'query',
                 },
                 'collection_format_map': {
                 }
@@ -2778,6 +3176,71 @@ class OrdersApi(object):
             headers_map={
                 'accept': [
                     'application/pdf',
+                    'application/json'
+                ],
+                'content_type': [],
+            },
+            api_client=api_client
+        )
+        self.get_order_pick_list_endpoint = _Endpoint(
+            settings={
+                'response_type': (GetOrderPickListResponse,),
+                'auth': [
+                    'PersonalAccessToken'
+                ],
+                'endpoint_path': '/v1/orders/pick-list',
+                'operation_id': 'get_order_pick_list',
+                'http_method': 'GET',
+                'servers': None,
+            },
+            params_map={
+                'all': [
+                    'order_ids',
+                    'format',
+                    'storefront_id',
+                ],
+                'required': [],
+                'nullable': [
+                ],
+                'enum': [
+                    'format',
+                ],
+                'validation': [
+                ]
+            },
+            root_map={
+                'validations': {
+                },
+                'allowed_values': {
+                    ('format',): {
+
+                        "JSON": "json",
+                        "PDF": "pdf"
+                    },
+                },
+                'openapi_types': {
+                    'order_ids':
+                        (str,),
+                    'format':
+                        (str,),
+                    'storefront_id':
+                        (str,),
+                },
+                'attribute_map': {
+                    'order_ids': 'orderIds',
+                    'format': 'format',
+                    'storefront_id': 'storefrontId',
+                },
+                'location_map': {
+                    'order_ids': 'query',
+                    'format': 'query',
+                    'storefront_id': 'query',
+                },
+                'collection_format_map': {
+                }
+            },
+            headers_map={
+                'accept': [
                     'application/json'
                 ],
                 'content_type': [],
@@ -3243,6 +3706,57 @@ class OrdersApi(object):
             },
             api_client=api_client
         )
+        self.get_order_suggested_parcel_endpoint = _Endpoint(
+            settings={
+                'response_type': (GetOrderSuggestedParcelResponse,),
+                'auth': [
+                    'PersonalAccessToken'
+                ],
+                'endpoint_path': '/v1/orders/{id}/suggested-parcel',
+                'operation_id': 'get_order_suggested_parcel',
+                'http_method': 'GET',
+                'servers': None,
+            },
+            params_map={
+                'all': [
+                    'id',
+                ],
+                'required': [
+                    'id',
+                ],
+                'nullable': [
+                ],
+                'enum': [
+                ],
+                'validation': [
+                ]
+            },
+            root_map={
+                'validations': {
+                },
+                'allowed_values': {
+                },
+                'openapi_types': {
+                    'id':
+                        (str,),
+                },
+                'attribute_map': {
+                    'id': 'id',
+                },
+                'location_map': {
+                    'id': 'path',
+                },
+                'collection_format_map': {
+                }
+            },
+            headers_map={
+                'accept': [
+                    'application/json'
+                ],
+                'content_type': [],
+            },
+            api_client=api_client
+        )
         self.get_order_whatnot_packing_slip_endpoint = _Endpoint(
             settings={
                 'response_type': (UrlExpiresInSecondsResponse,),
@@ -3409,8 +3923,14 @@ class OrdersApi(object):
             },
             params_map={
                 'all': [
+                    '_from',
+                    'to',
+                    'platform_listing_id',
                 ],
-                'required': [],
+                'required': [
+                    '_from',
+                    'to',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -3424,10 +3944,73 @@ class OrdersApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    '_from':
+                        (str,),
+                    'to':
+                        (str,),
+                    'platform_listing_id':
+                        (str,),
                 },
                 'attribute_map': {
+                    '_from': 'from',
+                    'to': 'to',
+                    'platform_listing_id': 'platformListingId',
                 },
                 'location_map': {
+                    '_from': 'query',
+                    'to': 'query',
+                    'platform_listing_id': 'query',
+                },
+                'collection_format_map': {
+                }
+            },
+            headers_map={
+                'accept': [
+                    'application/json'
+                ],
+                'content_type': [],
+            },
+            api_client=api_client
+        )
+        self.get_rental_inventory_endpoint = _Endpoint(
+            settings={
+                'response_type': (GetRentalInventoryResponse,),
+                'auth': [
+                    'PersonalAccessToken'
+                ],
+                'endpoint_path': '/v1/rentals/inventory/{inventoryItemId}',
+                'operation_id': 'get_rental_inventory',
+                'http_method': 'GET',
+                'servers': None,
+            },
+            params_map={
+                'all': [
+                    'inventory_item_id',
+                ],
+                'required': [
+                    'inventory_item_id',
+                ],
+                'nullable': [
+                ],
+                'enum': [
+                ],
+                'validation': [
+                ]
+            },
+            root_map={
+                'validations': {
+                },
+                'allowed_values': {
+                },
+                'openapi_types': {
+                    'inventory_item_id':
+                        (str,),
+                },
+                'attribute_map': {
+                    'inventory_item_id': 'inventoryItemId',
+                },
+                'location_map': {
+                    'inventory_item_id': 'path',
                 },
                 'collection_format_map': {
                 }
@@ -3497,11 +4080,14 @@ class OrdersApi(object):
             },
             params_map={
                 'all': [
+                    'stream_id',
+                    'status',
                 ],
                 'required': [],
                 'nullable': [
                 ],
                 'enum': [
+                    'status',
                 ],
                 'validation': [
                 ]
@@ -3510,12 +4096,25 @@ class OrdersApi(object):
                 'validations': {
                 },
                 'allowed_values': {
+                    ('status',): {
+
+                        "OPEN": "open",
+                        "SHIPPED": "shipped"
+                    },
                 },
                 'openapi_types': {
+                    'stream_id':
+                        (str,),
+                    'status':
+                        (str,),
                 },
                 'attribute_map': {
+                    'stream_id': 'streamId',
+                    'status': 'status',
                 },
                 'location_map': {
+                    'stream_id': 'query',
+                    'status': 'query',
                 },
                 'collection_format_map': {
                 }
@@ -3782,7 +4381,9 @@ class OrdersApi(object):
                     'channel',
                     'details',
                     'unlinked',
+                    'order_number',
                     'updated_since',
+                    'assignee',
                 ],
                 'required': [],
                 'nullable': [
@@ -3795,6 +4396,7 @@ class OrdersApi(object):
                 'validation': [
                     'page',
                     'limit',
+                    'order_number',
                 ]
             },
             root_map={
@@ -3807,6 +4409,9 @@ class OrdersApi(object):
 
                         'inclusive_maximum': 100,
                         'inclusive_minimum': 1,
+                    },
+                    ('order_number',): {
+                        'max_length': 200,
                     },
                 },
                 'allowed_values': {
@@ -3847,8 +4452,12 @@ class OrdersApi(object):
                         (str,),
                     'unlinked':
                         (str,),
+                    'order_number':
+                        (str,),
                     'updated_since':
                         (datetime,),
+                    'assignee':
+                        (str,),
                 },
                 'attribute_map': {
                     'page': 'page',
@@ -3858,7 +4467,9 @@ class OrdersApi(object):
                     'channel': 'channel',
                     'details': 'details',
                     'unlinked': 'unlinked',
+                    'order_number': 'orderNumber',
                     'updated_since': 'updatedSince',
+                    'assignee': 'assignee',
                 },
                 'location_map': {
                     'page': 'query',
@@ -3868,7 +4479,9 @@ class OrdersApi(object):
                     'channel': 'query',
                     'details': 'query',
                     'unlinked': 'query',
+                    'order_number': 'query',
                     'updated_since': 'query',
+                    'assignee': 'query',
                 },
                 'collection_format_map': {
                 }
@@ -3894,11 +4507,20 @@ class OrdersApi(object):
             },
             params_map={
                 'all': [
+                    'view',
+                    'status',
+                    'q',
+                    '_from',
+                    'to',
+                    'platform_listing_id',
+                    'limit',
+                    'offset',
                 ],
                 'required': [],
                 'nullable': [
                 ],
                 'enum': [
+                    'view',
                 ],
                 'validation': [
                 ]
@@ -3907,14 +4529,53 @@ class OrdersApi(object):
                 'validations': {
                 },
                 'allowed_values': {
+                    ('view',): {
+
+                        "ACTIVE": "active",
+                        "ALL": "all",
+                        "HISTORY": "history"
+                    },
                 },
                 'openapi_types': {
+                    'view':
+                        (str,),
+                    'status':
+                        ([str],),
+                    'q':
+                        (str,),
+                    '_from':
+                        (str,),
+                    'to':
+                        (str,),
+                    'platform_listing_id':
+                        (str,),
+                    'limit':
+                        (float,),
+                    'offset':
+                        (float,),
                 },
                 'attribute_map': {
+                    'view': 'view',
+                    'status': 'status',
+                    'q': 'q',
+                    '_from': 'from',
+                    'to': 'to',
+                    'platform_listing_id': 'platformListingId',
+                    'limit': 'limit',
+                    'offset': 'offset',
                 },
                 'location_map': {
+                    'view': 'query',
+                    'status': 'query',
+                    'q': 'query',
+                    '_from': 'query',
+                    'to': 'query',
+                    'platform_listing_id': 'query',
+                    'limit': 'query',
+                    'offset': 'query',
                 },
                 'collection_format_map': {
+                    'status': 'multi',
                 }
             },
             headers_map={
@@ -3977,6 +4638,108 @@ class OrdersApi(object):
                 ],
                 'endpoint_path': '/v1/orders/{id}',
                 'operation_id': 'update_order',
+                'http_method': 'PATCH',
+                'servers': None,
+            },
+            params_map={
+                'all': [
+                    'id',
+                    'update_order_request',
+                ],
+                'required': [
+                    'id',
+                    'update_order_request',
+                ],
+                'nullable': [
+                ],
+                'enum': [
+                ],
+                'validation': [
+                ]
+            },
+            root_map={
+                'validations': {
+                },
+                'allowed_values': {
+                },
+                'openapi_types': {
+                    'id':
+                        (str,),
+                    'update_order_request':
+                        (UpdateOrderRequest,),
+                },
+                'attribute_map': {
+                    'id': 'id',
+                },
+                'location_map': {
+                    'id': 'path',
+                    'update_order_request': 'body',
+                },
+                'collection_format_map': {
+                }
+            },
+            headers_map={
+                'accept': [
+                    'application/json'
+                ],
+                'content_type': [
+                    'application/json'
+                ]
+            },
+            api_client=api_client
+        )
+        self.update_order_assignee_endpoint = _Endpoint(
+            settings={
+                'response_type': (UpdateOrderAssigneeResponse,),
+                'auth': [
+                    'PersonalAccessToken'
+                ],
+                'endpoint_path': '/v1/orders/assignee',
+                'operation_id': 'update_order_assignee',
+                'http_method': 'PATCH',
+                'servers': None,
+            },
+            params_map={
+                'all': [
+                ],
+                'required': [],
+                'nullable': [
+                ],
+                'enum': [
+                ],
+                'validation': [
+                ]
+            },
+            root_map={
+                'validations': {
+                },
+                'allowed_values': {
+                },
+                'openapi_types': {
+                },
+                'attribute_map': {
+                },
+                'location_map': {
+                },
+                'collection_format_map': {
+                }
+            },
+            headers_map={
+                'accept': [
+                    'application/json'
+                ],
+                'content_type': [],
+            },
+            api_client=api_client
+        )
+        self.update_order_assignee_by_id_endpoint = _Endpoint(
+            settings={
+                'response_type': (UpdateOrderAssigneeByIdResponse,),
+                'auth': [
+                    'PersonalAccessToken'
+                ],
+                'endpoint_path': '/v1/orders/{id}/assignee',
+                'operation_id': 'update_order_assignee_by_id',
                 'http_method': 'PATCH',
                 'servers': None,
             },
@@ -4101,6 +4864,7 @@ class OrdersApi(object):
     def create_live_shipment_ship(
         self,
         id,
+        create_live_shipment_ship_request,
         **kwargs
     ):
         """Ship a show box with your own label: every order is marked shipped with this tracking and the buyer’s extra postage is refunded.  # noqa: E501
@@ -4108,11 +4872,12 @@ class OrdersApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_live_shipment_ship(id, async_req=True)
+        >>> thread = api.create_live_shipment_ship(id, create_live_shipment_ship_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             id (str):
+            create_live_shipment_ship_request (CreateLiveShipmentShipRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -4173,10 +4938,13 @@ class OrdersApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['id'] = \
             id
+        kwargs['create_live_shipment_ship_request'] = \
+            create_live_shipment_ship_request
         return self.create_live_shipment_ship_endpoint.call_with_http_info(**kwargs)
 
     def create_order_bulk_delete(
         self,
+        create_order_bulk_delete_request,
         **kwargs
     ):
         """Bulk soft- or hard-delete orders by id.  # noqa: E501
@@ -4184,9 +4952,11 @@ class OrdersApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_order_bulk_delete(async_req=True)
+        >>> thread = api.create_order_bulk_delete(create_order_bulk_delete_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_order_bulk_delete_request (CreateOrderBulkDeleteRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -4245,10 +5015,13 @@ class OrdersApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_order_bulk_delete_request'] = \
+            create_order_bulk_delete_request
         return self.create_order_bulk_delete_endpoint.call_with_http_info(**kwargs)
 
     def create_order_bulk_export(
         self,
+        create_order_bulk_export_request,
         **kwargs
     ):
         """Bulk export selected orders as CSV.  # noqa: E501
@@ -4256,9 +5029,11 @@ class OrdersApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_order_bulk_export(async_req=True)
+        >>> thread = api.create_order_bulk_export(create_order_bulk_export_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_order_bulk_export_request (CreateOrderBulkExportRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -4317,10 +5092,13 @@ class OrdersApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_order_bulk_export_request'] = \
+            create_order_bulk_export_request
         return self.create_order_bulk_export_endpoint.call_with_http_info(**kwargs)
 
     def create_order_bulk_mark_disputed(
         self,
+        create_order_bulk_mark_disputed_request,
         **kwargs
     ):
         """Bulk mark orders as disputed with a shared reason.  # noqa: E501
@@ -4328,9 +5106,11 @@ class OrdersApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_order_bulk_mark_disputed(async_req=True)
+        >>> thread = api.create_order_bulk_mark_disputed(create_order_bulk_mark_disputed_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_order_bulk_mark_disputed_request (CreateOrderBulkMarkDisputedRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -4389,10 +5169,13 @@ class OrdersApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_order_bulk_mark_disputed_request'] = \
+            create_order_bulk_mark_disputed_request
         return self.create_order_bulk_mark_disputed_endpoint.call_with_http_info(**kwargs)
 
     def create_order_bulk_mark_shipped(
         self,
+        create_order_bulk_mark_shipped_request,
         **kwargs
     ):
         """Bulk flip status=shipped, clear the reserved-stock marker, and notify each platform.  # noqa: E501
@@ -4400,9 +5183,11 @@ class OrdersApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_order_bulk_mark_shipped(async_req=True)
+        >>> thread = api.create_order_bulk_mark_shipped(create_order_bulk_mark_shipped_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_order_bulk_mark_shipped_request (CreateOrderBulkMarkShippedRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -4461,10 +5246,13 @@ class OrdersApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_order_bulk_mark_shipped_request'] = \
+            create_order_bulk_mark_shipped_request
         return self.create_order_bulk_mark_shipped_endpoint.call_with_http_info(**kwargs)
 
     def create_order_bulk_packing_slip(
         self,
+        create_order_bulk_export_request,
         **kwargs
     ):
         """Bulk packing slips PDF.  # noqa: E501
@@ -4472,9 +5260,11 @@ class OrdersApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_order_bulk_packing_slip(async_req=True)
+        >>> thread = api.create_order_bulk_packing_slip(create_order_bulk_export_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_order_bulk_export_request (CreateOrderBulkExportRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -4533,6 +5323,8 @@ class OrdersApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_order_bulk_export_request'] = \
+            create_order_bulk_export_request
         return self.create_order_bulk_packing_slip_endpoint.call_with_http_info(**kwargs)
 
     def create_order_cancel(
@@ -4552,6 +5344,7 @@ class OrdersApi(object):
             id (str):
 
         Keyword Args:
+            create_order_cancel_request (CreateOrderCancelRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -4630,6 +5423,7 @@ class OrdersApi(object):
             id (str):
 
         Keyword Args:
+            create_order_correct_tracking_request (CreateOrderCorrectTrackingRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -4693,6 +5487,7 @@ class OrdersApi(object):
     def create_order_dispute(
         self,
         id,
+        create_order_dispute_request,
         **kwargs
     ):
         """Flag an order as disputed.  # noqa: E501
@@ -4700,11 +5495,12 @@ class OrdersApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_order_dispute(id, async_req=True)
+        >>> thread = api.create_order_dispute(id, create_order_dispute_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             id (str):
+            create_order_dispute_request (CreateOrderDisputeRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -4765,10 +5561,13 @@ class OrdersApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['id'] = \
             id
+        kwargs['create_order_dispute_request'] = \
+            create_order_dispute_request
         return self.create_order_dispute_endpoint.call_with_http_info(**kwargs)
 
     def create_order_import(
         self,
+        create_order_import_request,
         **kwargs
     ):
         """Manually (re-)pull one or more connected platforms' order history for a day-window.  # noqa: E501
@@ -4776,9 +5575,11 @@ class OrdersApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_order_import(async_req=True)
+        >>> thread = api.create_order_import(create_order_import_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_order_import_request (CreateOrderImportRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -4837,11 +5638,14 @@ class OrdersApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_order_import_request'] = \
+            create_order_import_request
         return self.create_order_import_endpoint.call_with_http_info(**kwargs)
 
     def create_order_label(
         self,
         id,
+        create_order_label_request,
         **kwargs
     ):
         """Purchase a Crossly Shipping label. An order that already has a label answers 409 label_exists unless allowSecondLabel is true.  # noqa: E501
@@ -4849,11 +5653,12 @@ class OrdersApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_order_label(id, async_req=True)
+        >>> thread = api.create_order_label(id, create_order_label_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             id (str):
+            create_order_label_request (CreateOrderLabelRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -4914,7 +5719,87 @@ class OrdersApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['id'] = \
             id
+        kwargs['create_order_label_request'] = \
+            create_order_label_request
         return self.create_order_label_endpoint.call_with_http_info(**kwargs)
+
+    def create_order_label_print(
+        self,
+        id,
+        **kwargs
+    ):
+        """Send the label to your print agent: mode agent (jobId), pdf (url, reason no_agent | offline | not_capable) or skipped (already_printed; pass reprint true to print again).  # noqa: E501
+
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.create_order_label_print(id, async_req=True)
+        >>> result = thread.get()
+
+        Args:
+            id (str):
+
+        Keyword Args:
+            create_order_label_print_request (CreateOrderLabelPrintRequest): [optional]
+            _return_http_data_only (bool): response data without head status
+                code and headers. Default is True.
+            _preload_content (bool): if False, the urllib3.HTTPResponse object
+                will be returned without reading/decoding response data.
+                Default is True.
+            _request_timeout (int/float/tuple): timeout setting for this request. If
+                one number provided, it will be total request timeout. It can also
+                be a pair (tuple) of (connection, read) timeouts.
+                Default is None.
+            _check_input_type (bool): specifies if type checking
+                should be done one the data sent to the server.
+                Default is True.
+            _check_return_type (bool): specifies if type checking
+                should be done one the data received from the server.
+                Default is True.
+            _spec_property_naming (bool): True if the variable names in the input data
+                are serialized names, as specified in the OpenAPI document.
+                False if the variable names in the input data
+                are pythonic names, e.g. snake case (default)
+            _content_type (str/None): force body content-type.
+                Default is None and content-type will be predicted by allowed
+                content-types and body.
+            _host_index (int/None): specifies the index of the server
+                that we want to use.
+                Default is read from the configuration.
+            async_req (bool): execute request asynchronously
+
+        Returns:
+            CreateOrderLabelPrintResponse
+                If the method is called asynchronously, returns the request
+                thread.
+        """
+        kwargs['async_req'] = kwargs.get(
+            'async_req', False
+        )
+        kwargs['_return_http_data_only'] = kwargs.get(
+            '_return_http_data_only', True
+        )
+        kwargs['_preload_content'] = kwargs.get(
+            '_preload_content', True
+        )
+        kwargs['_request_timeout'] = kwargs.get(
+            '_request_timeout', None
+        )
+        kwargs['_check_input_type'] = kwargs.get(
+            '_check_input_type', True
+        )
+        kwargs['_check_return_type'] = kwargs.get(
+            '_check_return_type', True
+        )
+        kwargs['_spec_property_naming'] = kwargs.get(
+            '_spec_property_naming', False
+        )
+        kwargs['_content_type'] = kwargs.get(
+            '_content_type')
+        kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['id'] = \
+            id
+        return self.create_order_label_print_endpoint.call_with_http_info(**kwargs)
 
     def create_order_label_void(
         self,
@@ -4997,6 +5882,7 @@ class OrdersApi(object):
     def create_order_link_listing(
         self,
         id,
+        create_order_link_listing_request,
         **kwargs
     ):
         """Link an unmatched sale to one of your listings (marks it sold, delists it elsewhere).  # noqa: E501
@@ -5005,11 +5891,12 @@ class OrdersApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_order_link_listing(id, async_req=True)
+        >>> thread = api.create_order_link_listing(id, create_order_link_listing_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             id (str):
+            create_order_link_listing_request (CreateOrderLinkListingRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -5070,11 +5957,14 @@ class OrdersApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['id'] = \
             id
+        kwargs['create_order_link_listing_request'] = \
+            create_order_link_listing_request
         return self.create_order_link_listing_endpoint.call_with_http_info(**kwargs)
 
     def create_order_message(
         self,
         id,
+        create_order_message_request,
         **kwargs
     ):
         """Message the order's buyer on the marketplace.  # noqa: E501
@@ -5082,11 +5972,12 @@ class OrdersApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_order_message(id, async_req=True)
+        >>> thread = api.create_order_message(id, create_order_message_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             id (str):
+            create_order_message_request (CreateOrderMessageRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -5147,6 +6038,8 @@ class OrdersApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['id'] = \
             id
+        kwargs['create_order_message_request'] = \
+            create_order_message_request
         return self.create_order_message_endpoint.call_with_http_info(**kwargs)
 
     def create_order_order_chat(
@@ -5230,8 +6123,87 @@ class OrdersApi(object):
             create_order_order_chat_request
         return self.create_order_order_chat_endpoint.call_with_http_info(**kwargs)
 
+    def create_order_pack_scan(
+        self,
+        id,
+        **kwargs
+    ):
+        """Check a scanned item against the order being packed: ok true with matchedBy (sku | custom_label | item_id) and expectedQuantity, or ok false with reason (wrong_item | no_item) and the expected item.  # noqa: E501
+
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.create_order_pack_scan(id, async_req=True)
+        >>> result = thread.get()
+
+        Args:
+            id (str):
+
+        Keyword Args:
+            create_order_pack_scan_request (CreateOrderPackScanRequest): [optional]
+            _return_http_data_only (bool): response data without head status
+                code and headers. Default is True.
+            _preload_content (bool): if False, the urllib3.HTTPResponse object
+                will be returned without reading/decoding response data.
+                Default is True.
+            _request_timeout (int/float/tuple): timeout setting for this request. If
+                one number provided, it will be total request timeout. It can also
+                be a pair (tuple) of (connection, read) timeouts.
+                Default is None.
+            _check_input_type (bool): specifies if type checking
+                should be done one the data sent to the server.
+                Default is True.
+            _check_return_type (bool): specifies if type checking
+                should be done one the data received from the server.
+                Default is True.
+            _spec_property_naming (bool): True if the variable names in the input data
+                are serialized names, as specified in the OpenAPI document.
+                False if the variable names in the input data
+                are pythonic names, e.g. snake case (default)
+            _content_type (str/None): force body content-type.
+                Default is None and content-type will be predicted by allowed
+                content-types and body.
+            _host_index (int/None): specifies the index of the server
+                that we want to use.
+                Default is read from the configuration.
+            async_req (bool): execute request asynchronously
+
+        Returns:
+            CreateOrderPackScanResponse
+                If the method is called asynchronously, returns the request
+                thread.
+        """
+        kwargs['async_req'] = kwargs.get(
+            'async_req', False
+        )
+        kwargs['_return_http_data_only'] = kwargs.get(
+            '_return_http_data_only', True
+        )
+        kwargs['_preload_content'] = kwargs.get(
+            '_preload_content', True
+        )
+        kwargs['_request_timeout'] = kwargs.get(
+            '_request_timeout', None
+        )
+        kwargs['_check_input_type'] = kwargs.get(
+            '_check_input_type', True
+        )
+        kwargs['_check_return_type'] = kwargs.get(
+            '_check_return_type', True
+        )
+        kwargs['_spec_property_naming'] = kwargs.get(
+            '_spec_property_naming', False
+        )
+        kwargs['_content_type'] = kwargs.get(
+            '_content_type')
+        kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['id'] = \
+            id
+        return self.create_order_pack_scan_endpoint.call_with_http_info(**kwargs)
+
     def create_order_pickup(
         self,
+        create_order_pickup_request,
         **kwargs
     ):
         """Book a carrier pickup for labelled orders (one carrier per pickup; window at least an hour, up to 14 days ahead).  # noqa: E501
@@ -5239,9 +6211,11 @@ class OrdersApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_order_pickup(async_req=True)
+        >>> thread = api.create_order_pickup(create_order_pickup_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_order_pickup_request (CreateOrderPickupRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -5300,6 +6274,8 @@ class OrdersApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_order_pickup_request'] = \
+            create_order_pickup_request
         return self.create_order_pickup_endpoint.call_with_http_info(**kwargs)
 
     def create_order_pickup_label(
@@ -5319,6 +6295,7 @@ class OrdersApi(object):
             id (str):
 
         Keyword Args:
+            create_order_pickup_label_request (CreateOrderPickupLabelRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -5844,6 +6821,7 @@ class OrdersApi(object):
     def create_order_rate(
         self,
         id,
+        create_order_rate_request,
         **kwargs
     ):
         """Crossly Shipping rate quote for an order.  # noqa: E501
@@ -5851,11 +6829,12 @@ class OrdersApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_order_rate(id, async_req=True)
+        >>> thread = api.create_order_rate(id, create_order_rate_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             id (str):
+            create_order_rate_request (CreateOrderRateRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -5916,6 +6895,8 @@ class OrdersApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['id'] = \
             id
+        kwargs['create_order_rate_request'] = \
+            create_order_rate_request
         return self.create_order_rate_endpoint.call_with_http_info(**kwargs)
 
     def create_order_refund(
@@ -5935,6 +6916,7 @@ class OrdersApi(object):
             id (str):
 
         Keyword Args:
+            create_order_refund_request (CreateOrderRefundRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -6012,6 +6994,7 @@ class OrdersApi(object):
             id (str):
 
         Keyword Args:
+            create_order_refund_by_id_request (CreateOrderRefundByIdRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -6091,6 +7074,7 @@ class OrdersApi(object):
             refund_id (str):
 
         Keyword Args:
+            create_order_refund_resolve_request (CreateOrderRefundResolveRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -6167,6 +7151,7 @@ class OrdersApi(object):
 
 
         Keyword Args:
+            create_order_scan_form_request (CreateOrderScanFormRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -6228,6 +7213,7 @@ class OrdersApi(object):
     def create_order_tracking(
         self,
         id,
+        create_order_tracking_request,
         **kwargs
     ):
         """Submit tracking number + carrier and notify the platform.  # noqa: E501
@@ -6235,11 +7221,12 @@ class OrdersApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_order_tracking(id, async_req=True)
+        >>> thread = api.create_order_tracking(id, create_order_tracking_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             id (str):
+            create_order_tracking_request (CreateOrderTrackingRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -6300,6 +7287,8 @@ class OrdersApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['id'] = \
             id
+        kwargs['create_order_tracking_request'] = \
+            create_order_tracking_request
         return self.create_order_tracking_endpoint.call_with_http_info(**kwargs)
 
     def create_order_whatnot_label(
@@ -6319,6 +7308,7 @@ class OrdersApi(object):
             id (str):
 
         Keyword Args:
+            create_order_whatnot_label_request (CreateOrderWhatnotLabelRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -6382,6 +7372,7 @@ class OrdersApi(object):
     def create_order_whatnot_package(
         self,
         id,
+        create_order_whatnot_package_request,
         **kwargs
     ):
         """Save a Whatnot shipment package (weight oz, box inches).  # noqa: E501
@@ -6389,11 +7380,12 @@ class OrdersApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_order_whatnot_package(id, async_req=True)
+        >>> thread = api.create_order_whatnot_package(id, create_order_whatnot_package_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             id (str):
+            create_order_whatnot_package_request (CreateOrderWhatnotPackageRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -6454,11 +7446,14 @@ class OrdersApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['id'] = \
             id
+        kwargs['create_order_whatnot_package_request'] = \
+            create_order_whatnot_package_request
         return self.create_order_whatnot_package_endpoint.call_with_http_info(**kwargs)
 
     def create_order_whatnot_package_quote(
         self,
         id,
+        create_order_whatnot_package_request,
         **kwargs
     ):
         """Quote what a Whatnot package change costs (cents).  # noqa: E501
@@ -6466,11 +7461,12 @@ class OrdersApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_order_whatnot_package_quote(id, async_req=True)
+        >>> thread = api.create_order_whatnot_package_quote(id, create_order_whatnot_package_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             id (str):
+            create_order_whatnot_package_request (CreateOrderWhatnotPackageRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -6531,6 +7527,8 @@ class OrdersApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['id'] = \
             id
+        kwargs['create_order_whatnot_package_request'] = \
+            create_order_whatnot_package_request
         return self.create_order_whatnot_package_quote_endpoint.call_with_http_info(**kwargs)
 
     def create_rental_approve(
@@ -6690,6 +7688,7 @@ class OrdersApi(object):
     def create_rental_claim(
         self,
         id,
+        create_rental_claim_request,
         **kwargs
     ):
         """Claim part or all of the deposit (cents, a note, photo URLs): within 3 days of the return, or 14 days after the end if it never came back.  # noqa: E501
@@ -6697,11 +7696,12 @@ class OrdersApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_rental_claim(id, async_req=True)
+        >>> thread = api.create_rental_claim(id, create_rental_claim_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             id (str):
+            create_rental_claim_request (CreateRentalClaimRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -6762,6 +7762,8 @@ class OrdersApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['id'] = \
             id
+        kwargs['create_rental_claim_request'] = \
+            create_rental_claim_request
         return self.create_rental_claim_endpoint.call_with_http_info(**kwargs)
 
     def create_rental_decline(
@@ -6922,6 +7924,7 @@ class OrdersApi(object):
         self,
         id,
         extension_id,
+        create_rental_extension_decide_request,
         **kwargs
     ):
         """Approve or decline a renter’s request for more days.  # noqa: E501
@@ -6929,12 +7932,13 @@ class OrdersApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_rental_extension_decide(id, extension_id, async_req=True)
+        >>> thread = api.create_rental_extension_decide(id, extension_id, create_rental_extension_decide_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             id (str):
             extension_id (str):
+            create_rental_extension_decide_request (CreateRentalExtensionDecideRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -6997,6 +8001,8 @@ class OrdersApi(object):
             id
         kwargs['extension_id'] = \
             extension_id
+        kwargs['create_rental_extension_decide_request'] = \
+            create_rental_extension_decide_request
         return self.create_rental_extension_decide_endpoint.call_with_http_info(**kwargs)
 
     def create_rental_inspect(
@@ -7016,6 +8022,7 @@ class OrdersApi(object):
             id (str):
 
         Keyword Args:
+            create_rental_inspect_request (CreateRentalInspectRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -7401,6 +8408,7 @@ class OrdersApi(object):
             id (str):
 
         Keyword Args:
+            create_rental_shipped_request (CreateRentalShippedRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -7461,6 +8469,80 @@ class OrdersApi(object):
             id
         return self.create_rental_shipped_endpoint.call_with_http_info(**kwargs)
 
+    def get_device_scale(
+        self,
+        **kwargs
+    ):
+        """Read your USB postal scale: ok true with weightOz and stable, or ok false with reason (no_agent | not_capable | offline | failed | timeout).  # noqa: E501
+
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.get_device_scale(async_req=True)
+        >>> result = thread.get()
+
+
+        Keyword Args:
+            agent_id (str): [optional]
+            timeout_ms (int): [optional]
+            _return_http_data_only (bool): response data without head status
+                code and headers. Default is True.
+            _preload_content (bool): if False, the urllib3.HTTPResponse object
+                will be returned without reading/decoding response data.
+                Default is True.
+            _request_timeout (int/float/tuple): timeout setting for this request. If
+                one number provided, it will be total request timeout. It can also
+                be a pair (tuple) of (connection, read) timeouts.
+                Default is None.
+            _check_input_type (bool): specifies if type checking
+                should be done one the data sent to the server.
+                Default is True.
+            _check_return_type (bool): specifies if type checking
+                should be done one the data received from the server.
+                Default is True.
+            _spec_property_naming (bool): True if the variable names in the input data
+                are serialized names, as specified in the OpenAPI document.
+                False if the variable names in the input data
+                are pythonic names, e.g. snake case (default)
+            _content_type (str/None): force body content-type.
+                Default is None and content-type will be predicted by allowed
+                content-types and body.
+            _host_index (int/None): specifies the index of the server
+                that we want to use.
+                Default is read from the configuration.
+            async_req (bool): execute request asynchronously
+
+        Returns:
+            GetDeviceScaleResponse
+                If the method is called asynchronously, returns the request
+                thread.
+        """
+        kwargs['async_req'] = kwargs.get(
+            'async_req', False
+        )
+        kwargs['_return_http_data_only'] = kwargs.get(
+            '_return_http_data_only', True
+        )
+        kwargs['_preload_content'] = kwargs.get(
+            '_preload_content', True
+        )
+        kwargs['_request_timeout'] = kwargs.get(
+            '_request_timeout', None
+        )
+        kwargs['_check_input_type'] = kwargs.get(
+            '_check_input_type', True
+        )
+        kwargs['_check_return_type'] = kwargs.get(
+            '_check_return_type', True
+        )
+        kwargs['_spec_property_naming'] = kwargs.get(
+            '_spec_property_naming', False
+        )
+        kwargs['_content_type'] = kwargs.get(
+            '_content_type')
+        kwargs['_host_index'] = kwargs.get('_host_index')
+        return self.get_device_scale_endpoint.call_with_http_info(**kwargs)
+
     def get_order(
         self,
         id,
@@ -7468,7 +8550,7 @@ class OrdersApi(object):
     ):
         """Get one order, with its sale price, fees, SKU and line items.  # noqa: E501
 
-        Each order carries its sale exactly as the order.created webhook sent it: salePrice, platformFee, taxCollected and shippingCharged in DOLLARS as JSON numbers (not decimal strings), feeSource (\"exact\" = the fee the marketplace charged, \"estimated\"), sku (the SKU of the listing), quantity (units), and lineItems: one entry per order row {lineKey, listingId, inventoryItemId, platformListingId (the MARKETPLACE listing id), sku (variant SKU, else the listing SKU), variantId, quantity, unitPrice (dollars per unit, rounded to the cent), total (dollars)}. A multi-item marketplace order is one order row per line sharing platformOrderId, each with its own lineKey. detailsPending: true (the sale was recorded before its price and buyer loaded), an order with no sale, or a sale with no listing behind it has null money and lineItems [] (sku and quantity are still given when known). channel is the business channel that sold it (retail, wholesale, auction, live, world, pos), purchaseOrderRef the buyer's PO number, and trade the on-account invoice behind a wholesale order {invoiceId, invoiceNumber, invoiceStatus (open, partial, overdue, paid, void), netDays, dueAt, totalCents, amountPaidCents, balanceCents} or null.  # noqa: E501
+        Each order carries its sale exactly as the order.created webhook sent it: salePrice, platformFee, taxCollected and shippingCharged in DOLLARS as JSON numbers (not decimal strings), feeSource (\"exact\" = the fee the marketplace charged, \"estimated\"), sku (the SKU of the listing), quantity (units), and lineItems: one entry per order row {lineKey, listingId, inventoryItemId, platformListingId (the MARKETPLACE listing id), sku (variant SKU, else the listing SKU), variantId, quantity, unitPrice (dollars per unit, rounded to the cent), total (dollars)}. A multi-item marketplace order is one order row per line sharing platformOrderId, each with its own lineKey. detailsPending: true (the sale was recorded before its price and buyer loaded), an order with no sale, or a sale with no listing behind it has null money and lineItems [] (sku and quantity are still given when known). channel is the business channel that sold it (retail, wholesale, auction, live, world, pos), purchaseOrderRef the buyer's PO number, and trade the on-account invoice behind a wholesale order {invoiceId, invoiceNumber, invoiceStatus (open, partial, overdue, paid, void), netDays, dueAt, totalCents, amountPaidCents, balanceCents} or null, and buyerCompany the trade buyer's business {id, name}: their company (id set), else their verified business name (id null), or null on a consumer order. orderNumber is the readable order number of a Crossly sale (NNN-NNNNNNN-NNNNNNN, the same number the buyer sees); null on other platforms, whose platformOrderId is readable. Show orderNumber ?? platformOrderId; platformOrderId stays the payment reference of a Crossly sale.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
@@ -8077,6 +9159,81 @@ class OrdersApi(object):
         kwargs['id'] = \
             id
         return self.get_order_packing_slip_endpoint.call_with_http_info(**kwargs)
+
+    def get_order_pick_list(
+        self,
+        **kwargs
+    ):
+        """The items to pull for a batch of orders, grouped by storage bin: groups[{bin, lines[{orderId, orderNumber, platform, title, sku, quantity, buyer}]}], orderCount, itemCount. orderIds (comma list, at most 500) or every order still to ship; storefrontId for one store; format=pdf for the printable list.  # noqa: E501
+
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.get_order_pick_list(async_req=True)
+        >>> result = thread.get()
+
+
+        Keyword Args:
+            order_ids (str): [optional]
+            format (str): [optional]
+            storefront_id (str): [optional]
+            _return_http_data_only (bool): response data without head status
+                code and headers. Default is True.
+            _preload_content (bool): if False, the urllib3.HTTPResponse object
+                will be returned without reading/decoding response data.
+                Default is True.
+            _request_timeout (int/float/tuple): timeout setting for this request. If
+                one number provided, it will be total request timeout. It can also
+                be a pair (tuple) of (connection, read) timeouts.
+                Default is None.
+            _check_input_type (bool): specifies if type checking
+                should be done one the data sent to the server.
+                Default is True.
+            _check_return_type (bool): specifies if type checking
+                should be done one the data received from the server.
+                Default is True.
+            _spec_property_naming (bool): True if the variable names in the input data
+                are serialized names, as specified in the OpenAPI document.
+                False if the variable names in the input data
+                are pythonic names, e.g. snake case (default)
+            _content_type (str/None): force body content-type.
+                Default is None and content-type will be predicted by allowed
+                content-types and body.
+            _host_index (int/None): specifies the index of the server
+                that we want to use.
+                Default is read from the configuration.
+            async_req (bool): execute request asynchronously
+
+        Returns:
+            GetOrderPickListResponse
+                If the method is called asynchronously, returns the request
+                thread.
+        """
+        kwargs['async_req'] = kwargs.get(
+            'async_req', False
+        )
+        kwargs['_return_http_data_only'] = kwargs.get(
+            '_return_http_data_only', True
+        )
+        kwargs['_preload_content'] = kwargs.get(
+            '_preload_content', True
+        )
+        kwargs['_request_timeout'] = kwargs.get(
+            '_request_timeout', None
+        )
+        kwargs['_check_input_type'] = kwargs.get(
+            '_check_input_type', True
+        )
+        kwargs['_check_return_type'] = kwargs.get(
+            '_check_return_type', True
+        )
+        kwargs['_spec_property_naming'] = kwargs.get(
+            '_spec_property_naming', False
+        )
+        kwargs['_content_type'] = kwargs.get(
+            '_content_type')
+        kwargs['_host_index'] = kwargs.get('_host_index')
+        return self.get_order_pick_list_endpoint.call_with_http_info(**kwargs)
 
     def get_order_platform_label_option(
         self,
@@ -8772,6 +9929,83 @@ class OrdersApi(object):
             id
         return self.get_order_shipment_endpoint.call_with_http_info(**kwargs)
 
+    def get_order_suggested_parcel(
+        self,
+        id,
+        **kwargs
+    ):
+        """The suggested parcel for this order: source (learned | box | item | none), presetId, presetName, lengthIn, widthIn, heightIn, weightOz, sampleSize.  # noqa: E501
+
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.get_order_suggested_parcel(id, async_req=True)
+        >>> result = thread.get()
+
+        Args:
+            id (str):
+
+        Keyword Args:
+            _return_http_data_only (bool): response data without head status
+                code and headers. Default is True.
+            _preload_content (bool): if False, the urllib3.HTTPResponse object
+                will be returned without reading/decoding response data.
+                Default is True.
+            _request_timeout (int/float/tuple): timeout setting for this request. If
+                one number provided, it will be total request timeout. It can also
+                be a pair (tuple) of (connection, read) timeouts.
+                Default is None.
+            _check_input_type (bool): specifies if type checking
+                should be done one the data sent to the server.
+                Default is True.
+            _check_return_type (bool): specifies if type checking
+                should be done one the data received from the server.
+                Default is True.
+            _spec_property_naming (bool): True if the variable names in the input data
+                are serialized names, as specified in the OpenAPI document.
+                False if the variable names in the input data
+                are pythonic names, e.g. snake case (default)
+            _content_type (str/None): force body content-type.
+                Default is None and content-type will be predicted by allowed
+                content-types and body.
+            _host_index (int/None): specifies the index of the server
+                that we want to use.
+                Default is read from the configuration.
+            async_req (bool): execute request asynchronously
+
+        Returns:
+            GetOrderSuggestedParcelResponse
+                If the method is called asynchronously, returns the request
+                thread.
+        """
+        kwargs['async_req'] = kwargs.get(
+            'async_req', False
+        )
+        kwargs['_return_http_data_only'] = kwargs.get(
+            '_return_http_data_only', True
+        )
+        kwargs['_preload_content'] = kwargs.get(
+            '_preload_content', True
+        )
+        kwargs['_request_timeout'] = kwargs.get(
+            '_request_timeout', None
+        )
+        kwargs['_check_input_type'] = kwargs.get(
+            '_check_input_type', True
+        )
+        kwargs['_check_return_type'] = kwargs.get(
+            '_check_return_type', True
+        )
+        kwargs['_spec_property_naming'] = kwargs.get(
+            '_spec_property_naming', False
+        )
+        kwargs['_content_type'] = kwargs.get(
+            '_content_type')
+        kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['id'] = \
+            id
+        return self.get_order_suggested_parcel_endpoint.call_with_http_info(**kwargs)
+
     def get_order_whatnot_packing_slip(
         self,
         id,
@@ -9005,6 +10239,8 @@ class OrdersApi(object):
 
     def get_rental_calendar(
         self,
+        _from,
+        to,
         **kwargs
     ):
         """Every rentable item’s bookings (per unit), turnaround buffers and blackouts between two dates (≤ 93 days).  # noqa: E501
@@ -9012,11 +10248,15 @@ class OrdersApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.get_rental_calendar(async_req=True)
+        >>> thread = api.get_rental_calendar(_from, to, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            _from (str):
+            to (str):
 
         Keyword Args:
+            platform_listing_id (str): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -9073,7 +10313,88 @@ class OrdersApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['_from'] = \
+            _from
+        kwargs['to'] = \
+            to
         return self.get_rental_calendar_endpoint.call_with_http_info(**kwargs)
+
+    def get_rental_inventory(
+        self,
+        inventory_item_id,
+        **kwargs
+    ):
+        """An inventory item’s rentals: units out with a renter now (reserved on the item), upcoming bookings and returns waiting for inspection.  # noqa: E501
+
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.get_rental_inventory(inventory_item_id, async_req=True)
+        >>> result = thread.get()
+
+        Args:
+            inventory_item_id (str):
+
+        Keyword Args:
+            _return_http_data_only (bool): response data without head status
+                code and headers. Default is True.
+            _preload_content (bool): if False, the urllib3.HTTPResponse object
+                will be returned without reading/decoding response data.
+                Default is True.
+            _request_timeout (int/float/tuple): timeout setting for this request. If
+                one number provided, it will be total request timeout. It can also
+                be a pair (tuple) of (connection, read) timeouts.
+                Default is None.
+            _check_input_type (bool): specifies if type checking
+                should be done one the data sent to the server.
+                Default is True.
+            _check_return_type (bool): specifies if type checking
+                should be done one the data received from the server.
+                Default is True.
+            _spec_property_naming (bool): True if the variable names in the input data
+                are serialized names, as specified in the OpenAPI document.
+                False if the variable names in the input data
+                are pythonic names, e.g. snake case (default)
+            _content_type (str/None): force body content-type.
+                Default is None and content-type will be predicted by allowed
+                content-types and body.
+            _host_index (int/None): specifies the index of the server
+                that we want to use.
+                Default is read from the configuration.
+            async_req (bool): execute request asynchronously
+
+        Returns:
+            GetRentalInventoryResponse
+                If the method is called asynchronously, returns the request
+                thread.
+        """
+        kwargs['async_req'] = kwargs.get(
+            'async_req', False
+        )
+        kwargs['_return_http_data_only'] = kwargs.get(
+            '_return_http_data_only', True
+        )
+        kwargs['_preload_content'] = kwargs.get(
+            '_preload_content', True
+        )
+        kwargs['_request_timeout'] = kwargs.get(
+            '_request_timeout', None
+        )
+        kwargs['_check_input_type'] = kwargs.get(
+            '_check_input_type', True
+        )
+        kwargs['_check_return_type'] = kwargs.get(
+            '_check_return_type', True
+        )
+        kwargs['_spec_property_naming'] = kwargs.get(
+            '_spec_property_naming', False
+        )
+        kwargs['_content_type'] = kwargs.get(
+            '_content_type')
+        kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['inventory_item_id'] = \
+            inventory_item_id
+        return self.get_rental_inventory_endpoint.call_with_http_info(**kwargs)
 
     def list_layaways(
         self,
@@ -9161,6 +10482,8 @@ class OrdersApi(object):
 
 
         Keyword Args:
+            stream_id (str): [optional]
+            status (str): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -9596,7 +10919,7 @@ class OrdersApi(object):
     ):
         """List orders, each with its sale price, fees, SKU and line items.  # noqa: E501
 
-        Each order carries its sale exactly as the order.created webhook sent it: salePrice, platformFee, taxCollected and shippingCharged in DOLLARS as JSON numbers (not decimal strings), feeSource (\"exact\" = the fee the marketplace charged, \"estimated\"), sku (the SKU of the listing), quantity (units), and lineItems: one entry per order row {lineKey, listingId, inventoryItemId, platformListingId (the MARKETPLACE listing id), sku (variant SKU, else the listing SKU), variantId, quantity, unitPrice (dollars per unit, rounded to the cent), total (dollars)}. A multi-item marketplace order is one order row per line sharing platformOrderId, each with its own lineKey. detailsPending: true (the sale was recorded before its price and buyer loaded), an order with no sale, or a sale with no listing behind it has null money and lineItems [] (sku and quantity are still given when known). channel is the business channel that sold it (retail, wholesale, auction, live, world, pos), purchaseOrderRef the buyer's PO number, and trade the on-account invoice behind a wholesale order {invoiceId, invoiceNumber, invoiceStatus (open, partial, overdue, paid, void), netDays, dueAt, totalCents, amountPaidCents, balanceCents} or null.  # noqa: E501
+        Each order carries its sale exactly as the order.created webhook sent it: salePrice, platformFee, taxCollected and shippingCharged in DOLLARS as JSON numbers (not decimal strings), feeSource (\"exact\" = the fee the marketplace charged, \"estimated\"), sku (the SKU of the listing), quantity (units), and lineItems: one entry per order row {lineKey, listingId, inventoryItemId, platformListingId (the MARKETPLACE listing id), sku (variant SKU, else the listing SKU), variantId, quantity, unitPrice (dollars per unit, rounded to the cent), total (dollars)}. A multi-item marketplace order is one order row per line sharing platformOrderId, each with its own lineKey. detailsPending: true (the sale was recorded before its price and buyer loaded), an order with no sale, or a sale with no listing behind it has null money and lineItems [] (sku and quantity are still given when known). channel is the business channel that sold it (retail, wholesale, auction, live, world, pos), purchaseOrderRef the buyer's PO number, and trade the on-account invoice behind a wholesale order {invoiceId, invoiceNumber, invoiceStatus (open, partial, overdue, paid, void), netDays, dueAt, totalCents, amountPaidCents, balanceCents} or null, and buyerCompany the trade buyer's business {id, name}: their company (id set), else their verified business name (id null), or null on a consumer order. orderNumber is the readable order number of a Crossly sale (NNN-NNNNNNN-NNNNNNN, the same number the buyer sees); null on other platforms, whose platformOrderId is readable. Show orderNumber ?? platformOrderId; platformOrderId stays the payment reference of a Crossly sale.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
@@ -9612,7 +10935,9 @@ class OrdersApi(object):
             channel (str): Only orders sold through this business channel (e.g. wholesale).. [optional]
             details (str): pending = only orders whose sale details (price, buyer) have not loaded yet.. [optional] if omitted the server will use the default value of "pending"
             unlinked (str): 1 or true = only orders whose sale is not linked to any listing (an orphan sale).. [optional]
+            order_number (str): Find an order by the number the buyer quotes: a Crossly order number (NNN-NNNNNNN-NNNNNNN, also accepted without dashes or with a leading #) or a marketplace order id (exact match on platformOrderId).. [optional]
             updated_since (datetime): Only orders created or changed at or after this time (ISO 8601): poll with the time of your last call to catch new orders and status/tracking changes.. [optional]
+            assignee (str): Work assignment: 'me' (your own seat), 'none' (unassigned), 'any' (assigned to someone) or a team member id.. [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -9685,6 +11010,14 @@ class OrdersApi(object):
 
 
         Keyword Args:
+            view (str): [optional]
+            status ([str]): [optional]
+            q (str): [optional]
+            _from (str): [optional]
+            to (str): [optional]
+            platform_listing_id (str): [optional]
+            limit (float): [optional]
+            offset (float): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -9818,6 +11151,7 @@ class OrdersApi(object):
     def update_order(
         self,
         id,
+        update_order_request,
         **kwargs
     ):
         """Update order (status, notes, tracking).  # noqa: E501
@@ -9825,11 +11159,12 @@ class OrdersApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.update_order(id, async_req=True)
+        >>> thread = api.update_order(id, update_order_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             id (str):
+            update_order_request (UpdateOrderRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -9890,5 +11225,156 @@ class OrdersApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['id'] = \
             id
+        kwargs['update_order_request'] = \
+            update_order_request
         return self.update_order_endpoint.call_with_http_info(**kwargs)
+
+    def update_order_assignee(
+        self,
+        **kwargs
+    ):
+        """Assign many orders to a teammate, round robin across several, or unassign them (null).  # noqa: E501
+
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.update_order_assignee(async_req=True)
+        >>> result = thread.get()
+
+
+        Keyword Args:
+            _return_http_data_only (bool): response data without head status
+                code and headers. Default is True.
+            _preload_content (bool): if False, the urllib3.HTTPResponse object
+                will be returned without reading/decoding response data.
+                Default is True.
+            _request_timeout (int/float/tuple): timeout setting for this request. If
+                one number provided, it will be total request timeout. It can also
+                be a pair (tuple) of (connection, read) timeouts.
+                Default is None.
+            _check_input_type (bool): specifies if type checking
+                should be done one the data sent to the server.
+                Default is True.
+            _check_return_type (bool): specifies if type checking
+                should be done one the data received from the server.
+                Default is True.
+            _spec_property_naming (bool): True if the variable names in the input data
+                are serialized names, as specified in the OpenAPI document.
+                False if the variable names in the input data
+                are pythonic names, e.g. snake case (default)
+            _content_type (str/None): force body content-type.
+                Default is None and content-type will be predicted by allowed
+                content-types and body.
+            _host_index (int/None): specifies the index of the server
+                that we want to use.
+                Default is read from the configuration.
+            async_req (bool): execute request asynchronously
+
+        Returns:
+            UpdateOrderAssigneeResponse
+                If the method is called asynchronously, returns the request
+                thread.
+        """
+        kwargs['async_req'] = kwargs.get(
+            'async_req', False
+        )
+        kwargs['_return_http_data_only'] = kwargs.get(
+            '_return_http_data_only', True
+        )
+        kwargs['_preload_content'] = kwargs.get(
+            '_preload_content', True
+        )
+        kwargs['_request_timeout'] = kwargs.get(
+            '_request_timeout', None
+        )
+        kwargs['_check_input_type'] = kwargs.get(
+            '_check_input_type', True
+        )
+        kwargs['_check_return_type'] = kwargs.get(
+            '_check_return_type', True
+        )
+        kwargs['_spec_property_naming'] = kwargs.get(
+            '_spec_property_naming', False
+        )
+        kwargs['_content_type'] = kwargs.get(
+            '_content_type')
+        kwargs['_host_index'] = kwargs.get('_host_index')
+        return self.update_order_assignee_endpoint.call_with_http_info(**kwargs)
+
+    def update_order_assignee_by_id(
+        self,
+        id,
+        **kwargs
+    ):
+        """Assign one order to a teammate, or unassign it (null).  # noqa: E501
+
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.update_order_assignee_by_id(id, async_req=True)
+        >>> result = thread.get()
+
+        Args:
+            id (str):
+
+        Keyword Args:
+            _return_http_data_only (bool): response data without head status
+                code and headers. Default is True.
+            _preload_content (bool): if False, the urllib3.HTTPResponse object
+                will be returned without reading/decoding response data.
+                Default is True.
+            _request_timeout (int/float/tuple): timeout setting for this request. If
+                one number provided, it will be total request timeout. It can also
+                be a pair (tuple) of (connection, read) timeouts.
+                Default is None.
+            _check_input_type (bool): specifies if type checking
+                should be done one the data sent to the server.
+                Default is True.
+            _check_return_type (bool): specifies if type checking
+                should be done one the data received from the server.
+                Default is True.
+            _spec_property_naming (bool): True if the variable names in the input data
+                are serialized names, as specified in the OpenAPI document.
+                False if the variable names in the input data
+                are pythonic names, e.g. snake case (default)
+            _content_type (str/None): force body content-type.
+                Default is None and content-type will be predicted by allowed
+                content-types and body.
+            _host_index (int/None): specifies the index of the server
+                that we want to use.
+                Default is read from the configuration.
+            async_req (bool): execute request asynchronously
+
+        Returns:
+            UpdateOrderAssigneeByIdResponse
+                If the method is called asynchronously, returns the request
+                thread.
+        """
+        kwargs['async_req'] = kwargs.get(
+            'async_req', False
+        )
+        kwargs['_return_http_data_only'] = kwargs.get(
+            '_return_http_data_only', True
+        )
+        kwargs['_preload_content'] = kwargs.get(
+            '_preload_content', True
+        )
+        kwargs['_request_timeout'] = kwargs.get(
+            '_request_timeout', None
+        )
+        kwargs['_check_input_type'] = kwargs.get(
+            '_check_input_type', True
+        )
+        kwargs['_check_return_type'] = kwargs.get(
+            '_check_return_type', True
+        )
+        kwargs['_spec_property_naming'] = kwargs.get(
+            '_spec_property_naming', False
+        )
+        kwargs['_content_type'] = kwargs.get(
+            '_content_type')
+        kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['id'] = \
+            id
+        return self.update_order_assignee_by_id_endpoint.call_with_http_info(**kwargs)
 

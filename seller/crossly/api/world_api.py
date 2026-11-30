@@ -21,105 +21,166 @@ from crossly.model_utils import (  # noqa: F401
     none_type,
     validate_and_convert_types
 )
+from crossly.model.common.body_request import BodyRequest
 from crossly.model.breaks.create_break_response import CreateBreakResponse
 from crossly.model.cosm.create_cosm_designer_chain_auto_unlock_response import CreateCosmDesignerChainAutoUnlockResponse
+from crossly.model.game.create_game_pack_break_pick_request import CreateGamePackBreakPickRequest
 from crossly.model.game.create_game_pack_break_pick_response import CreateGamePackBreakPickResponse
 from crossly.model.game.create_game_pack_break_response import CreateGamePackBreakResponse
+from crossly.model.order.create_order_pack_scan_request import CreateOrderPackScanRequest
+from crossly.model.showroom.create_showroom_placement_request import CreateShowroomPlacementRequest
 from crossly.model.showroom.create_showroom_placement_response import CreateShowroomPlacementResponse
+from crossly.model.showroom.create_showroom_request import CreateShowroomRequest
 from crossly.model.showroom.create_showroom_response import CreateShowroomResponse
 from crossly.model.spatial.create_spatial_invite_accept_response import CreateSpatialInviteAcceptResponse
+from crossly.model.spatial.create_spatial_scene_grant_request import CreateSpatialSceneGrantRequest
 from crossly.model.spatial.create_spatial_scene_grant_response import CreateSpatialSceneGrantResponse
+from crossly.model.spatial.create_spatial_scene_invite_request import CreateSpatialSceneInviteRequest
 from crossly.model.spatial.create_spatial_scene_invite_response import CreateSpatialSceneInviteResponse
+from crossly.model.spatial.create_spatial_scene_node_request import CreateSpatialSceneNodeRequest
 from crossly.model.spatial.create_spatial_scene_node_response import CreateSpatialSceneNodeResponse
 from crossly.model.spatial.create_spatial_scene_place_response import CreateSpatialScenePlaceResponse
 from crossly.model.spatial.create_spatial_scene_rename_request import CreateSpatialSceneRenameRequest
 from crossly.model.spatial.create_spatial_scene_request import CreateSpatialSceneRequest
+from crossly.model.spatial.create_spatial_scene_shop_place_request import CreateSpatialSceneShopPlaceRequest
 from crossly.model.spatial.create_spatial_scene_shop_place_response import CreateSpatialSceneShopPlaceResponse
 from crossly.model.spatial.create_spatial_scene_visibility_request import CreateSpatialSceneVisibilityRequest
+from crossly.model.spatial.create_spatial_scene_warehouse_stock_request import CreateSpatialSceneWarehouseStockRequest
 from crossly.model.spatial.create_spatial_street_apply_response import CreateSpatialStreetApplyResponse
+from crossly.model.spatial.create_spatial_street_invite_request import CreateSpatialStreetInviteRequest
+from crossly.model.tcg.create_tcg_creator_game_request import CreateTcgCreatorGameRequest
+from crossly.model.video.create_video_request_decline_request import CreateVideoRequestDeclineRequest
+from crossly.model.world.create_world_attendant_test_chat_request import CreateWorldAttendantTestChatRequest
 from crossly.model.world.create_world_attendant_test_chat_response import CreateWorldAttendantTestChatResponse
 from crossly.model.world.create_world_avatar_equip_request import CreateWorldAvatarEquipRequest
 from crossly.model.world.create_world_avatar_equip_response import CreateWorldAvatarEquipResponse
 from crossly.model.world.create_world_avatar_unequip_request import CreateWorldAvatarUnequipRequest
 from crossly.model.world.create_world_avatar_unequip_response import CreateWorldAvatarUnequipResponse
+from crossly.model.world.create_world_avatar_wearable_request import CreateWorldAvatarWearableRequest
 from crossly.model.world.create_world_avatar_wearable_response import CreateWorldAvatarWearableResponse
 from crossly.model.world.create_world_contest_entry_settle_payment_response import CreateWorldContestEntrySettlePaymentResponse
 from crossly.model.world.create_world_contest_join_response import CreateWorldContestJoinResponse
 from crossly.model.world.create_world_contest_response import CreateWorldContestResponse
+from crossly.model.world.create_world_convention_accept_request import CreateWorldConventionAcceptRequest
 from crossly.model.world.create_world_convention_accept_response import CreateWorldConventionAcceptResponse
 from crossly.model.world.create_world_convention_apply_response import CreateWorldConventionApplyResponse
+from crossly.model.world.create_world_convention_booth_apply_request import CreateWorldConventionBoothApplyRequest
 from crossly.model.world.create_world_convention_booth_apply_response import CreateWorldConventionBoothApplyResponse
+from crossly.model.world.create_world_convention_booth_fee_request import CreateWorldConventionBoothFeeRequest
 from crossly.model.world.create_world_convention_booth_fee_response import CreateWorldConventionBoothFeeResponse
+from crossly.model.world.create_world_convention_check_in_request import CreateWorldConventionCheckInRequest
 from crossly.model.world.create_world_convention_check_in_response import CreateWorldConventionCheckInResponse
+from crossly.model.world.create_world_convention_full_request import CreateWorldConventionFullRequest
+from crossly.model.world.create_world_convention_message_request import CreateWorldConventionMessageRequest
 from crossly.model.world.create_world_convention_message_response import CreateWorldConventionMessageResponse
+from crossly.model.world.create_world_convention_paid_request import CreateWorldConventionPaidRequest
+from crossly.model.world.create_world_convention_request import CreateWorldConventionRequest
 from crossly.model.world.create_world_convention_response import CreateWorldConventionResponse
+from crossly.model.world.create_world_convention_seller_assign_request import CreateWorldConventionSellerAssignRequest
 from crossly.model.world.create_world_convention_seller_assign_response import CreateWorldConventionSellerAssignResponse
+from crossly.model.world.create_world_convention_seller_decide_request import CreateWorldConventionSellerDecideRequest
+from crossly.model.world.create_world_convention_withdraw_request import CreateWorldConventionWithdrawRequest
 from crossly.model.world.create_world_crew_chat_request import CreateWorldCrewChatRequest
 from crossly.model.world.create_world_crew_join_request import CreateWorldCrewJoinRequest
 from crossly.model.world.create_world_crew_join_response import CreateWorldCrewJoinResponse
 from crossly.model.world.create_world_crew_leave_response import CreateWorldCrewLeaveResponse
 from crossly.model.world.create_world_crew_request import CreateWorldCrewRequest
 from crossly.model.world.create_world_crew_response import CreateWorldCrewResponse
+from crossly.model.world.create_world_decor_design_request import CreateWorldDecorDesignRequest
 from crossly.model.world.create_world_decor_design_response import CreateWorldDecorDesignResponse
 from crossly.model.world.create_world_decor_design_submit_response import CreateWorldDecorDesignSubmitResponse
+from crossly.model.world.create_world_decor_retract_request import CreateWorldDecorRetractRequest
 from crossly.model.world.create_world_decor_retract_response import CreateWorldDecorRetractResponse
 from crossly.model.world.create_world_dm_response import CreateWorldDmResponse
 from crossly.model.world.create_world_follow_response import CreateWorldFollowResponse
 from crossly.model.world.create_world_friend_invite_request import CreateWorldFriendInviteRequest
 from crossly.model.world.create_world_friend_invite_response import CreateWorldFriendInviteResponse
 from crossly.model.world.create_world_game_package_check_response import CreateWorldGamePackageCheckResponse
+from crossly.model.world.create_world_game_package_publish_request import CreateWorldGamePackagePublishRequest
 from crossly.model.world.create_world_game_package_publish_response import CreateWorldGamePackagePublishResponse
+from crossly.model.world.create_world_game_package_request import CreateWorldGamePackageRequest
 from crossly.model.world.create_world_game_package_response import CreateWorldGamePackageResponse
 from crossly.model.world.create_world_game_package_restore_response import CreateWorldGamePackageRestoreResponse
 from crossly.model.world.create_world_game_package_unpublish_response import CreateWorldGamePackageUnpublishResponse
 from crossly.model.world.create_world_game_package_version_submit_response import CreateWorldGamePackageVersionSubmitResponse
+from crossly.model.world.create_world_game_rating_request import CreateWorldGameRatingRequest
 from crossly.model.world.create_world_game_rating_response import CreateWorldGameRatingResponse
+from crossly.model.world.create_world_game_report_request import CreateWorldGameReportRequest
 from crossly.model.world.create_world_game_report_response import CreateWorldGameReportResponse
 from crossly.model.world.create_world_game_store_checkout_response import CreateWorldGameStoreCheckoutResponse
+from crossly.model.world.create_world_grail_match_request import CreateWorldGrailMatchRequest
 from crossly.model.world.create_world_grail_match_response import CreateWorldGrailMatchResponse
+from crossly.model.world.create_world_hall_loan_request import CreateWorldHallLoanRequest
 from crossly.model.world.create_world_hall_loan_response import CreateWorldHallLoanResponse
+from crossly.model.world.create_world_home_ask_request import CreateWorldHomeAskRequest
 from crossly.model.world.create_world_home_ask_response import CreateWorldHomeAskResponse
+from crossly.model.world.create_world_home_guestbook_report_request import CreateWorldHomeGuestbookReportRequest
 from crossly.model.world.create_world_home_guestbook_response import CreateWorldHomeGuestbookResponse
+from crossly.model.world.create_world_interactive_asset_request import CreateWorldInteractiveAssetRequest
 from crossly.model.world.create_world_interactive_asset_response import CreateWorldInteractiveAssetResponse
 from crossly.model.world.create_world_interactive_design_check_response import CreateWorldInteractiveDesignCheckResponse
 from crossly.model.world.create_world_interactive_design_preview_response import CreateWorldInteractiveDesignPreviewResponse
+from crossly.model.world.create_world_interactive_design_request import CreateWorldInteractiveDesignRequest
 from crossly.model.world.create_world_interactive_design_submit_response import CreateWorldInteractiveDesignSubmitResponse
+from crossly.model.world.create_world_interactive_reset_request import CreateWorldInteractiveResetRequest
 from crossly.model.world.create_world_interactive_reset_response import CreateWorldInteractiveResetResponse
+from crossly.model.world.create_world_job_appraisal_answer_request import CreateWorldJobAppraisalAnswerRequest
 from crossly.model.world.create_world_job_appraisal_answer_response import CreateWorldJobAppraisalAnswerResponse
 from crossly.model.world.create_world_job_shift_claim_response import CreateWorldJobShiftClaimResponse
 from crossly.model.world.create_world_job_shift_release_response import CreateWorldJobShiftReleaseResponse
+from crossly.model.world.create_world_market_buy_request import CreateWorldMarketBuyRequest
 from crossly.model.world.create_world_market_buy_response import CreateWorldMarketBuyResponse
+from crossly.model.world.create_world_market_listing_request import CreateWorldMarketListingRequest
 from crossly.model.world.create_world_market_listing_response import CreateWorldMarketListingResponse
 from crossly.model.world.create_world_market_plot_rent_response import CreateWorldMarketPlotRentResponse
 from crossly.model.world.create_world_outfit_apply_response import CreateWorldOutfitApplyResponse
 from crossly.model.world.create_world_outfit_request import CreateWorldOutfitRequest
 from crossly.model.world.create_world_outfit_response import CreateWorldOutfitResponse
+from crossly.model.world.create_world_party_chat_request import CreateWorldPartyChatRequest
 from crossly.model.world.create_world_party_invite_accept_response import CreateWorldPartyInviteAcceptResponse
 from crossly.model.world.create_world_party_invite_response import CreateWorldPartyInviteResponse
 from crossly.model.world.create_world_party_kick_response import CreateWorldPartyKickResponse
 from crossly.model.world.create_world_party_leader_response import CreateWorldPartyLeaderResponse
 from crossly.model.world.create_world_party_leave_response import CreateWorldPartyLeaveResponse
+from crossly.model.world.create_world_party_wishlist_request import CreateWorldPartyWishlistRequest
 from crossly.model.world.create_world_party_wishlist_response import CreateWorldPartyWishlistResponse
 from crossly.model.world.create_world_place_item_want_response import CreateWorldPlaceItemWantResponse
+from crossly.model.world.create_world_property_plot_photo_upload_url_request import CreateWorldPropertyPlotPhotoUploadUrlRequest
 from crossly.model.world.create_world_property_plot_photo_upload_url_response import CreateWorldPropertyPlotPhotoUploadUrlResponse
+from crossly.model.world.create_world_property_plot_showroom_request import CreateWorldPropertyPlotShowroomRequest
 from crossly.model.world.create_world_property_plot_showroom_response import CreateWorldPropertyPlotShowroomResponse
+from crossly.model.world.create_world_property_trespassed_request import CreateWorldPropertyTrespassedRequest
+from crossly.model.world.create_world_space_event_request import CreateWorldSpaceEventRequest
 from crossly.model.world.create_world_space_event_response import CreateWorldSpaceEventResponse
+from crossly.model.world.create_world_space_event_rsvp_request import CreateWorldSpaceEventRsvpRequest
 from crossly.model.world.create_world_space_event_rsvp_response import CreateWorldSpaceEventRsvpResponse
 from crossly.model.world.create_world_space_invite_response import CreateWorldSpaceInviteResponse
 from crossly.model.world.create_world_space_join_response import CreateWorldSpaceJoinResponse
+from crossly.model.world.create_world_space_request import CreateWorldSpaceRequest
+from crossly.model.world.create_world_space_request_by_user_id_request import CreateWorldSpaceRequestByUserIdRequest
 from crossly.model.world.create_world_space_request_by_user_id_response import CreateWorldSpaceRequestByUserIdResponse
 from crossly.model.world.create_world_space_response import CreateWorldSpaceResponse
+from crossly.model.world.create_world_space_role_request import CreateWorldSpaceRoleRequest
 from crossly.model.world.create_world_space_role_response import CreateWorldSpaceRoleResponse
+from crossly.model.world.create_world_staff_application_decide_request import CreateWorldStaffApplicationDecideRequest
 from crossly.model.world.create_world_staff_application_decide_response import CreateWorldStaffApplicationDecideResponse
+from crossly.model.world.create_world_staff_assignment_rate_worker_request import CreateWorldStaffAssignmentRateWorkerRequest
 from crossly.model.world.create_world_staff_assignment_rate_worker_response import CreateWorldStaffAssignmentRateWorkerResponse
+from crossly.model.world.create_world_staff_posting_request import CreateWorldStaffPostingRequest
+from crossly.model.world.create_world_staff_posting_status_request import CreateWorldStaffPostingStatusRequest
+from crossly.model.world.create_world_street_owned_upkeep_pay_request import CreateWorldStreetOwnedUpkeepPayRequest
 from crossly.model.world.create_world_street_owned_upkeep_pay_response import CreateWorldStreetOwnedUpkeepPayResponse
 from crossly.model.world.create_world_venue_booking_cancel_response import CreateWorldVenueBookingCancelResponse
+from crossly.model.world.create_world_work_assignment_rate_employer_request import CreateWorldWorkAssignmentRateEmployerRequest
 from crossly.model.world.create_world_work_posting_apply_response import CreateWorldWorkPostingApplyResponse
 from crossly.model.dao.delete_dao_proposal_response import DeleteDaoProposalResponse
 from crossly.model.showroom.delete_showroom_response import DeleteShowroomResponse
 from crossly.model.spatial.delete_spatial_scene_grant_response import DeleteSpatialSceneGrantResponse
+from crossly.model.spatial.delete_spatial_scene_node_request import DeleteSpatialSceneNodeRequest
 from crossly.model.spatial.delete_spatial_scene_node_response import DeleteSpatialSceneNodeResponse
+from crossly.model.spatial.delete_spatial_scene_warehouse_stock_request import DeleteSpatialSceneWarehouseStockRequest
 from crossly.model.world.delete_world_block_response import DeleteWorldBlockResponse
+from crossly.model.world.delete_world_experience_request import DeleteWorldExperienceRequest
 from crossly.model.world.delete_world_game_package_response import DeleteWorldGamePackageResponse
 from crossly.model.world.delete_world_home_guestbook_response import DeleteWorldHomeGuestbookResponse
 from crossly.model.world.delete_world_interactive_design_response import DeleteWorldInteractiveDesignResponse
@@ -129,6 +190,7 @@ from crossly.model.world.delete_world_outfit_response import DeleteWorldOutfitRe
 from crossly.model.world.delete_world_place_ban_response import DeleteWorldPlaceBanResponse
 from crossly.model.world.delete_world_property_plot_showroom_response import DeleteWorldPropertyPlotShowroomResponse
 from crossly.model.world.delete_world_space_response import DeleteWorldSpaceResponse
+from crossly.model.common.enabled_request import EnabledRequest
 from crossly.model.common.error import Error
 from crossly.model.game.get_game_leaderboard_response import GetGameLeaderboardResponse
 from crossly.model.showroom.get_showroom_billing_response import GetShowroomBillingResponse
@@ -203,6 +265,7 @@ from crossly.model.world.get_world_space_can_host_response import GetWorldSpaceC
 from crossly.model.world.get_world_space_response import GetWorldSpaceResponse
 from crossly.model.world.get_world_staff_posting_response import GetWorldStaffPostingResponse
 from crossly.model.world.get_world_staff_reputation_response import GetWorldStaffReputationResponse
+from crossly.model.world.get_world_stand_response import GetWorldStandResponse
 from crossly.model.world.get_world_street_fund_response import GetWorldStreetFundResponse
 from crossly.model.world.get_world_street_owned_response import GetWorldStreetOwnedResponse
 from crossly.model.world.get_world_street_trespass_barrier_response import GetWorldStreetTrespassBarrierResponse
@@ -285,39 +348,63 @@ from crossly.model.world.list_world_trade_table_binder_response import ListWorld
 from crossly.model.world.list_world_trade_table_listings_response import ListWorldTradeTableListingsResponse
 from crossly.model.world.list_world_venues_response import ListWorldVenuesResponse
 from crossly.model.common.spatial_scene_response import SpatialSceneResponse
+from crossly.model.common.spatial_street_admission_response import SpatialStreetAdmissionResponse
 from crossly.model.common.spatial_street_response import SpatialStreetResponse
+from crossly.model.brand.update_brand_drop_listing_request import UpdateBrandDropListingRequest
 from crossly.model.group.update_group_buy_response import UpdateGroupBuyResponse
+from crossly.model.showroom2.update_showroom2_request import UpdateShowroom2Request
 from crossly.model.showroom2.update_showroom2_response import UpdateShowroom2Response
+from crossly.model.showroom.update_showroom_request import UpdateShowroomRequest
 from crossly.model.showroom.update_showroom_response import UpdateShowroomResponse
 from crossly.model.spatial.update_spatial_scene_cosmetic_response import UpdateSpatialSceneCosmeticResponse
+from crossly.model.spatial.update_spatial_scene_node_request import UpdateSpatialSceneNodeRequest
 from crossly.model.spatial.update_spatial_scene_node_response import UpdateSpatialSceneNodeResponse
+from crossly.model.spatial.update_spatial_scene_setting_request import UpdateSpatialSceneSettingRequest
+from crossly.model.spatial.update_spatial_scene_shop_layout_request import UpdateSpatialSceneShopLayoutRequest
 from crossly.model.spatial.update_spatial_scene_shop_layout_response import UpdateSpatialSceneShopLayoutResponse
 from crossly.model.spatial.update_spatial_scene_window_response import UpdateSpatialSceneWindowResponse
+from crossly.model.spatial.update_spatial_street_owned_request import UpdateSpatialStreetOwnedRequest
+from crossly.model.world.update_world_attendant_request import UpdateWorldAttendantRequest
 from crossly.model.world.update_world_attendant_response import UpdateWorldAttendantResponse
+from crossly.model.world.update_world_avatar_identity_request import UpdateWorldAvatarIdentityRequest
 from crossly.model.world.update_world_avatar_identity_response import UpdateWorldAvatarIdentityResponse
+from crossly.model.world.update_world_avatar_look_request import UpdateWorldAvatarLookRequest
 from crossly.model.world.update_world_avatar_look_response import UpdateWorldAvatarLookResponse
+from crossly.model.world.update_world_capability_wear_request import UpdateWorldCapabilityWearRequest
+from crossly.model.world.update_world_control_request import UpdateWorldControlRequest
+from crossly.model.world.update_world_convention_hall_request import UpdateWorldConventionHallRequest
 from crossly.model.world.update_world_convention_hall_response import UpdateWorldConventionHallResponse
 from crossly.model.world.update_world_convention_my_booth_response import UpdateWorldConventionMyBoothResponse
+from crossly.model.world.update_world_convention_status_request import UpdateWorldConventionStatusRequest
 from crossly.model.world.update_world_convention_status_response import UpdateWorldConventionStatusResponse
 from crossly.model.world.update_world_emote_wheel_request import UpdateWorldEmoteWheelRequest
 from crossly.model.world.update_world_emote_wheel_response import UpdateWorldEmoteWheelResponse
+from crossly.model.world.update_world_fit_value_share_request import UpdateWorldFitValueShareRequest
 from crossly.model.world.update_world_fit_value_share_response import UpdateWorldFitValueShareResponse
 from crossly.model.world.update_world_home_builder_request import UpdateWorldHomeBuilderRequest
 from crossly.model.world.update_world_home_builder_response import UpdateWorldHomeBuilderResponse
+from crossly.model.world.update_world_home_layout_request import UpdateWorldHomeLayoutRequest
+from crossly.model.world.update_world_home_request import UpdateWorldHomeRequest
+from crossly.model.world.update_world_interactive_design_draft_request import UpdateWorldInteractiveDesignDraftRequest
 from crossly.model.world.update_world_interactive_design_draft_response import UpdateWorldInteractiveDesignDraftResponse
 from crossly.model.world.update_world_listing_holders_only_response import UpdateWorldListingHoldersOnlyResponse
 from crossly.model.world.update_world_outfit_request import UpdateWorldOutfitRequest
 from crossly.model.world.update_world_outfit_response import UpdateWorldOutfitResponse
 from crossly.model.world.update_world_pet_active_request import UpdateWorldPetActiveRequest
 from crossly.model.world.update_world_pet_active_response import UpdateWorldPetActiveResponse
+from crossly.model.world.update_world_property_plot_photo_request import UpdateWorldPropertyPlotPhotoRequest
 from crossly.model.world.update_world_property_plot_photo_response import UpdateWorldPropertyPlotPhotoResponse
+from crossly.model.world.update_world_property_renting_request import UpdateWorldPropertyRentingRequest
 from crossly.model.world.update_world_property_renting_response import UpdateWorldPropertyRentingResponse
 from crossly.model.world.update_world_quest_pin_request import UpdateWorldQuestPinRequest
 from crossly.model.world.update_world_quest_pin_response import UpdateWorldQuestPinResponse
 from crossly.model.world.update_world_room_holder_gate_response import UpdateWorldRoomHolderGateResponse
+from crossly.model.world.update_world_space_request import UpdateWorldSpaceRequest
 from crossly.model.world.update_world_space_response import UpdateWorldSpaceResponse
 from crossly.model.world.update_world_stall_booking_booth_response import UpdateWorldStallBookingBoothResponse
+from crossly.model.world.update_world_street_owned_theme_request import UpdateWorldStreetOwnedThemeRequest
 from crossly.model.world.update_world_street_owned_theme_response import UpdateWorldStreetOwnedThemeResponse
+from crossly.model.common.user_id_request import UserIdRequest
 from crossly.model.common.world_home_response import WorldHomeResponse
 from crossly.model.common.world_response import WorldResponse
 from crossly.model.common.world_staff_posting_response import WorldStaffPostingResponse
@@ -392,6 +479,7 @@ class WorldApi(object):
             params_map={
                 'all': [
                     'id',
+                    'create_game_pack_break_pick_request',
                 ],
                 'required': [
                     'id',
@@ -411,12 +499,15 @@ class WorldApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'create_game_pack_break_pick_request':
+                        (CreateGamePackBreakPickRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'create_game_pack_break_pick_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -425,7 +516,9 @@ class WorldApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -442,9 +535,12 @@ class WorldApi(object):
             },
             params_map={
                 'all': [
+                    'create_showroom_request',
                     'storefront_id',
                 ],
-                'required': [],
+                'required': [
+                    'create_showroom_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -458,6 +554,8 @@ class WorldApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_showroom_request':
+                        (CreateShowroomRequest,),
                     'storefront_id':
                         (str,),
                 },
@@ -465,6 +563,7 @@ class WorldApi(object):
                     'storefront_id': 'storefrontId',
                 },
                 'location_map': {
+                    'create_showroom_request': 'body',
                     'storefront_id': 'query',
                 },
                 'collection_format_map': {
@@ -474,7 +573,9 @@ class WorldApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -492,10 +593,12 @@ class WorldApi(object):
             params_map={
                 'all': [
                     'id',
+                    'create_showroom_placement_request',
                     'storefront_id',
                 ],
                 'required': [
                     'id',
+                    'create_showroom_placement_request',
                 ],
                 'nullable': [
                 ],
@@ -512,6 +615,8 @@ class WorldApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'create_showroom_placement_request':
+                        (CreateShowroomPlacementRequest,),
                     'storefront_id':
                         (str,),
                 },
@@ -521,6 +626,7 @@ class WorldApi(object):
                 },
                 'location_map': {
                     'id': 'path',
+                    'create_showroom_placement_request': 'body',
                     'storefront_id': 'query',
                 },
                 'collection_format_map': {
@@ -530,7 +636,9 @@ class WorldApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -547,8 +655,11 @@ class WorldApi(object):
             },
             params_map={
                 'all': [
+                    'create_order_pack_scan_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_order_pack_scan_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -562,10 +673,13 @@ class WorldApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_order_pack_scan_request':
+                        (CreateOrderPackScanRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_order_pack_scan_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -574,7 +688,9 @@ class WorldApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -695,9 +811,11 @@ class WorldApi(object):
             params_map={
                 'all': [
                     'id',
+                    'create_spatial_scene_grant_request',
                 ],
                 'required': [
                     'id',
+                    'create_spatial_scene_grant_request',
                 ],
                 'nullable': [
                 ],
@@ -714,12 +832,15 @@ class WorldApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'create_spatial_scene_grant_request':
+                        (CreateSpatialSceneGrantRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'create_spatial_scene_grant_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -728,7 +849,9 @@ class WorldApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -746,6 +869,7 @@ class WorldApi(object):
             params_map={
                 'all': [
                     'id',
+                    'create_spatial_scene_invite_request',
                 ],
                 'required': [
                     'id',
@@ -765,12 +889,15 @@ class WorldApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'create_spatial_scene_invite_request':
+                        (CreateSpatialSceneInviteRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'create_spatial_scene_invite_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -779,7 +906,9 @@ class WorldApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -797,9 +926,11 @@ class WorldApi(object):
             params_map={
                 'all': [
                     'id',
+                    'create_spatial_scene_node_request',
                 ],
                 'required': [
                     'id',
+                    'create_spatial_scene_node_request',
                 ],
                 'nullable': [
                 ],
@@ -816,12 +947,15 @@ class WorldApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'create_spatial_scene_node_request':
+                        (CreateSpatialSceneNodeRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'create_spatial_scene_node_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -830,7 +964,9 @@ class WorldApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -957,9 +1093,11 @@ class WorldApi(object):
             params_map={
                 'all': [
                     'id',
+                    'create_spatial_scene_shop_place_request',
                 ],
                 'required': [
                     'id',
+                    'create_spatial_scene_shop_place_request',
                 ],
                 'nullable': [
                 ],
@@ -976,12 +1114,15 @@ class WorldApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'create_spatial_scene_shop_place_request':
+                        (CreateSpatialSceneShopPlaceRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'create_spatial_scene_shop_place_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -990,7 +1131,9 @@ class WorldApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -1117,6 +1260,166 @@ class WorldApi(object):
             params_map={
                 'all': [
                     'id',
+                    'create_spatial_scene_warehouse_stock_request',
+                ],
+                'required': [
+                    'id',
+                    'create_spatial_scene_warehouse_stock_request',
+                ],
+                'nullable': [
+                ],
+                'enum': [
+                ],
+                'validation': [
+                ]
+            },
+            root_map={
+                'validations': {
+                },
+                'allowed_values': {
+                },
+                'openapi_types': {
+                    'id':
+                        (str,),
+                    'create_spatial_scene_warehouse_stock_request':
+                        (CreateSpatialSceneWarehouseStockRequest,),
+                },
+                'attribute_map': {
+                    'id': 'id',
+                },
+                'location_map': {
+                    'id': 'path',
+                    'create_spatial_scene_warehouse_stock_request': 'body',
+                },
+                'collection_format_map': {
+                }
+            },
+            headers_map={
+                'accept': [
+                    'application/json'
+                ],
+                'content_type': [
+                    'application/json'
+                ]
+            },
+            api_client=api_client
+        )
+        self.create_spatial_street_admission_accept_endpoint = _Endpoint(
+            settings={
+                'response_type': (SpatialStreetAdmissionResponse,),
+                'auth': [
+                    'PersonalAccessToken'
+                ],
+                'endpoint_path': '/v1/spatial/streets/admissions/{id}/accept',
+                'operation_id': 'create_spatial_street_admission_accept',
+                'http_method': 'POST',
+                'servers': None,
+            },
+            params_map={
+                'all': [
+                    'id',
+                ],
+                'required': [
+                    'id',
+                ],
+                'nullable': [
+                ],
+                'enum': [
+                ],
+                'validation': [
+                ]
+            },
+            root_map={
+                'validations': {
+                },
+                'allowed_values': {
+                },
+                'openapi_types': {
+                    'id':
+                        (str,),
+                },
+                'attribute_map': {
+                    'id': 'id',
+                },
+                'location_map': {
+                    'id': 'path',
+                },
+                'collection_format_map': {
+                }
+            },
+            headers_map={
+                'accept': [
+                    'application/json'
+                ],
+                'content_type': [],
+            },
+            api_client=api_client
+        )
+        self.create_spatial_street_admission_decline_endpoint = _Endpoint(
+            settings={
+                'response_type': (SpatialStreetAdmissionResponse,),
+                'auth': [
+                    'PersonalAccessToken'
+                ],
+                'endpoint_path': '/v1/spatial/streets/admissions/{id}/decline',
+                'operation_id': 'create_spatial_street_admission_decline',
+                'http_method': 'POST',
+                'servers': None,
+            },
+            params_map={
+                'all': [
+                    'id',
+                ],
+                'required': [
+                    'id',
+                ],
+                'nullable': [
+                ],
+                'enum': [
+                ],
+                'validation': [
+                ]
+            },
+            root_map={
+                'validations': {
+                },
+                'allowed_values': {
+                },
+                'openapi_types': {
+                    'id':
+                        (str,),
+                },
+                'attribute_map': {
+                    'id': 'id',
+                },
+                'location_map': {
+                    'id': 'path',
+                },
+                'collection_format_map': {
+                }
+            },
+            headers_map={
+                'accept': [
+                    'application/json'
+                ],
+                'content_type': [],
+            },
+            api_client=api_client
+        )
+        self.create_spatial_street_admission_withdraw_endpoint = _Endpoint(
+            settings={
+                'response_type': (SpatialStreetAdmissionResponse,),
+                'auth': [
+                    'PersonalAccessToken'
+                ],
+                'endpoint_path': '/v1/spatial/streets/admissions/{id}/withdraw',
+                'operation_id': 'create_spatial_street_admission_withdraw',
+                'http_method': 'POST',
+                'servers': None,
+            },
+            params_map={
+                'all': [
+                    'id',
                 ],
                 'required': [
                     'id',
@@ -1219,9 +1522,11 @@ class WorldApi(object):
             params_map={
                 'all': [
                     'slug',
+                    'create_spatial_street_invite_request',
                 ],
                 'required': [
                     'slug',
+                    'create_spatial_street_invite_request',
                 ],
                 'nullable': [
                 ],
@@ -1238,12 +1543,15 @@ class WorldApi(object):
                 'openapi_types': {
                     'slug':
                         (str,),
+                    'create_spatial_street_invite_request':
+                        (CreateSpatialStreetInviteRequest,),
                 },
                 'attribute_map': {
                     'slug': 'slug',
                 },
                 'location_map': {
                     'slug': 'path',
+                    'create_spatial_street_invite_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -1252,7 +1560,9 @@ class WorldApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -1269,8 +1579,11 @@ class WorldApi(object):
             },
             params_map={
                 'all': [
+                    'create_world_attendant_test_chat_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_world_attendant_test_chat_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -1284,10 +1597,13 @@ class WorldApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_world_attendant_test_chat_request':
+                        (CreateWorldAttendantTestChatRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_world_attendant_test_chat_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -1296,7 +1612,9 @@ class WorldApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -1417,6 +1735,7 @@ class WorldApi(object):
             },
             params_map={
                 'all': [
+                    'create_world_avatar_wearable_request',
                 ],
                 'required': [],
                 'nullable': [
@@ -1432,10 +1751,13 @@ class WorldApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_world_avatar_wearable_request':
+                        (CreateWorldAvatarWearableRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_world_avatar_wearable_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -1444,7 +1766,9 @@ class WorldApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -1607,6 +1931,7 @@ class WorldApi(object):
             },
             params_map={
                 'all': [
+                    'create_world_convention_request',
                 ],
                 'required': [],
                 'nullable': [
@@ -1622,10 +1947,13 @@ class WorldApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_world_convention_request':
+                        (CreateWorldConventionRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_world_convention_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -1634,7 +1962,9 @@ class WorldApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -1652,6 +1982,7 @@ class WorldApi(object):
             params_map={
                 'all': [
                     'id',
+                    'create_world_convention_accept_request',
                 ],
                 'required': [
                     'id',
@@ -1671,12 +2002,15 @@ class WorldApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'create_world_convention_accept_request':
+                        (CreateWorldConventionAcceptRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'create_world_convention_accept_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -1685,7 +2019,9 @@ class WorldApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -1754,6 +2090,7 @@ class WorldApi(object):
             params_map={
                 'all': [
                     'id',
+                    'create_world_convention_booth_apply_request',
                 ],
                 'required': [
                     'id',
@@ -1773,12 +2110,15 @@ class WorldApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'create_world_convention_booth_apply_request':
+                        (CreateWorldConventionBoothApplyRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'create_world_convention_booth_apply_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -1787,7 +2127,9 @@ class WorldApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -1805,6 +2147,7 @@ class WorldApi(object):
             params_map={
                 'all': [
                     'id',
+                    'create_world_convention_booth_fee_request',
                 ],
                 'required': [
                     'id',
@@ -1824,12 +2167,15 @@ class WorldApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'create_world_convention_booth_fee_request':
+                        (CreateWorldConventionBoothFeeRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'create_world_convention_booth_fee_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -1838,7 +2184,9 @@ class WorldApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -1856,6 +2204,7 @@ class WorldApi(object):
             params_map={
                 'all': [
                     'id',
+                    'create_world_convention_check_in_request',
                 ],
                 'required': [
                     'id',
@@ -1875,12 +2224,15 @@ class WorldApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'create_world_convention_check_in_request':
+                        (CreateWorldConventionCheckInRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'create_world_convention_check_in_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -1889,7 +2241,9 @@ class WorldApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -1906,6 +2260,7 @@ class WorldApi(object):
             },
             params_map={
                 'all': [
+                    'create_world_convention_full_request',
                 ],
                 'required': [],
                 'nullable': [
@@ -1921,10 +2276,13 @@ class WorldApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_world_convention_full_request':
+                        (CreateWorldConventionFullRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_world_convention_full_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -1933,7 +2291,9 @@ class WorldApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -1951,6 +2311,7 @@ class WorldApi(object):
             params_map={
                 'all': [
                     'id',
+                    'create_world_convention_paid_request',
                 ],
                 'required': [
                     'id',
@@ -1970,12 +2331,15 @@ class WorldApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'create_world_convention_paid_request':
+                        (CreateWorldConventionPaidRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'create_world_convention_paid_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -1984,7 +2348,9 @@ class WorldApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -2002,6 +2368,7 @@ class WorldApi(object):
             params_map={
                 'all': [
                     'id',
+                    'create_world_convention_message_request',
                 ],
                 'required': [
                     'id',
@@ -2021,12 +2388,15 @@ class WorldApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'create_world_convention_message_request':
+                        (CreateWorldConventionMessageRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'create_world_convention_message_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -2035,7 +2405,9 @@ class WorldApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -2053,6 +2425,7 @@ class WorldApi(object):
             params_map={
                 'all': [
                     'id',
+                    'create_world_convention_paid_request',
                 ],
                 'required': [
                     'id',
@@ -2072,12 +2445,15 @@ class WorldApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'create_world_convention_paid_request':
+                        (CreateWorldConventionPaidRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'create_world_convention_paid_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -2086,7 +2462,9 @@ class WorldApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -2104,6 +2482,7 @@ class WorldApi(object):
             params_map={
                 'all': [
                     'id',
+                    'create_world_convention_seller_assign_request',
                 ],
                 'required': [
                     'id',
@@ -2123,12 +2502,15 @@ class WorldApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'create_world_convention_seller_assign_request':
+                        (CreateWorldConventionSellerAssignRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'create_world_convention_seller_assign_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -2137,7 +2519,9 @@ class WorldApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -2155,6 +2539,7 @@ class WorldApi(object):
             params_map={
                 'all': [
                     'id',
+                    'create_world_convention_seller_decide_request',
                 ],
                 'required': [
                     'id',
@@ -2174,12 +2559,15 @@ class WorldApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'create_world_convention_seller_decide_request':
+                        (CreateWorldConventionSellerDecideRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'create_world_convention_seller_decide_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -2188,7 +2576,9 @@ class WorldApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -2206,6 +2596,7 @@ class WorldApi(object):
             params_map={
                 'all': [
                     'id',
+                    'create_world_convention_withdraw_request',
                 ],
                 'required': [
                     'id',
@@ -2225,12 +2616,15 @@ class WorldApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'create_world_convention_withdraw_request':
+                        (CreateWorldConventionWithdrawRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'create_world_convention_withdraw_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -2239,7 +2633,9 @@ class WorldApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -2456,6 +2852,7 @@ class WorldApi(object):
             },
             params_map={
                 'all': [
+                    'create_world_decor_design_request',
                 ],
                 'required': [],
                 'nullable': [
@@ -2471,10 +2868,13 @@ class WorldApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_world_decor_design_request':
+                        (CreateWorldDecorDesignRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_world_decor_design_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -2483,7 +2883,9 @@ class WorldApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -2551,6 +2953,7 @@ class WorldApi(object):
             },
             params_map={
                 'all': [
+                    'create_world_decor_retract_request',
                 ],
                 'required': [],
                 'nullable': [
@@ -2566,10 +2969,13 @@ class WorldApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_world_decor_retract_request':
+                        (CreateWorldDecorRetractRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_world_decor_retract_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -2578,7 +2984,9 @@ class WorldApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -2762,6 +3170,7 @@ class WorldApi(object):
             },
             params_map={
                 'all': [
+                    'create_world_game_package_request',
                 ],
                 'required': [],
                 'nullable': [
@@ -2777,10 +3186,13 @@ class WorldApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_world_game_package_request':
+                        (CreateWorldGamePackageRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_world_game_package_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -2789,7 +3201,9 @@ class WorldApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -2806,6 +3220,7 @@ class WorldApi(object):
             },
             params_map={
                 'all': [
+                    'create_tcg_creator_game_request',
                 ],
                 'required': [],
                 'nullable': [
@@ -2821,10 +3236,13 @@ class WorldApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_tcg_creator_game_request':
+                        (CreateTcgCreatorGameRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_tcg_creator_game_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -2833,7 +3251,9 @@ class WorldApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -2851,6 +3271,7 @@ class WorldApi(object):
             params_map={
                 'all': [
                     'id',
+                    'create_world_game_package_publish_request',
                 ],
                 'required': [
                     'id',
@@ -2870,12 +3291,15 @@ class WorldApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'create_world_game_package_publish_request':
+                        (CreateWorldGamePackagePublishRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'create_world_game_package_publish_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -2884,7 +3308,9 @@ class WorldApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -3061,6 +3487,7 @@ class WorldApi(object):
             params_map={
                 'all': [
                     'id',
+                    'create_world_game_rating_request',
                 ],
                 'required': [
                     'id',
@@ -3080,12 +3507,15 @@ class WorldApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'create_world_game_rating_request':
+                        (CreateWorldGameRatingRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'create_world_game_rating_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -3094,7 +3524,9 @@ class WorldApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -3112,6 +3544,7 @@ class WorldApi(object):
             params_map={
                 'all': [
                     'id',
+                    'create_world_game_report_request',
                 ],
                 'required': [
                     'id',
@@ -3131,12 +3564,15 @@ class WorldApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'create_world_game_report_request':
+                        (CreateWorldGameReportRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'create_world_game_report_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -3145,7 +3581,9 @@ class WorldApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -3219,6 +3657,7 @@ class WorldApi(object):
             },
             params_map={
                 'all': [
+                    'create_world_grail_match_request',
                 ],
                 'required': [],
                 'nullable': [
@@ -3234,10 +3673,13 @@ class WorldApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_world_grail_match_request':
+                        (CreateWorldGrailMatchRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_world_grail_match_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -3246,7 +3688,9 @@ class WorldApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -3263,6 +3707,7 @@ class WorldApi(object):
             },
             params_map={
                 'all': [
+                    'create_world_hall_loan_request',
                 ],
                 'required': [],
                 'nullable': [
@@ -3278,10 +3723,13 @@ class WorldApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_world_hall_loan_request':
+                        (CreateWorldHallLoanRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_world_hall_loan_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -3290,7 +3738,9 @@ class WorldApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -3308,6 +3758,7 @@ class WorldApi(object):
             params_map={
                 'all': [
                     'slug',
+                    'create_world_home_ask_request',
                 ],
                 'required': [
                     'slug',
@@ -3327,12 +3778,15 @@ class WorldApi(object):
                 'openapi_types': {
                     'slug':
                         (str,),
+                    'create_world_home_ask_request':
+                        (CreateWorldHomeAskRequest,),
                 },
                 'attribute_map': {
                     'slug': 'slug',
                 },
                 'location_map': {
                     'slug': 'path',
+                    'create_world_home_ask_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -3341,7 +3795,9 @@ class WorldApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -3359,6 +3815,7 @@ class WorldApi(object):
             params_map={
                 'all': [
                     'slug',
+                    'body_request',
                 ],
                 'required': [
                     'slug',
@@ -3378,12 +3835,15 @@ class WorldApi(object):
                 'openapi_types': {
                     'slug':
                         (str,),
+                    'body_request':
+                        (BodyRequest,),
                 },
                 'attribute_map': {
                     'slug': 'slug',
                 },
                 'location_map': {
                     'slug': 'path',
+                    'body_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -3392,7 +3852,9 @@ class WorldApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -3411,6 +3873,7 @@ class WorldApi(object):
                 'all': [
                     'slug',
                     'id',
+                    'create_world_home_guestbook_report_request',
                 ],
                 'required': [
                     'slug',
@@ -3433,6 +3896,8 @@ class WorldApi(object):
                         (str,),
                     'id':
                         (str,),
+                    'create_world_home_guestbook_report_request':
+                        (CreateWorldHomeGuestbookReportRequest,),
                 },
                 'attribute_map': {
                     'slug': 'slug',
@@ -3441,6 +3906,7 @@ class WorldApi(object):
                 'location_map': {
                     'slug': 'path',
                     'id': 'path',
+                    'create_world_home_guestbook_report_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -3449,7 +3915,9 @@ class WorldApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -3510,6 +3978,7 @@ class WorldApi(object):
             },
             params_map={
                 'all': [
+                    'create_world_interactive_asset_request',
                 ],
                 'required': [],
                 'nullable': [
@@ -3525,10 +3994,13 @@ class WorldApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_world_interactive_asset_request':
+                        (CreateWorldInteractiveAssetRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_world_interactive_asset_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -3537,7 +4009,9 @@ class WorldApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -3554,6 +4028,7 @@ class WorldApi(object):
             },
             params_map={
                 'all': [
+                    'create_world_interactive_design_request',
                 ],
                 'required': [],
                 'nullable': [
@@ -3569,10 +4044,13 @@ class WorldApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_world_interactive_design_request':
+                        (CreateWorldInteractiveDesignRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_world_interactive_design_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -3581,7 +4059,9 @@ class WorldApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -3751,6 +4231,7 @@ class WorldApi(object):
             },
             params_map={
                 'all': [
+                    'create_world_interactive_reset_request',
                 ],
                 'required': [],
                 'nullable': [
@@ -3766,10 +4247,13 @@ class WorldApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_world_interactive_reset_request':
+                        (CreateWorldInteractiveResetRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_world_interactive_reset_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -3778,7 +4262,9 @@ class WorldApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -3796,9 +4282,11 @@ class WorldApi(object):
             params_map={
                 'all': [
                     'id',
+                    'create_world_job_appraisal_answer_request',
                 ],
                 'required': [
                     'id',
+                    'create_world_job_appraisal_answer_request',
                 ],
                 'nullable': [
                 ],
@@ -3815,12 +4303,15 @@ class WorldApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'create_world_job_appraisal_answer_request':
+                        (CreateWorldJobAppraisalAnswerRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'create_world_job_appraisal_answer_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -3829,7 +4320,9 @@ class WorldApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -3950,6 +4443,7 @@ class WorldApi(object):
                 'all': [
                     'kind',
                     'id',
+                    'create_world_market_buy_request',
                 ],
                 'required': [
                     'kind',
@@ -3972,6 +4466,8 @@ class WorldApi(object):
                         (str,),
                     'id':
                         (str,),
+                    'create_world_market_buy_request':
+                        (CreateWorldMarketBuyRequest,),
                 },
                 'attribute_map': {
                     'kind': 'kind',
@@ -3980,6 +4476,7 @@ class WorldApi(object):
                 'location_map': {
                     'kind': 'path',
                     'id': 'path',
+                    'create_world_market_buy_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -3988,7 +4485,9 @@ class WorldApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -4005,8 +4504,11 @@ class WorldApi(object):
             },
             params_map={
                 'all': [
+                    'create_world_market_listing_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_world_market_listing_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -4020,10 +4522,13 @@ class WorldApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_world_market_listing_request':
+                        (CreateWorldMarketListingRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_world_market_listing_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -4032,7 +4537,9 @@ class WorldApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -4050,6 +4557,7 @@ class WorldApi(object):
             params_map={
                 'all': [
                     'id',
+                    'create_world_market_buy_request',
                 ],
                 'required': [
                     'id',
@@ -4069,12 +4577,15 @@ class WorldApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'create_world_market_buy_request':
+                        (CreateWorldMarketBuyRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'create_world_market_buy_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -4083,7 +4594,9 @@ class WorldApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -4248,6 +4761,7 @@ class WorldApi(object):
             params_map={
                 'all': [
                     'id',
+                    'create_world_party_chat_request',
                 ],
                 'required': [
                     'id',
@@ -4267,12 +4781,15 @@ class WorldApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'create_world_party_chat_request':
+                        (CreateWorldPartyChatRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'create_world_party_chat_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -4281,7 +4798,9 @@ class WorldApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -4299,6 +4818,7 @@ class WorldApi(object):
             params_map={
                 'all': [
                     'id',
+                    'user_id_request',
                 ],
                 'required': [
                     'id',
@@ -4318,12 +4838,15 @@ class WorldApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'user_id_request':
+                        (UserIdRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'user_id_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -4332,7 +4855,9 @@ class WorldApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -4452,6 +4977,7 @@ class WorldApi(object):
             params_map={
                 'all': [
                     'id',
+                    'user_id_request',
                 ],
                 'required': [
                     'id',
@@ -4471,12 +4997,15 @@ class WorldApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'user_id_request':
+                        (UserIdRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'user_id_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -4485,7 +5014,9 @@ class WorldApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -4503,6 +5034,7 @@ class WorldApi(object):
             params_map={
                 'all': [
                     'id',
+                    'user_id_request',
                 ],
                 'required': [
                     'id',
@@ -4522,12 +5054,15 @@ class WorldApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'user_id_request':
+                        (UserIdRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'user_id_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -4536,7 +5071,9 @@ class WorldApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -4605,6 +5142,7 @@ class WorldApi(object):
             params_map={
                 'all': [
                     'id',
+                    'create_world_party_wishlist_request',
                 ],
                 'required': [
                     'id',
@@ -4624,12 +5162,15 @@ class WorldApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'create_world_party_wishlist_request':
+                        (CreateWorldPartyWishlistRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'create_world_party_wishlist_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -4638,7 +5179,9 @@ class WorldApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -4770,9 +5313,11 @@ class WorldApi(object):
             params_map={
                 'all': [
                     'plot_id',
+                    'create_world_property_plot_photo_upload_url_request',
                 ],
                 'required': [
                     'plot_id',
+                    'create_world_property_plot_photo_upload_url_request',
                 ],
                 'nullable': [
                 ],
@@ -4789,12 +5334,15 @@ class WorldApi(object):
                 'openapi_types': {
                     'plot_id':
                         (str,),
+                    'create_world_property_plot_photo_upload_url_request':
+                        (CreateWorldPropertyPlotPhotoUploadUrlRequest,),
                 },
                 'attribute_map': {
                     'plot_id': 'plotId',
                 },
                 'location_map': {
                     'plot_id': 'path',
+                    'create_world_property_plot_photo_upload_url_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -4803,7 +5351,9 @@ class WorldApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -4821,9 +5371,11 @@ class WorldApi(object):
             params_map={
                 'all': [
                     'plot_id',
+                    'create_world_property_plot_showroom_request',
                 ],
                 'required': [
                     'plot_id',
+                    'create_world_property_plot_showroom_request',
                 ],
                 'nullable': [
                 ],
@@ -4840,12 +5392,15 @@ class WorldApi(object):
                 'openapi_types': {
                     'plot_id':
                         (str,),
+                    'create_world_property_plot_showroom_request':
+                        (CreateWorldPropertyPlotShowroomRequest,),
                 },
                 'attribute_map': {
                     'plot_id': 'plotId',
                 },
                 'location_map': {
                     'plot_id': 'path',
+                    'create_world_property_plot_showroom_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -4854,7 +5409,9 @@ class WorldApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -4871,8 +5428,11 @@ class WorldApi(object):
             },
             params_map={
                 'all': [
+                    'create_world_property_trespassed_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_world_property_trespassed_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -4886,10 +5446,13 @@ class WorldApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_world_property_trespassed_request':
+                        (CreateWorldPropertyTrespassedRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_world_property_trespassed_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -4898,7 +5461,9 @@ class WorldApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -4915,8 +5480,11 @@ class WorldApi(object):
             },
             params_map={
                 'all': [
+                    'create_world_space_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_world_space_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -4930,10 +5498,13 @@ class WorldApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_world_space_request':
+                        (CreateWorldSpaceRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_world_space_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -4942,7 +5513,9 @@ class WorldApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -4960,9 +5533,11 @@ class WorldApi(object):
             params_map={
                 'all': [
                     'slug',
+                    'create_world_space_event_request',
                 ],
                 'required': [
                     'slug',
+                    'create_world_space_event_request',
                 ],
                 'nullable': [
                 ],
@@ -4979,12 +5554,15 @@ class WorldApi(object):
                 'openapi_types': {
                     'slug':
                         (str,),
+                    'create_world_space_event_request':
+                        (CreateWorldSpaceEventRequest,),
                 },
                 'attribute_map': {
                     'slug': 'slug',
                 },
                 'location_map': {
                     'slug': 'path',
+                    'create_world_space_event_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -4993,7 +5571,9 @@ class WorldApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -5012,10 +5592,12 @@ class WorldApi(object):
                 'all': [
                     'slug',
                     'id',
+                    'create_world_space_event_rsvp_request',
                 ],
                 'required': [
                     'slug',
                     'id',
+                    'create_world_space_event_rsvp_request',
                 ],
                 'nullable': [
                 ],
@@ -5034,6 +5616,8 @@ class WorldApi(object):
                         (str,),
                     'id':
                         (str,),
+                    'create_world_space_event_rsvp_request':
+                        (CreateWorldSpaceEventRsvpRequest,),
                 },
                 'attribute_map': {
                     'slug': 'slug',
@@ -5042,6 +5626,7 @@ class WorldApi(object):
                 'location_map': {
                     'slug': 'path',
                     'id': 'path',
+                    'create_world_space_event_rsvp_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -5050,7 +5635,9 @@ class WorldApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -5068,9 +5655,11 @@ class WorldApi(object):
             params_map={
                 'all': [
                     'slug',
+                    'user_id_request',
                 ],
                 'required': [
                     'slug',
+                    'user_id_request',
                 ],
                 'nullable': [
                 ],
@@ -5087,12 +5676,15 @@ class WorldApi(object):
                 'openapi_types': {
                     'slug':
                         (str,),
+                    'user_id_request':
+                        (UserIdRequest,),
                 },
                 'attribute_map': {
                     'slug': 'slug',
                 },
                 'location_map': {
                     'slug': 'path',
+                    'user_id_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -5101,7 +5693,9 @@ class WorldApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -5222,10 +5816,12 @@ class WorldApi(object):
                 'all': [
                     'slug',
                     'user_id',
+                    'create_world_space_request_by_user_id_request',
                 ],
                 'required': [
                     'slug',
                     'user_id',
+                    'create_world_space_request_by_user_id_request',
                 ],
                 'nullable': [
                 ],
@@ -5244,6 +5840,8 @@ class WorldApi(object):
                         (str,),
                     'user_id':
                         (str,),
+                    'create_world_space_request_by_user_id_request':
+                        (CreateWorldSpaceRequestByUserIdRequest,),
                 },
                 'attribute_map': {
                     'slug': 'slug',
@@ -5252,6 +5850,7 @@ class WorldApi(object):
                 'location_map': {
                     'slug': 'path',
                     'user_id': 'path',
+                    'create_world_space_request_by_user_id_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -5260,7 +5859,9 @@ class WorldApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -5278,9 +5879,11 @@ class WorldApi(object):
             params_map={
                 'all': [
                     'slug',
+                    'create_world_space_role_request',
                 ],
                 'required': [
                     'slug',
+                    'create_world_space_role_request',
                 ],
                 'nullable': [
                 ],
@@ -5297,12 +5900,15 @@ class WorldApi(object):
                 'openapi_types': {
                     'slug':
                         (str,),
+                    'create_world_space_role_request':
+                        (CreateWorldSpaceRoleRequest,),
                 },
                 'attribute_map': {
                     'slug': 'slug',
                 },
                 'location_map': {
                     'slug': 'path',
+                    'create_world_space_role_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -5311,7 +5917,9 @@ class WorldApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -5329,9 +5937,11 @@ class WorldApi(object):
             params_map={
                 'all': [
                     'id',
+                    'create_world_staff_application_decide_request',
                 ],
                 'required': [
                     'id',
+                    'create_world_staff_application_decide_request',
                 ],
                 'nullable': [
                 ],
@@ -5348,12 +5958,15 @@ class WorldApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'create_world_staff_application_decide_request':
+                        (CreateWorldStaffApplicationDecideRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'create_world_staff_application_decide_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -5362,7 +5975,9 @@ class WorldApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -5380,9 +5995,11 @@ class WorldApi(object):
             params_map={
                 'all': [
                     'id',
+                    'create_world_staff_assignment_rate_worker_request',
                 ],
                 'required': [
                     'id',
+                    'create_world_staff_assignment_rate_worker_request',
                 ],
                 'nullable': [
                 ],
@@ -5399,12 +6016,15 @@ class WorldApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'create_world_staff_assignment_rate_worker_request':
+                        (CreateWorldStaffAssignmentRateWorkerRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'create_world_staff_assignment_rate_worker_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -5413,7 +6033,9 @@ class WorldApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -5430,8 +6052,11 @@ class WorldApi(object):
             },
             params_map={
                 'all': [
+                    'create_world_staff_posting_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_world_staff_posting_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -5445,10 +6070,13 @@ class WorldApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_world_staff_posting_request':
+                        (CreateWorldStaffPostingRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_world_staff_posting_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -5457,7 +6085,9 @@ class WorldApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -5475,9 +6105,11 @@ class WorldApi(object):
             params_map={
                 'all': [
                     'id',
+                    'create_world_staff_posting_status_request',
                 ],
                 'required': [
                     'id',
+                    'create_world_staff_posting_status_request',
                 ],
                 'nullable': [
                 ],
@@ -5494,12 +6126,15 @@ class WorldApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'create_world_staff_posting_status_request':
+                        (CreateWorldStaffPostingStatusRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'create_world_staff_posting_status_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -5508,7 +6143,9 @@ class WorldApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -5526,9 +6163,11 @@ class WorldApi(object):
             params_map={
                 'all': [
                     'id',
+                    'create_world_street_owned_upkeep_pay_request',
                 ],
                 'required': [
                     'id',
+                    'create_world_street_owned_upkeep_pay_request',
                 ],
                 'nullable': [
                 ],
@@ -5545,12 +6184,15 @@ class WorldApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'create_world_street_owned_upkeep_pay_request':
+                        (CreateWorldStreetOwnedUpkeepPayRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'create_world_street_owned_upkeep_pay_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -5559,7 +6201,9 @@ class WorldApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -5628,9 +6272,11 @@ class WorldApi(object):
             params_map={
                 'all': [
                     'id',
+                    'create_world_work_assignment_rate_employer_request',
                 ],
                 'required': [
                     'id',
+                    'create_world_work_assignment_rate_employer_request',
                 ],
                 'nullable': [
                 ],
@@ -5647,12 +6293,15 @@ class WorldApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'create_world_work_assignment_rate_employer_request':
+                        (CreateWorldWorkAssignmentRateEmployerRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'create_world_work_assignment_rate_employer_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -5661,7 +6310,9 @@ class WorldApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -5679,6 +6330,7 @@ class WorldApi(object):
             params_map={
                 'all': [
                     'id',
+                    'create_video_request_decline_request',
                 ],
                 'required': [
                     'id',
@@ -5698,12 +6350,15 @@ class WorldApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'create_video_request_decline_request':
+                        (CreateVideoRequestDeclineRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'create_video_request_decline_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -5712,7 +6367,9 @@ class WorldApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -5905,9 +6562,11 @@ class WorldApi(object):
             params_map={
                 'all': [
                     'id',
+                    'delete_spatial_scene_node_request',
                 ],
                 'required': [
                     'id',
+                    'delete_spatial_scene_node_request',
                 ],
                 'nullable': [
                 ],
@@ -5924,12 +6583,15 @@ class WorldApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'delete_spatial_scene_node_request':
+                        (DeleteSpatialSceneNodeRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'delete_spatial_scene_node_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -5938,7 +6600,9 @@ class WorldApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -5956,9 +6620,11 @@ class WorldApi(object):
             params_map={
                 'all': [
                     'id',
+                    'delete_spatial_scene_warehouse_stock_request',
                 ],
                 'required': [
                     'id',
+                    'delete_spatial_scene_warehouse_stock_request',
                 ],
                 'nullable': [
                 ],
@@ -5975,12 +6641,15 @@ class WorldApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'delete_spatial_scene_warehouse_stock_request':
+                        (DeleteSpatialSceneWarehouseStockRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'delete_spatial_scene_warehouse_stock_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -5989,7 +6658,9 @@ class WorldApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -6217,6 +6888,7 @@ class WorldApi(object):
             params_map={
                 'all': [
                     'id',
+                    'delete_world_experience_request',
                 ],
                 'required': [
                     'id',
@@ -6236,12 +6908,15 @@ class WorldApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'delete_world_experience_request':
+                        (DeleteWorldExperienceRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'delete_world_experience_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -6250,7 +6925,9 @@ class WorldApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -6757,9 +7434,11 @@ class WorldApi(object):
             params_map={
                 'all': [
                     'user_id',
+                    'place',
                 ],
                 'required': [
                     'user_id',
+                    'place',
                 ],
                 'nullable': [
                 ],
@@ -6776,12 +7455,16 @@ class WorldApi(object):
                 'openapi_types': {
                     'user_id':
                         (str,),
+                    'place':
+                        (str,),
                 },
                 'attribute_map': {
                     'user_id': 'userId',
+                    'place': 'place',
                 },
                 'location_map': {
                     'user_id': 'path',
+                    'place': 'query',
                 },
                 'collection_format_map': {
                 }
@@ -9092,6 +9775,7 @@ class WorldApi(object):
             params_map={
                 'all': [
                     'id',
+                    'days',
                 ],
                 'required': [
                     'id',
@@ -9111,12 +9795,16 @@ class WorldApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'days':
+                        (float,),
                 },
                 'attribute_map': {
                     'id': 'id',
+                    'days': 'days',
                 },
                 'location_map': {
                     'id': 'path',
+                    'days': 'query',
                 },
                 'collection_format_map': {
                 }
@@ -9194,6 +9882,8 @@ class WorldApi(object):
             params_map={
                 'all': [
                     'kind',
+                    'id',
+                    'name',
                 ],
                 'required': [
                     'kind',
@@ -9213,12 +9903,20 @@ class WorldApi(object):
                 'openapi_types': {
                     'kind':
                         (str,),
+                    'id':
+                        (str,),
+                    'name':
+                        (str,),
                 },
                 'attribute_map': {
                     'kind': 'kind',
+                    'id': 'id',
+                    'name': 'name',
                 },
                 'location_map': {
                     'kind': 'path',
+                    'id': 'query',
+                    'name': 'query',
                 },
                 'collection_format_map': {
                 }
@@ -10737,6 +11435,117 @@ class WorldApi(object):
             },
             api_client=api_client
         )
+        self.get_world_stand_endpoint = _Endpoint(
+            settings={
+                'response_type': (GetWorldStandResponse,),
+                'auth': [
+                    'PersonalAccessToken'
+                ],
+                'endpoint_path': '/v1/world/stands/{kind}/{id}',
+                'operation_id': 'get_world_stand',
+                'http_method': 'GET',
+                'servers': None,
+            },
+            params_map={
+                'all': [
+                    'kind',
+                    'id',
+                    'storefront_id',
+                ],
+                'required': [
+                    'kind',
+                    'id',
+                ],
+                'nullable': [
+                ],
+                'enum': [
+                ],
+                'validation': [
+                ]
+            },
+            root_map={
+                'validations': {
+                },
+                'allowed_values': {
+                },
+                'openapi_types': {
+                    'kind':
+                        (str,),
+                    'id':
+                        (str,),
+                    'storefront_id':
+                        (str,),
+                },
+                'attribute_map': {
+                    'kind': 'kind',
+                    'id': 'id',
+                    'storefront_id': 'storefrontId',
+                },
+                'location_map': {
+                    'kind': 'path',
+                    'id': 'path',
+                    'storefront_id': 'query',
+                },
+                'collection_format_map': {
+                }
+            },
+            headers_map={
+                'accept': [
+                    'application/json'
+                ],
+                'content_type': [],
+            },
+            api_client=api_client
+        )
+        self.get_world_stand_shop_endpoint = _Endpoint(
+            settings={
+                'response_type': (GetWorldStandResponse,),
+                'auth': [
+                    'PersonalAccessToken'
+                ],
+                'endpoint_path': '/v1/world/stands/shop',
+                'operation_id': 'get_world_stand_shop',
+                'http_method': 'GET',
+                'servers': None,
+            },
+            params_map={
+                'all': [
+                    'storefront_id',
+                ],
+                'required': [],
+                'nullable': [
+                ],
+                'enum': [
+                ],
+                'validation': [
+                ]
+            },
+            root_map={
+                'validations': {
+                },
+                'allowed_values': {
+                },
+                'openapi_types': {
+                    'storefront_id':
+                        (str,),
+                },
+                'attribute_map': {
+                    'storefront_id': 'storefrontId',
+                },
+                'location_map': {
+                    'storefront_id': 'query',
+                },
+                'collection_format_map': {
+                }
+            },
+            headers_map={
+                'accept': [
+                    'application/json'
+                ],
+                'content_type': [],
+            },
+            api_client=api_client
+        )
         self.get_world_street_fund_endpoint = _Endpoint(
             settings={
                 'response_type': (GetWorldStreetFundResponse,),
@@ -10999,9 +11808,13 @@ class WorldApi(object):
             params_map={
                 'all': [
                     'id',
+                    'starts_on',
+                    'ends_on',
                 ],
                 'required': [
                     'id',
+                    'starts_on',
+                    'ends_on',
                 ],
                 'nullable': [
                 ],
@@ -11018,12 +11831,20 @@ class WorldApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'starts_on':
+                        (str,),
+                    'ends_on':
+                        (str,),
                 },
                 'attribute_map': {
                     'id': 'id',
+                    'starts_on': 'startsOn',
+                    'ends_on': 'endsOn',
                 },
                 'location_map': {
                     'id': 'path',
+                    'starts_on': 'query',
+                    'ends_on': 'query',
                 },
                 'collection_format_map': {
                 }
@@ -11271,6 +12092,11 @@ class WorldApi(object):
                 'all': [
                     'id',
                     'storefront_id',
+                    'q',
+                    'brand',
+                    'category',
+                    'condition',
+                    'listed',
                 ],
                 'required': [
                     'id',
@@ -11278,6 +12104,7 @@ class WorldApi(object):
                 'nullable': [
                 ],
                 'enum': [
+                    'listed',
                 ],
                 'validation': [
                 ]
@@ -11286,20 +12113,46 @@ class WorldApi(object):
                 'validations': {
                 },
                 'allowed_values': {
+                    ('listed',): {
+
+                        "ANY": "any",
+                        "UNLISTED": "unlisted",
+                        "LISTED": "listed"
+                    },
                 },
                 'openapi_types': {
                     'id':
                         (str,),
                     'storefront_id':
                         (str,),
+                    'q':
+                        (str,),
+                    'brand':
+                        (str,),
+                    'category':
+                        (str,),
+                    'condition':
+                        (str,),
+                    'listed':
+                        (str,),
                 },
                 'attribute_map': {
                     'id': 'id',
                     'storefront_id': 'storefrontId',
+                    'q': 'q',
+                    'brand': 'brand',
+                    'category': 'category',
+                    'condition': 'condition',
+                    'listed': 'listed',
                 },
                 'location_map': {
                     'id': 'path',
                     'storefront_id': 'query',
+                    'q': 'query',
+                    'brand': 'query',
+                    'category': 'query',
+                    'condition': 'query',
+                    'listed': 'query',
                 },
                 'collection_format_map': {
                 }
@@ -11470,6 +12323,8 @@ class WorldApi(object):
             params_map={
                 'all': [
                     'id',
+                    'q',
+                    'limit',
                 ],
                 'required': [
                     'id',
@@ -11489,12 +12344,20 @@ class WorldApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'q':
+                        (str,),
+                    'limit':
+                        (float,),
                 },
                 'attribute_map': {
                     'id': 'id',
+                    'q': 'q',
+                    'limit': 'limit',
                 },
                 'location_map': {
                     'id': 'path',
+                    'q': 'query',
+                    'limit': 'query',
                 },
                 'collection_format_map': {
                 }
@@ -12047,6 +12910,7 @@ class WorldApi(object):
             params_map={
                 'all': [
                     'id',
+                    '_with',
                 ],
                 'required': [
                     'id',
@@ -12066,12 +12930,16 @@ class WorldApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    '_with':
+                        (str,),
                 },
                 'attribute_map': {
                     'id': 'id',
+                    '_with': 'with',
                 },
                 'location_map': {
                     'id': 'path',
+                    '_with': 'query',
                 },
                 'collection_format_map': {
                 }
@@ -12484,6 +13352,7 @@ class WorldApi(object):
             },
             params_map={
                 'all': [
+                    'pair',
                 ],
                 'required': [],
                 'nullable': [
@@ -12499,10 +13368,14 @@ class WorldApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'pair':
+                        (str,),
                 },
                 'attribute_map': {
+                    'pair': 'pair',
                 },
                 'location_map': {
+                    'pair': 'query',
                 },
                 'collection_format_map': {
                 }
@@ -13207,11 +14080,27 @@ class WorldApi(object):
             },
             params_map={
                 'all': [
+                    'role',
+                    'rail',
+                    'basis',
+                    'place',
+                    'min_pay_cents',
+                    'min_employer_rep',
+                    'after',
+                    'before',
+                    'q',
+                    'sort',
+                    'limit',
                 ],
                 'required': [],
                 'nullable': [
                 ],
                 'enum': [
+                    'role',
+                    'rail',
+                    'basis',
+                    'place',
+                    'sort',
                 ],
                 'validation': [
                 ]
@@ -13220,12 +14109,91 @@ class WorldApi(object):
                 'validations': {
                 },
                 'allowed_values': {
+                    ('role',): {
+
+                        "HOST": "host",
+                        "STOCK": "stock",
+                        "FLOOR": "floor",
+                        "APPRAISER": "appraiser",
+                        "GREETER": "greeter",
+                        "CASHIER": "cashier",
+                        "STYLIST": "stylist",
+                        "SECURITY": "security"
+                    },
+                    ('rail',): {
+
+                        "CASH": "cash",
+                        "CBX": "cbx",
+                        "BUCKS": "bucks"
+                    },
+                    ('basis',): {
+
+                        "SHIFT": "shift",
+                        "HOUR": "hour",
+                        "COMMISSION": "commission"
+                    },
+                    ('place',): {
+
+                        "SHOWROOM": "showroom",
+                        "CONVENTION": "convention",
+                        "STALL": "stall"
+                    },
+                    ('sort',): {
+
+                        "PAY": "pay",
+                        "SOONEST": "soonest",
+                        "EMPLOYER": "employer"
+                    },
                 },
                 'openapi_types': {
+                    'role':
+                        (str,),
+                    'rail':
+                        (str,),
+                    'basis':
+                        (str,),
+                    'place':
+                        (str,),
+                    'min_pay_cents':
+                        (float,),
+                    'min_employer_rep':
+                        (float,),
+                    'after':
+                        (str,),
+                    'before':
+                        (str,),
+                    'q':
+                        (str,),
+                    'sort':
+                        (str,),
+                    'limit':
+                        (float,),
                 },
                 'attribute_map': {
+                    'role': 'role',
+                    'rail': 'rail',
+                    'basis': 'basis',
+                    'place': 'place',
+                    'min_pay_cents': 'minPayCents',
+                    'min_employer_rep': 'minEmployerRep',
+                    'after': 'after',
+                    'before': 'before',
+                    'q': 'q',
+                    'sort': 'sort',
+                    'limit': 'limit',
                 },
                 'location_map': {
+                    'role': 'query',
+                    'rail': 'query',
+                    'basis': 'query',
+                    'place': 'query',
+                    'min_pay_cents': 'query',
+                    'min_employer_rep': 'query',
+                    'after': 'query',
+                    'before': 'query',
+                    'q': 'query',
+                    'sort': 'query',
+                    'limit': 'query',
                 },
                 'collection_format_map': {
                 }
@@ -13295,11 +14263,27 @@ class WorldApi(object):
             },
             params_map={
                 'all': [
+                    'kind',
+                    'mode',
+                    'street',
+                    'theme',
+                    'min_price',
+                    'max_price',
+                    'size',
+                    'traffic',
+                    'sort',
+                    'offset',
+                    'limit',
                 ],
                 'required': [],
                 'nullable': [
                 ],
                 'enum': [
+                    'kind',
+                    'mode',
+                    'size',
+                    'traffic',
+                    'sort',
                 ],
                 'validation': [
                 ]
@@ -13308,12 +14292,85 @@ class WorldApi(object):
                 'validations': {
                 },
                 'allowed_values': {
+                    ('kind',): {
+
+                        "PLOT": "plot",
+                        "STREET": "street"
+                    },
+                    ('mode',): {
+
+                        "SALE": "sale",
+                        "RENT": "rent"
+                    },
+                    ('size',): {
+
+                        "SMALL": "small",
+                        "LARGE": "large",
+                        "MEDIUM": "medium"
+                    },
+                    ('traffic',): {
+
+                        "QUIET": "quiet",
+                        "STEADY": "steady",
+                        "BUSY": "busy"
+                    },
+                    ('sort',): {
+
+                        "NEWEST": "newest",
+                        "PRICE_ASC": "price_asc",
+                        "PRICE_DESC": "price_desc",
+                        "TRAFFIC_DESC": "traffic_desc"
+                    },
                 },
                 'openapi_types': {
+                    'kind':
+                        (str,),
+                    'mode':
+                        (str,),
+                    'street':
+                        (str,),
+                    'theme':
+                        (str,),
+                    'min_price':
+                        (float,),
+                    'max_price':
+                        (float,),
+                    'size':
+                        (str,),
+                    'traffic':
+                        (str,),
+                    'sort':
+                        (str,),
+                    'offset':
+                        (float,),
+                    'limit':
+                        (float,),
                 },
                 'attribute_map': {
+                    'kind': 'kind',
+                    'mode': 'mode',
+                    'street': 'street',
+                    'theme': 'theme',
+                    'min_price': 'minPrice',
+                    'max_price': 'maxPrice',
+                    'size': 'size',
+                    'traffic': 'traffic',
+                    'sort': 'sort',
+                    'offset': 'offset',
+                    'limit': 'limit',
                 },
                 'location_map': {
+                    'kind': 'query',
+                    'mode': 'query',
+                    'street': 'query',
+                    'theme': 'query',
+                    'min_price': 'query',
+                    'max_price': 'query',
+                    'size': 'query',
+                    'traffic': 'query',
+                    'sort': 'query',
+                    'offset': 'query',
+                    'limit': 'query',
                 },
                 'collection_format_map': {
                 }
@@ -13791,11 +14848,14 @@ class WorldApi(object):
             },
             params_map={
                 'all': [
+                    'kind',
+                    'limit',
                 ],
                 'required': [],
                 'nullable': [
                 ],
                 'enum': [
+                    'kind',
                 ],
                 'validation': [
                 ]
@@ -13804,12 +14864,25 @@ class WorldApi(object):
                 'validations': {
                 },
                 'allowed_values': {
+                    ('kind',): {
+
+                        "SHOWROOM": "showroom",
+                        "CONVENTION": "convention"
+                    },
                 },
                 'openapi_types': {
+                    'kind':
+                        (str,),
+                    'limit':
+                        (float,),
                 },
                 'attribute_map': {
+                    'kind': 'kind',
+                    'limit': 'limit',
                 },
                 'location_map': {
+                    'kind': 'query',
+                    'limit': 'query',
                 },
                 'collection_format_map': {
                 }
@@ -14011,6 +15084,7 @@ class WorldApi(object):
             },
             params_map={
                 'all': [
+                    'listing_ids',
                 ],
                 'required': [],
                 'nullable': [
@@ -14026,10 +15100,14 @@ class WorldApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'listing_ids':
+                        (str,),
                 },
                 'attribute_map': {
+                    'listing_ids': 'listingIds',
                 },
                 'location_map': {
+                    'listing_ids': 'query',
                 },
                 'collection_format_map': {
                 }
@@ -14238,11 +15316,13 @@ class WorldApi(object):
             },
             params_map={
                 'all': [
+                    'venue',
                 ],
                 'required': [],
                 'nullable': [
                 ],
                 'enum': [
+                    'venue',
                 ],
                 'validation': [
                 ]
@@ -14251,12 +15331,25 @@ class WorldApi(object):
                 'validations': {
                 },
                 'allowed_values': {
+                    ('venue',): {
+
+                        "STAGE": "stage",
+                        "GALLERY": "gallery",
+                        "CARD_CLUB": "card_club",
+                        "SNEAKER_MEET": "sneaker_meet",
+                        "VINTAGE_MARKET": "vintage_market",
+                        "CLUBHOUSE": "clubhouse"
+                    },
                 },
                 'openapi_types': {
+                    'venue':
+                        (str,),
                 },
                 'attribute_map': {
+                    'venue': 'venue',
                 },
                 'location_map': {
+                    'venue': 'query',
                 },
                 'collection_format_map': {
                 }
@@ -14282,6 +15375,7 @@ class WorldApi(object):
             },
             params_map={
                 'all': [
+                    'posting_id',
                 ],
                 'required': [],
                 'nullable': [
@@ -14297,10 +15391,14 @@ class WorldApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'posting_id':
+                        (str,),
                 },
                 'attribute_map': {
+                    'posting_id': 'postingId',
                 },
                 'location_map': {
+                    'posting_id': 'query',
                 },
                 'collection_format_map': {
                 }
@@ -14678,6 +15776,8 @@ class WorldApi(object):
             },
             params_map={
                 'all': [
+                    '_from',
+                    'to',
                 ],
                 'required': [],
                 'nullable': [
@@ -14693,10 +15793,18 @@ class WorldApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    '_from':
+                        (str,),
+                    'to':
+                        (str,),
                 },
                 'attribute_map': {
+                    '_from': 'from',
+                    'to': 'to',
                 },
                 'location_map': {
+                    '_from': 'query',
+                    'to': 'query',
                 },
                 'collection_format_map': {
                 }
@@ -14722,9 +15830,12 @@ class WorldApi(object):
             },
             params_map={
                 'all': [
+                    'update_showroom_request',
                     'storefront_id',
                 ],
-                'required': [],
+                'required': [
+                    'update_showroom_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -14738,6 +15849,8 @@ class WorldApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'update_showroom_request':
+                        (UpdateShowroomRequest,),
                     'storefront_id':
                         (str,),
                 },
@@ -14745,6 +15858,7 @@ class WorldApi(object):
                     'storefront_id': 'storefrontId',
                 },
                 'location_map': {
+                    'update_showroom_request': 'body',
                     'storefront_id': 'query',
                 },
                 'collection_format_map': {
@@ -14754,7 +15868,9 @@ class WorldApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -14771,9 +15887,12 @@ class WorldApi(object):
             },
             params_map={
                 'all': [
+                    'update_showroom2_request',
                     'storefront_id',
                 ],
-                'required': [],
+                'required': [
+                    'update_showroom2_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -14787,6 +15906,8 @@ class WorldApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'update_showroom2_request':
+                        (UpdateShowroom2Request,),
                     'storefront_id':
                         (str,),
                 },
@@ -14794,6 +15915,7 @@ class WorldApi(object):
                     'storefront_id': 'storefrontId',
                 },
                 'location_map': {
+                    'update_showroom2_request': 'body',
                     'storefront_id': 'query',
                 },
                 'collection_format_map': {
@@ -14803,7 +15925,9 @@ class WorldApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -14821,10 +15945,12 @@ class WorldApi(object):
             params_map={
                 'all': [
                     'id',
+                    'update_showroom2_request',
                     'storefront_id',
                 ],
                 'required': [
                     'id',
+                    'update_showroom2_request',
                 ],
                 'nullable': [
                 ],
@@ -14841,6 +15967,8 @@ class WorldApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'update_showroom2_request':
+                        (UpdateShowroom2Request,),
                     'storefront_id':
                         (str,),
                 },
@@ -14850,6 +15978,7 @@ class WorldApi(object):
                 },
                 'location_map': {
                     'id': 'path',
+                    'update_showroom2_request': 'body',
                     'storefront_id': 'query',
                 },
                 'collection_format_map': {
@@ -14859,7 +15988,9 @@ class WorldApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -14877,10 +16008,12 @@ class WorldApi(object):
             params_map={
                 'all': [
                     'id',
+                    'update_showroom_request',
                     'storefront_id',
                 ],
                 'required': [
                     'id',
+                    'update_showroom_request',
                 ],
                 'nullable': [
                 ],
@@ -14897,6 +16030,8 @@ class WorldApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'update_showroom_request':
+                        (UpdateShowroomRequest,),
                     'storefront_id':
                         (str,),
                 },
@@ -14906,6 +16041,7 @@ class WorldApi(object):
                 },
                 'location_map': {
                     'id': 'path',
+                    'update_showroom_request': 'body',
                     'storefront_id': 'query',
                 },
                 'collection_format_map': {
@@ -14915,7 +16051,9 @@ class WorldApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -14985,10 +16123,12 @@ class WorldApi(object):
                 'all': [
                     'id',
                     'node_id',
+                    'update_spatial_scene_node_request',
                 ],
                 'required': [
                     'id',
                     'node_id',
+                    'update_spatial_scene_node_request',
                 ],
                 'nullable': [
                 ],
@@ -15007,6 +16147,8 @@ class WorldApi(object):
                         (str,),
                     'node_id':
                         (str,),
+                    'update_spatial_scene_node_request':
+                        (UpdateSpatialSceneNodeRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
@@ -15015,6 +16157,7 @@ class WorldApi(object):
                 'location_map': {
                     'id': 'path',
                     'node_id': 'path',
+                    'update_spatial_scene_node_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -15023,7 +16166,9 @@ class WorldApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -15041,6 +16186,7 @@ class WorldApi(object):
             params_map={
                 'all': [
                     'id',
+                    'update_spatial_scene_setting_request',
                 ],
                 'required': [
                     'id',
@@ -15060,12 +16206,15 @@ class WorldApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'update_spatial_scene_setting_request':
+                        (UpdateSpatialSceneSettingRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'update_spatial_scene_setting_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -15074,7 +16223,9 @@ class WorldApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -15092,9 +16243,11 @@ class WorldApi(object):
             params_map={
                 'all': [
                     'id',
+                    'update_spatial_scene_shop_layout_request',
                 ],
                 'required': [
                     'id',
+                    'update_spatial_scene_shop_layout_request',
                 ],
                 'nullable': [
                 ],
@@ -15111,12 +16264,15 @@ class WorldApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'update_spatial_scene_shop_layout_request':
+                        (UpdateSpatialSceneShopLayoutRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'update_spatial_scene_shop_layout_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -15125,7 +16281,9 @@ class WorldApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -15143,9 +16301,11 @@ class WorldApi(object):
             params_map={
                 'all': [
                     'id',
+                    'update_brand_drop_listing_request',
                 ],
                 'required': [
                     'id',
+                    'update_brand_drop_listing_request',
                 ],
                 'nullable': [
                 ],
@@ -15162,12 +16322,15 @@ class WorldApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'update_brand_drop_listing_request':
+                        (UpdateBrandDropListingRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'update_brand_drop_listing_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -15176,7 +16339,9 @@ class WorldApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -15245,9 +16410,11 @@ class WorldApi(object):
             params_map={
                 'all': [
                     'id',
+                    'update_spatial_street_owned_request',
                 ],
                 'required': [
                     'id',
+                    'update_spatial_street_owned_request',
                 ],
                 'nullable': [
                 ],
@@ -15264,12 +16431,15 @@ class WorldApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'update_spatial_street_owned_request':
+                        (UpdateSpatialStreetOwnedRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'update_spatial_street_owned_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -15278,7 +16448,9 @@ class WorldApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -15295,8 +16467,11 @@ class WorldApi(object):
             },
             params_map={
                 'all': [
+                    'update_world_attendant_request',
                 ],
-                'required': [],
+                'required': [
+                    'update_world_attendant_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -15310,10 +16485,13 @@ class WorldApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'update_world_attendant_request':
+                        (UpdateWorldAttendantRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'update_world_attendant_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -15322,7 +16500,9 @@ class WorldApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -15339,6 +16519,7 @@ class WorldApi(object):
             },
             params_map={
                 'all': [
+                    'update_world_avatar_identity_request',
                 ],
                 'required': [],
                 'nullable': [
@@ -15354,10 +16535,13 @@ class WorldApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'update_world_avatar_identity_request':
+                        (UpdateWorldAvatarIdentityRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'update_world_avatar_identity_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -15366,7 +16550,9 @@ class WorldApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -15383,6 +16569,7 @@ class WorldApi(object):
             },
             params_map={
                 'all': [
+                    'update_world_avatar_look_request',
                 ],
                 'required': [],
                 'nullable': [
@@ -15398,10 +16585,13 @@ class WorldApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'update_world_avatar_look_request':
+                        (UpdateWorldAvatarLookRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'update_world_avatar_look_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -15410,7 +16600,9 @@ class WorldApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -15471,6 +16663,7 @@ class WorldApi(object):
             },
             params_map={
                 'all': [
+                    'update_world_capability_wear_request',
                 ],
                 'required': [],
                 'nullable': [
@@ -15486,10 +16679,13 @@ class WorldApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'update_world_capability_wear_request':
+                        (UpdateWorldCapabilityWearRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'update_world_capability_wear_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -15498,7 +16694,9 @@ class WorldApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -15572,6 +16770,7 @@ class WorldApi(object):
             },
             params_map={
                 'all': [
+                    'update_world_control_request',
                 ],
                 'required': [],
                 'nullable': [
@@ -15587,10 +16786,13 @@ class WorldApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'update_world_control_request':
+                        (UpdateWorldControlRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'update_world_control_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -15599,7 +16801,9 @@ class WorldApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -15617,6 +16821,7 @@ class WorldApi(object):
             params_map={
                 'all': [
                     'id',
+                    'update_world_convention_hall_request',
                 ],
                 'required': [
                     'id',
@@ -15636,12 +16841,15 @@ class WorldApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'update_world_convention_hall_request':
+                        (UpdateWorldConventionHallRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'update_world_convention_hall_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -15650,7 +16858,9 @@ class WorldApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -15668,6 +16878,7 @@ class WorldApi(object):
             params_map={
                 'all': [
                     'id',
+                    'update_brand_drop_listing_request',
                 ],
                 'required': [
                     'id',
@@ -15687,12 +16898,15 @@ class WorldApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'update_brand_drop_listing_request':
+                        (UpdateBrandDropListingRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'update_brand_drop_listing_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -15701,7 +16915,9 @@ class WorldApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -15719,6 +16935,7 @@ class WorldApi(object):
             params_map={
                 'all': [
                     'id',
+                    'update_world_convention_status_request',
                 ],
                 'required': [
                     'id',
@@ -15738,12 +16955,15 @@ class WorldApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'update_world_convention_status_request':
+                        (UpdateWorldConventionStatusRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'update_world_convention_status_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -15752,7 +16972,9 @@ class WorldApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -15770,6 +16992,7 @@ class WorldApi(object):
             params_map={
                 'all': [
                     'id',
+                    'enabled_request',
                 ],
                 'required': [
                     'id',
@@ -15789,12 +17012,15 @@ class WorldApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'enabled_request':
+                        (EnabledRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'enabled_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -15803,7 +17029,9 @@ class WorldApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -15872,6 +17100,7 @@ class WorldApi(object):
             },
             params_map={
                 'all': [
+                    'update_world_fit_value_share_request',
                 ],
                 'required': [],
                 'nullable': [
@@ -15887,10 +17116,13 @@ class WorldApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'update_world_fit_value_share_request':
+                        (UpdateWorldFitValueShareRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'update_world_fit_value_share_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -15899,7 +17131,9 @@ class WorldApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -15916,6 +17150,7 @@ class WorldApi(object):
             },
             params_map={
                 'all': [
+                    'update_world_home_request',
                 ],
                 'required': [],
                 'nullable': [
@@ -15931,10 +17166,13 @@ class WorldApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'update_world_home_request':
+                        (UpdateWorldHomeRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'update_world_home_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -15943,7 +17181,9 @@ class WorldApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -16012,6 +17252,7 @@ class WorldApi(object):
             },
             params_map={
                 'all': [
+                    'update_world_home_layout_request',
                 ],
                 'required': [],
                 'nullable': [
@@ -16027,10 +17268,13 @@ class WorldApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'update_world_home_layout_request':
+                        (UpdateWorldHomeLayoutRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'update_world_home_layout_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -16039,7 +17283,9 @@ class WorldApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -16057,6 +17303,7 @@ class WorldApi(object):
             params_map={
                 'all': [
                     'slug',
+                    'update_world_home_layout_request',
                 ],
                 'required': [
                     'slug',
@@ -16076,12 +17323,15 @@ class WorldApi(object):
                 'openapi_types': {
                     'slug':
                         (str,),
+                    'update_world_home_layout_request':
+                        (UpdateWorldHomeLayoutRequest,),
                 },
                 'attribute_map': {
                     'slug': 'slug',
                 },
                 'location_map': {
                     'slug': 'path',
+                    'update_world_home_layout_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -16090,7 +17340,9 @@ class WorldApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -16108,6 +17360,7 @@ class WorldApi(object):
             params_map={
                 'all': [
                     'id',
+                    'update_world_interactive_design_draft_request',
                 ],
                 'required': [
                     'id',
@@ -16127,12 +17380,15 @@ class WorldApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'update_world_interactive_design_draft_request':
+                        (UpdateWorldInteractiveDesignDraftRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'update_world_interactive_design_draft_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -16141,7 +17397,9 @@ class WorldApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -16159,6 +17417,7 @@ class WorldApi(object):
             params_map={
                 'all': [
                     'id',
+                    'enabled_request',
                 ],
                 'required': [
                     'id',
@@ -16178,12 +17437,15 @@ class WorldApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'enabled_request':
+                        (EnabledRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'enabled_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -16192,7 +17454,9 @@ class WorldApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -16320,9 +17584,11 @@ class WorldApi(object):
             params_map={
                 'all': [
                     'plot_id',
+                    'update_world_property_plot_photo_request',
                 ],
                 'required': [
                     'plot_id',
+                    'update_world_property_plot_photo_request',
                 ],
                 'nullable': [
                 ],
@@ -16339,12 +17605,15 @@ class WorldApi(object):
                 'openapi_types': {
                     'plot_id':
                         (str,),
+                    'update_world_property_plot_photo_request':
+                        (UpdateWorldPropertyPlotPhotoRequest,),
                 },
                 'attribute_map': {
                     'plot_id': 'plotId',
                 },
                 'location_map': {
                     'plot_id': 'path',
+                    'update_world_property_plot_photo_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -16353,7 +17622,9 @@ class WorldApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -16371,9 +17642,11 @@ class WorldApi(object):
             params_map={
                 'all': [
                     'lease_id',
+                    'update_world_property_renting_request',
                 ],
                 'required': [
                     'lease_id',
+                    'update_world_property_renting_request',
                 ],
                 'nullable': [
                 ],
@@ -16390,12 +17663,15 @@ class WorldApi(object):
                 'openapi_types': {
                     'lease_id':
                         (str,),
+                    'update_world_property_renting_request':
+                        (UpdateWorldPropertyRentingRequest,),
                 },
                 'attribute_map': {
                     'lease_id': 'leaseId',
                 },
                 'location_map': {
                     'lease_id': 'path',
+                    'update_world_property_renting_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -16404,7 +17680,9 @@ class WorldApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -16525,9 +17803,11 @@ class WorldApi(object):
             params_map={
                 'all': [
                     'slug',
+                    'update_world_space_request',
                 ],
                 'required': [
                     'slug',
+                    'update_world_space_request',
                 ],
                 'nullable': [
                 ],
@@ -16544,12 +17824,15 @@ class WorldApi(object):
                 'openapi_types': {
                     'slug':
                         (str,),
+                    'update_world_space_request':
+                        (UpdateWorldSpaceRequest,),
                 },
                 'attribute_map': {
                     'slug': 'slug',
                 },
                 'location_map': {
                     'slug': 'path',
+                    'update_world_space_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -16558,7 +17841,9 @@ class WorldApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -16627,9 +17912,11 @@ class WorldApi(object):
             params_map={
                 'all': [
                     'id',
+                    'create_world_staff_posting_request',
                 ],
                 'required': [
                     'id',
+                    'create_world_staff_posting_request',
                 ],
                 'nullable': [
                 ],
@@ -16646,12 +17933,15 @@ class WorldApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'create_world_staff_posting_request':
+                        (CreateWorldStaffPostingRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'create_world_staff_posting_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -16660,7 +17950,9 @@ class WorldApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -16729,9 +18021,11 @@ class WorldApi(object):
             params_map={
                 'all': [
                     'id',
+                    'update_world_street_owned_theme_request',
                 ],
                 'required': [
                     'id',
+                    'update_world_street_owned_theme_request',
                 ],
                 'nullable': [
                 ],
@@ -16748,12 +18042,15 @@ class WorldApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'update_world_street_owned_theme_request':
+                        (UpdateWorldStreetOwnedThemeRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'update_world_street_owned_theme_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -16762,7 +18059,9 @@ class WorldApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -16856,6 +18155,7 @@ class WorldApi(object):
             id (str):
 
         Keyword Args:
+            create_game_pack_break_pick_request (CreateGamePackBreakPickRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -16918,6 +18218,7 @@ class WorldApi(object):
 
     def create_showroom(
         self,
+        create_showroom_request,
         **kwargs
     ):
         """Add a showroom. The first is included; an extra one has a monthly fee and is added in the dashboard (402 world_payment_failed here).  # noqa: E501
@@ -16925,9 +18226,11 @@ class WorldApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_showroom(async_req=True)
+        >>> thread = api.create_showroom(create_showroom_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_showroom_request (CreateShowroomRequest):
 
         Keyword Args:
             storefront_id (str): Which store (else X-Storefront-Id, else your default store).. [optional]
@@ -16987,11 +18290,14 @@ class WorldApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_showroom_request'] = \
+            create_showroom_request
         return self.create_showroom_endpoint.call_with_http_info(**kwargs)
 
     def create_showroom_placement(
         self,
         id,
+        create_showroom_placement_request,
         **kwargs
     ):
         """Stand a showroom on a plot your store owns or rents (403 when it does not; 409 when another showroom stands there).  # noqa: E501
@@ -16999,11 +18305,12 @@ class WorldApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_showroom_placement(id, async_req=True)
+        >>> thread = api.create_showroom_placement(id, create_showroom_placement_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             id (str):
+            create_showroom_placement_request (CreateShowroomPlacementRequest):
 
         Keyword Args:
             storefront_id (str): Which store (else X-Storefront-Id, else your default store).. [optional]
@@ -17065,10 +18372,13 @@ class WorldApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['id'] = \
             id
+        kwargs['create_showroom_placement_request'] = \
+            create_showroom_placement_request
         return self.create_showroom_placement_endpoint.call_with_http_info(**kwargs)
 
     def create_spatial_invite_accept(
         self,
+        create_order_pack_scan_request,
         **kwargs
     ):
         """Redeem an invite code (dashes optional); returns the room it opens.  # noqa: E501
@@ -17076,9 +18386,11 @@ class WorldApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_spatial_invite_accept(async_req=True)
+        >>> thread = api.create_spatial_invite_accept(create_order_pack_scan_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_order_pack_scan_request (CreateOrderPackScanRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -17137,6 +18449,8 @@ class WorldApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_order_pack_scan_request'] = \
+            create_order_pack_scan_request
         return self.create_spatial_invite_accept_endpoint.call_with_http_info(**kwargs)
 
     def create_spatial_property_lease_withdraw(
@@ -17296,6 +18610,7 @@ class WorldApi(object):
     def create_spatial_scene_grant(
         self,
         id,
+        create_spatial_scene_grant_request,
         **kwargs
     ):
         """Let a specific user into one of your rooms (visitor or staff), no code needed.  # noqa: E501
@@ -17303,11 +18618,12 @@ class WorldApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_spatial_scene_grant(id, async_req=True)
+        >>> thread = api.create_spatial_scene_grant(id, create_spatial_scene_grant_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             id (str):
+            create_spatial_scene_grant_request (CreateSpatialSceneGrantRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -17368,6 +18684,8 @@ class WorldApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['id'] = \
             id
+        kwargs['create_spatial_scene_grant_request'] = \
+            create_spatial_scene_grant_request
         return self.create_spatial_scene_grant_endpoint.call_with_http_info(**kwargs)
 
     def create_spatial_scene_invite(
@@ -17387,6 +18705,7 @@ class WorldApi(object):
             id (str):
 
         Keyword Args:
+            create_spatial_scene_invite_request (CreateSpatialSceneInviteRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -17450,6 +18769,7 @@ class WorldApi(object):
     def create_spatial_scene_node(
         self,
         id,
+        create_spatial_scene_node_request,
         **kwargs
     ):
         """Add a unit (rack, shelf, bin) to one of your warehouse rooms.  # noqa: E501
@@ -17457,11 +18777,12 @@ class WorldApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_spatial_scene_node(id, async_req=True)
+        >>> thread = api.create_spatial_scene_node(id, create_spatial_scene_node_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             id (str):
+            create_spatial_scene_node_request (CreateSpatialSceneNodeRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -17522,6 +18843,8 @@ class WorldApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['id'] = \
             id
+        kwargs['create_spatial_scene_node_request'] = \
+            create_spatial_scene_node_request
         return self.create_spatial_scene_node_endpoint.call_with_http_info(**kwargs)
 
     def create_spatial_scene_place(
@@ -17685,6 +19008,7 @@ class WorldApi(object):
     def create_spatial_scene_shop_place(
         self,
         id,
+        create_spatial_scene_shop_place_request,
         **kwargs
     ):
         """Place an inventory item in a section and display of your shop room.  # noqa: E501
@@ -17692,11 +19016,12 @@ class WorldApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_spatial_scene_shop_place(id, async_req=True)
+        >>> thread = api.create_spatial_scene_shop_place(id, create_spatial_scene_shop_place_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             id (str):
+            create_spatial_scene_shop_place_request (CreateSpatialSceneShopPlaceRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -17757,6 +19082,8 @@ class WorldApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['id'] = \
             id
+        kwargs['create_spatial_scene_shop_place_request'] = \
+            create_spatial_scene_shop_place_request
         return self.create_spatial_scene_shop_place_endpoint.call_with_http_info(**kwargs)
 
     def create_spatial_scene_unpin(
@@ -17920,6 +19247,7 @@ class WorldApi(object):
     def create_spatial_scene_warehouse_stock(
         self,
         id,
+        create_spatial_scene_warehouse_stock_request,
         **kwargs
     ):
         """Put an inventory item (or unit) on a rack in one of your warehouse rooms.  # noqa: E501
@@ -17927,11 +19255,12 @@ class WorldApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_spatial_scene_warehouse_stock(id, async_req=True)
+        >>> thread = api.create_spatial_scene_warehouse_stock(id, create_spatial_scene_warehouse_stock_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             id (str):
+            create_spatial_scene_warehouse_stock_request (CreateSpatialSceneWarehouseStockRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -17992,7 +19321,240 @@ class WorldApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['id'] = \
             id
+        kwargs['create_spatial_scene_warehouse_stock_request'] = \
+            create_spatial_scene_warehouse_stock_request
         return self.create_spatial_scene_warehouse_stock_endpoint.call_with_http_info(**kwargs)
+
+    def create_spatial_street_admission_accept(
+        self,
+        id,
+        **kwargs
+    ):
+        """Accept a street admission: an application to a street your store owns, or an invitation to your store shop. Seats the shop.  # noqa: E501
+
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.create_spatial_street_admission_accept(id, async_req=True)
+        >>> result = thread.get()
+
+        Args:
+            id (str):
+
+        Keyword Args:
+            _return_http_data_only (bool): response data without head status
+                code and headers. Default is True.
+            _preload_content (bool): if False, the urllib3.HTTPResponse object
+                will be returned without reading/decoding response data.
+                Default is True.
+            _request_timeout (int/float/tuple): timeout setting for this request. If
+                one number provided, it will be total request timeout. It can also
+                be a pair (tuple) of (connection, read) timeouts.
+                Default is None.
+            _check_input_type (bool): specifies if type checking
+                should be done one the data sent to the server.
+                Default is True.
+            _check_return_type (bool): specifies if type checking
+                should be done one the data received from the server.
+                Default is True.
+            _spec_property_naming (bool): True if the variable names in the input data
+                are serialized names, as specified in the OpenAPI document.
+                False if the variable names in the input data
+                are pythonic names, e.g. snake case (default)
+            _content_type (str/None): force body content-type.
+                Default is None and content-type will be predicted by allowed
+                content-types and body.
+            _host_index (int/None): specifies the index of the server
+                that we want to use.
+                Default is read from the configuration.
+            async_req (bool): execute request asynchronously
+
+        Returns:
+            SpatialStreetAdmissionResponse
+                If the method is called asynchronously, returns the request
+                thread.
+        """
+        kwargs['async_req'] = kwargs.get(
+            'async_req', False
+        )
+        kwargs['_return_http_data_only'] = kwargs.get(
+            '_return_http_data_only', True
+        )
+        kwargs['_preload_content'] = kwargs.get(
+            '_preload_content', True
+        )
+        kwargs['_request_timeout'] = kwargs.get(
+            '_request_timeout', None
+        )
+        kwargs['_check_input_type'] = kwargs.get(
+            '_check_input_type', True
+        )
+        kwargs['_check_return_type'] = kwargs.get(
+            '_check_return_type', True
+        )
+        kwargs['_spec_property_naming'] = kwargs.get(
+            '_spec_property_naming', False
+        )
+        kwargs['_content_type'] = kwargs.get(
+            '_content_type')
+        kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['id'] = \
+            id
+        return self.create_spatial_street_admission_accept_endpoint.call_with_http_info(**kwargs)
+
+    def create_spatial_street_admission_decline(
+        self,
+        id,
+        **kwargs
+    ):
+        """Decline a street admission: an application to a street your store owns, or an invitation to your store shop.  # noqa: E501
+
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.create_spatial_street_admission_decline(id, async_req=True)
+        >>> result = thread.get()
+
+        Args:
+            id (str):
+
+        Keyword Args:
+            _return_http_data_only (bool): response data without head status
+                code and headers. Default is True.
+            _preload_content (bool): if False, the urllib3.HTTPResponse object
+                will be returned without reading/decoding response data.
+                Default is True.
+            _request_timeout (int/float/tuple): timeout setting for this request. If
+                one number provided, it will be total request timeout. It can also
+                be a pair (tuple) of (connection, read) timeouts.
+                Default is None.
+            _check_input_type (bool): specifies if type checking
+                should be done one the data sent to the server.
+                Default is True.
+            _check_return_type (bool): specifies if type checking
+                should be done one the data received from the server.
+                Default is True.
+            _spec_property_naming (bool): True if the variable names in the input data
+                are serialized names, as specified in the OpenAPI document.
+                False if the variable names in the input data
+                are pythonic names, e.g. snake case (default)
+            _content_type (str/None): force body content-type.
+                Default is None and content-type will be predicted by allowed
+                content-types and body.
+            _host_index (int/None): specifies the index of the server
+                that we want to use.
+                Default is read from the configuration.
+            async_req (bool): execute request asynchronously
+
+        Returns:
+            SpatialStreetAdmissionResponse
+                If the method is called asynchronously, returns the request
+                thread.
+        """
+        kwargs['async_req'] = kwargs.get(
+            'async_req', False
+        )
+        kwargs['_return_http_data_only'] = kwargs.get(
+            '_return_http_data_only', True
+        )
+        kwargs['_preload_content'] = kwargs.get(
+            '_preload_content', True
+        )
+        kwargs['_request_timeout'] = kwargs.get(
+            '_request_timeout', None
+        )
+        kwargs['_check_input_type'] = kwargs.get(
+            '_check_input_type', True
+        )
+        kwargs['_check_return_type'] = kwargs.get(
+            '_check_return_type', True
+        )
+        kwargs['_spec_property_naming'] = kwargs.get(
+            '_spec_property_naming', False
+        )
+        kwargs['_content_type'] = kwargs.get(
+            '_content_type')
+        kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['id'] = \
+            id
+        return self.create_spatial_street_admission_decline_endpoint.call_with_http_info(**kwargs)
+
+    def create_spatial_street_admission_withdraw(
+        self,
+        id,
+        **kwargs
+    ):
+        """Take back a street admission your store sent: its shop application, or an invitation from its street.  # noqa: E501
+
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.create_spatial_street_admission_withdraw(id, async_req=True)
+        >>> result = thread.get()
+
+        Args:
+            id (str):
+
+        Keyword Args:
+            _return_http_data_only (bool): response data without head status
+                code and headers. Default is True.
+            _preload_content (bool): if False, the urllib3.HTTPResponse object
+                will be returned without reading/decoding response data.
+                Default is True.
+            _request_timeout (int/float/tuple): timeout setting for this request. If
+                one number provided, it will be total request timeout. It can also
+                be a pair (tuple) of (connection, read) timeouts.
+                Default is None.
+            _check_input_type (bool): specifies if type checking
+                should be done one the data sent to the server.
+                Default is True.
+            _check_return_type (bool): specifies if type checking
+                should be done one the data received from the server.
+                Default is True.
+            _spec_property_naming (bool): True if the variable names in the input data
+                are serialized names, as specified in the OpenAPI document.
+                False if the variable names in the input data
+                are pythonic names, e.g. snake case (default)
+            _content_type (str/None): force body content-type.
+                Default is None and content-type will be predicted by allowed
+                content-types and body.
+            _host_index (int/None): specifies the index of the server
+                that we want to use.
+                Default is read from the configuration.
+            async_req (bool): execute request asynchronously
+
+        Returns:
+            SpatialStreetAdmissionResponse
+                If the method is called asynchronously, returns the request
+                thread.
+        """
+        kwargs['async_req'] = kwargs.get(
+            'async_req', False
+        )
+        kwargs['_return_http_data_only'] = kwargs.get(
+            '_return_http_data_only', True
+        )
+        kwargs['_preload_content'] = kwargs.get(
+            '_preload_content', True
+        )
+        kwargs['_request_timeout'] = kwargs.get(
+            '_request_timeout', None
+        )
+        kwargs['_check_input_type'] = kwargs.get(
+            '_check_input_type', True
+        )
+        kwargs['_check_return_type'] = kwargs.get(
+            '_check_return_type', True
+        )
+        kwargs['_spec_property_naming'] = kwargs.get(
+            '_spec_property_naming', False
+        )
+        kwargs['_content_type'] = kwargs.get(
+            '_content_type')
+        kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['id'] = \
+            id
+        return self.create_spatial_street_admission_withdraw_endpoint.call_with_http_info(**kwargs)
 
     def create_spatial_street_apply(
         self,
@@ -18074,6 +19636,7 @@ class WorldApi(object):
     def create_spatial_street_invite(
         self,
         slug,
+        create_spatial_street_invite_request,
         **kwargs
     ):
         """Invite a shop (by its slug) to open on a street you own.  # noqa: E501
@@ -18081,11 +19644,12 @@ class WorldApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_spatial_street_invite(slug, async_req=True)
+        >>> thread = api.create_spatial_street_invite(slug, create_spatial_street_invite_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             slug (str):
+            create_spatial_street_invite_request (CreateSpatialStreetInviteRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -18146,10 +19710,13 @@ class WorldApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['slug'] = \
             slug
+        kwargs['create_spatial_street_invite_request'] = \
+            create_spatial_street_invite_request
         return self.create_spatial_street_invite_endpoint.call_with_http_info(**kwargs)
 
     def create_world_attendant_test_chat(
         self,
+        create_world_attendant_test_chat_request,
         **kwargs
     ):
         """One test answer from your AI attendant, on your own AI key (409 ai_key_required without one).  # noqa: E501
@@ -18157,9 +19724,11 @@ class WorldApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_world_attendant_test_chat(async_req=True)
+        >>> thread = api.create_world_attendant_test_chat(create_world_attendant_test_chat_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_world_attendant_test_chat_request (CreateWorldAttendantTestChatRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -18218,6 +19787,8 @@ class WorldApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_world_attendant_test_chat_request'] = \
+            create_world_attendant_test_chat_request
         return self.create_world_attendant_test_chat_endpoint.call_with_http_info(**kwargs)
 
     def create_world_avatar_equip(
@@ -18388,6 +19959,7 @@ class WorldApi(object):
 
 
         Keyword Args:
+            create_world_avatar_wearable_request (CreateWorldAvatarWearableRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -18686,6 +20258,7 @@ class WorldApi(object):
 
 
         Keyword Args:
+            create_world_convention_request (CreateWorldConventionRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -18761,6 +20334,7 @@ class WorldApi(object):
             id (str):
 
         Keyword Args:
+            create_world_convention_accept_request (CreateWorldConventionAcceptRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -18915,6 +20489,7 @@ class WorldApi(object):
             id (str):
 
         Keyword Args:
+            create_world_convention_booth_apply_request (CreateWorldConventionBoothApplyRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -18992,6 +20567,7 @@ class WorldApi(object):
             id (str):
 
         Keyword Args:
+            create_world_convention_booth_fee_request (CreateWorldConventionBoothFeeRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -19069,6 +20645,7 @@ class WorldApi(object):
             id (str):
 
         Keyword Args:
+            create_world_convention_check_in_request (CreateWorldConventionCheckInRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -19143,6 +20720,7 @@ class WorldApi(object):
 
 
         Keyword Args:
+            create_world_convention_full_request (CreateWorldConventionFullRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -19218,6 +20796,7 @@ class WorldApi(object):
             id (str):
 
         Keyword Args:
+            create_world_convention_paid_request (CreateWorldConventionPaidRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -19295,6 +20874,7 @@ class WorldApi(object):
             id (str):
 
         Keyword Args:
+            create_world_convention_message_request (CreateWorldConventionMessageRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -19372,6 +20952,7 @@ class WorldApi(object):
             id (str):
 
         Keyword Args:
+            create_world_convention_paid_request (CreateWorldConventionPaidRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -19449,6 +21030,7 @@ class WorldApi(object):
             id (str):
 
         Keyword Args:
+            create_world_convention_seller_assign_request (CreateWorldConventionSellerAssignRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -19526,6 +21108,7 @@ class WorldApi(object):
             id (str):
 
         Keyword Args:
+            create_world_convention_seller_decide_request (CreateWorldConventionSellerDecideRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -19603,6 +21186,7 @@ class WorldApi(object):
             id (str):
 
         Keyword Args:
+            create_world_convention_withdraw_request (CreateWorldConventionWithdrawRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -19980,6 +21564,7 @@ class WorldApi(object):
 
 
         Keyword Args:
+            create_world_decor_design_request (CreateWorldDecorDesignRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -20129,6 +21714,7 @@ class WorldApi(object):
 
 
         Keyword Args:
+            create_world_decor_retract_request (CreateWorldDecorRetractRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -20440,6 +22026,7 @@ class WorldApi(object):
 
 
         Keyword Args:
+            create_world_game_package_request (CreateWorldGamePackageRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -20512,6 +22099,7 @@ class WorldApi(object):
 
 
         Keyword Args:
+            create_tcg_creator_game_request (CreateTcgCreatorGameRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -20587,6 +22175,7 @@ class WorldApi(object):
             id (str):
 
         Keyword Args:
+            create_world_game_package_publish_request (CreateWorldGamePackagePublishRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -20899,6 +22488,7 @@ class WorldApi(object):
             id (str):
 
         Keyword Args:
+            create_world_game_rating_request (CreateWorldGameRatingRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -20976,6 +22566,7 @@ class WorldApi(object):
             id (str):
 
         Keyword Args:
+            create_world_game_report_request (CreateWorldGameReportRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -21131,6 +22722,7 @@ class WorldApi(object):
 
 
         Keyword Args:
+            create_world_grail_match_request (CreateWorldGrailMatchRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -21203,6 +22795,7 @@ class WorldApi(object):
 
 
         Keyword Args:
+            create_world_hall_loan_request (CreateWorldHallLoanRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -21278,6 +22871,7 @@ class WorldApi(object):
             slug (str):
 
         Keyword Args:
+            create_world_home_ask_request (CreateWorldHomeAskRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -21355,6 +22949,7 @@ class WorldApi(object):
             slug (str):
 
         Keyword Args:
+            body_request (BodyRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -21434,6 +23029,7 @@ class WorldApi(object):
             id (str):
 
         Keyword Args:
+            create_world_home_guestbook_report_request (CreateWorldHomeGuestbookReportRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -21582,6 +23178,7 @@ class WorldApi(object):
 
 
         Keyword Args:
+            create_world_interactive_asset_request (CreateWorldInteractiveAssetRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -21654,6 +23251,7 @@ class WorldApi(object):
 
 
         Keyword Args:
+            create_world_interactive_design_request (CreateWorldInteractiveDesignRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -21957,6 +23555,7 @@ class WorldApi(object):
 
 
         Keyword Args:
+            create_world_interactive_reset_request (CreateWorldInteractiveResetRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -22018,6 +23617,7 @@ class WorldApi(object):
     def create_world_job_appraisal_answer(
         self,
         id,
+        create_world_job_appraisal_answer_request,
         **kwargs
     ):
         """Answer a price check: your estimate of the item value in CENTS and an optional note. Moves no money; the asker may accept it.  # noqa: E501
@@ -22025,11 +23625,12 @@ class WorldApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_world_job_appraisal_answer(id, async_req=True)
+        >>> thread = api.create_world_job_appraisal_answer(id, create_world_job_appraisal_answer_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             id (str):
+            create_world_job_appraisal_answer_request (CreateWorldJobAppraisalAnswerRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -22090,6 +23691,8 @@ class WorldApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['id'] = \
             id
+        kwargs['create_world_job_appraisal_answer_request'] = \
+            create_world_job_appraisal_answer_request
         return self.create_world_job_appraisal_answer_endpoint.call_with_http_info(**kwargs)
 
     def create_world_job_shift_claim(
@@ -22265,6 +23868,7 @@ class WorldApi(object):
             id (str):
 
         Keyword Args:
+            create_world_market_buy_request (CreateWorldMarketBuyRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -22329,6 +23933,7 @@ class WorldApi(object):
 
     def create_world_market_listing(
         self,
+        create_world_market_listing_request,
         **kwargs
     ):
         """List a plot for sale or rent, or a street for sale.  # noqa: E501
@@ -22336,9 +23941,11 @@ class WorldApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_world_market_listing(async_req=True)
+        >>> thread = api.create_world_market_listing(create_world_market_listing_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_world_market_listing_request (CreateWorldMarketListingRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -22397,6 +24004,8 @@ class WorldApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_world_market_listing_request'] = \
+            create_world_market_listing_request
         return self.create_world_market_listing_endpoint.call_with_http_info(**kwargs)
 
     def create_world_market_plot_rent(
@@ -22416,6 +24025,7 @@ class WorldApi(object):
             id (str):
 
         Keyword Args:
+            create_world_market_buy_request (CreateWorldMarketBuyRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -22719,6 +24329,7 @@ class WorldApi(object):
             id (str):
 
         Keyword Args:
+            create_world_party_chat_request (CreateWorldPartyChatRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -22796,6 +24407,7 @@ class WorldApi(object):
             id (str):
 
         Keyword Args:
+            user_id_request (UserIdRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -23027,6 +24639,7 @@ class WorldApi(object):
             id (str):
 
         Keyword Args:
+            user_id_request (UserIdRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -23104,6 +24717,7 @@ class WorldApi(object):
             id (str):
 
         Keyword Args:
+            user_id_request (UserIdRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -23258,6 +24872,7 @@ class WorldApi(object):
             id (str):
 
         Keyword Args:
+            create_world_party_wishlist_request (CreateWorldPartyWishlistRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -23483,6 +25098,7 @@ class WorldApi(object):
     def create_world_property_plot_photo_upload_url(
         self,
         plot_id,
+        create_world_property_plot_photo_upload_url_request,
         **kwargs
     ):
         """A presigned upload for a plot's photo (WebP/PNG/JPEG, up to 4 MB): PUT the image to uploadUrl with the same Content-Type and exact Content-Length, then store publicUrl with PUT .../photo.  # noqa: E501
@@ -23490,11 +25106,12 @@ class WorldApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_world_property_plot_photo_upload_url(plot_id, async_req=True)
+        >>> thread = api.create_world_property_plot_photo_upload_url(plot_id, create_world_property_plot_photo_upload_url_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             plot_id (str):
+            create_world_property_plot_photo_upload_url_request (CreateWorldPropertyPlotPhotoUploadUrlRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -23555,11 +25172,14 @@ class WorldApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['plot_id'] = \
             plot_id
+        kwargs['create_world_property_plot_photo_upload_url_request'] = \
+            create_world_property_plot_photo_upload_url_request
         return self.create_world_property_plot_photo_upload_url_endpoint.call_with_http_info(**kwargs)
 
     def create_world_property_plot_showroom(
         self,
         plot_id,
+        create_world_property_plot_showroom_request,
         **kwargs
     ):
         """Stand one of your showrooms on a plot you own or rent.  # noqa: E501
@@ -23567,11 +25187,12 @@ class WorldApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_world_property_plot_showroom(plot_id, async_req=True)
+        >>> thread = api.create_world_property_plot_showroom(plot_id, create_world_property_plot_showroom_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             plot_id (str):
+            create_world_property_plot_showroom_request (CreateWorldPropertyPlotShowroomRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -23632,10 +25253,13 @@ class WorldApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['plot_id'] = \
             plot_id
+        kwargs['create_world_property_plot_showroom_request'] = \
+            create_world_property_plot_showroom_request
         return self.create_world_property_plot_showroom_endpoint.call_with_http_info(**kwargs)
 
     def create_world_property_trespassed(
         self,
+        create_world_property_trespassed_request,
         **kwargs
     ):
         """Ban someone owner-wide or from one showroom.  # noqa: E501
@@ -23643,9 +25267,11 @@ class WorldApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_world_property_trespassed(async_req=True)
+        >>> thread = api.create_world_property_trespassed(create_world_property_trespassed_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_world_property_trespassed_request (CreateWorldPropertyTrespassedRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -23704,10 +25330,13 @@ class WorldApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_world_property_trespassed_request'] = \
+            create_world_property_trespassed_request
         return self.create_world_property_trespassed_endpoint.call_with_http_info(**kwargs)
 
     def create_world_space(
         self,
+        create_world_space_request,
         **kwargs
     ):
         """Open a Space (sellers only, at most two): slug, name, venue, optional membership and about.  # noqa: E501
@@ -23715,9 +25344,11 @@ class WorldApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_world_space(async_req=True)
+        >>> thread = api.create_world_space(create_world_space_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_world_space_request (CreateWorldSpaceRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -23776,11 +25407,14 @@ class WorldApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_world_space_request'] = \
+            create_world_space_request
         return self.create_world_space_endpoint.call_with_http_info(**kwargs)
 
     def create_world_space_event(
         self,
         slug,
+        create_world_space_event_request,
         **kwargs
     ):
         """As host or co-host, put an event on: title, kind, optional about, ISO start and end with offset.  # noqa: E501
@@ -23788,11 +25422,12 @@ class WorldApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_world_space_event(slug, async_req=True)
+        >>> thread = api.create_world_space_event(slug, create_world_space_event_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             slug (str):
+            create_world_space_event_request (CreateWorldSpaceEventRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -23853,12 +25488,15 @@ class WorldApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['slug'] = \
             slug
+        kwargs['create_world_space_event_request'] = \
+            create_world_space_event_request
         return self.create_world_space_event_endpoint.call_with_http_info(**kwargs)
 
     def create_world_space_event_rsvp(
         self,
         slug,
         id,
+        create_world_space_event_rsvp_request,
         **kwargs
     ):
         """Say whether you are going to an event.  # noqa: E501
@@ -23866,12 +25504,13 @@ class WorldApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_world_space_event_rsvp(slug, id, async_req=True)
+        >>> thread = api.create_world_space_event_rsvp(slug, id, create_world_space_event_rsvp_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             slug (str):
             id (str):
+            create_world_space_event_rsvp_request (CreateWorldSpaceEventRsvpRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -23934,11 +25573,14 @@ class WorldApi(object):
             slug
         kwargs['id'] = \
             id
+        kwargs['create_world_space_event_rsvp_request'] = \
+            create_world_space_event_rsvp_request
         return self.create_world_space_event_rsvp_endpoint.call_with_http_info(**kwargs)
 
     def create_world_space_invite(
         self,
         slug,
+        user_id_request,
         **kwargs
     ):
         """Invite somebody (userId) to a Space.  # noqa: E501
@@ -23946,11 +25588,12 @@ class WorldApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_world_space_invite(slug, async_req=True)
+        >>> thread = api.create_world_space_invite(slug, user_id_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             slug (str):
+            user_id_request (UserIdRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -24011,6 +25654,8 @@ class WorldApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['slug'] = \
             slug
+        kwargs['user_id_request'] = \
+            user_id_request
         return self.create_world_space_invite_endpoint.call_with_http_info(**kwargs)
 
     def create_world_space_join(
@@ -24171,6 +25816,7 @@ class WorldApi(object):
         self,
         slug,
         user_id,
+        create_world_space_request_by_user_id_request,
         **kwargs
     ):
         """As host or co-host, accept or turn down a request to join.  # noqa: E501
@@ -24178,12 +25824,13 @@ class WorldApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_world_space_request_by_user_id(slug, user_id, async_req=True)
+        >>> thread = api.create_world_space_request_by_user_id(slug, user_id, create_world_space_request_by_user_id_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             slug (str):
             user_id (str):
+            create_world_space_request_by_user_id_request (CreateWorldSpaceRequestByUserIdRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -24246,11 +25893,14 @@ class WorldApi(object):
             slug
         kwargs['user_id'] = \
             user_id
+        kwargs['create_world_space_request_by_user_id_request'] = \
+            create_world_space_request_by_user_id_request
         return self.create_world_space_request_by_user_id_endpoint.call_with_http_info(**kwargs)
 
     def create_world_space_role(
         self,
         slug,
+        create_world_space_role_request,
         **kwargs
     ):
         """As host, make a member a co-host or back to a member.  # noqa: E501
@@ -24258,11 +25908,12 @@ class WorldApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_world_space_role(slug, async_req=True)
+        >>> thread = api.create_world_space_role(slug, create_world_space_role_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             slug (str):
+            create_world_space_role_request (CreateWorldSpaceRoleRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -24323,11 +25974,14 @@ class WorldApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['slug'] = \
             slug
+        kwargs['create_world_space_role_request'] = \
+            create_world_space_role_request
         return self.create_world_space_role_endpoint.call_with_http_info(**kwargs)
 
     def create_world_staff_application_decide(
         self,
         id,
+        create_world_staff_application_decide_request,
         **kwargs
     ):
         """Accept or decline an application.  # noqa: E501
@@ -24335,11 +25989,12 @@ class WorldApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_world_staff_application_decide(id, async_req=True)
+        >>> thread = api.create_world_staff_application_decide(id, create_world_staff_application_decide_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             id (str):
+            create_world_staff_application_decide_request (CreateWorldStaffApplicationDecideRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -24400,11 +26055,14 @@ class WorldApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['id'] = \
             id
+        kwargs['create_world_staff_application_decide_request'] = \
+            create_world_staff_application_decide_request
         return self.create_world_staff_application_decide_endpoint.call_with_http_info(**kwargs)
 
     def create_world_staff_assignment_rate_worker(
         self,
         id,
+        create_world_staff_assignment_rate_worker_request,
         **kwargs
     ):
         """Rate the worker of one of your seats.  # noqa: E501
@@ -24412,11 +26070,12 @@ class WorldApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_world_staff_assignment_rate_worker(id, async_req=True)
+        >>> thread = api.create_world_staff_assignment_rate_worker(id, create_world_staff_assignment_rate_worker_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             id (str):
+            create_world_staff_assignment_rate_worker_request (CreateWorldStaffAssignmentRateWorkerRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -24477,10 +26136,13 @@ class WorldApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['id'] = \
             id
+        kwargs['create_world_staff_assignment_rate_worker_request'] = \
+            create_world_staff_assignment_rate_worker_request
         return self.create_world_staff_assignment_rate_worker_endpoint.call_with_http_info(**kwargs)
 
     def create_world_staff_posting(
         self,
+        create_world_staff_posting_request,
         **kwargs
     ):
         """Post a job: a showroom, stall or convention, pay, recurrence and rules.  # noqa: E501
@@ -24488,9 +26150,11 @@ class WorldApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_world_staff_posting(async_req=True)
+        >>> thread = api.create_world_staff_posting(create_world_staff_posting_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_world_staff_posting_request (CreateWorldStaffPostingRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -24549,11 +26213,14 @@ class WorldApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_world_staff_posting_request'] = \
+            create_world_staff_posting_request
         return self.create_world_staff_posting_endpoint.call_with_http_info(**kwargs)
 
     def create_world_staff_posting_status(
         self,
         id,
+        create_world_staff_posting_status_request,
         **kwargs
     ):
         """Open, pause or close a posting.  # noqa: E501
@@ -24561,11 +26228,12 @@ class WorldApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_world_staff_posting_status(id, async_req=True)
+        >>> thread = api.create_world_staff_posting_status(id, create_world_staff_posting_status_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             id (str):
+            create_world_staff_posting_status_request (CreateWorldStaffPostingStatusRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -24626,23 +26294,27 @@ class WorldApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['id'] = \
             id
+        kwargs['create_world_staff_posting_status_request'] = \
+            create_world_staff_posting_status_request
         return self.create_world_staff_posting_status_endpoint.call_with_http_info(**kwargs)
 
     def create_world_street_owned_upkeep_pay(
         self,
         id,
+        create_world_street_owned_upkeep_pay_request,
         **kwargs
     ):
-        """Pay your street's upkeep forward.  # noqa: E501
+        """Pay your store's street upkeep forward.  # noqa: E501
 
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_world_street_owned_upkeep_pay(id, async_req=True)
+        >>> thread = api.create_world_street_owned_upkeep_pay(id, create_world_street_owned_upkeep_pay_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             id (str):
+            create_world_street_owned_upkeep_pay_request (CreateWorldStreetOwnedUpkeepPayRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -24703,6 +26375,8 @@ class WorldApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['id'] = \
             id
+        kwargs['create_world_street_owned_upkeep_pay_request'] = \
+            create_world_street_owned_upkeep_pay_request
         return self.create_world_street_owned_upkeep_pay_endpoint.call_with_http_info(**kwargs)
 
     def create_world_venue_booking_cancel(
@@ -24785,6 +26459,7 @@ class WorldApi(object):
     def create_world_work_assignment_rate_employer(
         self,
         id,
+        create_world_work_assignment_rate_employer_request,
         **kwargs
     ):
         """Rate the employer of a public-job shift you worked: paid on time, job as described, conduct.  # noqa: E501
@@ -24792,11 +26467,12 @@ class WorldApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_world_work_assignment_rate_employer(id, async_req=True)
+        >>> thread = api.create_world_work_assignment_rate_employer(id, create_world_work_assignment_rate_employer_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             id (str):
+            create_world_work_assignment_rate_employer_request (CreateWorldWorkAssignmentRateEmployerRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -24857,6 +26533,8 @@ class WorldApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['id'] = \
             id
+        kwargs['create_world_work_assignment_rate_employer_request'] = \
+            create_world_work_assignment_rate_employer_request
         return self.create_world_work_assignment_rate_employer_endpoint.call_with_http_info(**kwargs)
 
     def create_world_work_posting_apply(
@@ -24876,6 +26554,7 @@ class WorldApi(object):
             id (str):
 
         Keyword Args:
+            create_video_request_decline_request (CreateVideoRequestDeclineRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -25180,6 +26859,7 @@ class WorldApi(object):
     def delete_spatial_scene_node(
         self,
         id,
+        delete_spatial_scene_node_request,
         **kwargs
     ):
         """Remove units (by id, up to 500) from one of your warehouse rooms.  # noqa: E501
@@ -25187,11 +26867,12 @@ class WorldApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.delete_spatial_scene_node(id, async_req=True)
+        >>> thread = api.delete_spatial_scene_node(id, delete_spatial_scene_node_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             id (str):
+            delete_spatial_scene_node_request (DeleteSpatialSceneNodeRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -25252,11 +26933,14 @@ class WorldApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['id'] = \
             id
+        kwargs['delete_spatial_scene_node_request'] = \
+            delete_spatial_scene_node_request
         return self.delete_spatial_scene_node_endpoint.call_with_http_info(**kwargs)
 
     def delete_spatial_scene_warehouse_stock(
         self,
         id,
+        delete_spatial_scene_warehouse_stock_request,
         **kwargs
     ):
         """Take an inventory item (or unit) off its rack.  # noqa: E501
@@ -25264,11 +26948,12 @@ class WorldApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.delete_spatial_scene_warehouse_stock(id, async_req=True)
+        >>> thread = api.delete_spatial_scene_warehouse_stock(id, delete_spatial_scene_warehouse_stock_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             id (str):
+            delete_spatial_scene_warehouse_stock_request (DeleteSpatialSceneWarehouseStockRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -25329,6 +27014,8 @@ class WorldApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['id'] = \
             id
+        kwargs['delete_spatial_scene_warehouse_stock_request'] = \
+            delete_spatial_scene_warehouse_stock_request
         return self.delete_spatial_scene_warehouse_stock_endpoint.call_with_http_info(**kwargs)
 
     def delete_spatial_street_request(
@@ -25660,6 +27347,7 @@ class WorldApi(object):
             id (str):
 
         Keyword Args:
+            delete_world_experience_request (DeleteWorldExperienceRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -26436,6 +28124,7 @@ class WorldApi(object):
     def delete_world_property_trespassed(
         self,
         user_id,
+        place,
         **kwargs
     ):
         """Lift a ban.  # noqa: E501
@@ -26443,11 +28132,12 @@ class WorldApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.delete_world_property_trespassed(user_id, async_req=True)
+        >>> thread = api.delete_world_property_trespassed(user_id, place, async_req=True)
         >>> result = thread.get()
 
         Args:
             user_id (str):
+            place (str):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -26508,6 +28198,8 @@ class WorldApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['user_id'] = \
             user_id
+        kwargs['place'] = \
+            place
         return self.delete_world_property_trespassed_endpoint.call_with_http_info(**kwargs)
 
     def delete_world_space(
@@ -30095,6 +31787,7 @@ class WorldApi(object):
             id (str):
 
         Keyword Args:
+            days (float): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -30249,6 +31942,8 @@ class WorldApi(object):
             kind (str):
 
         Keyword Args:
+            id (str): [optional]
+            name (str): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -32641,6 +34336,161 @@ class WorldApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         return self.get_world_staff_reputation_endpoint.call_with_http_info(**kwargs)
 
+    def get_world_stand(
+        self,
+        kind,
+        id,
+        **kwargs
+    ):
+        """The stands of one of your places: kind plot (the showroom standing on it; none = no stands) or showroom. Same fields as /api/v1/world/stands/shop.  # noqa: E501
+
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.get_world_stand(kind, id, async_req=True)
+        >>> result = thread.get()
+
+        Args:
+            kind (str):
+            id (str):
+
+        Keyword Args:
+            storefront_id (str): Which store (else X-Storefront-Id, else your default store).. [optional]
+            _return_http_data_only (bool): response data without head status
+                code and headers. Default is True.
+            _preload_content (bool): if False, the urllib3.HTTPResponse object
+                will be returned without reading/decoding response data.
+                Default is True.
+            _request_timeout (int/float/tuple): timeout setting for this request. If
+                one number provided, it will be total request timeout. It can also
+                be a pair (tuple) of (connection, read) timeouts.
+                Default is None.
+            _check_input_type (bool): specifies if type checking
+                should be done one the data sent to the server.
+                Default is True.
+            _check_return_type (bool): specifies if type checking
+                should be done one the data received from the server.
+                Default is True.
+            _spec_property_naming (bool): True if the variable names in the input data
+                are serialized names, as specified in the OpenAPI document.
+                False if the variable names in the input data
+                are pythonic names, e.g. snake case (default)
+            _content_type (str/None): force body content-type.
+                Default is None and content-type will be predicted by allowed
+                content-types and body.
+            _host_index (int/None): specifies the index of the server
+                that we want to use.
+                Default is read from the configuration.
+            async_req (bool): execute request asynchronously
+
+        Returns:
+            GetWorldStandResponse
+                If the method is called asynchronously, returns the request
+                thread.
+        """
+        kwargs['async_req'] = kwargs.get(
+            'async_req', False
+        )
+        kwargs['_return_http_data_only'] = kwargs.get(
+            '_return_http_data_only', True
+        )
+        kwargs['_preload_content'] = kwargs.get(
+            '_preload_content', True
+        )
+        kwargs['_request_timeout'] = kwargs.get(
+            '_request_timeout', None
+        )
+        kwargs['_check_input_type'] = kwargs.get(
+            '_check_input_type', True
+        )
+        kwargs['_check_return_type'] = kwargs.get(
+            '_check_return_type', True
+        )
+        kwargs['_spec_property_naming'] = kwargs.get(
+            '_spec_property_naming', False
+        )
+        kwargs['_content_type'] = kwargs.get(
+            '_content_type')
+        kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['kind'] = \
+            kind
+        kwargs['id'] = \
+            id
+        return self.get_world_stand_endpoint.call_with_http_info(**kwargs)
+
+    def get_world_stand_shop(
+        self,
+        **kwargs
+    ):
+        """The stands of your shop (its primary showroom's visible fixtures, in order): index (what a drop's world.boothSpotIndex stores), name, display, units and capacity, whether another of your drops already stands there (takenBy) and priceCents (null: your own place costs nothing extra).  # noqa: E501
+
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.get_world_stand_shop(async_req=True)
+        >>> result = thread.get()
+
+
+        Keyword Args:
+            storefront_id (str): Which store (else X-Storefront-Id, else your default store).. [optional]
+            _return_http_data_only (bool): response data without head status
+                code and headers. Default is True.
+            _preload_content (bool): if False, the urllib3.HTTPResponse object
+                will be returned without reading/decoding response data.
+                Default is True.
+            _request_timeout (int/float/tuple): timeout setting for this request. If
+                one number provided, it will be total request timeout. It can also
+                be a pair (tuple) of (connection, read) timeouts.
+                Default is None.
+            _check_input_type (bool): specifies if type checking
+                should be done one the data sent to the server.
+                Default is True.
+            _check_return_type (bool): specifies if type checking
+                should be done one the data received from the server.
+                Default is True.
+            _spec_property_naming (bool): True if the variable names in the input data
+                are serialized names, as specified in the OpenAPI document.
+                False if the variable names in the input data
+                are pythonic names, e.g. snake case (default)
+            _content_type (str/None): force body content-type.
+                Default is None and content-type will be predicted by allowed
+                content-types and body.
+            _host_index (int/None): specifies the index of the server
+                that we want to use.
+                Default is read from the configuration.
+            async_req (bool): execute request asynchronously
+
+        Returns:
+            GetWorldStandResponse
+                If the method is called asynchronously, returns the request
+                thread.
+        """
+        kwargs['async_req'] = kwargs.get(
+            'async_req', False
+        )
+        kwargs['_return_http_data_only'] = kwargs.get(
+            '_return_http_data_only', True
+        )
+        kwargs['_preload_content'] = kwargs.get(
+            '_preload_content', True
+        )
+        kwargs['_request_timeout'] = kwargs.get(
+            '_request_timeout', None
+        )
+        kwargs['_check_input_type'] = kwargs.get(
+            '_check_input_type', True
+        )
+        kwargs['_check_return_type'] = kwargs.get(
+            '_check_return_type', True
+        )
+        kwargs['_spec_property_naming'] = kwargs.get(
+            '_spec_property_naming', False
+        )
+        kwargs['_content_type'] = kwargs.get(
+            '_content_type')
+        kwargs['_host_index'] = kwargs.get('_host_index')
+        return self.get_world_stand_shop_endpoint.call_with_http_info(**kwargs)
+
     def get_world_street_fund(
         self,
         slug,
@@ -32723,7 +34573,7 @@ class WorldApi(object):
         id,
         **kwargs
     ):
-        """A street you own: tenants, applications, upkeep, look, fund.  # noqa: E501
+        """A street your store owns: tenants, applications, upkeep, look, fund, and the owning `store`.  # noqa: E501
 
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
@@ -33024,6 +34874,8 @@ class WorldApi(object):
     def get_world_venue_quote(
         self,
         id,
+        starts_on,
+        ends_on,
         **kwargs
     ):
         """What a hall costs for those days (startsOn, endsOn), the full-refund date, and whether it is free.  # noqa: E501
@@ -33031,11 +34883,13 @@ class WorldApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.get_world_venue_quote(id, async_req=True)
+        >>> thread = api.get_world_venue_quote(id, starts_on, ends_on, async_req=True)
         >>> result = thread.get()
 
         Args:
             id (str):
+            starts_on (str):
+            ends_on (str):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -33096,6 +34950,10 @@ class WorldApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['id'] = \
             id
+        kwargs['starts_on'] = \
+            starts_on
+        kwargs['ends_on'] = \
+            ends_on
         return self.get_world_venue_quote_endpoint.call_with_http_info(**kwargs)
 
     def get_world_wallet(
@@ -33476,6 +35334,11 @@ class WorldApi(object):
 
         Keyword Args:
             storefront_id (str): Which store (else X-Storefront-Id, else your default store).. [optional]
+            q (str): [optional]
+            brand (str): [optional]
+            category (str): [optional]
+            condition (str): [optional]
+            listed (str): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -33775,6 +35638,8 @@ class WorldApi(object):
             id (str):
 
         Keyword Args:
+            q (str): [optional]
+            limit (float): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -34661,6 +36526,7 @@ class WorldApi(object):
             id (str):
 
         Keyword Args:
+            _with (str): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -35314,6 +37180,7 @@ class WorldApi(object):
 
 
         Keyword Args:
+            pair (str): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -36472,6 +38339,17 @@ class WorldApi(object):
 
 
         Keyword Args:
+            role (str): [optional]
+            rail (str): [optional]
+            basis (str): [optional]
+            place (str): [optional]
+            min_pay_cents (float): [optional]
+            min_employer_rep (float): [optional]
+            after (str): [optional]
+            before (str): [optional]
+            q (str): [optional]
+            sort (str): [optional]
+            limit (float): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -36616,6 +38494,17 @@ class WorldApi(object):
 
 
         Keyword Args:
+            kind (str): [optional]
+            mode (str): [optional]
+            street (str): [optional]
+            theme (str): [optional]
+            min_price (float): [optional]
+            max_price (float): [optional]
+            size (str): [optional]
+            traffic (str): [optional]
+            sort (str): [optional]
+            offset (float): [optional]
+            limit (float): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -37376,6 +39265,8 @@ class WorldApi(object):
 
 
         Keyword Args:
+            kind (str): [optional]
+            limit (float): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -37736,6 +39627,7 @@ class WorldApi(object):
 
 
         Keyword Args:
+            listing_ids (str): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -38101,6 +39993,7 @@ class WorldApi(object):
 
 
         Keyword Args:
+            venue (str): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -38173,6 +40066,7 @@ class WorldApi(object):
 
 
         Keyword Args:
+            posting_id (str): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -38821,6 +40715,8 @@ class WorldApi(object):
 
 
         Keyword Args:
+            _from (str): [optional]
+            to (str): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -38881,6 +40777,7 @@ class WorldApi(object):
 
     def update_showroom(
         self,
+        update_showroom_request,
         **kwargs
     ):
         """Replace the whole showroom layout (room, fixtures, placements, settings). Validated as a whole: every item must be this store's, every pin must fit its fixture, no two pins share a slot. Send If-Match (or expectedVersion) to refuse with 409 version_conflict if it changed meanwhile.  # noqa: E501
@@ -38888,9 +40785,11 @@ class WorldApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.update_showroom(async_req=True)
+        >>> thread = api.update_showroom(update_showroom_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            update_showroom_request (UpdateShowroomRequest):
 
         Keyword Args:
             storefront_id (str): Which store (else X-Storefront-Id, else your default store).. [optional]
@@ -38950,10 +40849,13 @@ class WorldApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['update_showroom_request'] = \
+            update_showroom_request
         return self.update_showroom_endpoint.call_with_http_info(**kwargs)
 
     def update_showroom2(
         self,
+        update_showroom2_request,
         **kwargs
     ):
         """Apply showroom ops in order, all or nothing: place, move, remove, fill (from a category / tag / brand / collection / search, in price, age, value or title order), sort, clear, add_fixture, update_fixture, remove_fixture, set_room, set_settings. Idempotent; refusals name the op (details.opIndex) with codes slot_occupied, item_not_in_store, fixture_capacity, unknown_fixture, unknown_display, version_conflict.  # noqa: E501
@@ -38961,9 +40863,11 @@ class WorldApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.update_showroom2(async_req=True)
+        >>> thread = api.update_showroom2(update_showroom2_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            update_showroom2_request (UpdateShowroom2Request):
 
         Keyword Args:
             storefront_id (str): Which store (else X-Storefront-Id, else your default store).. [optional]
@@ -39023,11 +40927,14 @@ class WorldApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['update_showroom2_request'] = \
+            update_showroom2_request
         return self.update_showroom2_endpoint.call_with_http_info(**kwargs)
 
     def update_showroom3(
         self,
         id,
+        update_showroom2_request,
         **kwargs
     ):
         """Apply ops to one showroom in order, all or nothing (the same ops as PATCH /api/v1/showroom).  # noqa: E501
@@ -39035,11 +40942,12 @@ class WorldApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.update_showroom3(id, async_req=True)
+        >>> thread = api.update_showroom3(id, update_showroom2_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             id (str):
+            update_showroom2_request (UpdateShowroom2Request):
 
         Keyword Args:
             storefront_id (str): Which store (else X-Storefront-Id, else your default store).. [optional]
@@ -39101,11 +41009,14 @@ class WorldApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['id'] = \
             id
+        kwargs['update_showroom2_request'] = \
+            update_showroom2_request
         return self.update_showroom3_endpoint.call_with_http_info(**kwargs)
 
     def update_showroom_by_id(
         self,
         id,
+        update_showroom_request,
         **kwargs
     ):
         """Replace one showroom's whole layout. If-Match (or expectedVersion) refuses with 409 version_conflict on a concurrent edit.  # noqa: E501
@@ -39113,11 +41024,12 @@ class WorldApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.update_showroom_by_id(id, async_req=True)
+        >>> thread = api.update_showroom_by_id(id, update_showroom_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             id (str):
+            update_showroom_request (UpdateShowroomRequest):
 
         Keyword Args:
             storefront_id (str): Which store (else X-Storefront-Id, else your default store).. [optional]
@@ -39179,6 +41091,8 @@ class WorldApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['id'] = \
             id
+        kwargs['update_showroom_request'] = \
+            update_showroom_request
         return self.update_showroom_by_id_endpoint.call_with_http_info(**kwargs)
 
     def update_spatial_scene_cosmetic(
@@ -39262,6 +41176,7 @@ class WorldApi(object):
         self,
         id,
         node_id,
+        update_spatial_scene_node_request,
         **kwargs
     ):
         """Move a rack in one of your warehouse rooms (position in metres).  # noqa: E501
@@ -39269,12 +41184,13 @@ class WorldApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.update_spatial_scene_node(id, node_id, async_req=True)
+        >>> thread = api.update_spatial_scene_node(id, node_id, update_spatial_scene_node_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             id (str):
             node_id (str):
+            update_spatial_scene_node_request (UpdateSpatialSceneNodeRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -39337,6 +41253,8 @@ class WorldApi(object):
             id
         kwargs['node_id'] = \
             node_id
+        kwargs['update_spatial_scene_node_request'] = \
+            update_spatial_scene_node_request
         return self.update_spatial_scene_node_endpoint.call_with_http_info(**kwargs)
 
     def update_spatial_scene_setting(
@@ -39356,6 +41274,7 @@ class WorldApi(object):
             id (str):
 
         Keyword Args:
+            update_spatial_scene_setting_request (UpdateSpatialSceneSettingRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -39419,6 +41338,7 @@ class WorldApi(object):
     def update_spatial_scene_shop_layout(
         self,
         id,
+        update_spatial_scene_shop_layout_request,
         **kwargs
     ):
         """Save your shop room's sections and displays (validated server-side; the response is the stored layout).  # noqa: E501
@@ -39426,11 +41346,12 @@ class WorldApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.update_spatial_scene_shop_layout(id, async_req=True)
+        >>> thread = api.update_spatial_scene_shop_layout(id, update_spatial_scene_shop_layout_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             id (str):
+            update_spatial_scene_shop_layout_request (UpdateSpatialSceneShopLayoutRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -39491,11 +41412,14 @@ class WorldApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['id'] = \
             id
+        kwargs['update_spatial_scene_shop_layout_request'] = \
+            update_spatial_scene_shop_layout_request
         return self.update_spatial_scene_shop_layout_endpoint.call_with_http_info(**kwargs)
 
     def update_spatial_scene_window(
         self,
         id,
+        update_brand_drop_listing_request,
         **kwargs
     ):
         """Choose up to three of your live Crossly listings for the street window of your shop, in slot order. Picks that sell drop out and the newest fill in; an empty list goes back to newest first.  # noqa: E501
@@ -39503,11 +41427,12 @@ class WorldApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.update_spatial_scene_window(id, async_req=True)
+        >>> thread = api.update_spatial_scene_window(id, update_brand_drop_listing_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             id (str):
+            update_brand_drop_listing_request (UpdateBrandDropListingRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -39568,6 +41493,8 @@ class WorldApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['id'] = \
             id
+        kwargs['update_brand_drop_listing_request'] = \
+            update_brand_drop_listing_request
         return self.update_spatial_scene_window_endpoint.call_with_http_info(**kwargs)
 
     def update_spatial_street_decor(
@@ -39650,6 +41577,7 @@ class WorldApi(object):
     def update_spatial_street_owned(
         self,
         id,
+        update_spatial_street_owned_request,
         **kwargs
     ):
         """Who may open a shop on a street you own (open, apply or invite).  # noqa: E501
@@ -39657,11 +41585,12 @@ class WorldApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.update_spatial_street_owned(id, async_req=True)
+        >>> thread = api.update_spatial_street_owned(id, update_spatial_street_owned_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             id (str):
+            update_spatial_street_owned_request (UpdateSpatialStreetOwnedRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -39722,10 +41651,13 @@ class WorldApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['id'] = \
             id
+        kwargs['update_spatial_street_owned_request'] = \
+            update_spatial_street_owned_request
         return self.update_spatial_street_owned_endpoint.call_with_http_info(**kwargs)
 
     def update_world_attendant(
         self,
+        update_world_attendant_request,
         **kwargs
     ):
         """Create or replace your AI attendant (BYOK: switching it on needs your AI key).  # noqa: E501
@@ -39733,9 +41665,11 @@ class WorldApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.update_world_attendant(async_req=True)
+        >>> thread = api.update_world_attendant(update_world_attendant_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            update_world_attendant_request (UpdateWorldAttendantRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -39794,6 +41728,8 @@ class WorldApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['update_world_attendant_request'] = \
+            update_world_attendant_request
         return self.update_world_attendant_endpoint.call_with_http_info(**kwargs)
 
     def update_world_avatar_identity(
@@ -39810,6 +41746,7 @@ class WorldApi(object):
 
 
         Keyword Args:
+            update_world_avatar_identity_request (UpdateWorldAvatarIdentityRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -39882,6 +41819,7 @@ class WorldApi(object):
 
 
         Keyword Args:
+            update_world_avatar_look_request (UpdateWorldAvatarLookRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -40026,6 +41964,7 @@ class WorldApi(object):
 
 
         Keyword Args:
+            update_world_capability_wear_request (UpdateWorldCapabilityWearRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -40179,6 +42118,7 @@ class WorldApi(object):
 
 
         Keyword Args:
+            update_world_control_request (UpdateWorldControlRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -40254,6 +42194,7 @@ class WorldApi(object):
             id (str):
 
         Keyword Args:
+            update_world_convention_hall_request (UpdateWorldConventionHallRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -40331,6 +42272,7 @@ class WorldApi(object):
             id (str):
 
         Keyword Args:
+            update_brand_drop_listing_request (UpdateBrandDropListingRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -40408,6 +42350,7 @@ class WorldApi(object):
             id (str):
 
         Keyword Args:
+            update_world_convention_status_request (UpdateWorldConventionStatusRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -40485,6 +42428,7 @@ class WorldApi(object):
             id (str):
 
         Keyword Args:
+            enabled_request (EnabledRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -40636,6 +42580,7 @@ class WorldApi(object):
 
 
         Keyword Args:
+            update_world_fit_value_share_request (UpdateWorldFitValueShareRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -40708,6 +42653,7 @@ class WorldApi(object):
 
 
         Keyword Args:
+            update_world_home_request (UpdateWorldHomeRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -40857,6 +42803,7 @@ class WorldApi(object):
 
 
         Keyword Args:
+            update_world_home_layout_request (UpdateWorldHomeLayoutRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -40932,6 +42879,7 @@ class WorldApi(object):
             slug (str):
 
         Keyword Args:
+            update_world_home_layout_request (UpdateWorldHomeLayoutRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -41009,6 +42957,7 @@ class WorldApi(object):
             id (str):
 
         Keyword Args:
+            update_world_interactive_design_draft_request (UpdateWorldInteractiveDesignDraftRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -41086,6 +43035,7 @@ class WorldApi(object):
             id (str):
 
         Keyword Args:
+            enabled_request (EnabledRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -41307,6 +43257,7 @@ class WorldApi(object):
     def update_world_property_plot_photo(
         self,
         plot_id,
+        update_world_property_plot_photo_request,
         **kwargs
     ):
         """Store a plot's photo: an image of its frontage you uploaded through POST .../photo/upload-url, a render (buildKey must be the plot's current one) or an in-world capture.  # noqa: E501
@@ -41314,11 +43265,12 @@ class WorldApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.update_world_property_plot_photo(plot_id, async_req=True)
+        >>> thread = api.update_world_property_plot_photo(plot_id, update_world_property_plot_photo_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             plot_id (str):
+            update_world_property_plot_photo_request (UpdateWorldPropertyPlotPhotoRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -41379,11 +43331,14 @@ class WorldApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['plot_id'] = \
             plot_id
+        kwargs['update_world_property_plot_photo_request'] = \
+            update_world_property_plot_photo_request
         return self.update_world_property_plot_photo_endpoint.call_with_http_info(**kwargs)
 
     def update_world_property_renting(
         self,
         lease_id,
+        update_world_property_renting_request,
         **kwargs
     ):
         """Turn weekly autopay on or off (card leases).  # noqa: E501
@@ -41391,11 +43346,12 @@ class WorldApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.update_world_property_renting(lease_id, async_req=True)
+        >>> thread = api.update_world_property_renting(lease_id, update_world_property_renting_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             lease_id (str):
+            update_world_property_renting_request (UpdateWorldPropertyRentingRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -41456,6 +43412,8 @@ class WorldApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['lease_id'] = \
             lease_id
+        kwargs['update_world_property_renting_request'] = \
+            update_world_property_renting_request
         return self.update_world_property_renting_endpoint.call_with_http_info(**kwargs)
 
     def update_world_quest_pin(
@@ -41615,6 +43573,7 @@ class WorldApi(object):
     def update_world_space(
         self,
         slug,
+        update_world_space_request,
         **kwargs
     ):
         """As host, change a Space name, about or membership.  # noqa: E501
@@ -41622,11 +43581,12 @@ class WorldApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.update_world_space(slug, async_req=True)
+        >>> thread = api.update_world_space(slug, update_world_space_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             slug (str):
+            update_world_space_request (UpdateWorldSpaceRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -41687,6 +43647,8 @@ class WorldApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['slug'] = \
             slug
+        kwargs['update_world_space_request'] = \
+            update_world_space_request
         return self.update_world_space_endpoint.call_with_http_info(**kwargs)
 
     def update_world_space_holder_gate(
@@ -41769,6 +43731,7 @@ class WorldApi(object):
     def update_world_staff_posting(
         self,
         id,
+        create_world_staff_posting_request,
         **kwargs
     ):
         """Replace a posting; its future unstaffed shifts are re-made.  # noqa: E501
@@ -41776,11 +43739,12 @@ class WorldApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.update_world_staff_posting(id, async_req=True)
+        >>> thread = api.update_world_staff_posting(id, create_world_staff_posting_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             id (str):
+            create_world_staff_posting_request (CreateWorldStaffPostingRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -41841,6 +43805,8 @@ class WorldApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['id'] = \
             id
+        kwargs['create_world_staff_posting_request'] = \
+            create_world_staff_posting_request
         return self.update_world_staff_posting_endpoint.call_with_http_info(**kwargs)
 
     def update_world_stall_booking_booth(
@@ -41923,18 +43889,20 @@ class WorldApi(object):
     def update_world_street_owned_theme(
         self,
         id,
+        update_world_street_owned_theme_request,
         **kwargs
     ):
-        """Set your street's theme.  # noqa: E501
+        """Set your store's street theme.  # noqa: E501
 
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.update_world_street_owned_theme(id, async_req=True)
+        >>> thread = api.update_world_street_owned_theme(id, update_world_street_owned_theme_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             id (str):
+            update_world_street_owned_theme_request (UpdateWorldStreetOwnedThemeRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -41995,5 +43963,7 @@ class WorldApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['id'] = \
             id
+        kwargs['update_world_street_owned_theme_request'] = \
+            update_world_street_owned_theme_request
         return self.update_world_street_owned_theme_endpoint.call_with_http_info(**kwargs)
 

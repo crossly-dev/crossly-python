@@ -56,8 +56,8 @@ class ListGameCouponsItem(ModelNormal):
 
     allowed_values = {
         ('status',): {
-            'LIVE': "live",
             'EXPIRED': "expired",
+            'LIVE': "live",
             'REDEEMED': "redeemed",
         },
     }

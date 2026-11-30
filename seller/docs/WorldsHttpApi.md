@@ -26,6 +26,7 @@ import crossly
 from crossly.api import worlds_http_api
 from crossly.model.world.create_world_experience_http_domain_response import CreateWorldExperienceHttpDomainResponse
 from crossly.model.common.error import Error
+from crossly.model.world.create_world_experience_http_domain_request import CreateWorldExperienceHttpDomainRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -48,11 +49,24 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = worlds_http_api.WorldsHttpApi(api_client)
     experience_id = "experienceId_example" # str | 
+    create_world_experience_http_domain_request = CreateWorldExperienceHttpDomainRequest(
+        domain="domain_example",
+        reason="reason_example",
+    ) # CreateWorldExperienceHttpDomainRequest |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # Declare a domain server scripts may call (example.com or *.example.com). It is reviewed by a person before it works.
         api_response = api_instance.create_world_experience_http_domain(experience_id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling WorldsHttpApi->create_world_experience_http_domain: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Declare a domain server scripts may call (example.com or *.example.com). It is reviewed by a person before it works.
+        api_response = api_instance.create_world_experience_http_domain(experience_id, create_world_experience_http_domain_request=create_world_experience_http_domain_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldsHttpApi->create_world_experience_http_domain: %s\n" % e)
@@ -64,6 +78,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **str**|  |
+ **create_world_experience_http_domain_request** | **CreateWorldExperienceHttpDomainRequest**|  | [optional]
 
 ### Return type
 
@@ -75,7 +90,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -358,6 +373,7 @@ import crossly
 from crossly.api import worlds_http_api
 from crossly.model.world.update_world_experience_http_secret_response import UpdateWorldExperienceHttpSecretResponse
 from crossly.model.common.error import Error
+from crossly.model.world.update_world_experience_http_secret_request import UpdateWorldExperienceHttpSecretRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -381,11 +397,26 @@ with crossly.ApiClient(configuration) as api_client:
     api_instance = worlds_http_api.WorldsHttpApi(api_client)
     experience_id = "experienceId_example" # str | 
     name = "name_example" # str | 
+    update_world_experience_http_secret_request = UpdateWorldExperienceHttpSecretRequest(
+        value="value_example",
+        hosts=[
+            "hosts_example",
+        ],
+    ) # UpdateWorldExperienceHttpSecretRequest |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # Set a secret (UPPER_SNAKE name). Scripts reference it as Http.secret(\"NAME\"); the value is never returned.
         api_response = api_instance.update_world_experience_http_secret(experience_id, name)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling WorldsHttpApi->update_world_experience_http_secret: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Set a secret (UPPER_SNAKE name). Scripts reference it as Http.secret(\"NAME\"); the value is never returned.
+        api_response = api_instance.update_world_experience_http_secret(experience_id, name, update_world_experience_http_secret_request=update_world_experience_http_secret_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldsHttpApi->update_world_experience_http_secret: %s\n" % e)
@@ -398,6 +429,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **str**|  |
  **name** | **str**|  |
+ **update_world_experience_http_secret_request** | **UpdateWorldExperienceHttpSecretRequest**|  | [optional]
 
 ### Return type
 
@@ -409,7 +441,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 

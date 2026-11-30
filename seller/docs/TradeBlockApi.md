@@ -99,7 +99,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_trade_block_evolution_recipe**
-> CreateTradeBlockEvolutionRecipeResponse create_trade_block_evolution_recipe()
+> CreateTradeBlockEvolutionRecipeResponse create_trade_block_evolution_recipe(create_trade_block_evolution_recipe_request)
 
 Author a Trade Evolution recipe (a graded item or pair that, when swapped, unlocks a cosmetic you designed). Born unreviewed until ops approves.
 
@@ -113,6 +113,7 @@ import crossly
 from crossly.api import trade_block_api
 from crossly.model.trade.create_trade_block_evolution_recipe_response import CreateTradeBlockEvolutionRecipeResponse
 from crossly.model.common.error import Error
+from crossly.model.trade.create_trade_block_evolution_recipe_request import CreateTradeBlockEvolutionRecipeRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -134,11 +135,26 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = trade_block_api.TradeBlockApi(api_client)
+    create_trade_block_evolution_recipe_request = CreateTradeBlockEvolutionRecipeRequest(
+        name="name_example",
+        input_a=CreateTradeBlockEvolutionRecipeRequestInputA(
+            variant_id="variant_id_example",
+            condition="condition_example",
+            grade_key="grade_key_example",
+        ),
+        output_cosmetic_id="output_cosmetic_id_example",
+        note="note_example",
+        input_b=CreateTradeBlockEvolutionRecipeRequestInputB(
+            variant_id="variant_id_example",
+            condition="condition_example",
+            grade_key="grade_key_example",
+        ),
+    ) # CreateTradeBlockEvolutionRecipeRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Author a Trade Evolution recipe (a graded item or pair that, when swapped, unlocks a cosmetic you designed). Born unreviewed until ops approves.
-        api_response = api_instance.create_trade_block_evolution_recipe()
+        api_response = api_instance.create_trade_block_evolution_recipe(create_trade_block_evolution_recipe_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling TradeBlockApi->create_trade_block_evolution_recipe: %s\n" % e)
@@ -146,7 +162,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_trade_block_evolution_recipe_request** | **CreateTradeBlockEvolutionRecipeRequest**|  |
 
 ### Return type
 
@@ -158,7 +177,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -177,7 +196,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_trade_block_offer_respond**
-> CreateTradeBlockOfferRespondResponse create_trade_block_offer_respond(id)
+> CreateTradeBlockOfferRespondResponse create_trade_block_offer_respond(id, create_trade_block_offer_respond_request)
 
 Accept, decline, counter, or withdraw a Trade Block offer.
 
@@ -189,6 +208,7 @@ Accept, decline, counter, or withdraw a Trade Block offer.
 import time
 import crossly
 from crossly.api import trade_block_api
+from crossly.model.trade.create_trade_block_offer_respond_request import CreateTradeBlockOfferRespondRequest
 from crossly.model.common.error import Error
 from crossly.model.trade.create_trade_block_offer_respond_response import CreateTradeBlockOfferRespondResponse
 from pprint import pprint
@@ -213,11 +233,18 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = trade_block_api.TradeBlockApi(api_client)
     id = "id_example" # str | 
+    create_trade_block_offer_respond_request = CreateTradeBlockOfferRespondRequest(
+        action="action_example",
+        stripe_payment_method_id="stripe_payment_method_id_example",
+        cash_cents=None,
+        cash_payer="responder",
+        note="note_example",
+    ) # CreateTradeBlockOfferRespondRequest | 
 
     # example passing only required values which don't have defaults set
     try:
         # Accept, decline, counter, or withdraw a Trade Block offer.
-        api_response = api_instance.create_trade_block_offer_respond(id)
+        api_response = api_instance.create_trade_block_offer_respond(id, create_trade_block_offer_respond_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling TradeBlockApi->create_trade_block_offer_respond: %s\n" % e)
@@ -229,6 +256,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **create_trade_block_offer_respond_request** | **CreateTradeBlockOfferRespondRequest**|  |
 
 ### Return type
 
@@ -240,7 +268,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -341,7 +369,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_trade_block_post_offer**
-> IdResponse create_trade_block_post_offer(id)
+> IdResponse create_trade_block_post_offer(id, create_trade_block_post_offer_request)
 
 Respond to a post with a concrete swap: items on each side (0..N), optional cash.
 
@@ -354,6 +382,7 @@ import time
 import crossly
 from crossly.api import trade_block_api
 from crossly.model.common.id_response import IdResponse
+from crossly.model.trade.create_trade_block_post_offer_request import CreateTradeBlockPostOfferRequest
 from crossly.model.common.error import Error
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -377,11 +406,33 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = trade_block_api.TradeBlockApi(api_client)
     id = "id_example" # str | 
+    create_trade_block_post_offer_request = CreateTradeBlockPostOfferRequest(
+        proposer_stripe_payment_method_id="proposer_stripe_payment_method_id_example",
+        cash_cents=None,
+        cash_payer="responder",
+        note="note_example",
+        from_items=[
+            CreateTradeBlockPostOfferRequestFromItems(
+                variant_id="variant_id_example",
+                condition="condition_example",
+                grade_key="grade_key_example",
+                portfolio_id="portfolio_id_example",
+            ),
+        ],
+        to_items=[
+            CreateTradeBlockPostOfferRequestFromItems(
+                variant_id="variant_id_example",
+                condition="condition_example",
+                grade_key="grade_key_example",
+                portfolio_id="portfolio_id_example",
+            ),
+        ],
+    ) # CreateTradeBlockPostOfferRequest | 
 
     # example passing only required values which don't have defaults set
     try:
         # Respond to a post with a concrete swap: items on each side (0..N), optional cash.
-        api_response = api_instance.create_trade_block_post_offer(id)
+        api_response = api_instance.create_trade_block_post_offer(id, create_trade_block_post_offer_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling TradeBlockApi->create_trade_block_post_offer: %s\n" % e)
@@ -393,6 +444,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **create_trade_block_post_offer_request** | **CreateTradeBlockPostOfferRequest**|  |
 
 ### Return type
 
@@ -404,7 +456,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -423,7 +475,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_trade_block_set_recipe**
-> CreateTradeBlockSetRecipeResponse create_trade_block_set_recipe()
+> CreateTradeBlockSetRecipeResponse create_trade_block_set_recipe(create_trade_block_set_recipe_request)
 
 Author a set-completion recipe (a set of items that, once assembled through trading, unlocks a set-master cosmetic you designed). Born unreviewed until ops approves.
 
@@ -437,6 +489,7 @@ import crossly
 from crossly.api import trade_block_api
 from crossly.model.common.error import Error
 from crossly.model.trade.create_trade_block_set_recipe_response import CreateTradeBlockSetRecipeResponse
+from crossly.model.trade.create_trade_block_set_recipe_request import CreateTradeBlockSetRecipeRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -458,11 +511,23 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = trade_block_api.TradeBlockApi(api_client)
+    create_trade_block_set_recipe_request = CreateTradeBlockSetRecipeRequest(
+        name="name_example",
+        members=[
+            CreateTradeBlockEvolutionRecipeRequestInputA(
+                variant_id="variant_id_example",
+                condition="condition_example",
+                grade_key="grade_key_example",
+            ),
+        ],
+        output_cosmetic_id="output_cosmetic_id_example",
+        note="note_example",
+    ) # CreateTradeBlockSetRecipeRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Author a set-completion recipe (a set of items that, once assembled through trading, unlocks a set-master cosmetic you designed). Born unreviewed until ops approves.
-        api_response = api_instance.create_trade_block_set_recipe()
+        api_response = api_instance.create_trade_block_set_recipe(create_trade_block_set_recipe_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling TradeBlockApi->create_trade_block_set_recipe: %s\n" % e)
@@ -470,7 +535,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_trade_block_set_recipe_request** | **CreateTradeBlockSetRecipeRequest**|  |
 
 ### Return type
 
@@ -482,7 +550,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 

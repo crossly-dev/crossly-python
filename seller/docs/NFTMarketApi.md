@@ -12,7 +12,7 @@ Method | HTTP request | Description
 
 
 # **create_nft_market_external_resale**
-> CreateNftMarketExternalResaleResponse create_nft_market_external_resale()
+> CreateNftMarketExternalResaleResponse create_nft_market_external_resale(create_nft_market_external_resale_request)
 
 Ops: record a Crossly NFT resold on ANY marketplace — maps mint → design and funds the pot. Admin PAT only.
 
@@ -24,8 +24,9 @@ Ops: record a Crossly NFT resold on ANY marketplace — maps mint → design and
 import time
 import crossly
 from crossly.api import nft_market_api
-from crossly.model.common.create_nft_market_external_resale_response import CreateNftMarketExternalResaleResponse
+from crossly.model.nft.create_nft_market_external_resale_response import CreateNftMarketExternalResaleResponse
 from crossly.model.common.error import Error
+from crossly.model.nft.create_nft_market_external_resale_request import CreateNftMarketExternalResaleRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -47,11 +48,16 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = nft_market_api.NFTMarketApi(api_client)
+    create_nft_market_external_resale_request = CreateNftMarketExternalResaleRequest(
+        mint_address="mint_address_example",
+        gross_sale_cents=None,
+        tx_sig="tx_sig_example",
+    ) # CreateNftMarketExternalResaleRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Ops: record a Crossly NFT resold on ANY marketplace — maps mint → design and funds the pot. Admin PAT only.
-        api_response = api_instance.create_nft_market_external_resale()
+        api_response = api_instance.create_nft_market_external_resale(create_nft_market_external_resale_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling NFTMarketApi->create_nft_market_external_resale: %s\n" % e)
@@ -59,7 +65,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_nft_market_external_resale_request** | **CreateNftMarketExternalResaleRequest**|  |
 
 ### Return type
 
@@ -71,7 +80,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -90,7 +99,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_nft_market_listing**
-> CreateNftMarketListingResponse create_nft_market_listing()
+> CreateNftMarketListingResponse create_nft_market_listing(create_nft_market_listing_request)
 
 List an NFT you own for resale on the Crossly marketplace.
 
@@ -103,7 +112,8 @@ import time
 import crossly
 from crossly.api import nft_market_api
 from crossly.model.common.error import Error
-from crossly.model.common.create_nft_market_listing_response import CreateNftMarketListingResponse
+from crossly.model.nft.create_nft_market_listing_response import CreateNftMarketListingResponse
+from crossly.model.nft.create_nft_market_listing_request import CreateNftMarketListingRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -125,11 +135,15 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = nft_market_api.NFTMarketApi(api_client)
+    create_nft_market_listing_request = CreateNftMarketListingRequest(
+        ownership_id="ownership_id_example",
+        price_cents=None,
+    ) # CreateNftMarketListingRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # List an NFT you own for resale on the Crossly marketplace.
-        api_response = api_instance.create_nft_market_listing()
+        api_response = api_instance.create_nft_market_listing(create_nft_market_listing_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling NFTMarketApi->create_nft_market_listing: %s\n" % e)
@@ -137,7 +151,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_nft_market_listing_request** | **CreateNftMarketListingRequest**|  |
 
 ### Return type
 
@@ -149,7 +166,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -250,7 +267,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_nft_market_listing_confirm_sale**
-> OkResponse create_nft_market_listing_confirm_sale(id)
+> OkResponse create_nft_market_listing_confirm_sale(id, create_nft_market_listing_confirm_sale_request)
 
 Ops: record a finalized on-Crossly NFT sale (verifies the royalty landed, funds the pot). Admin PAT only.
 
@@ -262,6 +279,7 @@ Ops: record a finalized on-Crossly NFT sale (verifies the royalty landed, funds 
 import time
 import crossly
 from crossly.api import nft_market_api
+from crossly.model.nft.create_nft_market_listing_confirm_sale_request import CreateNftMarketListingConfirmSaleRequest
 from crossly.model.common.ok_response import OkResponse
 from crossly.model.common.error import Error
 from pprint import pprint
@@ -286,11 +304,15 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = nft_market_api.NFTMarketApi(api_client)
     id = "id_example" # str | 
+    create_nft_market_listing_confirm_sale_request = CreateNftMarketListingConfirmSaleRequest(
+        buyer_user_id="buyer_user_id_example",
+        tx_sig="tx_sig_example",
+    ) # CreateNftMarketListingConfirmSaleRequest | 
 
     # example passing only required values which don't have defaults set
     try:
         # Ops: record a finalized on-Crossly NFT sale (verifies the royalty landed, funds the pot). Admin PAT only.
-        api_response = api_instance.create_nft_market_listing_confirm_sale(id)
+        api_response = api_instance.create_nft_market_listing_confirm_sale(id, create_nft_market_listing_confirm_sale_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling NFTMarketApi->create_nft_market_listing_confirm_sale: %s\n" % e)
@@ -302,6 +324,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **create_nft_market_listing_confirm_sale_request** | **CreateNftMarketListingConfirmSaleRequest**|  |
 
 ### Return type
 
@@ -313,7 +336,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -345,7 +368,7 @@ import time
 import crossly
 from crossly.api import nft_market_api
 from crossly.model.common.error import Error
-from crossly.model.common.get_nft_market_listing_response import GetNftMarketListingResponse
+from crossly.model.nft.get_nft_market_listing_response import GetNftMarketListingResponse
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.

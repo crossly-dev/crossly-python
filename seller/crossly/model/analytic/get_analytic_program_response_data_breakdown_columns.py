@@ -57,12 +57,12 @@ class GetAnalyticProgramResponseDataBreakdownColumns(ModelNormal):
     allowed_values = {
         ('kind',): {
             'DATE': "date",
+            'TEXT': "text",
             'DAYS': "days",
             'COUNT': "count",
             'RATE': "rate",
             'CENTS': "cents",
             'RATIO': "ratio",
-            'TEXT': "text",
         },
     }
 

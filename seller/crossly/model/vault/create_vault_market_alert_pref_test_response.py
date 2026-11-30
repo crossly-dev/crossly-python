@@ -60,10 +60,11 @@ class CreateVaultMarketAlertPrefTestResponse(ModelNormal):
 
     allowed_values = {
         ('kind',): {
+            'FILL': "fill",
             'ACCOUNT': "account",
             'PRICE': "price",
-            'FILL': "fill",
             'AUCTION': "auction",
+            'FOLLOW': "follow",
             'PREDICTION': "prediction",
             'OPTION_EXPIRY': "option_expiry",
             'MARGIN_CALL': "margin_call",
@@ -72,7 +73,6 @@ class CreateVaultMarketAlertPrefTestResponse(ModelNormal):
             'MARKET_OPEN': "market_open",
             'RECEIPT_TOKEN': "receipt_token",
             'SET_GOAL': "set_goal",
-            'FOLLOW': "follow",
             'SHARE_OFFERING': "share_offering",
             'SHARE_VOTE': "share_vote",
             'OPTION_SETTLEMENT': "option_settlement",

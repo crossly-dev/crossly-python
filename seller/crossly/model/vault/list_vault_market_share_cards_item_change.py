@@ -65,9 +65,9 @@ class ListVaultMarketShareCardsItemChange(ModelNormal):
         },
         ('since',): {
             'None': None,
+            'FILL': "fill",
             'ENTRY': "entry",
             'COST': "cost",
-            'FILL': "fill",
             'INCEPTION': "inception",
         },
         ('side',): {

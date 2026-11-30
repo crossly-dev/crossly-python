@@ -11,7 +11,7 @@ Method | HTTP request | Description
 
 
 # **create_import**
-> CreateImportResponse create_import()
+> CreateImportResponse create_import(create_import_request)
 
 Start a bulk-import job for an existing platform connection.
 
@@ -25,6 +25,7 @@ import crossly
 from crossly.api import imports_api
 from crossly.model.common.error import Error
 from crossly.model.imports.create_import_response import CreateImportResponse
+from crossly.model.imports.create_import_request import CreateImportRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -46,11 +47,18 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = imports_api.ImportsApi(api_client)
+    create_import_request = CreateImportRequest(
+        platform="platform_example",
+        marketplaces=[
+            "marketplaces_example",
+        ],
+        list_on_crossly=True,
+    ) # CreateImportRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Start a bulk-import job for an existing platform connection.
-        api_response = api_instance.create_import()
+        api_response = api_instance.create_import(create_import_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling ImportsApi->create_import: %s\n" % e)
@@ -58,7 +66,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_import_request** | **CreateImportRequest**|  |
 
 ### Return type
 
@@ -70,7 +81,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 

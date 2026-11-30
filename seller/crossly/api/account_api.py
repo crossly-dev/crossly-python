@@ -24,20 +24,27 @@ from crossly.model_utils import (  # noqa: F401
 from crossly.model.account.create_account_cancel_deletion_response import CreateAccountCancelDeletionResponse
 from crossly.model.account.create_account_identity_verification_start_request import CreateAccountIdentityVerificationStartRequest
 from crossly.model.account.create_account_logout_all_response import CreateAccountLogoutAllResponse
+from crossly.model.account.create_account_reconfirm_deletion_request import CreateAccountReconfirmDeletionRequest
 from crossly.model.account.create_account_reconfirm_deletion_response import CreateAccountReconfirmDeletionResponse
+from crossly.model.account.create_account_request_deletion_request import CreateAccountRequestDeletionRequest
 from crossly.model.account.create_account_request_deletion_response import CreateAccountRequestDeletionResponse
+from crossly.model.common.create_auth_session_sign_out_request import CreateAuthSessionSignOutRequest
+from crossly.model.common.create_auth_session_sign_out_response import CreateAuthSessionSignOutResponse
 from crossly.model.world.create_world_mature_verify_response import CreateWorldMatureVerifyResponse
 from crossly.model.common.delete_auth_session_response import DeleteAuthSessionResponse
 from crossly.model.common.error import Error
 from crossly.model.account.get_account_closure_checklist_response import GetAccountClosureChecklistResponse
 from crossly.model.account.get_account_deletion_status_response import GetAccountDeletionStatusResponse
 from crossly.model.account.get_account_identity_verification_response import GetAccountIdentityVerificationResponse
+from crossly.model.account.get_account_notification_preference_response import GetAccountNotificationPreferenceResponse
+from crossly.model.account.get_account_sign_in_identity_response import GetAccountSignInIdentityResponse
 from crossly.model.me.get_me_response import GetMeResponse
 from crossly.model.common.get_membership_response import GetMembershipResponse
 from crossly.model.common.list_auth_sessions_response import ListAuthSessionsResponse
 from crossly.model.common.list_connected_apps_response import ListConnectedAppsResponse
 from crossly.model.common.ok_response import OkResponse
 from crossly.model.common.success_response import SuccessResponse
+from crossly.model.account.update_account_notification_preference_request import UpdateAccountNotificationPreferenceRequest
 
 
 class AccountApi(object):
@@ -204,6 +211,7 @@ class AccountApi(object):
             },
             params_map={
                 'all': [
+                    'create_account_reconfirm_deletion_request',
                 ],
                 'required': [],
                 'nullable': [
@@ -219,10 +227,13 @@ class AccountApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_account_reconfirm_deletion_request':
+                        (CreateAccountReconfirmDeletionRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_account_reconfirm_deletion_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -231,7 +242,9 @@ class AccountApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -248,6 +261,7 @@ class AccountApi(object):
             },
             params_map={
                 'all': [
+                    'create_account_request_deletion_request',
                 ],
                 'required': [],
                 'nullable': [
@@ -263,10 +277,13 @@ class AccountApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_account_request_deletion_request':
+                        (CreateAccountRequestDeletionRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_account_request_deletion_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -275,7 +292,61 @@ class AccountApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
+            },
+            api_client=api_client
+        )
+        self.create_auth_session_sign_out_endpoint = _Endpoint(
+            settings={
+                'response_type': (CreateAuthSessionSignOutResponse,),
+                'auth': [
+                    'PersonalAccessToken'
+                ],
+                'endpoint_path': '/v1/auth/sessions/sign-out',
+                'operation_id': 'create_auth_session_sign_out',
+                'http_method': 'POST',
+                'servers': None,
+            },
+            params_map={
+                'all': [
+                    'create_auth_session_sign_out_request',
+                ],
+                'required': [
+                    'create_auth_session_sign_out_request',
+                ],
+                'nullable': [
+                ],
+                'enum': [
+                ],
+                'validation': [
+                ]
+            },
+            root_map={
+                'validations': {
+                },
+                'allowed_values': {
+                },
+                'openapi_types': {
+                    'create_auth_session_sign_out_request':
+                        (CreateAuthSessionSignOutRequest,),
+                },
+                'attribute_map': {
+                },
+                'location_map': {
+                    'create_auth_session_sign_out_request': 'body',
+                },
+                'collection_format_map': {
+                }
+            },
+            headers_map={
+                'accept': [
+                    'application/json'
+                ],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -562,6 +633,94 @@ class AccountApi(object):
             },
             api_client=api_client
         )
+        self.get_account_notification_preference_endpoint = _Endpoint(
+            settings={
+                'response_type': (GetAccountNotificationPreferenceResponse,),
+                'auth': [
+                    'PersonalAccessToken'
+                ],
+                'endpoint_path': '/v1/account/notification-preferences',
+                'operation_id': 'get_account_notification_preference',
+                'http_method': 'GET',
+                'servers': None,
+            },
+            params_map={
+                'all': [
+                ],
+                'required': [],
+                'nullable': [
+                ],
+                'enum': [
+                ],
+                'validation': [
+                ]
+            },
+            root_map={
+                'validations': {
+                },
+                'allowed_values': {
+                },
+                'openapi_types': {
+                },
+                'attribute_map': {
+                },
+                'location_map': {
+                },
+                'collection_format_map': {
+                }
+            },
+            headers_map={
+                'accept': [
+                    'application/json'
+                ],
+                'content_type': [],
+            },
+            api_client=api_client
+        )
+        self.get_account_sign_in_identity_endpoint = _Endpoint(
+            settings={
+                'response_type': (GetAccountSignInIdentityResponse,),
+                'auth': [
+                    'PersonalAccessToken'
+                ],
+                'endpoint_path': '/v1/account/sign-in-identity',
+                'operation_id': 'get_account_sign_in_identity',
+                'http_method': 'GET',
+                'servers': None,
+            },
+            params_map={
+                'all': [
+                ],
+                'required': [],
+                'nullable': [
+                ],
+                'enum': [
+                ],
+                'validation': [
+                ]
+            },
+            root_map={
+                'validations': {
+                },
+                'allowed_values': {
+                },
+                'openapi_types': {
+                },
+                'attribute_map': {
+                },
+                'location_map': {
+                },
+                'collection_format_map': {
+                }
+            },
+            headers_map={
+                'accept': [
+                    'application/json'
+                ],
+                'content_type': [],
+            },
+            api_client=api_client
+        )
         self.get_me_endpoint = _Endpoint(
             settings={
                 'response_type': (GetMeResponse,),
@@ -663,25 +822,100 @@ class AccountApi(object):
             },
             params_map={
                 'all': [
+                    'q',
+                    'status',
+                    'device_type',
+                    '_from',
+                    'to',
+                    'page',
+                    'limit',
                 ],
                 'required': [],
                 'nullable': [
                 ],
                 'enum': [
+                    'status',
+                    'device_type',
                 ],
                 'validation': [
+                    'q',
+                    '_from',
+                    'to',
+                    'page',
+                    'limit',
                 ]
             },
             root_map={
                 'validations': {
+                    ('q',): {
+                        'max_length': 120,
+                    },
+                    ('_from',): {
+                        'max_length': 10,
+                    },
+                    ('to',): {
+                        'max_length': 10,
+                    },
+                    ('page',): {
+
+                        'inclusive_minimum': 1,
+                    },
+                    ('limit',): {
+
+                        'inclusive_maximum': 100,
+                        'inclusive_minimum': 1,
+                    },
                 },
                 'allowed_values': {
+                    ('status',): {
+
+                        "ACTIVE": "active",
+                        "EXPIRED": "expired",
+                        "ALL": "all"
+                    },
+                    ('device_type',): {
+
+                        "ALL": "all",
+                        "DESKTOP": "desktop",
+                        "MOBILE": "mobile",
+                        "TABLET": "tablet",
+                        "APP": "app",
+                        "UNKNOWN": "unknown"
+                    },
                 },
                 'openapi_types': {
+                    'q':
+                        (str,),
+                    'status':
+                        (str,),
+                    'device_type':
+                        (str,),
+                    '_from':
+                        (str,),
+                    'to':
+                        (str,),
+                    'page':
+                        (int,),
+                    'limit':
+                        (int,),
                 },
                 'attribute_map': {
+                    'q': 'q',
+                    'status': 'status',
+                    'device_type': 'deviceType',
+                    '_from': 'from',
+                    'to': 'to',
+                    'page': 'page',
+                    'limit': 'limit',
                 },
                 'location_map': {
+                    'q': 'query',
+                    'status': 'query',
+                    'device_type': 'query',
+                    '_from': 'query',
+                    'to': 'query',
+                    'page': 'query',
+                    'limit': 'query',
                 },
                 'collection_format_map': {
                 }
@@ -735,6 +969,58 @@ class AccountApi(object):
                     'application/json'
                 ],
                 'content_type': [],
+            },
+            api_client=api_client
+        )
+        self.update_account_notification_preference_endpoint = _Endpoint(
+            settings={
+                'response_type': (GetAccountNotificationPreferenceResponse,),
+                'auth': [
+                    'PersonalAccessToken'
+                ],
+                'endpoint_path': '/v1/account/notification-preferences',
+                'operation_id': 'update_account_notification_preference',
+                'http_method': 'PUT',
+                'servers': None,
+            },
+            params_map={
+                'all': [
+                    'update_account_notification_preference_request',
+                ],
+                'required': [
+                    'update_account_notification_preference_request',
+                ],
+                'nullable': [
+                ],
+                'enum': [
+                ],
+                'validation': [
+                ]
+            },
+            root_map={
+                'validations': {
+                },
+                'allowed_values': {
+                },
+                'openapi_types': {
+                    'update_account_notification_preference_request':
+                        (UpdateAccountNotificationPreferenceRequest,),
+                },
+                'attribute_map': {
+                },
+                'location_map': {
+                    'update_account_notification_preference_request': 'body',
+                },
+                'collection_format_map': {
+                }
+            },
+            headers_map={
+                'accept': [
+                    'application/json'
+                ],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -975,6 +1261,7 @@ class AccountApi(object):
 
 
         Keyword Args:
+            create_account_reconfirm_deletion_request (CreateAccountReconfirmDeletionRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -1047,6 +1334,7 @@ class AccountApi(object):
 
 
         Keyword Args:
+            create_account_request_deletion_request (CreateAccountRequestDeletionRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -1104,6 +1392,83 @@ class AccountApi(object):
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
         return self.create_account_request_deletion_endpoint.call_with_http_info(**kwargs)
+
+    def create_auth_session_sign_out(
+        self,
+        create_auth_session_sign_out_request,
+        **kwargs
+    ):
+        """Sign out several sessions at once.  # noqa: E501
+
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.create_auth_session_sign_out(create_auth_session_sign_out_request, async_req=True)
+        >>> result = thread.get()
+
+        Args:
+            create_auth_session_sign_out_request (CreateAuthSessionSignOutRequest):
+
+        Keyword Args:
+            _return_http_data_only (bool): response data without head status
+                code and headers. Default is True.
+            _preload_content (bool): if False, the urllib3.HTTPResponse object
+                will be returned without reading/decoding response data.
+                Default is True.
+            _request_timeout (int/float/tuple): timeout setting for this request. If
+                one number provided, it will be total request timeout. It can also
+                be a pair (tuple) of (connection, read) timeouts.
+                Default is None.
+            _check_input_type (bool): specifies if type checking
+                should be done one the data sent to the server.
+                Default is True.
+            _check_return_type (bool): specifies if type checking
+                should be done one the data received from the server.
+                Default is True.
+            _spec_property_naming (bool): True if the variable names in the input data
+                are serialized names, as specified in the OpenAPI document.
+                False if the variable names in the input data
+                are pythonic names, e.g. snake case (default)
+            _content_type (str/None): force body content-type.
+                Default is None and content-type will be predicted by allowed
+                content-types and body.
+            _host_index (int/None): specifies the index of the server
+                that we want to use.
+                Default is read from the configuration.
+            async_req (bool): execute request asynchronously
+
+        Returns:
+            CreateAuthSessionSignOutResponse
+                If the method is called asynchronously, returns the request
+                thread.
+        """
+        kwargs['async_req'] = kwargs.get(
+            'async_req', False
+        )
+        kwargs['_return_http_data_only'] = kwargs.get(
+            '_return_http_data_only', True
+        )
+        kwargs['_preload_content'] = kwargs.get(
+            '_preload_content', True
+        )
+        kwargs['_request_timeout'] = kwargs.get(
+            '_request_timeout', None
+        )
+        kwargs['_check_input_type'] = kwargs.get(
+            '_check_input_type', True
+        )
+        kwargs['_check_return_type'] = kwargs.get(
+            '_check_return_type', True
+        )
+        kwargs['_spec_property_naming'] = kwargs.get(
+            '_spec_property_naming', False
+        )
+        kwargs['_content_type'] = kwargs.get(
+            '_content_type')
+        kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_auth_session_sign_out_request'] = \
+            create_auth_session_sign_out_request
+        return self.create_auth_session_sign_out_endpoint.call_with_http_info(**kwargs)
 
     def delete_auth_session(
         self,
@@ -1548,6 +1913,150 @@ class AccountApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         return self.get_account_identity_verification_endpoint.call_with_http_info(**kwargs)
 
+    def get_account_notification_preference(
+        self,
+        **kwargs
+    ):
+        """Which notifications reach you, per event and channel (email, push, in-app).  # noqa: E501
+
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.get_account_notification_preference(async_req=True)
+        >>> result = thread.get()
+
+
+        Keyword Args:
+            _return_http_data_only (bool): response data without head status
+                code and headers. Default is True.
+            _preload_content (bool): if False, the urllib3.HTTPResponse object
+                will be returned without reading/decoding response data.
+                Default is True.
+            _request_timeout (int/float/tuple): timeout setting for this request. If
+                one number provided, it will be total request timeout. It can also
+                be a pair (tuple) of (connection, read) timeouts.
+                Default is None.
+            _check_input_type (bool): specifies if type checking
+                should be done one the data sent to the server.
+                Default is True.
+            _check_return_type (bool): specifies if type checking
+                should be done one the data received from the server.
+                Default is True.
+            _spec_property_naming (bool): True if the variable names in the input data
+                are serialized names, as specified in the OpenAPI document.
+                False if the variable names in the input data
+                are pythonic names, e.g. snake case (default)
+            _content_type (str/None): force body content-type.
+                Default is None and content-type will be predicted by allowed
+                content-types and body.
+            _host_index (int/None): specifies the index of the server
+                that we want to use.
+                Default is read from the configuration.
+            async_req (bool): execute request asynchronously
+
+        Returns:
+            GetAccountNotificationPreferenceResponse
+                If the method is called asynchronously, returns the request
+                thread.
+        """
+        kwargs['async_req'] = kwargs.get(
+            'async_req', False
+        )
+        kwargs['_return_http_data_only'] = kwargs.get(
+            '_return_http_data_only', True
+        )
+        kwargs['_preload_content'] = kwargs.get(
+            '_preload_content', True
+        )
+        kwargs['_request_timeout'] = kwargs.get(
+            '_request_timeout', None
+        )
+        kwargs['_check_input_type'] = kwargs.get(
+            '_check_input_type', True
+        )
+        kwargs['_check_return_type'] = kwargs.get(
+            '_check_return_type', True
+        )
+        kwargs['_spec_property_naming'] = kwargs.get(
+            '_spec_property_naming', False
+        )
+        kwargs['_content_type'] = kwargs.get(
+            '_content_type')
+        kwargs['_host_index'] = kwargs.get('_host_index')
+        return self.get_account_notification_preference_endpoint.call_with_http_info(**kwargs)
+
+    def get_account_sign_in_identity(
+        self,
+        **kwargs
+    ):
+        """How you sign in (Atlas): linked providers, password, passkeys, two-step.  # noqa: E501
+
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.get_account_sign_in_identity(async_req=True)
+        >>> result = thread.get()
+
+
+        Keyword Args:
+            _return_http_data_only (bool): response data without head status
+                code and headers. Default is True.
+            _preload_content (bool): if False, the urllib3.HTTPResponse object
+                will be returned without reading/decoding response data.
+                Default is True.
+            _request_timeout (int/float/tuple): timeout setting for this request. If
+                one number provided, it will be total request timeout. It can also
+                be a pair (tuple) of (connection, read) timeouts.
+                Default is None.
+            _check_input_type (bool): specifies if type checking
+                should be done one the data sent to the server.
+                Default is True.
+            _check_return_type (bool): specifies if type checking
+                should be done one the data received from the server.
+                Default is True.
+            _spec_property_naming (bool): True if the variable names in the input data
+                are serialized names, as specified in the OpenAPI document.
+                False if the variable names in the input data
+                are pythonic names, e.g. snake case (default)
+            _content_type (str/None): force body content-type.
+                Default is None and content-type will be predicted by allowed
+                content-types and body.
+            _host_index (int/None): specifies the index of the server
+                that we want to use.
+                Default is read from the configuration.
+            async_req (bool): execute request asynchronously
+
+        Returns:
+            GetAccountSignInIdentityResponse
+                If the method is called asynchronously, returns the request
+                thread.
+        """
+        kwargs['async_req'] = kwargs.get(
+            'async_req', False
+        )
+        kwargs['_return_http_data_only'] = kwargs.get(
+            '_return_http_data_only', True
+        )
+        kwargs['_preload_content'] = kwargs.get(
+            '_preload_content', True
+        )
+        kwargs['_request_timeout'] = kwargs.get(
+            '_request_timeout', None
+        )
+        kwargs['_check_input_type'] = kwargs.get(
+            '_check_input_type', True
+        )
+        kwargs['_check_return_type'] = kwargs.get(
+            '_check_return_type', True
+        )
+        kwargs['_spec_property_naming'] = kwargs.get(
+            '_spec_property_naming', False
+        )
+        kwargs['_content_type'] = kwargs.get(
+            '_content_type')
+        kwargs['_host_index'] = kwargs.get('_host_index')
+        return self.get_account_sign_in_identity_endpoint.call_with_http_info(**kwargs)
+
     def get_me(
         self,
         **kwargs
@@ -1697,7 +2206,7 @@ class AccountApi(object):
         self,
         **kwargs
     ):
-        """List active browser auth sessions.  # noqa: E501
+        """List, search and filter your sign-in sessions.  # noqa: E501
 
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
@@ -1707,6 +2216,13 @@ class AccountApi(object):
 
 
         Keyword Args:
+            q (str): [optional]
+            status (str): [optional]
+            device_type (str): [optional]
+            _from (str): [optional]
+            to (str): [optional]
+            page (int): [optional]
+            limit (int): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -1769,7 +2285,7 @@ class AccountApi(object):
         self,
         **kwargs
     ):
-        """List third-party OAuth apps with access to this account.  # noqa: E501
+        """List third-party OAuth apps with access to this account, each with its publisher (the store that owns it). Optional: q, scope, lastUsed (7d|30d|90d|never|stale), page, pageSize.  # noqa: E501
 
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
@@ -1836,4 +2352,81 @@ class AccountApi(object):
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
         return self.list_connected_apps_endpoint.call_with_http_info(**kwargs)
+
+    def update_account_notification_preference(
+        self,
+        update_account_notification_preference_request,
+        **kwargs
+    ):
+        """Turn notifications on or off per event and channel (email, push, in-app).  # noqa: E501
+
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.update_account_notification_preference(update_account_notification_preference_request, async_req=True)
+        >>> result = thread.get()
+
+        Args:
+            update_account_notification_preference_request (UpdateAccountNotificationPreferenceRequest):
+
+        Keyword Args:
+            _return_http_data_only (bool): response data without head status
+                code and headers. Default is True.
+            _preload_content (bool): if False, the urllib3.HTTPResponse object
+                will be returned without reading/decoding response data.
+                Default is True.
+            _request_timeout (int/float/tuple): timeout setting for this request. If
+                one number provided, it will be total request timeout. It can also
+                be a pair (tuple) of (connection, read) timeouts.
+                Default is None.
+            _check_input_type (bool): specifies if type checking
+                should be done one the data sent to the server.
+                Default is True.
+            _check_return_type (bool): specifies if type checking
+                should be done one the data received from the server.
+                Default is True.
+            _spec_property_naming (bool): True if the variable names in the input data
+                are serialized names, as specified in the OpenAPI document.
+                False if the variable names in the input data
+                are pythonic names, e.g. snake case (default)
+            _content_type (str/None): force body content-type.
+                Default is None and content-type will be predicted by allowed
+                content-types and body.
+            _host_index (int/None): specifies the index of the server
+                that we want to use.
+                Default is read from the configuration.
+            async_req (bool): execute request asynchronously
+
+        Returns:
+            GetAccountNotificationPreferenceResponse
+                If the method is called asynchronously, returns the request
+                thread.
+        """
+        kwargs['async_req'] = kwargs.get(
+            'async_req', False
+        )
+        kwargs['_return_http_data_only'] = kwargs.get(
+            '_return_http_data_only', True
+        )
+        kwargs['_preload_content'] = kwargs.get(
+            '_preload_content', True
+        )
+        kwargs['_request_timeout'] = kwargs.get(
+            '_request_timeout', None
+        )
+        kwargs['_check_input_type'] = kwargs.get(
+            '_check_input_type', True
+        )
+        kwargs['_check_return_type'] = kwargs.get(
+            '_check_return_type', True
+        )
+        kwargs['_spec_property_naming'] = kwargs.get(
+            '_spec_property_naming', False
+        )
+        kwargs['_content_type'] = kwargs.get(
+            '_content_type')
+        kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['update_account_notification_preference_request'] = \
+            update_account_notification_preference_request
+        return self.update_account_notification_preference_endpoint.call_with_http_info(**kwargs)
 

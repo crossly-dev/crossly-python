@@ -57,8 +57,8 @@ class StorefrontResponse2DataDraftTheme(ModelNormal):
     allowed_values = {
         ('button_style',): {
             'SOLID': "solid",
-            'PILL': "pill",
             'OUTLINE': "outline",
+            'PILL': "pill",
             'SOFT': "soft",
             'UNDERLINE': "underline",
         },

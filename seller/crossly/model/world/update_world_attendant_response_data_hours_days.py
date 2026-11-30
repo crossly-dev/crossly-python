@@ -30,8 +30,8 @@ from crossly.exceptions import ApiAttributeError
 
 
 def lazy_import():
-    from crossly.model.common.open_close import OpenClose
-    globals()['OpenClose'] = OpenClose
+    from crossly.model.common.open_close2 import OpenClose2
+    globals()['OpenClose2'] = OpenClose2
 
 
 class UpdateWorldAttendantResponseDataHoursDays(ModelNormal):
@@ -80,13 +80,13 @@ class UpdateWorldAttendantResponseDataHoursDays(ModelNormal):
         """
         lazy_import()
         return {
-            '_0': (OpenClose,),  # noqa: E501
-            '_1': (OpenClose,),  # noqa: E501
-            '_2': (OpenClose,),  # noqa: E501
-            '_3': (OpenClose,),  # noqa: E501
-            '_4': (OpenClose,),  # noqa: E501
-            '_5': (OpenClose,),  # noqa: E501
-            '_6': (OpenClose,),  # noqa: E501
+            '_0': (OpenClose2,),  # noqa: E501
+            '_1': (OpenClose2,),  # noqa: E501
+            '_2': (OpenClose2,),  # noqa: E501
+            '_3': (OpenClose2,),  # noqa: E501
+            '_4': (OpenClose2,),  # noqa: E501
+            '_5': (OpenClose2,),  # noqa: E501
+            '_6': (OpenClose2,),  # noqa: E501
         }
 
     @cached_property
@@ -145,13 +145,13 @@ class UpdateWorldAttendantResponseDataHoursDays(ModelNormal):
                                 Animal class but this time we won't travel
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
-            _0 (OpenClose): [optional]  # noqa: E501
-            _1 (OpenClose): [optional]  # noqa: E501
-            _2 (OpenClose): [optional]  # noqa: E501
-            _3 (OpenClose): [optional]  # noqa: E501
-            _4 (OpenClose): [optional]  # noqa: E501
-            _5 (OpenClose): [optional]  # noqa: E501
-            _6 (OpenClose): [optional]  # noqa: E501
+            _0 (OpenClose2): [optional]  # noqa: E501
+            _1 (OpenClose2): [optional]  # noqa: E501
+            _2 (OpenClose2): [optional]  # noqa: E501
+            _3 (OpenClose2): [optional]  # noqa: E501
+            _4 (OpenClose2): [optional]  # noqa: E501
+            _5 (OpenClose2): [optional]  # noqa: E501
+            _6 (OpenClose2): [optional]  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)
@@ -233,13 +233,13 @@ class UpdateWorldAttendantResponseDataHoursDays(ModelNormal):
                                 Animal class but this time we won't travel
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
-            _0 (OpenClose): [optional]  # noqa: E501
-            _1 (OpenClose): [optional]  # noqa: E501
-            _2 (OpenClose): [optional]  # noqa: E501
-            _3 (OpenClose): [optional]  # noqa: E501
-            _4 (OpenClose): [optional]  # noqa: E501
-            _5 (OpenClose): [optional]  # noqa: E501
-            _6 (OpenClose): [optional]  # noqa: E501
+            _0 (OpenClose2): [optional]  # noqa: E501
+            _1 (OpenClose2): [optional]  # noqa: E501
+            _2 (OpenClose2): [optional]  # noqa: E501
+            _3 (OpenClose2): [optional]  # noqa: E501
+            _4 (OpenClose2): [optional]  # noqa: E501
+            _5 (OpenClose2): [optional]  # noqa: E501
+            _6 (OpenClose2): [optional]  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)

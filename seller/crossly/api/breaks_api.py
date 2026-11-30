@@ -22,7 +22,9 @@ from crossly.model_utils import (  # noqa: F401
     validate_and_convert_types
 )
 from crossly.model.breaks.create_break_draw_response import CreateBreakDrawResponse
+from crossly.model.breaks.create_break_request import CreateBreakRequest
 from crossly.model.breaks.create_break_response import CreateBreakResponse
+from crossly.model.breaks.create_break_spot_hit_request import CreateBreakSpotHitRequest
 from crossly.model.common.error import Error
 from crossly.model.breaks.get_break_response import GetBreakResponse
 from crossly.model.breaks.list_breaks_response import ListBreaksResponse
@@ -53,8 +55,11 @@ class BreaksApi(object):
             },
             params_map={
                 'all': [
+                    'create_break_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_break_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -68,10 +73,13 @@ class BreaksApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_break_request':
+                        (CreateBreakRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_break_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -80,7 +88,9 @@ class BreaksApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -252,10 +262,12 @@ class BreaksApi(object):
                 'all': [
                     'id',
                     'spot_id',
+                    'create_break_spot_hit_request',
                 ],
                 'required': [
                     'id',
                     'spot_id',
+                    'create_break_spot_hit_request',
                 ],
                 'nullable': [
                 ],
@@ -274,6 +286,8 @@ class BreaksApi(object):
                         (str,),
                     'spot_id':
                         (str,),
+                    'create_break_spot_hit_request':
+                        (CreateBreakSpotHitRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
@@ -282,6 +296,7 @@ class BreaksApi(object):
                 'location_map': {
                     'id': 'path',
                     'spot_id': 'path',
+                    'create_break_spot_hit_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -290,7 +305,9 @@ class BreaksApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -392,6 +409,7 @@ class BreaksApi(object):
 
     def create_break(
         self,
+        create_break_request,
         **kwargs
     ):
         """Start a break on one of your listings: pick (buyers choose a spot) or random (drawn). The seed is committed now and revealed at the draw.  # noqa: E501
@@ -399,9 +417,11 @@ class BreaksApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_break(async_req=True)
+        >>> thread = api.create_break(create_break_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_break_request (CreateBreakRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -460,6 +480,8 @@ class BreaksApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_break_request'] = \
+            create_break_request
         return self.create_break_endpoint.call_with_http_info(**kwargs)
 
     def create_break_cancel(
@@ -697,6 +719,7 @@ class BreaksApi(object):
         self,
         id,
         spot_id,
+        create_break_spot_hit_request,
         **kwargs
     ):
         """Record what a spot pulled.  # noqa: E501
@@ -704,12 +727,13 @@ class BreaksApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_break_spot_hit(id, spot_id, async_req=True)
+        >>> thread = api.create_break_spot_hit(id, spot_id, create_break_spot_hit_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             id (str):
             spot_id (str):
+            create_break_spot_hit_request (CreateBreakSpotHitRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -772,6 +796,8 @@ class BreaksApi(object):
             id
         kwargs['spot_id'] = \
             spot_id
+        kwargs['create_break_spot_hit_request'] = \
+            create_break_spot_hit_request
         return self.create_break_spot_hit_endpoint.call_with_http_info(**kwargs)
 
     def get_break(

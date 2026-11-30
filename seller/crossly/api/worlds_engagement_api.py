@@ -21,6 +21,10 @@ from crossly.model_utils import (  # noqa: F401
     none_type,
     validate_and_convert_types
 )
+from crossly.model.group.create_group_buy_message_request import CreateGroupBuyMessageRequest
+from crossly.model.world.create_world_experience_experience_event_request import CreateWorldExperienceExperienceEventRequest
+from crossly.model.world.create_world_experience_experience_event_rsvp_request import CreateWorldExperienceExperienceEventRsvpRequest
+from crossly.model.world.create_world_experience_notification_request import CreateWorldExperienceNotificationRequest
 from crossly.model.world.create_world_experience_notification_response import CreateWorldExperienceNotificationResponse
 from crossly.model.common.error import Error
 from crossly.model.world.get_world_experience_notification_opt_in_response import GetWorldExperienceNotificationOptInResponse
@@ -30,6 +34,8 @@ from crossly.model.world.list_world_experience_experience_events_response import
 from crossly.model.world.list_world_experience_notification_templates_response import ListWorldExperienceNotificationTemplatesResponse
 from crossly.model.world.list_world_me_experience_events_response import ListWorldMeExperienceEventsResponse
 from crossly.model.world.list_world_me_notification_opt_ins_response import ListWorldMeNotificationOptInsResponse
+from crossly.model.world.update_world_experience_experience_event_request import UpdateWorldExperienceExperienceEventRequest
+from crossly.model.world.update_world_experience_notification_opt_in_request import UpdateWorldExperienceNotificationOptInRequest
 from crossly.model.world.update_world_experience_notification_template_response import UpdateWorldExperienceNotificationTemplateResponse
 from crossly.model.common.world_experience_experience_event_response import WorldExperienceExperienceEventResponse
 
@@ -59,6 +65,7 @@ class WorldsEngagementApi(object):
             params_map={
                 'all': [
                     'experience_id',
+                    'create_world_experience_experience_event_request',
                 ],
                 'required': [
                     'experience_id',
@@ -78,12 +85,15 @@ class WorldsEngagementApi(object):
                 'openapi_types': {
                     'experience_id':
                         (str,),
+                    'create_world_experience_experience_event_request':
+                        (CreateWorldExperienceExperienceEventRequest,),
                 },
                 'attribute_map': {
                     'experience_id': 'experienceId',
                 },
                 'location_map': {
                     'experience_id': 'path',
+                    'create_world_experience_experience_event_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -92,7 +102,9 @@ class WorldsEngagementApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -168,6 +180,7 @@ class WorldsEngagementApi(object):
                 'all': [
                     'experience_id',
                     'event_id',
+                    'create_world_experience_experience_event_rsvp_request',
                 ],
                 'required': [
                     'experience_id',
@@ -190,6 +203,8 @@ class WorldsEngagementApi(object):
                         (str,),
                     'event_id':
                         (str,),
+                    'create_world_experience_experience_event_rsvp_request':
+                        (CreateWorldExperienceExperienceEventRsvpRequest,),
                 },
                 'attribute_map': {
                     'experience_id': 'experienceId',
@@ -198,6 +213,7 @@ class WorldsEngagementApi(object):
                 'location_map': {
                     'experience_id': 'path',
                     'event_id': 'path',
+                    'create_world_experience_experience_event_rsvp_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -206,7 +222,9 @@ class WorldsEngagementApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -224,6 +242,7 @@ class WorldsEngagementApi(object):
             params_map={
                 'all': [
                     'experience_id',
+                    'create_world_experience_notification_request',
                 ],
                 'required': [
                     'experience_id',
@@ -243,12 +262,15 @@ class WorldsEngagementApi(object):
                 'openapi_types': {
                     'experience_id':
                         (str,),
+                    'create_world_experience_notification_request':
+                        (CreateWorldExperienceNotificationRequest,),
                 },
                 'attribute_map': {
                     'experience_id': 'experienceId',
                 },
                 'location_map': {
                     'experience_id': 'path',
+                    'create_world_experience_notification_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -257,7 +279,9 @@ class WorldsEngagementApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -383,6 +407,7 @@ class WorldsEngagementApi(object):
             params_map={
                 'all': [
                     'experience_id',
+                    'days',
                 ],
                 'required': [
                     'experience_id',
@@ -402,12 +427,16 @@ class WorldsEngagementApi(object):
                 'openapi_types': {
                     'experience_id':
                         (str,),
+                    'days':
+                        (float,),
                 },
                 'attribute_map': {
                     'experience_id': 'experienceId',
+                    'days': 'days',
                 },
                 'location_map': {
                     'experience_id': 'path',
+                    'days': 'query',
                 },
                 'collection_format_map': {
                 }
@@ -433,6 +462,7 @@ class WorldsEngagementApi(object):
             },
             params_map={
                 'all': [
+                    'limit',
                 ],
                 'required': [],
                 'nullable': [
@@ -448,10 +478,14 @@ class WorldsEngagementApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'limit':
+                        (float,),
                 },
                 'attribute_map': {
+                    'limit': 'limit',
                 },
                 'location_map': {
+                    'limit': 'query',
                 },
                 'collection_format_map': {
                 }
@@ -720,6 +754,7 @@ class WorldsEngagementApi(object):
                 'all': [
                     'experience_id',
                     'event_id',
+                    'update_world_experience_experience_event_request',
                 ],
                 'required': [
                     'experience_id',
@@ -742,6 +777,8 @@ class WorldsEngagementApi(object):
                         (str,),
                     'event_id':
                         (str,),
+                    'update_world_experience_experience_event_request':
+                        (UpdateWorldExperienceExperienceEventRequest,),
                 },
                 'attribute_map': {
                     'experience_id': 'experienceId',
@@ -750,6 +787,7 @@ class WorldsEngagementApi(object):
                 'location_map': {
                     'experience_id': 'path',
                     'event_id': 'path',
+                    'update_world_experience_experience_event_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -758,7 +796,9 @@ class WorldsEngagementApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -776,6 +816,7 @@ class WorldsEngagementApi(object):
             params_map={
                 'all': [
                     'experience_id',
+                    'update_world_experience_notification_opt_in_request',
                 ],
                 'required': [
                     'experience_id',
@@ -795,12 +836,15 @@ class WorldsEngagementApi(object):
                 'openapi_types': {
                     'experience_id':
                         (str,),
+                    'update_world_experience_notification_opt_in_request':
+                        (UpdateWorldExperienceNotificationOptInRequest,),
                 },
                 'attribute_map': {
                     'experience_id': 'experienceId',
                 },
                 'location_map': {
                     'experience_id': 'path',
+                    'update_world_experience_notification_opt_in_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -809,7 +853,9 @@ class WorldsEngagementApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -828,6 +874,7 @@ class WorldsEngagementApi(object):
                 'all': [
                     'experience_id',
                     'key',
+                    'create_group_buy_message_request',
                 ],
                 'required': [
                     'experience_id',
@@ -850,6 +897,8 @@ class WorldsEngagementApi(object):
                         (str,),
                     'key':
                         (str,),
+                    'create_group_buy_message_request':
+                        (CreateGroupBuyMessageRequest,),
                 },
                 'attribute_map': {
                     'experience_id': 'experienceId',
@@ -858,6 +907,7 @@ class WorldsEngagementApi(object):
                 'location_map': {
                     'experience_id': 'path',
                     'key': 'path',
+                    'create_group_buy_message_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -866,7 +916,9 @@ class WorldsEngagementApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -888,6 +940,7 @@ class WorldsEngagementApi(object):
             experience_id (str):
 
         Keyword Args:
+            create_world_experience_experience_event_request (CreateWorldExperienceExperienceEventRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -1048,6 +1101,7 @@ class WorldsEngagementApi(object):
             event_id (str):
 
         Keyword Args:
+            create_world_experience_experience_event_rsvp_request (CreateWorldExperienceExperienceEventRsvpRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -1127,6 +1181,7 @@ class WorldsEngagementApi(object):
             experience_id (str):
 
         Keyword Args:
+            create_world_experience_notification_request (CreateWorldExperienceNotificationRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -1362,6 +1417,7 @@ class WorldsEngagementApi(object):
             experience_id (str):
 
         Keyword Args:
+            days (float): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -1436,6 +1492,7 @@ class WorldsEngagementApi(object):
 
 
         Keyword Args:
+            limit (float): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -1888,6 +1945,7 @@ class WorldsEngagementApi(object):
             event_id (str):
 
         Keyword Args:
+            update_world_experience_experience_event_request (UpdateWorldExperienceExperienceEventRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -1967,6 +2025,7 @@ class WorldsEngagementApi(object):
             experience_id (str):
 
         Keyword Args:
+            update_world_experience_notification_opt_in_request (UpdateWorldExperienceNotificationOptInRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -2046,6 +2105,7 @@ class WorldsEngagementApi(object):
             key (str):
 
         Keyword Args:
+            create_group_buy_message_request (CreateGroupBuyMessageRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object

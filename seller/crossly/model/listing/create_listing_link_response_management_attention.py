@@ -66,11 +66,11 @@ class CreateListingLinkResponseManagementAttention(ModelNormal):
             'MESSAGE_BUYER': "message_buyer",
         },
         ('state',): {
+            'EXPIRED': "expired",
             'PENDING': "pending",
             'COMPLETED': "completed",
             'CANCELLED': "cancelled",
             'FAILED': "failed",
-            'EXPIRED': "expired",
             'ACKED': "acked",
         },
     }

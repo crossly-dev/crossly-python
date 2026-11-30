@@ -81,9 +81,9 @@ class ListFieldRulesItem(ModelNormal):
             'updated_at': (datetime,),  # noqa: E501
             'user_id': (str,),  # noqa: E501
             'platform': (str,),  # noqa: E501
+            'enabled': (bool,),  # noqa: E501
             'position': (float,),  # noqa: E501
             'target': (str,),  # noqa: E501
-            'enabled': (bool,),  # noqa: E501
             'stop_after': (bool,),  # noqa: E501
             'account_slot': (float, none_type,),  # noqa: E501
             'target_key': (str, none_type,),  # noqa: E501
@@ -101,9 +101,9 @@ class ListFieldRulesItem(ModelNormal):
         'updated_at': 'updatedAt',  # noqa: E501
         'user_id': 'userId',  # noqa: E501
         'platform': 'platform',  # noqa: E501
+        'enabled': 'enabled',  # noqa: E501
         'position': 'position',  # noqa: E501
         'target': 'target',  # noqa: E501
-        'enabled': 'enabled',  # noqa: E501
         'stop_after': 'stopAfter',  # noqa: E501
         'account_slot': 'accountSlot',  # noqa: E501
         'target_key': 'targetKey',  # noqa: E501
@@ -116,7 +116,7 @@ class ListFieldRulesItem(ModelNormal):
 
     @classmethod
     @convert_js_args_to_python_args
-    def _from_openapi_data(cls, id, name, created_at, updated_at, user_id, platform, position, target, enabled, stop_after, *args, **kwargs):  # noqa: E501
+    def _from_openapi_data(cls, id, name, created_at, updated_at, user_id, platform, enabled, position, target, stop_after, *args, **kwargs):  # noqa: E501
         """ListFieldRulesItem - a model defined in OpenAPI
 
         Args:
@@ -126,9 +126,9 @@ class ListFieldRulesItem(ModelNormal):
             updated_at (datetime):
             user_id (str):
             platform (str):
+            enabled (bool):
             position (float):
             target (str):
-            enabled (bool):
             stop_after (bool):
 
         Keyword Args:
@@ -197,9 +197,9 @@ class ListFieldRulesItem(ModelNormal):
         self.updated_at = updated_at
         self.user_id = user_id
         self.platform = platform
+        self.enabled = enabled
         self.position = position
         self.target = target
-        self.enabled = enabled
         self.stop_after = stop_after
         for var_name, var_value in kwargs.items():
             if var_name not in self.attribute_map and \
@@ -221,7 +221,7 @@ class ListFieldRulesItem(ModelNormal):
     ])
 
     @convert_js_args_to_python_args
-    def __init__(self, id, name, created_at, updated_at, user_id, platform, position, target, enabled, stop_after, *args, **kwargs):  # noqa: E501
+    def __init__(self, id, name, created_at, updated_at, user_id, platform, enabled, position, target, stop_after, *args, **kwargs):  # noqa: E501
         """ListFieldRulesItem - a model defined in OpenAPI
 
         Args:
@@ -231,9 +231,9 @@ class ListFieldRulesItem(ModelNormal):
             updated_at (datetime):
             user_id (str):
             platform (str):
+            enabled (bool):
             position (float):
             target (str):
-            enabled (bool):
             stop_after (bool):
 
         Keyword Args:
@@ -300,9 +300,9 @@ class ListFieldRulesItem(ModelNormal):
         self.updated_at = updated_at
         self.user_id = user_id
         self.platform = platform
+        self.enabled = enabled
         self.position = position
         self.target = target
-        self.enabled = enabled
         self.stop_after = stop_after
         for var_name, var_value in kwargs.items():
             if var_name not in self.attribute_map and \

@@ -21,6 +21,7 @@ from crossly.model_utils import (  # noqa: F401
     none_type,
     validate_and_convert_types
 )
+from crossly.model.common.create_pat_request import CreatePatRequest
 from crossly.model.common.create_pat_response import CreatePatResponse
 from crossly.model.common.error import Error
 from crossly.model.common.get_pat_scope_response import GetPatScopeResponse
@@ -52,8 +53,11 @@ class PATApi(object):
             },
             params_map={
                 'all': [
+                    'create_pat_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_pat_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -67,10 +71,13 @@ class PATApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_pat_request':
+                        (CreatePatRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_pat_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -79,7 +86,9 @@ class PATApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -225,6 +234,7 @@ class PATApi(object):
 
     def create_pat(
         self,
+        create_pat_request,
         **kwargs
     ):
         """Mint a new PAT. Full token returned ONCE — store it on the client.  # noqa: E501
@@ -232,9 +242,11 @@ class PATApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_pat(async_req=True)
+        >>> thread = api.create_pat(create_pat_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_pat_request (CreatePatRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -293,6 +305,8 @@ class PATApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_pat_request'] = \
+            create_pat_request
         return self.create_pat_endpoint.call_with_http_info(**kwargs)
 
     def delete_pat(
@@ -448,7 +462,7 @@ class PATApi(object):
         self,
         **kwargs
     ):
-        """List the caller's PATs (preview only).  # noqa: E501
+        """List the caller's PATs (preview only). Optional: q (name or prefix), scope, lastUsed (7d|30d|90d|never|stale), status (active|expired|revoked|all), page, pageSize.  # noqa: E501
 
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True

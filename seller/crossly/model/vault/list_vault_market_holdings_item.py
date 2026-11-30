@@ -116,6 +116,7 @@ class ListVaultMarketHoldingsItem(ModelNormal):
             'withdraw_tracking': (str, none_type,),  # noqa: E501
             'received_at': (str, none_type,),  # noqa: E501
             'deposit': (ListVaultMarketHoldingsItemDeposit,),  # noqa: E501
+            'inventory_item_id': (str, none_type,),  # noqa: E501
         }
 
     @cached_property
@@ -152,6 +153,7 @@ class ListVaultMarketHoldingsItem(ModelNormal):
         'withdraw_tracking': 'withdrawTracking',  # noqa: E501
         'received_at': 'receivedAt',  # noqa: E501
         'deposit': 'deposit',  # noqa: E501
+        'inventory_item_id': 'inventoryItemId',  # noqa: E501
     }
 
     read_only_vars = {
@@ -225,6 +227,7 @@ class ListVaultMarketHoldingsItem(ModelNormal):
             withdraw_tracking (str, none_type): [optional]  # noqa: E501
             received_at (str, none_type): [optional]  # noqa: E501
             deposit (ListVaultMarketHoldingsItemDeposit): [optional]  # noqa: E501
+            inventory_item_id (str, none_type): The seller's inventory item for this unit (p5-13: a holding opens its item page): the one it was sent in from,  else the one it got when it was bought on the book (migration 1496). 1496 backfilled older units.. [optional]  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)
@@ -348,6 +351,7 @@ class ListVaultMarketHoldingsItem(ModelNormal):
             withdraw_tracking (str, none_type): [optional]  # noqa: E501
             received_at (str, none_type): [optional]  # noqa: E501
             deposit (ListVaultMarketHoldingsItemDeposit): [optional]  # noqa: E501
+            inventory_item_id (str, none_type): The seller's inventory item for this unit (p5-13: a holding opens its item page): the one it was sent in from,  else the one it got when it was bought on the book (migration 1496). 1496 backfilled older units.. [optional]  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)

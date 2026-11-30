@@ -85,8 +85,8 @@ class CreateProductionDesignSpecResponsePrefsSpec(ModelNormal):
             'COMPLEX': "complex",
         },
         ('packaging',): {
-            'POLY': "poly",
             'BOX': "box",
+            'POLY': "poly",
             'PREMIUM_BOX': "premium_box",
         },
     }

@@ -21,11 +21,12 @@ from crossly.model_utils import (  # noqa: F401
     none_type,
     validate_and_convert_types
 )
-from crossly.model.common.create_comp_watchlist_scrape_response import CreateCompWatchlistScrapeResponse
+from crossly.model.comp.create_comp_watchlist_request import CreateCompWatchlistRequest
+from crossly.model.comp.create_comp_watchlist_scrape_response import CreateCompWatchlistScrapeResponse
 from crossly.model.common.error import Error
-from crossly.model.common.list_comp_watchlist_recent_response import ListCompWatchlistRecentResponse
-from crossly.model.common.list_comp_watchlists_item import ListCompWatchlistsItem
-from crossly.model.common.list_comp_watchlists_response import ListCompWatchlistsResponse
+from crossly.model.comp.list_comp_watchlist_recent_response import ListCompWatchlistRecentResponse
+from crossly.model.comp.list_comp_watchlists_item import ListCompWatchlistsItem
+from crossly.model.comp.list_comp_watchlists_response import ListCompWatchlistsResponse
 from crossly.model.common.ok_response import OkResponse
 
 
@@ -53,8 +54,11 @@ class CompWatchlistsApi(object):
             },
             params_map={
                 'all': [
+                    'create_comp_watchlist_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_comp_watchlist_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -68,10 +72,13 @@ class CompWatchlistsApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_comp_watchlist_request':
+                        (CreateCompWatchlistRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_comp_watchlist_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -80,7 +87,9 @@ class CompWatchlistsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -284,6 +293,7 @@ class CompWatchlistsApi(object):
 
     def create_comp_watchlist(
         self,
+        create_comp_watchlist_request,
         **kwargs
     ):
         """Create a sold-comp watchlist.  # noqa: E501
@@ -291,9 +301,11 @@ class CompWatchlistsApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_comp_watchlist(async_req=True)
+        >>> thread = api.create_comp_watchlist(create_comp_watchlist_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_comp_watchlist_request (CreateCompWatchlistRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -352,6 +364,8 @@ class CompWatchlistsApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_comp_watchlist_request'] = \
+            create_comp_watchlist_request
         return self.create_comp_watchlist_endpoint.call_with_http_info(**kwargs)
 
     def create_comp_watchlist_scrape(

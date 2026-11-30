@@ -56,10 +56,10 @@ class CreateStorefrontProfileSuggestShelveResponseDataShelvesSource(ModelNormal)
 
     allowed_values = {
         ('mode',): {
+            'ALL': "all",
             'CATEGORY': "category",
             'TAGS': "tags",
             'MANUAL': "manual",
-            'ALL': "all",
             'SMART': "smart",
         },
         ('sort',): {

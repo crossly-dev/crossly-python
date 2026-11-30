@@ -61,6 +61,7 @@ class GetCreatorImportResponseDataResultPreview(ModelNormal):
             'MODEL': "model",
             'DECOR': "decor",
             'INTERACTIVE': "interactive",
+            'CARD_GAME': "card_game",
         },
     }
 

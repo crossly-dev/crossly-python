@@ -60,9 +60,9 @@ class BuyerWholesaleQuoteResponseData(ModelNormal):
 
     allowed_values = {
         ('status',): {
+            'EXPIRED': "expired",
             'ACCEPTED': "accepted",
             'DECLINED': "declined",
-            'EXPIRED': "expired",
             'REQUESTED': "requested",
             'WITHDRAWN': "withdrawn",
             'ANSWERED': "answered",

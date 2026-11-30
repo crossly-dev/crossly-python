@@ -82,12 +82,15 @@ class ListEmailProvidersItem(ModelNormal):
             'from_email': (str,),  # noqa: E501
             'config_preview': ({str: (bool, date, datetime, dict, float, int, list, str, none_type)},),  # noqa: E501
             'is_default': (bool,),  # noqa: E501
+            'uses': ([str],),  # noqa: E501
             'created_at': (datetime,),  # noqa: E501
             'from_name': (str, none_type,),  # noqa: E501
             'reply_to': (str, none_type,),  # noqa: E501
             'last_tested_at': (datetime, none_type,),  # noqa: E501
             'last_test_ok': (bool, none_type,),  # noqa: E501
             'last_test_error': (str, none_type,),  # noqa: E501
+            'storefront_id': (str, none_type,),  # noqa: E501
+            'last_used_at': (datetime, none_type,),  # noqa: E501
         }
 
     @cached_property
@@ -103,12 +106,15 @@ class ListEmailProvidersItem(ModelNormal):
         'from_email': 'fromEmail',  # noqa: E501
         'config_preview': 'configPreview',  # noqa: E501
         'is_default': 'isDefault',  # noqa: E501
+        'uses': 'uses',  # noqa: E501
         'created_at': 'createdAt',  # noqa: E501
         'from_name': 'fromName',  # noqa: E501
         'reply_to': 'replyTo',  # noqa: E501
         'last_tested_at': 'lastTestedAt',  # noqa: E501
         'last_test_ok': 'lastTestOk',  # noqa: E501
         'last_test_error': 'lastTestError',  # noqa: E501
+        'storefront_id': 'storefrontId',  # noqa: E501
+        'last_used_at': 'lastUsedAt',  # noqa: E501
     }
 
     read_only_vars = {
@@ -118,7 +124,7 @@ class ListEmailProvidersItem(ModelNormal):
 
     @classmethod
     @convert_js_args_to_python_args
-    def _from_openapi_data(cls, id, provider, provider_label, label, from_email, config_preview, is_default, created_at, *args, **kwargs):  # noqa: E501
+    def _from_openapi_data(cls, id, provider, provider_label, label, from_email, config_preview, is_default, uses, created_at, *args, **kwargs):  # noqa: E501
         """ListEmailProvidersItem - a model defined in OpenAPI
 
         Args:
@@ -129,6 +135,7 @@ class ListEmailProvidersItem(ModelNormal):
             from_email (str):
             config_preview ({str: (bool, date, datetime, dict, float, int, list, str, none_type)}):
             is_default (bool):
+            uses ([str]): What it sends (migration 1483; store-send.ts EMAIL_SENDER_USES): lookbooks, and on request invoices, receipts.
             created_at (datetime):
 
         Keyword Args:
@@ -166,7 +173,9 @@ class ListEmailProvidersItem(ModelNormal):
             reply_to (str, none_type): [optional]  # noqa: E501
             last_tested_at (datetime, none_type): [optional]  # noqa: E501
             last_test_ok (bool, none_type): [optional]  # noqa: E501
-            last_test_error (str, none_type): [optional]  # noqa: E501
+            last_test_error (str, none_type): A sanitized line (spec SE4), never the provider's own text.. [optional]  # noqa: E501
+            storefront_id (str, none_type): [optional]  # noqa: E501
+            last_used_at (datetime, none_type): [optional]  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)
@@ -201,6 +210,7 @@ class ListEmailProvidersItem(ModelNormal):
         self.from_email = from_email
         self.config_preview = config_preview
         self.is_default = is_default
+        self.uses = uses
         self.created_at = created_at
         for var_name, var_value in kwargs.items():
             if var_name not in self.attribute_map and \
@@ -222,7 +232,7 @@ class ListEmailProvidersItem(ModelNormal):
     ])
 
     @convert_js_args_to_python_args
-    def __init__(self, id, provider, provider_label, label, from_email, config_preview, is_default, created_at, *args, **kwargs):  # noqa: E501
+    def __init__(self, id, provider, provider_label, label, from_email, config_preview, is_default, uses, created_at, *args, **kwargs):  # noqa: E501
         """ListEmailProvidersItem - a model defined in OpenAPI
 
         Args:
@@ -233,6 +243,7 @@ class ListEmailProvidersItem(ModelNormal):
             from_email (str):
             config_preview ({str: (bool, date, datetime, dict, float, int, list, str, none_type)}):
             is_default (bool):
+            uses ([str]): What it sends (migration 1483; store-send.ts EMAIL_SENDER_USES): lookbooks, and on request invoices, receipts.
             created_at (datetime):
 
         Keyword Args:
@@ -270,7 +281,9 @@ class ListEmailProvidersItem(ModelNormal):
             reply_to (str, none_type): [optional]  # noqa: E501
             last_tested_at (datetime, none_type): [optional]  # noqa: E501
             last_test_ok (bool, none_type): [optional]  # noqa: E501
-            last_test_error (str, none_type): [optional]  # noqa: E501
+            last_test_error (str, none_type): A sanitized line (spec SE4), never the provider's own text.. [optional]  # noqa: E501
+            storefront_id (str, none_type): [optional]  # noqa: E501
+            last_used_at (datetime, none_type): [optional]  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)
@@ -303,6 +316,7 @@ class ListEmailProvidersItem(ModelNormal):
         self.from_email = from_email
         self.config_preview = config_preview
         self.is_default = is_default
+        self.uses = uses
         self.created_at = created_at
         for var_name, var_value in kwargs.items():
             if var_name not in self.attribute_map and \

@@ -21,6 +21,7 @@ from crossly.model_utils import (  # noqa: F401
     none_type,
     validate_and_convert_types
 )
+from crossly.model.listing.create_listing_by_id_request import CreateListingByIdRequest
 from crossly.model.common.create_sale_bulk_delete_response import CreateSaleBulkDeleteResponse
 from crossly.model.common.error import Error
 from crossly.model.common.list_sales_response import ListSalesResponse
@@ -50,8 +51,11 @@ class SalesApi(object):
             },
             params_map={
                 'all': [
+                    'create_listing_by_id_request',
                 ],
-                'required': [],
+                'required': [
+                    'create_listing_by_id_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -65,10 +69,13 @@ class SalesApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'create_listing_by_id_request':
+                        (CreateListingByIdRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'create_listing_by_id_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -77,7 +84,9 @@ class SalesApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -94,6 +103,8 @@ class SalesApi(object):
             },
             params_map={
                 'all': [
+                    'page',
+                    'limit',
                 ],
                 'required': [],
                 'nullable': [
@@ -101,18 +112,37 @@ class SalesApi(object):
                 'enum': [
                 ],
                 'validation': [
+                    'page',
+                    'limit',
                 ]
             },
             root_map={
                 'validations': {
+                    ('page',): {
+
+                        'inclusive_minimum': 1,
+                    },
+                    ('limit',): {
+
+                        'inclusive_maximum': 100,
+                        'inclusive_minimum': 1,
+                    },
                 },
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'page':
+                        (int,),
+                    'limit':
+                        (int,),
                 },
                 'attribute_map': {
+                    'page': 'page',
+                    'limit': 'limit',
                 },
                 'location_map': {
+                    'page': 'query',
+                    'limit': 'query',
                 },
                 'collection_format_map': {
                 }
@@ -128,6 +158,7 @@ class SalesApi(object):
 
     def create_sale_bulk_delete(
         self,
+        create_listing_by_id_request,
         **kwargs
     ):
         """Bulk soft-delete sales rows.  # noqa: E501
@@ -135,9 +166,11 @@ class SalesApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_sale_bulk_delete(async_req=True)
+        >>> thread = api.create_sale_bulk_delete(create_listing_by_id_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            create_listing_by_id_request (CreateListingByIdRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -196,6 +229,8 @@ class SalesApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['create_listing_by_id_request'] = \
+            create_listing_by_id_request
         return self.create_sale_bulk_delete_endpoint.call_with_http_info(**kwargs)
 
     def list_sales(
@@ -212,6 +247,8 @@ class SalesApi(object):
 
 
         Keyword Args:
+            page (int): [optional] if omitted the server will use the default value of 1
+            limit (int): [optional] if omitted the server will use the default value of 25
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object

@@ -36,6 +36,7 @@ import time
 import crossly
 from crossly.api import toolbox_api
 from crossly.model.common.toolbox_asset_response import ToolboxAssetResponse
+from crossly.model.toolbox.create_toolbox_asset_request import CreateToolboxAssetRequest
 from crossly.model.common.error import Error
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -58,11 +59,28 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = toolbox_api.ToolboxApi(api_client)
+    create_toolbox_asset_request = CreateToolboxAssetRequest(
+        kind="package",
+        name="name_example",
+        payload=CreateToolboxAssetRequestPayload(
+            nodes=[
+                None,
+            ],
+        ),
+        description="description_example",
+        tags=[
+            "tags_example",
+        ],
+        price_cents=3.14,
+        notes="notes_example",
+        thumbnail_url="thumbnail_url_example",
+    ) # CreateToolboxAssetRequest |  (optional)
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
+    # and optional values
     try:
         # Publish an asset (place nodes). Scanned (lint, text, credits, uploads) then reviewed. Free by default; paid needs Pro and a verified identity.
-        api_response = api_instance.create_toolbox_asset()
+        api_response = api_instance.create_toolbox_asset(create_toolbox_asset_request=create_toolbox_asset_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling ToolboxApi->create_toolbox_asset: %s\n" % e)
@@ -70,7 +88,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_toolbox_asset_request** | **CreateToolboxAssetRequest**|  | [optional]
 
 ### Return type
 
@@ -82,7 +103,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -279,6 +300,7 @@ import crossly
 from crossly.api import toolbox_api
 from crossly.model.toolbox.create_toolbox_asset_use_response import CreateToolboxAssetUseResponse
 from crossly.model.common.error import Error
+from crossly.model.toolbox.create_toolbox_asset_use_request import CreateToolboxAssetUseRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -301,11 +323,26 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = toolbox_api.ToolboxApi(api_client)
     asset_id = "assetId_example" # str | 
+    create_toolbox_asset_use_request = CreateToolboxAssetUseRequest(
+        experience_id="experience_id_example",
+        place_id="place_id_example",
+        parent_id="parent_id_example",
+        insert=True,
+    ) # CreateToolboxAssetUseRequest |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # Get the asset's nodes stamped with its id for a place you can edit; insert:true also inserts them into the place's live session. Paid assets need the experience owner's licence.
         api_response = api_instance.create_toolbox_asset_use(asset_id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling ToolboxApi->create_toolbox_asset_use: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Get the asset's nodes stamped with its id for a place you can edit; insert:true also inserts them into the place's live session. Paid assets need the experience owner's licence.
+        api_response = api_instance.create_toolbox_asset_use(asset_id, create_toolbox_asset_use_request=create_toolbox_asset_use_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling ToolboxApi->create_toolbox_asset_use: %s\n" % e)
@@ -317,6 +354,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **asset_id** | **str**|  |
+ **create_toolbox_asset_use_request** | **CreateToolboxAssetUseRequest**|  | [optional]
 
 ### Return type
 
@@ -328,7 +366,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -361,6 +399,7 @@ import crossly
 from crossly.api import toolbox_api
 from crossly.model.common.toolbox_asset_response import ToolboxAssetResponse
 from crossly.model.common.error import Error
+from crossly.model.toolbox.create_toolbox_asset_version_request import CreateToolboxAssetVersionRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -383,11 +422,28 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = toolbox_api.ToolboxApi(api_client)
     asset_id = "assetId_example" # str | 
+    create_toolbox_asset_version_request = CreateToolboxAssetVersionRequest(
+        payload=CreateToolboxAssetRequestPayload(
+            nodes=[
+                None,
+            ],
+        ),
+        notes="notes_example",
+    ) # CreateToolboxAssetVersionRequest |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # A new version (reviewed); the live one keeps serving until it is approved.
         api_response = api_instance.create_toolbox_asset_version(asset_id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling ToolboxApi->create_toolbox_asset_version: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # A new version (reviewed); the live one keeps serving until it is approved.
+        api_response = api_instance.create_toolbox_asset_version(asset_id, create_toolbox_asset_version_request=create_toolbox_asset_version_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling ToolboxApi->create_toolbox_asset_version: %s\n" % e)
@@ -399,6 +455,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **asset_id** | **str**|  |
+ **create_toolbox_asset_version_request** | **CreateToolboxAssetVersionRequest**|  | [optional]
 
 ### Return type
 
@@ -410,7 +467,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -443,6 +500,7 @@ import crossly
 from crossly.api import toolbox_api
 from crossly.model.world.create_world_me_receipt_refund_response import CreateWorldMeReceiptRefundResponse
 from crossly.model.common.error import Error
+from crossly.model.common.reason_request2 import ReasonRequest2
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -465,11 +523,23 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = toolbox_api.ToolboxApi(api_client)
     purchase_id = "purchaseId_example" # str | 
+    reason_request2 = ReasonRequest2(
+        reason="reason_example",
+    ) # ReasonRequest2 |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # Refund a licence within 14 days while no published version of yours uses the asset. Ends the licence; the author's share is reversed.
         api_response = api_instance.create_toolbox_purchase_refund(purchase_id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling ToolboxApi->create_toolbox_purchase_refund: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Refund a licence within 14 days while no published version of yours uses the asset. Ends the licence; the author's share is reversed.
+        api_response = api_instance.create_toolbox_purchase_refund(purchase_id, reason_request2=reason_request2)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling ToolboxApi->create_toolbox_purchase_refund: %s\n" % e)
@@ -481,6 +551,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **purchase_id** | **str**|  |
+ **reason_request2** | **ReasonRequest2**|  | [optional]
 
 ### Return type
 
@@ -492,7 +563,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -874,11 +945,19 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = toolbox_api.ToolboxApi(api_client)
+    q = "q_example" # str |  (optional)
+    kind = "package" # str |  (optional)
+    price = "free" # str |  (optional)
+    sort = "price" # str |  (optional)
+    min_rating = 3.14 # float |  (optional)
+    cursor = "cursor_example" # str |  (optional)
+    limit = 3.14 # float |  (optional)
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
+    # and optional values
     try:
         # Search the Toolbox: models, scripts, sounds, images, packages. Free and paid; `owned` says whether you may insert it now.
-        api_response = api_instance.list_toolbox_assets()
+        api_response = api_instance.list_toolbox_assets(q=q, kind=kind, price=price, sort=sort, min_rating=min_rating, cursor=cursor, limit=limit)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling ToolboxApi->list_toolbox_assets: %s\n" % e)
@@ -886,7 +965,16 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **q** | **str**|  | [optional]
+ **kind** | **str**|  | [optional]
+ **price** | **str**|  | [optional]
+ **sort** | **str**|  | [optional]
+ **min_rating** | **float**|  | [optional]
+ **cursor** | **str**|  | [optional]
+ **limit** | **float**|  | [optional]
 
 ### Return type
 
@@ -1108,11 +1196,14 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = toolbox_api.ToolboxApi(api_client)
+    cursor = "cursor_example" # str |  (optional)
+    limit = 3.14 # float |  (optional)
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
+    # and optional values
     try:
         # Your Toolbox sales: gross, net, your 80% share after refunds. Never who bought.
-        api_response = api_instance.list_toolbox_sales()
+        api_response = api_instance.list_toolbox_sales(cursor=cursor, limit=limit)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling ToolboxApi->list_toolbox_sales: %s\n" % e)
@@ -1120,7 +1211,11 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **cursor** | **str**|  | [optional]
+ **limit** | **float**|  | [optional]
 
 ### Return type
 
@@ -1165,6 +1260,7 @@ import crossly
 from crossly.api import toolbox_api
 from crossly.model.common.toolbox_asset_response import ToolboxAssetResponse
 from crossly.model.common.error import Error
+from crossly.model.toolbox.update_toolbox_asset_request import UpdateToolboxAssetRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -1187,11 +1283,29 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = toolbox_api.ToolboxApi(api_client)
     asset_id = "assetId_example" # str | 
+    update_toolbox_asset_request = UpdateToolboxAssetRequest(
+        name="name_example",
+        description="description_example",
+        tags=[
+            "tags_example",
+        ],
+        price_cents=3.14,
+        thumbnail_url="thumbnail_url_example",
+    ) # UpdateToolboxAssetRequest |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # Edit name, description, tags, thumbnail or price.
         api_response = api_instance.update_toolbox_asset(asset_id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling ToolboxApi->update_toolbox_asset: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Edit name, description, tags, thumbnail or price.
+        api_response = api_instance.update_toolbox_asset(asset_id, update_toolbox_asset_request=update_toolbox_asset_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling ToolboxApi->update_toolbox_asset: %s\n" % e)
@@ -1203,6 +1317,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **asset_id** | **str**|  |
+ **update_toolbox_asset_request** | **UpdateToolboxAssetRequest**|  | [optional]
 
 ### Return type
 
@@ -1214,7 +1329,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -1246,6 +1361,7 @@ import time
 import crossly
 from crossly.api import toolbox_api
 from crossly.model.common.error import Error
+from crossly.model.toolbox.update_toolbox_asset_rating_mine_request import UpdateToolboxAssetRatingMineRequest
 from crossly.model.toolbox.update_toolbox_asset_rating_mine_response import UpdateToolboxAssetRatingMineResponse
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -1269,11 +1385,24 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = toolbox_api.ToolboxApi(api_client)
     asset_id = "assetId_example" # str | 
+    update_toolbox_asset_rating_mine_request = UpdateToolboxAssetRatingMineRequest(
+        stars=3.14,
+        body="body_example",
+    ) # UpdateToolboxAssetRatingMineRequest |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # Rate an asset you bought or installed: 1–5 stars and an optional review (1000 characters). Not your own.
         api_response = api_instance.update_toolbox_asset_rating_mine(asset_id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling ToolboxApi->update_toolbox_asset_rating_mine: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Rate an asset you bought or installed: 1–5 stars and an optional review (1000 characters). Not your own.
+        api_response = api_instance.update_toolbox_asset_rating_mine(asset_id, update_toolbox_asset_rating_mine_request=update_toolbox_asset_rating_mine_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling ToolboxApi->update_toolbox_asset_rating_mine: %s\n" % e)
@@ -1285,6 +1414,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **asset_id** | **str**|  |
+ **update_toolbox_asset_rating_mine_request** | **UpdateToolboxAssetRatingMineRequest**|  | [optional]
 
 ### Return type
 
@@ -1296,7 +1426,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 

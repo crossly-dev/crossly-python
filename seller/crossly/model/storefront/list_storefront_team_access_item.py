@@ -80,8 +80,11 @@ class ListStorefrontTeamAccessItem(ModelNormal):
             'scopes': ([str],),  # noqa: E501
             'owner_user_id': (str,),  # noqa: E501
             'member_user_id': (str,),  # noqa: E501
+            'limits': ({str: (bool, date, datetime, dict, float, int, list, str, none_type)},),  # noqa: E501
             'revoked_at': (datetime, none_type,),  # noqa: E501
             'storefront_id': (str, none_type,),  # noqa: E501
+            'spending_cap_cents': (float, none_type,),  # noqa: E501
+            'updated_by_user_id': (str, none_type,),  # noqa: E501
         }
 
     @cached_property
@@ -95,8 +98,11 @@ class ListStorefrontTeamAccessItem(ModelNormal):
         'scopes': 'scopes',  # noqa: E501
         'owner_user_id': 'ownerUserId',  # noqa: E501
         'member_user_id': 'memberUserId',  # noqa: E501
+        'limits': 'limits',  # noqa: E501
         'revoked_at': 'revokedAt',  # noqa: E501
         'storefront_id': 'storefrontId',  # noqa: E501
+        'spending_cap_cents': 'spendingCapCents',  # noqa: E501
+        'updated_by_user_id': 'updatedByUserId',  # noqa: E501
     }
 
     read_only_vars = {
@@ -106,7 +112,7 @@ class ListStorefrontTeamAccessItem(ModelNormal):
 
     @classmethod
     @convert_js_args_to_python_args
-    def _from_openapi_data(cls, id, created_at, scopes, owner_user_id, member_user_id, *args, **kwargs):  # noqa: E501
+    def _from_openapi_data(cls, id, created_at, scopes, owner_user_id, member_user_id, limits, *args, **kwargs):  # noqa: E501
         """ListStorefrontTeamAccessItem - a model defined in OpenAPI
 
         Args:
@@ -115,6 +121,7 @@ class ListStorefrontTeamAccessItem(ModelNormal):
             scopes ([str]):
             owner_user_id (str):
             member_user_id (str):
+            limits ({str: (bool, date, datetime, dict, float, int, list, str, none_type)}):
 
         Keyword Args:
             _check_type (bool): if True, values for parameters in openapi_types
@@ -149,6 +156,8 @@ class ListStorefrontTeamAccessItem(ModelNormal):
                                 _visited_composed_classes = (Animal,)
             revoked_at (datetime, none_type): [optional]  # noqa: E501
             storefront_id (str, none_type): [optional]  # noqa: E501
+            spending_cap_cents (float, none_type): [optional]  # noqa: E501
+            updated_by_user_id (str, none_type): [optional]  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)
@@ -181,6 +190,7 @@ class ListStorefrontTeamAccessItem(ModelNormal):
         self.scopes = scopes
         self.owner_user_id = owner_user_id
         self.member_user_id = member_user_id
+        self.limits = limits
         for var_name, var_value in kwargs.items():
             if var_name not in self.attribute_map and \
                         self._configuration is not None and \
@@ -201,7 +211,7 @@ class ListStorefrontTeamAccessItem(ModelNormal):
     ])
 
     @convert_js_args_to_python_args
-    def __init__(self, id, created_at, scopes, owner_user_id, member_user_id, *args, **kwargs):  # noqa: E501
+    def __init__(self, id, created_at, scopes, owner_user_id, member_user_id, limits, *args, **kwargs):  # noqa: E501
         """ListStorefrontTeamAccessItem - a model defined in OpenAPI
 
         Args:
@@ -210,6 +220,7 @@ class ListStorefrontTeamAccessItem(ModelNormal):
             scopes ([str]):
             owner_user_id (str):
             member_user_id (str):
+            limits ({str: (bool, date, datetime, dict, float, int, list, str, none_type)}):
 
         Keyword Args:
             _check_type (bool): if True, values for parameters in openapi_types
@@ -244,6 +255,8 @@ class ListStorefrontTeamAccessItem(ModelNormal):
                                 _visited_composed_classes = (Animal,)
             revoked_at (datetime, none_type): [optional]  # noqa: E501
             storefront_id (str, none_type): [optional]  # noqa: E501
+            spending_cap_cents (float, none_type): [optional]  # noqa: E501
+            updated_by_user_id (str, none_type): [optional]  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)
@@ -274,6 +287,7 @@ class ListStorefrontTeamAccessItem(ModelNormal):
         self.scopes = scopes
         self.owner_user_id = owner_user_id
         self.member_user_id = member_user_id
+        self.limits = limits
         for var_name, var_value in kwargs.items():
             if var_name not in self.attribute_map and \
                         self._configuration is not None and \

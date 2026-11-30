@@ -30,8 +30,8 @@ from crossly.exceptions import ApiAttributeError
 
 
 def lazy_import():
-    from crossly.model.policy.list_policy_presets_item import ListPolicyPresetsItem
-    globals()['ListPolicyPresetsItem'] = ListPolicyPresetsItem
+    from crossly.model.policy.get_policy_response_shipping_presets import GetPolicyResponseShippingPresets
+    globals()['GetPolicyResponseShippingPresets'] = GetPolicyResponseShippingPresets
 
 
 class GetPolicyResponseShipping(ModelNormal):
@@ -80,7 +80,7 @@ class GetPolicyResponseShipping(ModelNormal):
         """
         lazy_import()
         return {
-            'presets': ([ListPolicyPresetsItem],),  # noqa: E501
+            'presets': ([GetPolicyResponseShippingPresets],),  # noqa: E501
             'default_preset_id': (str, none_type,),  # noqa: E501
         }
 
@@ -105,7 +105,7 @@ class GetPolicyResponseShipping(ModelNormal):
         """GetPolicyResponseShipping - a model defined in OpenAPI
 
         Args:
-            presets ([ListPolicyPresetsItem]):
+            presets ([GetPolicyResponseShippingPresets]):
 
         Keyword Args:
             _check_type (bool): if True, values for parameters in openapi_types
@@ -191,7 +191,7 @@ class GetPolicyResponseShipping(ModelNormal):
         """GetPolicyResponseShipping - a model defined in OpenAPI
 
         Args:
-            presets ([ListPolicyPresetsItem]):
+            presets ([GetPolicyResponseShippingPresets]):
 
         Keyword Args:
             _check_type (bool): if True, values for parameters in openapi_types

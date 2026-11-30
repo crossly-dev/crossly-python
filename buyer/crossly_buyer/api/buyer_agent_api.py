@@ -21,8 +21,11 @@ from crossly_buyer.model_utils import (  # noqa: F401
     none_type,
     validate_and_convert_types
 )
+from crossly_buyer.model.agent.create_buyer_agent_session_act_request import CreateBuyerAgentSessionActRequest
 from crossly_buyer.model.agent.create_buyer_agent_session_act_response import CreateBuyerAgentSessionActResponse
+from crossly_buyer.model.agent.create_buyer_agent_session_react_request import CreateBuyerAgentSessionReactRequest
 from crossly_buyer.model.agent.create_buyer_agent_session_response import CreateBuyerAgentSessionResponse
+from crossly_buyer.model.agent.create_buyer_agent_session_turn_request import CreateBuyerAgentSessionTurnRequest
 from crossly_buyer.model.agent.create_buyer_agent_session_turn_response import CreateBuyerAgentSessionTurnResponse
 from crossly_buyer.model.agent.delete_buyer_agent_session_response import DeleteBuyerAgentSessionResponse
 from crossly_buyer.model.common.error import Error
@@ -99,9 +102,11 @@ class BuyerAgentApi(object):
             params_map={
                 'all': [
                     'id',
+                    'create_buyer_agent_session_act_request',
                 ],
                 'required': [
                     'id',
+                    'create_buyer_agent_session_act_request',
                 ],
                 'nullable': [
                 ],
@@ -118,12 +123,15 @@ class BuyerAgentApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'create_buyer_agent_session_act_request':
+                        (CreateBuyerAgentSessionActRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'create_buyer_agent_session_act_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -132,7 +140,9 @@ class BuyerAgentApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -150,9 +160,11 @@ class BuyerAgentApi(object):
             params_map={
                 'all': [
                     'id',
+                    'create_buyer_agent_session_react_request',
                 ],
                 'required': [
                     'id',
+                    'create_buyer_agent_session_react_request',
                 ],
                 'nullable': [
                 ],
@@ -169,12 +181,15 @@ class BuyerAgentApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'create_buyer_agent_session_react_request':
+                        (CreateBuyerAgentSessionReactRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'create_buyer_agent_session_react_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -183,7 +198,9 @@ class BuyerAgentApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -201,9 +218,11 @@ class BuyerAgentApi(object):
             params_map={
                 'all': [
                     'id',
+                    'create_buyer_agent_session_turn_request',
                 ],
                 'required': [
                     'id',
+                    'create_buyer_agent_session_turn_request',
                 ],
                 'nullable': [
                 ],
@@ -220,12 +239,15 @@ class BuyerAgentApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'create_buyer_agent_session_turn_request':
+                        (CreateBuyerAgentSessionTurnRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'create_buyer_agent_session_turn_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -234,7 +256,9 @@ class BuyerAgentApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -460,6 +484,7 @@ class BuyerAgentApi(object):
     def create_buyer_agent_session_act(
         self,
         id,
+        create_buyer_agent_session_act_request,
         **kwargs
     ):
         """Act on an option: save, cart, alert, registry, price (real-sales check), offer (prepare / confirm), or buy (quote — complete with POST /api/v1/buyer/checkout). Needs the action’s own scope too.  # noqa: E501
@@ -467,11 +492,12 @@ class BuyerAgentApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_buyer_agent_session_act(id, async_req=True)
+        >>> thread = api.create_buyer_agent_session_act(id, create_buyer_agent_session_act_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             id (str):
+            create_buyer_agent_session_act_request (CreateBuyerAgentSessionActRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -532,11 +558,14 @@ class BuyerAgentApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['id'] = \
             id
+        kwargs['create_buyer_agent_session_act_request'] = \
+            create_buyer_agent_session_act_request
         return self.create_buyer_agent_session_act_endpoint.call_with_http_info(**kwargs)
 
     def create_buyer_agent_session_react(
         self,
         id,
+        create_buyer_agent_session_react_request,
         **kwargs
     ):
         """Like or dislike an option; the next search leans toward likes and drops dislikes.  # noqa: E501
@@ -544,11 +573,12 @@ class BuyerAgentApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_buyer_agent_session_react(id, async_req=True)
+        >>> thread = api.create_buyer_agent_session_react(id, create_buyer_agent_session_react_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             id (str):
+            create_buyer_agent_session_react_request (CreateBuyerAgentSessionReactRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -609,11 +639,14 @@ class BuyerAgentApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['id'] = \
             id
+        kwargs['create_buyer_agent_session_react_request'] = \
+            create_buyer_agent_session_react_request
         return self.create_buyer_agent_session_react_endpoint.call_with_http_info(**kwargs)
 
     def create_buyer_agent_session_turn(
         self,
         id,
+        create_buyer_agent_session_turn_request,
         **kwargs
     ):
         """Say something to the agent: what you want, a critique of the options (\"cheaper\", \"more like #2\"), or send a photo (imageBase64) to find things like it. Returns its reply and the new numbered options.  # noqa: E501
@@ -621,11 +654,12 @@ class BuyerAgentApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_buyer_agent_session_turn(id, async_req=True)
+        >>> thread = api.create_buyer_agent_session_turn(id, create_buyer_agent_session_turn_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             id (str):
+            create_buyer_agent_session_turn_request (CreateBuyerAgentSessionTurnRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -686,6 +720,8 @@ class BuyerAgentApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['id'] = \
             id
+        kwargs['create_buyer_agent_session_turn_request'] = \
+            create_buyer_agent_session_turn_request
         return self.create_buyer_agent_session_turn_endpoint.call_with_http_info(**kwargs)
 
     def delete_buyer_agent_session(

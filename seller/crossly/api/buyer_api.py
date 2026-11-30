@@ -21,6 +21,7 @@ from crossly.model_utils import (  # noqa: F401
     none_type,
     validate_and_convert_types
 )
+from crossly.model.spatial.create_spatial_auction_room_bid_request import CreateSpatialAuctionRoomBidRequest
 from crossly.model.spatial.create_spatial_auction_room_bid_response import CreateSpatialAuctionRoomBidResponse
 from crossly.model.common.error import Error
 
@@ -50,9 +51,11 @@ class BuyerApi(object):
             params_map={
                 'all': [
                     'scene_id',
+                    'create_spatial_auction_room_bid_request',
                 ],
                 'required': [
                     'scene_id',
+                    'create_spatial_auction_room_bid_request',
                 ],
                 'nullable': [
                 ],
@@ -69,12 +72,15 @@ class BuyerApi(object):
                 'openapi_types': {
                     'scene_id':
                         (str,),
+                    'create_spatial_auction_room_bid_request':
+                        (CreateSpatialAuctionRoomBidRequest,),
                 },
                 'attribute_map': {
                     'scene_id': 'sceneId',
                 },
                 'location_map': {
                     'scene_id': 'path',
+                    'create_spatial_auction_room_bid_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -83,7 +89,9 @@ class BuyerApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -91,6 +99,7 @@ class BuyerApi(object):
     def create_spatial_auction_room_bid(
         self,
         scene_id,
+        create_spatial_auction_room_bid_request,
         **kwargs
     ):
         """Bid on the lot currently up in a room.  # noqa: E501
@@ -99,11 +108,12 @@ class BuyerApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_spatial_auction_room_bid(scene_id, async_req=True)
+        >>> thread = api.create_spatial_auction_room_bid(scene_id, create_spatial_auction_room_bid_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             scene_id (str):
+            create_spatial_auction_room_bid_request (CreateSpatialAuctionRoomBidRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -164,5 +174,7 @@ class BuyerApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['scene_id'] = \
             scene_id
+        kwargs['create_spatial_auction_room_bid_request'] = \
+            create_spatial_auction_room_bid_request
         return self.create_spatial_auction_room_bid_endpoint.call_with_http_info(**kwargs)
 

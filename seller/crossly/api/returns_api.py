@@ -22,6 +22,7 @@ from crossly.model_utils import (  # noqa: F401
     validate_and_convert_types
 )
 from crossly.model.policy.create_policy_return_received_response import CreatePolicyReturnReceivedResponse
+from crossly.model.returns.create_return_accept_request import CreateReturnAcceptRequest
 from crossly.model.returns.create_return_accept_response import CreateReturnAcceptResponse
 from crossly.model.returns.create_return_decline_request import CreateReturnDeclineRequest
 from crossly.model.common.error import Error
@@ -29,6 +30,10 @@ from crossly.model.returns.get_return_response import GetReturnResponse
 from crossly.model.policy.list_policy_returns_response import ListPolicyReturnsResponse
 from crossly.model.returns.list_returns_item import ListReturnsItem
 from crossly.model.returns.list_returns_response import ListReturnsResponse
+from crossly.model.common.order_id_reason_request import OrderIdReasonRequest
+from crossly.model.order.update_order_assignee_by_id_response import UpdateOrderAssigneeByIdResponse
+from crossly.model.order.update_order_assignee_response import UpdateOrderAssigneeResponse
+from crossly.model.returns.update_return_request import UpdateReturnRequest
 
 
 class ReturnsApi(object):
@@ -106,8 +111,11 @@ class ReturnsApi(object):
             },
             params_map={
                 'all': [
+                    'order_id_reason_request',
                 ],
-                'required': [],
+                'required': [
+                    'order_id_reason_request',
+                ],
                 'nullable': [
                 ],
                 'enum': [
@@ -121,10 +129,13 @@ class ReturnsApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'order_id_reason_request':
+                        (OrderIdReasonRequest,),
                 },
                 'attribute_map': {
                 },
                 'location_map': {
+                    'order_id_reason_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -133,7 +144,9 @@ class ReturnsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -151,6 +164,7 @@ class ReturnsApi(object):
             params_map={
                 'all': [
                     'id',
+                    'create_return_accept_request',
                 ],
                 'required': [
                     'id',
@@ -170,12 +184,15 @@ class ReturnsApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'create_return_accept_request':
+                        (CreateReturnAcceptRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'create_return_accept_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -184,7 +201,9 @@ class ReturnsApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -310,6 +329,7 @@ class ReturnsApi(object):
             },
             params_map={
                 'all': [
+                    'order_id',
                 ],
                 'required': [],
                 'nullable': [
@@ -325,10 +345,14 @@ class ReturnsApi(object):
                 'allowed_values': {
                 },
                 'openapi_types': {
+                    'order_id':
+                        (str,),
                 },
                 'attribute_map': {
+                    'order_id': 'orderId',
                 },
                 'location_map': {
+                    'order_id': 'query',
                 },
                 'collection_format_map': {
                 }
@@ -350,6 +374,113 @@ class ReturnsApi(object):
                 'endpoint_path': '/v1/returns',
                 'operation_id': 'list_returns',
                 'http_method': 'GET',
+                'servers': None,
+            },
+            params_map={
+                'all': [
+                    'assignee',
+                ],
+                'required': [],
+                'nullable': [
+                ],
+                'enum': [
+                ],
+                'validation': [
+                ]
+            },
+            root_map={
+                'validations': {
+                },
+                'allowed_values': {
+                },
+                'openapi_types': {
+                    'assignee':
+                        (str,),
+                },
+                'attribute_map': {
+                    'assignee': 'assignee',
+                },
+                'location_map': {
+                    'assignee': 'query',
+                },
+                'collection_format_map': {
+                }
+            },
+            headers_map={
+                'accept': [
+                    'application/json'
+                ],
+                'content_type': [],
+            },
+            api_client=api_client
+        )
+        self.update_return_endpoint = _Endpoint(
+            settings={
+                'response_type': (GetReturnResponse,),
+                'auth': [
+                    'PersonalAccessToken'
+                ],
+                'endpoint_path': '/v1/returns/{id}',
+                'operation_id': 'update_return',
+                'http_method': 'PATCH',
+                'servers': None,
+            },
+            params_map={
+                'all': [
+                    'id',
+                    'update_return_request',
+                ],
+                'required': [
+                    'id',
+                    'update_return_request',
+                ],
+                'nullable': [
+                ],
+                'enum': [
+                ],
+                'validation': [
+                ]
+            },
+            root_map={
+                'validations': {
+                },
+                'allowed_values': {
+                },
+                'openapi_types': {
+                    'id':
+                        (str,),
+                    'update_return_request':
+                        (UpdateReturnRequest,),
+                },
+                'attribute_map': {
+                    'id': 'id',
+                },
+                'location_map': {
+                    'id': 'path',
+                    'update_return_request': 'body',
+                },
+                'collection_format_map': {
+                }
+            },
+            headers_map={
+                'accept': [
+                    'application/json'
+                ],
+                'content_type': [
+                    'application/json'
+                ]
+            },
+            api_client=api_client
+        )
+        self.update_return_assignee_endpoint = _Endpoint(
+            settings={
+                'response_type': (UpdateOrderAssigneeResponse,),
+                'auth': [
+                    'PersonalAccessToken'
+                ],
+                'endpoint_path': '/v1/returns/assignee',
+                'operation_id': 'update_return_assignee',
+                'http_method': 'PATCH',
                 'servers': None,
             },
             params_map={
@@ -385,14 +516,14 @@ class ReturnsApi(object):
             },
             api_client=api_client
         )
-        self.update_return_endpoint = _Endpoint(
+        self.update_return_assignee_by_id_endpoint = _Endpoint(
             settings={
-                'response_type': (GetReturnResponse,),
+                'response_type': (UpdateOrderAssigneeByIdResponse,),
                 'auth': [
                     'PersonalAccessToken'
                 ],
-                'endpoint_path': '/v1/returns/{id}',
-                'operation_id': 'update_return',
+                'endpoint_path': '/v1/returns/{id}/assignee',
+                'operation_id': 'update_return_assignee_by_id',
                 'http_method': 'PATCH',
                 'servers': None,
             },
@@ -516,6 +647,7 @@ class ReturnsApi(object):
 
     def create_return(
         self,
+        order_id_reason_request,
         **kwargs
     ):
         """Open a return record on an order (rejects if another open return exists).  # noqa: E501
@@ -523,9 +655,11 @@ class ReturnsApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_return(async_req=True)
+        >>> thread = api.create_return(order_id_reason_request, async_req=True)
         >>> result = thread.get()
 
+        Args:
+            order_id_reason_request (OrderIdReasonRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -584,6 +718,8 @@ class ReturnsApi(object):
         kwargs['_content_type'] = kwargs.get(
             '_content_type')
         kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['order_id_reason_request'] = \
+            order_id_reason_request
         return self.create_return_endpoint.call_with_http_info(**kwargs)
 
     def create_return_accept(
@@ -603,6 +739,7 @@ class ReturnsApi(object):
             id (str):
 
         Keyword Args:
+            create_return_accept_request (CreateReturnAcceptRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -835,6 +972,7 @@ class ReturnsApi(object):
 
 
         Keyword Args:
+            order_id (str): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -907,6 +1045,7 @@ class ReturnsApi(object):
 
 
         Keyword Args:
+            assignee (str): Work assignment: 'me' (your own seat), 'none' (unassigned), 'any' (assigned to someone) or a team member id.. [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -968,6 +1107,7 @@ class ReturnsApi(object):
     def update_return(
         self,
         id,
+        update_return_request,
         **kwargs
     ):
         """Transition return status (received/inspected/restocked) and bump inventory on restock.  # noqa: E501
@@ -975,11 +1115,12 @@ class ReturnsApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.update_return(id, async_req=True)
+        >>> thread = api.update_return(id, update_return_request, async_req=True)
         >>> result = thread.get()
 
         Args:
             id (str):
+            update_return_request (UpdateReturnRequest):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -1040,5 +1181,156 @@ class ReturnsApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['id'] = \
             id
+        kwargs['update_return_request'] = \
+            update_return_request
         return self.update_return_endpoint.call_with_http_info(**kwargs)
+
+    def update_return_assignee(
+        self,
+        **kwargs
+    ):
+        """Assign many returns to a teammate, round robin across several, or unassign them (null).  # noqa: E501
+
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.update_return_assignee(async_req=True)
+        >>> result = thread.get()
+
+
+        Keyword Args:
+            _return_http_data_only (bool): response data without head status
+                code and headers. Default is True.
+            _preload_content (bool): if False, the urllib3.HTTPResponse object
+                will be returned without reading/decoding response data.
+                Default is True.
+            _request_timeout (int/float/tuple): timeout setting for this request. If
+                one number provided, it will be total request timeout. It can also
+                be a pair (tuple) of (connection, read) timeouts.
+                Default is None.
+            _check_input_type (bool): specifies if type checking
+                should be done one the data sent to the server.
+                Default is True.
+            _check_return_type (bool): specifies if type checking
+                should be done one the data received from the server.
+                Default is True.
+            _spec_property_naming (bool): True if the variable names in the input data
+                are serialized names, as specified in the OpenAPI document.
+                False if the variable names in the input data
+                are pythonic names, e.g. snake case (default)
+            _content_type (str/None): force body content-type.
+                Default is None and content-type will be predicted by allowed
+                content-types and body.
+            _host_index (int/None): specifies the index of the server
+                that we want to use.
+                Default is read from the configuration.
+            async_req (bool): execute request asynchronously
+
+        Returns:
+            UpdateOrderAssigneeResponse
+                If the method is called asynchronously, returns the request
+                thread.
+        """
+        kwargs['async_req'] = kwargs.get(
+            'async_req', False
+        )
+        kwargs['_return_http_data_only'] = kwargs.get(
+            '_return_http_data_only', True
+        )
+        kwargs['_preload_content'] = kwargs.get(
+            '_preload_content', True
+        )
+        kwargs['_request_timeout'] = kwargs.get(
+            '_request_timeout', None
+        )
+        kwargs['_check_input_type'] = kwargs.get(
+            '_check_input_type', True
+        )
+        kwargs['_check_return_type'] = kwargs.get(
+            '_check_return_type', True
+        )
+        kwargs['_spec_property_naming'] = kwargs.get(
+            '_spec_property_naming', False
+        )
+        kwargs['_content_type'] = kwargs.get(
+            '_content_type')
+        kwargs['_host_index'] = kwargs.get('_host_index')
+        return self.update_return_assignee_endpoint.call_with_http_info(**kwargs)
+
+    def update_return_assignee_by_id(
+        self,
+        id,
+        **kwargs
+    ):
+        """Assign one return to a teammate, or unassign it (null).  # noqa: E501
+
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.update_return_assignee_by_id(id, async_req=True)
+        >>> result = thread.get()
+
+        Args:
+            id (str):
+
+        Keyword Args:
+            _return_http_data_only (bool): response data without head status
+                code and headers. Default is True.
+            _preload_content (bool): if False, the urllib3.HTTPResponse object
+                will be returned without reading/decoding response data.
+                Default is True.
+            _request_timeout (int/float/tuple): timeout setting for this request. If
+                one number provided, it will be total request timeout. It can also
+                be a pair (tuple) of (connection, read) timeouts.
+                Default is None.
+            _check_input_type (bool): specifies if type checking
+                should be done one the data sent to the server.
+                Default is True.
+            _check_return_type (bool): specifies if type checking
+                should be done one the data received from the server.
+                Default is True.
+            _spec_property_naming (bool): True if the variable names in the input data
+                are serialized names, as specified in the OpenAPI document.
+                False if the variable names in the input data
+                are pythonic names, e.g. snake case (default)
+            _content_type (str/None): force body content-type.
+                Default is None and content-type will be predicted by allowed
+                content-types and body.
+            _host_index (int/None): specifies the index of the server
+                that we want to use.
+                Default is read from the configuration.
+            async_req (bool): execute request asynchronously
+
+        Returns:
+            UpdateOrderAssigneeByIdResponse
+                If the method is called asynchronously, returns the request
+                thread.
+        """
+        kwargs['async_req'] = kwargs.get(
+            'async_req', False
+        )
+        kwargs['_return_http_data_only'] = kwargs.get(
+            '_return_http_data_only', True
+        )
+        kwargs['_preload_content'] = kwargs.get(
+            '_preload_content', True
+        )
+        kwargs['_request_timeout'] = kwargs.get(
+            '_request_timeout', None
+        )
+        kwargs['_check_input_type'] = kwargs.get(
+            '_check_input_type', True
+        )
+        kwargs['_check_return_type'] = kwargs.get(
+            '_check_return_type', True
+        )
+        kwargs['_spec_property_naming'] = kwargs.get(
+            '_spec_property_naming', False
+        )
+        kwargs['_content_type'] = kwargs.get(
+            '_content_type')
+        kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['id'] = \
+            id
+        return self.update_return_assignee_by_id_endpoint.call_with_http_info(**kwargs)
 

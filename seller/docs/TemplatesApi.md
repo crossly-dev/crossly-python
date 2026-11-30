@@ -18,7 +18,7 @@ Method | HTTP request | Description
 
 
 # **create_me_template**
-> ListMeTemplatesItem create_me_template()
+> ListMeTemplatesItem create_me_template(create_me_template_request)
 
 Create a template.
 
@@ -30,6 +30,7 @@ Create a template.
 import time
 import crossly
 from crossly.api import templates_api
+from crossly.model.me.create_me_template_request import CreateMeTemplateRequest
 from crossly.model.common.error import Error
 from crossly.model.me.list_me_templates_item import ListMeTemplatesItem
 from pprint import pprint
@@ -53,11 +54,58 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = templates_api.TemplatesApi(api_client)
+    create_me_template_request = CreateMeTemplateRequest(
+        scope="description",
+        name="name_example",
+        notes="notes_example",
+        description="description_example",
+        description_variants=[
+            "description_variants_example",
+        ],
+        title="title_example",
+        title_variants=[
+            "title_variants_example",
+        ],
+        brand="brand_example",
+        condition="new",
+        color="color_example",
+        material="material_example",
+        size="size_example",
+        size_system="size_system_example",
+        weight_oz=3.14,
+        dimensions=CreateMeTemplateRequestDimensions(
+            length_in=3.14,
+            width_in=3.14,
+            height_in=3.14,
+        ),
+        category_path=CreateMeTemplateRequestCategoryPath(
+            main="main_example",
+            sub="sub_example",
+            sub2="sub2_example",
+        ),
+        department="department_example",
+        gender="gender_example",
+        style="style_example",
+        pattern="pattern_example",
+        item_type="item_type_example",
+        tags=[
+            "tags_example",
+        ],
+        platform_overrides={
+            "key": None,
+        },
+        default_for_category="default_for_category_example",
+        is_default=True,
+        extras={
+            "key": None,
+        },
+        sort_order=3.14,
+    ) # CreateMeTemplateRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Create a template.
-        api_response = api_instance.create_me_template()
+        api_response = api_instance.create_me_template(create_me_template_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling TemplatesApi->create_me_template: %s\n" % e)
@@ -65,7 +113,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_me_template_request** | **CreateMeTemplateRequest**|  |
 
 ### Return type
 
@@ -77,7 +128,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -188,6 +239,7 @@ Render a template's title + description against a context.
 import time
 import crossly
 from crossly.api import templates_api
+from crossly.model.me.create_me_template_render_request import CreateMeTemplateRenderRequest
 from crossly.model.common.error import Error
 from crossly.model.me.create_me_template_render_response import CreateMeTemplateRenderResponse
 from pprint import pprint
@@ -212,11 +264,26 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = templates_api.TemplatesApi(api_client)
     id = "id_example" # str | 
+    create_me_template_render_request = CreateMeTemplateRenderRequest(
+        context={
+            "key": None,
+        },
+        variant_index=3.14,
+    ) # CreateMeTemplateRenderRequest |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # Render a template's title + description against a context.
         api_response = api_instance.create_me_template_render(id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling TemplatesApi->create_me_template_render: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Render a template's title + description against a context.
+        api_response = api_instance.create_me_template_render(id, create_me_template_render_request=create_me_template_render_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling TemplatesApi->create_me_template_render: %s\n" % e)
@@ -228,6 +295,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **create_me_template_render_request** | **CreateMeTemplateRenderRequest**|  | [optional]
 
 ### Return type
 
@@ -239,7 +307,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -258,7 +326,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_me_template_share**
-> CreateMeTemplateShareResponse create_me_template_share(id)
+> TokenObject create_me_template_share(id)
 
 Mint or return an existing share token for a template.
 
@@ -270,8 +338,8 @@ Mint or return an existing share token for a template.
 import time
 import crossly
 from crossly.api import templates_api
-from crossly.model.me.create_me_template_share_response import CreateMeTemplateShareResponse
 from crossly.model.common.error import Error
+from crossly.model.common.token_object import TokenObject
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -313,7 +381,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**CreateMeTemplateShareResponse**
+**TokenObject**
 
 ### Authorization
 
@@ -775,11 +843,14 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = templates_api.TemplatesApi(api_client)
+    scope = "description" # str |  (optional)
+    category = "category_example" # str |  (optional)
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
+    # and optional values
     try:
         # List the seller's templates.
-        api_response = api_instance.list_me_templates()
+        api_response = api_instance.list_me_templates(scope=scope, category=category)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling TemplatesApi->list_me_templates: %s\n" % e)
@@ -787,7 +858,11 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **scope** | **str**|  | [optional]
+ **category** | **str**|  | [optional]
 
 ### Return type
 
@@ -818,7 +893,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **update_me_template**
-> ListMeTemplatesItem update_me_template(id)
+> ListMeTemplatesItem update_me_template(id, create_me_template_request)
 
 Patch a template.
 
@@ -830,6 +905,7 @@ Patch a template.
 import time
 import crossly
 from crossly.api import templates_api
+from crossly.model.me.create_me_template_request import CreateMeTemplateRequest
 from crossly.model.common.error import Error
 from crossly.model.me.list_me_templates_item import ListMeTemplatesItem
 from pprint import pprint
@@ -854,11 +930,58 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = templates_api.TemplatesApi(api_client)
     id = "id_example" # str | 
+    create_me_template_request = CreateMeTemplateRequest(
+        scope="description",
+        name="name_example",
+        notes="notes_example",
+        description="description_example",
+        description_variants=[
+            "description_variants_example",
+        ],
+        title="title_example",
+        title_variants=[
+            "title_variants_example",
+        ],
+        brand="brand_example",
+        condition="new",
+        color="color_example",
+        material="material_example",
+        size="size_example",
+        size_system="size_system_example",
+        weight_oz=3.14,
+        dimensions=CreateMeTemplateRequestDimensions(
+            length_in=3.14,
+            width_in=3.14,
+            height_in=3.14,
+        ),
+        category_path=CreateMeTemplateRequestCategoryPath(
+            main="main_example",
+            sub="sub_example",
+            sub2="sub2_example",
+        ),
+        department="department_example",
+        gender="gender_example",
+        style="style_example",
+        pattern="pattern_example",
+        item_type="item_type_example",
+        tags=[
+            "tags_example",
+        ],
+        platform_overrides={
+            "key": None,
+        },
+        default_for_category="default_for_category_example",
+        is_default=True,
+        extras={
+            "key": None,
+        },
+        sort_order=3.14,
+    ) # CreateMeTemplateRequest | 
 
     # example passing only required values which don't have defaults set
     try:
         # Patch a template.
-        api_response = api_instance.update_me_template(id)
+        api_response = api_instance.update_me_template(id, create_me_template_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling TemplatesApi->update_me_template: %s\n" % e)
@@ -870,6 +993,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **create_me_template_request** | **CreateMeTemplateRequest**|  |
 
 ### Return type
 
@@ -881,7 +1005,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 

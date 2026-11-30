@@ -61,8 +61,8 @@ class GetCustomerResponseProfiles(ModelNormal):
             'PROFILE_FETCH': "profile_fetch",
         },
         ('fetch_status',): {
-            'ERROR': "error",
             'OK': "ok",
+            'ERROR': "error",
             'UNSUPPORTED': "unsupported",
             'NOT_FOUND': "not_found",
         },

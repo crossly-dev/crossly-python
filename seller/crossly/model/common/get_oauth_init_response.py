@@ -84,7 +84,8 @@ class GetOauthInitResponse(ModelNormal):
             'url': (str,),  # noqa: E501
             'one_shot': (bool,),  # noqa: E501
             'status': (str,),  # noqa: E501
-            'request_url': (str,),  # noqa: E501
+            'connect_with': (str,),  # noqa: E501
+            'docs_url': (str,),  # noqa: E501
             'message': (str,),  # noqa: E501
         }
 
@@ -97,7 +98,8 @@ class GetOauthInitResponse(ModelNormal):
         'url': 'url',  # noqa: E501
         'one_shot': 'oneShot',  # noqa: E501
         'status': 'status',  # noqa: E501
-        'request_url': 'requestUrl',  # noqa: E501
+        'connect_with': 'connectWith',  # noqa: E501
+        'docs_url': 'docsUrl',  # noqa: E501
         'message': 'message',  # noqa: E501
     }
 
@@ -145,7 +147,8 @@ class GetOauthInitResponse(ModelNormal):
             url (str): [optional]  # noqa: E501
             one_shot (bool): [optional]  # noqa: E501
             status (str): [optional]  # noqa: E501
-            request_url (str): [optional]  # noqa: E501
+            connect_with (str): Where the keys go: a v1 route (cardnexus) or the dashboard's connect dialog.. [optional]  # noqa: E501
+            docs_url (str): [optional]  # noqa: E501
             message (str): [optional]  # noqa: E501
         """
 
@@ -231,7 +234,8 @@ class GetOauthInitResponse(ModelNormal):
             url (str): [optional]  # noqa: E501
             one_shot (bool): [optional]  # noqa: E501
             status (str): [optional]  # noqa: E501
-            request_url (str): [optional]  # noqa: E501
+            connect_with (str): Where the keys go: a v1 route (cardnexus) or the dashboard's connect dialog.. [optional]  # noqa: E501
+            docs_url (str): [optional]  # noqa: E501
             message (str): [optional]  # noqa: E501
         """
 

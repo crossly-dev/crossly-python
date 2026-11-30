@@ -82,6 +82,7 @@ class CreatePlatformAccountHistoryImportRequest(ModelNormal):
         """
         return {
             'days': (int, none_type,),  # noqa: E501
+            'account_id': (str,),  # noqa: E501
         }
 
     @cached_property
@@ -91,6 +92,7 @@ class CreatePlatformAccountHistoryImportRequest(ModelNormal):
 
     attribute_map = {
         'days': 'days',  # noqa: E501
+        'account_id': 'accountId',  # noqa: E501
     }
 
     read_only_vars = {
@@ -137,6 +139,7 @@ class CreatePlatformAccountHistoryImportRequest(ModelNormal):
                                 Animal class but this time we won't travel
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
+            account_id (str): The platform account to save it on (GET /api/v1/connections). Omitted = every pending account.. [optional]  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)
@@ -222,6 +225,7 @@ class CreatePlatformAccountHistoryImportRequest(ModelNormal):
                                 Animal class but this time we won't travel
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
+            account_id (str): The platform account to save it on (GET /api/v1/connections). Omitted = every pending account.. [optional]  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)

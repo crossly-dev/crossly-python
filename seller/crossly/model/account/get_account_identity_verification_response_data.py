@@ -61,9 +61,9 @@ class GetAccountIdentityVerificationResponseData(ModelNormal):
     allowed_values = {
         ('status',): {
             'VERIFIED': "verified",
+            'PROCESSING': "processing",
             'UNVERIFIED': "unverified",
             'REQUIRES_INPUT': "requires_input",
-            'PROCESSING': "processing",
             'CANCELED': "canceled",
         },
     }

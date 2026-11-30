@@ -62,9 +62,9 @@ class GetWeb3OrderFulfillmentResponse(ModelNormal):
 
     allowed_values = {
         ('kind',): {
+            'LISTING': "listing",
             'BUNDLE': "bundle",
             'OFFER': "offer",
-            'LISTING': "listing",
             'PRIVATE_LISTING': "private_listing",
             'COLLECTION_OFFER': "collection_offer",
             'TRAIT_OFFER': "trait_offer",
