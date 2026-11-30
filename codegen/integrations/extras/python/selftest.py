@@ -122,8 +122,17 @@ pages = list(c.iter_pages(c.tax.list_mileage, limit=2))
 check(len(pages) == 2, "iter_pages yielded 2 pages")
 
 before = len(seen)
+# The spec gives magic-fill a required body ({platform, note?}); older specs had none. Pass it when the generated
+# method takes it, so the POST-not-retried check survives either shape.
+import inspect
+
+magic_args = ["l1"]
+if "create_listing_magic_fill_request" in inspect.signature(c.listings.create_listing_magic_fill).parameters:
+    from crossly.model.create_listing_magic_fill_request import CreateListingMagicFillRequest
+
+    magic_args.append(CreateListingMagicFillRequest(platform="ebay"))
 try:
-    c.listings.create_listing_magic_fill("l1")
+    c.listings.create_listing_magic_fill(*magic_args)
     check(False, "POST 503 should raise")
 except ServerError as e:
     check(len(seen) - before == 1, "POST not retried on 503 (attempts={})".format(len(seen) - before))
