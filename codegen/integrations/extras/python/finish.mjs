@@ -16,7 +16,7 @@
  * `twine check --strict` on the built files (the package step) is what proves the result renders.
  * Idempotent: ci.yml runs it again over the committed tree and must find nothing to change.
  */
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { basename, join, resolve } from 'node:path';
 
 const dir = resolve(process.argv[2] ?? '');
@@ -180,6 +180,7 @@ setup(
         "Sign up": "https://crossly.net/register",
     },
     license="MIT",
+    license_files=["LICENSE"],
     keywords=["crossly", "crosslisting", "reselling", "ebay", "poshmark", "mercari", "depop", "sdk", "api"],
     classifiers=[
         "Development Status :: 4 - Beta",
@@ -205,6 +206,21 @@ setup(
 )
 `;
 const setupChanged = write(setupPy, setup);
+
+// 3. LICENSE in the sdist: each package builds from seller/ or buyer/, so setuptools never sees the repo-root LICENSE.
+// conda-forge (and other repackagers) require the license text inside the source archive.
+const rootLicense = join(dir, '..', 'LICENSE');
+if (!existsSync(rootLicense)) {
+  console.error(`finish.mjs: no LICENSE at ${rootLicense}`);
+  process.exit(1);
+}
+copyFileSync(rootLicense, join(dir, 'LICENSE'));
+const manifest = join(dir, 'MANIFEST.in');
+const manifestText = existsSync(manifest) ? readFileSync(manifest, 'utf8') : '';
+if (!/^include LICENSE$/m.test(manifestText)) {
+  const sep = manifestText && !manifestText.endsWith('\n') ? '\n' : '';
+  writeFileSync(manifest, `${manifestText}${sep}include LICENSE\n`);
+}
 
 console.log(
   `finish ${side}: ${name} ${version}, README ${readmeChanged ? 'written' : 'unchanged'}${movedIndex ? ' (index -> docs/README.md)' : ''}, setup.py ${setupChanged ? 'written' : 'unchanged'}`,
