@@ -128,7 +128,7 @@ import inspect
 
 magic_args = ["l1"]
 if "create_listing_magic_fill_request" in inspect.signature(c.listings.create_listing_magic_fill).parameters:
-    from crossly.model.create_listing_magic_fill_request import CreateListingMagicFillRequest
+    from crossly.models import CreateListingMagicFillRequest  # models are sharded by tag under crossly.model.*
 
     magic_args.append(CreateListingMagicFillRequest(platform="ebay"))
 try:
