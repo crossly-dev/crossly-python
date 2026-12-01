@@ -41,7 +41,8 @@
  * cast) run on every generation, so they are part of the output, not edits.
  */
 import { execSync } from 'node:child_process';
-import { existsSync, mkdirSync, rmSync, writeFileSync, readdirSync, readFileSync, cpSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync, readdirSync, readFileSync, cpSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -88,9 +89,7 @@ function pickGeneratorVersion() {
   const m = raw.match(/version "(\d+)(?:\.(\d+))?/);
   const major = m ? (m[1] === '1' ? Number(m[2]) : Number(m[1])) : 8;
   if (process.env.OPENAPI_GENERATOR_VERSION) return { version: process.env.OPENAPI_GENERATOR_VERSION, java: major };
-  return major >= 11
-    ? { version: '7.25.0', java: major }
-    : { version: '5.4.0', java: major };
+  return major >= 11 ? { version: '7.25.0', java: major } : { version: '5.4.0', java: major };
 }
 
 const MAVEN = (v) =>
@@ -99,7 +98,8 @@ const MAVEN = (v) =>
 /**
  * The two APIs. `id` prefixes the package name; `spec` is the emitted file.
  */
-const specFile = (id) => [`${id}.openapi.json`, `${id}.json`].find((f) => existsSync(join(SPEC_DIR, f))) ?? `${id}.json`;
+const specFile = (id) =>
+  [`${id}.openapi.json`, `${id}.json`].find((f) => existsSync(join(SPEC_DIR, f))) ?? `${id}.json`;
 const APIS = [
   { id: 'seller', spec: specFile('seller'), blurb: "a seller's store — listings, crossposting, orders" },
   { id: 'buyer', spec: specFile('buyer'), blurb: "a shopper's own cart, orders, wishlists and offers" },
@@ -224,7 +224,9 @@ function tidyGoModule(dir) {
   try {
     execSync('go mod tidy', { cwd: dir, stdio: ['ignore', 'pipe', 'pipe'], encoding: 'utf8' });
   } catch (err) {
-    console.log(`\n  ! go mod tidy failed in ${dir} (${String(err.message).split('\n')[0]}) — go.sum is the template's, incomplete`);
+    console.log(
+      `\n  ! go mod tidy failed in ${dir} (${String(err.message).split('\n')[0]}) — go.sum is the template's, incomplete`,
+    );
   }
 }
 
@@ -248,15 +250,45 @@ function castDartFreeFormLists(dir) {
     const text = readFileSync(file, 'utf8');
     if (!/\b(Map|Object)\.listFromJson\(/.test(text)) continue;
     const declared = new Map([...text.matchAll(/^\s+List<(.+)> (\w+);$/gm)].map((m) => [m[2], m[1]]));
-    const next = text.replace(
-      /\b(\w+): (?:Map|Object)\.listFromJson\(json\[r'([^']+)'\]\)/g,
-      (whole, field, key) => {
-        const element = declared.get(field);
-        if (!element) return whole;
-        changed += 1;
-        return `${field}: json[r'${key}'] is List ? (json[r'${key}'] as List).cast<${element}>() : const []`;
-      },
+    const next = text.replace(/\b(\w+): (?:Map|Object)\.listFromJson\(json\[r'([^']+)'\]\)/g, (whole, field, key) => {
+      const element = declared.get(field);
+      if (!element) return whole;
+      changed += 1;
+      return `${field}: json[r'${key}'] is List ? (json[r'${key}'] as List).cast<${element}>() : const []`;
+    });
+    if (next !== text) writeFileSync(file, next);
+  }
+  return changed;
+}
+
+/**
+ * The same template deserialises a map of maps — a field typed
+ * `Map<String, Map<String, X>>` (UpdateListingRequest.overrides: platform →
+ * field → value) — with `X.mapFromJson(json[…])`, which reads ONE level and
+ * returns `Map<String, X>`: a type error, and `Object.mapFromJson` (does not
+ * exist) when the values are free-form. No spec shape short of dropping the
+ * inner map avoids it, so the call is rewritten to read both levels with the
+ * template's own per-level helper. Scoped to that call on a declared field.
+ */
+function castDartNestedMaps(dir) {
+  const walk = (d) =>
+    readdirSync(d, { withFileTypes: true }).flatMap((e) =>
+      e.isDirectory() ? walk(join(d, e.name)) : e.name.endsWith('.dart') ? [join(d, e.name)] : [],
     );
+  let changed = 0;
+  for (const file of walk(join(dir, 'lib', 'model'))) {
+    const text = readFileSync(file, 'utf8');
+    if (!text.includes('.mapFromJson(json[')) continue;
+    const declared = new Map(
+      [...text.matchAll(/^\s+Map<String, Map<String, (\w+)>> (\w+);$/gm)].map((m) => [m[2], m[1]]),
+    );
+    const next = text.replace(/\b(\w+): (\w+)\.mapFromJson\(json\[r'([^']+)'\]\)/g, (whole, field, cls, key) => {
+      const inner = declared.get(field);
+      if (!inner || (cls !== inner && cls !== 'Object')) return whole;
+      changed += 1;
+      const value = inner === 'Object' ? '(v as Map).cast<String, Object>()' : `${inner}.mapFromJson(v)`;
+      return `${field}: json[r'${key}'] is Map ? (json[r'${key}'] as Map).map((k, v) => MapEntry('$k', ${value})) : const {}`;
+    });
     if (next !== text) writeFileSync(file, next);
   }
   return changed;
@@ -368,6 +400,110 @@ if (!WEBHOOKS_ONLY && !existsSync(JAR)) {
 
 console.log(`  generator ${GEN_VERSION} on Java ${JAVA_MAJOR}\n`);
 
+/**
+ * Per-language spec adjustments: the generator reads a normalized COPY of the spec, never the published one, and
+ * only for the languages listed here. Each entry works around one generator behaviour; the spec itself stays
+ * correct for everyone else.
+ *
+ *   java    `x-group-parameters` on every operation: the okhttp-gson template then emits a request builder,
+ *           `listings.listListings().page(1).limit(25).execute()`, instead of one positional argument per
+ *           parameter. Positional calls broke every caller (and the repo's own examples) each time the API added a
+ *           query parameter; a builder only gains a setter.
+ *   rust    the same extension: each operation takes one `<Op>Params` struct (`ListListingsParams { page:
+ *           Some(1), ..Default::default() }`) instead of positional `Option`s, for the same reason.
+ *   kotlin  no `default` on array schemas: the 5.4.0 kotlin model template renders an array default as
+ *           `arrayListOf(null, …)` (ArrayList<Nothing?>), which does not compile against a List<Item>?. The API
+ *           applies the same default when the field is omitted, so the client loses nothing.
+ *   csharp  no oneOf/anyOf with an array member: the 5.4.0 csharp-netcore union template names each member's
+ *           getter after its type, and an array member gives `public List<string> GetList<string>()`, which does
+ *           not parse (CS1001/CS1026; crossly-csharp's 11-30 release, `CreateStoreSettingImportRequestFamilies`).
+ *           The API's emitter already inlines unions with no object member (generator-shapes.ts
+ *           inlineScalarUnions); this covers a union that mixes an object with an array, which the emitter keeps.
+ *           Such a union becomes an untyped value (`object` in C#) whose description lists what it accepts.
+ */
+const groupParameters = (spec) => {
+  let n = 0;
+  for (const item of Object.values(spec.paths ?? {})) {
+    for (const [verb, op] of Object.entries(item ?? {})) {
+      if (!['get', 'put', 'post', 'delete', 'options', 'head', 'patch', 'trace'].includes(verb) || !op) continue;
+      op['x-group-parameters'] = true;
+      n++;
+    }
+  }
+  return `${n} operation(s) with grouped parameters`;
+};
+const SPEC_NORMALIZERS = {
+  java: groupParameters,
+  rust: groupParameters,
+  kotlin(spec) {
+    let n = 0;
+    const walk = (o) => {
+      if (Array.isArray(o)) return o.forEach(walk);
+      if (!o || typeof o !== 'object') return;
+      if (o.type === 'array' && 'default' in o) {
+        delete o.default;
+        n++;
+      }
+      for (const v of Object.values(o)) walk(v);
+    };
+    walk(spec);
+    return `${n} array default(s) dropped`;
+  },
+  csharp(spec) {
+    const schemas = spec.components?.schemas ?? {};
+    const target = (m) => (typeof m?.$ref === 'string' ? schemas[m.$ref.split('/').pop()] : m);
+    const kind = (m) => {
+      const s = target(m) ?? {};
+      if (s.type === 'array') return `an array of ${target(s.items)?.type ?? 'value'}`;
+      if (Array.isArray(s.enum)) return s.enum.map((v) => JSON.stringify(v)).join(' | ');
+      return s.type ?? (s.properties ? 'an object' : 'a value');
+    };
+    // The untyped replacement for a union with an array member, or null to keep it.
+    const untyped = (s) => {
+      const members = s?.oneOf ?? s?.anyOf;
+      if (!Array.isArray(members) || !members.some((m) => target(m)?.type === 'array')) return null;
+      const list = `Accepts ${members.map(kind).join(', or ')}.`;
+      const description = typeof s.description === 'string' ? `${s.description} ${list}` : list;
+      return { description, ...(s.nullable === true ? { nullable: true } : {}) };
+    };
+    const replaced = new Map();
+    for (const [name, s] of Object.entries(schemas)) {
+      const u = untyped(s);
+      if (u) replaced.set(name, u);
+    }
+    for (const name of replaced.keys()) delete schemas[name];
+    let n = replaced.size;
+    const walk = (o) => {
+      if (Array.isArray(o)) return o.forEach(walk);
+      if (!o || typeof o !== 'object') return;
+      for (const [k, v] of Object.entries(o)) {
+        if (k === 'example' || k === 'examples' || k === 'default' || k === 'enum') continue;
+        const name = typeof v?.$ref === 'string' ? v.$ref.split('/').pop() : null;
+        const inline = name && replaced.has(name) ? structuredClone(replaced.get(name)) : untyped(v);
+        if (inline) {
+          if (!name) n++;
+          o[k] = inline;
+        } else walk(v);
+      }
+    };
+    walk(spec.paths);
+    walk(spec.components);
+    return `${n} union(s) with an array member made untyped`;
+  },
+};
+let normalizedDir = null;
+function specPathFor(lang, api) {
+  const original = join(SPEC_DIR, api.spec);
+  const normalize = SPEC_NORMALIZERS[lang.id];
+  if (!normalize) return { path: original, note: '' };
+  const spec = JSON.parse(readFileSync(original, 'utf8'));
+  const note = normalize(spec);
+  normalizedDir ??= mkdtempSync(join(tmpdir(), 'crossly-spec-'));
+  const path = join(normalizedDir, `${lang.id}-${api.spec}`);
+  writeFileSync(path, JSON.stringify(spec));
+  return { path, note };
+}
+
 const results = [];
 const areaMaps = new Map();
 const areasFor = (api) => {
@@ -395,10 +531,11 @@ for (const { api, lang } of jobs) {
   // On Windows the latter re-joins the argv array through cmd.exe and mangles
   // it — every one of the 14 jobs failed that way while the identical command
   // typed by hand succeeded, which is a miserable thing to debug.
+  const input = specPathFor(lang, api);
   const cmd = [
     `java -jar "${JAR}"`,
     'generate',
-    `-i "${join(SPEC_DIR, api.spec)}"`,
+    `-i "${input.path}"`,
     `-g ${lang.generator}`,
     `-o "${out}"`,
     '--skip-validate-spec',
@@ -422,11 +559,16 @@ for (const { api, lang } of jobs) {
     // Models into product-area folders before the README is written — see sdk-shard.mjs.
     shardModels(lang.id, out, areasFor(api));
     if (lang.id === 'go') tidyGoModule(out);
-    if (lang.id === 'dart') castDartFreeFormLists(out);
+    if (lang.id === 'dart') {
+      castDartFreeFormLists(out);
+      castDartNestedMaps(out);
+    }
     if (lang.id === 'typescript-fetch') fixTsCollidedParamEnums(out);
     const reduced = tidyGeneratedDocs(out, whereThingsAre(lang.id, api.id, packageName(lang, api)));
     results.push({ label, ok: true });
-    console.log(`ok${reduced ? `  (${reduced} links to dropped model pages reduced to text)` : ''}`);
+    console.log(
+      `ok${input.note ? `  (spec: ${input.note})` : ''}${reduced ? `  (${reduced} links to dropped model pages reduced to text)` : ''}`,
+    );
   } catch (err) {
     // Java's real complaint is in the middle of the output, not at the end —
     // the tail is always a Node stack from the CLI wrapper, which says nothing.
@@ -481,10 +623,7 @@ function copyWebhookPort(langId) {
 
   // The vectors ship too: somebody forking a port should be able to prove it
   // still agrees without reverse-engineering what "correct" means.
-  cpSync(
-    join(ROOT, 'integrations', 'webhooks', 'test-vectors.tsv'),
-    join(to, 'test-vectors.tsv'),
-  );
+  cpSync(join(ROOT, 'integrations', 'webhooks', 'test-vectors.tsv'), join(to, 'test-vectors.tsv'));
   return true;
 }
 
