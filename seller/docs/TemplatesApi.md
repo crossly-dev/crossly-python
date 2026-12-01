@@ -5,13 +5,14 @@ All URIs are relative to *https://crossly.net/api*
 Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**create_me_template**](TemplatesApi.md#create_me_template) | **POST** /v1/me/templates | Create a template.
+[**create_me_template_apply_bulk**](TemplatesApi.md#create_me_template_apply_bulk) | **POST** /v1/me/templates/{id}/apply-bulk | Apply a template to many listings.
 [**create_me_template_import**](TemplatesApi.md#create_me_template_import) | **POST** /v1/me/templates/import | Bulk-create templates from an exported payload.
 [**create_me_template_render**](TemplatesApi.md#create_me_template_render) | **POST** /v1/me/templates/{id}/render | Render a template&#39;s title + description against a context.
 [**create_me_template_share**](TemplatesApi.md#create_me_template_share) | **POST** /v1/me/templates/{id}/share | Mint or return an existing share token for a template.
 [**delete_me_template**](TemplatesApi.md#delete_me_template) | **DELETE** /v1/me/templates/{id} | Delete a template.
 [**delete_me_template_share**](TemplatesApi.md#delete_me_template_share) | **DELETE** /v1/me/templates/{id}/share | Revoke a template share link.
 [**get_me_template**](TemplatesApi.md#get_me_template) | **GET** /v1/me/templates/{id} | Fetch one template in full.
-[**get_me_template_suggest**](TemplatesApi.md#get_me_template_suggest) | **GET** /v1/me/templates/suggest | The seller&#39;s default template for a category.
+[**get_me_template_suggest**](TemplatesApi.md#get_me_template_suggest) | **GET** /v1/me/templates/suggest | The seller&#39;s default template for a category (no category: the default for all new listings).
 [**get_public_template**](TemplatesApi.md#get_public_template) | **GET** /v1/public/templates/{token} | A shared template by its share token (public, no auth).
 [**list_me_templates**](TemplatesApi.md#list_me_templates) | **GET** /v1/me/templates | List the seller&#39;s templates.
 [**update_me_template**](TemplatesApi.md#update_me_template) | **PATCH** /v1/me/templates/{id} | Patch a template.
@@ -96,6 +97,7 @@ with crossly.ApiClient(configuration) as api_client:
         },
         default_for_category="default_for_category_example",
         is_default=True,
+        default_for_all=True,
         extras={
             "key": None,
         },
@@ -121,6 +123,107 @@ Name | Type | Description  | Notes
 ### Return type
 
 **ListMeTemplatesItem**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**400** | Error |  -  |
+**401** | Error |  -  |
+**403** | Error |  -  |
+**404** | Error |  -  |
+**429** | Error |  -  |
+**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **create_me_template_apply_bulk**
+> CreateMeTemplateApplyBulkResponse create_me_template_apply_bulk(id)
+
+Apply a template to many listings.
+
+Writes the template into each listing in `ids` (up to 500, the caller's own). `mode` fill_empty (the default) fills only the fields a listing has no value for; overwrite replaces every field the template fills. Title and description render against each listing ({brand}, {size}, …) and are pushed to the marketplaces the listing is live on through a bulk job (`bulkJobId`); the other fields land on the listing and go out with its next publish or sync. Returns { matched, updated, unchanged, bulkJobId }.
+
+### Example
+
+* Bearer Authentication (PersonalAccessToken):
+
+```python
+import time
+import crossly
+from crossly.api import templates_api
+from crossly.model.me.create_me_template_apply_bulk_request import CreateMeTemplateApplyBulkRequest
+from crossly.model.me.create_me_template_apply_bulk_response import CreateMeTemplateApplyBulkResponse
+from crossly.model.common.error import Error
+from pprint import pprint
+# Defining the host is optional and defaults to https://crossly.net/api
+# See configuration.py for a list of all supported configuration parameters.
+configuration = crossly.Configuration(
+    host = "https://crossly.net/api"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure Bearer authorization: PersonalAccessToken
+configuration = crossly.Configuration(
+    access_token = 'YOUR_BEARER_TOKEN'
+)
+
+# Enter a context with an instance of the API client
+with crossly.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = templates_api.TemplatesApi(api_client)
+    id = "id_example" # str | 
+    create_me_template_apply_bulk_request = CreateMeTemplateApplyBulkRequest(
+        ids=[
+            "ids_example",
+        ],
+        mode="overwrite",
+    ) # CreateMeTemplateApplyBulkRequest |  (optional)
+
+    # example passing only required values which don't have defaults set
+    try:
+        # Apply a template to many listings.
+        api_response = api_instance.create_me_template_apply_bulk(id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling TemplatesApi->create_me_template_apply_bulk: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Apply a template to many listings.
+        api_response = api_instance.create_me_template_apply_bulk(id, create_me_template_apply_bulk_request=create_me_template_apply_bulk_request)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling TemplatesApi->create_me_template_apply_bulk: %s\n" % e)
+```
+
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **str**|  |
+ **create_me_template_apply_bulk_request** | **CreateMeTemplateApplyBulkRequest**|  | [optional]
+
+### Return type
+
+**CreateMeTemplateApplyBulkResponse**
 
 ### Authorization
 
@@ -658,7 +761,7 @@ Name | Type | Description  | Notes
 # **get_me_template_suggest**
 > GetMeTemplateSuggestResponse get_me_template_suggest()
 
-The seller's default template for a category.
+The seller's default template for a category (no category: the default for all new listings).
 
 Returns { template: null } rather than 404 when the seller has no default for that category — \"no default\" is a normal answer, not an error, and callers hydrate a form from it.
 
@@ -696,7 +799,7 @@ with crossly.ApiClient(configuration) as api_client:
 
     # example, this endpoint has no required or optional parameters
     try:
-        # The seller's default template for a category.
+        # The seller's default template for a category (no category: the default for all new listings).
         api_response = api_instance.get_me_template_suggest()
         pprint(api_response)
     except crossly.ApiException as e:
@@ -972,6 +1075,7 @@ with crossly.ApiClient(configuration) as api_client:
         },
         default_for_category="default_for_category_example",
         is_default=True,
+        default_for_all=True,
         extras={
             "key": None,
         },

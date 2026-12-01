@@ -432,7 +432,7 @@ with crossly.ApiClient(configuration) as api_client:
         tier_slug="tier_slug_example",
         cards=[
             CreateVaultMarketGradingOrderRequestCards(
-                source="inventory",
+                source="vault",
                 declared_value_cents=3.14,
                 vault_item_id="vault_item_id_example",
                 inventory_item_id="inventory_item_id_example",

@@ -5,7 +5,7 @@ from pathlib import Path
 from setuptools import setup, find_packages  # noqa: H301
 
 NAME = "crossly-buyer"
-VERSION = "0.3.1"
+VERSION = "0.4.0"
 
 REQUIRES = [
   "urllib3 >= 1.25.3",
@@ -29,6 +29,7 @@ setup(
         "Sign up": "https://crossly.net/register",
     },
     license="MIT",
+    license_files=["LICENSE"],
     keywords=["crossly", "crosslisting", "reselling", "ebay", "poshmark", "mercari", "depop", "sdk", "api"],
     classifiers=[
         "Development Status :: 4 - Beta",

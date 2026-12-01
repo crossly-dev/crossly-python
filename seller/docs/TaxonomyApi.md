@@ -585,14 +585,14 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = taxonomy_api.TaxonomyApi(api_client)
     q = "q_example" # str |  (optional)
-    path = "path_example" # str |  (optional)
+    node_path = "nodePath_example" # str |  (optional)
     limit = 25 # int |  (optional) if omitted the server will use the default value of 25
 
     # example passing only required values which don't have defaults set
     # and optional values
     try:
         # Search or browse Crossly's canonical categories (the ids listings take as categoryId).
-        api_response = api_instance.list_category_search(q=q, path=path, limit=limit)
+        api_response = api_instance.list_category_search(q=q, node_path=node_path, limit=limit)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling TaxonomyApi->list_category_search: %s\n" % e)
@@ -604,7 +604,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **q** | **str**|  | [optional]
- **path** | **str**|  | [optional]
+ **node_path** | **str**|  | [optional]
  **limit** | **int**|  | [optional] if omitted the server will use the default value of 25
 
 ### Return type

@@ -867,7 +867,7 @@ with crossly.ApiClient(configuration) as api_client:
         rating_answers={
             "key": None,
         },
-        access="unlisted",
+        access="private",
     ) # CreateWorldExperiencePlaceStudioPublishRequest |  (optional)
 
     # example passing only required values which don't have defaults set
@@ -1026,7 +1026,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **delete_world_experience_place_studio_script**
-> DeleteWorldExperiencePlaceCollabScriptResponse delete_world_experience_place_studio_script(experience_id, place_id, path)
+> DeleteWorldExperiencePlaceCollabScriptResponse delete_world_experience_place_studio_script(experience_id, place_id, node_path)
 
 Discard your draft of a script.
 
@@ -1063,12 +1063,12 @@ with crossly.ApiClient(configuration) as api_client:
     api_instance = worlds_studio_api.WorldsStudioApi(api_client)
     experience_id = "experienceId_example" # str | 
     place_id = "placeId_example" # str | 
-    path = "path_example" # str | 
+    node_path = "nodePath_example" # str | 
 
     # example passing only required values which don't have defaults set
     try:
         # Discard your draft of a script.
-        api_response = api_instance.delete_world_experience_place_studio_script(experience_id, place_id, path)
+        api_response = api_instance.delete_world_experience_place_studio_script(experience_id, place_id, node_path)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldsStudioApi->delete_world_experience_place_studio_script: %s\n" % e)
@@ -1081,7 +1081,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **str**|  |
  **place_id** | **str**|  |
- **path** | **str**|  |
+ **node_path** | **str**|  |
 
 ### Return type
 
@@ -1328,7 +1328,7 @@ with crossly.ApiClient(configuration) as api_client:
     api_instance = worlds_studio_api.WorldsStudioApi(api_client)
     experience_id = "experienceId_example" # str | 
     place_id = "placeId_example" # str | 
-    path = "path_example" # str |  (optional)
+    node_path = "nodePath_example" # str |  (optional)
     id = "id_example" # str |  (optional)
 
     # example passing only required values which don't have defaults set
@@ -1343,7 +1343,7 @@ with crossly.ApiClient(configuration) as api_client:
     # and optional values
     try:
         # One instance by path (or session id): class, properties, attributes, tags, children. Script source is read with …/studio/script.
-        api_response = api_instance.get_world_experience_place_studio_instance(experience_id, place_id, path=path, id=id)
+        api_response = api_instance.get_world_experience_place_studio_instance(experience_id, place_id, node_path=node_path, id=id)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldsStudioApi->get_world_experience_place_studio_instance: %s\n" % e)
@@ -1356,7 +1356,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **str**|  |
  **place_id** | **str**|  |
- **path** | **str**|  | [optional]
+ **node_path** | **str**|  | [optional]
  **id** | **str**|  | [optional]
 
 ### Return type
@@ -1575,7 +1575,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **get_world_experience_place_studio_script**
-> GetWorldExperiencePlaceStudioScriptResponse get_world_experience_place_studio_script(experience_id, place_id, path)
+> GetWorldExperiencePlaceStudioScriptResponse get_world_experience_place_studio_script(experience_id, place_id, node_path)
 
 A script's current source, your draft of it (if any, with whether someone committed since) and the lint of each.
 
@@ -1612,12 +1612,12 @@ with crossly.ApiClient(configuration) as api_client:
     api_instance = worlds_studio_api.WorldsStudioApi(api_client)
     experience_id = "experienceId_example" # str | 
     place_id = "placeId_example" # str | 
-    path = "path_example" # str | 
+    node_path = "nodePath_example" # str | 
 
     # example passing only required values which don't have defaults set
     try:
         # A script's current source, your draft of it (if any, with whether someone committed since) and the lint of each.
-        api_response = api_instance.get_world_experience_place_studio_script(experience_id, place_id, path)
+        api_response = api_instance.get_world_experience_place_studio_script(experience_id, place_id, node_path)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldsStudioApi->get_world_experience_place_studio_script: %s\n" % e)
@@ -1630,7 +1630,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **str**|  |
  **place_id** | **str**|  |
- **path** | **str**|  |
+ **node_path** | **str**|  |
 
 ### Return type
 
@@ -1698,9 +1698,9 @@ with crossly.ApiClient(configuration) as api_client:
     api_instance = worlds_studio_api.WorldsStudioApi(api_client)
     experience_id = "experienceId_example" # str | 
     place_id = "placeId_example" # str | 
-    path = "path_example" # str |  (optional)
+    node_path = "nodePath_example" # str |  (optional)
     view = "top" # str |  (optional)
-    labels = "true" # str |  (optional)
+    labels = True # bool |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
@@ -1714,7 +1714,7 @@ with crossly.ApiClient(configuration) as api_client:
     # and optional values
     try:
         # A plan (top) or front drawing of the parts under a path as SVG, with bounds, spawns and unanchored parts that will fall.
-        api_response = api_instance.get_world_experience_place_studio_snapshot(experience_id, place_id, path=path, view=view, labels=labels)
+        api_response = api_instance.get_world_experience_place_studio_snapshot(experience_id, place_id, node_path=node_path, view=view, labels=labels)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldsStudioApi->get_world_experience_place_studio_snapshot: %s\n" % e)
@@ -1727,9 +1727,9 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **str**|  |
  **place_id** | **str**|  |
- **path** | **str**|  | [optional]
+ **node_path** | **str**|  | [optional]
  **view** | **str**|  | [optional]
- **labels** | **str**|  | [optional]
+ **labels** | **bool**|  | [optional]
 
 ### Return type
 
@@ -1797,7 +1797,7 @@ with crossly.ApiClient(configuration) as api_client:
     api_instance = worlds_studio_api.WorldsStudioApi(api_client)
     experience_id = "experienceId_example" # str | 
     place_id = "placeId_example" # str | 
-    path = "path_example" # str |  (optional)
+    node_path = "nodePath_example" # str |  (optional)
     depth = 3.14 # float |  (optional)
 
     # example passing only required values which don't have defaults set
@@ -1812,7 +1812,7 @@ with crossly.ApiClient(configuration) as api_client:
     # and optional values
     try:
         # The live instance tree (what every open Studio shows) by dotted path, depth levels down (default 3, max 12).
-        api_response = api_instance.get_world_experience_place_studio_tree(experience_id, place_id, path=path, depth=depth)
+        api_response = api_instance.get_world_experience_place_studio_tree(experience_id, place_id, node_path=node_path, depth=depth)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldsStudioApi->get_world_experience_place_studio_tree: %s\n" % e)
@@ -1825,7 +1825,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **str**|  |
  **place_id** | **str**|  |
- **path** | **str**|  | [optional]
+ **node_path** | **str**|  | [optional]
  **depth** | **float**|  | [optional]
 
 ### Return type

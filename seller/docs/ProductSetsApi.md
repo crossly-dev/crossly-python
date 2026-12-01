@@ -171,7 +171,7 @@ with crossly.ApiClient(configuration) as api_client:
     api_instance = product_sets_api.ProductSetsApi(api_client)
     id = "id_example" # str | 
     create_product_set_bulk_request = CreateProductSetBulkRequest(
-        action="delist",
+        action="relist",
         platforms=[
             "platforms_example",
         ],

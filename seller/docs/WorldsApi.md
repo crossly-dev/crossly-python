@@ -281,7 +281,7 @@ with crossly.ApiClient(configuration) as api_client:
     api_instance = worlds_api.WorldsApi(api_client)
     experience_id = "experienceId_example" # str | 
     create_world_experience_access_request = CreateWorldExperienceAccessRequest(
-        visibility="unlisted",
+        visibility="private",
     ) # CreateWorldExperienceAccessRequest |  (optional)
 
     # example passing only required values which don't have defaults set
@@ -3679,7 +3679,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_world_parental_children_unlink**
-> CreateWorldParentalChildrenUnlinkResponse create_world_parental_children_unlink(child_id)
+> DeleteDiscordResponse create_world_parental_children_unlink(child_id)
 
 Remove the parent link (and its limits) with your PIN: { pin }.
 
@@ -3691,8 +3691,8 @@ Remove the parent link (and its limits) with your PIN: { pin }.
 import time
 import crossly
 from crossly.api import worlds_api
+from crossly.model.discord.delete_discord_response import DeleteDiscordResponse
 from crossly.model.common.error import Error
-from crossly.model.world.create_world_parental_children_unlink_response import CreateWorldParentalChildrenUnlinkResponse
 from crossly.model.world.create_world_parental_children_unlink_request import CreateWorldParentalChildrenUnlinkRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -3748,7 +3748,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**CreateWorldParentalChildrenUnlinkResponse**
+**DeleteDiscordResponse**
 
 ### Authorization
 
@@ -5783,14 +5783,14 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: application/json
+ - **Accept**: text/csv, application/json
 
 
 ### HTTP response details
 
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-**200** | OK |  -  |
+**200** | A CSV file. |  -  |
 **400** | Error |  -  |
 **401** | Error |  -  |
 **403** | Error |  -  |
@@ -8349,7 +8349,7 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = worlds_api.WorldsApi(api_client)
     experience_id = "experienceId_example" # str | 
-    include_ended = "true" # str |  (optional)
+    include_ended = True # bool |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
@@ -8375,7 +8375,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **str**|  |
- **include_ended** | **str**|  | [optional]
+ **include_ended** | **bool**|  | [optional]
 
 ### Return type
 
@@ -11602,7 +11602,7 @@ with crossly.ApiClient(configuration) as api_client:
         pin="pin_example",
         settings=UpdateWorldParentalChildrenRequestSettings(
             max_rating="everyone",
-            chat="friends",
+            chat="off",
             monthly_spend_limit_cents=3.14,
         ),
     ) # UpdateWorldParentalChildrenRequest |  (optional)

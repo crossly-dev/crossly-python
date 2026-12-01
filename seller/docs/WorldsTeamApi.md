@@ -313,7 +313,7 @@ with crossly.ApiClient(configuration) as api_client:
     experience_id = "experienceId_example" # str | 
     create_world_experience_collaborator_request = CreateWorldExperienceCollaboratorRequest(
         handle="handle_example",
-        role="admin",
+        role="editor",
     ) # CreateWorldExperienceCollaboratorRequest |  (optional)
 
     # example passing only required values which don't have defaults set
@@ -1460,7 +1460,7 @@ with crossly.ApiClient(configuration) as api_client:
     experience_id = "experienceId_example" # str | 
     user_id = "userId_example" # str | 
     update_world_experience_collaborator_request = UpdateWorldExperienceCollaboratorRequest(
-        role="admin",
+        role="editor",
     ) # UpdateWorldExperienceCollaboratorRequest |  (optional)
 
     # example passing only required values which don't have defaults set

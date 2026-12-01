@@ -41,6 +41,7 @@ from crossly.api.creator_api import CreatorApi
 from crossly.api.creator_rewards_api import CreatorRewardsApi
 from crossly.api.creator_studio_api import CreatorStudioApi
 from crossly.api.crossly_wallet_api import CrosslyWalletApi
+from crossly.api.custom_data_api import CustomDataApi
 from crossly.api.customers_api import CustomersApi
 from crossly.api.dao_api import DAOApi
 from crossly.api.developer_apps_api import DeveloperAppsApi
@@ -51,6 +52,7 @@ from crossly.api.field_rules_api import FieldRulesApi
 from crossly.api.funding_api import FundingApi
 from crossly.api.grading_api import GradingApi
 from crossly.api.group_buys_api import GroupBuysApi
+from crossly.api.hub_api import HubApi
 from crossly.api.imports_api import ImportsApi
 from crossly.api.inbox_api import InboxApi
 from crossly.api.integrations_api import IntegrationsApi
@@ -58,6 +60,7 @@ from crossly.api.inventory_api import InventoryApi
 from crossly.api.listings_api import ListingsApi
 from crossly.api.lookbooks_api import LookbooksApi
 from crossly.api.magic_api import MagicApi
+from crossly.api.marketing_api import MarketingApi
 from crossly.api.mobile_api import MobileApi
 from crossly.api.nft_market_api import NFTMarketApi
 from crossly.api.neighbourhoods_api import NeighbourhoodsApi
@@ -86,6 +89,7 @@ from crossly.api.sku_presets_api import SkuPresetsApi
 from crossly.api.source_sync_api import SourceSyncApi
 from crossly.api.sourcing_api import SourcingApi
 from crossly.api.stalls_api import StallsApi
+from crossly.api.store_settings_api import StoreSettingsApi
 from crossly.api.storefront_api import StorefrontApi
 from crossly.api.storefronts_api import StorefrontsApi
 from crossly.api.tcg_api import TCGApi

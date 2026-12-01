@@ -956,9 +956,9 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = lookbooks_api.LookbooksApi(api_client)
     id = "id_example" # str | 
-    status = "skipped" # str |  (optional)
     page = 3.14 # float |  (optional)
     limit = 3.14 # float |  (optional)
+    status = "skipped" # str |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
@@ -972,7 +972,7 @@ with crossly.ApiClient(configuration) as api_client:
     # and optional values
     try:
         # Per-recipient results for a campaign: status (queued, sent, failed, skipped + reason), provider message id, opens, clicks, bounce, unsubscribe.
-        api_response = api_instance.list_lookbook_campaign_recipients(id, status=status, page=page, limit=limit)
+        api_response = api_instance.list_lookbook_campaign_recipients(id, page=page, limit=limit, status=status)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling LookbooksApi->list_lookbook_campaign_recipients: %s\n" % e)
@@ -984,9 +984,9 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
- **status** | **str**|  | [optional]
  **page** | **float**|  | [optional]
  **limit** | **float**|  | [optional]
+ **status** | **str**|  | [optional]
 
 ### Return type
 

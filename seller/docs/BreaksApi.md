@@ -104,7 +104,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_break_cancel**
-> UpdateGroupBuyResponse create_break_cancel(id)
+> DeleteLiveClipResponse create_break_cancel(id)
 
 Cancel a break before any spot is paid for; after that, refund those orders instead (409).
 
@@ -116,8 +116,8 @@ Cancel a break before any spot is paid for; after that, refund those orders inst
 import time
 import crossly
 from crossly.api import breaks_api
-from crossly.model.group.update_group_buy_response import UpdateGroupBuyResponse
 from crossly.model.common.error import Error
+from crossly.model.live.delete_live_clip_response import DeleteLiveClipResponse
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -159,7 +159,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**UpdateGroupBuyResponse**
+**DeleteLiveClipResponse**
 
 ### Authorization
 
@@ -268,7 +268,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_break_opened**
-> UpdateGroupBuyResponse create_break_opened(id)
+> DeleteLiveClipResponse create_break_opened(id)
 
 Mark the product opened on stream.
 
@@ -280,8 +280,8 @@ Mark the product opened on stream.
 import time
 import crossly
 from crossly.api import breaks_api
-from crossly.model.group.update_group_buy_response import UpdateGroupBuyResponse
 from crossly.model.common.error import Error
+from crossly.model.live.delete_live_clip_response import DeleteLiveClipResponse
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -323,7 +323,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**UpdateGroupBuyResponse**
+**DeleteLiveClipResponse**
 
 ### Authorization
 
@@ -350,7 +350,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_break_spot_hit**
-> UpdateGroupBuyResponse create_break_spot_hit(id, spot_id, create_break_spot_hit_request)
+> DeleteLiveClipResponse create_break_spot_hit(id, spot_id, create_break_spot_hit_request)
 
 Record what a spot pulled.
 
@@ -362,9 +362,9 @@ Record what a spot pulled.
 import time
 import crossly
 from crossly.api import breaks_api
-from crossly.model.group.update_group_buy_response import UpdateGroupBuyResponse
 from crossly.model.breaks.create_break_spot_hit_request import CreateBreakSpotHitRequest
 from crossly.model.common.error import Error
+from crossly.model.live.delete_live_clip_response import DeleteLiveClipResponse
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -412,7 +412,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**UpdateGroupBuyResponse**
+**DeleteLiveClipResponse**
 
 ### Authorization
 

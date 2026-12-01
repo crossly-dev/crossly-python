@@ -404,7 +404,7 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = creator_api.CreatorApi(api_client)
-    include_revoked = "true" # str |  (optional)
+    include_revoked = True # bool |  (optional)
     experience_id = "experienceId_example" # str |  (optional)
 
     # example passing only required values which don't have defaults set
@@ -422,7 +422,7 @@ with crossly.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **include_revoked** | **str**|  | [optional]
+ **include_revoked** | **bool**|  | [optional]
  **experience_id** | **str**|  | [optional]
 
 ### Return type

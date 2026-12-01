@@ -1010,7 +1010,7 @@ with crossly.ApiClient(configuration) as api_client:
     id = "id_example" # str | 
     create_spatial_scene_grant_request = CreateSpatialSceneGrantRequest(
         user_id="user_id_example",
-        role="visitor",
+        role="staff",
     ) # CreateSpatialSceneGrantRequest | 
 
     # example passing only required values which don't have defaults set
@@ -1097,7 +1097,7 @@ with crossly.ApiClient(configuration) as api_client:
     api_instance = world_api.WorldApi(api_client)
     id = "id_example" # str | 
     create_spatial_scene_invite_request = CreateSpatialSceneInviteRequest(
-        role="visitor",
+        role="staff",
         expires_in_hours=3.14,
     ) # CreateSpatialSceneInviteRequest |  (optional)
 
@@ -3657,7 +3657,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_world_convention_paid**
-> UpdateGroupBuyResponse create_world_convention_paid(id)
+> DeleteLiveClipResponse create_world_convention_paid(id)
 
 As host, record that a seller (username) paid their table fee off-platform. Moves no money.
 
@@ -3669,9 +3669,9 @@ As host, record that a seller (username) paid their table fee off-platform. Move
 import time
 import crossly
 from crossly.api import world_api
-from crossly.model.group.update_group_buy_response import UpdateGroupBuyResponse
 from crossly.model.world.create_world_convention_paid_request import CreateWorldConventionPaidRequest
 from crossly.model.common.error import Error
+from crossly.model.live.delete_live_clip_response import DeleteLiveClipResponse
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -3726,7 +3726,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**UpdateGroupBuyResponse**
+**DeleteLiveClipResponse**
 
 ### Authorization
 
@@ -3947,7 +3947,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_world_convention_withdraw**
-> UpdateGroupBuyResponse create_world_convention_withdraw(id)
+> DeleteLiveClipResponse create_world_convention_withdraw(id)
 
 Withdraw your table or decline your invitation; as host, decline someone (username).
 
@@ -3959,8 +3959,8 @@ Withdraw your table or decline your invitation; as host, decline someone (userna
 import time
 import crossly
 from crossly.api import world_api
-from crossly.model.group.update_group_buy_response import UpdateGroupBuyResponse
 from crossly.model.common.error import Error
+from crossly.model.live.delete_live_clip_response import DeleteLiveClipResponse
 from crossly.model.world.create_world_convention_withdraw_request import CreateWorldConventionWithdrawRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -4017,7 +4017,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**UpdateGroupBuyResponse**
+**DeleteLiveClipResponse**
 
 ### Authorization
 
@@ -5929,7 +5929,7 @@ with crossly.ApiClient(configuration) as api_client:
     slug = "slug_example" # str | 
     create_world_home_ask_request = CreateWorldHomeAskRequest(
         ref=GetWorldHomePlaceableResponseDataItemsRef(
-            kind="inventory",
+            kind="vault",
             id="id_example",
         ),
     ) # CreateWorldHomeAskRequest |  (optional)
@@ -9637,7 +9637,7 @@ with crossly.ApiClient(configuration) as api_client:
         target_id="target_id_example",
         role="host",
         title="title_example",
-        visibility="public",
+        visibility="private",
         pay=CreateWorldStaffPostingRequestPay(
             rail="cash",
             basis="shift",
@@ -9646,7 +9646,7 @@ with crossly.ApiClient(configuration) as api_client:
         ),
         timezone="timezone_example",
         recurrence=CreateWorldStaffPostingRequestRecurrence(
-            freq="none",
+            freq="weekly",
             days=[
                 3.14,
             ],
@@ -23105,7 +23105,7 @@ with crossly.ApiClient(configuration) as api_client:
     min_price = 3.14 # float |  (optional)
     max_price = 3.14 # float |  (optional)
     size = "small" # str |  (optional)
-    traffic = "quiet" # str |  (optional)
+    traffic = "busy" # str |  (optional)
     sort = "newest" # str |  (optional)
     offset = 3.14 # float |  (optional)
     limit = 3.14 # float |  (optional)
@@ -25661,7 +25661,7 @@ with crossly.ApiClient(configuration) as api_client:
             ),
         ],
         settings=UpdateShowroomRequestSettings(
-            visibility="unlisted",
+            visibility="private",
             open_to_all=True,
             group_by=[
                 UpdateShowroomRequestSettingsGroupByItem("brand"),
@@ -26088,7 +26088,7 @@ with crossly.ApiClient(configuration) as api_client:
             ),
         ],
         settings=UpdateShowroomRequestSettings(
-            visibility="unlisted",
+            visibility="private",
             open_to_all=True,
             group_by=[
                 UpdateShowroomRequestSettingsGroupByItem("brand"),
@@ -29318,7 +29318,7 @@ with crossly.ApiClient(configuration) as api_client:
         target_id="target_id_example",
         role="host",
         title="title_example",
-        visibility="public",
+        visibility="private",
         pay=CreateWorldStaffPostingRequestPay(
             rail="cash",
             basis="shift",
@@ -29327,7 +29327,7 @@ with crossly.ApiClient(configuration) as api_client:
         ),
         timezone="timezone_example",
         recurrence=CreateWorldStaffPostingRequestRecurrence(
-            freq="none",
+            freq="weekly",
             days=[
                 3.14,
             ],

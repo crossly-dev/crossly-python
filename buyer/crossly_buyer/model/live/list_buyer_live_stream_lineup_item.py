@@ -80,6 +80,7 @@ class ListBuyerLiveStreamLineupItem(ModelNormal):
             'price_cents': (float,),  # noqa: E501
             'available': (bool,),  # noqa: E501
             'pinned': (bool,),  # noqa: E501
+            'from_vault': (bool,),  # noqa: E501
             'slug': (str, none_type,),  # noqa: E501
             'title': (str, none_type,),  # noqa: E501
             'image_url': (str, none_type,),  # noqa: E501
@@ -96,6 +97,7 @@ class ListBuyerLiveStreamLineupItem(ModelNormal):
         'price_cents': 'priceCents',  # noqa: E501
         'available': 'available',  # noqa: E501
         'pinned': 'pinned',  # noqa: E501
+        'from_vault': 'fromVault',  # noqa: E501
         'slug': 'slug',  # noqa: E501
         'title': 'title',  # noqa: E501
         'image_url': 'imageUrl',  # noqa: E501
@@ -108,7 +110,7 @@ class ListBuyerLiveStreamLineupItem(ModelNormal):
 
     @classmethod
     @convert_js_args_to_python_args
-    def _from_openapi_data(cls, platform_listing_id, position, price_cents, available, pinned, *args, **kwargs):  # noqa: E501
+    def _from_openapi_data(cls, platform_listing_id, position, price_cents, available, pinned, from_vault, *args, **kwargs):  # noqa: E501
         """ListBuyerLiveStreamLineupItem - a model defined in OpenAPI
 
         Args:
@@ -117,6 +119,7 @@ class ListBuyerLiveStreamLineupItem(ModelNormal):
             price_cents (float):
             available (bool):
             pinned (bool):
+            from_vault (bool):
 
         Keyword Args:
             _check_type (bool): if True, values for parameters in openapi_types
@@ -184,6 +187,7 @@ class ListBuyerLiveStreamLineupItem(ModelNormal):
         self.price_cents = price_cents
         self.available = available
         self.pinned = pinned
+        self.from_vault = from_vault
         for var_name, var_value in kwargs.items():
             if var_name not in self.attribute_map and \
                         self._configuration is not None and \
@@ -204,7 +208,7 @@ class ListBuyerLiveStreamLineupItem(ModelNormal):
     ])
 
     @convert_js_args_to_python_args
-    def __init__(self, platform_listing_id, position, price_cents, available, pinned, *args, **kwargs):  # noqa: E501
+    def __init__(self, platform_listing_id, position, price_cents, available, pinned, from_vault, *args, **kwargs):  # noqa: E501
         """ListBuyerLiveStreamLineupItem - a model defined in OpenAPI
 
         Args:
@@ -213,6 +217,7 @@ class ListBuyerLiveStreamLineupItem(ModelNormal):
             price_cents (float):
             available (bool):
             pinned (bool):
+            from_vault (bool):
 
         Keyword Args:
             _check_type (bool): if True, values for parameters in openapi_types
@@ -278,6 +283,7 @@ class ListBuyerLiveStreamLineupItem(ModelNormal):
         self.price_cents = price_cents
         self.available = available
         self.pinned = pinned
+        self.from_vault = from_vault
         for var_name, var_value in kwargs.items():
             if var_name not in self.attribute_map and \
                         self._configuration is not None and \

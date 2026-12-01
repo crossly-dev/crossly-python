@@ -84,9 +84,9 @@ class CreateBuyerWholesaleFreightRequestResponseData(ModelNormal):
             'created_at': (datetime,),  # noqa: E501
             'updated_at': (datetime,),  # noqa: E501
             'status': (str,),  # noqa: E501
-            'buyer_user_id': (str,),  # noqa: E501
             'seller_user_id': (str,),  # noqa: E501
             'lines': ([CreateBuyerWholesaleFreightRequestResponseDataLines],),  # noqa: E501
+            'buyer_user_id': (str,),  # noqa: E501
             'note': (str, none_type,),  # noqa: E501
             'ship_to': ({str: (bool, date, datetime, dict, float, int, list, str, none_type)}, none_type,),  # noqa: E501
             'seller_note': (str, none_type,),  # noqa: E501
@@ -104,9 +104,9 @@ class CreateBuyerWholesaleFreightRequestResponseData(ModelNormal):
         'created_at': 'createdAt',  # noqa: E501
         'updated_at': 'updatedAt',  # noqa: E501
         'status': 'status',  # noqa: E501
-        'buyer_user_id': 'buyerUserId',  # noqa: E501
         'seller_user_id': 'sellerUserId',  # noqa: E501
         'lines': 'lines',  # noqa: E501
+        'buyer_user_id': 'buyerUserId',  # noqa: E501
         'note': 'note',  # noqa: E501
         'ship_to': 'shipTo',  # noqa: E501
         'seller_note': 'sellerNote',  # noqa: E501
@@ -121,7 +121,7 @@ class CreateBuyerWholesaleFreightRequestResponseData(ModelNormal):
 
     @classmethod
     @convert_js_args_to_python_args
-    def _from_openapi_data(cls, id, created_at, updated_at, status, buyer_user_id, seller_user_id, lines, *args, **kwargs):  # noqa: E501
+    def _from_openapi_data(cls, id, created_at, updated_at, status, seller_user_id, lines, buyer_user_id, *args, **kwargs):  # noqa: E501
         """CreateBuyerWholesaleFreightRequestResponseData - a model defined in OpenAPI
 
         Args:
@@ -129,9 +129,9 @@ class CreateBuyerWholesaleFreightRequestResponseData(ModelNormal):
             created_at (datetime):
             updated_at (datetime):
             status (str):
-            buyer_user_id (str):
             seller_user_id (str):
             lines ([CreateBuyerWholesaleFreightRequestResponseDataLines]):
+            buyer_user_id (str):
 
         Keyword Args:
             _check_type (bool): if True, values for parameters in openapi_types
@@ -200,9 +200,9 @@ class CreateBuyerWholesaleFreightRequestResponseData(ModelNormal):
         self.created_at = created_at
         self.updated_at = updated_at
         self.status = status
-        self.buyer_user_id = buyer_user_id
         self.seller_user_id = seller_user_id
         self.lines = lines
+        self.buyer_user_id = buyer_user_id
         for var_name, var_value in kwargs.items():
             if var_name not in self.attribute_map and \
                         self._configuration is not None and \
@@ -223,7 +223,7 @@ class CreateBuyerWholesaleFreightRequestResponseData(ModelNormal):
     ])
 
     @convert_js_args_to_python_args
-    def __init__(self, id, created_at, updated_at, status, buyer_user_id, seller_user_id, lines, *args, **kwargs):  # noqa: E501
+    def __init__(self, id, created_at, updated_at, status, seller_user_id, lines, buyer_user_id, *args, **kwargs):  # noqa: E501
         """CreateBuyerWholesaleFreightRequestResponseData - a model defined in OpenAPI
 
         Args:
@@ -231,9 +231,9 @@ class CreateBuyerWholesaleFreightRequestResponseData(ModelNormal):
             created_at (datetime):
             updated_at (datetime):
             status (str):
-            buyer_user_id (str):
             seller_user_id (str):
             lines ([CreateBuyerWholesaleFreightRequestResponseDataLines]):
+            buyer_user_id (str):
 
         Keyword Args:
             _check_type (bool): if True, values for parameters in openapi_types
@@ -300,9 +300,9 @@ class CreateBuyerWholesaleFreightRequestResponseData(ModelNormal):
         self.created_at = created_at
         self.updated_at = updated_at
         self.status = status
-        self.buyer_user_id = buyer_user_id
         self.seller_user_id = seller_user_id
         self.lines = lines
+        self.buyer_user_id = buyer_user_id
         for var_name, var_value in kwargs.items():
             if var_name not in self.attribute_map and \
                         self._configuration is not None and \

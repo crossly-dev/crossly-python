@@ -55,13 +55,31 @@ with crossly.ApiClient(configuration) as api_client:
     create_group_buy_request = CreateGroupBuyRequest(
         listing_slug="listing_slug_example",
         tiers=[
-            CreateGroupBuyRequestTiers(
-                min_buyers=3.14,
+            MinQtyPriceCents(
+                min_qty=3.14,
                 price_cents=3.14,
             ),
         ],
-        min_buyers=3.14,
+        title="title_example",
+        description="description_example",
+        goal_qty=3.14,
+        min_qty_to_proceed=3.14,
+        per_buyer_max=3.14,
+        ends_at="ends_at_example",
         days=3.14,
+        payment_mode="authorize",
+        goal_miss="cancel",
+        extend_days=3.14,
+        visibility="link",
+        visibility_tier_id="visibility_tier_id_example",
+        placement=CreateGroupBuyRequestPlacement(
+            storefront=True,
+            site=True,
+            marketplace=True,
+            pinned=True,
+        ),
+        share_copy="share_copy_example",
+        share_image_url="share_image_url_example",
     ) # CreateGroupBuyRequest | 
 
     # example passing only required values which don't have defaults set
@@ -707,7 +725,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **update_group_buy**
-> UpdateGroupBuyResponse update_group_buy(id)
+> DeleteLiveClipResponse update_group_buy(id)
 
 Edit a group buy. Copy, visibility, placement and the per-buyer max change any time; tiers, goal, minimum, payment mode and goal-miss policy only before anyone commits.
 
@@ -719,9 +737,9 @@ Edit a group buy. Copy, visibility, placement and the per-buyer max change any t
 import time
 import crossly
 from crossly.api import group_buys_api
-from crossly.model.group.update_group_buy_response import UpdateGroupBuyResponse
 from crossly.model.group.update_group_buy_request import UpdateGroupBuyRequest
 from crossly.model.common.error import Error
+from crossly.model.live.delete_live_clip_response import DeleteLiveClipResponse
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -799,7 +817,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**UpdateGroupBuyResponse**
+**DeleteLiveClipResponse**
 
 ### Authorization
 

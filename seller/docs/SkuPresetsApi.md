@@ -149,6 +149,7 @@ with crossly.ApiClient(configuration) as api_client:
             size="size_example",
             price=None,
             source="source_example",
+            location_code="location_code_example",
         ),
     ) # CreateSkuPresetPreviewRequest | 
 

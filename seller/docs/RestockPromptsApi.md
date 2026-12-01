@@ -106,9 +106,9 @@ Republish a restock prompt to platforms.
 import time
 import crossly
 from crossly.api import restock_prompts_api
-from crossly.model.common.create_restock_prompt_republish_response import CreateRestockPromptRepublishResponse
+from crossly.model.restock.create_restock_prompt_republish_response import CreateRestockPromptRepublishResponse
 from crossly.model.common.error import Error
-from crossly.model.common.create_restock_prompt_republish_request import CreateRestockPromptRepublishRequest
+from crossly.model.restock.create_restock_prompt_republish_request import CreateRestockPromptRepublishRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -199,7 +199,7 @@ import time
 import crossly
 from crossly.api import restock_prompts_api
 from crossly.model.common.error import Error
-from crossly.model.common.get_restock_prompt_setting_response import GetRestockPromptSettingResponse
+from crossly.model.restock.get_restock_prompt_setting_response import GetRestockPromptSettingResponse
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -276,7 +276,7 @@ List pending restock prompts.
 import time
 import crossly
 from crossly.api import restock_prompts_api
-from crossly.model.common.list_restock_prompts_response import ListRestockPromptsResponse
+from crossly.model.restock.list_restock_prompts_response import ListRestockPromptsResponse
 from crossly.model.common.error import Error
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -355,7 +355,7 @@ import time
 import crossly
 from crossly.api import restock_prompts_api
 from crossly.model.common.error import Error
-from crossly.model.common.get_restock_prompt_setting_response import GetRestockPromptSettingResponse
+from crossly.model.restock.get_restock_prompt_setting_response import GetRestockPromptSettingResponse
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.

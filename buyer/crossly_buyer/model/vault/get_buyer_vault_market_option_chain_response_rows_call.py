@@ -60,8 +60,8 @@ class GetBuyerVaultMarketOptionChainResponseRowsCall(ModelNormal):
             'CALL': "call",
         },
         ('cycle',): {
-            'MONTHLY': "monthly",
             'WEEKLY': "weekly",
+            'MONTHLY': "monthly",
         },
         ('status',): {
             'EXPIRED': "expired",

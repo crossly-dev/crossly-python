@@ -758,6 +758,8 @@ crossly_buyer/model/list_buyer_size_memory_prompts_item.py
 crossly_buyer/model/list_buyer_size_memory_prompts_response.py
 crossly_buyer/model/list_buyer_size_memory_sizes_item.py
 crossly_buyer/model/list_buyer_size_memory_sizes_response.py
+crossly_buyer/model/list_buyer_store_credit_item.py
+crossly_buyer/model/list_buyer_store_credit_response.py
 crossly_buyer/model/list_buyer_store_listings_item.py
 crossly_buyer/model/list_buyer_store_listings_response.py
 crossly_buyer/model/list_buyer_subscriptions_item.py

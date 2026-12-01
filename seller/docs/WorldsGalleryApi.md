@@ -491,7 +491,7 @@ import time
 import crossly
 from crossly.api import worlds_gallery_api
 from crossly.model.world.update_world_experience_gallery_role_response import UpdateWorldExperienceGalleryRoleResponse
-from crossly.model.listing.create_listing_by_id_request import CreateListingByIdRequest
+from crossly.model.common.create_sale_bulk_delete_request import CreateSaleBulkDeleteRequest
 from crossly.model.common.error import Error
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -515,11 +515,11 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = worlds_gallery_api.WorldsGalleryApi(api_client)
     experience_id = "experienceId_example" # str | 
-    create_listing_by_id_request = CreateListingByIdRequest(
+    create_sale_bulk_delete_request = CreateSaleBulkDeleteRequest(
         ids=[
             "ids_example",
         ],
-    ) # CreateListingByIdRequest |  (optional)
+    ) # CreateSaleBulkDeleteRequest |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
@@ -533,7 +533,7 @@ with crossly.ApiClient(configuration) as api_client:
     # and optional values
     try:
         # Set the order on the game's page: the ids you list first, the rest after in their current order.
-        api_response = api_instance.update_world_experience_gallery_order(experience_id, create_listing_by_id_request=create_listing_by_id_request)
+        api_response = api_instance.update_world_experience_gallery_order(experience_id, create_sale_bulk_delete_request=create_sale_bulk_delete_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldsGalleryApi->update_world_experience_gallery_order: %s\n" % e)
@@ -545,7 +545,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **str**|  |
- **create_listing_by_id_request** | **CreateListingByIdRequest**|  | [optional]
+ **create_sale_bulk_delete_request** | **CreateSaleBulkDeleteRequest**|  | [optional]
 
 ### Return type
 

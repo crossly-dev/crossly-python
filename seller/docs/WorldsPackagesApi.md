@@ -884,7 +884,7 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = worlds_packages_api.WorldsPackagesApi(api_client)
-    archived = "true" # str |  (optional)
+    archived = True # bool |  (optional)
 
     # example passing only required values which don't have defaults set
     # and optional values
@@ -901,7 +901,7 @@ with crossly.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **archived** | **str**|  | [optional]
+ **archived** | **bool**|  | [optional]
 
 ### Return type
 

@@ -10,15 +10,21 @@ Method | HTTP request | Description
 [**create_listing_ad_campaign**](AdsApi.md#create_listing_ad_campaign) | **POST** /v1/listing-ads/{platform}/campaigns | Create a campaign on the marketplace: program (promoted_listing_rate &#x3D; eBay General, a % of the sale; cpc_campaign &#x3D; eBay Priority, a daily budget), name, ratePct or dailyBudgetCents, startsAt/endsAt, and the program fields. Idempotency-Key supported.
 [**create_listing_ad_campaign_listing**](AdsApi.md#create_listing_ad_campaign_listing) | **POST** /v1/listing-ads/{platform}/campaigns/{campaignId}/listings | Promote listings in a marketplace campaign. platformListingIds are Crossly platform-listing ids on that marketplace; ratePct sets the ad rate (eBay General). One result per listing.
 [**create_listing_ad_campaign_listing_remove**](AdsApi.md#create_listing_ad_campaign_listing_remove) | **POST** /v1/listing-ads/{platform}/campaigns/{campaignId}/listings/remove | Stop promoting listings in a marketplace campaign. One result per listing.
+[**create_marketplace_ad_campaign_enrol**](AdsApi.md#create_marketplace_ad_campaign_enrol) | **POST** /v1/marketplace-ads/{platform}/campaigns/{campaignId}/enrol | Add and remove listings in a marketplace campaign as one reviewed change: add / remove (Crossly platform-listing ids), ratePct, marginGuard (default on: skip a listing whose price minus the ad fee falls below its break-even floor), lowerRateToMargin, dryRun. Returns the plan (create / edit / remove / unchanged / skip) and, unless dryRun, one outcome per change.
+[**create_marketplace_ad_rule**](AdsApi.md#create_marketplace_ad_rule) | **POST** /v1/marketplace-ads/rules | Create an auto-enrol rule: platform, campaignId, filters (minDaysListed, category, priceMinCents, priceMaxCents, labels), ratePct, maxRateByMargin. It runs daily: matching live listings join the campaign behind the margin guard, and ones it enrolled that stop matching leave. Idempotency-Key supported.
+[**create_marketplace_ad_rule_run**](AdsApi.md#create_marketplace_ad_rule_run) | **POST** /v1/marketplace-ads/rules/{id}/run | Run an auto-enrol rule now. dryRun&#x3D;true returns the plan (create / remove / skip with the reason) and changes nothing.
 [**create_sponsored_ad_billing_topup_link**](AdsApi.md#create_sponsored_ad_billing_topup_link) | **POST** /v1/sponsored-ads/billing/topup-link | A Stripe Checkout link that adds amountCents ($5–$10,000) to the ad balance when the seller pays it. Nothing is charged until they do. Use an Idempotency-Key to get the same link back on a retry.
 [**create_sponsored_ad_boost_remove**](AdsApi.md#create_sponsored_ad_boost_remove) | **POST** /v1/sponsored-ads/boosts/remove | Stop boosting listings in bulk.
 [**create_sponsored_ad_campaign**](AdsApi.md#create_sponsored_ad_campaign) | **POST** /v1/sponsored-ads/campaigns | Create a Sponsored Listings campaign: name, dailyBudgetCents (≥100), optional totalBudgetCents, defaultBidCents (5–10000; the max bid under bidStrategy \&quot;auto\&quot;), placements (search, browse, product_page, home_rail, storefront, worlds_surface), goal (sales | visits), optional targetCategories / targetRegions (ISO countries) / targetDevices (mobile, desktop, app), optional startsAt/endsAt, listings [{platformListingId, bidCents?, boostBps? (100–2000, pay-on-sale Boost; null clears)}], keywords [{keyword, matchType broad|phrase|exact, negative?, bidCents?}], worldTargets [{kind showroom|convention, id, bidCents?, status?}] (your showroom or a convention you host, promoted in the Crossly World directory; at least one listing or world target), status active|draft. A catalog boost: targetType \&quot;wholesale_catalog\&quot; + targetCatalogId (your catalog), no listings, keywords or world targets; it ranks Sponsored in the wholesale directory. bidStrategy defaults to your account default. Clicks are charged from your ad funds (ad balance and/or CBX, ad credit first); with none it waits as out_of_budget.
 [**create_sponsored_ad_campaign_duplicate**](AdsApi.md#create_sponsored_ad_campaign_duplicate) | **POST** /v1/sponsored-ads/campaigns/{id}/duplicate | Copy a campaign (settings, listings, keywords) as a new draft.
 [**create_sponsored_ad_campaign_status**](AdsApi.md#create_sponsored_ad_campaign_status) | **POST** /v1/sponsored-ads/campaigns/{id}/status | Set a campaign active (launch/resume), paused, or ended (final). Resuming with no ad funds to pay for clicks leaves it out_of_budget until you top up.
+[**delete_marketplace_ad_rule**](AdsApi.md#delete_marketplace_ad_rule) | **DELETE** /v1/marketplace-ads/rules/{id} | Delete an auto-enrol rule. Listings it enrolled stay in the campaign.
 [**get_ad_offsite**](AdsApi.md#get_ad_offsite) | **GET** /v1/ads/offsite | Your offsite-ads opt-in and its terms.
 [**get_ad_offsite_eligibility**](AdsApi.md#get_ad_offsite_eligibility) | **GET** /v1/ads/offsite/eligibility | Whether an item can run offsite, and why not.
 [**get_ad_offsite_report**](AdsApi.md#get_ad_offsite_report) | **GET** /v1/ads/offsite/report | What your offsite budget bought — including the misses.
 [**get_listing_ad_listing**](AdsApi.md#get_listing_ad_listing) | **GET** /v1/listing-ads/listings/{listingId} | Every promotion of one listing: its Crossly campaigns and Boost, and each marketplace ad with status, campaign, rate and last sync.
+[**get_marketplace_ad_campaign**](AdsApi.md#get_marketplace_ad_campaign) | **GET** /v1/marketplace-ads/{platform}/campaigns/{campaignId} | One marketplace campaign with its listings enrolled, sales while promoted and estimated ad fees (30 days).
+[**get_marketplace_ad_rule**](AdsApi.md#get_marketplace_ad_rule) | **GET** /v1/marketplace-ads/rules/{id} | One auto-enrol rule.
 [**get_sponsored_ad_billing**](AdsApi.md#get_sponsored_ad_billing) | **GET** /v1/sponsored-ads/billing | What pays for your ads: headroom across the billing rails (ad balance and/or CBX), unbilled click spend, settlement charges, daily spend, Boost fees and CBX ad-credit grants; funds is the full funds summary (same as /v1/sponsored-ads/funds). refresh&#x3D;true re-reads the balance.
 [**get_sponsored_ad_billing_statement**](AdsApi.md#get_sponsored_ad_billing_statement) | **GET** /v1/sponsored-ads/billing/statements/{month} | One month&#39;s ads statement: opening and closing ad balance, top-ups, click spend by campaign, how clicks were paid, credits, refunds and Boost fees.
 [**get_sponsored_ad_billing_statement_pdf**](AdsApi.md#get_sponsored_ad_billing_statement_pdf) | **GET** /v1/sponsored-ads/billing/statements/{month}/pdf | One month&#39;s ads statement as a PDF.
@@ -29,6 +35,10 @@ Method | HTTP request | Description
 [**get_sponsored_ad_setting**](AdsApi.md#get_sponsored_ad_setting) | **GET** /v1/sponsored-ads/settings | Ads quick settings: adsPaused, accountDailyCapCents and spentTodayCents, defaultBidStrategy, autoTopup.
 [**list_listing_ad_campaigns**](AdsApi.md#list_listing_ad_campaigns) | **GET** /v1/listing-ads/{platform}/campaigns | Your ad campaigns on one marketplace (cached up to 15 minutes; refresh&#x3D;true asks the marketplace now).
 [**list_listing_ad_platforms**](AdsApi.md#list_listing_ad_platforms) | **GET** /v1/listing-ads/platforms | The ads registry: each marketplace that sells promotion, its programs (kind, scope, campaign and listing fields), which verbs are wired / need a capture / are unsupported, and whether you are connected there.
+[**list_marketplace_ad_campaign_candidates**](AdsApi.md#list_marketplace_ad_campaign_candidates) | **GET** /v1/marketplace-ads/{platform}/campaigns/{campaignId}/candidates | Your live listings on that marketplace that are not in this campaign (otherCampaignId when they sit in another).
+[**list_marketplace_ad_campaign_listings**](AdsApi.md#list_marketplace_ad_campaign_listings) | **GET** /v1/marketplace-ads/{platform}/campaigns/{campaignId}/listings | A marketplace campaign&#39;s enrolled listings: price, ad status, rate, the rule that enrolled it. Filters q, status; paged.
+[**list_marketplace_ad_rules**](AdsApi.md#list_marketplace_ad_rules) | **GET** /v1/marketplace-ads/rules | The store&#39;s auto-enrol rules for marketplace campaigns, with each one&#39;s last run.
+[**list_marketplace_ads**](AdsApi.md#list_marketplace_ads) | **GET** /v1/marketplace-ads | Every marketplace ad campaign in one list: platform, name, program, status, ad rate or budget, listings enrolled, sales while promoted and estimated ad fees over &#x60;days&#x60;. A marketplace Crossly cannot manage yet is one row with its state (not_connected, needs_capture, not_supported, error). Filters q, platform, status; sort platform | name | sales | listings; paged.
 [**list_sponsored_ad_billing_history**](AdsApi.md#list_sponsored_ad_billing_history) | **GET** /v1/sponsored-ads/billing/history | Billing history newest first: top-ups (status, receipt number), click charges (how each was paid: ad balance, credit, CBX, written off), credits, refunds and Boost fees. kind filters; before (ISO time) pages; limit ≤ 100.
 [**list_sponsored_ad_billing_statements**](AdsApi.md#list_sponsored_ad_billing_statements) | **GET** /v1/sponsored-ads/billing/statements | Months (YYYY-MM) with any ad billing activity, newest first.
 [**list_sponsored_ad_boosts**](AdsApi.md#list_sponsored_ad_boosts) | **GET** /v1/sponsored-ads/boosts | Boosted (pay-on-sale) listings: the rate, sales and fees taken so far. A boost lifts organic ranking by up to 10% and costs its rate only when the listing sells on Crossly.
@@ -37,6 +47,7 @@ Method | HTTP request | Description
 [**update_ad_offsite**](AdsApi.md#update_ad_offsite) | **PUT** /v1/ads/offsite | Turn offsite ads on or off. Yours alone to set.
 [**update_listing_ad_campaign**](AdsApi.md#update_listing_ad_campaign) | **PATCH** /v1/listing-ads/{platform}/campaigns/{campaignId} | Change a marketplace campaign: name, dailyBudgetCents, endsAt (null clears), status paused | running | ended.
 [**update_listing_ad_listing_rate**](AdsApi.md#update_listing_ad_listing_rate) | **PUT** /v1/listing-ads/{platform}/listings/{platformListingId}/rate | Change one promoted listing&#39;s ad rate (percent of the sale) in the campaign it is in.
+[**update_marketplace_ad_rule**](AdsApi.md#update_marketplace_ad_rule) | **PATCH** /v1/marketplace-ads/rules/{id} | Change an auto-enrol rule: name, campaignId, filters, ratePct, maxRateByMargin, enabled.
 [**update_sponsored_ad_billing_auto_topup**](AdsApi.md#update_sponsored_ad_billing_auto_topup) | **PUT** /v1/sponsored-ads/billing/auto-topup | Auto top-up: enabled, thresholdCents (top up when the ad balance drops below it), amountCents (how much). Needs a saved payment method (the first top-up saves it).
 [**update_sponsored_ad_boost**](AdsApi.md#update_sponsored_ad_boost) | **PUT** /v1/sponsored-ads/boosts | Boost listings in bulk (platformListingIds, upliftBps 100–2000 &#x3D; 1–20%), or change their rate. Your own live Crossly listings only.
 [**update_sponsored_ad_campaign**](AdsApi.md#update_sponsored_ad_campaign) | **PATCH** /v1/sponsored-ads/campaigns/{id} | Edit a campaign. Any of the create fields; listings and keywords, when given, replace the current set. Raising the total budget resumes a campaign stopped by it.
@@ -348,7 +359,7 @@ with crossly.ApiClient(configuration) as api_client:
     api_instance = ads_api.AdsApi(api_client)
     platform = "platform_example" # str | 
     create_listing_ad_campaign_request = CreateListingAdCampaignRequest(
-        program="promoted_listing_rate",
+        program="bump",
         name="name_example",
         rate_pct=3.14,
         daily_budget_cents=3.14,
@@ -497,7 +508,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_listing_ad_campaign_listing_remove**
-> CreateListingAdCampaignListingResponse create_listing_ad_campaign_listing_remove(platform, campaign_id, update_live_stream_lineup_request)
+> CreateListingAdCampaignListingResponse create_listing_ad_campaign_listing_remove(platform, campaign_id, create_sponsored_ad_boost_remove_request)
 
 Stop promoting listings in a marketplace campaign. One result per listing.
 
@@ -509,8 +520,8 @@ Stop promoting listings in a marketplace campaign. One result per listing.
 import time
 import crossly
 from crossly.api import ads_api
+from crossly.model.sponsored.create_sponsored_ad_boost_remove_request import CreateSponsoredAdBoostRemoveRequest
 from crossly.model.listing.create_listing_ad_campaign_listing_response import CreateListingAdCampaignListingResponse
-from crossly.model.live.update_live_stream_lineup_request import UpdateLiveStreamLineupRequest
 from crossly.model.common.error import Error
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -535,16 +546,16 @@ with crossly.ApiClient(configuration) as api_client:
     api_instance = ads_api.AdsApi(api_client)
     platform = "platform_example" # str | 
     campaign_id = "campaignId_example" # str | 
-    update_live_stream_lineup_request = UpdateLiveStreamLineupRequest(
+    create_sponsored_ad_boost_remove_request = CreateSponsoredAdBoostRemoveRequest(
         platform_listing_ids=[
             "platform_listing_ids_example",
         ],
-    ) # UpdateLiveStreamLineupRequest | 
+    ) # CreateSponsoredAdBoostRemoveRequest | 
 
     # example passing only required values which don't have defaults set
     try:
         # Stop promoting listings in a marketplace campaign. One result per listing.
-        api_response = api_instance.create_listing_ad_campaign_listing_remove(platform, campaign_id, update_live_stream_lineup_request)
+        api_response = api_instance.create_listing_ad_campaign_listing_remove(platform, campaign_id, create_sponsored_ad_boost_remove_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling AdsApi->create_listing_ad_campaign_listing_remove: %s\n" % e)
@@ -557,11 +568,304 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **platform** | **str**|  |
  **campaign_id** | **str**|  |
- **update_live_stream_lineup_request** | **UpdateLiveStreamLineupRequest**|  |
+ **create_sponsored_ad_boost_remove_request** | **CreateSponsoredAdBoostRemoveRequest**|  |
 
 ### Return type
 
 **CreateListingAdCampaignListingResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**400** | Error |  -  |
+**401** | Error |  -  |
+**403** | Error |  -  |
+**404** | Error |  -  |
+**429** | Error |  -  |
+**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **create_marketplace_ad_campaign_enrol**
+> CreateMarketplaceAdCampaignEnrolResponse create_marketplace_ad_campaign_enrol(platform, campaign_id, create_marketplace_ad_campaign_enrol_request)
+
+Add and remove listings in a marketplace campaign as one reviewed change: add / remove (Crossly platform-listing ids), ratePct, marginGuard (default on: skip a listing whose price minus the ad fee falls below its break-even floor), lowerRateToMargin, dryRun. Returns the plan (create / edit / remove / unchanged / skip) and, unless dryRun, one outcome per change.
+
+### Example
+
+* Bearer Authentication (PersonalAccessToken):
+
+```python
+import time
+import crossly
+from crossly.api import ads_api
+from crossly.model.common.error import Error
+from crossly.model.marketplace.create_marketplace_ad_campaign_enrol_response import CreateMarketplaceAdCampaignEnrolResponse
+from crossly.model.marketplace.create_marketplace_ad_campaign_enrol_request import CreateMarketplaceAdCampaignEnrolRequest
+from pprint import pprint
+# Defining the host is optional and defaults to https://crossly.net/api
+# See configuration.py for a list of all supported configuration parameters.
+configuration = crossly.Configuration(
+    host = "https://crossly.net/api"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure Bearer authorization: PersonalAccessToken
+configuration = crossly.Configuration(
+    access_token = 'YOUR_BEARER_TOKEN'
+)
+
+# Enter a context with an instance of the API client
+with crossly.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = ads_api.AdsApi(api_client)
+    platform = "platform_example" # str | 
+    campaign_id = "campaignId_example" # str | 
+    create_marketplace_ad_campaign_enrol_request = CreateMarketplaceAdCampaignEnrolRequest(
+        add=[
+            "add_example",
+        ],
+        remove=[
+            "remove_example",
+        ],
+        rate_pct=3.14,
+        margin_guard=True,
+        lower_rate_to_margin=True,
+        dry_run=True,
+    ) # CreateMarketplaceAdCampaignEnrolRequest | 
+
+    # example passing only required values which don't have defaults set
+    try:
+        # Add and remove listings in a marketplace campaign as one reviewed change: add / remove (Crossly platform-listing ids), ratePct, marginGuard (default on: skip a listing whose price minus the ad fee falls below its break-even floor), lowerRateToMargin, dryRun. Returns the plan (create / edit / remove / unchanged / skip) and, unless dryRun, one outcome per change.
+        api_response = api_instance.create_marketplace_ad_campaign_enrol(platform, campaign_id, create_marketplace_ad_campaign_enrol_request)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling AdsApi->create_marketplace_ad_campaign_enrol: %s\n" % e)
+```
+
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **platform** | **str**|  |
+ **campaign_id** | **str**|  |
+ **create_marketplace_ad_campaign_enrol_request** | **CreateMarketplaceAdCampaignEnrolRequest**|  |
+
+### Return type
+
+**CreateMarketplaceAdCampaignEnrolResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**400** | Error |  -  |
+**401** | Error |  -  |
+**403** | Error |  -  |
+**404** | Error |  -  |
+**429** | Error |  -  |
+**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **create_marketplace_ad_rule**
+> MarketplaceAdRuleResponse create_marketplace_ad_rule(create_marketplace_ad_rule_request)
+
+Create an auto-enrol rule: platform, campaignId, filters (minDaysListed, category, priceMinCents, priceMaxCents, labels), ratePct, maxRateByMargin. It runs daily: matching live listings join the campaign behind the margin guard, and ones it enrolled that stop matching leave. Idempotency-Key supported.
+
+### Example
+
+* Bearer Authentication (PersonalAccessToken):
+
+```python
+import time
+import crossly
+from crossly.api import ads_api
+from crossly.model.common.error import Error
+from crossly.model.marketplace.create_marketplace_ad_rule_request import CreateMarketplaceAdRuleRequest
+from crossly.model.common.marketplace_ad_rule_response import MarketplaceAdRuleResponse
+from pprint import pprint
+# Defining the host is optional and defaults to https://crossly.net/api
+# See configuration.py for a list of all supported configuration parameters.
+configuration = crossly.Configuration(
+    host = "https://crossly.net/api"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure Bearer authorization: PersonalAccessToken
+configuration = crossly.Configuration(
+    access_token = 'YOUR_BEARER_TOKEN'
+)
+
+# Enter a context with an instance of the API client
+with crossly.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = ads_api.AdsApi(api_client)
+    create_marketplace_ad_rule_request = CreateMarketplaceAdRuleRequest(
+        name="name_example",
+        platform="platform_example",
+        campaign_id="campaign_id_example",
+        filters=CreateMarketplaceAdRuleRequestFilters(
+            min_days_listed=3.14,
+            category="category_example",
+            price_min_cents=3.14,
+            price_max_cents=3.14,
+            labels=[
+                "labels_example",
+            ],
+        ),
+        rate_pct=3.14,
+        max_rate_by_margin=True,
+        enabled=True,
+    ) # CreateMarketplaceAdRuleRequest | 
+
+    # example passing only required values which don't have defaults set
+    try:
+        # Create an auto-enrol rule: platform, campaignId, filters (minDaysListed, category, priceMinCents, priceMaxCents, labels), ratePct, maxRateByMargin. It runs daily: matching live listings join the campaign behind the margin guard, and ones it enrolled that stop matching leave. Idempotency-Key supported.
+        api_response = api_instance.create_marketplace_ad_rule(create_marketplace_ad_rule_request)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling AdsApi->create_marketplace_ad_rule: %s\n" % e)
+```
+
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_marketplace_ad_rule_request** | **CreateMarketplaceAdRuleRequest**|  |
+
+### Return type
+
+**MarketplaceAdRuleResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**400** | Error |  -  |
+**401** | Error |  -  |
+**403** | Error |  -  |
+**404** | Error |  -  |
+**429** | Error |  -  |
+**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **create_marketplace_ad_rule_run**
+> CreateMarketplaceAdRuleRunResponse create_marketplace_ad_rule_run(id)
+
+Run an auto-enrol rule now. dryRun=true returns the plan (create / remove / skip with the reason) and changes nothing.
+
+### Example
+
+* Bearer Authentication (PersonalAccessToken):
+
+```python
+import time
+import crossly
+from crossly.api import ads_api
+from crossly.model.common.error import Error
+from crossly.model.marketplace.create_marketplace_ad_rule_run_request import CreateMarketplaceAdRuleRunRequest
+from crossly.model.marketplace.create_marketplace_ad_rule_run_response import CreateMarketplaceAdRuleRunResponse
+from pprint import pprint
+# Defining the host is optional and defaults to https://crossly.net/api
+# See configuration.py for a list of all supported configuration parameters.
+configuration = crossly.Configuration(
+    host = "https://crossly.net/api"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure Bearer authorization: PersonalAccessToken
+configuration = crossly.Configuration(
+    access_token = 'YOUR_BEARER_TOKEN'
+)
+
+# Enter a context with an instance of the API client
+with crossly.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = ads_api.AdsApi(api_client)
+    id = "id_example" # str | 
+    create_marketplace_ad_rule_run_request = CreateMarketplaceAdRuleRunRequest(
+        dry_run=True,
+    ) # CreateMarketplaceAdRuleRunRequest |  (optional)
+
+    # example passing only required values which don't have defaults set
+    try:
+        # Run an auto-enrol rule now. dryRun=true returns the plan (create / remove / skip with the reason) and changes nothing.
+        api_response = api_instance.create_marketplace_ad_rule_run(id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling AdsApi->create_marketplace_ad_rule_run: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Run an auto-enrol rule now. dryRun=true returns the plan (create / remove / skip with the reason) and changes nothing.
+        api_response = api_instance.create_marketplace_ad_rule_run(id, create_marketplace_ad_rule_run_request=create_marketplace_ad_rule_run_request)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling AdsApi->create_marketplace_ad_rule_run: %s\n" % e)
+```
+
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **str**|  |
+ **create_marketplace_ad_rule_run_request** | **CreateMarketplaceAdRuleRunRequest**|  | [optional]
+
+### Return type
+
+**CreateMarketplaceAdRuleRunResponse**
 
 ### Authorization
 
@@ -674,7 +978,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_sponsored_ad_boost_remove**
-> CreateSponsoredAdBoostRemoveResponse create_sponsored_ad_boost_remove(update_live_stream_lineup_request)
+> CreateSponsoredAdBoostRemoveResponse create_sponsored_ad_boost_remove(create_sponsored_ad_boost_remove_request)
 
 Stop boosting listings in bulk.
 
@@ -686,7 +990,7 @@ Stop boosting listings in bulk.
 import time
 import crossly
 from crossly.api import ads_api
-from crossly.model.live.update_live_stream_lineup_request import UpdateLiveStreamLineupRequest
+from crossly.model.sponsored.create_sponsored_ad_boost_remove_request import CreateSponsoredAdBoostRemoveRequest
 from crossly.model.common.error import Error
 from crossly.model.sponsored.create_sponsored_ad_boost_remove_response import CreateSponsoredAdBoostRemoveResponse
 from pprint import pprint
@@ -710,16 +1014,16 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = ads_api.AdsApi(api_client)
-    update_live_stream_lineup_request = UpdateLiveStreamLineupRequest(
+    create_sponsored_ad_boost_remove_request = CreateSponsoredAdBoostRemoveRequest(
         platform_listing_ids=[
             "platform_listing_ids_example",
         ],
-    ) # UpdateLiveStreamLineupRequest | 
+    ) # CreateSponsoredAdBoostRemoveRequest | 
 
     # example passing only required values which don't have defaults set
     try:
         # Stop boosting listings in bulk.
-        api_response = api_instance.create_sponsored_ad_boost_remove(update_live_stream_lineup_request)
+        api_response = api_instance.create_sponsored_ad_boost_remove(create_sponsored_ad_boost_remove_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling AdsApi->create_sponsored_ad_boost_remove: %s\n" % e)
@@ -730,7 +1034,7 @@ with crossly.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **update_live_stream_lineup_request** | **UpdateLiveStreamLineupRequest**|  |
+ **create_sponsored_ad_boost_remove_request** | **CreateSponsoredAdBoostRemoveRequest**|  |
 
 ### Return type
 
@@ -761,7 +1065,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_sponsored_ad_campaign**
-> SponsoredAdCampaignResponse create_sponsored_ad_campaign()
+> SponsoredAdCampaignResponse create_sponsored_ad_campaign(create_sponsored_ad_campaign_request)
 
 Create a Sponsored Listings campaign: name, dailyBudgetCents (≥100), optional totalBudgetCents, defaultBidCents (5–10000; the max bid under bidStrategy \"auto\"), placements (search, browse, product_page, home_rail, storefront, worlds_surface), goal (sales | visits), optional targetCategories / targetRegions (ISO countries) / targetDevices (mobile, desktop, app), optional startsAt/endsAt, listings [{platformListingId, bidCents?, boostBps? (100–2000, pay-on-sale Boost; null clears)}], keywords [{keyword, matchType broad|phrase|exact, negative?, bidCents?}], worldTargets [{kind showroom|convention, id, bidCents?, status?}] (your showroom or a convention you host, promoted in the Crossly World directory; at least one listing or world target), status active|draft. A catalog boost: targetType \"wholesale_catalog\" + targetCatalogId (your catalog), no listings, keywords or world targets; it ranks Sponsored in the wholesale directory. bidStrategy defaults to your account default. Clicks are charged from your ad funds (ad balance and/or CBX, ad credit first); with none it waits as out_of_budget.
 
@@ -775,6 +1079,7 @@ import crossly
 from crossly.api import ads_api
 from crossly.model.common.error import Error
 from crossly.model.common.sponsored_ad_campaign_response import SponsoredAdCampaignResponse
+from crossly.model.sponsored.create_sponsored_ad_campaign_request import CreateSponsoredAdCampaignRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -796,11 +1101,56 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = ads_api.AdsApi(api_client)
+    create_sponsored_ad_campaign_request = CreateSponsoredAdCampaignRequest(
+        name="name_example",
+        goal="sales",
+        daily_budget_cents=100,
+        total_budget_cents=100,
+        default_bid_cents=5,
+        bid_strategy="manual",
+        starts_at=dateutil_parser('1970-01-01T00:00:00.00Z'),
+        ends_at=dateutil_parser('1970-01-01T00:00:00.00Z'),
+        placements=[
+            CreateSponsoredAdCampaignRequestPlacementsItem("["search","browse","product_page","home_rail"]"),
+        ],
+        target_categories=[],
+        target_regions=[],
+        target_devices=[
+            CreateSponsoredAdCampaignRequestTargetDevicesItem("[]"),
+        ],
+        listings=[
+            CreateSponsoredAdCampaignRequestListings(
+                platform_listing_id="ffffffff-ffff-ffff-ffff-ffffffffffff",
+                bid_cents=5,
+                status="active",
+                boost_bps=100,
+            ),
+        ],
+        keywords=[
+            CreateSponsoredAdCampaignRequestKeywords(
+                keyword="keyword_example",
+                match_type="broad",
+                negative=False,
+                bid_cents=5,
+            ),
+        ],
+        world_targets=[
+            CreateSponsoredAdCampaignRequestWorldTargets(
+                kind="showroom",
+                id="ffffffff-ffff-ffff-ffff-ffffffffffff",
+                bid_cents=5,
+                status="active",
+            ),
+        ],
+        target_type="listings",
+        target_catalog_id="ffffffff-ffff-ffff-ffff-ffffffffffff",
+        status="active",
+    ) # CreateSponsoredAdCampaignRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Create a Sponsored Listings campaign: name, dailyBudgetCents (≥100), optional totalBudgetCents, defaultBidCents (5–10000; the max bid under bidStrategy \"auto\"), placements (search, browse, product_page, home_rail, storefront, worlds_surface), goal (sales | visits), optional targetCategories / targetRegions (ISO countries) / targetDevices (mobile, desktop, app), optional startsAt/endsAt, listings [{platformListingId, bidCents?, boostBps? (100–2000, pay-on-sale Boost; null clears)}], keywords [{keyword, matchType broad|phrase|exact, negative?, bidCents?}], worldTargets [{kind showroom|convention, id, bidCents?, status?}] (your showroom or a convention you host, promoted in the Crossly World directory; at least one listing or world target), status active|draft. A catalog boost: targetType \"wholesale_catalog\" + targetCatalogId (your catalog), no listings, keywords or world targets; it ranks Sponsored in the wholesale directory. bidStrategy defaults to your account default. Clicks are charged from your ad funds (ad balance and/or CBX, ad credit first); with none it waits as out_of_budget.
-        api_response = api_instance.create_sponsored_ad_campaign()
+        api_response = api_instance.create_sponsored_ad_campaign(create_sponsored_ad_campaign_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling AdsApi->create_sponsored_ad_campaign: %s\n" % e)
@@ -808,7 +1158,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_sponsored_ad_campaign_request** | **CreateSponsoredAdCampaignRequest**|  |
 
 ### Return type
 
@@ -820,7 +1173,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -977,6 +1330,88 @@ Name | Type | Description  | Notes
 ### Return type
 
 **SponsoredAdCampaignResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**400** | Error |  -  |
+**401** | Error |  -  |
+**403** | Error |  -  |
+**404** | Error |  -  |
+**429** | Error |  -  |
+**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **delete_marketplace_ad_rule**
+> DeleteStoryResponse delete_marketplace_ad_rule(id)
+
+Delete an auto-enrol rule. Listings it enrolled stay in the campaign.
+
+### Example
+
+* Bearer Authentication (PersonalAccessToken):
+
+```python
+import time
+import crossly
+from crossly.api import ads_api
+from crossly.model.common.error import Error
+from crossly.model.story.delete_story_response import DeleteStoryResponse
+from pprint import pprint
+# Defining the host is optional and defaults to https://crossly.net/api
+# See configuration.py for a list of all supported configuration parameters.
+configuration = crossly.Configuration(
+    host = "https://crossly.net/api"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure Bearer authorization: PersonalAccessToken
+configuration = crossly.Configuration(
+    access_token = 'YOUR_BEARER_TOKEN'
+)
+
+# Enter a context with an instance of the API client
+with crossly.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = ads_api.AdsApi(api_client)
+    id = "id_example" # str | 
+
+    # example passing only required values which don't have defaults set
+    try:
+        # Delete an auto-enrol rule. Listings it enrolled stay in the campaign.
+        api_response = api_instance.delete_marketplace_ad_rule(id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling AdsApi->delete_marketplace_ad_rule: %s\n" % e)
+```
+
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **str**|  |
+
+### Return type
+
+**DeleteStoryResponse**
 
 ### Authorization
 
@@ -1330,6 +1765,172 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
+# **get_marketplace_ad_campaign**
+> GetMarketplaceAdCampaignResponse get_marketplace_ad_campaign(platform, campaign_id)
+
+One marketplace campaign with its listings enrolled, sales while promoted and estimated ad fees (30 days).
+
+### Example
+
+* Bearer Authentication (PersonalAccessToken):
+
+```python
+import time
+import crossly
+from crossly.api import ads_api
+from crossly.model.common.error import Error
+from crossly.model.marketplace.get_marketplace_ad_campaign_response import GetMarketplaceAdCampaignResponse
+from pprint import pprint
+# Defining the host is optional and defaults to https://crossly.net/api
+# See configuration.py for a list of all supported configuration parameters.
+configuration = crossly.Configuration(
+    host = "https://crossly.net/api"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure Bearer authorization: PersonalAccessToken
+configuration = crossly.Configuration(
+    access_token = 'YOUR_BEARER_TOKEN'
+)
+
+# Enter a context with an instance of the API client
+with crossly.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = ads_api.AdsApi(api_client)
+    platform = "platform_example" # str | 
+    campaign_id = "campaignId_example" # str | 
+
+    # example passing only required values which don't have defaults set
+    try:
+        # One marketplace campaign with its listings enrolled, sales while promoted and estimated ad fees (30 days).
+        api_response = api_instance.get_marketplace_ad_campaign(platform, campaign_id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling AdsApi->get_marketplace_ad_campaign: %s\n" % e)
+```
+
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **platform** | **str**|  |
+ **campaign_id** | **str**|  |
+
+### Return type
+
+**GetMarketplaceAdCampaignResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**400** | Error |  -  |
+**401** | Error |  -  |
+**403** | Error |  -  |
+**404** | Error |  -  |
+**429** | Error |  -  |
+**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **get_marketplace_ad_rule**
+> MarketplaceAdRuleResponse get_marketplace_ad_rule(id)
+
+One auto-enrol rule.
+
+### Example
+
+* Bearer Authentication (PersonalAccessToken):
+
+```python
+import time
+import crossly
+from crossly.api import ads_api
+from crossly.model.common.error import Error
+from crossly.model.common.marketplace_ad_rule_response import MarketplaceAdRuleResponse
+from pprint import pprint
+# Defining the host is optional and defaults to https://crossly.net/api
+# See configuration.py for a list of all supported configuration parameters.
+configuration = crossly.Configuration(
+    host = "https://crossly.net/api"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure Bearer authorization: PersonalAccessToken
+configuration = crossly.Configuration(
+    access_token = 'YOUR_BEARER_TOKEN'
+)
+
+# Enter a context with an instance of the API client
+with crossly.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = ads_api.AdsApi(api_client)
+    id = "id_example" # str | 
+
+    # example passing only required values which don't have defaults set
+    try:
+        # One auto-enrol rule.
+        api_response = api_instance.get_marketplace_ad_rule(id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling AdsApi->get_marketplace_ad_rule: %s\n" % e)
+```
+
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **str**|  |
+
+### Return type
+
+**MarketplaceAdRuleResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**400** | Error |  -  |
+**401** | Error |  -  |
+**403** | Error |  -  |
+**404** | Error |  -  |
+**429** | Error |  -  |
+**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
 # **get_sponsored_ad_billing**
 > GetSponsoredAdBillingResponse get_sponsored_ad_billing()
 
@@ -1366,7 +1967,7 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = ads_api.AdsApi(api_client)
-    refresh = "true" # str |  (optional)
+    refresh = True # bool |  (optional)
 
     # example passing only required values which don't have defaults set
     # and optional values
@@ -1383,7 +1984,7 @@ with crossly.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **refresh** | **str**|  | [optional]
+ **refresh** | **bool**|  | [optional]
 
 ### Return type
 
@@ -1788,7 +2389,7 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = ads_api.AdsApi(api_client)
-    refresh = "true" # str |  (optional)
+    refresh = True # bool |  (optional)
 
     # example passing only required values which don't have defaults set
     # and optional values
@@ -1805,7 +2406,7 @@ with crossly.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **refresh** | **str**|  | [optional]
+ **refresh** | **bool**|  | [optional]
 
 ### Return type
 
@@ -2169,6 +2770,381 @@ This endpoint does not need any parameter.
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
+# **list_marketplace_ad_campaign_candidates**
+> ListMarketplaceAdCampaignCandidatesResponse list_marketplace_ad_campaign_candidates(platform, campaign_id)
+
+Your live listings on that marketplace that are not in this campaign (otherCampaignId when they sit in another).
+
+### Example
+
+* Bearer Authentication (PersonalAccessToken):
+
+```python
+import time
+import crossly
+from crossly.api import ads_api
+from crossly.model.marketplace.list_marketplace_ad_campaign_candidates_response import ListMarketplaceAdCampaignCandidatesResponse
+from crossly.model.common.error import Error
+from pprint import pprint
+# Defining the host is optional and defaults to https://crossly.net/api
+# See configuration.py for a list of all supported configuration parameters.
+configuration = crossly.Configuration(
+    host = "https://crossly.net/api"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure Bearer authorization: PersonalAccessToken
+configuration = crossly.Configuration(
+    access_token = 'YOUR_BEARER_TOKEN'
+)
+
+# Enter a context with an instance of the API client
+with crossly.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = ads_api.AdsApi(api_client)
+    platform = "platform_example" # str | 
+    campaign_id = "campaignId_example" # str | 
+    q = "q_example" # str |  (optional)
+    page = 3.14 # float |  (optional)
+    page_size = 3.14 # float |  (optional)
+
+    # example passing only required values which don't have defaults set
+    try:
+        # Your live listings on that marketplace that are not in this campaign (otherCampaignId when they sit in another).
+        api_response = api_instance.list_marketplace_ad_campaign_candidates(platform, campaign_id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling AdsApi->list_marketplace_ad_campaign_candidates: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Your live listings on that marketplace that are not in this campaign (otherCampaignId when they sit in another).
+        api_response = api_instance.list_marketplace_ad_campaign_candidates(platform, campaign_id, q=q, page=page, page_size=page_size)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling AdsApi->list_marketplace_ad_campaign_candidates: %s\n" % e)
+```
+
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **platform** | **str**|  |
+ **campaign_id** | **str**|  |
+ **q** | **str**|  | [optional]
+ **page** | **float**|  | [optional]
+ **page_size** | **float**|  | [optional]
+
+### Return type
+
+**ListMarketplaceAdCampaignCandidatesResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**400** | Error |  -  |
+**401** | Error |  -  |
+**403** | Error |  -  |
+**404** | Error |  -  |
+**429** | Error |  -  |
+**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **list_marketplace_ad_campaign_listings**
+> ListMarketplaceAdCampaignListingsResponse list_marketplace_ad_campaign_listings(platform, campaign_id)
+
+A marketplace campaign's enrolled listings: price, ad status, rate, the rule that enrolled it. Filters q, status; paged.
+
+### Example
+
+* Bearer Authentication (PersonalAccessToken):
+
+```python
+import time
+import crossly
+from crossly.api import ads_api
+from crossly.model.marketplace.list_marketplace_ad_campaign_listings_response import ListMarketplaceAdCampaignListingsResponse
+from crossly.model.common.error import Error
+from pprint import pprint
+# Defining the host is optional and defaults to https://crossly.net/api
+# See configuration.py for a list of all supported configuration parameters.
+configuration = crossly.Configuration(
+    host = "https://crossly.net/api"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure Bearer authorization: PersonalAccessToken
+configuration = crossly.Configuration(
+    access_token = 'YOUR_BEARER_TOKEN'
+)
+
+# Enter a context with an instance of the API client
+with crossly.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = ads_api.AdsApi(api_client)
+    platform = "platform_example" # str | 
+    campaign_id = "campaignId_example" # str | 
+    q = "q_example" # str |  (optional)
+    status = "live" # str |  (optional)
+    page = 3.14 # float |  (optional)
+    page_size = 3.14 # float |  (optional)
+
+    # example passing only required values which don't have defaults set
+    try:
+        # A marketplace campaign's enrolled listings: price, ad status, rate, the rule that enrolled it. Filters q, status; paged.
+        api_response = api_instance.list_marketplace_ad_campaign_listings(platform, campaign_id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling AdsApi->list_marketplace_ad_campaign_listings: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # A marketplace campaign's enrolled listings: price, ad status, rate, the rule that enrolled it. Filters q, status; paged.
+        api_response = api_instance.list_marketplace_ad_campaign_listings(platform, campaign_id, q=q, status=status, page=page, page_size=page_size)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling AdsApi->list_marketplace_ad_campaign_listings: %s\n" % e)
+```
+
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **platform** | **str**|  |
+ **campaign_id** | **str**|  |
+ **q** | **str**|  | [optional]
+ **status** | **str**|  | [optional]
+ **page** | **float**|  | [optional]
+ **page_size** | **float**|  | [optional]
+
+### Return type
+
+**ListMarketplaceAdCampaignListingsResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**400** | Error |  -  |
+**401** | Error |  -  |
+**403** | Error |  -  |
+**404** | Error |  -  |
+**429** | Error |  -  |
+**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **list_marketplace_ad_rules**
+> ListMarketplaceAdRulesResponse list_marketplace_ad_rules()
+
+The store's auto-enrol rules for marketplace campaigns, with each one's last run.
+
+### Example
+
+* Bearer Authentication (PersonalAccessToken):
+
+```python
+import time
+import crossly
+from crossly.api import ads_api
+from crossly.model.common.error import Error
+from crossly.model.marketplace.list_marketplace_ad_rules_response import ListMarketplaceAdRulesResponse
+from pprint import pprint
+# Defining the host is optional and defaults to https://crossly.net/api
+# See configuration.py for a list of all supported configuration parameters.
+configuration = crossly.Configuration(
+    host = "https://crossly.net/api"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure Bearer authorization: PersonalAccessToken
+configuration = crossly.Configuration(
+    access_token = 'YOUR_BEARER_TOKEN'
+)
+
+# Enter a context with an instance of the API client
+with crossly.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = ads_api.AdsApi(api_client)
+
+    # example, this endpoint has no required or optional parameters
+    try:
+        # The store's auto-enrol rules for marketplace campaigns, with each one's last run.
+        api_response = api_instance.list_marketplace_ad_rules()
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling AdsApi->list_marketplace_ad_rules: %s\n" % e)
+```
+
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+**ListMarketplaceAdRulesResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**400** | Error |  -  |
+**401** | Error |  -  |
+**403** | Error |  -  |
+**404** | Error |  -  |
+**429** | Error |  -  |
+**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **list_marketplace_ads**
+> ListMarketplaceAdsResponse list_marketplace_ads()
+
+Every marketplace ad campaign in one list: platform, name, program, status, ad rate or budget, listings enrolled, sales while promoted and estimated ad fees over `days`. A marketplace Crossly cannot manage yet is one row with its state (not_connected, needs_capture, not_supported, error). Filters q, platform, status; sort platform | name | sales | listings; paged.
+
+### Example
+
+* Bearer Authentication (PersonalAccessToken):
+
+```python
+import time
+import crossly
+from crossly.api import ads_api
+from crossly.model.common.error import Error
+from crossly.model.marketplace.list_marketplace_ads_response import ListMarketplaceAdsResponse
+from pprint import pprint
+# Defining the host is optional and defaults to https://crossly.net/api
+# See configuration.py for a list of all supported configuration parameters.
+configuration = crossly.Configuration(
+    host = "https://crossly.net/api"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure Bearer authorization: PersonalAccessToken
+configuration = crossly.Configuration(
+    access_token = 'YOUR_BEARER_TOKEN'
+)
+
+# Enter a context with an instance of the API client
+with crossly.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = ads_api.AdsApi(api_client)
+    q = "q_example" # str |  (optional)
+    platform = "platform_example" # str |  (optional)
+    status = "paused" # str |  (optional)
+    sort = "name" # str |  (optional)
+    days = 3.14 # float | Attribution window for sales while promoted, in days. (optional)
+    refresh = "0" # str |  (optional)
+    page = 3.14 # float |  (optional)
+    page_size = 3.14 # float |  (optional)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Every marketplace ad campaign in one list: platform, name, program, status, ad rate or budget, listings enrolled, sales while promoted and estimated ad fees over `days`. A marketplace Crossly cannot manage yet is one row with its state (not_connected, needs_capture, not_supported, error). Filters q, platform, status; sort platform | name | sales | listings; paged.
+        api_response = api_instance.list_marketplace_ads(q=q, platform=platform, status=status, sort=sort, days=days, refresh=refresh, page=page, page_size=page_size)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling AdsApi->list_marketplace_ads: %s\n" % e)
+```
+
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **q** | **str**|  | [optional]
+ **platform** | **str**|  | [optional]
+ **status** | **str**|  | [optional]
+ **sort** | **str**|  | [optional]
+ **days** | **float**| Attribution window for sales while promoted, in days. | [optional]
+ **refresh** | **str**|  | [optional]
+ **page** | **float**|  | [optional]
+ **page_size** | **float**|  | [optional]
+
+### Return type
+
+**ListMarketplaceAdsResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**400** | Error |  -  |
+**401** | Error |  -  |
+**403** | Error |  -  |
+**404** | Error |  -  |
+**429** | Error |  -  |
+**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
 # **list_sponsored_ad_billing_history**
 > ListSponsoredAdBillingHistoryResponse list_sponsored_ad_billing_history()
 
@@ -2205,7 +3181,7 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = ads_api.AdsApi(api_client)
-    kind = "topup" # str |  (optional)
+    kind = "refund" # str |  (optional)
     before = "before_example" # str |  (optional)
     limit = 3.14 # float |  (optional)
 
@@ -2856,6 +3832,106 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
+# **update_marketplace_ad_rule**
+> MarketplaceAdRuleResponse update_marketplace_ad_rule(id, update_marketplace_ad_rule_request)
+
+Change an auto-enrol rule: name, campaignId, filters, ratePct, maxRateByMargin, enabled.
+
+### Example
+
+* Bearer Authentication (PersonalAccessToken):
+
+```python
+import time
+import crossly
+from crossly.api import ads_api
+from crossly.model.common.error import Error
+from crossly.model.marketplace.update_marketplace_ad_rule_request import UpdateMarketplaceAdRuleRequest
+from crossly.model.common.marketplace_ad_rule_response import MarketplaceAdRuleResponse
+from pprint import pprint
+# Defining the host is optional and defaults to https://crossly.net/api
+# See configuration.py for a list of all supported configuration parameters.
+configuration = crossly.Configuration(
+    host = "https://crossly.net/api"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure Bearer authorization: PersonalAccessToken
+configuration = crossly.Configuration(
+    access_token = 'YOUR_BEARER_TOKEN'
+)
+
+# Enter a context with an instance of the API client
+with crossly.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = ads_api.AdsApi(api_client)
+    id = "id_example" # str | 
+    update_marketplace_ad_rule_request = UpdateMarketplaceAdRuleRequest(
+        name="name_example",
+        campaign_id="campaign_id_example",
+        filters=CreateMarketplaceAdRuleRequestFilters(
+            min_days_listed=3.14,
+            category="category_example",
+            price_min_cents=3.14,
+            price_max_cents=3.14,
+            labels=[
+                "labels_example",
+            ],
+        ),
+        rate_pct=3.14,
+        max_rate_by_margin=True,
+        enabled=True,
+    ) # UpdateMarketplaceAdRuleRequest | 
+
+    # example passing only required values which don't have defaults set
+    try:
+        # Change an auto-enrol rule: name, campaignId, filters, ratePct, maxRateByMargin, enabled.
+        api_response = api_instance.update_marketplace_ad_rule(id, update_marketplace_ad_rule_request)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling AdsApi->update_marketplace_ad_rule: %s\n" % e)
+```
+
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **str**|  |
+ **update_marketplace_ad_rule_request** | **UpdateMarketplaceAdRuleRequest**|  |
+
+### Return type
+
+**MarketplaceAdRuleResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**400** | Error |  -  |
+**401** | Error |  -  |
+**403** | Error |  -  |
+**404** | Error |  -  |
+**429** | Error |  -  |
+**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
 # **update_sponsored_ad_billing_auto_topup**
 > SponsoredAdResponse update_sponsored_ad_billing_auto_topup(update_sponsored_ad_billing_auto_topup_request)
 
@@ -3032,7 +4108,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **update_sponsored_ad_campaign**
-> SponsoredAdCampaignResponse update_sponsored_ad_campaign(id)
+> SponsoredAdCampaignResponse update_sponsored_ad_campaign(id, update_sponsored_ad_campaign_request)
 
 Edit a campaign. Any of the create fields; listings and keywords, when given, replace the current set. Raising the total budget resumes a campaign stopped by it.
 
@@ -3046,6 +4122,7 @@ import crossly
 from crossly.api import ads_api
 from crossly.model.common.error import Error
 from crossly.model.common.sponsored_ad_campaign_response import SponsoredAdCampaignResponse
+from crossly.model.sponsored.update_sponsored_ad_campaign_request import UpdateSponsoredAdCampaignRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -3068,11 +4145,57 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = ads_api.AdsApi(api_client)
     id = "id_example" # str | 
+    update_sponsored_ad_campaign_request = UpdateSponsoredAdCampaignRequest(
+        name="name_example",
+        goal="sales",
+        daily_budget_cents=100,
+        total_budget_cents=100,
+        default_bid_cents=5,
+        bid_strategy="manual",
+        starts_at=dateutil_parser('1970-01-01T00:00:00.00Z'),
+        ends_at=dateutil_parser('1970-01-01T00:00:00.00Z'),
+        placements=[
+            UpdateSponsoredAdCampaignRequestPlacementsItem("search"),
+        ],
+        target_categories=[
+            "target_categories_example",
+        ],
+        target_regions=[
+            "AE",
+        ],
+        target_devices=[
+            UpdateSponsoredAdCampaignRequestTargetDevicesItem("mobile"),
+        ],
+        listings=[
+            CreateSponsoredAdCampaignRequestListings(
+                platform_listing_id="ffffffff-ffff-ffff-ffff-ffffffffffff",
+                bid_cents=5,
+                status="active",
+                boost_bps=100,
+            ),
+        ],
+        keywords=[
+            CreateSponsoredAdCampaignRequestKeywords(
+                keyword="keyword_example",
+                match_type="broad",
+                negative=False,
+                bid_cents=5,
+            ),
+        ],
+        world_targets=[
+            CreateSponsoredAdCampaignRequestWorldTargets(
+                kind="showroom",
+                id="ffffffff-ffff-ffff-ffff-ffffffffffff",
+                bid_cents=5,
+                status="active",
+            ),
+        ],
+    ) # UpdateSponsoredAdCampaignRequest | 
 
     # example passing only required values which don't have defaults set
     try:
         # Edit a campaign. Any of the create fields; listings and keywords, when given, replace the current set. Raising the total budget resumes a campaign stopped by it.
-        api_response = api_instance.update_sponsored_ad_campaign(id)
+        api_response = api_instance.update_sponsored_ad_campaign(id, update_sponsored_ad_campaign_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling AdsApi->update_sponsored_ad_campaign: %s\n" % e)
@@ -3084,6 +4207,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **update_sponsored_ad_campaign_request** | **UpdateSponsoredAdCampaignRequest**|  |
 
 ### Return type
 
@@ -3095,7 +4219,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 

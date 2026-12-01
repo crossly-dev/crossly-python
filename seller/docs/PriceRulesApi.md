@@ -25,7 +25,7 @@ import time
 import crossly
 from crossly.api import price_rules_api
 from crossly.model.common.error import Error
-from crossly.model.common.create_price_rule_preview_response import CreatePriceRulePreviewResponse
+from crossly.model.price.create_price_rule_preview_response import CreatePriceRulePreviewResponse
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -185,7 +185,7 @@ import time
 import crossly
 from crossly.api import price_rules_api
 from crossly.model.common.error import Error
-from crossly.model.common.list_price_rules_response import ListPriceRulesResponse
+from crossly.model.price.list_price_rules_response import ListPriceRulesResponse
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -255,7 +255,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **update_price_rule**
-> ListPriceRulesItem update_price_rule()
+> ListPriceRulesItem update_price_rule(update_price_rule_request)
 
 Create or replace the price rule for a platform (and optional account / category).
 
@@ -267,7 +267,8 @@ Create or replace the price rule for a platform (and optional account / category
 import time
 import crossly
 from crossly.api import price_rules_api
-from crossly.model.common.list_price_rules_item import ListPriceRulesItem
+from crossly.model.price.list_price_rules_item import ListPriceRulesItem
+from crossly.model.price.update_price_rule_request import UpdatePriceRuleRequest
 from crossly.model.common.error import Error
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -290,11 +291,26 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = price_rules_api.PriceRulesApi(api_client)
+    update_price_rule_request = UpdatePriceRuleRequest(
+        platform="platform_example",
+        account_slot=1,
+        category_prefix="category_prefix_example",
+        enabled=True,
+        adjust_percent=-90,
+        adjust_fixed=-1000000,
+        rounding="95",
+        min_price=0,
+        max_price=0,
+        target_currency="AEi",
+        fx_buffer_percent=0,
+        mode="adjust",
+        primary_platform="primary_platform_example",
+    ) # UpdatePriceRuleRequest | 
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # Create or replace the price rule for a platform (and optional account / category).
-        api_response = api_instance.update_price_rule()
+        api_response = api_instance.update_price_rule(update_price_rule_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling PriceRulesApi->update_price_rule: %s\n" % e)
@@ -302,7 +318,10 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **update_price_rule_request** | **UpdatePriceRuleRequest**|  |
 
 ### Return type
 
@@ -314,7 +333,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
@@ -333,7 +352,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **update_price_rule_by_id**
-> ListPriceRulesItem update_price_rule_by_id(id)
+> ListPriceRulesItem update_price_rule_by_id(id, update_price_rule_by_id_request)
 
 Update a price rule.
 
@@ -345,7 +364,8 @@ Update a price rule.
 import time
 import crossly
 from crossly.api import price_rules_api
-from crossly.model.common.list_price_rules_item import ListPriceRulesItem
+from crossly.model.price.list_price_rules_item import ListPriceRulesItem
+from crossly.model.price.update_price_rule_by_id_request import UpdatePriceRuleByIdRequest
 from crossly.model.common.error import Error
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -369,11 +389,23 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = price_rules_api.PriceRulesApi(api_client)
     id = "id_example" # str | 
+    update_price_rule_by_id_request = UpdatePriceRuleByIdRequest(
+        enabled=True,
+        adjust_percent=-90,
+        adjust_fixed=-1000000,
+        rounding="95",
+        min_price=0,
+        max_price=0,
+        target_currency="AEi",
+        fx_buffer_percent=0,
+        mode="adjust",
+        primary_platform="primary_platform_example",
+    ) # UpdatePriceRuleByIdRequest | 
 
     # example passing only required values which don't have defaults set
     try:
         # Update a price rule.
-        api_response = api_instance.update_price_rule_by_id(id)
+        api_response = api_instance.update_price_rule_by_id(id, update_price_rule_by_id_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling PriceRulesApi->update_price_rule_by_id: %s\n" % e)
@@ -385,6 +417,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
+ **update_price_rule_by_id_request** | **UpdatePriceRuleByIdRequest**|  |
 
 ### Return type
 
@@ -396,7 +429,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 

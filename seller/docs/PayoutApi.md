@@ -361,7 +361,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **get_payout_estimate**
-> GetPayoutEstimateResponse get_payout_estimate()
+> GetPayoutEstimateResponse get_payout_estimate(platform, price_cents)
 
 What one platform nets at a given price, after fees and shipping.
 
@@ -396,11 +396,25 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = payout_api.PayoutApi(api_client)
+    platform = "platform_example" # str | The platform id (e.g. ebay, poshmark).
+    price_cents = 0 # float | The sale price, in cents.
+    shipping_cents = 3.14 # float | Shipping charged or paid, in cents. (optional)
+    shipping_paid_by = "buyer" # str |  (optional)
+    weight_oz = 3.14 # float | Package weight in ounces, for platforms whose label cost depends on it. (optional)
 
-    # example, this endpoint has no required or optional parameters
+    # example passing only required values which don't have defaults set
     try:
         # What one platform nets at a given price, after fees and shipping.
-        api_response = api_instance.get_payout_estimate()
+        api_response = api_instance.get_payout_estimate(platform, price_cents)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling PayoutApi->get_payout_estimate: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # What one platform nets at a given price, after fees and shipping.
+        api_response = api_instance.get_payout_estimate(platform, price_cents, shipping_cents=shipping_cents, shipping_paid_by=shipping_paid_by, weight_oz=weight_oz)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling PayoutApi->get_payout_estimate: %s\n" % e)
@@ -408,7 +422,14 @@ with crossly.ApiClient(configuration) as api_client:
 
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **platform** | **str**| The platform id (e.g. ebay, poshmark). |
+ **price_cents** | **float**| The sale price, in cents. |
+ **shipping_cents** | **float**| Shipping charged or paid, in cents. | [optional]
+ **shipping_paid_by** | **str**|  | [optional]
+ **weight_oz** | **float**| Package weight in ounces, for platforms whose label cost depends on it. | [optional]
 
 ### Return type
 

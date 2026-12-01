@@ -228,7 +228,7 @@ with crossly.ApiClient(configuration) as api_client:
     api_instance = magic_api.MagicApi(api_client)
     run_id = "runId_example" # str | 
     create_magic_auto_run_request = CreateMagicAutoRunRequest(
-        mode="auto",
+        mode="off",
     ) # CreateMagicAutoRunRequest |  (optional)
 
     # example passing only required values which don't have defaults set
@@ -429,7 +429,7 @@ with crossly.ApiClient(configuration) as api_client:
             "image_urls_example",
         ],
         hint="hint_example",
-        match_mode="auto",
+        match_mode="off",
         image_url="image_url_example",
     ) # CreateMagicScanRequest | 
 
@@ -891,7 +891,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **update_magic_auto_setting**
-> GetMagicAutoSettingResponse update_magic_auto_setting(update_magic_auto_setting_request)
+> GetMagicAutoSettingResponse update_magic_auto_setting(get_magic_auto_setting_response)
 
 Set the Magic List automated-matching mode (off | auto | review_all).
 
@@ -903,7 +903,6 @@ Set the Magic List automated-matching mode (off | auto | review_all).
 import time
 import crossly
 from crossly.api import magic_api
-from crossly.model.magic.update_magic_auto_setting_request import UpdateMagicAutoSettingRequest
 from crossly.model.common.error import Error
 from crossly.model.magic.get_magic_auto_setting_response import GetMagicAutoSettingResponse
 from pprint import pprint
@@ -927,14 +926,14 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = magic_api.MagicApi(api_client)
-    update_magic_auto_setting_request = UpdateMagicAutoSettingRequest(
+    get_magic_auto_setting_response = GetMagicAutoSettingResponse(
         mode="off",
-    ) # UpdateMagicAutoSettingRequest | 
+    ) # GetMagicAutoSettingResponse | 
 
     # example passing only required values which don't have defaults set
     try:
         # Set the Magic List automated-matching mode (off | auto | review_all).
-        api_response = api_instance.update_magic_auto_setting(update_magic_auto_setting_request)
+        api_response = api_instance.update_magic_auto_setting(get_magic_auto_setting_response)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling MagicApi->update_magic_auto_setting: %s\n" % e)
@@ -945,7 +944,7 @@ with crossly.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **update_magic_auto_setting_request** | **UpdateMagicAutoSettingRequest**|  |
+ **get_magic_auto_setting_response** | **GetMagicAutoSettingResponse**|  |
 
 ### Return type
 

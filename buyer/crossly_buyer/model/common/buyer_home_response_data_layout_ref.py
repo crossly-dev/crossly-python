@@ -56,10 +56,10 @@ class BuyerHomeResponseDataLayoutRef(ModelNormal):
 
     allowed_values = {
         ('kind',): {
-            'INVENTORY': "inventory",
             'VAULT': "vault",
-            'PORTAL': "portal",
             'TOKEN': "token",
+            'INVENTORY': "inventory",
+            'PORTAL': "portal",
             'PURCHASE': "purchase",
             'NFT': "nft",
             'PORTFOLIO': "portfolio",

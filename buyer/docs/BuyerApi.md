@@ -271,6 +271,7 @@ Method | HTTP request | Description
 [**list_buyer_size_memory_prompts**](BuyerApi.md#list_buyer_size_memory_prompts) | **GET** /v1/buyer/size-memory/prompts | Delivered orders with a size that you haven’t said how they fit (the last 60 days).
 [**list_buyer_size_memory_sizes**](BuyerApi.md#list_buyer_size_memory_sizes) | **GET** /v1/buyer/size-memory/sizes | The sizes learned from what you bought and kept, by kind of item (shoes, tops, bottoms, dresses, outerwear) and department.
 [**list_buyer_splits**](BuyerApi.md#list_buyer_splits) | **GET** /v1/buyer/splits | Purchases you split, with each share’s status.
+[**list_buyer_store_credit**](BuyerApi.md#list_buyer_store_credit) | **GET** /v1/buyer/store-credit | Your store credit at every store you hold some: balance and when the soonest part expires. It is spent automatically on that store’s items at checkout.
 [**list_buyer_store_listings**](BuyerApi.md#list_buyer_store_listings) | **GET** /v1/buyer/stores/{slug}/listings | A store&#39;s live listings, filtered by tag, category, text and program chips (f: on_sale, discount_eligible, code_eligible, group_buy_active, rentable, wholesale_available…; all must hold), sorted; each card carries its program badges.
 [**list_buyer_subscriptions**](BuyerApi.md#list_buyer_subscriptions) | **GET** /v1/buyer/subscriptions | Your subscribe &amp; save standing orders.
 [**list_buyer_together**](BuyerApi.md#list_buyer_together) | **GET** /v1/buyer/together | Shop-together rooms you are in.
@@ -6701,7 +6702,7 @@ A second report while your first is still under review updates that report inste
 import time
 import crossly_buyer
 from crossly_buyer.api import buyer_api
-from crossly_buyer.model.common.create_buyer_store_report_response import CreateBuyerStoreReportResponse
+from crossly_buyer.model.store.create_buyer_store_report_response import CreateBuyerStoreReportResponse
 from crossly_buyer.model.seller.create_buyer_seller_report_request import CreateBuyerSellerReportRequest
 from crossly_buyer.model.common.error import Error
 from pprint import pprint
@@ -6874,7 +6875,7 @@ Files against whoever runs the store. A second report while your first is still 
 import time
 import crossly_buyer
 from crossly_buyer.api import buyer_api
-from crossly_buyer.model.common.create_buyer_store_report_response import CreateBuyerStoreReportResponse
+from crossly_buyer.model.store.create_buyer_store_report_response import CreateBuyerStoreReportResponse
 from crossly_buyer.model.seller.create_buyer_seller_report_request import CreateBuyerSellerReportRequest
 from crossly_buyer.model.common.error import Error
 from pprint import pprint
@@ -22391,6 +22392,84 @@ This endpoint does not need any parameter.
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
+# **list_buyer_store_credit**
+> ListBuyerStoreCreditResponse list_buyer_store_credit()
+
+Your store credit at every store you hold some: balance and when the soonest part expires. It is spent automatically on that store’s items at checkout.
+
+### Example
+
+* Bearer Authentication (BuyerOAuth):
+
+```python
+import time
+import crossly_buyer
+from crossly_buyer.api import buyer_api
+from crossly_buyer.model.store.list_buyer_store_credit_response import ListBuyerStoreCreditResponse
+from crossly_buyer.model.common.error import Error
+from pprint import pprint
+# Defining the host is optional and defaults to https://crossly.net/api
+# See configuration.py for a list of all supported configuration parameters.
+configuration = crossly_buyer.Configuration(
+    host = "https://crossly.net/api"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure Bearer authorization: BuyerOAuth
+configuration = crossly_buyer.Configuration(
+    access_token = 'YOUR_BEARER_TOKEN'
+)
+
+# Enter a context with an instance of the API client
+with crossly_buyer.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = buyer_api.BuyerApi(api_client)
+
+    # example, this endpoint has no required or optional parameters
+    try:
+        # Your store credit at every store you hold some: balance and when the soonest part expires. It is spent automatically on that store’s items at checkout.
+        api_response = api_instance.list_buyer_store_credit()
+        pprint(api_response)
+    except crossly_buyer.ApiException as e:
+        print("Exception when calling BuyerApi->list_buyer_store_credit: %s\n" % e)
+```
+
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+**ListBuyerStoreCreditResponse**
+
+### Authorization
+
+[BuyerOAuth](../README.md#BuyerOAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**400** | Error |  -  |
+**401** | Error |  -  |
+**403** | Error |  -  |
+**404** | Error |  -  |
+**429** | Error |  -  |
+**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
 # **list_buyer_store_listings**
 > ListBuyerStoreListingsResponse list_buyer_store_listings(slug)
 
@@ -22404,7 +22483,7 @@ A store's live listings, filtered by tag, category, text and program chips (f: o
 import time
 import crossly_buyer
 from crossly_buyer.api import buyer_api
-from crossly_buyer.model.common.list_buyer_store_listings_response import ListBuyerStoreListingsResponse
+from crossly_buyer.model.store.list_buyer_store_listings_response import ListBuyerStoreListingsResponse
 from crossly_buyer.model.common.error import Error
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api

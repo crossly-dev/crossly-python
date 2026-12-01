@@ -4,6 +4,7 @@ All URIs are relative to *https://crossly.net/api*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
+[**create_approval_decide**](WorkflowsApi.md#create_approval_decide) | **POST** /v1/approvals/{kind}/{id}/decide | Approve or reject one item of the Waiting-for-you queue (GET /v1/approvals): a workflow approval resumes its run, a reprice proposal applies or is skipped, a detected-event ask is confirmed or dismissed. 409 when it was already decided.
 [**create_workflow**](WorkflowsApi.md#create_workflow) | **POST** /v1/workflows | Create a workflow: from blank ({ name, graph? }), from a template ({ from: \&quot;template\&quot;, templateId, setup?, activate? }) or from an export document ({ from: \&quot;import\&quot;, document }). New workflows start paused; activate one with POST /v1/workflows/{id}/activate. Returns the workflow and its validation issues.
 [**create_workflow_activate**](WorkflowsApi.md#create_workflow_activate) | **POST** /v1/workflows/{id}/activate | Activate a workflow: its triggers start firing. A graph with blocking issues is refused (422, details.issues).
 [**create_workflow_approval_decide**](WorkflowsApi.md#create_workflow_approval_decide) | **POST** /v1/workflow-approvals/{id}/decide | Approve or reject a pending flow.approval request: the waiting run resumes down the approved or rejected port. 409 when it was already decided (another device, Telegram, or the timeout).
@@ -11,6 +12,7 @@ Method | HTTP request | Description
 [**create_workflow_chain_run_now**](WorkflowsApi.md#create_workflow_chain_run_now) | **POST** /v1/workflow-chains/{id}/run-now | Enqueue an ad-hoc run of a workflow chain.
 [**create_workflow_chain_toggle**](WorkflowsApi.md#create_workflow_chain_toggle) | **POST** /v1/workflow-chains/{id}/toggle | Flip a workflow chain between active and inactive.
 [**create_workflow_deactivate**](WorkflowsApi.md#create_workflow_deactivate) | **POST** /v1/workflows/{id}/deactivate | Pause a workflow: its triggers stop firing. Runs already started finish.
+[**create_workflow_draft_from_prompt**](WorkflowsApi.md#create_workflow_draft_from_prompt) | **POST** /v1/workflows/draft-from-prompt | Draft a workflow from a plain-language description (\&quot;every Monday drop 10% on Poshmark items listed 60+ days, never below cost + $5\&quot;), on the store&#39;s AI provider (Settings › Integrations, \&quot;Describe an automation\&quot;). Returns a validated graph, a plain summary of each step, the validation issues and what could not be expressed. Saves nothing and never activates: create it with POST /v1/workflows.
 [**create_workflow_duplicate**](WorkflowsApi.md#create_workflow_duplicate) | **POST** /v1/workflows/{id}/duplicate | Copy a workflow (graph, description, tags) into a new paused workflow.
 [**create_workflow_expression_preview**](WorkflowsApi.md#create_workflow_expression_preview) | **POST** /v1/workflows/expressions/preview | Resolve one param value (\&quot;{{ $json.priceCents * 0.9 }}\&quot;) with the engine&#39;s evaluator against an item, the trigger item, earlier nodes&#39; items or a stored run. A bad expression is an answer (ok&#x3D;false with the message), not an HTTP error. Changes nothing.
 [**create_workflow_import**](WorkflowsApi.md#create_workflow_import) | **POST** /v1/workflows/import | Import a crossly.workflow export document (or { document, name }) as a new, paused workflow. Integration and workflow references are cleared (they belong to the exporting account) and listed in stripped.
@@ -29,9 +31,10 @@ Method | HTTP request | Description
 [**get_workflow**](WorkflowsApi.md#get_workflow) | **GET** /v1/workflows/{id} | Get one workflow with its full graph and current version.
 [**get_workflow_catalog**](WorkflowsApi.md#get_workflow_catalog) | **GET** /v1/workflows/catalog | Everything needed to build a workflow: every node type (params, ports, output fields, risk, platforms capability), which platforms each capability covers and which of those you have connected, the expression helpers and bindings ({{ $json.listingId }}…) and the condition operators. Read this before composing a graph rather than guessing node types or param keys.
 [**get_workflow_chain**](WorkflowsApi.md#get_workflow_chain) | **GET** /v1/workflow-chains/{id} | Get one workflow chain with its steps.
-[**get_workflow_export**](WorkflowsApi.md#get_workflow_export) | **GET** /v1/workflows/{id}/export | Export a workflow as a portable document (format crossly.workflow) that POST /v1/workflows/import accepts. Credentials and account handles are stripped; pinned test data only with pinnedData&#x3D;true.
+[**get_workflow_export**](WorkflowsApi.md#get_workflow_export) | **GET** /v1/workflows/{id}/export | Export a workflow as a portable document (format crossly.workflow) that POST /v1/workflows/import accepts. Credentials and account handles are stripped; pinned test data only with pinnedData&#x3D;true. The document carries \&quot;$schema\&quot;: \&quot;https://crossly.net/schemas/workflow-v1.json\&quot; and downloads as &lt;name&gt;.crossly-workflow.json, so editors validate the saved file.
 [**get_workflow_run**](WorkflowsApi.md#get_workflow_run) | **GET** /v1/workflow-runs/{runId} | One run: its summary, the graph version it ran, and every node execution (status, item counts per port, timing, errors). Item data per node: GET …/nodes/{nodeId}.
 [**get_workflow_run_node**](WorkflowsApi.md#get_workflow_run_node) | **GET** /v1/workflow-runs/{runId}/nodes/{nodeId} | Every execution of one node in a run with its input and output items (each port keeps the first 50 items, 16 KB per item; truncated&#x3D;true when cut). Data older than the retention window, or not kept by settings.saveSuccessData&#x3D;false, is pruned: that execution has input/output null and pruned&#x3D;true, and when every execution is pruned the response is { data: null, meta: { pruned: true } } (never an empty list).
+[**list_approvals**](WorkflowsApi.md#list_approvals) | **GET** /v1/approvals | Everything waiting on the seller in one queue, newest first: workflow approval steps, reprice proposals from rules that ask first, and detected events whose rule asked before acting. Each item has a &#x60;kind&#x60;. Decide one with POST /v1/approvals/{kind}/{id}/decide.
 [**list_workflow_approvals**](WorkflowsApi.md#list_workflow_approvals) | **GET** /v1/workflow-approvals | Approval requests from flow.approval nodes, newest first (pending only unless status says otherwise). Decide one with POST /v1/workflow-approvals/{id}/decide.
 [**list_workflow_chains**](WorkflowsApi.md#list_workflow_chains) | **GET** /v1/workflow-chains | List workflow chains with their step graph.
 [**list_workflow_runs**](WorkflowsApi.md#list_workflow_runs) | **GET** /v1/workflows/{id}/runs | Run history of one workflow, newest first, with per-node status and item counts.
@@ -43,6 +46,97 @@ Method | HTTP request | Description
 [**update_workflow**](WorkflowsApi.md#update_workflow) | **PUT** /v1/workflows/{id} | Save a workflow. Pass the version you edited: a save over a newer version is 409 version_conflict (re-read and merge). Saving an active workflow validates it like activation does (422 with issues).
 [**update_workflow_chain**](WorkflowsApi.md#update_workflow_chain) | **PUT** /v1/workflow-chains/{id} | Replace a workflow chain wholesale.
 
+
+# **create_approval_decide**
+> CreateApprovalDecideResponse create_approval_decide(kind, id, create_approval_decide_request)
+
+Approve or reject one item of the Waiting-for-you queue (GET /v1/approvals): a workflow approval resumes its run, a reprice proposal applies or is skipped, a detected-event ask is confirmed or dismissed. 409 when it was already decided.
+
+### Example
+
+* Bearer Authentication (PersonalAccessToken):
+
+```python
+import time
+import crossly
+from crossly.api import workflows_api
+from crossly.model.approval.create_approval_decide_response import CreateApprovalDecideResponse
+from crossly.model.approval.create_approval_decide_request import CreateApprovalDecideRequest
+from crossly.model.common.error import Error
+from pprint import pprint
+# Defining the host is optional and defaults to https://crossly.net/api
+# See configuration.py for a list of all supported configuration parameters.
+configuration = crossly.Configuration(
+    host = "https://crossly.net/api"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure Bearer authorization: PersonalAccessToken
+configuration = crossly.Configuration(
+    access_token = 'YOUR_BEARER_TOKEN'
+)
+
+# Enter a context with an instance of the API client
+with crossly.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = workflows_api.WorkflowsApi(api_client)
+    kind = "workflow" # str | The item kind from GET /v1/approvals.
+    id = "id_example" # str | The item id from GET /v1/approvals.
+    create_approval_decide_request = CreateApprovalDecideRequest(
+        decision="approved",
+        note="note_example",
+        item_id="item_id_example",
+    ) # CreateApprovalDecideRequest | 
+
+    # example passing only required values which don't have defaults set
+    try:
+        # Approve or reject one item of the Waiting-for-you queue (GET /v1/approvals): a workflow approval resumes its run, a reprice proposal applies or is skipped, a detected-event ask is confirmed or dismissed. 409 when it was already decided.
+        api_response = api_instance.create_approval_decide(kind, id, create_approval_decide_request)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling WorkflowsApi->create_approval_decide: %s\n" % e)
+```
+
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **kind** | **str**| The item kind from GET /v1/approvals. |
+ **id** | **str**| The item id from GET /v1/approvals. |
+ **create_approval_decide_request** | **CreateApprovalDecideRequest**|  |
+
+### Return type
+
+**CreateApprovalDecideResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**400** | Error |  -  |
+**401** | Error |  -  |
+**403** | Error |  -  |
+**404** | Error |  -  |
+**429** | Error |  -  |
+**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_workflow**
 > CreateWorkflowResponse create_workflow(create_workflow_request)
@@ -668,6 +762,92 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
+# **create_workflow_draft_from_prompt**
+> CreateWorkflowDraftFromPromptResponse create_workflow_draft_from_prompt(create_workflow_draft_from_prompt_request)
+
+Draft a workflow from a plain-language description (\"every Monday drop 10% on Poshmark items listed 60+ days, never below cost + $5\"), on the store's AI provider (Settings › Integrations, \"Describe an automation\"). Returns a validated graph, a plain summary of each step, the validation issues and what could not be expressed. Saves nothing and never activates: create it with POST /v1/workflows.
+
+### Example
+
+* Bearer Authentication (PersonalAccessToken):
+
+```python
+import time
+import crossly
+from crossly.api import workflows_api
+from crossly.model.workflow.create_workflow_draft_from_prompt_response import CreateWorkflowDraftFromPromptResponse
+from crossly.model.workflow.create_workflow_draft_from_prompt_request import CreateWorkflowDraftFromPromptRequest
+from crossly.model.common.error import Error
+from pprint import pprint
+# Defining the host is optional and defaults to https://crossly.net/api
+# See configuration.py for a list of all supported configuration parameters.
+configuration = crossly.Configuration(
+    host = "https://crossly.net/api"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure Bearer authorization: PersonalAccessToken
+configuration = crossly.Configuration(
+    access_token = 'YOUR_BEARER_TOKEN'
+)
+
+# Enter a context with an instance of the API client
+with crossly.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = workflows_api.WorkflowsApi(api_client)
+    create_workflow_draft_from_prompt_request = CreateWorkflowDraftFromPromptRequest(
+        prompt="prompt_example",
+        timezone="timezone_example",
+    ) # CreateWorkflowDraftFromPromptRequest | 
+
+    # example passing only required values which don't have defaults set
+    try:
+        # Draft a workflow from a plain-language description (\"every Monday drop 10% on Poshmark items listed 60+ days, never below cost + $5\"), on the store's AI provider (Settings › Integrations, \"Describe an automation\"). Returns a validated graph, a plain summary of each step, the validation issues and what could not be expressed. Saves nothing and never activates: create it with POST /v1/workflows.
+        api_response = api_instance.create_workflow_draft_from_prompt(create_workflow_draft_from_prompt_request)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling WorkflowsApi->create_workflow_draft_from_prompt: %s\n" % e)
+```
+
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_workflow_draft_from_prompt_request** | **CreateWorkflowDraftFromPromptRequest**|  |
+
+### Return type
+
+**CreateWorkflowDraftFromPromptResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**400** | Error |  -  |
+**401** | Error |  -  |
+**403** | Error |  -  |
+**404** | Error |  -  |
+**429** | Error |  -  |
+**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
 # **create_workflow_duplicate**
 > CreateWorkflowDuplicateResponse create_workflow_duplicate(id, create_workflow_duplicate_request)
 
@@ -895,24 +1075,34 @@ with crossly.ApiClient(configuration) as api_client:
     api_instance = workflows_api.WorkflowsApi(api_client)
     create_workflow_import_request = CreateWorkflowImportRequest(
         graph=None,
+        schema="schema_example",
         format="crossly.workflow",
         export_version=3.14,
+        exported_at="exported_at_example",
         name="name_example",
         description="description_example",
         tags=[
             "tags_example",
         ],
         template_id="template_id_example",
+        stripped=[
+            "stripped_example",
+        ],
         document=CreateWorkflowImportRequestOneOf(
             graph=None,
+            schema="schema_example",
             format="crossly.workflow",
             export_version=3.14,
+            exported_at="exported_at_example",
             name="name_example",
             description="description_example",
             tags=[
                 "tags_example",
             ],
             template_id="template_id_example",
+            stripped=[
+                "stripped_example",
+            ],
         ),
     ) # CreateWorkflowImportRequest |  (optional)
 
@@ -1331,7 +1521,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_workflow_sale_end**
-> CreateWorkflowSaleEndResponse create_workflow_sale_end(sale_event_id)
+> CreateDiscountSaleEndResponse create_workflow_sale_end(sale_event_id)
 
 End a sale now. A sale that has not started is cancelled; a live one closes and every discounted price is put back now (reverted = how many listings were restored). 404 for a sale that is not yours.
 
@@ -1344,7 +1534,7 @@ import time
 import crossly
 from crossly.api import workflows_api
 from crossly.model.common.error import Error
-from crossly.model.workflow.create_workflow_sale_end_response import CreateWorkflowSaleEndResponse
+from crossly.model.discount.create_discount_sale_end_response import CreateDiscountSaleEndResponse
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -1386,7 +1576,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**CreateWorkflowSaleEndResponse**
+**CreateDiscountSaleEndResponse**
 
 ### Authorization
 
@@ -2290,7 +2480,7 @@ Name | Type | Description  | Notes
 # **get_workflow_export**
 > GetWorkflowExportResponse get_workflow_export(id)
 
-Export a workflow as a portable document (format crossly.workflow) that POST /v1/workflows/import accepts. Credentials and account handles are stripped; pinned test data only with pinnedData=true.
+Export a workflow as a portable document (format crossly.workflow) that POST /v1/workflows/import accepts. Credentials and account handles are stripped; pinned test data only with pinnedData=true. The document carries \"$schema\": \"https://crossly.net/schemas/workflow-v1.json\" and downloads as <name>.crossly-workflow.json, so editors validate the saved file.
 
 ### Example
 
@@ -2328,7 +2518,7 @@ with crossly.ApiClient(configuration) as api_client:
 
     # example passing only required values which don't have defaults set
     try:
-        # Export a workflow as a portable document (format crossly.workflow) that POST /v1/workflows/import accepts. Credentials and account handles are stripped; pinned test data only with pinnedData=true.
+        # Export a workflow as a portable document (format crossly.workflow) that POST /v1/workflows/import accepts. Credentials and account handles are stripped; pinned test data only with pinnedData=true. The document carries \"$schema\": \"https://crossly.net/schemas/workflow-v1.json\" and downloads as <name>.crossly-workflow.json, so editors validate the saved file.
         api_response = api_instance.get_workflow_export(id)
         pprint(api_response)
     except crossly.ApiException as e:
@@ -2337,7 +2527,7 @@ with crossly.ApiClient(configuration) as api_client:
     # example passing only required values which don't have defaults set
     # and optional values
     try:
-        # Export a workflow as a portable document (format crossly.workflow) that POST /v1/workflows/import accepts. Credentials and account handles are stripped; pinned test data only with pinnedData=true.
+        # Export a workflow as a portable document (format crossly.workflow) that POST /v1/workflows/import accepts. Credentials and account handles are stripped; pinned test data only with pinnedData=true. The document carries \"$schema\": \"https://crossly.net/schemas/workflow-v1.json\" and downloads as <name>.crossly-workflow.json, so editors validate the saved file.
         api_response = api_instance.get_workflow_export(id, pinned_data=pinned_data)
         pprint(api_response)
     except crossly.ApiException as e:
@@ -2521,6 +2711,95 @@ Name | Type | Description  | Notes
 ### Return type
 
 **GetWorkflowRunNodeResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**400** | Error |  -  |
+**401** | Error |  -  |
+**403** | Error |  -  |
+**404** | Error |  -  |
+**429** | Error |  -  |
+**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **list_approvals**
+> ListApprovalsResponse list_approvals()
+
+Everything waiting on the seller in one queue, newest first: workflow approval steps, reprice proposals from rules that ask first, and detected events whose rule asked before acting. Each item has a `kind`. Decide one with POST /v1/approvals/{kind}/{id}/decide.
+
+### Example
+
+* Bearer Authentication (PersonalAccessToken):
+
+```python
+import time
+import crossly
+from crossly.api import workflows_api
+from crossly.model.approval.list_approvals_response import ListApprovalsResponse
+from crossly.model.common.error import Error
+from pprint import pprint
+# Defining the host is optional and defaults to https://crossly.net/api
+# See configuration.py for a list of all supported configuration parameters.
+configuration = crossly.Configuration(
+    host = "https://crossly.net/api"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure Bearer authorization: PersonalAccessToken
+configuration = crossly.Configuration(
+    access_token = 'YOUR_BEARER_TOKEN'
+)
+
+# Enter a context with an instance of the API client
+with crossly.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = workflows_api.WorkflowsApi(api_client)
+    kinds = "kinds_example" # str | Comma-separated: workflow, reprice, detected_event. Default all. (optional)
+    state = "pending" # str | Waiting or decided. (optional) if omitted the server will use the default value of "pending"
+    page = 1 # int | 1-indexed page. (optional) if omitted the server will use the default value of 1
+    limit = 25 # int | Rows per page (1-100). (optional) if omitted the server will use the default value of 25
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Everything waiting on the seller in one queue, newest first: workflow approval steps, reprice proposals from rules that ask first, and detected events whose rule asked before acting. Each item has a `kind`. Decide one with POST /v1/approvals/{kind}/{id}/decide.
+        api_response = api_instance.list_approvals(kinds=kinds, state=state, page=page, limit=limit)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling WorkflowsApi->list_approvals: %s\n" % e)
+```
+
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **kinds** | **str**| Comma-separated: workflow, reprice, detected_event. Default all. | [optional]
+ **state** | **str**| Waiting or decided. | [optional] if omitted the server will use the default value of "pending"
+ **page** | **int**| 1-indexed page. | [optional] if omitted the server will use the default value of 1
+ **limit** | **int**| Rows per page (1-100). | [optional] if omitted the server will use the default value of 25
+
+### Return type
+
+**ListApprovalsResponse**
 
 ### Authorization
 
@@ -3197,6 +3476,7 @@ with crossly.ApiClient(configuration) as api_client:
     active = "true" # str | Only active (true) or paused (false) workflows. (optional)
     tag = "tag_example" # str | Only workflows carrying this tag. (optional)
     trigger = "trigger_example" # str | Only workflows started by this trigger node type, e.g. on.listing.sold. (optional)
+    trigger_family = "inbox" # str | Only workflows started by any trigger of this group: inbox = a buyer message or offer. (optional) if omitted the server will use the default value of "inbox"
     q = "q_example" # str | Name contains (case-insensitive). (optional)
     legacy_ref = "legacyRef_example" # str | The workflow an old automation became: rule:<id>, chain:<id> or sale_event:<id>. (optional)
 
@@ -3204,7 +3484,7 @@ with crossly.ApiClient(configuration) as api_client:
     # and optional values
     try:
         # List workflows, newest change first. A workflow is a graph of nodes: one or more triggers, then actions, lookups and flow nodes (if, switch, wait, approval…). Each row carries its trigger and node types and a 7-day run sparkline, not the graph (GET /v1/workflows/{id} has it).
-        api_response = api_instance.list_workflows(active=active, tag=tag, trigger=trigger, q=q, legacy_ref=legacy_ref)
+        api_response = api_instance.list_workflows(active=active, tag=tag, trigger=trigger, trigger_family=trigger_family, q=q, legacy_ref=legacy_ref)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorkflowsApi->list_workflows: %s\n" % e)
@@ -3218,6 +3498,7 @@ Name | Type | Description  | Notes
  **active** | **str**| Only active (true) or paused (false) workflows. | [optional]
  **tag** | **str**| Only workflows carrying this tag. | [optional]
  **trigger** | **str**| Only workflows started by this trigger node type, e.g. on.listing.sold. | [optional]
+ **trigger_family** | **str**| Only workflows started by any trigger of this group: inbox &#x3D; a buyer message or offer. | [optional] if omitted the server will use the default value of "inbox"
  **q** | **str**| Name contains (case-insensitive). | [optional]
  **legacy_ref** | **str**| The workflow an old automation became: rule:&lt;id&gt;, chain:&lt;id&gt; or sale_event:&lt;id&gt;. | [optional]
 

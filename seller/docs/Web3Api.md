@@ -8792,17 +8792,17 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = web3_api.Web3Api(api_client)
+    page = 3.14 # float |  (optional)
+    limit = 3.14 # float |  (optional)
     chain = "ethereum" # str |  (optional)
     contract = "contract_example" # str |  (optional)
     sort = "price_asc" # str |  (optional)
-    page = 3.14 # float |  (optional)
-    limit = 3.14 # float |  (optional)
 
     # example passing only required values which don't have defaults set
     # and optional values
     try:
         # Open NFT listings in the Crossly book — the cheapest per token.
-        api_response = api_instance.list_web3_listings(chain=chain, contract=contract, sort=sort, page=page, limit=limit)
+        api_response = api_instance.list_web3_listings(page=page, limit=limit, chain=chain, contract=contract, sort=sort)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling Web3Api->list_web3_listings: %s\n" % e)
@@ -8813,11 +8813,11 @@ with crossly.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
+ **page** | **float**|  | [optional]
+ **limit** | **float**|  | [optional]
  **chain** | **str**|  | [optional]
  **contract** | **str**|  | [optional]
  **sort** | **str**|  | [optional]
- **page** | **float**|  | [optional]
- **limit** | **float**|  | [optional]
 
 ### Return type
 
@@ -9206,7 +9206,7 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = web3_api.Web3Api(api_client)
-    window = "7d" # str |  (optional)
+    window = "24h" # str |  (optional)
     chain = "ethereum" # str |  (optional)
     category = "pfps" # str |  (optional)
     limit = 3.14 # float |  (optional)

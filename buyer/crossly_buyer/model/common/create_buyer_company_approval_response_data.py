@@ -78,8 +78,8 @@ class CreateBuyerCompanyApprovalResponseData(ModelNormal):
             'id': (str,),  # noqa: E501
             'created_at': (datetime,),  # noqa: E501
             'status': (str,),  # noqa: E501
-            'amount_cents': (float,),  # noqa: E501
             'seller_user_id': (str,),  # noqa: E501
+            'amount_cents': (float,),  # noqa: E501
             'requester_user_id': (str,),  # noqa: E501
             'company_id': (str,),  # noqa: E501
             'expires_at': (datetime, none_type,),  # noqa: E501
@@ -100,8 +100,8 @@ class CreateBuyerCompanyApprovalResponseData(ModelNormal):
         'id': 'id',  # noqa: E501
         'created_at': 'createdAt',  # noqa: E501
         'status': 'status',  # noqa: E501
-        'amount_cents': 'amountCents',  # noqa: E501
         'seller_user_id': 'sellerUserId',  # noqa: E501
+        'amount_cents': 'amountCents',  # noqa: E501
         'requester_user_id': 'requesterUserId',  # noqa: E501
         'company_id': 'companyId',  # noqa: E501
         'expires_at': 'expiresAt',  # noqa: E501
@@ -120,15 +120,15 @@ class CreateBuyerCompanyApprovalResponseData(ModelNormal):
 
     @classmethod
     @convert_js_args_to_python_args
-    def _from_openapi_data(cls, id, created_at, status, amount_cents, seller_user_id, requester_user_id, company_id, *args, **kwargs):  # noqa: E501
+    def _from_openapi_data(cls, id, created_at, status, seller_user_id, amount_cents, requester_user_id, company_id, *args, **kwargs):  # noqa: E501
         """CreateBuyerCompanyApprovalResponseData - a model defined in OpenAPI
 
         Args:
             id (str):
             created_at (datetime):
             status (str):
-            amount_cents (float):
             seller_user_id (str):
+            amount_cents (float):
             requester_user_id (str):
             company_id (str):
 
@@ -200,8 +200,8 @@ class CreateBuyerCompanyApprovalResponseData(ModelNormal):
         self.id = id
         self.created_at = created_at
         self.status = status
-        self.amount_cents = amount_cents
         self.seller_user_id = seller_user_id
+        self.amount_cents = amount_cents
         self.requester_user_id = requester_user_id
         self.company_id = company_id
         for var_name, var_value in kwargs.items():
@@ -224,15 +224,15 @@ class CreateBuyerCompanyApprovalResponseData(ModelNormal):
     ])
 
     @convert_js_args_to_python_args
-    def __init__(self, id, created_at, status, amount_cents, seller_user_id, requester_user_id, company_id, *args, **kwargs):  # noqa: E501
+    def __init__(self, id, created_at, status, seller_user_id, amount_cents, requester_user_id, company_id, *args, **kwargs):  # noqa: E501
         """CreateBuyerCompanyApprovalResponseData - a model defined in OpenAPI
 
         Args:
             id (str):
             created_at (datetime):
             status (str):
-            amount_cents (float):
             seller_user_id (str):
+            amount_cents (float):
             requester_user_id (str):
             company_id (str):
 
@@ -302,8 +302,8 @@ class CreateBuyerCompanyApprovalResponseData(ModelNormal):
         self.id = id
         self.created_at = created_at
         self.status = status
-        self.amount_cents = amount_cents
         self.seller_user_id = seller_user_id
+        self.amount_cents = amount_cents
         self.requester_user_id = requester_user_id
         self.company_id = company_id
         for var_name, var_value in kwargs.items():

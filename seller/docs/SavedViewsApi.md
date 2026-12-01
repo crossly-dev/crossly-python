@@ -4,16 +4,16 @@ All URIs are relative to *https://crossly.net/api*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**create_saved_view**](SavedViewsApi.md#create_saved_view) | **POST** /v1/saved-views | Create a saved view preset.
-[**delete_saved_view**](SavedViewsApi.md#delete_saved_view) | **DELETE** /v1/saved-views/{id} | Delete a saved view preset.
-[**list_saved_views**](SavedViewsApi.md#list_saved_views) | **GET** /v1/saved-views | List the seller&#39;s saved view presets.
-[**update_saved_view**](SavedViewsApi.md#update_saved_view) | **PATCH** /v1/saved-views/{id} | Update a saved view preset.
+[**create_saved_view**](SavedViewsApi.md#create_saved_view) | **POST** /v1/saved-views | Create a saved view in the store (private or shared, optionally pinned).
+[**delete_saved_view**](SavedViewsApi.md#delete_saved_view) | **DELETE** /v1/saved-views/{id} | Delete a saved view.
+[**list_saved_views**](SavedViewsApi.md#list_saved_views) | **GET** /v1/saved-views | List the seller&#39;s saved views in the store (private ones of the caller + the store&#39;s shared ones).
+[**update_saved_view**](SavedViewsApi.md#update_saved_view) | **PATCH** /v1/saved-views/{id} | Update a saved view, or set it as your default.
 
 
 # **create_saved_view**
 > ListSavedViewsItem create_saved_view(create_saved_view_request)
 
-Create a saved view preset.
+Create a saved view in the store (private or shared, optionally pinned).
 
 ### Example
 
@@ -23,9 +23,9 @@ Create a saved view preset.
 import time
 import crossly
 from crossly.api import saved_views_api
-from crossly.model.common.create_saved_view_request import CreateSavedViewRequest
+from crossly.model.saved.create_saved_view_request import CreateSavedViewRequest
 from crossly.model.common.error import Error
-from crossly.model.common.list_saved_views_item import ListSavedViewsItem
+from crossly.model.saved.list_saved_views_item import ListSavedViewsItem
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -48,18 +48,30 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = saved_views_api.SavedViewsApi(api_client)
     create_saved_view_request = CreateSavedViewRequest(
-        resource="listings",
+        resource="sales",
         name="name_example",
         filters={
             "key": None,
         },
         view_mode="view_mode_example",
+        layout=CreateSavedViewRequestLayout(
+            columns=[
+                "columns_example",
+            ],
+            photo=True,
+            density="compact",
+            mobile_meta=[
+                CreateSavedViewRequestLayoutMobileMetaItem("updated_at"),
+            ],
+        ),
         is_default=True,
+        visibility="private",
+        pinned=True,
     ) # CreateSavedViewRequest | 
 
     # example passing only required values which don't have defaults set
     try:
-        # Create a saved view preset.
+        # Create a saved view in the store (private or shared, optionally pinned).
         api_response = api_instance.create_saved_view(create_saved_view_request)
         pprint(api_response)
     except crossly.ApiException as e:
@@ -104,7 +116,7 @@ Name | Type | Description  | Notes
 # **delete_saved_view**
 > OkResponse delete_saved_view(id)
 
-Delete a saved view preset.
+Delete a saved view.
 
 ### Example
 
@@ -141,7 +153,7 @@ with crossly.ApiClient(configuration) as api_client:
 
     # example passing only required values which don't have defaults set
     try:
-        # Delete a saved view preset.
+        # Delete a saved view.
         api_response = api_instance.delete_saved_view(id)
         pprint(api_response)
     except crossly.ApiException as e:
@@ -186,7 +198,7 @@ Name | Type | Description  | Notes
 # **list_saved_views**
 > ListSavedViewsResponse list_saved_views()
 
-List the seller's saved view presets.
+List the seller's saved views in the store (private ones of the caller + the store's shared ones).
 
 ### Example
 
@@ -196,7 +208,7 @@ List the seller's saved view presets.
 import time
 import crossly
 from crossly.api import saved_views_api
-from crossly.model.common.list_saved_views_response import ListSavedViewsResponse
+from crossly.model.saved.list_saved_views_response import ListSavedViewsResponse
 from crossly.model.common.error import Error
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -224,7 +236,7 @@ with crossly.ApiClient(configuration) as api_client:
     # example passing only required values which don't have defaults set
     # and optional values
     try:
-        # List the seller's saved view presets.
+        # List the seller's saved views in the store (private ones of the caller + the store's shared ones).
         api_response = api_instance.list_saved_views(resource=resource)
         pprint(api_response)
     except crossly.ApiException as e:
@@ -269,7 +281,7 @@ Name | Type | Description  | Notes
 # **update_saved_view**
 > ListSavedViewsItem update_saved_view(id, update_saved_view_request)
 
-Update a saved view preset.
+Update a saved view, or set it as your default.
 
 ### Example
 
@@ -279,9 +291,9 @@ Update a saved view preset.
 import time
 import crossly
 from crossly.api import saved_views_api
-from crossly.model.common.update_saved_view_request import UpdateSavedViewRequest
+from crossly.model.saved.update_saved_view_request import UpdateSavedViewRequest
 from crossly.model.common.error import Error
-from crossly.model.common.list_saved_views_item import ListSavedViewsItem
+from crossly.model.saved.list_saved_views_item import ListSavedViewsItem
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -310,13 +322,25 @@ with crossly.ApiClient(configuration) as api_client:
             "key": None,
         },
         view_mode="view_mode_example",
+        layout=CreateSavedViewRequestLayout(
+            columns=[
+                "columns_example",
+            ],
+            photo=True,
+            density="compact",
+            mobile_meta=[
+                CreateSavedViewRequestLayoutMobileMetaItem("updated_at"),
+            ],
+        ),
         is_default=True,
+        visibility="private",
+        pinned=True,
         sort_order=3.14,
     ) # UpdateSavedViewRequest | 
 
     # example passing only required values which don't have defaults set
     try:
-        # Update a saved view preset.
+        # Update a saved view, or set it as your default.
         api_response = api_instance.update_saved_view(id, update_saved_view_request)
         pprint(api_response)
     except crossly.ApiException as e:

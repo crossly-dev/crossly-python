@@ -138,7 +138,7 @@ with crossly.ApiClient(configuration) as api_client:
         item_ids=[
             "item_ids_example",
         ],
-        magic_mode="auto",
+        magic_mode="off",
     ) # CreateBulkBatchIdentifyRequest |  (optional)
 
     # example passing only required values which don't have defaults set
@@ -885,7 +885,7 @@ with crossly.ApiClient(configuration) as api_client:
             template_id="template_id_example",
             grouping="fixed",
             photos_per_item=3.14,
-            magic_mode="auto",
+            magic_mode="off",
         ),
         stage="identify",
     ) # UpdateBulkBatchRequest | 

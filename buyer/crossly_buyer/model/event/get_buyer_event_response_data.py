@@ -69,8 +69,8 @@ class GetBuyerEventResponseData(ModelNormal):
     allowed_values = {
         ('phase',): {
             'LIVE': "live",
-            'ENDED': "ended",
             'UPCOMING': "upcoming",
+            'ENDED': "ended",
         },
     }
 

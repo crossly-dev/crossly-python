@@ -64,8 +64,8 @@ class ListBuyerVaultMarketShareAutoInvestItem(ModelNormal):
             'BASKET': "basket",
         },
         ('every',): {
-            'MONTHLY': "monthly",
             'WEEKLY': "weekly",
+            'MONTHLY': "monthly",
         },
         ('status',): {
             'ACTIVE': "active",

@@ -23,6 +23,7 @@ Method | HTTP request | Description
 [**delete_ai_key**](AIApi.md#delete_ai_key) | **DELETE** /v1/ai/key | Remove the store&#39;s BYO-key for a provider.
 [**delete_ai_key_by_id**](AIApi.md#delete_ai_key_by_id) | **DELETE** /v1/ai/keys/{id} | Disconnect an AI provider key.
 [**get_ai_key**](AIApi.md#get_ai_key) | **GET** /v1/ai/keys | The store&#39;s AI provider keys with their scopes and priority (never the key).
+[**get_ai_key_resolution**](AIApi.md#get_ai_key_resolution) | **GET** /v1/ai/keys/resolution | Which key runs each AI feature (store providers, your personal key, Crossly credits) and its calls in the last 30 days.
 [**get_ai_provider**](AIApi.md#get_ai_provider) | **GET** /v1/ai/providers | Static catalog of supported AI providers.
 [**get_ai_routing**](AIApi.md#get_ai_routing) | **GET** /v1/ai/routing | Which AI provider serves each feature of the store, in order, and whether it is on.
 [**get_ai_status**](AIApi.md#get_ai_status) | **GET** /v1/ai/status | BYO-key state for the calling user.
@@ -340,6 +341,7 @@ with crossly.ApiClient(configuration) as api_client:
         condition="condition_example",
         category="category_example",
         platform_style="platform_style_example",
+        template_id="template_id_example",
     ) # CreateAiEnhanceDescriptionRequest | 
 
     # example passing only required values which don't have defaults set
@@ -517,6 +519,7 @@ with crossly.ApiClient(configuration) as api_client:
         title="title_example",
         brand="brand_example",
         category="category_example",
+        template_id="template_id_example",
     ) # CreateAiEnhanceTitleRequest | 
 
     # example passing only required values which don't have defaults set
@@ -694,6 +697,7 @@ with crossly.ApiClient(configuration) as api_client:
         condition="condition_example",
         notes="notes_example",
         model="model_example",
+        template_id="template_id_example",
     ) # CreateAiGenerateListingRequest | 
 
     # example passing only required values which don't have defaults set
@@ -1709,6 +1713,84 @@ This endpoint does not need any parameter.
 ### Return type
 
 **GetAiKeyResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**400** | Error |  -  |
+**401** | Error |  -  |
+**403** | Error |  -  |
+**404** | Error |  -  |
+**429** | Error |  -  |
+**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **get_ai_key_resolution**
+> GetAiKeyResolutionResponse get_ai_key_resolution()
+
+Which key runs each AI feature (store providers, your personal key, Crossly credits) and its calls in the last 30 days.
+
+### Example
+
+* Bearer Authentication (PersonalAccessToken):
+
+```python
+import time
+import crossly
+from crossly.api import ai_api
+from crossly.model.common.error import Error
+from crossly.model.ai.get_ai_key_resolution_response import GetAiKeyResolutionResponse
+from pprint import pprint
+# Defining the host is optional and defaults to https://crossly.net/api
+# See configuration.py for a list of all supported configuration parameters.
+configuration = crossly.Configuration(
+    host = "https://crossly.net/api"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure Bearer authorization: PersonalAccessToken
+configuration = crossly.Configuration(
+    access_token = 'YOUR_BEARER_TOKEN'
+)
+
+# Enter a context with an instance of the API client
+with crossly.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = ai_api.AIApi(api_client)
+
+    # example, this endpoint has no required or optional parameters
+    try:
+        # Which key runs each AI feature (store providers, your personal key, Crossly credits) and its calls in the last 30 days.
+        api_response = api_instance.get_ai_key_resolution()
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling AIApi->get_ai_key_resolution: %s\n" % e)
+```
+
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+**GetAiKeyResolutionResponse**
 
 ### Authorization
 

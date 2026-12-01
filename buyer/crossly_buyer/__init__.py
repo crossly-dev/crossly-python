@@ -10,7 +10,7 @@
 """
 
 
-__version__ = "0.3.1"
+__version__ = "0.4.0"
 
 # import ApiClient
 from crossly_buyer.api_client import ApiClient

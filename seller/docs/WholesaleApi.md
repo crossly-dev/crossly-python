@@ -488,7 +488,7 @@ with crossly.ApiClient(configuration) as api_client:
                 wholesale_price_cents=3.14,
                 min_order_quantity=3.14,
                 case_pack=3.14,
-                source="listing",
+                source="vault",
             ),
         ],
     ) # CreateWholesaleCatalogItemRequest |  (optional)
@@ -2035,7 +2035,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **delete_wholesale_buyer_term**
-> UpdateGroupBuyResponse delete_wholesale_buyer_term(buyer_user_id)
+> DeleteLiveClipResponse delete_wholesale_buyer_term(buyer_user_id)
 
 Switch a buyer's account terms off. Invoices already issued are unaffected.
 
@@ -2047,8 +2047,8 @@ Switch a buyer's account terms off. Invoices already issued are unaffected.
 import time
 import crossly
 from crossly.api import wholesale_api
-from crossly.model.group.update_group_buy_response import UpdateGroupBuyResponse
 from crossly.model.common.error import Error
+from crossly.model.live.delete_live_clip_response import DeleteLiveClipResponse
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -2090,7 +2090,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**UpdateGroupBuyResponse**
+**DeleteLiveClipResponse**
 
 ### Authorization
 
@@ -2117,7 +2117,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **delete_wholesale_catalog**
-> UpdateGroupBuyResponse delete_wholesale_catalog(id)
+> DeleteLiveClipResponse delete_wholesale_catalog(id)
 
 Delete a catalog with its items, grants and access requests. Orders and invoices are untouched.
 
@@ -2129,8 +2129,8 @@ Delete a catalog with its items, grants and access requests. Orders and invoices
 import time
 import crossly
 from crossly.api import wholesale_api
-from crossly.model.group.update_group_buy_response import UpdateGroupBuyResponse
 from crossly.model.common.error import Error
+from crossly.model.live.delete_live_clip_response import DeleteLiveClipResponse
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -2172,7 +2172,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**UpdateGroupBuyResponse**
+**DeleteLiveClipResponse**
 
 ### Authorization
 
@@ -2283,7 +2283,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **delete_wholesale_catalog_item**
-> UpdateGroupBuyResponse delete_wholesale_catalog_item(id, platform_listing_id)
+> DeleteLiveClipResponse delete_wholesale_catalog_item(id, platform_listing_id)
 
 Take an item out of a catalog. The listing itself is untouched.
 
@@ -2295,8 +2295,8 @@ Take an item out of a catalog. The listing itself is untouched.
 import time
 import crossly
 from crossly.api import wholesale_api
-from crossly.model.group.update_group_buy_response import UpdateGroupBuyResponse
 from crossly.model.common.error import Error
+from crossly.model.live.delete_live_clip_response import DeleteLiveClipResponse
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -2340,7 +2340,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**UpdateGroupBuyResponse**
+**DeleteLiveClipResponse**
 
 ### Authorization
 
@@ -2367,7 +2367,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **delete_wholesale_group**
-> UpdateGroupBuyResponse delete_wholesale_group(id)
+> DeleteLiveClipResponse delete_wholesale_group(id)
 
 Delete a customer group. Its members keep any other group or account rate.
 
@@ -2379,8 +2379,8 @@ Delete a customer group. Its members keep any other group or account rate.
 import time
 import crossly
 from crossly.api import wholesale_api
-from crossly.model.group.update_group_buy_response import UpdateGroupBuyResponse
 from crossly.model.common.error import Error
+from crossly.model.live.delete_live_clip_response import DeleteLiveClipResponse
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -2422,7 +2422,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**UpdateGroupBuyResponse**
+**DeleteLiveClipResponse**
 
 ### Authorization
 
@@ -2449,7 +2449,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **delete_wholesale_group_member**
-> UpdateGroupBuyResponse delete_wholesale_group_member(id, buyer_user_id)
+> DeleteLiveClipResponse delete_wholesale_group_member(id, buyer_user_id)
 
 Take a buyer out of a group.
 
@@ -2461,8 +2461,8 @@ Take a buyer out of a group.
 import time
 import crossly
 from crossly.api import wholesale_api
-from crossly.model.group.update_group_buy_response import UpdateGroupBuyResponse
 from crossly.model.common.error import Error
+from crossly.model.live.delete_live_clip_response import DeleteLiveClipResponse
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -2506,7 +2506,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**UpdateGroupBuyResponse**
+**DeleteLiveClipResponse**
 
 ### Authorization
 
@@ -4577,7 +4577,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **update_wholesale_catalog_item_by_platform_listing_id**
-> UpdateGroupBuyResponse update_wholesale_catalog_item_by_platform_listing_id(id, platform_listing_id)
+> DeleteLiveClipResponse update_wholesale_catalog_item_by_platform_listing_id(id, platform_listing_id)
 
 Change one item's trade price and its own trade terms in this catalog (MOQ, case pack, lead time, max per order, backorder, restock date, verified-only, price visibility, preset ids). null clears = inherit from the catalog.
 
@@ -4589,8 +4589,8 @@ Change one item's trade price and its own trade terms in this catalog (MOQ, case
 import time
 import crossly
 from crossly.api import wholesale_api
-from crossly.model.group.update_group_buy_response import UpdateGroupBuyResponse
 from crossly.model.common.error import Error
+from crossly.model.live.delete_live_clip_response import DeleteLiveClipResponse
 from crossly.model.wholesale.update_wholesale_catalog_item_by_platform_listing_id_request import UpdateWholesaleCatalogItemByPlatformListingIdRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -4659,7 +4659,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**UpdateGroupBuyResponse**
+**DeleteLiveClipResponse**
 
 ### Authorization
 
@@ -4698,7 +4698,7 @@ Set the merchandising order: platform listing ids, first to last. Items left out
 import time
 import crossly
 from crossly.api import wholesale_api
-from crossly.model.live.update_live_stream_lineup_request import UpdateLiveStreamLineupRequest
+from crossly.model.sponsored.create_sponsored_ad_boost_remove_request import CreateSponsoredAdBoostRemoveRequest
 from crossly.model.common.error import Error
 from crossly.model.wholesale.list_wholesale_catalog_items_response import ListWholesaleCatalogItemsResponse
 from pprint import pprint
@@ -4723,11 +4723,11 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = wholesale_api.WholesaleApi(api_client)
     id = "id_example" # str | 
-    update_live_stream_lineup_request = UpdateLiveStreamLineupRequest(
+    create_sponsored_ad_boost_remove_request = CreateSponsoredAdBoostRemoveRequest(
         platform_listing_ids=[
             "platform_listing_ids_example",
         ],
-    ) # UpdateLiveStreamLineupRequest |  (optional)
+    ) # CreateSponsoredAdBoostRemoveRequest |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
@@ -4741,7 +4741,7 @@ with crossly.ApiClient(configuration) as api_client:
     # and optional values
     try:
         # Set the merchandising order: platform listing ids, first to last. Items left out keep their relative order after these.
-        api_response = api_instance.update_wholesale_catalog_item_order(id, update_live_stream_lineup_request=update_live_stream_lineup_request)
+        api_response = api_instance.update_wholesale_catalog_item_order(id, create_sponsored_ad_boost_remove_request=create_sponsored_ad_boost_remove_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WholesaleApi->update_wholesale_catalog_item_order: %s\n" % e)
@@ -4753,7 +4753,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
- **update_live_stream_lineup_request** | **UpdateLiveStreamLineupRequest**|  | [optional]
+ **create_sponsored_ad_boost_remove_request** | **CreateSponsoredAdBoostRemoveRequest**|  | [optional]
 
 ### Return type
 

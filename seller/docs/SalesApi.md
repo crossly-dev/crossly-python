@@ -9,7 +9,7 @@ Method | HTTP request | Description
 
 
 # **create_sale_bulk_delete**
-> CreateSaleBulkDeleteResponse create_sale_bulk_delete(create_listing_by_id_request)
+> CreateSaleBulkDeleteResponse create_sale_bulk_delete(create_sale_bulk_delete_request)
 
 Bulk soft-delete sales rows.
 
@@ -22,7 +22,7 @@ import time
 import crossly
 from crossly.api import sales_api
 from crossly.model.common.create_sale_bulk_delete_response import CreateSaleBulkDeleteResponse
-from crossly.model.listing.create_listing_by_id_request import CreateListingByIdRequest
+from crossly.model.common.create_sale_bulk_delete_request import CreateSaleBulkDeleteRequest
 from crossly.model.common.error import Error
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -45,16 +45,16 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = sales_api.SalesApi(api_client)
-    create_listing_by_id_request = CreateListingByIdRequest(
+    create_sale_bulk_delete_request = CreateSaleBulkDeleteRequest(
         ids=[
             "ids_example",
         ],
-    ) # CreateListingByIdRequest | 
+    ) # CreateSaleBulkDeleteRequest | 
 
     # example passing only required values which don't have defaults set
     try:
         # Bulk soft-delete sales rows.
-        api_response = api_instance.create_sale_bulk_delete(create_listing_by_id_request)
+        api_response = api_instance.create_sale_bulk_delete(create_sale_bulk_delete_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling SalesApi->create_sale_bulk_delete: %s\n" % e)
@@ -65,7 +65,7 @@ with crossly.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **create_listing_by_id_request** | **CreateListingByIdRequest**|  |
+ **create_sale_bulk_delete_request** | **CreateSaleBulkDeleteRequest**|  |
 
 ### Return type
 

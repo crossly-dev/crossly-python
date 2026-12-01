@@ -83,6 +83,8 @@ class ErrorError(ModelNormal):
         return {
             'code': (str,),  # noqa: E501
             'message': (str,),  # noqa: E501
+            'retryable': (bool,),  # noqa: E501
+            'docs_url': (str,),  # noqa: E501
             'details': (bool, date, datetime, dict, float, int, list, str, none_type,),  # noqa: E501
         }
 
@@ -94,6 +96,8 @@ class ErrorError(ModelNormal):
     attribute_map = {
         'code': 'code',  # noqa: E501
         'message': 'message',  # noqa: E501
+        'retryable': 'retryable',  # noqa: E501
+        'docs_url': 'docsUrl',  # noqa: E501
         'details': 'details',  # noqa: E501
     }
 
@@ -142,7 +146,9 @@ class ErrorError(ModelNormal):
                                 Animal class but this time we won't travel
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
-            details (bool, date, datetime, dict, float, int, list, str, none_type): Optional structured context.. [optional]  # noqa: E501
+            retryable (bool): Whether the same request can succeed if sent again. false: it gets the same answer until the body, the seller's setup or their plan changes. true: retry after Retry-After, or with backoff.. [optional]  # noqa: E501
+            docs_url (str): Where this error code is documented.. [optional]  # noqa: E501
+            details (bool, date, datetime, dict, float, int, list, str, none_type): Optional structured context. Where the seller must act, `requirements` lists each step as { id, label, url } (url: the absolute link to the page that fixes it).. [optional]  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)
@@ -230,7 +236,9 @@ class ErrorError(ModelNormal):
                                 Animal class but this time we won't travel
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
-            details (bool, date, datetime, dict, float, int, list, str, none_type): Optional structured context.. [optional]  # noqa: E501
+            retryable (bool): Whether the same request can succeed if sent again. false: it gets the same answer until the body, the seller's setup or their plan changes. true: retry after Retry-After, or with backoff.. [optional]  # noqa: E501
+            docs_url (str): Where this error code is documented.. [optional]  # noqa: E501
+            details (bool, date, datetime, dict, float, int, list, str, none_type): Optional structured context. Where the seller must act, `requirements` lists each step as { id, label, url } (url: the absolute link to the page that fixes it).. [optional]  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)

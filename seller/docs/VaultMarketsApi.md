@@ -524,6 +524,7 @@ Method | HTTP request | Description
 [**list_vault_market_grade_to_vault**](VaultMarketsApi.md#list_vault_market_grade_to_vault) | **GET** /v1/vault-markets/grade-to-vault | Your Grade to Vault flows, newest first, each brought up to date: its step, the grading submission, the unit, the grade, the market for it, and the ask once listed. &#x60;live&#x3D;1&#x60; for those still going.
 [**list_vault_market_grading**](VaultMarketsApi.md#list_vault_market_grading) | **GET** /v1/vault-markets/grading | Your vault units sent to grading: where each card is in its run, and the grade once it is back.
 [**list_vault_market_hall_lenders**](VaultMarketsApi.md#list_vault_market_hall_lenders) | **GET** /v1/vault-markets/hall/lenders | The vault units lent to this week&#39;s Hall of Grails exhibition and on show now, in plinth order: the item (skuId, name, imageUrl, grade), the lender as the plate names them (a display name, or \&quot;a collector\&quot;), the plate lines and how many exhibitions the unit has stood in. meta.exhibition is the week (key, title, endsAt). Names no ids and no amounts.
+[**list_vault_market_holding_sell_sources**](VaultMarketsApi.md#list_vault_market_holding_sell_sources) | **GET** /v1/vault-markets/holdings/sell-sources | Your vault holdings a live show or a drop can sell straight from the vault: each unit with what it is worth (&#x60;valueCents&#x60;, &#x60;valueSource&#x60;), the Crossly listing of its inventory item (&#x60;platformListingId&#x60;, &#x60;listingId&#x60;, &#x60;priceCents&#x60;) and, when it cannot go on the block yet, why (&#x60;blocked&#x60;: not_sent_in | not_on_shelf | no_crossly_listing). Put one in a lineup with PUT /api/v1/live-streams/:id/lineup &#x60;fromVault&#x60;, or POST /api/v1/live-streams/next/lineup.
 [**list_vault_market_holdings**](VaultMarketsApi.md#list_vault_market_holdings) | **GET** /v1/vault-markets/holdings | Everything you own in the Crossly vault, newest activity first: each unit with its status (inbound, stored, listed, withdraw_requested…) and situation (lent, pledged, in_grading…), what it is worth (&#x60;valueCents&#x60; with &#x60;valueSource&#x60; mark | last_sale | declared | none), declared and insured value, storage owed, its open ask, the deposit toggles when you sent it in, and what you may do with it now (&#x60;actions&#x60;). Units sold or shipped home in the last 90 days have &#x60;past: true&#x60;. &#x60;meta&#x60; carries the totals (units, value, declared, insured, storage owed), your recent boxes and their labels, the ship-home prices and the lending gate.
 [**list_vault_market_index_committee_minutes**](VaultMarketsApi.md#list_vault_market_index_committee_minutes) | **GET** /v1/vault-markets/index-committee/minutes | Published Index Committee minutes, newest first: attendees (names and roles), quorum, agenda, minutes and decisions.
 [**list_vault_market_index_complaints**](VaultMarketsApi.md#list_vault_market_index_complaints) | **GET** /v1/vault-markets/index-complaints | Your complaints and their answers, newest first.
@@ -16359,7 +16360,7 @@ with crossly.ApiClient(configuration) as api_client:
     api_instance = vault_markets_api.VaultMarketsApi(api_client)
     create_vault_market_share_auto_invest_request = CreateVaultMarketShareAutoInvestRequest(
         amount_cents=3.14,
-        every="monthly",
+        every="weekly",
         series_ids=[
             "series_ids_example",
         ],
@@ -16543,7 +16544,7 @@ with crossly.ApiClient(configuration) as api_client:
     id = "id_example" # str | 
     create_vault_market_share_auto_invest_update_request = CreateVaultMarketShareAutoInvestUpdateRequest(
         amount_cents=3.14,
-        every="monthly",
+        every="weekly",
         series_ids=[
             "series_ids_example",
         ],
@@ -42945,6 +42946,84 @@ This endpoint does not need any parameter.
 ### Return type
 
 **ListVaultMarketHallLendersResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**400** | Error |  -  |
+**401** | Error |  -  |
+**403** | Error |  -  |
+**404** | Error |  -  |
+**429** | Error |  -  |
+**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **list_vault_market_holding_sell_sources**
+> ListVaultMarketHoldingSellSourcesResponse list_vault_market_holding_sell_sources()
+
+Your vault holdings a live show or a drop can sell straight from the vault: each unit with what it is worth (`valueCents`, `valueSource`), the Crossly listing of its inventory item (`platformListingId`, `listingId`, `priceCents`) and, when it cannot go on the block yet, why (`blocked`: not_sent_in | not_on_shelf | no_crossly_listing). Put one in a lineup with PUT /api/v1/live-streams/:id/lineup `fromVault`, or POST /api/v1/live-streams/next/lineup.
+
+### Example
+
+* Bearer Authentication (PersonalAccessToken):
+
+```python
+import time
+import crossly
+from crossly.api import vault_markets_api
+from crossly.model.common.error import Error
+from crossly.model.vault.list_vault_market_holding_sell_sources_response import ListVaultMarketHoldingSellSourcesResponse
+from pprint import pprint
+# Defining the host is optional and defaults to https://crossly.net/api
+# See configuration.py for a list of all supported configuration parameters.
+configuration = crossly.Configuration(
+    host = "https://crossly.net/api"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure Bearer authorization: PersonalAccessToken
+configuration = crossly.Configuration(
+    access_token = 'YOUR_BEARER_TOKEN'
+)
+
+# Enter a context with an instance of the API client
+with crossly.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = vault_markets_api.VaultMarketsApi(api_client)
+
+    # example, this endpoint has no required or optional parameters
+    try:
+        # Your vault holdings a live show or a drop can sell straight from the vault: each unit with what it is worth (`valueCents`, `valueSource`), the Crossly listing of its inventory item (`platformListingId`, `listingId`, `priceCents`) and, when it cannot go on the block yet, why (`blocked`: not_sent_in | not_on_shelf | no_crossly_listing). Put one in a lineup with PUT /api/v1/live-streams/:id/lineup `fromVault`, or POST /api/v1/live-streams/next/lineup.
+        api_response = api_instance.list_vault_market_holding_sell_sources()
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling VaultMarketsApi->list_vault_market_holding_sell_sources: %s\n" % e)
+```
+
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+**ListVaultMarketHoldingSellSourcesResponse**
 
 ### Authorization
 

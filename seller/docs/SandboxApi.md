@@ -473,7 +473,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_sandbox_simulate_order_cancelled**
-> CreateSandboxSimulateOrderCancelledResponse create_sandbox_simulate_order_cancelled(order_id_reason_request)
+> CreateSandboxSimulateOrderCancelledResponse create_sandbox_simulate_order_cancelled(create_sandbox_simulate_order_cancelled_request)
 
 The buyer or the marketplace cancels an order (order.cancelled).
 
@@ -487,7 +487,7 @@ import crossly
 from crossly.api import sandbox_api
 from crossly.model.sandbox.create_sandbox_simulate_order_cancelled_response import CreateSandboxSimulateOrderCancelledResponse
 from crossly.model.common.error import Error
-from crossly.model.common.order_id_reason_request import OrderIdReasonRequest
+from crossly.model.sandbox.create_sandbox_simulate_order_cancelled_request import CreateSandboxSimulateOrderCancelledRequest
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -509,15 +509,15 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = sandbox_api.SandboxApi(api_client)
-    order_id_reason_request = OrderIdReasonRequest(
+    create_sandbox_simulate_order_cancelled_request = CreateSandboxSimulateOrderCancelledRequest(
         order_id="order_id_example",
         reason="reason_example",
-    ) # OrderIdReasonRequest | 
+    ) # CreateSandboxSimulateOrderCancelledRequest | 
 
     # example passing only required values which don't have defaults set
     try:
         # The buyer or the marketplace cancels an order (order.cancelled).
-        api_response = api_instance.create_sandbox_simulate_order_cancelled(order_id_reason_request)
+        api_response = api_instance.create_sandbox_simulate_order_cancelled(create_sandbox_simulate_order_cancelled_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling SandboxApi->create_sandbox_simulate_order_cancelled: %s\n" % e)
@@ -528,7 +528,7 @@ with crossly.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **order_id_reason_request** | **OrderIdReasonRequest**|  |
+ **create_sandbox_simulate_order_cancelled_request** | **CreateSandboxSimulateOrderCancelledRequest**|  |
 
 ### Return type
 
@@ -559,7 +559,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_sandbox_simulate_order_delivered**
-> CreateSandboxSimulateOrderDeliveredResponse create_sandbox_simulate_order_delivered(order_id_reason_request)
+> CreateSandboxSimulateOrderDeliveredResponse create_sandbox_simulate_order_delivered(create_sandbox_simulate_order_cancelled_request)
 
 The carrier delivers a shipped order (order.delivered).
 
@@ -572,7 +572,7 @@ import time
 import crossly
 from crossly.api import sandbox_api
 from crossly.model.common.error import Error
-from crossly.model.common.order_id_reason_request import OrderIdReasonRequest
+from crossly.model.sandbox.create_sandbox_simulate_order_cancelled_request import CreateSandboxSimulateOrderCancelledRequest
 from crossly.model.sandbox.create_sandbox_simulate_order_delivered_response import CreateSandboxSimulateOrderDeliveredResponse
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -595,15 +595,15 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = sandbox_api.SandboxApi(api_client)
-    order_id_reason_request = OrderIdReasonRequest(
+    create_sandbox_simulate_order_cancelled_request = CreateSandboxSimulateOrderCancelledRequest(
         order_id="order_id_example",
         reason="reason_example",
-    ) # OrderIdReasonRequest | 
+    ) # CreateSandboxSimulateOrderCancelledRequest | 
 
     # example passing only required values which don't have defaults set
     try:
         # The carrier delivers a shipped order (order.delivered).
-        api_response = api_instance.create_sandbox_simulate_order_delivered(order_id_reason_request)
+        api_response = api_instance.create_sandbox_simulate_order_delivered(create_sandbox_simulate_order_cancelled_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling SandboxApi->create_sandbox_simulate_order_delivered: %s\n" % e)
@@ -614,7 +614,7 @@ with crossly.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **order_id_reason_request** | **OrderIdReasonRequest**|  |
+ **create_sandbox_simulate_order_cancelled_request** | **CreateSandboxSimulateOrderCancelledRequest**|  |
 
 ### Return type
 
