@@ -125,14 +125,18 @@ def call_filling_bodies(fn, *args, **kwargs):
         kwargs[name] = minimal_model(cls)
     return fn(*args, **kwargs)
 
-def mileage(i):
-    """One ListMileageItem as the API sends it. Starts from the smallest valid instance of the GENERATED model,
-    serialized under its wire names, so a property the spec makes required (roundTrip broke the 11-30 release,
-    `_from_openapi_data() missing 'round_trip'`) is in the stub without editing this file."""
-    from crossly.api_client import ApiClient
-    from crossly.models import ListMileageItem
+# One ListMileageItem as the API sends it: the smallest valid instance of the GENERATED model, serialized under its
+# wire names, so a property the spec makes required (roundTrip broke the 11-30 release, `_from_openapi_data()
+# missing 'round_trip'`) is in the stub without editing this file. Built here, once: importing crossly.models
+# (thousands of modules) inside the stub's handler outlasts the facade's 5 s timeout and the client retries.
+from crossly.api_client import ApiClient  # noqa: E402
+from crossly.models import ListMileageItem  # noqa: E402
 
-    row = ApiClient.sanitize_for_serialization(minimal_model(ListMileageItem))
+MILEAGE_ROW = ApiClient.sanitize_for_serialization(minimal_model(ListMileageItem))
+
+
+def mileage(i):
+    row = dict(MILEAGE_ROW)
     row.update({"id": "m{}".format(i), "date": "2026-01-0{}".format(i), "createdAt": "2026-01-01T00:00:00Z",
                 "userId": "u1", "miles": "12.5", "purpose": "sourcing"})
     return row

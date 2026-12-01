@@ -414,12 +414,19 @@ console.log(`  generator ${GEN_VERSION} on Java ${JAVA_MAJOR}\n`);
  *   kotlin  no `default` on array schemas: the 5.4.0 kotlin model template renders an array default as
  *           `arrayListOf(null, …)` (ArrayList<Nothing?>), which does not compile against a List<Item>?. The API
  *           applies the same default when the field is omitted, so the client loses nothing.
- *   csharp  no oneOf/anyOf with an array member: the 5.4.0 csharp-netcore union template names each member's
- *           getter after its type, and an array member gives `public List<string> GetList<string>()`, which does
- *           not parse (CS1001/CS1026; crossly-csharp's 11-30 release, `CreateStoreSettingImportRequestFamilies`).
- *           The API's emitter already inlines unions with no object member (generator-shapes.ts
- *           inlineScalarUnions); this covers a union that mixes an object with an array, which the emitter keeps.
- *           Such a union becomes an untyped value (`object` in C#) whose description lists what it accepts.
+ *   csharp  three shapes the 5.4.0 csharp-netcore templates do not compile (crossly-csharp's 11-30 release and
+ *           the forced release after it):
+ *           - a oneOf/anyOf with an array or a value-type (boolean, number, integer) member. The union template
+ *             names each member's getter after its type, so an array gives `GetList<string>()` (CS1001/CS1026,
+ *             `CreateStoreSettingImportRequestFamilies`), and null-checks each constructor argument with
+ *             `?? throw`, which a bool or decimal cannot take (CS0019, `UpdateListingRequestOverridesValueValue`).
+ *             Such a union becomes an untyped value (`object`) whose description lists what it accepts. The API's
+ *             emitter already inlines unions with no object member (generator-shapes.ts inlineScalarUnions); this
+ *             covers the ones mixing an object with such a member, which the emitter keeps.
+ *           - a `pattern` on a `format: uuid` string: the model is a Guid and the validator runs Regex.Match on
+ *             it (CS1503). Guid parsing already validates the value, so the pattern goes.
+ *           - an `integer` with no format whose bounds pass int32 (`maximum: 9007199254740991`, 1e10 cents): the
+ *             property is an int and the bound a constant that does not fit (CS0221). Such an integer is int64.
  */
 const groupParameters = (spec) => {
   let n = 0;
@@ -458,10 +465,11 @@ const SPEC_NORMALIZERS = {
       if (Array.isArray(s.enum)) return s.enum.map((v) => JSON.stringify(v)).join(' | ');
       return s.type ?? (s.properties ? 'an object' : 'a value');
     };
-    // The untyped replacement for a union with an array member, or null to keep it.
+    const UNCOMPILABLE = new Set(['array', 'boolean', 'number', 'integer']);
+    // The untyped replacement for a union the template cannot compile, or null to keep it.
     const untyped = (s) => {
       const members = s?.oneOf ?? s?.anyOf;
-      if (!Array.isArray(members) || !members.some((m) => target(m)?.type === 'array')) return null;
+      if (!Array.isArray(members) || !members.some((m) => UNCOMPILABLE.has(target(m)?.type))) return null;
       const list = `Accepts ${members.map(kind).join(', or ')}.`;
       const description = typeof s.description === 'string' ? `${s.description} ${list}` : list;
       return { description, ...(s.nullable === true ? { nullable: true } : {}) };
@@ -472,23 +480,38 @@ const SPEC_NORMALIZERS = {
       if (u) replaced.set(name, u);
     }
     for (const name of replaced.keys()) delete schemas[name];
-    let n = replaced.size;
+    let unions = replaced.size;
+    let patterns = 0;
+    let int64 = 0;
+    const INT32 = 2147483647;
     const walk = (o) => {
       if (Array.isArray(o)) return o.forEach(walk);
       if (!o || typeof o !== 'object') return;
+      if (o.type === 'string' && o.format === 'uuid' && 'pattern' in o) {
+        delete o.pattern;
+        patterns++;
+      }
+      if (
+        o.type === 'integer' &&
+        !o.format &&
+        [o.maximum, o.minimum].some((b) => typeof b === 'number' && Math.abs(b) > INT32)
+      ) {
+        o.format = 'int64';
+        int64++;
+      }
       for (const [k, v] of Object.entries(o)) {
         if (k === 'example' || k === 'examples' || k === 'default' || k === 'enum') continue;
         const name = typeof v?.$ref === 'string' ? v.$ref.split('/').pop() : null;
         const inline = name && replaced.has(name) ? structuredClone(replaced.get(name)) : untyped(v);
         if (inline) {
-          if (!name) n++;
+          if (!name) unions++;
           o[k] = inline;
         } else walk(v);
       }
     };
     walk(spec.paths);
     walk(spec.components);
-    return `${n} union(s) with an array member made untyped`;
+    return `${unions} union(s) made untyped, ${patterns} uuid pattern(s) dropped, ${int64} integer(s) made int64`;
   },
 };
 let normalizedDir = null;
