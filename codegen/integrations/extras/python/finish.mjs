@@ -65,7 +65,7 @@ const S = {
       'inventory, analytics and signed webhooks.',
     ],
     credential:
-      'It authenticates with a Personal Access Token (`crossly_pat_…`, Crossly → Settings → Developer) or a seller OAuth token.',
+      'It authenticates with a Personal Access Token (`crossly_pat_…`, Crossly → Settings → API & developers → Personal access tokens) or a seller OAuth token.',
     call: [
       'import os',
       'from crossly.client import Crossly',

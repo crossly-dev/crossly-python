@@ -27,7 +27,7 @@ Generated from the public OpenAPI specs and released automatically when they cha
 | seller | your store: listings, crossposting, orders, analytics | `pip install crossly` |
 | buyer | shopping: cart, orders, wishlists, offers, cashback | `pip install crossly-buyer` |
 
-Make a first call with the seller client (a Personal Access Token is in Crossly under Settings → Developer; see
+Make a first call with the seller client (a Personal Access Token is in Crossly under Settings → API & developers → Personal access tokens; see
 [Two clients, two credentials](#two-clients-two-credentials)):
 
 ```python
@@ -52,7 +52,7 @@ integer cents. A failed call raises `crossly.client.CrosslyError`, a `crossly.Ap
 
 | client | credential |
 |---|---|
-| seller | a Personal Access Token (`crossly_pat_…`, Settings → Developer) or a seller OAuth token |
+| seller | a Personal Access Token (`crossly_pat_…`, Settings → API & developers → Personal access tokens) or a seller OAuth token |
 | buyer | a buyer OAuth token (an Atlas access token) with `buyer:*` scopes; a seller token is refused |
 
 They are not interchangeable: a seller token is refused by the buyer API and the reverse, even for the same
