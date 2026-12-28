@@ -1,0 +1,27 @@
+{
+  "repo": "https://github.com/crossly-dev/crossly-python",
+  "pages": "docs",
+  "readme": "docs/README.md",
+  "registry": "PyPI",
+  "models": {
+    "files": "*/model/*/*.py",
+    "declares": "^class (\\w+)\\("
+  },
+  "examples": true,
+  "sides": {
+    "seller": {
+      "package": "crossly",
+      "url": "https://pypi.org/project/crossly/",
+      "install": "pip install crossly",
+      "import": "import crossly",
+      "modelsIn": "`crossly.model`"
+    },
+    "buyer": {
+      "package": "crossly-buyer",
+      "url": "https://pypi.org/project/crossly-buyer/",
+      "install": "pip install crossly-buyer",
+      "import": "import crossly_buyer",
+      "modelsIn": "`crossly_buyer.model`"
+    }
+  }
+}

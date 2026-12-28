@@ -6,26 +6,38 @@ repository already has, so a release that regenerates seller/ and buyer/ needs n
     index.md                  README.md
     changelog.md              CHANGELOG.md
     <side>/index.md           the package, its API classes, where the models are, authorization
-    <side>/endpoints.md       the endpoint table of <side>/docs/README.md
-    <side>/models.md          every model class of <side>/<package>/models/__init__.py, linked to its source
-    <side>/<Name>Api.md       <side>/docs/<Name>Api.md
+    <side>/endpoints.md       the endpoint table of the generator's README
+    <side>/models.md          every model of the package, linked to its source file (when site.json says where)
+    <side>/<Name>Api.md       the generated page of one API class
 
 The navigation is built from the same listing, so a new API class gets its page and its entry by itself.
 
-The generated Markdown is written to be read on GitHub. Three things are changed on the way in:
-  - links: `../README.md…` (the generator's "back to" links, which assume its README sits one level up) go to the
-    pages above; README links to files that are not pages go to GitHub;
-  - headings: every method is a `# **name**` heading, a second, third, … page title; they become `##`, and
-    the `###` headings under each method (Example, Parameters, …) are kept out of the search index;
-  - placeholders such as `<domain>` in prose, which a browser would swallow as an unknown tag, are escaped.
+This file is the same in every Crossly SDK repository. What differs between languages is in docs/site.json: where
+the generator writes its API pages and its README, where the model sources are, how the package is installed.
+
+The generated Markdown is written to be read on GitHub. These things are changed on the way in, whichever
+generator wrote it:
+  - links: `../README.md…` (the generator's "back to" links, which assume its README sits above the page) go to
+    the pages above; an authorization link to a scheme the generator's README has no section for goes to the
+    package page; the README's links into the API pages lose the folder; README links to files that are not
+    pages go to GitHub;
+  - anchors: a link to a method (`OrdersApi.md#getOrder`) is written the way the heading's id is (lowercase), and
+    the `<a name="…"></a>` lines some generators put above a heading are dropped (the heading has the id);
+  - headings: a method that is a `# **name**` heading, a second, third, … page title, becomes `##`, and the
+    `###` and `####` headings under each method (Example, Parameters, …) are kept out of the search index;
+  - placeholders such as `<domain>` and types such as `List<String>` in prose, which a browser would swallow as an
+    unknown tag, are escaped.
 
 Managed by tools/sdk-repo/seed.mjs in the Crossly monorepo: edits here are overwritten on the next seed.
 """
 
 from __future__ import annotations
 
+import json
 import logging
+import posixpath
 import re
+import unicodedata
 from pathlib import Path
 
 from mkdocs.exceptions import PluginError
@@ -34,8 +46,12 @@ from mkdocs.structure.files import File
 log = logging.getLogger("mkdocs.hooks.crossly")
 
 ROOT = Path(__file__).resolve().parent.parent
-REPO = "https://github.com/crossly-dev/crossly-python"
+SITE = json.loads((ROOT / "docs" / "site.json").read_text(encoding="utf-8"))
+REPO = SITE["repo"]
 BRANCH = "main"
+# Inside seller/ and buyer/: the folder of the generated API pages, and the generator's README.
+PAGES = SITE["pages"].strip("/")
+README = SITE["readme"].strip("/")
 SIDES = (("seller", "Seller"), ("buyer", "Buyer"))
 LINKS = (
     ("Crossly docs", "https://crossly.net/docs"),
@@ -49,13 +65,35 @@ HTML_TAGS = frozenset(
 )
 _INLINE = re.compile(r"(`+)(.+?)\1|<(/?)([A-Za-z][\w.-]*)([^<>`\n]*)>")
 _MD_LINK = re.compile(r"\]\(([^)\s]+)\)")
-_METHOD_HEADING = re.compile(r"^# (\*\*.+\*\*)\s*$")
-_SUB_HEADING = re.compile(r"^### ([A-Za-z][A-Za-z ]*?)\s*$")
-_MODEL_IMPORT =re.compile(r"^from \S+\.model\.(\w+)\.(\w+) import (\w+)\s*$")
+# A method's heading, as the generators write it: `# **name**`, `## name` or ``## `name()` ``.
+_METHOD_HEADING = re.compile(r"^(?:# \*\*(.+)\*\*|## `?(\w+)(?:\(\))?`?)\s*$")
+_SUB_HEADING = re.compile(r"^(#{3,4}) ([A-Za-z][\w ]*?)\s*$")
+_NAME_ANCHOR = re.compile(r'^<a name="[^"]*"></a>\s*$')
+_README_ABOVE = re.compile(r"^(?:\.\./)+README\.md$")
+_README_LINK = re.compile(r"\]\((?:\.\./)+README\.md#([^)\s]+)\)")
+# Where the API description under the generator's README title ends, and the paragraphs before it that are not it.
+_BOILERPLATE = re.compile(r"^(?:This [^\n]{1,40} is automatically generated|\*Automatically generated|<a name=)", re.M)
+_INTRO_NOISE = re.compile(r"^(?:Crossly \w+ API\n- API version|\w+ - the \w+ gem for )")
+
+# A link to another Markdown file, with its text: the generators link a few types to model pages they do not write.
+_PAGE_LINK = re.compile(r"\[((?:[^\[\]]|\[[^\[\]]*\])*)\]\(([^)\s#]+\.md)(?:#[^)\s]*)?\)")
+# The section of the home page (the repository's README) that says which credential each client takes.
+CREDENTIALS = "Two clients, two credentials"
+
+# What was changed that a reader of the build log should know, per side: authorization links to a scheme the
+# generator's README has no section for, and links to model pages that are not in the repository (text kept).
+_RETARGETED: dict[str, int] = {}
+_UNLINKED: dict[str, int] = {}
 
 
 def _read(path: Path) -> str:
     return path.read_text(encoding="utf-8").replace("\r\n", "\n")
+
+
+def _slug(text: str) -> str:
+    """The id Markdown's toc extension gives a heading with this text."""
+    text = unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode("ascii")
+    return re.sub(r"[-\s]+", "-", re.sub(r"[^\w\s-]", "", text).strip().lower())
 
 
 def _prose(text: str, line_fn) -> str:
@@ -76,7 +114,12 @@ def _escape_placeholders(line: str) -> str:
             return m.group(0)
         return f"&lt;{m.group(3)}{m.group(4)}{m.group(5)}&gt;"
 
-    return _INLINE.sub(sub, line)
+    # Again until nothing changes: in `Map<String, List<String>>` the inner type is escaped first, then the outer.
+    while True:
+        escaped = _INLINE.sub(sub, line)
+        if escaped == line:
+            return line
+        line = escaped
 
 
 def _relink(line: str, resolve) -> str:
@@ -89,20 +132,27 @@ def _relink(line: str, resolve) -> str:
     return _MD_LINK.sub(sub, line)
 
 
+def _method_link(path: str, fragment: str) -> str:
+    """A link to a method of an API page: the fragment as the heading's id is written."""
+    if not fragment:
+        return path
+    return f"{path}#{_slug(fragment)}" if path.endswith(".md") else f"{path}#{fragment}"
+
+
 def _from_readme(target: str) -> str:
     """A relative link in the root README or CHANGELOG: a page of the site when there is one, else the file on GitHub."""
     path, _, fragment = target.partition("#")
-    fragment = f"#{fragment}" if fragment else ""
     clean = path.strip("/")
     if clean == "CHANGELOG.md":
-        return f"changelog.md{fragment}"
+        return f"changelog.md#{fragment}" if fragment else "changelog.md"
     if clean == "README.md":
-        return f"index.md{fragment}"
+        return f"index.md#{fragment}" if fragment else "index.md"
     for side, _label in SIDES:
-        if clean in (f"{side}/docs", f"{side}/docs/README.md", f"{side}/README.md"):
+        if clean in (f"{side}/{PAGES}", f"{side}/{PAGES}/README.md", f"{side}/{README}", f"{side}/README.md"):
             return f"{side}/index.md"
-        if clean.startswith(f"{side}/docs/") and (ROOT / clean).is_file():
-            return f"{side}/{clean.rsplit('/', 1)[1]}{fragment}"
+        if clean.startswith(f"{side}/{PAGES}/") and (ROOT / clean).is_file():
+            return _method_link(f"{side}/{clean.rsplit('/', 1)[1]}", fragment)
+    fragment = f"#{fragment}" if fragment else ""
     if (ROOT / clean).is_dir():
         return f"{REPO}/tree/{BRANCH}/{clean}{fragment}"
     if (ROOT / clean).is_file():
@@ -110,38 +160,76 @@ def _from_readme(target: str) -> str:
     return target  # not in the repository: left as written, so the strict build reports it
 
 
-def _from_api_page(target: str) -> str:
-    """A relative link in <side>/docs/*.md. Links between the API pages already resolve and are kept."""
+def _from_generator_readme(target: str) -> str:
+    """A relative link in the generator's README, which sits in <side>/ while its API pages are in <side>/<PAGES>/."""
     path, _, fragment = target.partition("#")
-    if path != "../README.md":
-        return target
-    if fragment == "documentation-for-api-endpoints":
-        return "endpoints.md"
-    if fragment == "documentation-for-models":
-        return "models.md"
-    # Section anchors of the generator's README (the authorization schemes) are on the index page; ids are lowercase.
-    return f"index.md#{fragment.lower()}" if fragment else "index.md"
+    folder = posixpath.relpath(PAGES, posixpath.dirname(README) or ".")
+    path = posixpath.normpath(path) if path else path  # one generator writes `doc//OrdersApi.md`
+    if folder != "." and path.startswith(f"{folder}/"):
+        path = path[len(folder) + 1 :]
+    return _method_link(path, fragment)
 
 
-def _api_page(text: str) -> str:
-    method = ["page"]
+def _api_page(text: str, side: str, names: set, anchors: set, has_models: bool, credentials: str) -> tuple[str, int]:
+    """One generated API page as a page of the site, and the number of methods on it."""
 
-    def line_fn(line: str) -> str:
+    def unlink(m: re.Match) -> str:
+        target = m.group(2)
+        if _README_ABOVE.match(target) or target in names:
+            return m.group(0)
+        _UNLINKED[side] = _UNLINKED.get(side, 0) + 1
+        return m.group(1)
+
+    def resolve(target: str) -> str:
+        path, _, fragment = target.partition("#")
+        if not _README_ABOVE.match(path):
+            return _method_link(path, fragment)  # links between the API pages already resolve
+        slug = fragment.lower()
+        if slug in ("documentation-for-api-endpoints", "endpoints"):
+            return "endpoints.md"
+        if slug in ("documentation-for-models", "models"):
+            return "models.md" if has_models else "index.md#models"
+        if not fragment:
+            return "index.md"
+        # Section anchors of the generator's README (the authorization schemes) are on the index page; ids are
+        # lowercase. A scheme the README has no section for (some generators write none) goes to where the
+        # credentials are explained.
+        if slug in anchors:
+            return f"index.md#{slug}"
+        _RETARGETED[side] = _RETARGETED.get(side, 0) + 1
+        return "index.md#authorization" if "authorization" in anchors else credentials
+
+    out, fence, method, methods = [], False, "page", 0
+    for i, line in enumerate(text.split("\n")):
+        if line.lstrip().startswith("```"):
+            fence = not fence
+            out.append(line)
+            continue
+        if fence:
+            out.append(line)
+            continue
+        if _NAME_ANCHOR.match(line):
+            continue
         m = _METHOD_HEADING.match(line)
         if m:
-            method[0] = m.group(1).strip("*")
-            return f"## {m.group(1)}"
+            methods += 1
+            method = m.group(1) or m.group(2)
+            out.append(f"## **{m.group(1)}**" if m.group(1) else line.rstrip())
+            continue
         m = _SUB_HEADING.match(line)
         if m:
             # Example, Parameters, Return type, … repeat under every method. Written as HTML with
             # data-search-exclude, the search index holds one entry per method (name, signature, description)
             # instead of seven, and none of the example code.
-            slug = re.sub(r"[^a-z0-9]+", "-", m.group(1).lower()).strip("-")
-            return f'<h3 id="{method[0]}-{slug}" data-search-exclude>{m.group(1)}</h3>'
+            tag, title = f"h{len(m.group(1))}", m.group(2)
+            slug = re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-")
+            out.append(f'<{tag} id="{method}-{slug}" data-search-exclude>{title}</{tag}>')
+            continue
+        if i == 0 and line.startswith("# \\"):
+            line = "# " + line[3:]  # `# \OrdersApi`: the generator's escape shows as a backslash
         line = line.replace("[[Back to top]](#) ", "").replace("[[Back to top]](#)", "")
-        return _escape_placeholders(_relink(line, _from_api_page))
-
-    return _prose(text, line_fn)
+        out.append(_escape_placeholders(_relink(_PAGE_LINK.sub(unlink, line), resolve)))
+    return "\n".join(out), methods
 
 
 def _sections(text: str):
@@ -159,70 +247,97 @@ def _sections(text: str):
     return "\n".join(intro), [(title, "\n".join(body).strip()) for title, body in sections]
 
 
-def _package(side: str) -> dict:
-    """What <side>/ holds: distribution name and version (setup.py), the import package, its API pages."""
-    base = ROOT / side
-    docs = base / "docs"
-    pages = sorted(p for p in docs.glob("*.md") if p.name != "README.md") if docs.is_dir() else []
-    if not pages or not (docs / "README.md").is_file():
-        raise PluginError(f"{side}/docs has no generated API pages: the documentation site cannot be built")
-    setup = _read(base / "setup.py") if (base / "setup.py").is_file() else ""
-    name = re.search(r'^NAME = "([^"]+)"', setup, re.M)
-    version = re.search(r'^VERSION = "([^"]+)"', setup, re.M)
-    modules = sorted(p.parent.parent.name for p in base.glob("*/api/__init__.py"))
-    return {
-        "side": side,
-        "pages": pages,
-        "name": name.group(1) if name else None,
-        "version": version.group(1) if version else None,
-        "module": modules[0] if modules else None,
-    }
+def _section(sections, *titles):
+    """The index of the first section with one of these titles (compared in lowercase), or None."""
+    for i, (title, _body) in enumerate(sections):
+        if title.lower() in titles:
+            return i
+    return None
 
 
-def _models(pkg: dict):
-    """{area: [(Class, path in the repository)]} from the package's models/__init__.py, which imports every model."""
+def _version() -> str | None:
+    """The released version: the release workflow writes it to codegen/state.json before it generates."""
+    state = ROOT / "codegen" / "state.json"
+    return json.loads(_read(state)).get("version") if state.is_file() else None
+
+
+def _models(side: str):
+    """{area: [(Model, path in the repository)]} from the model source files, or None when site.json names none."""
+    spec = SITE.get("models")
+    if not spec:
+        return None
+    declares = re.compile(spec["declares"], re.M) if spec.get("declares") else None
     areas: dict[str, list[tuple[str, str]]] = {}
-    if not pkg["module"]:
-        return areas
-    index = ROOT / pkg["side"] / pkg["module"] / "models" / "__init__.py"
-    if not index.is_file():
-        return areas
-    for line in _read(index).split("\n"):
-        m = _MODEL_IMPORT.match(line)
-        if m:
-            area, module, cls = m.groups()
-            areas.setdefault(area, []).append((cls, f"{pkg['side']}/{pkg['module']}/model/{area}/{module}.py"))
+    for path in (ROOT / side).glob(spec["files"]):
+        if path.stem in ("__init__", "mod"):
+            continue
+        name = path.stem
+        if declares:
+            # The file is not named after the model (snake_case): its first declaration is.
+            m = declares.search(_read(path))
+            name = m.group(1) if m else name
+        areas.setdefault(path.parent.name, []).append((name, path.relative_to(ROOT).as_posix()))
+    if not areas:
+        raise PluginError(f"{side}/{spec['files']} matches no model source file: the models page cannot be built")
     return areas
 
 
-def _side_pages(pkg: dict, label: str) -> dict[str, str]:
-    side = pkg["side"]
-    intro, sections = _sections(_read(ROOT / side / "docs" / "README.md"))
-    by_title = dict(sections)
-    titles = [t for t, _ in sections]
+def _side_pages(side: str, label: str, credentials: str) -> tuple[dict[str, str], list]:
+    """The pages of one package ({path under the docs dir: Markdown}) and its part of the navigation."""
+    about = SITE["sides"][side]
+    folder = ROOT / side / PAGES
+    readme = ROOT / side / README
+    pages = sorted(p for p in folder.glob("*.md") if p.name != "README.md") if folder.is_dir() else []
+    if not pages or not readme.is_file():
+        raise PluginError(f"{side}/{PAGES} has no generated API pages: the documentation site cannot be built")
+    intro, sections = _sections(_read(readme))
+    texts = [(page, _read(page)) for page in pages]
+    areas = _models(side)
     out: dict[str, str] = {}
 
-    counts = []
-    for page in pkg["pages"]:
-        text = _read(page)
-        out[f"{side}/{page.name}"] = _api_page(text)
-        counts.append((page.stem, sum(1 for line in text.split("\n") if _METHOD_HEADING.match(line))))
+    # Authorization: the section's own `###` headings are the schemes, or (other generators) the `##` sections
+    # after it that the API pages link to by name.
+    authorization, anchors = [], set()
+    linked = {_slug(f) for _page, text in texts for f in _README_LINK.findall(text)}
+    at = _section(sections, "documentation for authorization", "authorization")
+    if at is not None:
+        body = _prose(sections[at][1], lambda l: "" if _NAME_ANCHOR.match(l) else _escape_placeholders(l))
+        authorization += ["## Authorization", "", body, ""]
+        anchors.add("authorization")
+        anchors.update(_slug(h) for h in re.findall(r"^### (.+?)\s*$", body, re.M))
+        for title, scheme in sections[at + 1 :]:
+            if _slug(title) not in linked:
+                break
+            authorization += [f"### {title}", "", _prose(scheme, _escape_placeholders), ""]
+            anchors.add(_slug(title))
+
+    counts, names = [], {page.name for page in pages}
+    for page, text in texts:
+        out[f"{side}/{page.name}"], methods = _api_page(text, side, names, anchors, areas is not None, credentials)
+        counts.append((page.stem, methods))
 
     # The API description the generator puts under its README title, up to its own boilerplate.
     description = intro.split("\n", 1)[1] if intro.startswith("# ") and "\n" in intro else ""
-    description = description.split("This Python package is automatically generated", 1)[0].strip()
+    description = _BOILERPLATE.split(description, 1)[0].strip()
+    description = "\n\n".join(p for p in re.split(r"\n\s*\n", description) if not _INTRO_NOISE.match(p.strip()))
+    description = _prose(description, _escape_placeholders)
 
+    version = _version()
     facts = []
-    if pkg["name"]:
-        version = f" {pkg['version']}" if pkg["version"] else ""
-        facts.append(f"| Package | [`{pkg['name']}`](https://pypi.org/project/{pkg['name']}/){version} on PyPI |")
-        facts.append(f"| Install | `pip install {pkg['name']}` |")
-    if pkg["module"]:
-        facts.append(f"| Import | `import {pkg['module']}` |")
+    if about.get("package"):
+        released = f" {version}" if version else ""
+        facts.append(f"| Package | [`{about['package']}`]({about['url']}){released} on {SITE['registry']} |")
+    elif version:
+        facts.append(f"| Version | {version} |")
+    if about.get("install"):
+        facts.append(f"| Install | `{about['install'].replace('|', chr(92) + '|')}` |")
+    if about.get("import"):
+        facts.append(f"| Import | `{about['import']}` |")
     facts.append(f"| Source | [{side}/]({REPO}/tree/{BRANCH}/{side}) |")
 
-    areas = _models(pkg)
-    model_count = sum(len(v) for v in areas.values())
+    model_count = sum(len(v) for v in areas.values()) if areas else 0
+    methods = f"{len(counts)} API classes, {sum(n for _, n in counts)} methods. Each class has a page with every method"
+    table = "[All endpoints](endpoints.md) is one table of every method and its HTTP request."
     index = [
         f"# {label} API reference",
         "",
@@ -237,8 +352,12 @@ def _side_pages(pkg: dict, label: str) -> dict[str, str]:
         "",
         "## APIs",
         "",
-        f"{len(counts)} API classes, {sum(n for _, n in counts)} methods. Each class has a page with every method, its",
-        "parameters and an example; [All endpoints](endpoints.md) is one table of every method and its HTTP request.",
+        # Not every generator writes an example per method (site.json: examples).
+        *(
+            [f"{methods}, its", f"parameters and an example; {table}"]
+            if SITE.get("examples", True)
+            else [f"{methods} and its", f"parameters; {table}"]
+        ),
         "",
         "| Class | Methods |",
         "|---|---|",
@@ -249,33 +368,34 @@ def _side_pages(pkg: dict, label: str) -> dict[str, str]:
     ]
     if model_count:
         index += [f"{model_count} model classes in {len(areas)} areas: [All models](models.md), each linked to its source.", ""]
-    if by_title.get("Where things are"):
-        index += [_prose(by_title["Where things are"], _escape_placeholders), ""]
-    if "Documentation For Authorization" in titles:
-        # The schemes are the sections between this heading and "Author"; the API pages link to them by name.
-        start = titles.index("Documentation For Authorization")
-        end = titles.index("Author") if "Author" in titles[start:] else len(titles)
-        index += ["## Authorization", "", by_title["Documentation For Authorization"], ""]
-        for title, body in sections[start + 1 : end]:
-            index += [f"### {title}", "", _prose(body, _escape_placeholders), ""]
+    where = _section(sections, "where things are")
+    if where is not None and sections[where][1]:
+        index += [_prose(sections[where][1], _escape_placeholders), ""]
+    index += authorization
     out[f"{side}/index.md"] = "\n".join(index)
 
-    endpoints = by_title.get("Documentation for API Endpoints")
-    if not endpoints:
-        raise PluginError(f"{side}/docs/README.md has no 'Documentation for API Endpoints' section")
-    out[f"{side}/endpoints.md"] = f"# All {side} endpoints\n\n" + _prose(endpoints, _escape_placeholders) + "\n"
+    endpoints = _section(sections, "documentation for api endpoints", "api endpoints")
+    if endpoints is None or not sections[endpoints][1]:
+        raise PluginError(f"{side}/{README} has no 'Documentation for API Endpoints' section")
+    rows = _prose(sections[endpoints][1], lambda l: _escape_placeholders(_relink(l, _from_generator_readme)))
+    out[f"{side}/endpoints.md"] = f"# All {side} endpoints\n\n" + rows + "\n"
 
-    models = [
-        f"# {label} models",
-        "",
-        f"{model_count} model classes in `{pkg['module']}.model`, by area. Each name links to its source file.",
-        "",
-    ]
-    for area in sorted(areas):
-        models += [f"## {area}", ""]
-        models += [" · ".join(f"[`{cls}`]({REPO}/blob/{BRANCH}/{path})" for cls, path in sorted(areas[area])), ""]
-    out[f"{side}/models.md"] = "\n".join(models)
-    return out
+    nav = [f"{side}/index.md", {"All endpoints": f"{side}/endpoints.md"}]
+    if areas:
+        inside = f" in {about['modelsIn']}" if about.get("modelsIn") else ""
+        models = [
+            f"# {label} models",
+            "",
+            f"{model_count} model classes{inside}, by area. Each name links to its source file.",
+            "",
+        ]
+        for area in sorted(areas):
+            models += [f"## {area}", ""]
+            models += [" · ".join(f"[`{cls}`]({REPO}/blob/{BRANCH}/{path})" for cls, path in sorted(areas[area])), ""]
+        out[f"{side}/models.md"] = "\n".join(models)
+        nav.append({"All models": f"{side}/models.md"})
+    nav += [{page.stem: f"{side}/{page.name}"} for page in pages]
+    return out, nav
 
 
 def _site() -> tuple[dict[str, str], list]:
@@ -285,19 +405,12 @@ def _site() -> tuple[dict[str, str], list]:
         "changelog.md": _prose(_read(ROOT / "CHANGELOG.md"), lambda l: _escape_placeholders(_relink(l, _from_readme))),
     }
     nav: list = [{"Home": "index.md"}]
+    home = [line for line in pages["index.md"].split("\n") if line.startswith("## ")]
+    credentials = f"../index.md#{_slug(CREDENTIALS)}" if f"## {CREDENTIALS}" in home else "index.md"
     for side, label in SIDES:
-        pkg = _package(side)
-        pages.update(_side_pages(pkg, label))
-        nav.append(
-            {
-                f"{label} API reference": [
-                    f"{side}/index.md",
-                    {"All endpoints": f"{side}/endpoints.md"},
-                    {"All models": f"{side}/models.md"},
-                    *({p.stem: f"{side}/{p.name}"} for p in pkg["pages"]),
-                ]
-            }
-        )
+        side_pages, side_nav = _side_pages(side, label, credentials)
+        pages.update(side_pages)
+        nav.append({f"{label} API reference": side_nav})
     nav.append({"Changelog": "changelog.md"})
     nav += [{title: url} for title, url in LINKS]
     return pages, nav
@@ -316,4 +429,8 @@ def on_files(files, config):
     for src_uri, content in _PAGES.items():
         files.append(File.generated(config, src_uri, content=content))
     log.info("crossly docs: %d pages generated from README.md, CHANGELOG.md and the seller/buyer docs", len(_PAGES))
+    for side, count in sorted(_RETARGETED.items()):
+        log.info("crossly docs: %s: %d authorization links to a scheme the README has no section for", side, count)
+    for side, count in sorted(_UNLINKED.items()):
+        log.info("crossly docs: %s: %d links to model pages that are not in the repository (text kept)", side, count)
     return files
