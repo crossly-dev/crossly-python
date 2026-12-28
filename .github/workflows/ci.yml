@@ -36,3 +36,36 @@ jobs:
           python -m build seller --outdir dist
           python -m build buyer --outdir dist
           python -m twine check --strict dist/*
+
+  # The documentation site (mkdocs.yml, docs/): the build Read the Docs runs for https://crossly.readthedocs.io/.
+  docs:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: docs site, built as Read the Docs builds it (pinned, strict)
+        env:
+          READTHEDOCS_CANONICAL_URL: https://crossly.readthedocs.io/en/latest/
+        run: |
+          python -m venv "$RUNNER_TEMP/rtd-venv"
+          . "$RUNNER_TEMP/rtd-venv/bin/activate"
+          python -m pip install -q --upgrade --no-cache-dir pip setuptools
+          python -m pip install -q --upgrade --no-cache-dir mkdocs
+          python -m pip install -q --exists-action=w --no-cache-dir -r docs/requirements.txt
+          python --version
+          python -m pip freeze --exclude setuptools | sort -f > "$RUNNER_TEMP/rtd-installed.txt"
+          cat "$RUNNER_TEMP/rtd-installed.txt"
+          python -m mkdocs build --clean --site-dir "$RUNNER_TEMP/rtd-html" --config-file mkdocs.yml --strict
+          pages=$(find "$RUNNER_TEMP/rtd-html" -name '*.html' ! -name 404.html | wc -l)
+          sources=$(ls seller/docs/*.md buyer/docs/*.md | wc -l)
+          echo "pages built: $pages (from $sources generated API files, README.md and CHANGELOG.md)"
+          du -sh "$RUNNER_TEMP/rtd-html"
+          ls -l "$RUNNER_TEMP/rtd-html/search/search_index.json"
+          # Every generated API file is a page (the two docs/README.md become the index pages), plus home and changelog.
+          [ "$pages" -ge "$((sources + 2))" ] || { echo "::error::$pages pages for $sources generated files"; exit 1; }
+          grep -Ev '^[[:space:]]*(#|$)' docs/requirements.txt | sort -f > "$RUNNER_TEMP/rtd-pinned.txt"
+          diff "$RUNNER_TEMP/rtd-pinned.txt" "$RUNNER_TEMP/rtd-installed.txt" \
+            || { echo "::error::docs/requirements.txt (left) does not pin exactly what was installed (right)"; exit 1; }

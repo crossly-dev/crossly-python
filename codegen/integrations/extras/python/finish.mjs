@@ -174,6 +174,7 @@ setup(
     url="https://crossly.net",
     project_urls={
         "Documentation": "https://crossly.net/docs/api-quickstart",
+        "API reference": "https://crossly.readthedocs.io/",
         "Source": "${REPO_URL}",
         "Issues": "${REPO_URL}/issues",
         "Changelog": "${REPO_URL}/blob/main/CHANGELOG.md",
