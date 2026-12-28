@@ -58,8 +58,8 @@ class GetStorefrontResponseDataTheme(ModelNormal):
         ('font',): {
             'None': None,
             'SYSTEM': "system",
-            'ROUNDED': "rounded",
             'DISPLAY': "display",
+            'ROUNDED': "rounded",
             'MONO': "mono",
             'SERIF': "serif",
         },

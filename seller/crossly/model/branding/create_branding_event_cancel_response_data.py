@@ -80,15 +80,15 @@ class CreateBrandingEventCancelResponseData(ModelNormal):
         """
         lazy_import()
         return {
+            'config': ({str: (bool, date, datetime, dict, float, int, list, str, none_type)},),  # noqa: E501
+            'status': (str,),  # noqa: E501
             'id': (str,),  # noqa: E501
+            'kind': (str,),  # noqa: E501
             'created_at': (datetime,),  # noqa: E501
             'updated_at': (datetime,),  # noqa: E501
-            'status': (str,),  # noqa: E501
             'slug': (str,),  # noqa: E501
-            'kind': (str,),  # noqa: E501
             'title': (str,),  # noqa: E501
             'seller_user_id': (str,),  # noqa: E501
-            'config': ({str: (bool, date, datetime, dict, float, int, list, str, none_type)},),  # noqa: E501
             'view_count': (float,),  # noqa: E501
             'starts_at': (datetime,),  # noqa: E501
             'listing_ids': ([str],),  # noqa: E501
@@ -100,6 +100,7 @@ class CreateBrandingEventCancelResponseData(ModelNormal):
             'ticketing_enabled': (bool,),  # noqa: E501
             'check_in_enabled': (bool,),  # noqa: E501
             'reminders_sent': ([float],),  # noqa: E501
+            'cancelled_occurrences': ([str],),  # noqa: E501
             'description': (str, none_type,),  # noqa: E501
             'storefront_id': (str, none_type,),  # noqa: E501
             'capacity': (float, none_type,),  # noqa: E501
@@ -117,6 +118,8 @@ class CreateBrandingEventCancelResponseData(ModelNormal):
             'recurrence': ({str: (bool, date, datetime, dict, float, int, list, str, none_type)}, none_type,),  # noqa: E501
             'world_config': ({str: (bool, date, datetime, dict, float, int, list, str, none_type)}, none_type,),  # noqa: E501
             'world_ref': (CreateBrandingEventCancelResponseDataWorldRef,),  # noqa: E501
+            'calendoro_event_type_id': (str, none_type,),  # noqa: E501
+            'calendoro_storefront_id': (str, none_type,),  # noqa: E501
         }
 
     @cached_property
@@ -125,15 +128,15 @@ class CreateBrandingEventCancelResponseData(ModelNormal):
 
 
     attribute_map = {
+        'config': 'config',  # noqa: E501
+        'status': 'status',  # noqa: E501
         'id': 'id',  # noqa: E501
+        'kind': 'kind',  # noqa: E501
         'created_at': 'createdAt',  # noqa: E501
         'updated_at': 'updatedAt',  # noqa: E501
-        'status': 'status',  # noqa: E501
         'slug': 'slug',  # noqa: E501
-        'kind': 'kind',  # noqa: E501
         'title': 'title',  # noqa: E501
         'seller_user_id': 'sellerUserId',  # noqa: E501
-        'config': 'config',  # noqa: E501
         'view_count': 'viewCount',  # noqa: E501
         'starts_at': 'startsAt',  # noqa: E501
         'listing_ids': 'listingIds',  # noqa: E501
@@ -145,6 +148,7 @@ class CreateBrandingEventCancelResponseData(ModelNormal):
         'ticketing_enabled': 'ticketingEnabled',  # noqa: E501
         'check_in_enabled': 'checkInEnabled',  # noqa: E501
         'reminders_sent': 'remindersSent',  # noqa: E501
+        'cancelled_occurrences': 'cancelledOccurrences',  # noqa: E501
         'description': 'description',  # noqa: E501
         'storefront_id': 'storefrontId',  # noqa: E501
         'capacity': 'capacity',  # noqa: E501
@@ -162,6 +166,8 @@ class CreateBrandingEventCancelResponseData(ModelNormal):
         'recurrence': 'recurrence',  # noqa: E501
         'world_config': 'worldConfig',  # noqa: E501
         'world_ref': 'worldRef',  # noqa: E501
+        'calendoro_event_type_id': 'calendoroEventTypeId',  # noqa: E501
+        'calendoro_storefront_id': 'calendoroStorefrontId',  # noqa: E501
     }
 
     read_only_vars = {
@@ -171,19 +177,19 @@ class CreateBrandingEventCancelResponseData(ModelNormal):
 
     @classmethod
     @convert_js_args_to_python_args
-    def _from_openapi_data(cls, id, created_at, updated_at, status, slug, kind, title, seller_user_id, config, view_count, starts_at, listing_ids, location_type, rsvp_enabled, feature_on_storefront, notify_followers, cohost_user_ids, ticketing_enabled, check_in_enabled, reminders_sent, *args, **kwargs):  # noqa: E501
+    def _from_openapi_data(cls, config, status, id, kind, created_at, updated_at, slug, title, seller_user_id, view_count, starts_at, listing_ids, location_type, rsvp_enabled, feature_on_storefront, notify_followers, cohost_user_ids, ticketing_enabled, check_in_enabled, reminders_sent, cancelled_occurrences, *args, **kwargs):  # noqa: E501
         """CreateBrandingEventCancelResponseData - a model defined in OpenAPI
 
         Args:
+            config ({str: (bool, date, datetime, dict, float, int, list, str, none_type)}):
+            status (str):
             id (str):
+            kind (str):
             created_at (datetime):
             updated_at (datetime):
-            status (str):
             slug (str):
-            kind (str):
             title (str):
             seller_user_id (str):
-            config ({str: (bool, date, datetime, dict, float, int, list, str, none_type)}):
             view_count (float):
             starts_at (datetime):
             listing_ids ([str]):
@@ -195,6 +201,7 @@ class CreateBrandingEventCancelResponseData(ModelNormal):
             ticketing_enabled (bool):
             check_in_enabled (bool):
             reminders_sent ([float]):
+            cancelled_occurrences ([str]):
 
         Keyword Args:
             _check_type (bool): if True, values for parameters in openapi_types
@@ -244,6 +251,8 @@ class CreateBrandingEventCancelResponseData(ModelNormal):
             recurrence ({str: (bool, date, datetime, dict, float, int, list, str, none_type)}, none_type): [optional]  # noqa: E501
             world_config ({str: (bool, date, datetime, dict, float, int, list, str, none_type)}, none_type): [optional]  # noqa: E501
             world_ref (CreateBrandingEventCancelResponseDataWorldRef): [optional]  # noqa: E501
+            calendoro_event_type_id (str, none_type): [optional]  # noqa: E501
+            calendoro_storefront_id (str, none_type): [optional]  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)
@@ -271,15 +280,15 @@ class CreateBrandingEventCancelResponseData(ModelNormal):
         self._configuration = _configuration
         self._visited_composed_classes = _visited_composed_classes + (self.__class__,)
 
+        self.config = config
+        self.status = status
         self.id = id
+        self.kind = kind
         self.created_at = created_at
         self.updated_at = updated_at
-        self.status = status
         self.slug = slug
-        self.kind = kind
         self.title = title
         self.seller_user_id = seller_user_id
-        self.config = config
         self.view_count = view_count
         self.starts_at = starts_at
         self.listing_ids = listing_ids
@@ -291,6 +300,7 @@ class CreateBrandingEventCancelResponseData(ModelNormal):
         self.ticketing_enabled = ticketing_enabled
         self.check_in_enabled = check_in_enabled
         self.reminders_sent = reminders_sent
+        self.cancelled_occurrences = cancelled_occurrences
         for var_name, var_value in kwargs.items():
             if var_name not in self.attribute_map and \
                         self._configuration is not None and \
@@ -311,19 +321,19 @@ class CreateBrandingEventCancelResponseData(ModelNormal):
     ])
 
     @convert_js_args_to_python_args
-    def __init__(self, id, created_at, updated_at, status, slug, kind, title, seller_user_id, config, view_count, starts_at, listing_ids, location_type, rsvp_enabled, feature_on_storefront, notify_followers, cohost_user_ids, ticketing_enabled, check_in_enabled, reminders_sent, *args, **kwargs):  # noqa: E501
+    def __init__(self, config, status, id, kind, created_at, updated_at, slug, title, seller_user_id, view_count, starts_at, listing_ids, location_type, rsvp_enabled, feature_on_storefront, notify_followers, cohost_user_ids, ticketing_enabled, check_in_enabled, reminders_sent, cancelled_occurrences, *args, **kwargs):  # noqa: E501
         """CreateBrandingEventCancelResponseData - a model defined in OpenAPI
 
         Args:
+            config ({str: (bool, date, datetime, dict, float, int, list, str, none_type)}):
+            status (str):
             id (str):
+            kind (str):
             created_at (datetime):
             updated_at (datetime):
-            status (str):
             slug (str):
-            kind (str):
             title (str):
             seller_user_id (str):
-            config ({str: (bool, date, datetime, dict, float, int, list, str, none_type)}):
             view_count (float):
             starts_at (datetime):
             listing_ids ([str]):
@@ -335,6 +345,7 @@ class CreateBrandingEventCancelResponseData(ModelNormal):
             ticketing_enabled (bool):
             check_in_enabled (bool):
             reminders_sent ([float]):
+            cancelled_occurrences ([str]):
 
         Keyword Args:
             _check_type (bool): if True, values for parameters in openapi_types
@@ -384,6 +395,8 @@ class CreateBrandingEventCancelResponseData(ModelNormal):
             recurrence ({str: (bool, date, datetime, dict, float, int, list, str, none_type)}, none_type): [optional]  # noqa: E501
             world_config ({str: (bool, date, datetime, dict, float, int, list, str, none_type)}, none_type): [optional]  # noqa: E501
             world_ref (CreateBrandingEventCancelResponseDataWorldRef): [optional]  # noqa: E501
+            calendoro_event_type_id (str, none_type): [optional]  # noqa: E501
+            calendoro_storefront_id (str, none_type): [optional]  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)
@@ -409,15 +422,15 @@ class CreateBrandingEventCancelResponseData(ModelNormal):
         self._configuration = _configuration
         self._visited_composed_classes = _visited_composed_classes + (self.__class__,)
 
+        self.config = config
+        self.status = status
         self.id = id
+        self.kind = kind
         self.created_at = created_at
         self.updated_at = updated_at
-        self.status = status
         self.slug = slug
-        self.kind = kind
         self.title = title
         self.seller_user_id = seller_user_id
-        self.config = config
         self.view_count = view_count
         self.starts_at = starts_at
         self.listing_ids = listing_ids
@@ -429,6 +442,7 @@ class CreateBrandingEventCancelResponseData(ModelNormal):
         self.ticketing_enabled = ticketing_enabled
         self.check_in_enabled = check_in_enabled
         self.reminders_sent = reminders_sent
+        self.cancelled_occurrences = cancelled_occurrences
         for var_name, var_value in kwargs.items():
             if var_name not in self.attribute_map and \
                         self._configuration is not None and \

@@ -61,10 +61,10 @@ class ListWorkflowsItem(ModelNormal):
     allowed_values = {
         ('last_run_status',): {
             'None': None,
+            'RUNNING': "running",
             'CANCELLED': "cancelled",
             'FAILED': "failed",
             'QUEUED': "queued",
-            'RUNNING': "running",
             'WAITING': "waiting",
             'SUCCEEDED': "succeeded",
         },
@@ -89,13 +89,13 @@ class ListWorkflowsItem(ModelNormal):
         """
         lazy_import()
         return {
-            'id': (str,),  # noqa: E501
-            'name': (str,),  # noqa: E501
-            'active': (bool,),  # noqa: E501
-            'created_at': (str,),  # noqa: E501
-            'updated_at': (str,),  # noqa: E501
             'tags': ([str],),  # noqa: E501
             'version': (float,),  # noqa: E501
+            'id': (str,),  # noqa: E501
+            'active': (bool,),  # noqa: E501
+            'name': (str,),  # noqa: E501
+            'created_at': (str,),  # noqa: E501
+            'updated_at': (str,),  # noqa: E501
             'trigger_types': ([str],),  # noqa: E501
             'node_types': ([str],),  # noqa: E501
             'run_count': (float,),  # noqa: E501
@@ -114,13 +114,13 @@ class ListWorkflowsItem(ModelNormal):
 
 
     attribute_map = {
-        'id': 'id',  # noqa: E501
-        'name': 'name',  # noqa: E501
-        'active': 'active',  # noqa: E501
-        'created_at': 'createdAt',  # noqa: E501
-        'updated_at': 'updatedAt',  # noqa: E501
         'tags': 'tags',  # noqa: E501
         'version': 'version',  # noqa: E501
+        'id': 'id',  # noqa: E501
+        'active': 'active',  # noqa: E501
+        'name': 'name',  # noqa: E501
+        'created_at': 'createdAt',  # noqa: E501
+        'updated_at': 'updatedAt',  # noqa: E501
         'trigger_types': 'triggerTypes',  # noqa: E501
         'node_types': 'nodeTypes',  # noqa: E501
         'run_count': 'runCount',  # noqa: E501
@@ -140,17 +140,17 @@ class ListWorkflowsItem(ModelNormal):
 
     @classmethod
     @convert_js_args_to_python_args
-    def _from_openapi_data(cls, id, name, active, created_at, updated_at, tags, version, trigger_types, node_types, run_count, sparkline, *args, **kwargs):  # noqa: E501
+    def _from_openapi_data(cls, tags, version, id, active, name, created_at, updated_at, trigger_types, node_types, run_count, sparkline, *args, **kwargs):  # noqa: E501
         """ListWorkflowsItem - a model defined in OpenAPI
 
         Args:
-            id (str):
-            name (str):
-            active (bool):
-            created_at (str):
-            updated_at (str):
             tags ([str]):
             version (float): Bumps on every save; a save names the version it edited (optimistic concurrency).
+            id (str):
+            active (bool):
+            name (str):
+            created_at (str):
+            updated_at (str):
             trigger_types ([str]): Derived for list views: the trigger types and the node types in order.
             node_types ([str]):
             run_count (float):
@@ -220,13 +220,13 @@ class ListWorkflowsItem(ModelNormal):
         self._configuration = _configuration
         self._visited_composed_classes = _visited_composed_classes + (self.__class__,)
 
-        self.id = id
-        self.name = name
-        self.active = active
-        self.created_at = created_at
-        self.updated_at = updated_at
         self.tags = tags
         self.version = version
+        self.id = id
+        self.active = active
+        self.name = name
+        self.created_at = created_at
+        self.updated_at = updated_at
         self.trigger_types = trigger_types
         self.node_types = node_types
         self.run_count = run_count
@@ -251,17 +251,17 @@ class ListWorkflowsItem(ModelNormal):
     ])
 
     @convert_js_args_to_python_args
-    def __init__(self, id, name, active, created_at, updated_at, tags, version, trigger_types, node_types, run_count, sparkline, *args, **kwargs):  # noqa: E501
+    def __init__(self, tags, version, id, active, name, created_at, updated_at, trigger_types, node_types, run_count, sparkline, *args, **kwargs):  # noqa: E501
         """ListWorkflowsItem - a model defined in OpenAPI
 
         Args:
-            id (str):
-            name (str):
-            active (bool):
-            created_at (str):
-            updated_at (str):
             tags ([str]):
             version (float): Bumps on every save; a save names the version it edited (optimistic concurrency).
+            id (str):
+            active (bool):
+            name (str):
+            created_at (str):
+            updated_at (str):
             trigger_types ([str]): Derived for list views: the trigger types and the node types in order.
             node_types ([str]):
             run_count (float):
@@ -329,13 +329,13 @@ class ListWorkflowsItem(ModelNormal):
         self._configuration = _configuration
         self._visited_composed_classes = _visited_composed_classes + (self.__class__,)
 
-        self.id = id
-        self.name = name
-        self.active = active
-        self.created_at = created_at
-        self.updated_at = updated_at
         self.tags = tags
         self.version = version
+        self.id = id
+        self.active = active
+        self.name = name
+        self.created_at = created_at
+        self.updated_at = updated_at
         self.trigger_types = trigger_types
         self.node_types = node_types
         self.run_count = run_count

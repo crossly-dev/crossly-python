@@ -56,8 +56,8 @@ class GetWorldGameMineAssetsUsedResponseDataItems(ModelNormal):
 
     allowed_values = {
         ('kind',): {
-            'FILE': "file",
             'IMAGE': "image",
+            'FILE': "file",
             'TOOLBOX': "toolbox",
             'SCRIPT': "script",
             'SOUND': "sound",

@@ -56,8 +56,8 @@ class UpdateWorldSpaceRequest(ModelNormal):
 
     allowed_values = {
         ('membership',): {
-            'OPEN': "open",
             'REQUEST': "request",
+            'OPEN': "open",
             'INVITE': "invite",
         },
     }

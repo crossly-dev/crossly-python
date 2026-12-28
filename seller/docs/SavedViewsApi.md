@@ -61,11 +61,11 @@ with crossly.ApiClient(configuration) as api_client:
             photo=True,
             density="compact",
             mobile_meta=[
-                CreateSavedViewRequestLayoutMobileMetaItem("updated_at"),
+                CreateSavedViewRequestLayoutMobileMetaItem("tags"),
             ],
         ),
         is_default=True,
-        visibility="private",
+        visibility="store",
         pinned=True,
     ) # CreateSavedViewRequest | 
 
@@ -329,11 +329,11 @@ with crossly.ApiClient(configuration) as api_client:
             photo=True,
             density="compact",
             mobile_meta=[
-                CreateSavedViewRequestLayoutMobileMetaItem("updated_at"),
+                CreateSavedViewRequestLayoutMobileMetaItem("tags"),
             ],
         ),
         is_default=True,
-        visibility="private",
+        visibility="store",
         pinned=True,
         sort_order=3.14,
     ) # UpdateSavedViewRequest | 

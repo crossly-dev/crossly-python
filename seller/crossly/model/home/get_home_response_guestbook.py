@@ -30,8 +30,8 @@ from crossly.exceptions import ApiAttributeError
 
 
 def lazy_import():
-    from crossly.model.common.name_object import NameObject
-    globals()['NameObject'] = NameObject
+    from crossly.model.price.create_price_list_request import CreatePriceListRequest
+    globals()['CreatePriceListRequest'] = CreatePriceListRequest
 
 
 class GetHomeResponseGuestbook(ModelNormal):
@@ -81,7 +81,7 @@ class GetHomeResponseGuestbook(ModelNormal):
         lazy_import()
         return {
             'id': (str,),  # noqa: E501
-            'author': (NameObject,),  # noqa: E501
+            'author': (CreatePriceListRequest,),  # noqa: E501
             'body': (str,),  # noqa: E501
             'created_at': (str,),  # noqa: E501
             'mine': (bool,),  # noqa: E501
@@ -114,7 +114,7 @@ class GetHomeResponseGuestbook(ModelNormal):
 
         Args:
             id (str):
-            author (NameObject):
+            author (CreatePriceListRequest):
             body (str):
             created_at (str):
             mine (bool): You wrote it (so you are not offered \"report\" on your own words).
@@ -208,7 +208,7 @@ class GetHomeResponseGuestbook(ModelNormal):
 
         Args:
             id (str):
-            author (NameObject):
+            author (CreatePriceListRequest):
             body (str):
             created_at (str):
             mine (bool): You wrote it (so you are not offered \"report\" on your own words).

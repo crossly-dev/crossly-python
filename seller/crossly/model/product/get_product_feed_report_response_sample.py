@@ -56,13 +56,13 @@ class GetProductFeedReportResponseSample(ModelNormal):
 
     allowed_values = {
         ('availability',): {
-            'IN_STOCK': "in_stock",
             'OUT_OF_STOCK': "out_of_stock",
+            'IN_STOCK': "in_stock",
         },
         ('condition',): {
             'NEW': "new",
-            'REFURBISHED': "refurbished",
             'USED': "used",
+            'REFURBISHED': "refurbished",
         },
         ('gender',): {
             'None': None,

@@ -58,8 +58,8 @@ class UpdateProductFeedItemRequest(ModelNormal):
         ('condition',): {
             'None': None,
             'NEW': "new",
-            'REFURBISHED': "refurbished",
             'USED': "used",
+            'REFURBISHED': "refurbished",
         },
     }
 

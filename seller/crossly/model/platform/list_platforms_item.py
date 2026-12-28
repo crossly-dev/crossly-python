@@ -60,8 +60,8 @@ class ListPlatformsItem(ModelNormal):
 
     allowed_values = {
         ('track',): {
-            'API': "api",
             'COOKIE': "cookie",
+            'API': "api",
         },
         ('availability',): {
             'CONNECT': "connect",

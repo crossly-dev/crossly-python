@@ -70,10 +70,10 @@ class GetVaultMarketGradingSignalResponse(ModelNormal):
             'B': "B",
         },
         ('raw_tier',): {
+            'THIN': "thin",
             'CLOSED': "closed",
             'STANDARD': "standard",
             'DEEP': "deep",
-            'THIN': "thin",
         },
     }
 

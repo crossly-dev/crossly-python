@@ -60,7 +60,7 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = toolbox_api.ToolboxApi(api_client)
     create_toolbox_asset_request = CreateToolboxAssetRequest(
-        kind="package",
+        kind="image",
         name="name_example",
         payload=CreateToolboxAssetRequestPayload(
             nodes=[
@@ -499,8 +499,8 @@ import time
 import crossly
 from crossly.api import toolbox_api
 from crossly.model.world.create_world_me_receipt_refund_response import CreateWorldMeReceiptRefundResponse
+from crossly.model.common.reason_request import ReasonRequest
 from crossly.model.common.error import Error
-from crossly.model.common.reason_request2 import ReasonRequest2
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -523,9 +523,9 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = toolbox_api.ToolboxApi(api_client)
     purchase_id = "purchaseId_example" # str | 
-    reason_request2 = ReasonRequest2(
+    reason_request = ReasonRequest(
         reason="reason_example",
-    ) # ReasonRequest2 |  (optional)
+    ) # ReasonRequest |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
@@ -539,7 +539,7 @@ with crossly.ApiClient(configuration) as api_client:
     # and optional values
     try:
         # Refund a licence within 14 days while no published version of yours uses the asset. Ends the licence; the author's share is reversed.
-        api_response = api_instance.create_toolbox_purchase_refund(purchase_id, reason_request2=reason_request2)
+        api_response = api_instance.create_toolbox_purchase_refund(purchase_id, reason_request=reason_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling ToolboxApi->create_toolbox_purchase_refund: %s\n" % e)
@@ -551,7 +551,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **purchase_id** | **str**|  |
- **reason_request2** | **ReasonRequest2**|  | [optional]
+ **reason_request** | **ReasonRequest**|  | [optional]
 
 ### Return type
 
@@ -946,9 +946,9 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = toolbox_api.ToolboxApi(api_client)
     q = "q_example" # str |  (optional)
-    kind = "package" # str |  (optional)
+    kind = "image" # str |  (optional)
     price = "free" # str |  (optional)
-    sort = "price" # str |  (optional)
+    sort = "new" # str |  (optional)
     min_rating = 3.14 # float |  (optional)
     cursor = "cursor_example" # str |  (optional)
     limit = 3.14 # float |  (optional)
@@ -1284,11 +1284,11 @@ with crossly.ApiClient(configuration) as api_client:
     api_instance = toolbox_api.ToolboxApi(api_client)
     asset_id = "assetId_example" # str | 
     update_toolbox_asset_request = UpdateToolboxAssetRequest(
-        name="name_example",
-        description="description_example",
         tags=[
             "tags_example",
         ],
+        description="description_example",
+        name="name_example",
         price_cents=3.14,
         thumbnail_url="thumbnail_url_example",
     ) # UpdateToolboxAssetRequest |  (optional)

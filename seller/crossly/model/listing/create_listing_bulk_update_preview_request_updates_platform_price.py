@@ -56,15 +56,15 @@ class CreateListingBulkUpdatePreviewRequestUpdatesPlatformPrice(ModelNormal):
 
     allowed_values = {
         ('op',): {
-            'AMOUNT': "amount",
             'SET': "set",
+            'AMOUNT': "amount",
             'PERCENT': "percent",
             'FROM_RULE': "from_rule",
         },
         ('rounding',): {
-            'NONE': "none",
             'UP': "up",
             'DOWN': "down",
+            'NONE': "none",
         },
     }
 

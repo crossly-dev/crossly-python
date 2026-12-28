@@ -53,11 +53,11 @@ class CreateOfferRuleResponseDataConfigExclusionsConditionsItem(ModelSimple):
     allowed_values = {
         ('value',): {
             'NEW': "new",
-            'GOOD': "good",
-            'LIKE_NEW': "like_new",
             'FAIR': "fair",
-            'POOR': "poor",
+            'GOOD': "good",
             'REFURBISHED': "refurbished",
+            'LIKE_NEW': "like_new",
+            'POOR': "poor",
         },
     }
 
@@ -109,10 +109,10 @@ class CreateOfferRuleResponseDataConfigExclusionsConditionsItem(ModelSimple):
         Note that value can be passed either in args or in kwargs, but not in both.
 
         Args:
-            args[0] (str):, must be one of ["new", "good", "like_new", "fair", "poor", "refurbished", ]  # noqa: E501
+            args[0] (str):, must be one of ["new", "fair", "good", "refurbished", "like_new", "poor", ]  # noqa: E501
 
         Keyword Args:
-            value (str):, must be one of ["new", "good", "like_new", "fair", "poor", "refurbished", ]  # noqa: E501
+            value (str):, must be one of ["new", "fair", "good", "refurbished", "like_new", "poor", ]  # noqa: E501
             _check_type (bool): if True, values for parameters in openapi_types
                                 will be type checked and a TypeError will be
                                 raised if the wrong type is input.
@@ -199,10 +199,10 @@ class CreateOfferRuleResponseDataConfigExclusionsConditionsItem(ModelSimple):
         Note that value can be passed either in args or in kwargs, but not in both.
 
         Args:
-            args[0] (str):, must be one of ["new", "good", "like_new", "fair", "poor", "refurbished", ]  # noqa: E501
+            args[0] (str):, must be one of ["new", "fair", "good", "refurbished", "like_new", "poor", ]  # noqa: E501
 
         Keyword Args:
-            value (str):, must be one of ["new", "good", "like_new", "fair", "poor", "refurbished", ]  # noqa: E501
+            value (str):, must be one of ["new", "fair", "good", "refurbished", "like_new", "poor", ]  # noqa: E501
             _check_type (bool): if True, values for parameters in openapi_types
                                 will be type checked and a TypeError will be
                                 raised if the wrong type is input.

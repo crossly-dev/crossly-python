@@ -56,10 +56,10 @@ class ListWorkflowRunsItem(ModelNormal):
 
     allowed_values = {
         ('status',): {
+            'RUNNING': "running",
             'CANCELLED': "cancelled",
             'FAILED': "failed",
             'QUEUED': "queued",
-            'RUNNING': "running",
             'WAITING': "waiting",
             'SUCCEEDED': "succeeded",
         },

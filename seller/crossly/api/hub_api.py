@@ -322,12 +322,12 @@ class HubApi(object):
                         "ALL": "all",
                         "EXPIRED": "expired",
                         "PENDING": "pending",
-                        "CANCELLED": "cancelled",
                         "OPEN": "open",
+                        "CANCELLED": "cancelled",
                         "FAILED": "failed",
-                        "APPLIED": "applied",
+                        "APPROVED": "approved",
                         "REJECTED": "rejected",
-                        "APPROVED": "approved"
+                        "APPLIED": "applied"
                     },
                 },
                 'openapi_types': {

@@ -64,8 +64,8 @@ class GetCreatorCollectionResponseDataLaunchStatsTimeline(ModelNormal):
         },
         ('state',): {
             'SKIPPED': "skipped",
-            'CURRENT': "current",
             'UPCOMING': "upcoming",
+            'CURRENT': "current",
             'DONE': "done",
         },
     }

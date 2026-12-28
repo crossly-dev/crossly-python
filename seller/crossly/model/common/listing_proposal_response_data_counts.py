@@ -77,8 +77,8 @@ class ListingProposalResponseDataCounts(ModelNormal):
         return {
             'pending': (float,),  # noqa: E501
             'failed': (float,),  # noqa: E501
-            'applied': (float,),  # noqa: E501
             'rejected': (float,),  # noqa: E501
+            'applied': (float,),  # noqa: E501
             'blocked': (float,),  # noqa: E501
             'total': (float,),  # noqa: E501
         }
@@ -91,8 +91,8 @@ class ListingProposalResponseDataCounts(ModelNormal):
     attribute_map = {
         'pending': 'pending',  # noqa: E501
         'failed': 'failed',  # noqa: E501
-        'applied': 'applied',  # noqa: E501
         'rejected': 'rejected',  # noqa: E501
+        'applied': 'applied',  # noqa: E501
         'blocked': 'blocked',  # noqa: E501
         'total': 'total',  # noqa: E501
     }
@@ -104,14 +104,14 @@ class ListingProposalResponseDataCounts(ModelNormal):
 
     @classmethod
     @convert_js_args_to_python_args
-    def _from_openapi_data(cls, pending, failed, applied, rejected, blocked, total, *args, **kwargs):  # noqa: E501
+    def _from_openapi_data(cls, pending, failed, rejected, applied, blocked, total, *args, **kwargs):  # noqa: E501
         """ListingProposalResponseDataCounts - a model defined in OpenAPI
 
         Args:
             pending (float):
             failed (float):
-            applied (float):
             rejected (float):
+            applied (float):
             blocked (float):
             total (float):
 
@@ -175,8 +175,8 @@ class ListingProposalResponseDataCounts(ModelNormal):
 
         self.pending = pending
         self.failed = failed
-        self.applied = applied
         self.rejected = rejected
+        self.applied = applied
         self.blocked = blocked
         self.total = total
         for var_name, var_value in kwargs.items():
@@ -199,14 +199,14 @@ class ListingProposalResponseDataCounts(ModelNormal):
     ])
 
     @convert_js_args_to_python_args
-    def __init__(self, pending, failed, applied, rejected, blocked, total, *args, **kwargs):  # noqa: E501
+    def __init__(self, pending, failed, rejected, applied, blocked, total, *args, **kwargs):  # noqa: E501
         """ListingProposalResponseDataCounts - a model defined in OpenAPI
 
         Args:
             pending (float):
             failed (float):
-            applied (float):
             rejected (float):
+            applied (float):
             blocked (float):
             total (float):
 
@@ -268,8 +268,8 @@ class ListingProposalResponseDataCounts(ModelNormal):
 
         self.pending = pending
         self.failed = failed
-        self.applied = applied
         self.rejected = rejected
+        self.applied = applied
         self.blocked = blocked
         self.total = total
         for var_name, var_value in kwargs.items():

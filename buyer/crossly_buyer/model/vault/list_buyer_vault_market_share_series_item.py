@@ -63,8 +63,8 @@ class ListBuyerVaultMarketShareSeriesItem(ModelNormal):
     allowed_values = {
         ('status',): {
             'TRADING': "trading",
-            'PROPOSED': "proposed",
             'FAILED': "failed",
+            'PROPOSED': "proposed",
             'QUALIFYING': "qualifying",
             'OFFERING': "offering",
             'CLOSING': "closing",

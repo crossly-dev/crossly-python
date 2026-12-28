@@ -56,8 +56,8 @@ class GetWorldExperienceModerationAppealResponseDataTargetsAppeal(ModelNormal):
 
     allowed_values = {
         ('kind',): {
-            'ACTION': "action",
             'VERSION': "version",
+            'ACTION': "action",
             'GAME': "game",
             'ASSET': "asset",
         },

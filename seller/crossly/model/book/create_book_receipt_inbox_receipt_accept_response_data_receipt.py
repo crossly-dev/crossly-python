@@ -57,8 +57,8 @@ class CreateBookReceiptInboxReceiptAcceptResponseDataReceipt(ModelNormal):
     allowed_values = {
         ('status',): {
             'PENDING': "pending",
-            'DISMISSED': "dismissed",
             'ACCEPTED': "accepted",
+            'DISMISSED': "dismissed",
         },
         ('via',): {
             'INBOX': "inbox",

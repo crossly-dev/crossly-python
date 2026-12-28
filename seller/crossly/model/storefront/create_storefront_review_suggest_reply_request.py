@@ -56,9 +56,9 @@ class CreateStorefrontReviewSuggestReplyRequest(ModelNormal):
 
     allowed_values = {
         ('tone',): {
-            'MINIMAL': "minimal",
             'FRIENDLY': "friendly",
             'PROFESSIONAL': "professional",
+            'MINIMAL': "minimal",
             'PLAYFUL': "playful",
         },
     }

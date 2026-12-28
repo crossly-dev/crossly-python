@@ -82,21 +82,21 @@ class CreateBulkBatchItemResponse(ModelNormal):
         """
         lazy_import()
         return {
+            'status': (str,),  # noqa: E501
             'id': (str,),  # noqa: E501
             'created_at': (datetime,),  # noqa: E501
-            'status': (str,),  # noqa: E501
             'quantity': (float,),  # noqa: E501
-            'position': (float,),  # noqa: E501
             'batch_id': (str,),  # noqa: E501
+            'position': (float,),  # noqa: E501
             'source_image_url': (str,),  # noqa: E501
             'image_urls': ([str],),  # noqa: E501
-            'variant_id': (str, none_type,),  # noqa: E501
             'condition': (str, none_type,),  # noqa: E501
+            'error': (str, none_type,),  # noqa: E501
+            'title': (str, none_type,),  # noqa: E501
             'grading': (CreateBulkBatchItemResponseGrading,),  # noqa: E501
             'cost_basis_cents': (float, none_type,),  # noqa: E501
-            'title': (str, none_type,),  # noqa: E501
             'listing_id': (str, none_type,),  # noqa: E501
-            'error': (str, none_type,),  # noqa: E501
+            'variant_id': (str, none_type,),  # noqa: E501
             'identify_route': (str, none_type,),  # noqa: E501
             'cell_region': (CreateBulkBatchItemResponseCellRegion,),  # noqa: E501
             'crop_url': (str, none_type,),  # noqa: E501
@@ -122,21 +122,21 @@ class CreateBulkBatchItemResponse(ModelNormal):
 
 
     attribute_map = {
+        'status': 'status',  # noqa: E501
         'id': 'id',  # noqa: E501
         'created_at': 'createdAt',  # noqa: E501
-        'status': 'status',  # noqa: E501
         'quantity': 'quantity',  # noqa: E501
-        'position': 'position',  # noqa: E501
         'batch_id': 'batchId',  # noqa: E501
+        'position': 'position',  # noqa: E501
         'source_image_url': 'sourceImageUrl',  # noqa: E501
         'image_urls': 'imageUrls',  # noqa: E501
-        'variant_id': 'variantId',  # noqa: E501
         'condition': 'condition',  # noqa: E501
+        'error': 'error',  # noqa: E501
+        'title': 'title',  # noqa: E501
         'grading': 'grading',  # noqa: E501
         'cost_basis_cents': 'costBasisCents',  # noqa: E501
-        'title': 'title',  # noqa: E501
         'listing_id': 'listingId',  # noqa: E501
-        'error': 'error',  # noqa: E501
+        'variant_id': 'variantId',  # noqa: E501
         'identify_route': 'identifyRoute',  # noqa: E501
         'cell_region': 'cellRegion',  # noqa: E501
         'crop_url': 'cropUrl',  # noqa: E501
@@ -163,16 +163,16 @@ class CreateBulkBatchItemResponse(ModelNormal):
 
     @classmethod
     @convert_js_args_to_python_args
-    def _from_openapi_data(cls, id, created_at, status, quantity, position, batch_id, source_image_url, image_urls, *args, **kwargs):  # noqa: E501
+    def _from_openapi_data(cls, status, id, created_at, quantity, batch_id, position, source_image_url, image_urls, *args, **kwargs):  # noqa: E501
         """CreateBulkBatchItemResponse - a model defined in OpenAPI
 
         Args:
+            status (str):
             id (str):
             created_at (datetime):
-            status (str):
             quantity (float):
-            position (float):
             batch_id (str):
+            position (float):
             source_image_url (str):
             image_urls ([str]):
 
@@ -207,13 +207,13 @@ class CreateBulkBatchItemResponse(ModelNormal):
                                 Animal class but this time we won't travel
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
-            variant_id (str, none_type): [optional]  # noqa: E501
             condition (str, none_type): [optional]  # noqa: E501
+            error (str, none_type): [optional]  # noqa: E501
+            title (str, none_type): [optional]  # noqa: E501
             grading (CreateBulkBatchItemResponseGrading): [optional]  # noqa: E501
             cost_basis_cents (float, none_type): [optional]  # noqa: E501
-            title (str, none_type): [optional]  # noqa: E501
             listing_id (str, none_type): [optional]  # noqa: E501
-            error (str, none_type): [optional]  # noqa: E501
+            variant_id (str, none_type): [optional]  # noqa: E501
             identify_route (str, none_type): [optional]  # noqa: E501
             cell_region (CreateBulkBatchItemResponseCellRegion): [optional]  # noqa: E501
             crop_url (str, none_type): [optional]  # noqa: E501
@@ -258,12 +258,12 @@ class CreateBulkBatchItemResponse(ModelNormal):
         self._configuration = _configuration
         self._visited_composed_classes = _visited_composed_classes + (self.__class__,)
 
+        self.status = status
         self.id = id
         self.created_at = created_at
-        self.status = status
         self.quantity = quantity
-        self.position = position
         self.batch_id = batch_id
+        self.position = position
         self.source_image_url = source_image_url
         self.image_urls = image_urls
         for var_name, var_value in kwargs.items():
@@ -286,16 +286,16 @@ class CreateBulkBatchItemResponse(ModelNormal):
     ])
 
     @convert_js_args_to_python_args
-    def __init__(self, id, created_at, status, quantity, position, batch_id, source_image_url, image_urls, *args, **kwargs):  # noqa: E501
+    def __init__(self, status, id, created_at, quantity, batch_id, position, source_image_url, image_urls, *args, **kwargs):  # noqa: E501
         """CreateBulkBatchItemResponse - a model defined in OpenAPI
 
         Args:
+            status (str):
             id (str):
             created_at (datetime):
-            status (str):
             quantity (float):
-            position (float):
             batch_id (str):
+            position (float):
             source_image_url (str):
             image_urls ([str]):
 
@@ -330,13 +330,13 @@ class CreateBulkBatchItemResponse(ModelNormal):
                                 Animal class but this time we won't travel
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
-            variant_id (str, none_type): [optional]  # noqa: E501
             condition (str, none_type): [optional]  # noqa: E501
+            error (str, none_type): [optional]  # noqa: E501
+            title (str, none_type): [optional]  # noqa: E501
             grading (CreateBulkBatchItemResponseGrading): [optional]  # noqa: E501
             cost_basis_cents (float, none_type): [optional]  # noqa: E501
-            title (str, none_type): [optional]  # noqa: E501
             listing_id (str, none_type): [optional]  # noqa: E501
-            error (str, none_type): [optional]  # noqa: E501
+            variant_id (str, none_type): [optional]  # noqa: E501
             identify_route (str, none_type): [optional]  # noqa: E501
             cell_region (CreateBulkBatchItemResponseCellRegion): [optional]  # noqa: E501
             crop_url (str, none_type): [optional]  # noqa: E501
@@ -379,12 +379,12 @@ class CreateBulkBatchItemResponse(ModelNormal):
         self._configuration = _configuration
         self._visited_composed_classes = _visited_composed_classes + (self.__class__,)
 
+        self.status = status
         self.id = id
         self.created_at = created_at
-        self.status = status
         self.quantity = quantity
-        self.position = position
         self.batch_id = batch_id
+        self.position = position
         self.source_image_url = source_image_url
         self.image_urls = image_urls
         for var_name, var_value in kwargs.items():

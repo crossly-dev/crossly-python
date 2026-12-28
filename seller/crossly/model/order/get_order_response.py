@@ -70,10 +70,10 @@ class GetOrderResponse(ModelNormal):
 
     allowed_values = {
         ('carrier_tracking',): {
-            'OFF': "off",
             'PLATFORM': "platform",
-            'CROSSLY': "crossly",
+            'OFF': "off",
             'NONE': "none",
+            'CROSSLY': "crossly",
             'CROSSLY_LABEL': "crossly_label",
         },
     }
@@ -98,15 +98,15 @@ class GetOrderResponse(ModelNormal):
         lazy_import()
         return {
             'carrier_tracking': (str,),  # noqa: E501
-            'details_pending': (bool,),  # noqa: E501
             'quantity': (float,),  # noqa: E501
+            'details_pending': (bool,),  # noqa: E501
             'line_items': ([GetOrderResponseLineItems],),  # noqa: E501
+            'status': (str,),  # noqa: E501
             'id': (str,),  # noqa: E501
+            'platform': (str,),  # noqa: E501
             'created_at': (datetime,),  # noqa: E501
             'updated_at': (datetime,),  # noqa: E501
             'user_id': (str,),  # noqa: E501
-            'platform': (str,),  # noqa: E501
-            'status': (str,),  # noqa: E501
             'duties_cents': (float,),  # noqa: E501
             'sales_channel': (str,),  # noqa: E501
             'channel': (str,),  # noqa: E501
@@ -114,16 +114,17 @@ class GetOrderResponse(ModelNormal):
             'is_disputed': (bool,),  # noqa: E501
             'arrival_condition_photos': ([str],),  # noqa: E501
             'fulfillment_method': (str,),  # noqa: E501
+            'client_reference_id': (str, none_type,),  # noqa: E501
             'app_share': (GetOrderResponseAppShare,),  # noqa: E501
             'trade': (GetOrderResponseTrade,),  # noqa: E501
             'buyer_company': (GetOrderResponseBuyerCompany,),  # noqa: E501
             'buyer_address': (GetOrderResponseBuyerAddress,),  # noqa: E501
+            'shipping_charged': (float, none_type,),  # noqa: E501
+            'sku': (str, none_type,),  # noqa: E501
             'sale_price': (float, none_type,),  # noqa: E501
             'platform_fee': (float, none_type,),  # noqa: E501
             'tax_collected': (float, none_type,),  # noqa: E501
-            'shipping_charged': (float, none_type,),  # noqa: E501
             'fee_source': (str, none_type,),  # noqa: E501
-            'sku': (str, none_type,),  # noqa: E501
             'notes': (str, none_type,),  # noqa: E501
             'storefront_id': (str, none_type,),  # noqa: E501
             'source': (str, none_type,),  # noqa: E501
@@ -197,15 +198,15 @@ class GetOrderResponse(ModelNormal):
 
     attribute_map = {
         'carrier_tracking': 'carrierTracking',  # noqa: E501
-        'details_pending': 'detailsPending',  # noqa: E501
         'quantity': 'quantity',  # noqa: E501
+        'details_pending': 'detailsPending',  # noqa: E501
         'line_items': 'lineItems',  # noqa: E501
+        'status': 'status',  # noqa: E501
         'id': 'id',  # noqa: E501
+        'platform': 'platform',  # noqa: E501
         'created_at': 'createdAt',  # noqa: E501
         'updated_at': 'updatedAt',  # noqa: E501
         'user_id': 'userId',  # noqa: E501
-        'platform': 'platform',  # noqa: E501
-        'status': 'status',  # noqa: E501
         'duties_cents': 'dutiesCents',  # noqa: E501
         'sales_channel': 'salesChannel',  # noqa: E501
         'channel': 'channel',  # noqa: E501
@@ -213,16 +214,17 @@ class GetOrderResponse(ModelNormal):
         'is_disputed': 'isDisputed',  # noqa: E501
         'arrival_condition_photos': 'arrivalConditionPhotos',  # noqa: E501
         'fulfillment_method': 'fulfillmentMethod',  # noqa: E501
+        'client_reference_id': 'clientReferenceId',  # noqa: E501
         'app_share': 'appShare',  # noqa: E501
         'trade': 'trade',  # noqa: E501
         'buyer_company': 'buyerCompany',  # noqa: E501
         'buyer_address': 'buyerAddress',  # noqa: E501
+        'shipping_charged': 'shippingCharged',  # noqa: E501
+        'sku': 'sku',  # noqa: E501
         'sale_price': 'salePrice',  # noqa: E501
         'platform_fee': 'platformFee',  # noqa: E501
         'tax_collected': 'taxCollected',  # noqa: E501
-        'shipping_charged': 'shippingCharged',  # noqa: E501
         'fee_source': 'feeSource',  # noqa: E501
-        'sku': 'sku',  # noqa: E501
         'notes': 'notes',  # noqa: E501
         'storefront_id': 'storefrontId',  # noqa: E501
         'source': 'source',  # noqa: E501
@@ -296,20 +298,20 @@ class GetOrderResponse(ModelNormal):
 
     @classmethod
     @convert_js_args_to_python_args
-    def _from_openapi_data(cls, carrier_tracking, details_pending, quantity, line_items, id, created_at, updated_at, user_id, platform, status, duties_cents, sales_channel, channel, oversold_by, is_disputed, arrival_condition_photos, fulfillment_method, *args, **kwargs):  # noqa: E501
+    def _from_openapi_data(cls, carrier_tracking, quantity, details_pending, line_items, status, id, platform, created_at, updated_at, user_id, duties_cents, sales_channel, channel, oversold_by, is_disputed, arrival_condition_photos, fulfillment_method, *args, **kwargs):  # noqa: E501
         """GetOrderResponse - a model defined in OpenAPI
 
         Args:
             carrier_tracking (str):
-            details_pending (bool):
             quantity (float): Units on the order (order.created `quantity`).
+            details_pending (bool):
             line_items ([GetOrderResponseLineItems]):
+            status (str):
             id (str):
+            platform (str):
             created_at (datetime):
             updated_at (datetime):
             user_id (str):
-            platform (str):
-            status (str):
             duties_cents (float):
             sales_channel (str):
             channel (str):
@@ -349,16 +351,17 @@ class GetOrderResponse(ModelNormal):
                                 Animal class but this time we won't travel
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
+            client_reference_id (str, none_type): [optional]  # noqa: E501
             app_share (GetOrderResponseAppShare): [optional]  # noqa: E501
             trade (GetOrderResponseTrade): [optional]  # noqa: E501
             buyer_company (GetOrderResponseBuyerCompany): [optional]  # noqa: E501
             buyer_address (GetOrderResponseBuyerAddress): [optional]  # noqa: E501
+            shipping_charged (float, none_type): [optional]  # noqa: E501
+            sku (str, none_type): The listing's SKU (order.created `sku`).. [optional]  # noqa: E501
             sale_price (float, none_type): DOLLARS (numbers, as order.created sends them). null = not known (no sale row, or details pending).. [optional]  # noqa: E501
             platform_fee (float, none_type): [optional]  # noqa: E501
             tax_collected (float, none_type): [optional]  # noqa: E501
-            shipping_charged (float, none_type): [optional]  # noqa: E501
             fee_source (str, none_type): 'exact' (the marketplace's charged fee) | 'estimated'.. [optional]  # noqa: E501
-            sku (str, none_type): The listing's SKU (order.created `sku`).. [optional]  # noqa: E501
             notes (str, none_type): [optional]  # noqa: E501
             storefront_id (str, none_type): [optional]  # noqa: E501
             source (str, none_type): [optional]  # noqa: E501
@@ -451,15 +454,15 @@ class GetOrderResponse(ModelNormal):
         self._visited_composed_classes = _visited_composed_classes + (self.__class__,)
 
         self.carrier_tracking = carrier_tracking
-        self.details_pending = details_pending
         self.quantity = quantity
+        self.details_pending = details_pending
         self.line_items = line_items
+        self.status = status
         self.id = id
+        self.platform = platform
         self.created_at = created_at
         self.updated_at = updated_at
         self.user_id = user_id
-        self.platform = platform
-        self.status = status
         self.duties_cents = duties_cents
         self.sales_channel = sales_channel
         self.channel = channel
@@ -487,20 +490,20 @@ class GetOrderResponse(ModelNormal):
     ])
 
     @convert_js_args_to_python_args
-    def __init__(self, carrier_tracking, details_pending, quantity, line_items, id, created_at, updated_at, user_id, platform, status, duties_cents, sales_channel, channel, oversold_by, is_disputed, arrival_condition_photos, fulfillment_method, *args, **kwargs):  # noqa: E501
+    def __init__(self, carrier_tracking, quantity, details_pending, line_items, status, id, platform, created_at, updated_at, user_id, duties_cents, sales_channel, channel, oversold_by, is_disputed, arrival_condition_photos, fulfillment_method, *args, **kwargs):  # noqa: E501
         """GetOrderResponse - a model defined in OpenAPI
 
         Args:
             carrier_tracking (str):
-            details_pending (bool):
             quantity (float): Units on the order (order.created `quantity`).
+            details_pending (bool):
             line_items ([GetOrderResponseLineItems]):
+            status (str):
             id (str):
+            platform (str):
             created_at (datetime):
             updated_at (datetime):
             user_id (str):
-            platform (str):
-            status (str):
             duties_cents (float):
             sales_channel (str):
             channel (str):
@@ -540,16 +543,17 @@ class GetOrderResponse(ModelNormal):
                                 Animal class but this time we won't travel
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
+            client_reference_id (str, none_type): [optional]  # noqa: E501
             app_share (GetOrderResponseAppShare): [optional]  # noqa: E501
             trade (GetOrderResponseTrade): [optional]  # noqa: E501
             buyer_company (GetOrderResponseBuyerCompany): [optional]  # noqa: E501
             buyer_address (GetOrderResponseBuyerAddress): [optional]  # noqa: E501
+            shipping_charged (float, none_type): [optional]  # noqa: E501
+            sku (str, none_type): The listing's SKU (order.created `sku`).. [optional]  # noqa: E501
             sale_price (float, none_type): DOLLARS (numbers, as order.created sends them). null = not known (no sale row, or details pending).. [optional]  # noqa: E501
             platform_fee (float, none_type): [optional]  # noqa: E501
             tax_collected (float, none_type): [optional]  # noqa: E501
-            shipping_charged (float, none_type): [optional]  # noqa: E501
             fee_source (str, none_type): 'exact' (the marketplace's charged fee) | 'estimated'.. [optional]  # noqa: E501
-            sku (str, none_type): The listing's SKU (order.created `sku`).. [optional]  # noqa: E501
             notes (str, none_type): [optional]  # noqa: E501
             storefront_id (str, none_type): [optional]  # noqa: E501
             source (str, none_type): [optional]  # noqa: E501
@@ -640,15 +644,15 @@ class GetOrderResponse(ModelNormal):
         self._visited_composed_classes = _visited_composed_classes + (self.__class__,)
 
         self.carrier_tracking = carrier_tracking
-        self.details_pending = details_pending
         self.quantity = quantity
+        self.details_pending = details_pending
         self.line_items = line_items
+        self.status = status
         self.id = id
+        self.platform = platform
         self.created_at = created_at
         self.updated_at = updated_at
         self.user_id = user_id
-        self.platform = platform
-        self.status = status
         self.duties_cents = duties_cents
         self.sales_channel = sales_channel
         self.channel = channel

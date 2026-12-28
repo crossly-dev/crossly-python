@@ -56,8 +56,8 @@ class CreateStorefrontSitePreviewResponseDataTradeGate(ModelNormal):
 
     allowed_values = {
         ('reason',): {
-            'PENDING': "pending",
             'OK': "ok",
+            'PENDING': "pending",
             'APPLY': "apply",
             'SIGN_IN': "sign_in",
         },

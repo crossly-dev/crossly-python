@@ -258,7 +258,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_cbx_accrual_reverse**
-> CreateCbxSpendReverseResponse create_cbx_accrual_reverse(accrual_id, reason_request)
+> CreateCbxSpendReverseResponse create_cbx_accrual_reverse(accrual_id, reason_request2)
 
 Claw back a pending accrual — a refund, a cancellation, fraud.
 
@@ -273,8 +273,8 @@ import time
 import crossly
 from crossly.api import cbx_api
 from crossly.model.cbx.create_cbx_spend_reverse_response import CreateCbxSpendReverseResponse
-from crossly.model.common.reason_request import ReasonRequest
 from crossly.model.common.error import Error
+from crossly.model.common.reason_request2 import ReasonRequest2
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -297,14 +297,14 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = cbx_api.CBXApi(api_client)
     accrual_id = "accrualId_example" # str | 
-    reason_request = ReasonRequest(
+    reason_request2 = ReasonRequest2(
         reason="reason_example",
-    ) # ReasonRequest | 
+    ) # ReasonRequest2 | 
 
     # example passing only required values which don't have defaults set
     try:
         # Claw back a pending accrual — a refund, a cancellation, fraud.
-        api_response = api_instance.create_cbx_accrual_reverse(accrual_id, reason_request)
+        api_response = api_instance.create_cbx_accrual_reverse(accrual_id, reason_request2)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling CBXApi->create_cbx_accrual_reverse: %s\n" % e)
@@ -316,7 +316,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **accrual_id** | **str**|  |
- **reason_request** | **ReasonRequest**|  |
+ **reason_request2** | **ReasonRequest2**|  |
 
 ### Return type
 
@@ -2647,7 +2647,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_cbx_spend_reverse**
-> CreateCbxSpendReverseResponse create_cbx_spend_reverse(external_id, reason_request)
+> CreateCbxSpendReverseResponse create_cbx_spend_reverse(external_id, reason_request2)
 
 Refund a spend — give the tokens back and claw the skim back.
 
@@ -2662,8 +2662,8 @@ import time
 import crossly
 from crossly.api import cbx_api
 from crossly.model.cbx.create_cbx_spend_reverse_response import CreateCbxSpendReverseResponse
-from crossly.model.common.reason_request import ReasonRequest
 from crossly.model.common.error import Error
+from crossly.model.common.reason_request2 import ReasonRequest2
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -2686,14 +2686,14 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = cbx_api.CBXApi(api_client)
     external_id = "externalId_example" # str | 
-    reason_request = ReasonRequest(
+    reason_request2 = ReasonRequest2(
         reason="reason_example",
-    ) # ReasonRequest | 
+    ) # ReasonRequest2 | 
 
     # example passing only required values which don't have defaults set
     try:
         # Refund a spend — give the tokens back and claw the skim back.
-        api_response = api_instance.create_cbx_spend_reverse(external_id, reason_request)
+        api_response = api_instance.create_cbx_spend_reverse(external_id, reason_request2)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling CBXApi->create_cbx_spend_reverse: %s\n" % e)
@@ -2705,7 +2705,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **external_id** | **str**|  |
- **reason_request** | **ReasonRequest**|  |
+ **reason_request2** | **ReasonRequest2**|  |
 
 ### Return type
 

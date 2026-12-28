@@ -57,8 +57,8 @@ class ListDiscountGiftCardsItem(ModelNormal):
     allowed_values = {
         ('source',): {
             'MANUAL': "manual",
-            'PURCHASE': "purchase",
             'GIVEAWAY': "giveaway",
+            'PURCHASE': "purchase",
         },
         ('status',): {
             'ACTIVE': "active",

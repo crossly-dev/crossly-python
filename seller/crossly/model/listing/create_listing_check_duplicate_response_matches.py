@@ -61,8 +61,8 @@ class CreateListingCheckDuplicateResponseMatches(ModelNormal):
             'DUPLICATE': "duplicate",
         },
         ('match_type',): {
-            'TITLE': "title",
             'IMAGE': "image",
+            'TITLE': "title",
         },
     }
 

@@ -76,10 +76,10 @@ class ListStorefrontSectionsItem(ModelNormal):
         """
         return {
             'id': (str,),  # noqa: E501
+            'kind': (str,),  # noqa: E501
             'created_at': (datetime,),  # noqa: E501
             'updated_at': (datetime,),  # noqa: E501
             'user_id': (str,),  # noqa: E501
-            'kind': (str,),  # noqa: E501
             'title': (str,),  # noqa: E501
             'visible': (bool,),  # noqa: E501
             'position': (float,),  # noqa: E501
@@ -94,10 +94,10 @@ class ListStorefrontSectionsItem(ModelNormal):
 
     attribute_map = {
         'id': 'id',  # noqa: E501
+        'kind': 'kind',  # noqa: E501
         'created_at': 'createdAt',  # noqa: E501
         'updated_at': 'updatedAt',  # noqa: E501
         'user_id': 'userId',  # noqa: E501
-        'kind': 'kind',  # noqa: E501
         'title': 'title',  # noqa: E501
         'visible': 'visible',  # noqa: E501
         'position': 'position',  # noqa: E501
@@ -112,15 +112,15 @@ class ListStorefrontSectionsItem(ModelNormal):
 
     @classmethod
     @convert_js_args_to_python_args
-    def _from_openapi_data(cls, id, created_at, updated_at, user_id, kind, title, visible, position, listing_ids, *args, **kwargs):  # noqa: E501
+    def _from_openapi_data(cls, id, kind, created_at, updated_at, user_id, title, visible, position, listing_ids, *args, **kwargs):  # noqa: E501
         """ListStorefrontSectionsItem - a model defined in OpenAPI
 
         Args:
             id (str):
+            kind (str):
             created_at (datetime):
             updated_at (datetime):
             user_id (str):
-            kind (str):
             title (str):
             visible (bool):
             position (float):
@@ -186,10 +186,10 @@ class ListStorefrontSectionsItem(ModelNormal):
         self._visited_composed_classes = _visited_composed_classes + (self.__class__,)
 
         self.id = id
+        self.kind = kind
         self.created_at = created_at
         self.updated_at = updated_at
         self.user_id = user_id
-        self.kind = kind
         self.title = title
         self.visible = visible
         self.position = position
@@ -214,15 +214,15 @@ class ListStorefrontSectionsItem(ModelNormal):
     ])
 
     @convert_js_args_to_python_args
-    def __init__(self, id, created_at, updated_at, user_id, kind, title, visible, position, listing_ids, *args, **kwargs):  # noqa: E501
+    def __init__(self, id, kind, created_at, updated_at, user_id, title, visible, position, listing_ids, *args, **kwargs):  # noqa: E501
         """ListStorefrontSectionsItem - a model defined in OpenAPI
 
         Args:
             id (str):
+            kind (str):
             created_at (datetime):
             updated_at (datetime):
             user_id (str):
-            kind (str):
             title (str):
             visible (bool):
             position (float):
@@ -286,10 +286,10 @@ class ListStorefrontSectionsItem(ModelNormal):
         self._visited_composed_classes = _visited_composed_classes + (self.__class__,)
 
         self.id = id
+        self.kind = kind
         self.created_at = created_at
         self.updated_at = updated_at
         self.user_id = user_id
-        self.kind = kind
         self.title = title
         self.visible = visible
         self.position = position

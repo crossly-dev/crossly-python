@@ -88,8 +88,8 @@ class GetVaultMarketTaxOptionResponseDisposals(ModelNormal):
         """
         return {
             'symbol': (str,),  # noqa: E501
-            'cost_cents': (float,),  # noqa: E501
             'position': (str,),  # noqa: E501
+            'cost_cents': (float,),  # noqa: E501
             'qty_milli': (float,),  # noqa: E501
             'contract_id': (str,),  # noqa: E501
             'proceeds_cents': (float,),  # noqa: E501
@@ -108,8 +108,8 @@ class GetVaultMarketTaxOptionResponseDisposals(ModelNormal):
 
     attribute_map = {
         'symbol': 'symbol',  # noqa: E501
-        'cost_cents': 'costCents',  # noqa: E501
         'position': 'position',  # noqa: E501
+        'cost_cents': 'costCents',  # noqa: E501
         'qty_milli': 'qtyMilli',  # noqa: E501
         'contract_id': 'contractId',  # noqa: E501
         'proceeds_cents': 'proceedsCents',  # noqa: E501
@@ -128,13 +128,13 @@ class GetVaultMarketTaxOptionResponseDisposals(ModelNormal):
 
     @classmethod
     @convert_js_args_to_python_args
-    def _from_openapi_data(cls, symbol, cost_cents, position, qty_milli, contract_id, proceeds_cents, how, term, gain_cents, section1256, opened_at, closed_at, *args, **kwargs):  # noqa: E501
+    def _from_openapi_data(cls, symbol, position, cost_cents, qty_milli, contract_id, proceeds_cents, how, term, gain_cents, section1256, opened_at, closed_at, *args, **kwargs):  # noqa: E501
         """GetVaultMarketTaxOptionResponseDisposals - a model defined in OpenAPI
 
         Args:
             symbol (str):
-            cost_cents (float):
             position (str):
+            cost_cents (float):
             qty_milli (float):
             contract_id (str):
             proceeds_cents (float):
@@ -204,8 +204,8 @@ class GetVaultMarketTaxOptionResponseDisposals(ModelNormal):
         self._visited_composed_classes = _visited_composed_classes + (self.__class__,)
 
         self.symbol = symbol
-        self.cost_cents = cost_cents
         self.position = position
+        self.cost_cents = cost_cents
         self.qty_milli = qty_milli
         self.contract_id = contract_id
         self.proceeds_cents = proceeds_cents
@@ -235,13 +235,13 @@ class GetVaultMarketTaxOptionResponseDisposals(ModelNormal):
     ])
 
     @convert_js_args_to_python_args
-    def __init__(self, symbol, cost_cents, position, qty_milli, contract_id, proceeds_cents, how, term, gain_cents, section1256, opened_at, closed_at, *args, **kwargs):  # noqa: E501
+    def __init__(self, symbol, position, cost_cents, qty_milli, contract_id, proceeds_cents, how, term, gain_cents, section1256, opened_at, closed_at, *args, **kwargs):  # noqa: E501
         """GetVaultMarketTaxOptionResponseDisposals - a model defined in OpenAPI
 
         Args:
             symbol (str):
-            cost_cents (float):
             position (str):
+            cost_cents (float):
             qty_milli (float):
             contract_id (str):
             proceeds_cents (float):
@@ -309,8 +309,8 @@ class GetVaultMarketTaxOptionResponseDisposals(ModelNormal):
         self._visited_composed_classes = _visited_composed_classes + (self.__class__,)
 
         self.symbol = symbol
-        self.cost_cents = cost_cents
         self.position = position
+        self.cost_cents = cost_cents
         self.qty_milli = qty_milli
         self.contract_id = contract_id
         self.proceeds_cents = proceeds_cents

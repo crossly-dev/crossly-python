@@ -66,8 +66,8 @@ class ListWorldGameMineItem(ModelNormal):
         ('status',): {
             'DRAFT': "draft",
             'ARCHIVED': "archived",
-            'PRIVATE': "private",
             'UNLISTED': "unlisted",
+            'PRIVATE': "private",
             'PUBLIC': "public",
             'IN_REVIEW': "in_review",
             'CHANGES_REQUESTED': "changes_requested",
@@ -75,8 +75,8 @@ class ListWorldGameMineItem(ModelNormal):
             'DELETED': "deleted",
         },
         ('role',): {
-            'OWNER': "owner",
             'EDITOR': "editor",
+            'OWNER': "owner",
             'ADMIN': "admin",
             'SCRIPTER': "scripter",
             'BUILDER': "builder",

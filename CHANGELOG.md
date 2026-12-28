@@ -2,6 +2,293 @@
 
 Every release is generated from the public Crossly OpenAPI specs; each entry lists what changed in them.
 
+## 0.5.0 (2026-12-28)
+
+Generated from the Crossly API specs: seller `ac39f902f`, buyer `394bdd688`. **Contains breaking changes.**
+
+### seller
+
+**Removed models (breaking)** (4)
+
+- `GetAnalyticOfferResponseDataKpisOffers`
+- `GetAnalyticOfferResponseDataKpisOffersDelta`
+- `NameObject3`
+- `UpdateListingResponseJobs`
+
+**New operations** (76)
+
+- `deletePartnerSeller` (DELETE /v1/partner/sellers/{id})
+- `deletePriceAlertRule` (DELETE /v1/price-alert-rules/{ruleId})
+- `deletePriceList` (DELETE /v1/price-lists/{id})
+- `deletePriceListWatch` (DELETE /v1/price-lists/{id}/watches/{watchId})
+- `deletePriceWatch` (DELETE /v1/price-watches/{id})
+- `getAppointmentAvailability` (GET /v1/appointments/availability)
+- `listAppointmentBookings` (GET /v1/appointments/bookings)
+- `listAppointmentTypes` (GET /v1/appointments/types)
+- `getAppointmentTypeSlot` (GET /v1/appointments/types/{id}/slots)
+- `getAutomationAutoPrint` (GET /v1/automation/auto-print)
+- `getConnectionEbayBusinessPolicy` (GET /v1/connections/{accountId}/ebay-business-policies)
+- `getEmailEventLookup` (GET /v1/email-events/lookup)
+- `getListingIssueEbayVariation` (GET /v1/listings/issues/{key}/ebay-variations)
+- `getOrderPrintQueue` (GET /v1/orders/print-queue)
+- `getPartnerConnectSession` (GET /v1/partner/connect-sessions/{id})
+- `listPartnerSellers` (GET /v1/partner/sellers)
+- `getPartnerSeller` (GET /v1/partner/sellers/{id})
+- `getPartnerUsage` (GET /v1/partner/usage)
+- `getPartnerWebhook` (GET /v1/partner/webhook)
+- `getPriceCompare` (GET /v1/price-compare)
+- `listPriceDeals` (GET /v1/price-deals)
+- `getPriceHistory` (GET /v1/price-history)
+- `listPriceHistoryBrands` (GET /v1/price-history/brands)
+- `getPriceHistoryBrand` (GET /v1/price-history/brands/{key})
+- `getPriceHistoryCategory` (GET /v1/price-history/categories)
+- `getPriceHistoryCategoryByKey` (GET /v1/price-history/categories/{source}/{key})
+- `getPriceHistoryCategoryRank` (GET /v1/price-history/category-ranks)
+- `getPriceHistoryDepth` (GET /v1/price-history/depth)
+- `getPriceHistoryFact` (GET /v1/price-history/facts)
+- `getPriceHistoryFactLookup` (GET /v1/price-history/facts/lookup)
+- `getPriceHistoryOffer` (GET /v1/price-history/offers)
+- `getPriceHistorySeller` (GET /v1/price-history/sellers/{source}/{key})
+- `listPriceHistorySellerProducts` (GET /v1/price-history/sellers/{source}/{key}/products)
+- `getPriceHistorySellerStorefront` (GET /v1/price-history/sellers/{source}/{key}/storefront)
+- `listPriceLists` (GET /v1/price-lists)
+- `getPriceListExport` (GET /v1/price-lists/export)
+- `getPriceListExportDepth` (GET /v1/price-lists/export-depth)
+- `listPriceMatches` (GET /v1/price-matches)
+- `listPriceProducts` (GET /v1/price-products)
+- `listPriceStoreFields` (GET /v1/price-store-fields)
+- `listPriceWatches` (GET /v1/price-watches)
+- `listPriceWatchRules` (GET /v1/price-watches/{id}/rules)
+- `updateAppointmentType` (PATCH /v1/appointments/types/{id})
+- `updatePartnerSeller` (PATCH /v1/partner/sellers/{id})
+- `updatePriceAlertRule` (PATCH /v1/price-alert-rules/{ruleId})
+- `updatePriceList` (PATCH /v1/price-lists/{id})
+- `updatePriceWatch` (PATCH /v1/price-watches/{id})
+- `createAppointmentBooking` (POST /v1/appointments/bookings)
+- `createAppointmentBookingCancel` (POST /v1/appointments/bookings/{id}/cancel)
+- `createAppointmentBookingNoShow` (POST /v1/appointments/bookings/{id}/no-show)
+- `createAppointmentBookingReschedule` (POST /v1/appointments/bookings/{id}/reschedule)
+- `createAppointmentType` (POST /v1/appointments/types)
+- `createConnectionEbayBusinessPolicyTurnOn` (POST /v1/connections/{accountId}/ebay-business-policies/turn-on)
+- `createEmailEventPush` (POST /v1/email-events/push)
+- `createInboxConversationBlock` (POST /v1/inbox/conversations/{id}/block)
+- `createInboxConversationReport` (POST /v1/inbox/conversations/{id}/report)
+- `createListingIssueEbayVariation` (POST /v1/listings/issues/{key}/ebay-variations)
+- `createOfferRuleRunNow` (POST /v1/offer-rules/run-now)
+- `createOrderPrintQueuePrint` (POST /v1/orders/print-queue/print)
+- `createPartnerConnectSessionCooky` (POST /v1/partner/connect-sessions/{id}/cookies)
+- … and 16 more
+
+**Changed operations** (29)
+
+- `getAnalyticDashboard` (GET /v1/analytics/dashboard)
+- `listCalendar` (GET /v1/calendar)
+- `listCreatorCreations` (GET /v1/creator/creations)
+- `listHubAgentChanges` (GET /v1/hub/agent-changes)
+- `listInventoryStockCounts` (GET /v1/inventory/stock-counts)
+- `listListings` (GET /v1/listings)
+- `listListingChangeSets` (GET /v1/listings/change-sets)
+- `listListingIssues` (GET /v1/listings/issues)
+- `listMarketplaceAds` (GET /v1/marketplace-ads)
+- `listOrders` (GET /v1/orders)
+- `listSales` (GET /v1/sales)
+- `listStorefrontReviews` (GET /v1/storefront/reviews)
+- `listTeamInvites` (GET /v1/team/invites)
+- `listToolboxAssets` (GET /v1/toolbox/assets)
+- `listVaultMarketGradingOrders` (GET /v1/vault-markets/grading/orders)
+- `listWeb3BrowseCollections` (GET /v1/web3/browse/collections)
+- `listWholesaleInvoices` (GET /v1/wholesale/invoices)
+- `getWorldExperiencePlaceStudioOutput` (GET /v1/worlds/experiences/{experienceId}/places/{placeId}/studio/output)
+- `listWorldGameMine` (GET /v1/worlds/games/mine)
+- `createBrandingEventCancel` (POST /v1/branding/events/{id}/cancel)
+- `createCbxAccrualReverse` (POST /v1/cbx/accruals/{accrualId}/reverse)
+- `createCbxSpendReverse` (POST /v1/cbx/spends/{externalId}/reverse)
+- `createCreatorReviewHide` (POST /v1/creator/reviews/{reviewId}/hide)
+- `createCreatorReviewReport` (POST /v1/creator/reviews/{reviewId}/report)
+- `createToolboxPurchaseRefund` (POST /v1/toolbox/purchases/{purchaseId}/refund)
+- `createVaultMarketShareRoomHide` (POST /v1/vault-markets/shares/room/{id}/hide)
+- `createWholesaleQuoteDecline` (POST /v1/wholesale/quotes/{id}/decline)
+- `createWorldExperienceExperimentStop` (POST /v1/worlds/experiences/{experienceId}/experiments/{experimentId}/stop)
+- `createWorldExperiencePublishHalt` (POST /v1/worlds/experiences/{experienceId}/publishes/{requestId}/halt)
+
+**New models** (250)
+
+- `AppointmentBookingResponse`
+- `CreateAppointmentBookingRequest`
+- `CreateAppointmentBookingRescheduleRequest`
+- `CreateAppointmentTypeRequest`
+- `CreateAppointmentTypeRequestLocation`
+- `CreateAppointmentTypeResponse`
+- `CreateEmailEventPushRequest`
+- `CreateEmailEventPushResponse`
+- `CreateEmailEventPushResponseData`
+- `CreateEmailEventPushResponseDataLookup`
+- `CreateEmailEventPushResponseDataLookupConversation`
+- `CreateEmailEventPushResponseDataLookupEmail`
+- `CreateEmailEventPushResponseDataLookupListing`
+- `CreateEmailEventPushResponseDataLookupOrder`
+- `CreateInboxConversationBlockResponse`
+- `CreateInboxConversationReportRequest`
+- `CreateInboxConversationReportResponse`
+- `CreateListingImportByUrlResponseListingEbayVariations`
+- `CreateListingIssueEbayVariationRequest`
+- `CreateListingIssueEbayVariationResponse`
+- `CreateListingIssueEbayVariationResponseData`
+- `CreateMagicScanRequestOneOfPhotos`
+- `CreateMagicScanResponseCondition`
+- `CreateMagicScanResponsePhotoSlots`
+- `CreateMagicScanResponsePriceSuggestions`
+- `CreateMagicScanResponseReadText`
+- `CreateMagicScanResponseReadTextIdentifiers`
+- `CreateMagicScanResponseReadTextLines`
+- `CreateMagicScanResponseRetailProduct`
+- `CreateOfferRuleRunNowRequest`
+- `CreateOfferRuleRunNowResponse`
+- `CreateOfferRuleRunNowResponseData`
+- `CreateOfferRuleRunNowResponseDataResults`
+- `CreateOrderPrintQueuePrintRequest`
+- `CreateOrderPrintQueuePrintResponse`
+- `CreateOrderPrintQueuePrintResponseData`
+- `CreateOrderPrintQueuePrintResponseDataAgent`
+- `CreateOrderPrintQueuePrintResponseDataAgentMediaItem`
+- `CreateOrderPrintQueuePrintResponseDataResults`
+- `CreatePartnerConnectSessionCookyRequest`
+- `CreatePartnerConnectSessionCookyRequestCookies`
+- `CreatePartnerConnectSessionCookyResponse`
+- `CreatePartnerConnectSessionCookyResponseData`
+- `CreatePartnerConnectSessionRelayResponse`
+- `CreatePartnerConnectSessionRelayResponseData`
+- `CreatePartnerSellerConnectSessionRequest`
+- `CreatePartnerSellerRequest`
+- `CreatePartnerSellerResponse`
+- `CreatePartnerSellerTokenRequest`
+- `CreatePartnerSellerTokenResponse`
+- `CreatePartnerSellerTokenResponseData`
+- `CreatePartnerWebhookRotateSecretResponse`
+- `CreatePartnerWebhookRotateSecretResponseData`
+- `CreatePriceListImportRequest`
+- `CreatePriceListImportResponse`
+- `CreatePriceListImportResponseResults`
+- `CreatePriceListImportResponseSummary`
+- `CreatePriceListRequest`
+- `CreatePriceListWatchRequest`
+- `CreatePriceListWatchResponse`
+- … and 190 more
+
+**Changed models** (521)
+
+- `AnalyticExperimentResponseData`
+- `AutomationResponseDataLimits`
+- `ColourPattern`
+- `CreateAiCopyRequest`
+- `CreateAnalyticGoalResponseData`
+- `CreateApprovalDecideResponseData`
+- `CreateAutomaticDiscountPreviewRequestDraftChannelsItem`
+- `CreateAutomaticDiscountRequestChannelsItem`
+- `CreateBookReceiptInboxReceiptAcceptResponseDataReceipt`
+- `CreateBrandingDropPublishResponseDataConfigAccessModesItem`
+- `CreateBrandingEventCancelResponseData`
+- `CreateBulkBatchIdentifyRequest`
+- `CreateBulkBatchItemBulkRequestPatch`
+- `CreateBulkBatchItemRequest`
+- `CreateBulkBatchItemResponse`
+- `CreateCbxClaimSendResponseData`
+- `CreateConnectionStoreAttachRequest`
+- `CreateConnectionStoreCopyRequest`
+- `CreateCosmCosmeticBuyCbxResponseDataOwnership`
+- `CreateCreatorCardGamePublishResponseData`
+- `CreateCreatorCardSetPublishResponseData`
+- `CreateDeveloperAppRequest`
+- `CreateDeveloperAppResponseData`
+- `CreateDiscountCodeRequestRulesChannelsItem`
+- `CreateEmbedKeyRequest`
+- `CreateEventRequest`
+- `CreateFieldRuleRequestConditionsItems`
+- `CreateGroupBuyRequest`
+- `CreateInboxCannedResponseResponseCannedResponse`
+- `CreateInboxSendOfferResponseMessage`
+- `CreateInventoryCsvImportResponseRows`
+- `CreateInventoryLabelPrintRequestFieldsItem`
+- `CreateListingBulkAttachShowResponseData`
+- `CreateListingBulkAutomationResponseData`
+- `CreateListingBulkDelistPreviewResponseMarketplaces`
+- `CreateListingBulkUpdatePreviewRequestUpdatesCondition`
+- `CreateListingBulkUpdatePreviewRequestUpdatesPlatformPrice`
+- `CreateListingBulkUpdatePreviewRequestUpdatesPrice`
+- `CreateListingBulkUpdatePreviewRequestUpdatesTitle`
+- `CreateListingByIdResponseItems`
+- `CreateListingChangeSetRevertResponseDataSkipped`
+- `CreateListingCheckDuplicateResponseMatches`
+- `CreateListingEventResponse`
+- `CreateListingImportByUrlResponseListing`
+- `CreateListingIssueFixResponseData`
+- `CreateListingProposalApplyResponseDataProposalFieldsItem`
+- `CreateListingProposalRequestGenerateFieldsItem`
+- `CreateListingProposalRequestItems`
+- `CreateListingRequest`
+- `CreateListingWordRuleResponseDataFieldsItem`
+- `CreateMagicScanRequest`
+- `CreateMagicScanResponse`
+- `CreateMagicScanResponseEbayHits`
+- `CreateMagicScanResponseEbayMatch`
+- `CreateMagicScanResponseMatchReference`
+- `CreateMagicScanResponsePhotoIdentifierIdentifier`
+- `CreateMagicScanResponsePossibleDuplicates`
+- `CreateMagicScanResponseTopHits`
+- `CreateMagicScanSynthesizeResponsePayload`
+- `CreateMeTemplateRenderResponseMissingTokensItem`
+- … and 461 more
+
+### buyer
+
+**New operations** (2)
+
+- `getBuyerAppointment` (GET /v1/buyer/appointments)
+- `createBuyerAppointmentCancel` (POST /v1/buyer/appointments/{id}/cancel)
+
+**Changed operations** (2)
+
+- `deleteBuyerEventRsvp` (DELETE /v1/buyer/events/{slug}/rsvp)
+- `getBuyerAnywhere` (GET /v1/buyer/anywhere)
+
+**New models** (6)
+
+- `CreateBuyerAppointmentCancelRequest`
+- `GetBuyerAppointmentResponse`
+- `GetBuyerAppointmentResponseData`
+- `GetBuyerAppointmentResponseDataUpcoming`
+- `GetBuyerAppointmentResponseDataUpcomingLocation`
+- `GetBuyerEventResponseDataOccurrences`
+
+**Changed models** (26)
+
+- `BuyerCompanyResponseDataMembers`
+- `BuyerCompanyResponseDataYou`
+- `BuyerWholesaleOrderSheetResponseDataLinesFlagsItem`
+- `CreateBuyerAgentSessionActResponseQuotePriceCheck`
+- `CreateBuyerCatalogListingRentalQuoteResponseData`
+- `CreateBuyerCatalogListingRentalRequest`
+- `CreateBuyerCatalogListingVideoRequestResponseData`
+- `CreateBuyerCompanyApprovalResponseData`
+- `CreateBuyerEventRsvpRequest`
+- `CreateBuyerEventRsvpResponseData`
+- `CreateBuyerLockonConfirmResponseHudFacts`
+- `CreateBuyerLockonConfirmResponseIdentifier`
+- `CreateBuyerMonitorRequest`
+- `CreateBuyerRegistryResponseData`
+- `CreateBuyerWholesaleFreightRequestResponseData`
+- `CreateBuyerWholesaleUploadValidateResponseDataLinesFlagsItem`
+- `GetBuyerCatalogListingPriceResponseDataPriceCheck`
+- `GetBuyerEventResponseData`
+- `GetBuyerVaultMarketPredictionEventResponse`
+- `GetBuyerVaultMarketShareResponseHoldingsSeries`
+- `GetBuyerVaultMarketShareSeryPerkResponseViewingDays`
+- `GetBuyerVaultMarketShareSeryResponsePerksViewingDays`
+- `ListBuyerMonitorsItem`
+- `ListBuyerVaultMarketPredictionMarketsItem`
+- `ListBuyerVaultMarketShareSeriesItem`
+- `NsValue`
+
 ## 0.4.0 (2026-12-01)
 
 Generated from the Crossly API specs: seller `ca77de1c0`, buyer `95de6ad46`. **Contains breaking changes.**

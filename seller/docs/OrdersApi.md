@@ -4,6 +4,11 @@ All URIs are relative to *https://crossly.net/api*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
+[**create_appointment_booking**](OrdersApi.md#create_appointment_booking) | **POST** /v1/appointments/bookings | Book an open time for someone: typeId, startAt (one of the slots), timeZone, name, email, note. 409 when the time was taken.
+[**create_appointment_booking_cancel**](OrdersApi.md#create_appointment_booking_cancel) | **POST** /v1/appointments/bookings/{id}/cancel | Cancel a booked appointment (&#x60;reason&#x60; is sent to the buyer).
+[**create_appointment_booking_no_show**](OrdersApi.md#create_appointment_booking_no_show) | **POST** /v1/appointments/bookings/{id}/no-show | Mark that the buyer did not come to a booked appointment.
+[**create_appointment_booking_reschedule**](OrdersApi.md#create_appointment_booking_reschedule) | **POST** /v1/appointments/bookings/{id}/reschedule | Move a booked appointment to another open time (&#x60;startAt&#x60;).
+[**create_appointment_type**](OrdersApi.md#create_appointment_type) | **POST** /v1/appointments/types | Create an appointment type buyers can book on your store page: title, purpose, durationMinutes, location and limits.
 [**create_live_shipment_label**](OrdersApi.md#create_live_shipment_label) | **POST** /v1/live-shipments/{id}/label | Buy ONE label for a show box, rated for all its orders packed together; every order takes its tracking and the buyer’s extra postage is refunded.
 [**create_live_shipment_ship**](OrdersApi.md#create_live_shipment_ship) | **POST** /v1/live-shipments/{id}/ship | Ship a show box with your own label: every order is marked shipped with this tracking and the buyer’s extra postage is refunded.
 [**create_order_bulk_cancel**](OrdersApi.md#create_order_bulk_cancel) | **POST** /v1/orders/bulk-cancel | Check (confirm false, the default) or cancel (confirm true) up to 100 orders. Answers eligible and ineligible orders with the reason; on confirm only the eligible ones are cancelled. Crossly-marketplace orders refund the buyer and also need orders:refund.
@@ -35,6 +40,7 @@ Method | HTTP request | Description
 [**create_order_platform_label_pull**](OrdersApi.md#create_order_platform_label_pull) | **POST** /v1/orders/{id}/platform-label/pull | Pull the marketplace&#39;s prepaid label into Crossly (every platform with a label descriptor).
 [**create_order_platform_label_purchase**](OrdersApi.md#create_order_platform_label_purchase) | **POST** /v1/orders/{id}/platform-label/purchase | Buy a replacement / extra marketplace label, or have the marketplace generate it, and record it.
 [**create_order_platform_label_quote**](OrdersApi.md#create_order_platform_label_quote) | **POST** /v1/orders/{id}/platform-label/quote | Quote what buying a marketplace label costs, before you are charged.
+[**create_order_print_queue_print**](OrdersApi.md#create_order_print_queue_print) | **POST** /v1/orders/print-queue/print | Print the queue on your print agent: results per order (printed | already_printed | no_label | pull_failed | no_agent | failed, reason). Each parcel prints once; with no agent online it stops and queues nothing.
 [**create_order_pull_platform_label**](OrdersApi.md#create_order_pull_platform_label) | **POST** /v1/orders/{id}/pull-platform-label | Pull a pre-paid label from cookie platforms (Poshmark/Mercari).
 [**create_order_rate**](OrdersApi.md#create_order_rate) | **POST** /v1/orders/{id}/rates | Crossly Shipping rate quote for an order.
 [**create_order_refund**](OrdersApi.md#create_order_refund) | **POST** /v1/orders/{id}/refund | DEPRECATED: use POST /v1/orders/{id}/refunds. Full or partial refund (amount in dollars). Same idempotency and cap as /refunds: the same request twice refunds once (Idempotency-Key, else the body), never past what the buyer paid.
@@ -58,6 +64,8 @@ Method | HTTP request | Description
 [**create_rental_release_deposit**](OrdersApi.md#create_rental_release_deposit) | **POST** /v1/rentals/{id}/release-deposit | Release the deposit now, without a claim.
 [**create_rental_returned**](OrdersApi.md#create_rental_returned) | **POST** /v1/rentals/{id}/returned | Mark a rental back with you. You then have 3 days to claim damage before the deposit goes back.
 [**create_rental_shipped**](OrdersApi.md#create_rental_shipped) | **POST** /v1/rentals/{id}/shipped | Mark a booked rental shipped, with at least 2 photos of its condition as it leaves (URLs you uploaded) — the evidence any later claim is judged against.
+[**get_appointment_availability**](OrdersApi.md#get_appointment_availability) | **GET** /v1/appointments/availability | Your weekly appointment hours: timeZone, weekly ranges per ISO weekday (1 &#x3D; Monday) and date overrides.
+[**get_appointment_type_slot**](OrdersApi.md#get_appointment_type_slot) | **GET** /v1/appointments/types/{id}/slots | Open times of an appointment type between two dates (&#x60;start&#x60;, &#x60;end&#x60;: YYYY-MM-DD; &#x60;timeZone&#x60;: IANA).
 [**get_device_scale**](OrdersApi.md#get_device_scale) | **GET** /v1/devices/scale | Read your USB postal scale: ok true with weightOz and stable, or ok false with reason (no_agent | not_capable | offline | failed | timeout).
 [**get_order**](OrdersApi.md#get_order) | **GET** /v1/orders/{id} | Get one order, with its sale price, fees, SKU and line items.
 [**get_order_cancel_eligibility**](OrdersApi.md#get_order_cancel_eligibility) | **GET** /v1/orders/{id}/cancel-eligibility | Whether this order can be cancelled, and which reason codes the marketplace accepts.
@@ -73,6 +81,7 @@ Method | HTTP request | Description
 [**get_order_platform_label_packing_slip**](OrdersApi.md#get_order_platform_label_packing_slip) | **GET** /v1/orders/{id}/platform-label/packing-slip | A fresh link to the marketplace&#39;s own packing slip PDF.
 [**get_order_platform_label_state**](OrdersApi.md#get_order_platform_label_state) | **GET** /v1/orders/{id}/platform-label/state | The marketplace&#39;s shipment for an order (package, label, tracking). Records a label found on it.
 [**get_order_platform_label_url**](OrdersApi.md#get_order_platform_label_url) | **GET** /v1/orders/{id}/platform-label/url | A fresh, short-lived link to the marketplace&#39;s label sheet. Never stored.
+[**get_order_print_queue**](OrdersApi.md#get_order_print_queue) | **GET** /v1/orders/print-queue | The labels waiting to print: items (orderId, parcelId, platform, buyerName, itemTitle, labelReady, canPull, weightOz, ageMinutes) and agent (online, agentId, printerName, media; null when none is paired).
 [**get_order_proof_of_delivery**](OrdersApi.md#get_order_proof_of_delivery) | **GET** /v1/orders/{id}/proof-of-delivery | Proof-of-delivery evidence from the carrier&#39;s scan record (PDF, or JSON).
 [**get_order_refund_option**](OrdersApi.md#get_order_refund_option) | **GET** /v1/orders/{id}/refund-options | What a refund on this order may be, from the platform&#39;s declared capability: whether Crossly can refund it at all, full and/or partial, what a partial is measured against (total &#x3D; what the buyer paid, item &#x3D; the item price only), whether it may precede shipment, the platform&#39;s own reason keys (when listed, a refund&#39;s reason must be one of them), whether a comment is sent, whether the refund IS cancelling the sale (cancelsSale: Mercari, full only), whether the window closes when the order completes (untilCompleted; windowClosed &#x3D; it has) and a one-line note on what the platform does not allow.
 [**get_order_sales_tax**](OrdersApi.md#get_order_sales_tax) | **GET** /v1/orders/{id}/sales-tax | Who collected sales tax on one Crossly marketplace order, where, and the seller notice.
@@ -86,6 +95,8 @@ Method | HTTP request | Description
 [**get_rental**](OrdersApi.md#get_rental) | **GET** /v1/rentals/{id} | One rental: its timeline, both sides’ condition photos, payments, extensions and what can be done next.
 [**get_rental_calendar**](OrdersApi.md#get_rental_calendar) | **GET** /v1/rentals/calendar | Every rentable item’s bookings (per unit), turnaround buffers and blackouts between two dates (≤ 93 days).
 [**get_rental_inventory**](OrdersApi.md#get_rental_inventory) | **GET** /v1/rentals/inventory/{inventoryItemId} | An inventory item’s rentals: units out with a renter now (reserved on the item), upcoming bookings and returns waiting for inspection.
+[**list_appointment_bookings**](OrdersApi.md#list_appointment_bookings) | **GET** /v1/appointments/bookings | Booked appointments: &#x60;when&#x3D;upcoming&#x60; (default, soonest first) or &#x60;past&#x60; (latest first); page with &#x60;cursor&#x60;.
+[**list_appointment_types**](OrdersApi.md#list_appointment_types) | **GET** /v1/appointments/types | Your appointment types (viewings, consignment intake, authentication checks, calls), disabled ones too.
 [**list_layaways**](OrdersApi.md#list_layaways) | **GET** /v1/layaways | Your items on layaway (active and paid off). Do not ship an active one: its order moves to needs_fulfillment when paid in full.
 [**list_live_shipments**](OrdersApi.md#list_live_shipments) | **GET** /v1/live-shipments | Your show boxes: every buyer’s orders from one live show, to ship together.
 [**list_live_stream_vault_fulfilment**](OrdersApi.md#list_live_stream_vault_fulfilment) | **GET** /v1/live-streams/{id}/vault-fulfilment | A show’s sales the Crossly vault ships, oldest first: each order, whether the vault is shipping it, waits for its ship fee or shipped it, and the tracking.
@@ -99,10 +110,476 @@ Method | HTTP request | Description
 [**list_orders**](OrdersApi.md#list_orders) | **GET** /v1/orders | List orders, each with its sale price, fees, SKU and line items.
 [**list_rental_history**](OrdersApi.md#list_rental_history) | **GET** /v1/rentals/history | Active rentals and history, filtered by view, status, dates, item or a search.
 [**list_rentals**](OrdersApi.md#list_rentals) | **GET** /v1/rentals | Rentals of your items, with the ship-to and the outbound label.
+[**update_appointment_availability**](OrdersApi.md#update_appointment_availability) | **PUT** /v1/appointments/availability | Replace your weekly appointment hours (a missing or empty day is closed).
+[**update_appointment_type**](OrdersApi.md#update_appointment_type) | **PATCH** /v1/appointments/types/{id} | Change an appointment type; &#x60;active: false&#x60; disables it (booked appointments stand).
 [**update_order**](OrdersApi.md#update_order) | **PATCH** /v1/orders/{id} | Update order (status, notes, tracking).
 [**update_order_assignee**](OrdersApi.md#update_order_assignee) | **PATCH** /v1/orders/assignee | Assign many orders to a teammate, round robin across several, or unassign them (null).
 [**update_order_assignee_by_id**](OrdersApi.md#update_order_assignee_by_id) | **PATCH** /v1/orders/{id}/assignee | Assign one order to a teammate, or unassign it (null).
 
+
+# **create_appointment_booking**
+> AppointmentBookingResponse create_appointment_booking()
+
+Book an open time for someone: typeId, startAt (one of the slots), timeZone, name, email, note. 409 when the time was taken.
+
+### Example
+
+* Bearer Authentication (PersonalAccessToken):
+
+```python
+import time
+import crossly
+from crossly.api import orders_api
+from crossly.model.common.error import Error
+from crossly.model.appointment.create_appointment_booking_request import CreateAppointmentBookingRequest
+from crossly.model.common.appointment_booking_response import AppointmentBookingResponse
+from pprint import pprint
+# Defining the host is optional and defaults to https://crossly.net/api
+# See configuration.py for a list of all supported configuration parameters.
+configuration = crossly.Configuration(
+    host = "https://crossly.net/api"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure Bearer authorization: PersonalAccessToken
+configuration = crossly.Configuration(
+    access_token = 'YOUR_BEARER_TOKEN'
+)
+
+# Enter a context with an instance of the API client
+with crossly.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = orders_api.OrdersApi(api_client)
+    create_appointment_booking_request = CreateAppointmentBookingRequest(
+        start_at="start_at_example",
+        time_zone="time_zone_example",
+        type_id="type_id_example",
+        name="name_example",
+        email="email_example",
+        note="note_example",
+    ) # CreateAppointmentBookingRequest |  (optional)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Book an open time for someone: typeId, startAt (one of the slots), timeZone, name, email, note. 409 when the time was taken.
+        api_response = api_instance.create_appointment_booking(create_appointment_booking_request=create_appointment_booking_request)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling OrdersApi->create_appointment_booking: %s\n" % e)
+```
+
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_appointment_booking_request** | **CreateAppointmentBookingRequest**|  | [optional]
+
+### Return type
+
+**AppointmentBookingResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**400** | Error |  -  |
+**401** | Error |  -  |
+**403** | Error |  -  |
+**404** | Error |  -  |
+**429** | Error |  -  |
+**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **create_appointment_booking_cancel**
+> AppointmentBookingResponse create_appointment_booking_cancel(id)
+
+Cancel a booked appointment (`reason` is sent to the buyer).
+
+### Example
+
+* Bearer Authentication (PersonalAccessToken):
+
+```python
+import time
+import crossly
+from crossly.api import orders_api
+from crossly.model.common.reason_request import ReasonRequest
+from crossly.model.common.error import Error
+from crossly.model.common.appointment_booking_response import AppointmentBookingResponse
+from pprint import pprint
+# Defining the host is optional and defaults to https://crossly.net/api
+# See configuration.py for a list of all supported configuration parameters.
+configuration = crossly.Configuration(
+    host = "https://crossly.net/api"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure Bearer authorization: PersonalAccessToken
+configuration = crossly.Configuration(
+    access_token = 'YOUR_BEARER_TOKEN'
+)
+
+# Enter a context with an instance of the API client
+with crossly.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = orders_api.OrdersApi(api_client)
+    id = "id_example" # str | 
+    reason_request = ReasonRequest(
+        reason="reason_example",
+    ) # ReasonRequest |  (optional)
+
+    # example passing only required values which don't have defaults set
+    try:
+        # Cancel a booked appointment (`reason` is sent to the buyer).
+        api_response = api_instance.create_appointment_booking_cancel(id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling OrdersApi->create_appointment_booking_cancel: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Cancel a booked appointment (`reason` is sent to the buyer).
+        api_response = api_instance.create_appointment_booking_cancel(id, reason_request=reason_request)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling OrdersApi->create_appointment_booking_cancel: %s\n" % e)
+```
+
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **str**|  |
+ **reason_request** | **ReasonRequest**|  | [optional]
+
+### Return type
+
+**AppointmentBookingResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**400** | Error |  -  |
+**401** | Error |  -  |
+**403** | Error |  -  |
+**404** | Error |  -  |
+**429** | Error |  -  |
+**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **create_appointment_booking_no_show**
+> AppointmentBookingResponse create_appointment_booking_no_show(id)
+
+Mark that the buyer did not come to a booked appointment.
+
+### Example
+
+* Bearer Authentication (PersonalAccessToken):
+
+```python
+import time
+import crossly
+from crossly.api import orders_api
+from crossly.model.common.error import Error
+from crossly.model.common.appointment_booking_response import AppointmentBookingResponse
+from pprint import pprint
+# Defining the host is optional and defaults to https://crossly.net/api
+# See configuration.py for a list of all supported configuration parameters.
+configuration = crossly.Configuration(
+    host = "https://crossly.net/api"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure Bearer authorization: PersonalAccessToken
+configuration = crossly.Configuration(
+    access_token = 'YOUR_BEARER_TOKEN'
+)
+
+# Enter a context with an instance of the API client
+with crossly.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = orders_api.OrdersApi(api_client)
+    id = "id_example" # str | 
+
+    # example passing only required values which don't have defaults set
+    try:
+        # Mark that the buyer did not come to a booked appointment.
+        api_response = api_instance.create_appointment_booking_no_show(id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling OrdersApi->create_appointment_booking_no_show: %s\n" % e)
+```
+
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **str**|  |
+
+### Return type
+
+**AppointmentBookingResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**400** | Error |  -  |
+**401** | Error |  -  |
+**403** | Error |  -  |
+**404** | Error |  -  |
+**429** | Error |  -  |
+**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **create_appointment_booking_reschedule**
+> AppointmentBookingResponse create_appointment_booking_reschedule(id)
+
+Move a booked appointment to another open time (`startAt`).
+
+### Example
+
+* Bearer Authentication (PersonalAccessToken):
+
+```python
+import time
+import crossly
+from crossly.api import orders_api
+from crossly.model.common.error import Error
+from crossly.model.appointment.create_appointment_booking_reschedule_request import CreateAppointmentBookingRescheduleRequest
+from crossly.model.common.appointment_booking_response import AppointmentBookingResponse
+from pprint import pprint
+# Defining the host is optional and defaults to https://crossly.net/api
+# See configuration.py for a list of all supported configuration parameters.
+configuration = crossly.Configuration(
+    host = "https://crossly.net/api"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure Bearer authorization: PersonalAccessToken
+configuration = crossly.Configuration(
+    access_token = 'YOUR_BEARER_TOKEN'
+)
+
+# Enter a context with an instance of the API client
+with crossly.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = orders_api.OrdersApi(api_client)
+    id = "id_example" # str | 
+    create_appointment_booking_reschedule_request = CreateAppointmentBookingRescheduleRequest(
+        start_at="start_at_example",
+        reason="reason_example",
+    ) # CreateAppointmentBookingRescheduleRequest |  (optional)
+
+    # example passing only required values which don't have defaults set
+    try:
+        # Move a booked appointment to another open time (`startAt`).
+        api_response = api_instance.create_appointment_booking_reschedule(id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling OrdersApi->create_appointment_booking_reschedule: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Move a booked appointment to another open time (`startAt`).
+        api_response = api_instance.create_appointment_booking_reschedule(id, create_appointment_booking_reschedule_request=create_appointment_booking_reschedule_request)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling OrdersApi->create_appointment_booking_reschedule: %s\n" % e)
+```
+
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **str**|  |
+ **create_appointment_booking_reschedule_request** | **CreateAppointmentBookingRescheduleRequest**|  | [optional]
+
+### Return type
+
+**AppointmentBookingResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**400** | Error |  -  |
+**401** | Error |  -  |
+**403** | Error |  -  |
+**404** | Error |  -  |
+**429** | Error |  -  |
+**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **create_appointment_type**
+> CreateAppointmentTypeResponse create_appointment_type()
+
+Create an appointment type buyers can book on your store page: title, purpose, durationMinutes, location and limits.
+
+### Example
+
+* Bearer Authentication (PersonalAccessToken):
+
+```python
+import time
+import crossly
+from crossly.api import orders_api
+from crossly.model.appointment.create_appointment_type_request import CreateAppointmentTypeRequest
+from crossly.model.appointment.create_appointment_type_response import CreateAppointmentTypeResponse
+from crossly.model.common.error import Error
+from pprint import pprint
+# Defining the host is optional and defaults to https://crossly.net/api
+# See configuration.py for a list of all supported configuration parameters.
+configuration = crossly.Configuration(
+    host = "https://crossly.net/api"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure Bearer authorization: PersonalAccessToken
+configuration = crossly.Configuration(
+    access_token = 'YOUR_BEARER_TOKEN'
+)
+
+# Enter a context with an instance of the API client
+with crossly.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = orders_api.OrdersApi(api_client)
+    create_appointment_type_request = CreateAppointmentTypeRequest(
+        title="title_example",
+        duration_minutes=3.14,
+        location=CreateAppointmentTypeRequestLocation(
+            kind="phone",
+            value="value_example",
+        ),
+        description="description_example",
+        purpose="other",
+        buffer_before_minutes=3.14,
+        buffer_after_minutes=3.14,
+        minimum_notice_minutes=3.14,
+        max_horizon_days=3.14,
+        active=True,
+    ) # CreateAppointmentTypeRequest |  (optional)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Create an appointment type buyers can book on your store page: title, purpose, durationMinutes, location and limits.
+        api_response = api_instance.create_appointment_type(create_appointment_type_request=create_appointment_type_request)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling OrdersApi->create_appointment_type: %s\n" % e)
+```
+
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_appointment_type_request** | **CreateAppointmentTypeRequest**|  | [optional]
+
+### Return type
+
+**CreateAppointmentTypeResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**400** | Error |  -  |
+**401** | Error |  -  |
+**403** | Error |  -  |
+**404** | Error |  -  |
+**429** | Error |  -  |
+**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_live_shipment_label**
 > CreateLiveShipmentShipResponse create_live_shipment_label(id)
@@ -2866,6 +3343,95 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
+# **create_order_print_queue_print**
+> CreateOrderPrintQueuePrintResponse create_order_print_queue_print()
+
+Print the queue on your print agent: results per order (printed | already_printed | no_label | pull_failed | no_agent | failed, reason). Each parcel prints once; with no agent online it stops and queues nothing.
+
+### Example
+
+* Bearer Authentication (PersonalAccessToken):
+
+```python
+import time
+import crossly
+from crossly.api import orders_api
+from crossly.model.common.error import Error
+from crossly.model.order.create_order_print_queue_print_request import CreateOrderPrintQueuePrintRequest
+from crossly.model.order.create_order_print_queue_print_response import CreateOrderPrintQueuePrintResponse
+from pprint import pprint
+# Defining the host is optional and defaults to https://crossly.net/api
+# See configuration.py for a list of all supported configuration parameters.
+configuration = crossly.Configuration(
+    host = "https://crossly.net/api"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure Bearer authorization: PersonalAccessToken
+configuration = crossly.Configuration(
+    access_token = 'YOUR_BEARER_TOKEN'
+)
+
+# Enter a context with an instance of the API client
+with crossly.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = orders_api.OrdersApi(api_client)
+    create_order_print_queue_print_request = CreateOrderPrintQueuePrintRequest(
+        order_ids=[
+            "order_ids_example",
+        ],
+        reprint=True,
+    ) # CreateOrderPrintQueuePrintRequest |  (optional)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Print the queue on your print agent: results per order (printed | already_printed | no_label | pull_failed | no_agent | failed, reason). Each parcel prints once; with no agent online it stops and queues nothing.
+        api_response = api_instance.create_order_print_queue_print(create_order_print_queue_print_request=create_order_print_queue_print_request)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling OrdersApi->create_order_print_queue_print: %s\n" % e)
+```
+
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_order_print_queue_print_request** | **CreateOrderPrintQueuePrintRequest**|  | [optional]
+
+### Return type
+
+**CreateOrderPrintQueuePrintResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**400** | Error |  -  |
+**401** | Error |  -  |
+**403** | Error |  -  |
+**404** | Error |  -  |
+**429** | Error |  -  |
+**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
 # **create_order_pull_platform_label**
 > CreateOrderPullPlatformLabelResponse create_order_pull_platform_label(id)
 
@@ -4956,6 +5522,172 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
+# **get_appointment_availability**
+> GetAppointmentAvailabilityResponse get_appointment_availability()
+
+Your weekly appointment hours: timeZone, weekly ranges per ISO weekday (1 = Monday) and date overrides.
+
+### Example
+
+* Bearer Authentication (PersonalAccessToken):
+
+```python
+import time
+import crossly
+from crossly.api import orders_api
+from crossly.model.appointment.get_appointment_availability_response import GetAppointmentAvailabilityResponse
+from crossly.model.common.error import Error
+from pprint import pprint
+# Defining the host is optional and defaults to https://crossly.net/api
+# See configuration.py for a list of all supported configuration parameters.
+configuration = crossly.Configuration(
+    host = "https://crossly.net/api"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure Bearer authorization: PersonalAccessToken
+configuration = crossly.Configuration(
+    access_token = 'YOUR_BEARER_TOKEN'
+)
+
+# Enter a context with an instance of the API client
+with crossly.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = orders_api.OrdersApi(api_client)
+
+    # example, this endpoint has no required or optional parameters
+    try:
+        # Your weekly appointment hours: timeZone, weekly ranges per ISO weekday (1 = Monday) and date overrides.
+        api_response = api_instance.get_appointment_availability()
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling OrdersApi->get_appointment_availability: %s\n" % e)
+```
+
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+**GetAppointmentAvailabilityResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**400** | Error |  -  |
+**401** | Error |  -  |
+**403** | Error |  -  |
+**404** | Error |  -  |
+**429** | Error |  -  |
+**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **get_appointment_type_slot**
+> GetAppointmentTypeSlotResponse get_appointment_type_slot(id, start, end, time_zone)
+
+Open times of an appointment type between two dates (`start`, `end`: YYYY-MM-DD; `timeZone`: IANA).
+
+### Example
+
+* Bearer Authentication (PersonalAccessToken):
+
+```python
+import time
+import crossly
+from crossly.api import orders_api
+from crossly.model.common.error import Error
+from crossly.model.appointment.get_appointment_type_slot_response import GetAppointmentTypeSlotResponse
+from pprint import pprint
+# Defining the host is optional and defaults to https://crossly.net/api
+# See configuration.py for a list of all supported configuration parameters.
+configuration = crossly.Configuration(
+    host = "https://crossly.net/api"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure Bearer authorization: PersonalAccessToken
+configuration = crossly.Configuration(
+    access_token = 'YOUR_BEARER_TOKEN'
+)
+
+# Enter a context with an instance of the API client
+with crossly.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = orders_api.OrdersApi(api_client)
+    id = "id_example" # str | 
+    start = "start_example" # str | 
+    end = "end_example" # str | 
+    time_zone = "timeZone_example" # str | 
+
+    # example passing only required values which don't have defaults set
+    try:
+        # Open times of an appointment type between two dates (`start`, `end`: YYYY-MM-DD; `timeZone`: IANA).
+        api_response = api_instance.get_appointment_type_slot(id, start, end, time_zone)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling OrdersApi->get_appointment_type_slot: %s\n" % e)
+```
+
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **str**|  |
+ **start** | **str**|  |
+ **end** | **str**|  |
+ **time_zone** | **str**|  |
+
+### Return type
+
+**GetAppointmentTypeSlotResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**400** | Error |  -  |
+**401** | Error |  -  |
+**403** | Error |  -  |
+**404** | Error |  -  |
+**429** | Error |  -  |
+**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
 # **get_device_scale**
 > GetDeviceScaleResponse get_device_scale()
 
@@ -5046,7 +5778,7 @@ Name | Type | Description  | Notes
 
 Get one order, with its sale price, fees, SKU and line items.
 
-Each order carries its sale exactly as the order.created webhook sent it: salePrice, platformFee, taxCollected and shippingCharged in DOLLARS as JSON numbers (not decimal strings), feeSource (\"exact\" = the fee the marketplace charged, \"estimated\"), sku (the SKU of the listing), quantity (units), and lineItems: one entry per order row {lineKey, listingId, inventoryItemId, platformListingId (the MARKETPLACE listing id), sku (variant SKU, else the listing SKU), variantId, quantity, unitPrice (dollars per unit, rounded to the cent), total (dollars)}. A multi-item marketplace order is one order row per line sharing platformOrderId, each with its own lineKey. detailsPending: true (the sale was recorded before its price and buyer loaded), an order with no sale, or a sale with no listing behind it has null money and lineItems [] (sku and quantity are still given when known). channel is the business channel that sold it (retail, wholesale, auction, live, world, pos), purchaseOrderRef the buyer's PO number, and trade the on-account invoice behind a wholesale order {invoiceId, invoiceNumber, invoiceStatus (open, partial, overdue, paid, void), netDays, dueAt, totalCents, amountPaidCents, balanceCents} or null, and buyerCompany the trade buyer's business {id, name}: their company (id set), else their verified business name (id null), or null on a consumer order. orderNumber is the readable order number of a Crossly sale (NNN-NNNNNNN-NNNNNNN, the same number the buyer sees); null on other platforms, whose platformOrderId is readable. Show orderNumber ?? platformOrderId; platformOrderId stays the payment reference of a Crossly sale.
+Each order carries its sale exactly as the order.created webhook sent it: salePrice, platformFee, taxCollected and shippingCharged in DOLLARS as JSON numbers (not decimal strings), feeSource (\"exact\" = the fee the marketplace charged, \"estimated\"), sku (the SKU of the listing), quantity (units), and lineItems: one entry per order row {lineKey, listingId, inventoryItemId, platformListingId (the MARKETPLACE listing id), sku (variant SKU, else the listing SKU), variantId, quantity, unitPrice (dollars per unit, rounded to the cent), total (dollars)}. A multi-item marketplace order is one order row per line sharing platformOrderId, each with its own lineKey. detailsPending: true (the sale was recorded before its price and buyer loaded), an order with no sale, or a sale with no listing behind it has null money and lineItems [] (sku and quantity are still given when known). channel is the business channel that sold it (retail, wholesale, auction, live, world, pos), purchaseOrderRef the buyer's PO number, and trade the on-account invoice behind a wholesale order {invoiceId, invoiceNumber, invoiceStatus (open, partial, overdue, paid, void), netDays, dueAt, totalCents, amountPaidCents, balanceCents} or null, and buyerCompany the trade buyer's business {id, name}: their company (id set), else their verified business name (id null), or null on a consumer order. orderNumber is the readable order number of a Crossly sale (NNN-NNNNNNN-NNNNNNN, the same number the buyer sees); null on other platforms, whose platformOrderId is readable. Show orderNumber ?? platformOrderId; platformOrderId stays the payment reference of a Crossly sale. clientReferenceId (on the order and on each line item) is YOUR id for the listing that sold, as you set it on POST or PATCH /v1/listings; null when you gave none. Match sales by it rather than by SKU. Each line item also carries dashboardUrl, the sold listing's page in the seller dashboard (https://crossly.net/listings/<id>/edit).
 
 ### Example
 
@@ -6208,6 +6940,84 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
+# **get_order_print_queue**
+> GetOrderPrintQueueResponse get_order_print_queue()
+
+The labels waiting to print: items (orderId, parcelId, platform, buyerName, itemTitle, labelReady, canPull, weightOz, ageMinutes) and agent (online, agentId, printerName, media; null when none is paired).
+
+### Example
+
+* Bearer Authentication (PersonalAccessToken):
+
+```python
+import time
+import crossly
+from crossly.api import orders_api
+from crossly.model.common.error import Error
+from crossly.model.order.get_order_print_queue_response import GetOrderPrintQueueResponse
+from pprint import pprint
+# Defining the host is optional and defaults to https://crossly.net/api
+# See configuration.py for a list of all supported configuration parameters.
+configuration = crossly.Configuration(
+    host = "https://crossly.net/api"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure Bearer authorization: PersonalAccessToken
+configuration = crossly.Configuration(
+    access_token = 'YOUR_BEARER_TOKEN'
+)
+
+# Enter a context with an instance of the API client
+with crossly.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = orders_api.OrdersApi(api_client)
+
+    # example, this endpoint has no required or optional parameters
+    try:
+        # The labels waiting to print: items (orderId, parcelId, platform, buyerName, itemTitle, labelReady, canPull, weightOz, ageMinutes) and agent (online, agentId, printerName, media; null when none is paired).
+        api_response = api_instance.get_order_print_queue()
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling OrdersApi->get_order_print_queue: %s\n" % e)
+```
+
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+**GetOrderPrintQueueResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**400** | Error |  -  |
+**401** | Error |  -  |
+**403** | Error |  -  |
+**404** | Error |  -  |
+**429** | Error |  -  |
+**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
 # **get_order_proof_of_delivery**
 > GetOrderProofOfDeliveryResponse get_order_proof_of_delivery(id)
 
@@ -7291,6 +8101,175 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
+# **list_appointment_bookings**
+> ListAppointmentBookingsResponse list_appointment_bookings()
+
+Booked appointments: `when=upcoming` (default, soonest first) or `past` (latest first); page with `cursor`.
+
+Each: id, typeId, typeTitle, startsAt, endsAt, timeZone, status (confirmed | pending | cancelled | no_show | completed), invitee { name, email }, buyerUserId, location. Appointments are booked on Calendoro, one account per store; `meta.enabled` is false when Calendoro is not switched on for Crossly.
+
+### Example
+
+* Bearer Authentication (PersonalAccessToken):
+
+```python
+import time
+import crossly
+from crossly.api import orders_api
+from crossly.model.appointment.list_appointment_bookings_response import ListAppointmentBookingsResponse
+from crossly.model.common.error import Error
+from pprint import pprint
+# Defining the host is optional and defaults to https://crossly.net/api
+# See configuration.py for a list of all supported configuration parameters.
+configuration = crossly.Configuration(
+    host = "https://crossly.net/api"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure Bearer authorization: PersonalAccessToken
+configuration = crossly.Configuration(
+    access_token = 'YOUR_BEARER_TOKEN'
+)
+
+# Enter a context with an instance of the API client
+with crossly.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = orders_api.OrdersApi(api_client)
+    when = "upcoming" # str | upcoming (default): from now on, soonest first; past: before now, latest first. (optional)
+    cursor = "cursor_example" # str |  (optional)
+    limit = 3.14 # float |  (optional)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Booked appointments: `when=upcoming` (default, soonest first) or `past` (latest first); page with `cursor`.
+        api_response = api_instance.list_appointment_bookings(when=when, cursor=cursor, limit=limit)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling OrdersApi->list_appointment_bookings: %s\n" % e)
+```
+
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **when** | **str**| upcoming (default): from now on, soonest first; past: before now, latest first. | [optional]
+ **cursor** | **str**|  | [optional]
+ **limit** | **float**|  | [optional]
+
+### Return type
+
+**ListAppointmentBookingsResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**400** | Error |  -  |
+**401** | Error |  -  |
+**403** | Error |  -  |
+**404** | Error |  -  |
+**429** | Error |  -  |
+**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **list_appointment_types**
+> ListAppointmentTypesResponse list_appointment_types()
+
+Your appointment types (viewings, consignment intake, authentication checks, calls), disabled ones too.
+
+Each: id, title, purpose, durationMinutes, location { kind: in_person | phone | video, value }, buffers, minimumNoticeMinutes, maxHorizonDays, active. Appointments are booked on Calendoro, one account per store; `meta.enabled` is false when Calendoro is not switched on for Crossly.
+
+### Example
+
+* Bearer Authentication (PersonalAccessToken):
+
+```python
+import time
+import crossly
+from crossly.api import orders_api
+from crossly.model.common.error import Error
+from crossly.model.appointment.list_appointment_types_response import ListAppointmentTypesResponse
+from pprint import pprint
+# Defining the host is optional and defaults to https://crossly.net/api
+# See configuration.py for a list of all supported configuration parameters.
+configuration = crossly.Configuration(
+    host = "https://crossly.net/api"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure Bearer authorization: PersonalAccessToken
+configuration = crossly.Configuration(
+    access_token = 'YOUR_BEARER_TOKEN'
+)
+
+# Enter a context with an instance of the API client
+with crossly.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = orders_api.OrdersApi(api_client)
+
+    # example, this endpoint has no required or optional parameters
+    try:
+        # Your appointment types (viewings, consignment intake, authentication checks, calls), disabled ones too.
+        api_response = api_instance.list_appointment_types()
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling OrdersApi->list_appointment_types: %s\n" % e)
+```
+
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+**ListAppointmentTypesResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**400** | Error |  -  |
+**401** | Error |  -  |
+**403** | Error |  -  |
+**404** | Error |  -  |
+**429** | Error |  -  |
+**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
 # **list_layaways**
 > ListLayawaysResponse list_layaways()
 
@@ -8097,7 +9076,7 @@ Name | Type | Description  | Notes
 
 List orders, each with its sale price, fees, SKU and line items.
 
-Each order carries its sale exactly as the order.created webhook sent it: salePrice, platformFee, taxCollected and shippingCharged in DOLLARS as JSON numbers (not decimal strings), feeSource (\"exact\" = the fee the marketplace charged, \"estimated\"), sku (the SKU of the listing), quantity (units), and lineItems: one entry per order row {lineKey, listingId, inventoryItemId, platformListingId (the MARKETPLACE listing id), sku (variant SKU, else the listing SKU), variantId, quantity, unitPrice (dollars per unit, rounded to the cent), total (dollars)}. A multi-item marketplace order is one order row per line sharing platformOrderId, each with its own lineKey. detailsPending: true (the sale was recorded before its price and buyer loaded), an order with no sale, or a sale with no listing behind it has null money and lineItems [] (sku and quantity are still given when known). channel is the business channel that sold it (retail, wholesale, auction, live, world, pos), purchaseOrderRef the buyer's PO number, and trade the on-account invoice behind a wholesale order {invoiceId, invoiceNumber, invoiceStatus (open, partial, overdue, paid, void), netDays, dueAt, totalCents, amountPaidCents, balanceCents} or null, and buyerCompany the trade buyer's business {id, name}: their company (id set), else their verified business name (id null), or null on a consumer order. orderNumber is the readable order number of a Crossly sale (NNN-NNNNNNN-NNNNNNN, the same number the buyer sees); null on other platforms, whose platformOrderId is readable. Show orderNumber ?? platformOrderId; platformOrderId stays the payment reference of a Crossly sale.
+Each order carries its sale exactly as the order.created webhook sent it: salePrice, platformFee, taxCollected and shippingCharged in DOLLARS as JSON numbers (not decimal strings), feeSource (\"exact\" = the fee the marketplace charged, \"estimated\"), sku (the SKU of the listing), quantity (units), and lineItems: one entry per order row {lineKey, listingId, inventoryItemId, platformListingId (the MARKETPLACE listing id), sku (variant SKU, else the listing SKU), variantId, quantity, unitPrice (dollars per unit, rounded to the cent), total (dollars)}. A multi-item marketplace order is one order row per line sharing platformOrderId, each with its own lineKey. detailsPending: true (the sale was recorded before its price and buyer loaded), an order with no sale, or a sale with no listing behind it has null money and lineItems [] (sku and quantity are still given when known). channel is the business channel that sold it (retail, wholesale, auction, live, world, pos), purchaseOrderRef the buyer's PO number, and trade the on-account invoice behind a wholesale order {invoiceId, invoiceNumber, invoiceStatus (open, partial, overdue, paid, void), netDays, dueAt, totalCents, amountPaidCents, balanceCents} or null, and buyerCompany the trade buyer's business {id, name}: their company (id set), else their verified business name (id null), or null on a consumer order. orderNumber is the readable order number of a Crossly sale (NNN-NNNNNNN-NNNNNNN, the same number the buyer sees); null on other platforms, whose platformOrderId is readable. Show orderNumber ?? platformOrderId; platformOrderId stays the payment reference of a Crossly sale. clientReferenceId (on the order and on each line item) is YOUR id for the listing that sold, as you set it on POST or PATCH /v1/listings; null when you gave none. Match sales by it rather than by SKU. Each line item also carries dashboardUrl, the sold listing's page in the seller dashboard (https://crossly.net/listings/<id>/edit).
 
 ### Example
 
@@ -8140,12 +9119,13 @@ with crossly.ApiClient(configuration) as api_client:
     order_number = "orderNumber_example" # str | Find an order by the number the buyer quotes: a Crossly order number (NNN-NNNNNNN-NNNNNNN, also accepted without dashes or with a leading #) or a marketplace order id (exact match on platformOrderId). (optional)
     updated_since = dateutil_parser('1970-01-01T00:00:00.00Z') # datetime | Only orders created or changed at or after this time (ISO 8601): poll with the time of your last call to catch new orders and status/tracking changes. (optional)
     assignee = "assignee_example" # str | Work assignment: 'me' (your own seat), 'none' (unassigned), 'any' (assigned to someone) or a team member id. (optional)
+    client_reference_id = "clientReferenceId_example" # str | Only rows whose listing carries this clientReferenceId of yours (your own item id, set on POST or PATCH /v1/listings). (optional)
 
     # example passing only required values which don't have defaults set
     # and optional values
     try:
         # List orders, each with its sale price, fees, SKU and line items.
-        api_response = api_instance.list_orders(page=page, limit=limit, status=status, platform=platform, channel=channel, details=details, unlinked=unlinked, order_number=order_number, updated_since=updated_since, assignee=assignee)
+        api_response = api_instance.list_orders(page=page, limit=limit, status=status, platform=platform, channel=channel, details=details, unlinked=unlinked, order_number=order_number, updated_since=updated_since, assignee=assignee, client_reference_id=client_reference_id)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling OrdersApi->list_orders: %s\n" % e)
@@ -8166,6 +9146,7 @@ Name | Type | Description  | Notes
  **order_number** | **str**| Find an order by the number the buyer quotes: a Crossly order number (NNN-NNNNNNN-NNNNNNN, also accepted without dashes or with a leading #) or a marketplace order id (exact match on platformOrderId). | [optional]
  **updated_since** | **datetime**| Only orders created or changed at or after this time (ISO 8601): poll with the time of your last call to catch new orders and status/tracking changes. | [optional]
  **assignee** | **str**| Work assignment: &#39;me&#39; (your own seat), &#39;none&#39; (unassigned), &#39;any&#39; (assigned to someone) or a team member id. | [optional]
+ **client_reference_id** | **str**| Only rows whose listing carries this clientReferenceId of yours (your own item id, set on POST or PATCH /v1/listings). | [optional]
 
 ### Return type
 
@@ -8355,6 +9336,254 @@ This endpoint does not need any parameter.
 ### HTTP request headers
 
  - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**400** | Error |  -  |
+**401** | Error |  -  |
+**403** | Error |  -  |
+**404** | Error |  -  |
+**429** | Error |  -  |
+**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **update_appointment_availability**
+> UpdateAppointmentAvailabilityResponse update_appointment_availability()
+
+Replace your weekly appointment hours (a missing or empty day is closed).
+
+### Example
+
+* Bearer Authentication (PersonalAccessToken):
+
+```python
+import time
+import crossly
+from crossly.api import orders_api
+from crossly.model.appointment.update_appointment_availability_response import UpdateAppointmentAvailabilityResponse
+from crossly.model.common.error import Error
+from crossly.model.appointment.update_appointment_availability_request import UpdateAppointmentAvailabilityRequest
+from pprint import pprint
+# Defining the host is optional and defaults to https://crossly.net/api
+# See configuration.py for a list of all supported configuration parameters.
+configuration = crossly.Configuration(
+    host = "https://crossly.net/api"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure Bearer authorization: PersonalAccessToken
+configuration = crossly.Configuration(
+    access_token = 'YOUR_BEARER_TOKEN'
+)
+
+# Enter a context with an instance of the API client
+with crossly.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = orders_api.OrdersApi(api_client)
+    update_appointment_availability_request = UpdateAppointmentAvailabilityRequest(
+        time_zone="time_zone_example",
+        weekly=UpdateAppointmentAvailabilityRequestWeekly(
+            _1=[
+                StartEnd(
+                    start="start_example",
+                    end="end_example",
+                ),
+            ],
+            _2=[
+                StartEnd(
+                    start="start_example",
+                    end="end_example",
+                ),
+            ],
+            _3=[
+                StartEnd(
+                    start="start_example",
+                    end="end_example",
+                ),
+            ],
+            _4=[
+                StartEnd(
+                    start="start_example",
+                    end="end_example",
+                ),
+            ],
+            _5=[
+                StartEnd(
+                    start="start_example",
+                    end="end_example",
+                ),
+            ],
+            _6=[
+                StartEnd(
+                    start="start_example",
+                    end="end_example",
+                ),
+            ],
+            _7=[
+                StartEnd(
+                    start="start_example",
+                    end="end_example",
+                ),
+            ],
+        ),
+        overrides=[
+            GetAppointmentAvailabilityResponseDataOverrides(
+                date="date_example",
+                ranges=[
+                    {
+                        "key": None,
+                    },
+                ],
+            ),
+        ],
+    ) # UpdateAppointmentAvailabilityRequest |  (optional)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Replace your weekly appointment hours (a missing or empty day is closed).
+        api_response = api_instance.update_appointment_availability(update_appointment_availability_request=update_appointment_availability_request)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling OrdersApi->update_appointment_availability: %s\n" % e)
+```
+
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **update_appointment_availability_request** | **UpdateAppointmentAvailabilityRequest**|  | [optional]
+
+### Return type
+
+**UpdateAppointmentAvailabilityResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**400** | Error |  -  |
+**401** | Error |  -  |
+**403** | Error |  -  |
+**404** | Error |  -  |
+**429** | Error |  -  |
+**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **update_appointment_type**
+> CreateAppointmentTypeResponse update_appointment_type(id)
+
+Change an appointment type; `active: false` disables it (booked appointments stand).
+
+### Example
+
+* Bearer Authentication (PersonalAccessToken):
+
+```python
+import time
+import crossly
+from crossly.api import orders_api
+from crossly.model.appointment.update_appointment_type_request import UpdateAppointmentTypeRequest
+from crossly.model.appointment.create_appointment_type_response import CreateAppointmentTypeResponse
+from crossly.model.common.error import Error
+from pprint import pprint
+# Defining the host is optional and defaults to https://crossly.net/api
+# See configuration.py for a list of all supported configuration parameters.
+configuration = crossly.Configuration(
+    host = "https://crossly.net/api"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure Bearer authorization: PersonalAccessToken
+configuration = crossly.Configuration(
+    access_token = 'YOUR_BEARER_TOKEN'
+)
+
+# Enter a context with an instance of the API client
+with crossly.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = orders_api.OrdersApi(api_client)
+    id = "id_example" # str | 
+    update_appointment_type_request = UpdateAppointmentTypeRequest(
+        title="title_example",
+        description="description_example",
+        purpose="other",
+        duration_minutes=3.14,
+        location=CreateAppointmentTypeRequestLocation(
+            kind="phone",
+            value="value_example",
+        ),
+        buffer_before_minutes=3.14,
+        buffer_after_minutes=3.14,
+        minimum_notice_minutes=3.14,
+        max_horizon_days=3.14,
+        active=True,
+    ) # UpdateAppointmentTypeRequest |  (optional)
+
+    # example passing only required values which don't have defaults set
+    try:
+        # Change an appointment type; `active: false` disables it (booked appointments stand).
+        api_response = api_instance.update_appointment_type(id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling OrdersApi->update_appointment_type: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Change an appointment type; `active: false` disables it (booked appointments stand).
+        api_response = api_instance.update_appointment_type(id, update_appointment_type_request=update_appointment_type_request)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling OrdersApi->update_appointment_type: %s\n" % e)
+```
+
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **str**|  |
+ **update_appointment_type_request** | **UpdateAppointmentTypeRequest**|  | [optional]
+
+### Return type
+
+**CreateAppointmentTypeResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 

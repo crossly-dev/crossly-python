@@ -584,7 +584,7 @@ from crossly.model.vault.list_vault_receipt_tokens_response import ListVaultRece
 from crossly.model.vault.list_vault_receipts_response import ListVaultReceiptsResponse
 from crossly.model.vault.list_vault_unit_list_response import ListVaultUnitListResponse
 from crossly.model.common.ok_response import OkResponse
-from crossly.model.common.reason_request import ReasonRequest
+from crossly.model.common.reason_request2 import ReasonRequest2
 from crossly.model.common.status_response import StatusResponse
 from crossly.model.common.terms_version_response import TermsVersionResponse
 from crossly.model.vault.update_vault_market_auto_buy_request import UpdateVaultMarketAutoBuyRequest
@@ -10819,11 +10819,11 @@ class VaultMarketsApi(object):
             params_map={
                 'all': [
                     'id',
-                    'reason_request',
+                    'reason_request2',
                 ],
                 'required': [
                     'id',
-                    'reason_request',
+                    'reason_request2',
                 ],
                 'nullable': [
                 ],
@@ -10840,15 +10840,15 @@ class VaultMarketsApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
-                    'reason_request':
-                        (ReasonRequest,),
+                    'reason_request2':
+                        (ReasonRequest2,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
-                    'reason_request': 'body',
+                    'reason_request2': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -48592,7 +48592,7 @@ class VaultMarketsApi(object):
     def create_vault_market_share_room_hide(
         self,
         id,
-        reason_request,
+        reason_request2,
         **kwargs
     ):
         """Take down one of your own holder-room posts (`reason`).  # noqa: E501
@@ -48600,12 +48600,12 @@ class VaultMarketsApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_vault_market_share_room_hide(id, reason_request, async_req=True)
+        >>> thread = api.create_vault_market_share_room_hide(id, reason_request2, async_req=True)
         >>> result = thread.get()
 
         Args:
             id (str):
-            reason_request (ReasonRequest):
+            reason_request2 (ReasonRequest2):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -48666,8 +48666,8 @@ class VaultMarketsApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['id'] = \
             id
-        kwargs['reason_request'] = \
-            reason_request
+        kwargs['reason_request2'] = \
+            reason_request2
         return self.create_vault_market_share_room_hide_endpoint.call_with_http_info(**kwargs)
 
     def create_vault_market_share_sery(

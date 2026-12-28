@@ -57,11 +57,11 @@ class GetInventoryStockCountVarianceResponseDataRows(ModelNormal):
     allowed_values = {
         ('kind',): {
             'MATCH': "match",
-            'UNEXPECTED': "unexpected",
             'OVER': "over",
             'MISSING': "missing",
             'SHORT': "short",
             'UNCOUNTED': "uncounted",
+            'UNEXPECTED': "unexpected",
         },
     }
 

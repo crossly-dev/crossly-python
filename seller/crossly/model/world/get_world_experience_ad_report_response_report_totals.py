@@ -75,8 +75,8 @@ class GetWorldExperienceAdReportResponseReportTotals(ModelNormal):
                 and the value is attribute type.
         """
         return {
-            'impressions': (float,),  # noqa: E501
             'clicks': (float,),  # noqa: E501
+            'impressions': (float,),  # noqa: E501
             'earned_cents': (float,),  # noqa: E501
             'spend_cents': (float,),  # noqa: E501
             'charged_clicks': (float,),  # noqa: E501
@@ -88,8 +88,8 @@ class GetWorldExperienceAdReportResponseReportTotals(ModelNormal):
 
 
     attribute_map = {
-        'impressions': 'impressions',  # noqa: E501
         'clicks': 'clicks',  # noqa: E501
+        'impressions': 'impressions',  # noqa: E501
         'earned_cents': 'earnedCents',  # noqa: E501
         'spend_cents': 'spendCents',  # noqa: E501
         'charged_clicks': 'chargedClicks',  # noqa: E501
@@ -102,12 +102,12 @@ class GetWorldExperienceAdReportResponseReportTotals(ModelNormal):
 
     @classmethod
     @convert_js_args_to_python_args
-    def _from_openapi_data(cls, impressions, clicks, earned_cents, spend_cents, charged_clicks, *args, **kwargs):  # noqa: E501
+    def _from_openapi_data(cls, clicks, impressions, earned_cents, spend_cents, charged_clicks, *args, **kwargs):  # noqa: E501
         """GetWorldExperienceAdReportResponseReportTotals - a model defined in OpenAPI
 
         Args:
-            impressions (float):
             clicks (float):
+            impressions (float):
             earned_cents (float):
             spend_cents (float):
             charged_clicks (float):
@@ -170,8 +170,8 @@ class GetWorldExperienceAdReportResponseReportTotals(ModelNormal):
         self._configuration = _configuration
         self._visited_composed_classes = _visited_composed_classes + (self.__class__,)
 
-        self.impressions = impressions
         self.clicks = clicks
+        self.impressions = impressions
         self.earned_cents = earned_cents
         self.spend_cents = spend_cents
         self.charged_clicks = charged_clicks
@@ -195,12 +195,12 @@ class GetWorldExperienceAdReportResponseReportTotals(ModelNormal):
     ])
 
     @convert_js_args_to_python_args
-    def __init__(self, impressions, clicks, earned_cents, spend_cents, charged_clicks, *args, **kwargs):  # noqa: E501
+    def __init__(self, clicks, impressions, earned_cents, spend_cents, charged_clicks, *args, **kwargs):  # noqa: E501
         """GetWorldExperienceAdReportResponseReportTotals - a model defined in OpenAPI
 
         Args:
-            impressions (float):
             clicks (float):
+            impressions (float):
             earned_cents (float):
             spend_cents (float):
             charged_clicks (float):
@@ -261,8 +261,8 @@ class GetWorldExperienceAdReportResponseReportTotals(ModelNormal):
         self._configuration = _configuration
         self._visited_composed_classes = _visited_composed_classes + (self.__class__,)
 
-        self.impressions = impressions
         self.clicks = clicks
+        self.impressions = impressions
         self.earned_cents = earned_cents
         self.spend_cents = spend_cents
         self.charged_clicks = charged_clicks

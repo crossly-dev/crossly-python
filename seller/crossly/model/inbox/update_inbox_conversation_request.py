@@ -58,8 +58,8 @@ class UpdateInboxConversationRequest(ModelNormal):
         ('status',): {
             'OPEN': "open",
             'CLOSED': "closed",
-            'REPLIED': "replied",
             'SPAM': "spam",
+            'REPLIED': "replied",
         },
     }
 

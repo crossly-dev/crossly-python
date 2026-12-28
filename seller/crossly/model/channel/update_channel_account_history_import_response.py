@@ -60,8 +60,8 @@ class UpdateChannelAccountHistoryImportResponse(ModelNormal):
 
     allowed_values = {
         ('track',): {
-            'API': "api",
             'COOKIE': "cookie",
+            'API': "api",
         },
         ('source',): {
             'ACCOUNT': "account",

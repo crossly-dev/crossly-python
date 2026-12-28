@@ -61,8 +61,8 @@ class KindId(ModelNormal):
             'SYSTEM': "system",
             'WORKFLOW': "workflow",
             'MCP': "mcp",
-            'AI': "ai",
             'MEMBER': "member",
+            'AI': "ai",
         },
     }
 

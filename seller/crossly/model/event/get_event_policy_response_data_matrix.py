@@ -62,8 +62,8 @@ class GetEventPolicyResponseDataMatrix(ModelNormal):
 
     allowed_values = {
         ('event',): {
-            'SALE': "sale",
             'MESSAGE': "message",
+            'SALE': "sale",
             'REFUNDED': "refunded",
             'OFFER': "offer",
             'ORDER_CANCELLED': "order_cancelled",
@@ -75,8 +75,8 @@ class GetEventPolicyResponseDataMatrix(ModelNormal):
             'LISTING_ENDED': "listing_ended",
         },
         ('ownership',): {
-            'CROSSLY': "crossly",
             'IMPORTED': "imported",
+            'CROSSLY': "crossly",
             'OTHER_TOOL': "other_tool",
             'APP_MANAGED': "app_managed",
             'UNTRACKED': "untracked",

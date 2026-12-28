@@ -77,7 +77,7 @@ with crossly.ApiClient(configuration) as api_client:
             not_listed_on=[
                 "not_listed_on_example",
             ],
-            stock="in_stock",
+            stock="out_of_stock",
             min_quantity=3.14,
             max_quantity=3.14,
             min_age_days=3.14,
@@ -719,7 +719,7 @@ with crossly.ApiClient(configuration) as api_client:
             not_listed_on=[
                 "not_listed_on_example",
             ],
-            stock="in_stock",
+            stock="out_of_stock",
             min_quantity=3.14,
             max_quantity=3.14,
             min_age_days=3.14,

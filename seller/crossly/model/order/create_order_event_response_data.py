@@ -60,9 +60,9 @@ class CreateOrderEventResponseData(ModelNormal):
 
     allowed_values = {
         ('status',): {
-            'APPLIED': "applied",
-            'REJECTED': "rejected",
             'STALE': "stale",
+            'REJECTED': "rejected",
+            'APPLIED': "applied",
             'DUPLICATE': "duplicate",
         },
     }

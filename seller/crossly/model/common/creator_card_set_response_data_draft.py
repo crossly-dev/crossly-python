@@ -90,8 +90,8 @@ class CreatorCardSetResponseDataDraft(ModelNormal):
         """
         lazy_import()
         return {
-            'name': (str,),  # noqa: E501
             'description': (str,),  # noqa: E501
+            'name': (str,),  # noqa: E501
             'rating': (str,),  # noqa: E501
             'cosm': (CreatorCardSetResponseDataDraftCosm,),  # noqa: E501
             '_print': (CreatorCardSetResponseDataDraftPrint,),  # noqa: E501
@@ -110,8 +110,8 @@ class CreatorCardSetResponseDataDraft(ModelNormal):
 
 
     attribute_map = {
-        'name': 'name',  # noqa: E501
         'description': 'description',  # noqa: E501
+        'name': 'name',  # noqa: E501
         'rating': 'rating',  # noqa: E501
         'cosm': 'cosm',  # noqa: E501
         '_print': 'print',  # noqa: E501
@@ -131,12 +131,12 @@ class CreatorCardSetResponseDataDraft(ModelNormal):
 
     @classmethod
     @convert_js_args_to_python_args
-    def _from_openapi_data(cls, name, description, rating, cosm, _print, cards, game_id, chain_auto_unlock, minutes, set_code, frame, set_title, *args, **kwargs):  # noqa: E501
+    def _from_openapi_data(cls, description, name, rating, cosm, _print, cards, game_id, chain_auto_unlock, minutes, set_code, frame, set_title, *args, **kwargs):  # noqa: E501
         """CreatorCardSetResponseDataDraft - a model defined in OpenAPI
 
         Args:
-            name (str):
             description (str):
+            name (str):
             rating (str):
             cosm (CreatorCardSetResponseDataDraftCosm):
             _print (CreatorCardSetResponseDataDraftPrint):
@@ -206,8 +206,8 @@ class CreatorCardSetResponseDataDraft(ModelNormal):
         self._configuration = _configuration
         self._visited_composed_classes = _visited_composed_classes + (self.__class__,)
 
-        self.name = name
         self.description = description
+        self.name = name
         self.rating = rating
         self.cosm = cosm
         self._print = _print
@@ -238,12 +238,12 @@ class CreatorCardSetResponseDataDraft(ModelNormal):
     ])
 
     @convert_js_args_to_python_args
-    def __init__(self, name, description, rating, cosm, _print, cards, game_id, chain_auto_unlock, minutes, set_code, frame, set_title, *args, **kwargs):  # noqa: E501
+    def __init__(self, description, name, rating, cosm, _print, cards, game_id, chain_auto_unlock, minutes, set_code, frame, set_title, *args, **kwargs):  # noqa: E501
         """CreatorCardSetResponseDataDraft - a model defined in OpenAPI
 
         Args:
-            name (str):
             description (str):
+            name (str):
             rating (str):
             cosm (CreatorCardSetResponseDataDraftCosm):
             _print (CreatorCardSetResponseDataDraftPrint):
@@ -311,8 +311,8 @@ class CreatorCardSetResponseDataDraft(ModelNormal):
         self._configuration = _configuration
         self._visited_composed_classes = _visited_composed_classes + (self.__class__,)
 
-        self.name = name
         self.description = description
+        self.name = name
         self.rating = rating
         self.cosm = cosm
         self._print = _print

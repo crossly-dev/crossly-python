@@ -57,8 +57,8 @@ class UpdateStorefrontRequestTheme(ModelNormal):
     allowed_values = {
         ('font',): {
             'SYSTEM': "system",
-            'ROUNDED': "rounded",
             'DISPLAY': "display",
+            'ROUNDED': "rounded",
             'MONO': "mono",
             'SERIF': "serif",
         },

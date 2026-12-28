@@ -66,8 +66,8 @@ class ListWholesaleSetupStepsItem(ModelNormal):
         },
         ('tab',): {
             'INVOICES': "invoices",
-            'PROFILE': "profile",
             'BUYERS': "buyers",
+            'PROFILE': "profile",
             'CATALOGS': "catalogs",
         },
     }

@@ -100,12 +100,12 @@ class CreateDeveloperAppResponseData(ModelNormal):
             'monetization': (str,),  # noqa: E501
             'payout_state': (str,),  # noqa: E501
             'client_secret': (str, none_type,),  # noqa: E501
-            'revoked_at': (datetime, none_type,),  # noqa: E501
             'description': (str, none_type,),  # noqa: E501
+            'revoked_at': (datetime, none_type,),  # noqa: E501
+            'verified_at': (datetime, none_type,),  # noqa: E501
             'slug': (str, none_type,),  # noqa: E501
             'category': (str, none_type,),  # noqa: E501
             'listed_at': (datetime, none_type,),  # noqa: E501
-            'verified_at': (datetime, none_type,),  # noqa: E501
             'terms_url': (str, none_type,),  # noqa: E501
             'tagline': (str, none_type,),  # noqa: E501
             'logo_url': (str, none_type,),  # noqa: E501
@@ -152,12 +152,12 @@ class CreateDeveloperAppResponseData(ModelNormal):
         'monetization': 'monetization',  # noqa: E501
         'payout_state': 'payoutState',  # noqa: E501
         'client_secret': 'clientSecret',  # noqa: E501
-        'revoked_at': 'revokedAt',  # noqa: E501
         'description': 'description',  # noqa: E501
+        'revoked_at': 'revokedAt',  # noqa: E501
+        'verified_at': 'verifiedAt',  # noqa: E501
         'slug': 'slug',  # noqa: E501
         'category': 'category',  # noqa: E501
         'listed_at': 'listedAt',  # noqa: E501
-        'verified_at': 'verifiedAt',  # noqa: E501
         'terms_url': 'termsUrl',  # noqa: E501
         'tagline': 'tagline',  # noqa: E501
         'logo_url': 'logoUrl',  # noqa: E501
@@ -241,12 +241,12 @@ class CreateDeveloperAppResponseData(ModelNormal):
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
             client_secret (str, none_type): [optional]  # noqa: E501
-            revoked_at (datetime, none_type): [optional]  # noqa: E501
             description (str, none_type): [optional]  # noqa: E501
+            revoked_at (datetime, none_type): [optional]  # noqa: E501
+            verified_at (datetime, none_type): [optional]  # noqa: E501
             slug (str, none_type): [optional]  # noqa: E501
             category (str, none_type): [optional]  # noqa: E501
             listed_at (datetime, none_type): [optional]  # noqa: E501
-            verified_at (datetime, none_type): [optional]  # noqa: E501
             terms_url (str, none_type): [optional]  # noqa: E501
             tagline (str, none_type): [optional]  # noqa: E501
             logo_url (str, none_type): [optional]  # noqa: E501
@@ -387,12 +387,12 @@ class CreateDeveloperAppResponseData(ModelNormal):
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
             client_secret (str, none_type): [optional]  # noqa: E501
-            revoked_at (datetime, none_type): [optional]  # noqa: E501
             description (str, none_type): [optional]  # noqa: E501
+            revoked_at (datetime, none_type): [optional]  # noqa: E501
+            verified_at (datetime, none_type): [optional]  # noqa: E501
             slug (str, none_type): [optional]  # noqa: E501
             category (str, none_type): [optional]  # noqa: E501
             listed_at (datetime, none_type): [optional]  # noqa: E501
-            verified_at (datetime, none_type): [optional]  # noqa: E501
             terms_url (str, none_type): [optional]  # noqa: E501
             tagline (str, none_type): [optional]  # noqa: E501
             logo_url (str, none_type): [optional]  # noqa: E501

@@ -1445,7 +1445,7 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = grading_api.GradingApi(api_client)
-    status = "draft" # str |  (optional)
+    status = "graded" # str |  (optional)
     active = "0" # str |  (optional)
     grader = "grader_example" # str |  (optional)
     tier = "tier_example" # str |  (optional)

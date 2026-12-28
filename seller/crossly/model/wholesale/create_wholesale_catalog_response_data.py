@@ -76,13 +76,13 @@ class CreateWholesaleCatalogResponseData(ModelNormal):
         """
         return {
             'id': (str,),  # noqa: E501
-            'name': (str,),  # noqa: E501
             'active': (bool,),  # noqa: E501
+            'name': (str,),  # noqa: E501
             'created_at': (datetime,),  # noqa: E501
             'updated_at': (datetime,),  # noqa: E501
             'slug': (str,),  # noqa: E501
-            'seller_user_id': (str,),  # noqa: E501
             'visibility': (str,),  # noqa: E501
+            'seller_user_id': (str,),  # noqa: E501
             'listed': (bool,),  # noqa: E501
             'auto_approve': (str,),  # noqa: E501
             'requires_business_verification': (bool,),  # noqa: E501
@@ -115,13 +115,13 @@ class CreateWholesaleCatalogResponseData(ModelNormal):
 
     attribute_map = {
         'id': 'id',  # noqa: E501
-        'name': 'name',  # noqa: E501
         'active': 'active',  # noqa: E501
+        'name': 'name',  # noqa: E501
         'created_at': 'createdAt',  # noqa: E501
         'updated_at': 'updatedAt',  # noqa: E501
         'slug': 'slug',  # noqa: E501
-        'seller_user_id': 'sellerUserId',  # noqa: E501
         'visibility': 'visibility',  # noqa: E501
+        'seller_user_id': 'sellerUserId',  # noqa: E501
         'listed': 'listed',  # noqa: E501
         'auto_approve': 'autoApprove',  # noqa: E501
         'requires_business_verification': 'requiresBusinessVerification',  # noqa: E501
@@ -154,18 +154,18 @@ class CreateWholesaleCatalogResponseData(ModelNormal):
 
     @classmethod
     @convert_js_args_to_python_args
-    def _from_openapi_data(cls, id, name, active, created_at, updated_at, slug, seller_user_id, visibility, listed, auto_approve, requires_business_verification, directory_categories, *args, **kwargs):  # noqa: E501
+    def _from_openapi_data(cls, id, active, name, created_at, updated_at, slug, visibility, seller_user_id, listed, auto_approve, requires_business_verification, directory_categories, *args, **kwargs):  # noqa: E501
         """CreateWholesaleCatalogResponseData - a model defined in OpenAPI
 
         Args:
             id (str):
-            name (str):
             active (bool):
+            name (str):
             created_at (datetime):
             updated_at (datetime):
             slug (str):
-            seller_user_id (str):
             visibility (str):
+            seller_user_id (str):
             listed (bool):
             auto_approve (str):
             requires_business_verification (bool):
@@ -249,13 +249,13 @@ class CreateWholesaleCatalogResponseData(ModelNormal):
         self._visited_composed_classes = _visited_composed_classes + (self.__class__,)
 
         self.id = id
-        self.name = name
         self.active = active
+        self.name = name
         self.created_at = created_at
         self.updated_at = updated_at
         self.slug = slug
-        self.seller_user_id = seller_user_id
         self.visibility = visibility
+        self.seller_user_id = seller_user_id
         self.listed = listed
         self.auto_approve = auto_approve
         self.requires_business_verification = requires_business_verification
@@ -280,18 +280,18 @@ class CreateWholesaleCatalogResponseData(ModelNormal):
     ])
 
     @convert_js_args_to_python_args
-    def __init__(self, id, name, active, created_at, updated_at, slug, seller_user_id, visibility, listed, auto_approve, requires_business_verification, directory_categories, *args, **kwargs):  # noqa: E501
+    def __init__(self, id, active, name, created_at, updated_at, slug, visibility, seller_user_id, listed, auto_approve, requires_business_verification, directory_categories, *args, **kwargs):  # noqa: E501
         """CreateWholesaleCatalogResponseData - a model defined in OpenAPI
 
         Args:
             id (str):
-            name (str):
             active (bool):
+            name (str):
             created_at (datetime):
             updated_at (datetime):
             slug (str):
-            seller_user_id (str):
             visibility (str):
+            seller_user_id (str):
             listed (bool):
             auto_approve (str):
             requires_business_verification (bool):
@@ -373,13 +373,13 @@ class CreateWholesaleCatalogResponseData(ModelNormal):
         self._visited_composed_classes = _visited_composed_classes + (self.__class__,)
 
         self.id = id
-        self.name = name
         self.active = active
+        self.name = name
         self.created_at = created_at
         self.updated_at = updated_at
         self.slug = slug
-        self.seller_user_id = seller_user_id
         self.visibility = visibility
+        self.seller_user_id = seller_user_id
         self.listed = listed
         self.auto_approve = auto_approve
         self.requires_business_verification = requires_business_verification

@@ -76,10 +76,10 @@ class CreateBuyerRegistryResponseData(ModelNormal):
         """
         return {
             'id': (str,),  # noqa: E501
+            'kind': (str,),  # noqa: E501
             'created_at': (datetime,),  # noqa: E501
             'updated_at': (datetime,),  # noqa: E501
             'owner_user_id': (str,),  # noqa: E501
-            'kind': (str,),  # noqa: E501
             'token': (str,),  # noqa: E501
             'wishlist_id': (str,),  # noqa: E501
             'message': (str, none_type,),  # noqa: E501
@@ -94,10 +94,10 @@ class CreateBuyerRegistryResponseData(ModelNormal):
 
     attribute_map = {
         'id': 'id',  # noqa: E501
+        'kind': 'kind',  # noqa: E501
         'created_at': 'createdAt',  # noqa: E501
         'updated_at': 'updatedAt',  # noqa: E501
         'owner_user_id': 'ownerUserId',  # noqa: E501
-        'kind': 'kind',  # noqa: E501
         'token': 'token',  # noqa: E501
         'wishlist_id': 'wishlistId',  # noqa: E501
         'message': 'message',  # noqa: E501
@@ -112,15 +112,15 @@ class CreateBuyerRegistryResponseData(ModelNormal):
 
     @classmethod
     @convert_js_args_to_python_args
-    def _from_openapi_data(cls, id, created_at, updated_at, owner_user_id, kind, token, wishlist_id, *args, **kwargs):  # noqa: E501
+    def _from_openapi_data(cls, id, kind, created_at, updated_at, owner_user_id, token, wishlist_id, *args, **kwargs):  # noqa: E501
         """CreateBuyerRegistryResponseData - a model defined in OpenAPI
 
         Args:
             id (str):
+            kind (str):
             created_at (datetime):
             updated_at (datetime):
             owner_user_id (str):
-            kind (str):
             token (str):
             wishlist_id (str):
 
@@ -186,10 +186,10 @@ class CreateBuyerRegistryResponseData(ModelNormal):
         self._visited_composed_classes = _visited_composed_classes + (self.__class__,)
 
         self.id = id
+        self.kind = kind
         self.created_at = created_at
         self.updated_at = updated_at
         self.owner_user_id = owner_user_id
-        self.kind = kind
         self.token = token
         self.wishlist_id = wishlist_id
         for var_name, var_value in kwargs.items():
@@ -212,15 +212,15 @@ class CreateBuyerRegistryResponseData(ModelNormal):
     ])
 
     @convert_js_args_to_python_args
-    def __init__(self, id, created_at, updated_at, owner_user_id, kind, token, wishlist_id, *args, **kwargs):  # noqa: E501
+    def __init__(self, id, kind, created_at, updated_at, owner_user_id, token, wishlist_id, *args, **kwargs):  # noqa: E501
         """CreateBuyerRegistryResponseData - a model defined in OpenAPI
 
         Args:
             id (str):
+            kind (str):
             created_at (datetime):
             updated_at (datetime):
             owner_user_id (str):
-            kind (str):
             token (str):
             wishlist_id (str):
 
@@ -284,10 +284,10 @@ class CreateBuyerRegistryResponseData(ModelNormal):
         self._visited_composed_classes = _visited_composed_classes + (self.__class__,)
 
         self.id = id
+        self.kind = kind
         self.created_at = created_at
         self.updated_at = updated_at
         self.owner_user_id = owner_user_id
-        self.kind = kind
         self.token = token
         self.wishlist_id = wishlist_id
         for var_name, var_value in kwargs.items():

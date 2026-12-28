@@ -56,8 +56,8 @@ class GetEventPolicyResponseDataPlatforms(ModelNormal):
 
     allowed_values = {
         ('kind',): {
-            'API': "api",
             'COOKIE': "cookie",
+            'API': "api",
             'CROSSLY': "crossly",
         },
     }

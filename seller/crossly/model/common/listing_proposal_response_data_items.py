@@ -56,20 +56,20 @@ class ListingProposalResponseDataItems(ModelNormal):
 
     allowed_values = {
         ('field',): {
-            'BRAND': "brand",
-            'DESCRIPTION': "description",
             'CONDITION': "condition",
-            'SIZE': "size",
             'TAGS': "tags",
+            'DESCRIPTION': "description",
+            'BRAND': "brand",
             'TITLE': "title",
             'PRICE': "price",
+            'SIZE': "size",
             'COLORS': "colors",
         },
         ('status',): {
             'PENDING': "pending",
             'FAILED': "failed",
-            'APPLIED': "applied",
             'REJECTED': "rejected",
+            'APPLIED': "applied",
             'BLOCKED': "blocked",
         },
     }

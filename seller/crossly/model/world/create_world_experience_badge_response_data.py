@@ -58,8 +58,8 @@ class CreateWorldExperienceBadgeResponseData(ModelNormal):
         ('icon_state',): {
             'PENDING': "pending",
             'NONE': "none",
-            'REJECTED': "rejected",
             'APPROVED': "approved",
+            'REJECTED': "rejected",
         },
     }
 

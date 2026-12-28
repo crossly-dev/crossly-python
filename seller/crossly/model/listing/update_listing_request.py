@@ -94,6 +94,10 @@ class UpdateListingRequest(ModelNormal):
             'max_length': 120,
             'min_length': 1,
         },
+        ('client_reference_id',): {
+            'max_length': 100,
+            'min_length': 1,
+        },
     }
 
     @cached_property
@@ -142,6 +146,7 @@ class UpdateListingRequest(ModelNormal):
             'shipping_details': (bool, date, datetime, dict, float, int, list, str, none_type,),  # noqa: E501
             'dispatch_time_max': (bool, date, datetime, dict, float, int, list, str, none_type,),  # noqa: E501
             'shipping_package_details': (bool, date, datetime, dict, float, int, list, str, none_type,),  # noqa: E501
+            'client_reference_id': (str, none_type,),  # noqa: E501
             'data': ({str: (bool, date, datetime, dict, float, int, list, str, none_type)},),  # noqa: E501
         }
 
@@ -174,6 +179,7 @@ class UpdateListingRequest(ModelNormal):
         'shipping_details': 'shippingDetails',  # noqa: E501
         'dispatch_time_max': 'dispatchTimeMax',  # noqa: E501
         'shipping_package_details': 'shippingPackageDetails',  # noqa: E501
+        'client_reference_id': 'clientReferenceId',  # noqa: E501
         'data': 'data',  # noqa: E501
     }
 
@@ -241,6 +247,7 @@ class UpdateListingRequest(ModelNormal):
             shipping_details (bool, date, datetime, dict, float, int, list, str, none_type): [optional]  # noqa: E501
             dispatch_time_max (bool, date, datetime, dict, float, int, list, str, none_type): [optional]  # noqa: E501
             shipping_package_details (bool, date, datetime, dict, float, int, list, str, none_type): [optional]  # noqa: E501
+            client_reference_id (str, none_type): [optional]  # noqa: E501
             data ({str: (bool, date, datetime, dict, float, int, list, str, none_type)}): [optional]  # noqa: E501
         """
 
@@ -346,6 +353,7 @@ class UpdateListingRequest(ModelNormal):
             shipping_details (bool, date, datetime, dict, float, int, list, str, none_type): [optional]  # noqa: E501
             dispatch_time_max (bool, date, datetime, dict, float, int, list, str, none_type): [optional]  # noqa: E501
             shipping_package_details (bool, date, datetime, dict, float, int, list, str, none_type): [optional]  # noqa: E501
+            client_reference_id (str, none_type): [optional]  # noqa: E501
             data ({str: (bool, date, datetime, dict, float, int, list, str, none_type)}): [optional]  # noqa: E501
         """
 

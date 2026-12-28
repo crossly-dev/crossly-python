@@ -65,10 +65,10 @@ class GetConnectionHealthResponseAccounts(ModelNormal):
     allowed_values = {
         ('state',): {
             'UNKNOWN': "unknown",
+            'STALE': "stale",
             'UNMONITORED': "unmonitored",
             'DISCONNECTED': "disconnected",
             'HEALTHY': "healthy",
-            'STALE': "stale",
             'PARTIAL_BLANK': "partial_blank",
             'BLANK_CREDENTIAL': "blank_credential",
             'SIGNED_OUT': "signed_out",
@@ -77,14 +77,14 @@ class GetConnectionHealthResponseAccounts(ModelNormal):
         },
         ('severity',): {
             'UNKNOWN': "unknown",
-            'INFO': "info",
             'OK': "ok",
             'ERROR': "error",
             'WARN': "warn",
+            'INFO': "info",
         },
         ('audience',): {
-            'CROSSLY': "crossly",
             'SELLER': "seller",
+            'CROSSLY': "crossly",
             'NOBODY': "nobody",
         },
         ('account_status',): {

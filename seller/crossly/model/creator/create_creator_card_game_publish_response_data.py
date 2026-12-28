@@ -88,10 +88,10 @@ class CreateCreatorCardGamePublishResponseData(ModelNormal):
         """
         lazy_import()
         return {
+            'check': (ListCreatorCardGamesItemCheck,),  # noqa: E501
             'id': (str,),  # noqa: E501
             'name': (str,),  # noqa: E501
             'updated_at': (str,),  # noqa: E501
-            'check': (ListCreatorCardGamesItemCheck,),  # noqa: E501
             'submitted': (CreateCreatorCardGamePublishResponseDataSubmitted,),  # noqa: E501
             'game_id': (str,),  # noqa: E501
             'sets': ([ListCreatorCardGamesItemSets],),  # noqa: E501
@@ -109,10 +109,10 @@ class CreateCreatorCardGamePublishResponseData(ModelNormal):
 
 
     attribute_map = {
+        'check': 'check',  # noqa: E501
         'id': 'id',  # noqa: E501
         'name': 'name',  # noqa: E501
         'updated_at': 'updatedAt',  # noqa: E501
-        'check': 'check',  # noqa: E501
         'submitted': 'submitted',  # noqa: E501
         'game_id': 'gameId',  # noqa: E501
         'sets': 'sets',  # noqa: E501
@@ -131,14 +131,14 @@ class CreateCreatorCardGamePublishResponseData(ModelNormal):
 
     @classmethod
     @convert_js_args_to_python_args
-    def _from_openapi_data(cls, id, name, updated_at, check, submitted, game_id, sets, set_code, cover_cards, spec, *args, **kwargs):  # noqa: E501
+    def _from_openapi_data(cls, check, id, name, updated_at, submitted, game_id, sets, set_code, cover_cards, spec, *args, **kwargs):  # noqa: E501
         """CreateCreatorCardGamePublishResponseData - a model defined in OpenAPI
 
         Args:
+            check (ListCreatorCardGamesItemCheck):
             id (str):
             name (str):
             updated_at (str):
-            check (ListCreatorCardGamesItemCheck):
             submitted (CreateCreatorCardGamePublishResponseDataSubmitted):
             game_id (str):
             sets ([ListCreatorCardGamesItemSets]): The picked sets, as the creator knows them (missing ones dropped; the check names them).
@@ -207,10 +207,10 @@ class CreateCreatorCardGamePublishResponseData(ModelNormal):
         self._configuration = _configuration
         self._visited_composed_classes = _visited_composed_classes + (self.__class__,)
 
+        self.check = check
         self.id = id
         self.name = name
         self.updated_at = updated_at
-        self.check = check
         self.submitted = submitted
         self.game_id = game_id
         self.sets = sets
@@ -237,14 +237,14 @@ class CreateCreatorCardGamePublishResponseData(ModelNormal):
     ])
 
     @convert_js_args_to_python_args
-    def __init__(self, id, name, updated_at, check, submitted, game_id, sets, set_code, cover_cards, spec, *args, **kwargs):  # noqa: E501
+    def __init__(self, check, id, name, updated_at, submitted, game_id, sets, set_code, cover_cards, spec, *args, **kwargs):  # noqa: E501
         """CreateCreatorCardGamePublishResponseData - a model defined in OpenAPI
 
         Args:
+            check (ListCreatorCardGamesItemCheck):
             id (str):
             name (str):
             updated_at (str):
-            check (ListCreatorCardGamesItemCheck):
             submitted (CreateCreatorCardGamePublishResponseDataSubmitted):
             game_id (str):
             sets ([ListCreatorCardGamesItemSets]): The picked sets, as the creator knows them (missing ones dropped; the check names them).
@@ -311,10 +311,10 @@ class CreateCreatorCardGamePublishResponseData(ModelNormal):
         self._configuration = _configuration
         self._visited_composed_classes = _visited_composed_classes + (self.__class__,)
 
+        self.check = check
         self.id = id
         self.name = name
         self.updated_at = updated_at
-        self.check = check
         self.submitted = submitted
         self.game_id = game_id
         self.sets = sets

@@ -1836,8 +1836,8 @@ with crossly.ApiClient(configuration) as api_client:
             quantity=3.14,
             side="buy",
             book_key="book_key_example",
-            expires_at="expires_at_example",
             type="limit",
+            expires_at="expires_at_example",
             tif="gtc",
             client_order_id="client_order_id_example",
             limit_cents=3.14,
@@ -17783,7 +17783,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_vault_market_share_room_hide**
-> CreateVaultMarketShareRoomHideResponse create_vault_market_share_room_hide(id, reason_request)
+> CreateVaultMarketShareRoomHideResponse create_vault_market_share_room_hide(id, reason_request2)
 
 Take down one of your own holder-room posts (`reason`).
 
@@ -17796,8 +17796,8 @@ import time
 import crossly
 from crossly.api import vault_markets_api
 from crossly.model.vault.create_vault_market_share_room_hide_response import CreateVaultMarketShareRoomHideResponse
-from crossly.model.common.reason_request import ReasonRequest
 from crossly.model.common.error import Error
+from crossly.model.common.reason_request2 import ReasonRequest2
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -17820,14 +17820,14 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = vault_markets_api.VaultMarketsApi(api_client)
     id = "id_example" # str | 
-    reason_request = ReasonRequest(
+    reason_request2 = ReasonRequest2(
         reason="reason_example",
-    ) # ReasonRequest | 
+    ) # ReasonRequest2 | 
 
     # example passing only required values which don't have defaults set
     try:
         # Take down one of your own holder-room posts (`reason`).
-        api_response = api_instance.create_vault_market_share_room_hide(id, reason_request)
+        api_response = api_instance.create_vault_market_share_room_hide(id, reason_request2)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling VaultMarketsApi->create_vault_market_share_room_hide: %s\n" % e)
@@ -17839,7 +17839,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
- **reason_request** | **ReasonRequest**|  |
+ **reason_request2** | **ReasonRequest2**|  |
 
 ### Return type
 

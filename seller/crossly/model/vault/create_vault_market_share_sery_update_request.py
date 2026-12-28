@@ -57,8 +57,8 @@ class CreateVaultMarketShareSeryUpdateRequest(ModelNormal):
     allowed_values = {
         ('kind',): {
             'CONDITION': "condition",
-            'EVENT': "event",
             'STORY': "story",
+            'EVENT': "event",
             'PROVENANCE': "provenance",
             'APPRAISAL': "appraisal",
             'EXHIBITION': "exhibition",

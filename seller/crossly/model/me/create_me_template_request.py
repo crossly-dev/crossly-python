@@ -68,9 +68,9 @@ class CreateMeTemplateRequest(ModelNormal):
         ('condition',): {
             'None': None,
             'NEW': "new",
+            'FAIR': "fair",
             'GOOD': "good",
             'LIKE_NEW': "like_new",
-            'FAIR': "fair",
             'POOR': "poor",
         },
     }

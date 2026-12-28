@@ -56,11 +56,11 @@ class ListActionLogItemViewFailureCta(ModelNormal):
 
     allowed_values = {
         ('kind',): {
+            'UPGRADE': "upgrade",
             'RECONNECT': "reconnect",
             'RETRY': "retry",
             'EDIT_LISTING': "edit_listing",
             'OPEN_JOB': "open_job",
-            'UPGRADE': "upgrade",
             'OPEN_SETTINGS': "open_settings",
             'OPEN_LINK': "open_link",
         },

@@ -20,6 +20,7 @@ Method | HTTP request | Description
 [**create_detected_event_starting_point_preview**](ActivityApi.md#create_detected_event_starting_point_preview) | **POST** /v1/detected-events/starting-point/preview | What applying a starting point would change, nothing saved: per situation its title, the outcome now and after, and whether it would overwrite a default you edited by hand (those are kept: a starting point only rewrites untouched defaults, never your own rules).
 [**create_email_event_confirm**](ActivityApi.md#create_email_event_confirm) | **POST** /v1/email-events/{id}/confirm | Confirm an email-detected event: re-run it as certain (a possible sale records the sale and delists the item elsewhere). When several listings could be meant, pass platformListingDbId to choose one.
 [**create_email_event_dismiss**](ActivityApi.md#create_email_event_dismiss) | **POST** /v1/email-events/{id}/dismiss | Dismiss an email-detected event (\&quot;not a sale\&quot;): closes the card without acting.
+[**create_email_event_push**](ActivityApi.md#create_email_event_push) | **POST** /v1/email-events/push | Send one marketplace email to Crossly: its raw RFC822 source (base64 or base64url, up to 12 MB) runs through the same pipeline as a forwarded email. Idempotent on its Message-ID (a second send is a duplicate). Answers what Crossly did and the order, listing and offer thread it matched.
 [**create_email_event_reprocess**](ActivityApi.md#create_email_event_reprocess) | **POST** /v1/email-events/{id}/reprocess | Re-process a marketplace email with the current templates (one Crossly did not recognise, could not finish, or ignored). Refused (409) for an email that already changed something, or once its 30-day copy is gone.
 [**create_event_policy_decision_confirm**](ActivityApi.md#create_event_policy_decision_confirm) | **POST** /v1/event-policies/decisions/{id}/confirm | Confirm a review decision from a webhook, order poller or app relay (canConfirm true): the event runs again with the seller confirmed, so a review rule runs the strongest allowed non-review action for that cell, once. Returns the decision itself (detail.confirmedAction says what ran; no new decision is written). Prefer POST /api/v1/detected-events/events/{id}/confirm, which takes the same id. 409 when the decision was already confirmed or is not confirmable (email review decisions are confirmed on their review card).
 [**delete_detected_event_rule**](ActivityApi.md#delete_detected_event_rule) | **DELETE** /v1/detected-events/rules/{id} | Delete a detection rule. Deleting your edit of a default (its id, or default:&lt;key&gt;) brings the shipped default back; deleting a translated event-policy rule deletes that policy rule too.
@@ -33,6 +34,7 @@ Method | HTTP request | Description
 [**get_detected_event_rule**](ActivityApi.md#get_detected_event_rule) | **GET** /v1/detected-events/rules/{ref} | One detection rule by its ref: a stored rule&#39;s id, or default.&lt;key&gt; for a situation (the store&#39;s effective rule for it: your edit when there is one, else the shipped default). Returns the rule, the situation it decides (topic, title, why it is the default), the choice cards offered for that situation (each a complete rule body, the recommended one first) and which card the rule is (custom when none). A retired key (order.notify, account) opens the key it was split into. 404 when the ref names nothing.
 [**get_detected_event_starting_point**](ActivityApi.md#get_detected_event_starting_point) | **GET** /v1/detected-events/starting-point | The store&#39;s starting point: hands_on, balanced (recommended), hands_off, or custom once a default was edited by hand. Preview a change with POST starting-point/preview, apply it with PUT starting-point.
 [**get_email_event**](ActivityApi.md#get_email_event) | **GET** /v1/email-events/{id} | One marketplace email Crossly read: what it did with it (outcome), the fields the template extracted, and the mailbox it came from.
+[**get_email_event_lookup**](ActivityApi.md#get_email_event_lookup) | **GET** /v1/email-events/lookup | Which Crossly order, listing and offer thread one marketplace email is about, by its Message-ID header (and From, to name the marketplace when Crossly has not read the email). Identifier-first: never a title match.
 [**get_email_event_preview**](ActivityApi.md#get_email_event_preview) | **GET** /v1/email-events/{id}/preview | A marketplace email&#39;s sanitized preview: text only, buyer address lines hidden, links without their query. Crossly keeps each email 30 days; after that this is a 409.
 [**get_event_policy**](ActivityApi.md#get_event_policy) | **GET** /v1/event-policies | What Crossly does with each detected marketplace event (sale, listing ended, offer, cancellation, label, shipped, delivered, refund, return, payout, message), per who owns the item (crossly, imported, app_managed, other_tool, untracked). Each matrix cell lists the allowed actions and the effective one, with the scope it comes from (app &gt; platform &gt; global &gt; default). Pass platform (or appId) to see the matrix as that platform&#39;s (or app&#39;s) items see it. Also returns the rules, platforms and connected apps.
 [**list_action_log**](ActivityApi.md#list_action_log) | **GET** /v1/action-log | List Activity Log events, newest first. Each event carries &#x60;view&#x60; (title, sentence, fields, failure advice, who did it) and typed &#x60;detail&#x60;. Page with &#x60;cursor&#x60;; &#x60;pagination.total&#x60; counts matches.
@@ -1520,6 +1522,91 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
+# **create_email_event_push**
+> CreateEmailEventPushResponse create_email_event_push(create_email_event_push_request)
+
+Send one marketplace email to Crossly: its raw RFC822 source (base64 or base64url, up to 12 MB) runs through the same pipeline as a forwarded email. Idempotent on its Message-ID (a second send is a duplicate). Answers what Crossly did and the order, listing and offer thread it matched.
+
+### Example
+
+* Bearer Authentication (PersonalAccessToken):
+
+```python
+import time
+import crossly
+from crossly.api import activity_api
+from crossly.model.email.create_email_event_push_response import CreateEmailEventPushResponse
+from crossly.model.common.error import Error
+from crossly.model.email.create_email_event_push_request import CreateEmailEventPushRequest
+from pprint import pprint
+# Defining the host is optional and defaults to https://crossly.net/api
+# See configuration.py for a list of all supported configuration parameters.
+configuration = crossly.Configuration(
+    host = "https://crossly.net/api"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure Bearer authorization: PersonalAccessToken
+configuration = crossly.Configuration(
+    access_token = 'YOUR_BEARER_TOKEN'
+)
+
+# Enter a context with an instance of the API client
+with crossly.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = activity_api.ActivityApi(api_client)
+    create_email_event_push_request = CreateEmailEventPushRequest(
+        raw="raw_example",
+    ) # CreateEmailEventPushRequest | 
+
+    # example passing only required values which don't have defaults set
+    try:
+        # Send one marketplace email to Crossly: its raw RFC822 source (base64 or base64url, up to 12 MB) runs through the same pipeline as a forwarded email. Idempotent on its Message-ID (a second send is a duplicate). Answers what Crossly did and the order, listing and offer thread it matched.
+        api_response = api_instance.create_email_event_push(create_email_event_push_request)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling ActivityApi->create_email_event_push: %s\n" % e)
+```
+
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_email_event_push_request** | **CreateEmailEventPushRequest**|  |
+
+### Return type
+
+**CreateEmailEventPushResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**400** | Error |  -  |
+**401** | Error |  -  |
+**403** | Error |  -  |
+**404** | Error |  -  |
+**429** | Error |  -  |
+**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
 # **create_email_event_reprocess**
 > GetEmailEventResponse create_email_event_reprocess(id)
 
@@ -2549,6 +2636,99 @@ Name | Type | Description  | Notes
 ### Return type
 
 **GetEmailEventResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**400** | Error |  -  |
+**401** | Error |  -  |
+**403** | Error |  -  |
+**404** | Error |  -  |
+**429** | Error |  -  |
+**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **get_email_event_lookup**
+> GetEmailEventLookupResponse get_email_event_lookup(message_id)
+
+Which Crossly order, listing and offer thread one marketplace email is about, by its Message-ID header (and From, to name the marketplace when Crossly has not read the email). Identifier-first: never a title match.
+
+### Example
+
+* Bearer Authentication (PersonalAccessToken):
+
+```python
+import time
+import crossly
+from crossly.api import activity_api
+from crossly.model.email.get_email_event_lookup_response import GetEmailEventLookupResponse
+from crossly.model.common.error import Error
+from pprint import pprint
+# Defining the host is optional and defaults to https://crossly.net/api
+# See configuration.py for a list of all supported configuration parameters.
+configuration = crossly.Configuration(
+    host = "https://crossly.net/api"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure Bearer authorization: PersonalAccessToken
+configuration = crossly.Configuration(
+    access_token = 'YOUR_BEARER_TOKEN'
+)
+
+# Enter a context with an instance of the API client
+with crossly.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = activity_api.ActivityApi(api_client)
+    message_id = "messageId_example" # str | The Message-ID header, with or without <>.
+    _from = "from_example" # str | The From header (names the marketplace by its domain). (optional)
+
+    # example passing only required values which don't have defaults set
+    try:
+        # Which Crossly order, listing and offer thread one marketplace email is about, by its Message-ID header (and From, to name the marketplace when Crossly has not read the email). Identifier-first: never a title match.
+        api_response = api_instance.get_email_event_lookup(message_id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling ActivityApi->get_email_event_lookup: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Which Crossly order, listing and offer thread one marketplace email is about, by its Message-ID header (and From, to name the marketplace when Crossly has not read the email). Identifier-first: never a title match.
+        api_response = api_instance.get_email_event_lookup(message_id, _from=_from)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling ActivityApi->get_email_event_lookup: %s\n" % e)
+```
+
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **message_id** | **str**| The Message-ID header, with or without &lt;&gt;. |
+ **_from** | **str**| The From header (names the marketplace by its domain). | [optional]
+
+### Return type
+
+**GetEmailEventLookupResponse**
 
 ### Authorization
 

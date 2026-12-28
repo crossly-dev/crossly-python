@@ -963,9 +963,9 @@ class WorldsStudioApi(object):
                 'allowed_values': {
                     ('level',): {
 
-                        "INFO": "info",
                         "ERROR": "error",
-                        "WARN": "warn"
+                        "WARN": "warn",
+                        "INFO": "info"
                     },
                     ('scope',): {
 

@@ -60,8 +60,8 @@ class GetOrderSalesTaxResponse(ModelNormal):
             'NOT_COLLECTED': "not_collected",
         },
         ('source',): {
-            'SHIP_TO': "ship_to",
             'PICKUP': "pickup",
+            'SHIP_TO': "ship_to",
         },
         ('reason',): {
             'None': None,

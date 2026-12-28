@@ -56,9 +56,9 @@ class ListBuyerMonitorsItem(ModelNormal):
 
     allowed_values = {
         ('kind',): {
+            'BACK_IN_STOCK': "back_in_stock",
             'NEW_LISTING': "new_listing",
             'PRICE_DROP': "price_drop",
-            'BACK_IN_STOCK': "back_in_stock",
         },
         ('delivery',): {
             'WEBHOOK': "webhook",

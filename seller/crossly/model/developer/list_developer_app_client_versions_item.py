@@ -56,11 +56,11 @@ class ListDeveloperAppClientVersionsItem(ModelNormal):
 
     allowed_values = {
         ('status',): {
-            'SUPERSEDED': "superseded",
-            'FAILED': "failed",
             'RUNNING': "running",
-            'REJECTED': "rejected",
+            'FAILED': "failed",
             'APPROVED': "approved",
+            'REJECTED': "rejected",
+            'SUPERSEDED': "superseded",
             'AWAITING_RUN': "awaiting_run",
             'CARRIED': "carried",
             'OPS_REVIEW': "ops_review",

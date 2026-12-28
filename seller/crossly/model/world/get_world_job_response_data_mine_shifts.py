@@ -64,8 +64,8 @@ class GetWorldJobResponseDataMineShifts(ModelNormal):
             'BUCKS': "bucks",
         },
         ('status',): {
-            'CANCELLED': "cancelled",
             'OPEN': "open",
+            'CANCELLED': "cancelled",
             'PAID': "paid",
             'CLAIMED': "claimed",
             'WORKED': "worked",

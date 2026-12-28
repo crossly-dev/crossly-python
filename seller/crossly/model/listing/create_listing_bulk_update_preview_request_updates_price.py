@@ -63,9 +63,9 @@ class CreateListingBulkUpdatePreviewRequestUpdatesPrice(ModelNormal):
             'RAISE_AMOUNT': "raise_amount",
         },
         ('rounding',): {
-            'NONE': "none",
             'UP': "up",
             'DOWN': "down",
+            'NONE': "none",
         },
     }
 

@@ -56,8 +56,8 @@ class StorefrontResponse3DataDraftThemeProductCard(ModelNormal):
 
     allowed_values = {
         ('style',): {
-            'MINIMAL': "minimal",
             'STANDARD': "standard",
+            'MINIMAL': "minimal",
             'OVERLAY': "overlay",
             'BORDERED': "bordered",
             'POLAROID': "polaroid",

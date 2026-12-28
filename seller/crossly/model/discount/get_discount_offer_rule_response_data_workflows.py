@@ -57,12 +57,12 @@ class GetDiscountOfferRuleResponseDataWorkflows(ModelNormal):
     allowed_values = {
         ('platform',): {
             'EBAY': "ebay",
+            'CROSSLY': "crossly",
             'POSHMARK': "poshmark",
             'MERCARI': "mercari",
             'DEPOP': "depop",
             'GRAILED': "grailed",
             'VESTIAIRE': "vestiaire",
-            'CROSSLY': "crossly",
         },
     }
 

@@ -71,8 +71,8 @@ class GetWorldExperienceMaturityResponseDataQuestions(ModelNormal):
             'RANDOMITEMS': "randomItems",
         },
         ('group',): {
-            'NEVER': "never",
             'CONTENT': "content",
+            'NEVER': "never",
             'INTERACTIVE': "interactive",
         },
     }

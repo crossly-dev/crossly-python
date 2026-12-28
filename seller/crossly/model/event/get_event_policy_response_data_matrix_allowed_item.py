@@ -52,8 +52,8 @@ class GetEventPolicyResponseDataMatrixAllowedItem(ModelSimple):
 
     allowed_values = {
         ('value',): {
-            'RECORD': "record",
             'IGNORE': "ignore",
+            'RECORD': "record",
             'NOTIFY': "notify",
             'REVIEW': "review",
             'MARK_ENDED': "mark_ended",
@@ -114,10 +114,10 @@ class GetEventPolicyResponseDataMatrixAllowedItem(ModelSimple):
         Note that value can be passed either in args or in kwargs, but not in both.
 
         Args:
-            args[0] (str):, must be one of ["record", "ignore", "notify", "review", "mark_ended", "import", "record_and_delist", "import_and_record", "mark_ended_and_delist", "apply", "apply_and_restock", ]  # noqa: E501
+            args[0] (str):, must be one of ["ignore", "record", "notify", "review", "mark_ended", "import", "record_and_delist", "import_and_record", "mark_ended_and_delist", "apply", "apply_and_restock", ]  # noqa: E501
 
         Keyword Args:
-            value (str):, must be one of ["record", "ignore", "notify", "review", "mark_ended", "import", "record_and_delist", "import_and_record", "mark_ended_and_delist", "apply", "apply_and_restock", ]  # noqa: E501
+            value (str):, must be one of ["ignore", "record", "notify", "review", "mark_ended", "import", "record_and_delist", "import_and_record", "mark_ended_and_delist", "apply", "apply_and_restock", ]  # noqa: E501
             _check_type (bool): if True, values for parameters in openapi_types
                                 will be type checked and a TypeError will be
                                 raised if the wrong type is input.
@@ -204,10 +204,10 @@ class GetEventPolicyResponseDataMatrixAllowedItem(ModelSimple):
         Note that value can be passed either in args or in kwargs, but not in both.
 
         Args:
-            args[0] (str):, must be one of ["record", "ignore", "notify", "review", "mark_ended", "import", "record_and_delist", "import_and_record", "mark_ended_and_delist", "apply", "apply_and_restock", ]  # noqa: E501
+            args[0] (str):, must be one of ["ignore", "record", "notify", "review", "mark_ended", "import", "record_and_delist", "import_and_record", "mark_ended_and_delist", "apply", "apply_and_restock", ]  # noqa: E501
 
         Keyword Args:
-            value (str):, must be one of ["record", "ignore", "notify", "review", "mark_ended", "import", "record_and_delist", "import_and_record", "mark_ended_and_delist", "apply", "apply_and_restock", ]  # noqa: E501
+            value (str):, must be one of ["ignore", "record", "notify", "review", "mark_ended", "import", "record_and_delist", "import_and_record", "mark_ended_and_delist", "apply", "apply_and_restock", ]  # noqa: E501
             _check_type (bool): if True, values for parameters in openapi_types
                                 will be type checked and a TypeError will be
                                 raised if the wrong type is input.

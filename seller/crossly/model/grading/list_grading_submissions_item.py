@@ -65,6 +65,7 @@ class ListGradingSubmissionsItem(ModelNormal):
             'RUN': "run",
         },
         ('status',): {
+            'GRADED': "graded",
             'REFUNDED': "refunded",
             'RECEIVED': "received",
             'RELEASED': "released",
@@ -73,7 +74,6 @@ class ListGradingSubmissionsItem(ModelNormal):
             'SHIPPED_TO_HUB': "shipped_to_hub",
             'PRESCREEN_FAILED': "prescreen_failed",
             'AT_GRADER': "at_grader",
-            'GRADED': "graded",
             'RETURNING': "returning",
             'RETURNED': "returned",
             'VAULTED': "vaulted",

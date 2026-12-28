@@ -935,7 +935,7 @@ class MagicApi(object):
         create_magic_scan_request,
         **kwargs
     ):
-        """Run a Magic List image scan. Optional matchMode (off | auto | review_all) sets this scan's automated matching; omitted = your remembered default.  # noqa: E501
+        """Run a Magic List scan from photos (imageUrls) or a retail product link (retailUrl: its photos and title stand in for yours; the reply carries retailProduct). Optional matchMode (off | auto | review_all) sets this scan's automated matching; omitted = your remembered default. Optional photos ([{ url, role }], role = front | back | tag | label | sole | side | top | box | detail | flaw) says what each photo shows so tags and labels are read for text first; optional condition (new | like_new | good | fair | poor) marks comps of the same condition and puts them first. The reply adds kind, photoSlots, condition and readText, and every topHits entry carries conditionClass, conditionLabel and conditionMatch.  # noqa: E501
 
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True

@@ -64,8 +64,8 @@ class GetOrderCancelRequestResponseData(ModelNormal):
         ('state',): {
             'OPEN': "open",
             'DECLINED': "declined",
-            'CLOSED': "closed",
             'APPROVED': "approved",
+            'CLOSED': "closed",
         },
     }
 

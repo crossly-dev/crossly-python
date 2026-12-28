@@ -61,15 +61,16 @@ class ListCalendarItem(ModelNormal):
     allowed_values = {
         ('kind',): {
             'SALE': "sale",
+            'EVENT': "event",
             'SCHEDULED_PUBLISH': "scheduled_publish",
             'DROP': "drop",
             'LIVE_SHOW': "live_show",
-            'EVENT': "event",
             'RENTAL': "rental",
             'WORKFLOW_RUN': "workflow_run",
             'VACATION': "vacation",
             'TAX_DEADLINE': "tax_deadline",
             'GOAL_PERIOD_END': "goal_period_end",
+            'APPOINTMENT': "appointment",
         },
     }
 

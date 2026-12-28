@@ -3087,7 +3087,7 @@ with crossly.ApiClient(configuration) as api_client:
     q = "q_example" # str |  (optional)
     platform = "platform_example" # str |  (optional)
     status = "paused" # str |  (optional)
-    sort = "name" # str |  (optional)
+    sort = "platform" # str |  (optional)
     days = 3.14 # float | Attribution window for sales while promoted, in days. (optional)
     refresh = "0" # str |  (optional)
     page = 3.14 # float |  (optional)

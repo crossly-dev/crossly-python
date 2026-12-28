@@ -127,7 +127,7 @@ with crossly.ApiClient(configuration) as api_client:
             ],
         ),
         channels=[
-            CreateAutomaticDiscountRequestChannelsItem("rentals"),
+            CreateAutomaticDiscountRequestChannelsItem("marketplace"),
         ],
         schedule=CreateAutomaticDiscountRequestSchedule(
             starts_at="starts_at_example",
@@ -287,7 +287,7 @@ with crossly.ApiClient(configuration) as api_client:
                 ],
             ),
             channels=[
-                CreateAutomaticDiscountPreviewRequestDraftChannelsItem("rentals"),
+                CreateAutomaticDiscountPreviewRequestDraftChannelsItem("marketplace"),
             ],
             schedule=CreateDiscountCodeRequestRulesSchedule(
                 starts_at="starts_at_example",
@@ -520,7 +520,7 @@ with crossly.ApiClient(configuration) as api_client:
             ),
             delivery="code",
             channels=[
-                CreateDiscountCodeRequestRulesChannelsItem("rentals"),
+                CreateDiscountCodeRequestRulesChannelsItem("marketplace"),
             ],
             display=CreateDiscountCodeRequestRulesDisplay(
                 badge=True,
@@ -3258,7 +3258,7 @@ with crossly.ApiClient(configuration) as api_client:
             ],
         ),
         channels=[
-            CreateAutomaticDiscountRequestChannelsItem("rentals"),
+            CreateAutomaticDiscountRequestChannelsItem("marketplace"),
         ],
         schedule=CreateAutomaticDiscountRequestSchedule(
             starts_at="starts_at_example",
@@ -3496,7 +3496,7 @@ with crossly.ApiClient(configuration) as api_client:
             ),
             delivery="code",
             channels=[
-                CreateDiscountCodeRequestRulesChannelsItem("rentals"),
+                CreateDiscountCodeRequestRulesChannelsItem("marketplace"),
             ],
             display=CreateDiscountCodeRequestRulesDisplay(
                 badge=True,

@@ -30,8 +30,8 @@ from crossly.exceptions import ApiAttributeError
 
 
 def lazy_import():
-    from crossly.model.analytic.get_analytic_offer_response_data_kpis_offers_delta import GetAnalyticOfferResponseDataKpisOffersDelta
-    globals()['GetAnalyticOfferResponseDataKpisOffersDelta'] = GetAnalyticOfferResponseDataKpisOffersDelta
+    from crossly.model.analytic.get_analytic_offer_response_data_kpis_offer_accept_rate_delta import GetAnalyticOfferResponseDataKpisOfferAcceptRateDelta
+    globals()['GetAnalyticOfferResponseDataKpisOfferAcceptRateDelta'] = GetAnalyticOfferResponseDataKpisOfferAcceptRateDelta
 
 
 class GetInventorySellThroughResponseDataComparison(ModelNormal):
@@ -82,7 +82,7 @@ class GetInventorySellThroughResponseDataComparison(ModelNormal):
         return {
             'pct_change': (bool, date, datetime, dict, float, int, list, str, none_type,),  # noqa: E501
             'comparable': (bool,),  # noqa: E501
-            'delta': (GetAnalyticOfferResponseDataKpisOffersDelta,),  # noqa: E501
+            'delta': (GetAnalyticOfferResponseDataKpisOfferAcceptRateDelta,),  # noqa: E501
             'pp': (float, none_type,),  # noqa: E501
             'reason': (str, none_type,),  # noqa: E501
         }
@@ -113,7 +113,7 @@ class GetInventorySellThroughResponseDataComparison(ModelNormal):
         Args:
             pct_change (bool, date, datetime, dict, float, int, list, str, none_type): Always null: a relative change of a rate is not reported. Read `pp`.
             comparable (bool):
-            delta (GetAnalyticOfferResponseDataKpisOffersDelta):
+            delta (GetAnalyticOfferResponseDataKpisOfferAcceptRateDelta):
 
         Keyword Args:
             _check_type (bool): if True, values for parameters in openapi_types
@@ -204,7 +204,7 @@ class GetInventorySellThroughResponseDataComparison(ModelNormal):
         Args:
             pct_change (bool, date, datetime, dict, float, int, list, str, none_type): Always null: a relative change of a rate is not reported. Read `pp`.
             comparable (bool):
-            delta (GetAnalyticOfferResponseDataKpisOffersDelta):
+            delta (GetAnalyticOfferResponseDataKpisOfferAcceptRateDelta):
 
         Keyword Args:
             _check_type (bool): if True, values for parameters in openapi_types

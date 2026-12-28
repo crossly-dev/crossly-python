@@ -56,8 +56,8 @@ class GetVaultMarketP2pLoanResponseAuction(ModelNormal):
 
     allowed_values = {
         ('phase',): {
-            'NONE': "none",
             'RUNNING': "running",
+            'NONE': "none",
             'ENDED': "ended",
         },
     }

@@ -57,9 +57,9 @@ class ListWorldProvenanceItem(ModelNormal):
     allowed_values = {
         ('kind',): {
             'WINDOW': "window",
-            'DROP': "drop",
             'AUCTION': "auction",
             'ROOM': "room",
+            'DROP': "drop",
             'AGENT': "agent",
             'STALL': "stall",
             'WORN': "worn",

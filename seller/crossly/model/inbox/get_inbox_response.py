@@ -82,12 +82,12 @@ class GetInboxResponse(ModelNormal):
         return {
             'messages': ([CreateInboxSendOfferResponseMessage],),  # noqa: E501
             'can_send_offer': (bool,),  # noqa: E501
+            'status': (str,),  # noqa: E501
             'id': (str,),  # noqa: E501
+            'platform': (str,),  # noqa: E501
             'created_at': (datetime,),  # noqa: E501
             'user_id': (str,),  # noqa: E501
-            'platform': (str,),  # noqa: E501
             'account_slot': (float,),  # noqa: E501
-            'status': (str,),  # noqa: E501
             'labels': ([str],),  # noqa: E501
             'platform_conversation_id': (str,),  # noqa: E501
             'is_read': (bool,),  # noqa: E501
@@ -127,12 +127,12 @@ class GetInboxResponse(ModelNormal):
     attribute_map = {
         'messages': 'messages',  # noqa: E501
         'can_send_offer': 'canSendOffer',  # noqa: E501
+        'status': 'status',  # noqa: E501
         'id': 'id',  # noqa: E501
+        'platform': 'platform',  # noqa: E501
         'created_at': 'createdAt',  # noqa: E501
         'user_id': 'userId',  # noqa: E501
-        'platform': 'platform',  # noqa: E501
         'account_slot': 'accountSlot',  # noqa: E501
-        'status': 'status',  # noqa: E501
         'labels': 'labels',  # noqa: E501
         'platform_conversation_id': 'platformConversationId',  # noqa: E501
         'is_read': 'isRead',  # noqa: E501
@@ -171,18 +171,18 @@ class GetInboxResponse(ModelNormal):
 
     @classmethod
     @convert_js_args_to_python_args
-    def _from_openapi_data(cls, messages, can_send_offer, id, created_at, user_id, platform, account_slot, status, labels, platform_conversation_id, is_read, is_hidden, has_offer, is_starred, *args, **kwargs):  # noqa: E501
+    def _from_openapi_data(cls, messages, can_send_offer, status, id, platform, created_at, user_id, account_slot, labels, platform_conversation_id, is_read, is_hidden, has_offer, is_starred, *args, **kwargs):  # noqa: E501
         """GetInboxResponse - a model defined in OpenAPI
 
         Args:
             messages ([CreateInboxSendOfferResponseMessage]):
             can_send_offer (bool):
+            status (str):
             id (str):
+            platform (str):
             created_at (datetime):
             user_id (str):
-            platform (str):
             account_slot (float):
-            status (str):
             labels ([str]):
             platform_conversation_id (str):
             is_read (bool):
@@ -273,12 +273,12 @@ class GetInboxResponse(ModelNormal):
 
         self.messages = messages
         self.can_send_offer = can_send_offer
+        self.status = status
         self.id = id
+        self.platform = platform
         self.created_at = created_at
         self.user_id = user_id
-        self.platform = platform
         self.account_slot = account_slot
-        self.status = status
         self.labels = labels
         self.platform_conversation_id = platform_conversation_id
         self.is_read = is_read
@@ -305,18 +305,18 @@ class GetInboxResponse(ModelNormal):
     ])
 
     @convert_js_args_to_python_args
-    def __init__(self, messages, can_send_offer, id, created_at, user_id, platform, account_slot, status, labels, platform_conversation_id, is_read, is_hidden, has_offer, is_starred, *args, **kwargs):  # noqa: E501
+    def __init__(self, messages, can_send_offer, status, id, platform, created_at, user_id, account_slot, labels, platform_conversation_id, is_read, is_hidden, has_offer, is_starred, *args, **kwargs):  # noqa: E501
         """GetInboxResponse - a model defined in OpenAPI
 
         Args:
             messages ([CreateInboxSendOfferResponseMessage]):
             can_send_offer (bool):
+            status (str):
             id (str):
+            platform (str):
             created_at (datetime):
             user_id (str):
-            platform (str):
             account_slot (float):
-            status (str):
             labels ([str]):
             platform_conversation_id (str):
             is_read (bool):
@@ -405,12 +405,12 @@ class GetInboxResponse(ModelNormal):
 
         self.messages = messages
         self.can_send_offer = can_send_offer
+        self.status = status
         self.id = id
+        self.platform = platform
         self.created_at = created_at
         self.user_id = user_id
-        self.platform = platform
         self.account_slot = account_slot
-        self.status = status
         self.labels = labels
         self.platform_conversation_id = platform_conversation_id
         self.is_read = is_read

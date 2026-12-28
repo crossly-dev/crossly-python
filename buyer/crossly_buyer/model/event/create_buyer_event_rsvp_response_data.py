@@ -80,6 +80,7 @@ class CreateBuyerEventRsvpResponseData(ModelNormal):
         """
         return {
             'status': (str,),  # noqa: E501
+            'occurrence_at': (str,),  # noqa: E501
         }
 
     @cached_property
@@ -89,6 +90,7 @@ class CreateBuyerEventRsvpResponseData(ModelNormal):
 
     attribute_map = {
         'status': 'status',  # noqa: E501
+        'occurrence_at': 'occurrenceAt',  # noqa: E501
     }
 
     read_only_vars = {
@@ -98,11 +100,12 @@ class CreateBuyerEventRsvpResponseData(ModelNormal):
 
     @classmethod
     @convert_js_args_to_python_args
-    def _from_openapi_data(cls, status, *args, **kwargs):  # noqa: E501
+    def _from_openapi_data(cls, status, occurrence_at, *args, **kwargs):  # noqa: E501
         """CreateBuyerEventRsvpResponseData - a model defined in OpenAPI
 
         Args:
             status (str):
+            occurrence_at (str):
 
         Keyword Args:
             _check_type (bool): if True, values for parameters in openapi_types
@@ -163,6 +166,7 @@ class CreateBuyerEventRsvpResponseData(ModelNormal):
         self._visited_composed_classes = _visited_composed_classes + (self.__class__,)
 
         self.status = status
+        self.occurrence_at = occurrence_at
         for var_name, var_value in kwargs.items():
             if var_name not in self.attribute_map and \
                         self._configuration is not None and \
@@ -183,11 +187,12 @@ class CreateBuyerEventRsvpResponseData(ModelNormal):
     ])
 
     @convert_js_args_to_python_args
-    def __init__(self, status, *args, **kwargs):  # noqa: E501
+    def __init__(self, status, occurrence_at, *args, **kwargs):  # noqa: E501
         """CreateBuyerEventRsvpResponseData - a model defined in OpenAPI
 
         Args:
             status (str):
+            occurrence_at (str):
 
         Keyword Args:
             _check_type (bool): if True, values for parameters in openapi_types
@@ -246,6 +251,7 @@ class CreateBuyerEventRsvpResponseData(ModelNormal):
         self._visited_composed_classes = _visited_composed_classes + (self.__class__,)
 
         self.status = status
+        self.occurrence_at = occurrence_at
         for var_name, var_value in kwargs.items():
             if var_name not in self.attribute_map and \
                         self._configuration is not None and \

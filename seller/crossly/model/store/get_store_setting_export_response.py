@@ -30,10 +30,10 @@ from crossly.exceptions import ApiAttributeError
 
 
 def lazy_import():
+    from crossly.model.price.create_price_list_request import CreatePriceListRequest
     from crossly.model.store.get_store_setting_export_response_families import GetStoreSettingExportResponseFamilies
-    from crossly.model.common.name_object import NameObject
+    globals()['CreatePriceListRequest'] = CreatePriceListRequest
     globals()['GetStoreSettingExportResponseFamilies'] = GetStoreSettingExportResponseFamilies
-    globals()['NameObject'] = NameObject
 
 
 class GetStoreSettingExportResponse(ModelNormal):
@@ -85,7 +85,7 @@ class GetStoreSettingExportResponse(ModelNormal):
             'format': (str,),  # noqa: E501
             'version': (float,),  # noqa: E501
             'exported_at': (str,),  # noqa: E501
-            'store': (NameObject,),  # noqa: E501
+            'store': (CreatePriceListRequest,),  # noqa: E501
             'families': (GetStoreSettingExportResponseFamilies,),  # noqa: E501
         }
 
@@ -116,7 +116,7 @@ class GetStoreSettingExportResponse(ModelNormal):
             format (str):
             version (float):
             exported_at (str): ISO time the file was made.
-            store (NameObject):
+            store (CreatePriceListRequest):
             families (GetStoreSettingExportResponseFamilies):
 
         Keyword Args:
@@ -209,7 +209,7 @@ class GetStoreSettingExportResponse(ModelNormal):
             format (str):
             version (float):
             exported_at (str): ISO time the file was made.
-            store (NameObject):
+            store (CreatePriceListRequest):
             families (GetStoreSettingExportResponseFamilies):
 
         Keyword Args:

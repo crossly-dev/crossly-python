@@ -281,7 +281,7 @@ with crossly.ApiClient(configuration) as api_client:
     api_instance = worlds_api.WorldsApi(api_client)
     experience_id = "experienceId_example" # str | 
     create_world_experience_access_request = CreateWorldExperienceAccessRequest(
-        visibility="private",
+        visibility="unlisted",
     ) # CreateWorldExperienceAccessRequest |  (optional)
 
     # example passing only required values which don't have defaults set
@@ -1384,8 +1384,8 @@ import time
 import crossly
 from crossly.api import worlds_api
 from crossly.model.common.world_experience_experiment_response import WorldExperienceExperimentResponse
+from crossly.model.common.reason_request import ReasonRequest
 from crossly.model.common.error import Error
-from crossly.model.common.reason_request2 import ReasonRequest2
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -1409,9 +1409,9 @@ with crossly.ApiClient(configuration) as api_client:
     api_instance = worlds_api.WorldsApi(api_client)
     experience_id = "experienceId_example" # str | 
     experiment_id = "experimentId_example" # str | 
-    reason_request2 = ReasonRequest2(
+    reason_request = ReasonRequest(
         reason="reason_example",
-    ) # ReasonRequest2 |  (optional)
+    ) # ReasonRequest |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
@@ -1425,7 +1425,7 @@ with crossly.ApiClient(configuration) as api_client:
     # and optional values
     try:
         # Stop: every player sees the base config again.
-        api_response = api_instance.create_world_experience_experiment_stop(experience_id, experiment_id, reason_request2=reason_request2)
+        api_response = api_instance.create_world_experience_experiment_stop(experience_id, experiment_id, reason_request=reason_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldsApi->create_world_experience_experiment_stop: %s\n" % e)
@@ -1438,7 +1438,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **str**|  |
  **experiment_id** | **str**|  |
- **reason_request2** | **ReasonRequest2**|  | [optional]
+ **reason_request** | **ReasonRequest**|  | [optional]
 
 ### Return type
 
@@ -2765,8 +2765,8 @@ import time
 import crossly
 from crossly.api import worlds_api
 from crossly.model.common.world_experience_response2 import WorldExperienceResponse2
+from crossly.model.common.reason_request import ReasonRequest
 from crossly.model.common.error import Error
-from crossly.model.common.reason_request2 import ReasonRequest2
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -2790,9 +2790,9 @@ with crossly.ApiClient(configuration) as api_client:
     api_instance = worlds_api.WorldsApi(api_client)
     experience_id = "experienceId_example" # str | 
     request_id = "requestId_example" # str | 
-    reason_request2 = ReasonRequest2(
+    reason_request = ReasonRequest(
         reason="reason_example",
-    ) # ReasonRequest2 |  (optional)
+    ) # ReasonRequest |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
@@ -2806,7 +2806,7 @@ with crossly.ApiClient(configuration) as api_client:
     # and optional values
     try:
         # Stop a rollout: new joins go back to the current version.
-        api_response = api_instance.create_world_experience_publish_halt(experience_id, request_id, reason_request2=reason_request2)
+        api_response = api_instance.create_world_experience_publish_halt(experience_id, request_id, reason_request=reason_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WorldsApi->create_world_experience_publish_halt: %s\n" % e)
@@ -2819,7 +2819,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **str**|  |
  **request_id** | **str**|  |
- **reason_request2** | **ReasonRequest2**|  | [optional]
+ **reason_request** | **ReasonRequest**|  | [optional]
 
 ### Return type
 

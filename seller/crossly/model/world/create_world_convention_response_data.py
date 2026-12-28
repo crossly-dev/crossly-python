@@ -58,8 +58,8 @@ class CreateWorldConventionResponseData(ModelNormal):
         ('status',): {
             'DRAFT': "draft",
             'LIVE': "live",
-            'CANCELLED': "cancelled",
             'OPEN': "open",
+            'CANCELLED': "cancelled",
             'ENDED': "ended",
         },
         ('entry_model',): {
@@ -88,10 +88,10 @@ class CreateWorldConventionResponseData(ModelNormal):
                 and the value is attribute type.
         """
         return {
+            'status': (str,),  # noqa: E501
             'id': (str,),  # noqa: E501
             'created_at': (datetime,),  # noqa: E501
             'updated_at': (datetime,),  # noqa: E501
-            'status': (str,),  # noqa: E501
             'title': (str,),  # noqa: E501
             'ends_at': (datetime,),  # noqa: E501
             'starts_at': (datetime,),  # noqa: E501
@@ -121,10 +121,10 @@ class CreateWorldConventionResponseData(ModelNormal):
 
 
     attribute_map = {
+        'status': 'status',  # noqa: E501
         'id': 'id',  # noqa: E501
         'created_at': 'createdAt',  # noqa: E501
         'updated_at': 'updatedAt',  # noqa: E501
-        'status': 'status',  # noqa: E501
         'title': 'title',  # noqa: E501
         'ends_at': 'endsAt',  # noqa: E501
         'starts_at': 'startsAt',  # noqa: E501
@@ -155,14 +155,14 @@ class CreateWorldConventionResponseData(ModelNormal):
 
     @classmethod
     @convert_js_args_to_python_args
-    def _from_openapi_data(cls, id, created_at, updated_at, status, title, ends_at, starts_at, timezone, theme, scene_id, host_user_id, entry_model, table_count, opens_hour, closes_hour, floor_plan_version, booking_mode, walk_ins, *args, **kwargs):  # noqa: E501
+    def _from_openapi_data(cls, status, id, created_at, updated_at, title, ends_at, starts_at, timezone, theme, scene_id, host_user_id, entry_model, table_count, opens_hour, closes_hour, floor_plan_version, booking_mode, walk_ins, *args, **kwargs):  # noqa: E501
         """CreateWorldConventionResponseData - a model defined in OpenAPI
 
         Args:
+            status (str):
             id (str):
             created_at (datetime):
             updated_at (datetime):
-            status (str):
             title (str):
             ends_at (datetime):
             starts_at (datetime):
@@ -243,10 +243,10 @@ class CreateWorldConventionResponseData(ModelNormal):
         self._configuration = _configuration
         self._visited_composed_classes = _visited_composed_classes + (self.__class__,)
 
+        self.status = status
         self.id = id
         self.created_at = created_at
         self.updated_at = updated_at
-        self.status = status
         self.title = title
         self.ends_at = ends_at
         self.starts_at = starts_at
@@ -281,14 +281,14 @@ class CreateWorldConventionResponseData(ModelNormal):
     ])
 
     @convert_js_args_to_python_args
-    def __init__(self, id, created_at, updated_at, status, title, ends_at, starts_at, timezone, theme, scene_id, host_user_id, entry_model, table_count, opens_hour, closes_hour, floor_plan_version, booking_mode, walk_ins, *args, **kwargs):  # noqa: E501
+    def __init__(self, status, id, created_at, updated_at, title, ends_at, starts_at, timezone, theme, scene_id, host_user_id, entry_model, table_count, opens_hour, closes_hour, floor_plan_version, booking_mode, walk_ins, *args, **kwargs):  # noqa: E501
         """CreateWorldConventionResponseData - a model defined in OpenAPI
 
         Args:
+            status (str):
             id (str):
             created_at (datetime):
             updated_at (datetime):
-            status (str):
             title (str):
             ends_at (datetime):
             starts_at (datetime):
@@ -367,10 +367,10 @@ class CreateWorldConventionResponseData(ModelNormal):
         self._configuration = _configuration
         self._visited_composed_classes = _visited_composed_classes + (self.__class__,)
 
+        self.status = status
         self.id = id
         self.created_at = created_at
         self.updated_at = updated_at
-        self.status = status
         self.title = title
         self.ends_at = ends_at
         self.starts_at = starts_at

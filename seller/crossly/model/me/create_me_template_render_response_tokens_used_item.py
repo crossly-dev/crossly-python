@@ -52,18 +52,18 @@ class CreateMeTemplateRenderResponseTokensUsedItem(ModelSimple):
 
     allowed_values = {
         ('value',): {
+            'CONDITION': "condition",
             'DATE': "date",
             'BRAND': "brand",
             'CATEGORY': "category",
             'MONTH': "month",
-            'SKU': "sku",
-            'CONDITION': "condition",
+            'PRICE': "price",
             'SIZE': "size",
+            'YEAR': "year",
+            'SKU': "sku",
             'MATERIAL': "material",
             'STYLE': "style",
             'COLOR': "color",
-            'PRICE': "price",
-            'YEAR': "year",
             'MODEL': "model",
             'ITEM_NAME': "item_name",
         },
@@ -117,10 +117,10 @@ class CreateMeTemplateRenderResponseTokensUsedItem(ModelSimple):
         Note that value can be passed either in args or in kwargs, but not in both.
 
         Args:
-            args[0] (str):, must be one of ["date", "brand", "category", "month", "sku", "condition", "size", "material", "style", "color", "price", "year", "model", "item_name", ]  # noqa: E501
+            args[0] (str):, must be one of ["condition", "date", "brand", "category", "month", "price", "size", "year", "sku", "material", "style", "color", "model", "item_name", ]  # noqa: E501
 
         Keyword Args:
-            value (str):, must be one of ["date", "brand", "category", "month", "sku", "condition", "size", "material", "style", "color", "price", "year", "model", "item_name", ]  # noqa: E501
+            value (str):, must be one of ["condition", "date", "brand", "category", "month", "price", "size", "year", "sku", "material", "style", "color", "model", "item_name", ]  # noqa: E501
             _check_type (bool): if True, values for parameters in openapi_types
                                 will be type checked and a TypeError will be
                                 raised if the wrong type is input.
@@ -207,10 +207,10 @@ class CreateMeTemplateRenderResponseTokensUsedItem(ModelSimple):
         Note that value can be passed either in args or in kwargs, but not in both.
 
         Args:
-            args[0] (str):, must be one of ["date", "brand", "category", "month", "sku", "condition", "size", "material", "style", "color", "price", "year", "model", "item_name", ]  # noqa: E501
+            args[0] (str):, must be one of ["condition", "date", "brand", "category", "month", "price", "size", "year", "sku", "material", "style", "color", "model", "item_name", ]  # noqa: E501
 
         Keyword Args:
-            value (str):, must be one of ["date", "brand", "category", "month", "sku", "condition", "size", "material", "style", "color", "price", "year", "model", "item_name", ]  # noqa: E501
+            value (str):, must be one of ["condition", "date", "brand", "category", "month", "price", "size", "year", "sku", "material", "style", "color", "model", "item_name", ]  # noqa: E501
             _check_type (bool): if True, values for parameters in openapi_types
                                 will be type checked and a TypeError will be
                                 raised if the wrong type is input.

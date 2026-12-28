@@ -56,9 +56,9 @@ class GetWorldExperiencePlaceStudioOutputResponseDataLines(ModelNormal):
 
     allowed_values = {
         ('level',): {
-            'INFO': "info",
             'ERROR': "error",
             'WARN': "warn",
+            'INFO': "info",
         },
     }
 

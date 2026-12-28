@@ -80,15 +80,15 @@ class ListWholesaleDropsItem(ModelNormal):
         """
         lazy_import()
         return {
+            'config': ({str: (bool, date, datetime, dict, float, int, list, str, none_type)},),  # noqa: E501
+            'status': (str,),  # noqa: E501
+            'format': (str,),  # noqa: E501
             'id': (str,),  # noqa: E501
             'name': (str,),  # noqa: E501
             'created_at': (datetime,),  # noqa: E501
             'updated_at': (datetime,),  # noqa: E501
-            'status': (str,),  # noqa: E501
             'published': (bool,),  # noqa: E501
             'seller_user_id': (str,),  # noqa: E501
-            'format': (str,),  # noqa: E501
-            'config': ({str: (bool, date, datetime, dict, float, int, list, str, none_type)},),  # noqa: E501
             'drop_at': (datetime,),  # noqa: E501
             'buyer_api_enabled': (bool,),  # noqa: E501
             'placements': ([str],),  # noqa: E501
@@ -97,15 +97,15 @@ class ListWholesaleDropsItem(ModelNormal):
             'listing_count': (float,),  # noqa: E501
             'reservations': (ListWholesaleDropsItemReservations,),  # noqa: E501
             'description': (str, none_type,),  # noqa: E501
+            'partner_id': (str, none_type,),  # noqa: E501
             'released_at': (datetime, none_type,),  # noqa: E501
             'storefront_id': (str, none_type,),  # noqa: E501
             'ends_at': (datetime, none_type,),  # noqa: E501
-            'supplier_name': (str, none_type,),  # noqa: E501
             'cover_image_url': (str, none_type,),  # noqa: E501
             'platform_listing_ids': ([str], none_type,),  # noqa: E501
-            'partner_id': (str, none_type,),  # noqa: E501
             'wholesale_unit_cost_cents': (float, none_type,),  # noqa: E501
             'units_purchased': (float, none_type,),  # noqa: E501
+            'supplier_name': (str, none_type,),  # noqa: E501
             'po_reference': (str, none_type,),  # noqa: E501
             'retail_unit_price_cents': (float, none_type,),  # noqa: E501
             'per_customer_limit': (float, none_type,),  # noqa: E501
@@ -134,15 +134,15 @@ class ListWholesaleDropsItem(ModelNormal):
 
 
     attribute_map = {
+        'config': 'config',  # noqa: E501
+        'status': 'status',  # noqa: E501
+        'format': 'format',  # noqa: E501
         'id': 'id',  # noqa: E501
         'name': 'name',  # noqa: E501
         'created_at': 'createdAt',  # noqa: E501
         'updated_at': 'updatedAt',  # noqa: E501
-        'status': 'status',  # noqa: E501
         'published': 'published',  # noqa: E501
         'seller_user_id': 'sellerUserId',  # noqa: E501
-        'format': 'format',  # noqa: E501
-        'config': 'config',  # noqa: E501
         'drop_at': 'dropAt',  # noqa: E501
         'buyer_api_enabled': 'buyerApiEnabled',  # noqa: E501
         'placements': 'placements',  # noqa: E501
@@ -151,15 +151,15 @@ class ListWholesaleDropsItem(ModelNormal):
         'listing_count': 'listingCount',  # noqa: E501
         'reservations': 'reservations',  # noqa: E501
         'description': 'description',  # noqa: E501
+        'partner_id': 'partnerId',  # noqa: E501
         'released_at': 'releasedAt',  # noqa: E501
         'storefront_id': 'storefrontId',  # noqa: E501
         'ends_at': 'endsAt',  # noqa: E501
-        'supplier_name': 'supplierName',  # noqa: E501
         'cover_image_url': 'coverImageUrl',  # noqa: E501
         'platform_listing_ids': 'platformListingIds',  # noqa: E501
-        'partner_id': 'partnerId',  # noqa: E501
         'wholesale_unit_cost_cents': 'wholesaleUnitCostCents',  # noqa: E501
         'units_purchased': 'unitsPurchased',  # noqa: E501
+        'supplier_name': 'supplierName',  # noqa: E501
         'po_reference': 'poReference',  # noqa: E501
         'retail_unit_price_cents': 'retailUnitPriceCents',  # noqa: E501
         'per_customer_limit': 'perCustomerLimit',  # noqa: E501
@@ -189,19 +189,19 @@ class ListWholesaleDropsItem(ModelNormal):
 
     @classmethod
     @convert_js_args_to_python_args
-    def _from_openapi_data(cls, id, name, created_at, updated_at, status, published, seller_user_id, format, config, drop_at, buyer_api_enabled, placements, audience, drop_kind, listing_count, reservations, *args, **kwargs):  # noqa: E501
+    def _from_openapi_data(cls, config, status, format, id, name, created_at, updated_at, published, seller_user_id, drop_at, buyer_api_enabled, placements, audience, drop_kind, listing_count, reservations, *args, **kwargs):  # noqa: E501
         """ListWholesaleDropsItem - a model defined in OpenAPI
 
         Args:
+            config ({str: (bool, date, datetime, dict, float, int, list, str, none_type)}):
+            status (str):
+            format (str):
             id (str):
             name (str):
             created_at (datetime):
             updated_at (datetime):
-            status (str):
             published (bool):
             seller_user_id (str):
-            format (str):
-            config ({str: (bool, date, datetime, dict, float, int, list, str, none_type)}):
             drop_at (datetime):
             buyer_api_enabled (bool):
             placements ([str]):
@@ -242,15 +242,15 @@ class ListWholesaleDropsItem(ModelNormal):
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
             description (str, none_type): [optional]  # noqa: E501
+            partner_id (str, none_type): [optional]  # noqa: E501
             released_at (datetime, none_type): [optional]  # noqa: E501
             storefront_id (str, none_type): [optional]  # noqa: E501
             ends_at (datetime, none_type): [optional]  # noqa: E501
-            supplier_name (str, none_type): [optional]  # noqa: E501
             cover_image_url (str, none_type): [optional]  # noqa: E501
             platform_listing_ids ([str], none_type): [optional]  # noqa: E501
-            partner_id (str, none_type): [optional]  # noqa: E501
             wholesale_unit_cost_cents (float, none_type): [optional]  # noqa: E501
             units_purchased (float, none_type): [optional]  # noqa: E501
+            supplier_name (str, none_type): [optional]  # noqa: E501
             po_reference (str, none_type): [optional]  # noqa: E501
             retail_unit_price_cents (float, none_type): [optional]  # noqa: E501
             per_customer_limit (float, none_type): [optional]  # noqa: E501
@@ -298,15 +298,15 @@ class ListWholesaleDropsItem(ModelNormal):
         self._configuration = _configuration
         self._visited_composed_classes = _visited_composed_classes + (self.__class__,)
 
+        self.config = config
+        self.status = status
+        self.format = format
         self.id = id
         self.name = name
         self.created_at = created_at
         self.updated_at = updated_at
-        self.status = status
         self.published = published
         self.seller_user_id = seller_user_id
-        self.format = format
-        self.config = config
         self.drop_at = drop_at
         self.buyer_api_enabled = buyer_api_enabled
         self.placements = placements
@@ -334,19 +334,19 @@ class ListWholesaleDropsItem(ModelNormal):
     ])
 
     @convert_js_args_to_python_args
-    def __init__(self, id, name, created_at, updated_at, status, published, seller_user_id, format, config, drop_at, buyer_api_enabled, placements, audience, drop_kind, listing_count, reservations, *args, **kwargs):  # noqa: E501
+    def __init__(self, config, status, format, id, name, created_at, updated_at, published, seller_user_id, drop_at, buyer_api_enabled, placements, audience, drop_kind, listing_count, reservations, *args, **kwargs):  # noqa: E501
         """ListWholesaleDropsItem - a model defined in OpenAPI
 
         Args:
+            config ({str: (bool, date, datetime, dict, float, int, list, str, none_type)}):
+            status (str):
+            format (str):
             id (str):
             name (str):
             created_at (datetime):
             updated_at (datetime):
-            status (str):
             published (bool):
             seller_user_id (str):
-            format (str):
-            config ({str: (bool, date, datetime, dict, float, int, list, str, none_type)}):
             drop_at (datetime):
             buyer_api_enabled (bool):
             placements ([str]):
@@ -387,15 +387,15 @@ class ListWholesaleDropsItem(ModelNormal):
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
             description (str, none_type): [optional]  # noqa: E501
+            partner_id (str, none_type): [optional]  # noqa: E501
             released_at (datetime, none_type): [optional]  # noqa: E501
             storefront_id (str, none_type): [optional]  # noqa: E501
             ends_at (datetime, none_type): [optional]  # noqa: E501
-            supplier_name (str, none_type): [optional]  # noqa: E501
             cover_image_url (str, none_type): [optional]  # noqa: E501
             platform_listing_ids ([str], none_type): [optional]  # noqa: E501
-            partner_id (str, none_type): [optional]  # noqa: E501
             wholesale_unit_cost_cents (float, none_type): [optional]  # noqa: E501
             units_purchased (float, none_type): [optional]  # noqa: E501
+            supplier_name (str, none_type): [optional]  # noqa: E501
             po_reference (str, none_type): [optional]  # noqa: E501
             retail_unit_price_cents (float, none_type): [optional]  # noqa: E501
             per_customer_limit (float, none_type): [optional]  # noqa: E501
@@ -441,15 +441,15 @@ class ListWholesaleDropsItem(ModelNormal):
         self._configuration = _configuration
         self._visited_composed_classes = _visited_composed_classes + (self.__class__,)
 
+        self.config = config
+        self.status = status
+        self.format = format
         self.id = id
         self.name = name
         self.created_at = created_at
         self.updated_at = updated_at
-        self.status = status
         self.published = published
         self.seller_user_id = seller_user_id
-        self.format = format
-        self.config = config
         self.drop_at = drop_at
         self.buyer_api_enabled = buyer_api_enabled
         self.placements = placements

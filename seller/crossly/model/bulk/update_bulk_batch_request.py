@@ -61,8 +61,8 @@ class UpdateBulkBatchRequest(ModelNormal):
     allowed_values = {
         ('identify_route',): {
             'MAGIC': "magic",
-            'MARKET': "market",
             'AUTO': "auto",
+            'MARKET': "market",
         },
         ('stage',): {
             'IDENTIFY': "identify",

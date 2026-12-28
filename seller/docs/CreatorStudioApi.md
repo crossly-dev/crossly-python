@@ -1476,9 +1476,9 @@ Hide a buyer review from your public page (it is kept, and its rating still coun
 import time
 import crossly
 from crossly.api import creator_studio_api
+from crossly.model.common.reason_request import ReasonRequest
 from crossly.model.common.creator_review_response import CreatorReviewResponse
 from crossly.model.common.error import Error
-from crossly.model.common.reason_request2 import ReasonRequest2
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -1501,9 +1501,9 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = creator_studio_api.CreatorStudioApi(api_client)
     review_id = "reviewId_example" # str | 
-    reason_request2 = ReasonRequest2(
+    reason_request = ReasonRequest(
         reason="reason_example",
-    ) # ReasonRequest2 |  (optional)
+    ) # ReasonRequest |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
@@ -1517,7 +1517,7 @@ with crossly.ApiClient(configuration) as api_client:
     # and optional values
     try:
         # Hide a buyer review from your public page (it is kept, and its rating still counts).
-        api_response = api_instance.create_creator_review_hide(review_id, reason_request2=reason_request2)
+        api_response = api_instance.create_creator_review_hide(review_id, reason_request=reason_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling CreatorStudioApi->create_creator_review_hide: %s\n" % e)
@@ -1529,7 +1529,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **review_id** | **str**|  |
- **reason_request2** | **ReasonRequest2**|  | [optional]
+ **reason_request** | **ReasonRequest**|  | [optional]
 
 ### Return type
 
@@ -1668,9 +1668,9 @@ Report a buyer review to Crossly (abuse, spam, not a real buyer).
 import time
 import crossly
 from crossly.api import creator_studio_api
-from crossly.model.common.reason_request import ReasonRequest
 from crossly.model.common.creator_review_response import CreatorReviewResponse
 from crossly.model.common.error import Error
+from crossly.model.common.reason_request2 import ReasonRequest2
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -1693,9 +1693,9 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = creator_studio_api.CreatorStudioApi(api_client)
     review_id = "reviewId_example" # str | 
-    reason_request = ReasonRequest(
+    reason_request2 = ReasonRequest2(
         reason="reason_example",
-    ) # ReasonRequest |  (optional)
+    ) # ReasonRequest2 |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
@@ -1709,7 +1709,7 @@ with crossly.ApiClient(configuration) as api_client:
     # and optional values
     try:
         # Report a buyer review to Crossly (abuse, spam, not a real buyer).
-        api_response = api_instance.create_creator_review_report(review_id, reason_request=reason_request)
+        api_response = api_instance.create_creator_review_report(review_id, reason_request2=reason_request2)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling CreatorStudioApi->create_creator_review_report: %s\n" % e)
@@ -1721,7 +1721,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **review_id** | **str**|  |
- **reason_request** | **ReasonRequest**|  | [optional]
+ **reason_request2** | **ReasonRequest2**|  | [optional]
 
 ### Return type
 
@@ -4699,8 +4699,8 @@ with crossly.ApiClient(configuration) as api_client:
     api_instance = creator_studio_api.CreatorStudioApi(api_client)
     id = "id_example" # str | 
     update_creator_item_wearable_request = UpdateCreatorItemWearableRequest(
-        name="name_example",
         description="description_example",
+        name="name_example",
         max_supply=3.14,
         colourways=[
             ListCreatorItemWearablesItemColourways(

@@ -57,10 +57,10 @@ class GetVaultMarketAdvanceQuoteResponseUnit(ModelNormal):
     allowed_values = {
         ('tier',): {
             'None': None,
+            'THIN': "thin",
             'CLOSED': "closed",
             'STANDARD': "standard",
             'DEEP': "deep",
-            'THIN': "thin",
         },
     }
 

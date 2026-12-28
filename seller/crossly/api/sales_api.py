@@ -105,6 +105,7 @@ class SalesApi(object):
                 'all': [
                     'page',
                     'limit',
+                    'client_reference_id',
                 ],
                 'required': [],
                 'nullable': [
@@ -114,6 +115,7 @@ class SalesApi(object):
                 'validation': [
                     'page',
                     'limit',
+                    'client_reference_id',
                 ]
             },
             root_map={
@@ -127,6 +129,10 @@ class SalesApi(object):
                         'inclusive_maximum': 100,
                         'inclusive_minimum': 1,
                     },
+                    ('client_reference_id',): {
+                        'max_length': 100,
+                        'min_length': 1,
+                    },
                 },
                 'allowed_values': {
                 },
@@ -135,14 +141,18 @@ class SalesApi(object):
                         (int,),
                     'limit':
                         (int,),
+                    'client_reference_id':
+                        (str,),
                 },
                 'attribute_map': {
                     'page': 'page',
                     'limit': 'limit',
+                    'client_reference_id': 'clientReferenceId',
                 },
                 'location_map': {
                     'page': 'query',
                     'limit': 'query',
+                    'client_reference_id': 'query',
                 },
                 'collection_format_map': {
                 }
@@ -239,6 +249,7 @@ class SalesApi(object):
     ):
         """List sales (each unique sale event).  # noqa: E501
 
+        Each sale carries `clientReferenceId`: YOUR id for the listing that sold, as you set it on POST or PATCH /v1/listings (null when you gave none; another app’s id is never shown). Filter with ?clientReferenceId=.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
@@ -249,6 +260,7 @@ class SalesApi(object):
         Keyword Args:
             page (int): [optional] if omitted the server will use the default value of 1
             limit (int): [optional] if omitted the server will use the default value of 25
+            client_reference_id (str): Only rows whose listing carries this clientReferenceId of yours (your own item id, set on POST or PATCH /v1/listings).. [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object

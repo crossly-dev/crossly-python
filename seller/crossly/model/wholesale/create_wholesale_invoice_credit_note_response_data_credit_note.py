@@ -76,16 +76,16 @@ class CreateWholesaleInvoiceCreditNoteResponseDataCreditNote(ModelNormal):
         """
         return {
             'id': (str,),  # noqa: E501
-            'created_at': (datetime,),  # noqa: E501
             'kind': (str,),  # noqa: E501
+            'created_at': (datetime,),  # noqa: E501
             'invoice_id': (str,),  # noqa: E501
-            'seller_user_id': (str,),  # noqa: E501
-            'amount_cents': (float,),  # noqa: E501
             'buyer_user_id': (str,),  # noqa: E501
+            'amount_cents': (float,),  # noqa: E501
+            'seller_user_id': (str,),  # noqa: E501
             'number': (str, none_type,),  # noqa: E501
             'note': (str, none_type,),  # noqa: E501
-            'created_by_user_id': (str, none_type,),  # noqa: E501
             'reason': (str, none_type,),  # noqa: E501
+            'created_by_user_id': (str, none_type,),  # noqa: E501
         }
 
     @cached_property
@@ -95,16 +95,16 @@ class CreateWholesaleInvoiceCreditNoteResponseDataCreditNote(ModelNormal):
 
     attribute_map = {
         'id': 'id',  # noqa: E501
-        'created_at': 'createdAt',  # noqa: E501
         'kind': 'kind',  # noqa: E501
+        'created_at': 'createdAt',  # noqa: E501
         'invoice_id': 'invoiceId',  # noqa: E501
-        'seller_user_id': 'sellerUserId',  # noqa: E501
-        'amount_cents': 'amountCents',  # noqa: E501
         'buyer_user_id': 'buyerUserId',  # noqa: E501
+        'amount_cents': 'amountCents',  # noqa: E501
+        'seller_user_id': 'sellerUserId',  # noqa: E501
         'number': 'number',  # noqa: E501
         'note': 'note',  # noqa: E501
-        'created_by_user_id': 'createdByUserId',  # noqa: E501
         'reason': 'reason',  # noqa: E501
+        'created_by_user_id': 'createdByUserId',  # noqa: E501
     }
 
     read_only_vars = {
@@ -114,17 +114,17 @@ class CreateWholesaleInvoiceCreditNoteResponseDataCreditNote(ModelNormal):
 
     @classmethod
     @convert_js_args_to_python_args
-    def _from_openapi_data(cls, id, created_at, kind, invoice_id, seller_user_id, amount_cents, buyer_user_id, *args, **kwargs):  # noqa: E501
+    def _from_openapi_data(cls, id, kind, created_at, invoice_id, buyer_user_id, amount_cents, seller_user_id, *args, **kwargs):  # noqa: E501
         """CreateWholesaleInvoiceCreditNoteResponseDataCreditNote - a model defined in OpenAPI
 
         Args:
             id (str):
-            created_at (datetime):
             kind (str):
+            created_at (datetime):
             invoice_id (str):
-            seller_user_id (str):
-            amount_cents (float):
             buyer_user_id (str):
+            amount_cents (float):
+            seller_user_id (str):
 
         Keyword Args:
             _check_type (bool): if True, values for parameters in openapi_types
@@ -159,8 +159,8 @@ class CreateWholesaleInvoiceCreditNoteResponseDataCreditNote(ModelNormal):
                                 _visited_composed_classes = (Animal,)
             number (str, none_type): [optional]  # noqa: E501
             note (str, none_type): [optional]  # noqa: E501
-            created_by_user_id (str, none_type): [optional]  # noqa: E501
             reason (str, none_type): [optional]  # noqa: E501
+            created_by_user_id (str, none_type): [optional]  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)
@@ -189,12 +189,12 @@ class CreateWholesaleInvoiceCreditNoteResponseDataCreditNote(ModelNormal):
         self._visited_composed_classes = _visited_composed_classes + (self.__class__,)
 
         self.id = id
-        self.created_at = created_at
         self.kind = kind
+        self.created_at = created_at
         self.invoice_id = invoice_id
-        self.seller_user_id = seller_user_id
-        self.amount_cents = amount_cents
         self.buyer_user_id = buyer_user_id
+        self.amount_cents = amount_cents
+        self.seller_user_id = seller_user_id
         for var_name, var_value in kwargs.items():
             if var_name not in self.attribute_map and \
                         self._configuration is not None and \
@@ -215,17 +215,17 @@ class CreateWholesaleInvoiceCreditNoteResponseDataCreditNote(ModelNormal):
     ])
 
     @convert_js_args_to_python_args
-    def __init__(self, id, created_at, kind, invoice_id, seller_user_id, amount_cents, buyer_user_id, *args, **kwargs):  # noqa: E501
+    def __init__(self, id, kind, created_at, invoice_id, buyer_user_id, amount_cents, seller_user_id, *args, **kwargs):  # noqa: E501
         """CreateWholesaleInvoiceCreditNoteResponseDataCreditNote - a model defined in OpenAPI
 
         Args:
             id (str):
-            created_at (datetime):
             kind (str):
+            created_at (datetime):
             invoice_id (str):
-            seller_user_id (str):
-            amount_cents (float):
             buyer_user_id (str):
+            amount_cents (float):
+            seller_user_id (str):
 
         Keyword Args:
             _check_type (bool): if True, values for parameters in openapi_types
@@ -260,8 +260,8 @@ class CreateWholesaleInvoiceCreditNoteResponseDataCreditNote(ModelNormal):
                                 _visited_composed_classes = (Animal,)
             number (str, none_type): [optional]  # noqa: E501
             note (str, none_type): [optional]  # noqa: E501
-            created_by_user_id (str, none_type): [optional]  # noqa: E501
             reason (str, none_type): [optional]  # noqa: E501
+            created_by_user_id (str, none_type): [optional]  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)
@@ -288,12 +288,12 @@ class CreateWholesaleInvoiceCreditNoteResponseDataCreditNote(ModelNormal):
         self._visited_composed_classes = _visited_composed_classes + (self.__class__,)
 
         self.id = id
-        self.created_at = created_at
         self.kind = kind
+        self.created_at = created_at
         self.invoice_id = invoice_id
-        self.seller_user_id = seller_user_id
-        self.amount_cents = amount_cents
         self.buyer_user_id = buyer_user_id
+        self.amount_cents = amount_cents
+        self.seller_user_id = seller_user_id
         for var_name, var_value in kwargs.items():
             if var_name not in self.attribute_map and \
                         self._configuration is not None and \

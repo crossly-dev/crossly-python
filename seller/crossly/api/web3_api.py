@@ -5134,8 +5134,8 @@ class Web3Api(object):
                     },
                     ('sort',): {
 
-                        "NAME": "name",
                         "NEW": "new",
+                        "NAME": "name",
                         "HOT": "hot",
                         "FLOOR": "floor",
                         "VOLUME": "volume"

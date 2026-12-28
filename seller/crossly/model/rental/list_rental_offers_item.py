@@ -88,10 +88,10 @@ class ListRentalOffersItem(ModelNormal):
             'image_url': (str,),  # noqa: E501
             'created_at': (str,),  # noqa: E501
             'updated_at': (str,),  # noqa: E501
+            'options': ({str: (bool, date, datetime, dict, float, int, list, str, none_type)},),  # noqa: E501
             'active': (bool,),  # noqa: E501
             'quantity': (float,),  # noqa: E501
             'platform_listing_id': (str,),  # noqa: E501
-            'options': ({str: (bool, date, datetime, dict, float, int, list, str, none_type)},),  # noqa: E501
             'seller_user_id': (str,),  # noqa: E501
             'deposit_cents': (float,),  # noqa: E501
             'min_days': (float,),  # noqa: E501
@@ -119,10 +119,10 @@ class ListRentalOffersItem(ModelNormal):
         'image_url': 'imageUrl',  # noqa: E501
         'created_at': 'createdAt',  # noqa: E501
         'updated_at': 'updatedAt',  # noqa: E501
+        'options': 'options',  # noqa: E501
         'active': 'active',  # noqa: E501
         'quantity': 'quantity',  # noqa: E501
         'platform_listing_id': 'platformListingId',  # noqa: E501
-        'options': 'options',  # noqa: E501
         'seller_user_id': 'sellerUserId',  # noqa: E501
         'deposit_cents': 'depositCents',  # noqa: E501
         'min_days': 'minDays',  # noqa: E501
@@ -145,7 +145,7 @@ class ListRentalOffersItem(ModelNormal):
 
     @classmethod
     @convert_js_args_to_python_args
-    def _from_openapi_data(cls, slug, listing_id, title, image_url, created_at, updated_at, active, quantity, platform_listing_id, options, seller_user_id, deposit_cents, min_days, max_days, daily_cents, buffer_days, rent_only, require_approval, blackout_ranges, *args, **kwargs):  # noqa: E501
+    def _from_openapi_data(cls, slug, listing_id, title, image_url, created_at, updated_at, options, active, quantity, platform_listing_id, seller_user_id, deposit_cents, min_days, max_days, daily_cents, buffer_days, rent_only, require_approval, blackout_ranges, *args, **kwargs):  # noqa: E501
         """ListRentalOffersItem - a model defined in OpenAPI
 
         Args:
@@ -155,10 +155,10 @@ class ListRentalOffersItem(ModelNormal):
             image_url (str):
             created_at (str):
             updated_at (str):
+            options ({str: (bool, date, datetime, dict, float, int, list, str, none_type)}):
             active (bool):
             quantity (float):
             platform_listing_id (str):
-            options ({str: (bool, date, datetime, dict, float, int, list, str, none_type)}):
             seller_user_id (str):
             deposit_cents (float):
             min_days (float):
@@ -237,10 +237,10 @@ class ListRentalOffersItem(ModelNormal):
         self.image_url = image_url
         self.created_at = created_at
         self.updated_at = updated_at
+        self.options = options
         self.active = active
         self.quantity = quantity
         self.platform_listing_id = platform_listing_id
-        self.options = options
         self.seller_user_id = seller_user_id
         self.deposit_cents = deposit_cents
         self.min_days = min_days
@@ -270,7 +270,7 @@ class ListRentalOffersItem(ModelNormal):
     ])
 
     @convert_js_args_to_python_args
-    def __init__(self, slug, listing_id, title, image_url, created_at, updated_at, active, quantity, platform_listing_id, options, seller_user_id, deposit_cents, min_days, max_days, daily_cents, buffer_days, rent_only, require_approval, blackout_ranges, *args, **kwargs):  # noqa: E501
+    def __init__(self, slug, listing_id, title, image_url, created_at, updated_at, options, active, quantity, platform_listing_id, seller_user_id, deposit_cents, min_days, max_days, daily_cents, buffer_days, rent_only, require_approval, blackout_ranges, *args, **kwargs):  # noqa: E501
         """ListRentalOffersItem - a model defined in OpenAPI
 
         Args:
@@ -280,10 +280,10 @@ class ListRentalOffersItem(ModelNormal):
             image_url (str):
             created_at (str):
             updated_at (str):
+            options ({str: (bool, date, datetime, dict, float, int, list, str, none_type)}):
             active (bool):
             quantity (float):
             platform_listing_id (str):
-            options ({str: (bool, date, datetime, dict, float, int, list, str, none_type)}):
             seller_user_id (str):
             deposit_cents (float):
             min_days (float):
@@ -360,10 +360,10 @@ class ListRentalOffersItem(ModelNormal):
         self.image_url = image_url
         self.created_at = created_at
         self.updated_at = updated_at
+        self.options = options
         self.active = active
         self.quantity = quantity
         self.platform_listing_id = platform_listing_id
-        self.options = options
         self.seller_user_id = seller_user_id
         self.deposit_cents = deposit_cents
         self.min_days = min_days

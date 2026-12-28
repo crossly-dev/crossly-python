@@ -82,23 +82,23 @@ class CreateProductionCandidateAcceptResponseCandidate(ModelNormal):
         """
         lazy_import()
         return {
+            'status': (str,),  # noqa: E501
             'id': (str,),  # noqa: E501
             'created_at': (datetime,),  # noqa: E501
             'updated_at': (datetime,),  # noqa: E501
-            'status': (str,),  # noqa: E501
-            'merchant_id': (str,),  # noqa: E501
             'cosmetic_id': (str,),  # noqa: E501
+            'merchant_id': (str,),  # noqa: E501
             'creator_subject_id': (str,),  # noqa: E501
             'designer_royalty_bps': (float,),  # noqa: E501
             'funding_at_eligible_cents': (float,),  # noqa: E501
             'distinct_holders_at_eligible': (float,),  # noqa: E501
             'holder_priority': (bool,),  # noqa: E501
             'retail_price_cents': (float, none_type,),  # noqa: E501
-            'unit_cost_cents': (float, none_type,),  # noqa: E501
             'accepted_at': (datetime, none_type,),  # noqa: E501
             'completed_at': (datetime, none_type,),  # noqa: E501
             'creator_user_id': (str, none_type,),  # noqa: E501
             'edition_size': (float, none_type,),  # noqa: E501
+            'unit_cost_cents': (float, none_type,),  # noqa: E501
             'run_cost_cents': (float, none_type,),  # noqa: E501
             'holder_price_cents': (float, none_type,),  # noqa: E501
             'design_brief': (CreateProductionDesignSpecResponsePrefsBrief,),  # noqa: E501
@@ -114,23 +114,23 @@ class CreateProductionCandidateAcceptResponseCandidate(ModelNormal):
 
 
     attribute_map = {
+        'status': 'status',  # noqa: E501
         'id': 'id',  # noqa: E501
         'created_at': 'createdAt',  # noqa: E501
         'updated_at': 'updatedAt',  # noqa: E501
-        'status': 'status',  # noqa: E501
-        'merchant_id': 'merchantId',  # noqa: E501
         'cosmetic_id': 'cosmeticId',  # noqa: E501
+        'merchant_id': 'merchantId',  # noqa: E501
         'creator_subject_id': 'creatorSubjectId',  # noqa: E501
         'designer_royalty_bps': 'designerRoyaltyBps',  # noqa: E501
         'funding_at_eligible_cents': 'fundingAtEligibleCents',  # noqa: E501
         'distinct_holders_at_eligible': 'distinctHoldersAtEligible',  # noqa: E501
         'holder_priority': 'holderPriority',  # noqa: E501
         'retail_price_cents': 'retailPriceCents',  # noqa: E501
-        'unit_cost_cents': 'unitCostCents',  # noqa: E501
         'accepted_at': 'acceptedAt',  # noqa: E501
         'completed_at': 'completedAt',  # noqa: E501
         'creator_user_id': 'creatorUserId',  # noqa: E501
         'edition_size': 'editionSize',  # noqa: E501
+        'unit_cost_cents': 'unitCostCents',  # noqa: E501
         'run_cost_cents': 'runCostCents',  # noqa: E501
         'holder_price_cents': 'holderPriceCents',  # noqa: E501
         'design_brief': 'designBrief',  # noqa: E501
@@ -147,16 +147,16 @@ class CreateProductionCandidateAcceptResponseCandidate(ModelNormal):
 
     @classmethod
     @convert_js_args_to_python_args
-    def _from_openapi_data(cls, id, created_at, updated_at, status, merchant_id, cosmetic_id, creator_subject_id, designer_royalty_bps, funding_at_eligible_cents, distinct_holders_at_eligible, holder_priority, *args, **kwargs):  # noqa: E501
+    def _from_openapi_data(cls, status, id, created_at, updated_at, cosmetic_id, merchant_id, creator_subject_id, designer_royalty_bps, funding_at_eligible_cents, distinct_holders_at_eligible, holder_priority, *args, **kwargs):  # noqa: E501
         """CreateProductionCandidateAcceptResponseCandidate - a model defined in OpenAPI
 
         Args:
+            status (str):
             id (str):
             created_at (datetime):
             updated_at (datetime):
-            status (str):
-            merchant_id (str):
             cosmetic_id (str):
+            merchant_id (str):
             creator_subject_id (str):
             designer_royalty_bps (float):
             funding_at_eligible_cents (float):
@@ -195,11 +195,11 @@ class CreateProductionCandidateAcceptResponseCandidate(ModelNormal):
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
             retail_price_cents (float, none_type): [optional]  # noqa: E501
-            unit_cost_cents (float, none_type): [optional]  # noqa: E501
             accepted_at (datetime, none_type): [optional]  # noqa: E501
             completed_at (datetime, none_type): [optional]  # noqa: E501
             creator_user_id (str, none_type): [optional]  # noqa: E501
             edition_size (float, none_type): [optional]  # noqa: E501
+            unit_cost_cents (float, none_type): [optional]  # noqa: E501
             run_cost_cents (float, none_type): [optional]  # noqa: E501
             holder_price_cents (float, none_type): [optional]  # noqa: E501
             design_brief (CreateProductionDesignSpecResponsePrefsBrief): [optional]  # noqa: E501
@@ -234,12 +234,12 @@ class CreateProductionCandidateAcceptResponseCandidate(ModelNormal):
         self._configuration = _configuration
         self._visited_composed_classes = _visited_composed_classes + (self.__class__,)
 
+        self.status = status
         self.id = id
         self.created_at = created_at
         self.updated_at = updated_at
-        self.status = status
-        self.merchant_id = merchant_id
         self.cosmetic_id = cosmetic_id
+        self.merchant_id = merchant_id
         self.creator_subject_id = creator_subject_id
         self.designer_royalty_bps = designer_royalty_bps
         self.funding_at_eligible_cents = funding_at_eligible_cents
@@ -265,16 +265,16 @@ class CreateProductionCandidateAcceptResponseCandidate(ModelNormal):
     ])
 
     @convert_js_args_to_python_args
-    def __init__(self, id, created_at, updated_at, status, merchant_id, cosmetic_id, creator_subject_id, designer_royalty_bps, funding_at_eligible_cents, distinct_holders_at_eligible, holder_priority, *args, **kwargs):  # noqa: E501
+    def __init__(self, status, id, created_at, updated_at, cosmetic_id, merchant_id, creator_subject_id, designer_royalty_bps, funding_at_eligible_cents, distinct_holders_at_eligible, holder_priority, *args, **kwargs):  # noqa: E501
         """CreateProductionCandidateAcceptResponseCandidate - a model defined in OpenAPI
 
         Args:
+            status (str):
             id (str):
             created_at (datetime):
             updated_at (datetime):
-            status (str):
-            merchant_id (str):
             cosmetic_id (str):
+            merchant_id (str):
             creator_subject_id (str):
             designer_royalty_bps (float):
             funding_at_eligible_cents (float):
@@ -313,11 +313,11 @@ class CreateProductionCandidateAcceptResponseCandidate(ModelNormal):
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
             retail_price_cents (float, none_type): [optional]  # noqa: E501
-            unit_cost_cents (float, none_type): [optional]  # noqa: E501
             accepted_at (datetime, none_type): [optional]  # noqa: E501
             completed_at (datetime, none_type): [optional]  # noqa: E501
             creator_user_id (str, none_type): [optional]  # noqa: E501
             edition_size (float, none_type): [optional]  # noqa: E501
+            unit_cost_cents (float, none_type): [optional]  # noqa: E501
             run_cost_cents (float, none_type): [optional]  # noqa: E501
             holder_price_cents (float, none_type): [optional]  # noqa: E501
             design_brief (CreateProductionDesignSpecResponsePrefsBrief): [optional]  # noqa: E501
@@ -350,12 +350,12 @@ class CreateProductionCandidateAcceptResponseCandidate(ModelNormal):
         self._configuration = _configuration
         self._visited_composed_classes = _visited_composed_classes + (self.__class__,)
 
+        self.status = status
         self.id = id
         self.created_at = created_at
         self.updated_at = updated_at
-        self.status = status
-        self.merchant_id = merchant_id
         self.cosmetic_id = cosmetic_id
+        self.merchant_id = merchant_id
         self.creator_subject_id = creator_subject_id
         self.designer_royalty_bps = designer_royalty_bps
         self.funding_at_eligible_cents = funding_at_eligible_cents

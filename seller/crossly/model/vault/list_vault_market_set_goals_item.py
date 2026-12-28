@@ -87,9 +87,9 @@ class ListVaultMarketSetGoalsItem(ModelNormal):
         """
         lazy_import()
         return {
+            'status': (str,),  # noqa: E501
             'id': (str,),  # noqa: E501
             'created_at': (str,),  # noqa: E501
-            'status': (str,),  # noqa: E501
             'category': (str,),  # noqa: E501
             'title': (str,),  # noqa: E501
             'target': (GetVaultMarketSetGoalResponseTarget,),  # noqa: E501
@@ -112,9 +112,9 @@ class ListVaultMarketSetGoalsItem(ModelNormal):
 
 
     attribute_map = {
+        'status': 'status',  # noqa: E501
         'id': 'id',  # noqa: E501
         'created_at': 'createdAt',  # noqa: E501
-        'status': 'status',  # noqa: E501
         'category': 'category',  # noqa: E501
         'title': 'title',  # noqa: E501
         'target': 'target',  # noqa: E501
@@ -138,13 +138,13 @@ class ListVaultMarketSetGoalsItem(ModelNormal):
 
     @classmethod
     @convert_js_args_to_python_args
-    def _from_openapi_data(cls, id, created_at, status, category, title, target, total, href, brand_slug, progress, held, model_slug, complete, set_found, card_set_href, *args, **kwargs):  # noqa: E501
+    def _from_openapi_data(cls, status, id, created_at, category, title, target, total, href, brand_slug, progress, held, model_slug, complete, set_found, card_set_href, *args, **kwargs):  # noqa: E501
         """ListVaultMarketSetGoalsItem - a model defined in OpenAPI
 
         Args:
+            status (str):
             id (str):
             created_at (str):
-            status (str):
             category (str):
             title (str):
             target (GetVaultMarketSetGoalResponseTarget):
@@ -218,9 +218,9 @@ class ListVaultMarketSetGoalsItem(ModelNormal):
         self._configuration = _configuration
         self._visited_composed_classes = _visited_composed_classes + (self.__class__,)
 
+        self.status = status
         self.id = id
         self.created_at = created_at
-        self.status = status
         self.category = category
         self.title = title
         self.target = target
@@ -253,13 +253,13 @@ class ListVaultMarketSetGoalsItem(ModelNormal):
     ])
 
     @convert_js_args_to_python_args
-    def __init__(self, id, created_at, status, category, title, target, total, href, brand_slug, progress, held, model_slug, complete, set_found, card_set_href, *args, **kwargs):  # noqa: E501
+    def __init__(self, status, id, created_at, category, title, target, total, href, brand_slug, progress, held, model_slug, complete, set_found, card_set_href, *args, **kwargs):  # noqa: E501
         """ListVaultMarketSetGoalsItem - a model defined in OpenAPI
 
         Args:
+            status (str):
             id (str):
             created_at (str):
-            status (str):
             category (str):
             title (str):
             target (GetVaultMarketSetGoalResponseTarget):
@@ -331,9 +331,9 @@ class ListVaultMarketSetGoalsItem(ModelNormal):
         self._configuration = _configuration
         self._visited_composed_classes = _visited_composed_classes + (self.__class__,)
 
+        self.status = status
         self.id = id
         self.created_at = created_at
-        self.status = status
         self.category = category
         self.title = title
         self.target = target

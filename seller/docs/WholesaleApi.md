@@ -1757,8 +1757,8 @@ import time
 import crossly
 from crossly.api import wholesale_api
 from crossly.model.common.wholesale_quote_response import WholesaleQuoteResponse
+from crossly.model.common.reason_request import ReasonRequest
 from crossly.model.common.error import Error
-from crossly.model.common.reason_request2 import ReasonRequest2
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
 # See configuration.py for a list of all supported configuration parameters.
@@ -1781,9 +1781,9 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = wholesale_api.WholesaleApi(api_client)
     id = "id_example" # str | 
-    reason_request2 = ReasonRequest2(
+    reason_request = ReasonRequest(
         reason="reason_example",
-    ) # ReasonRequest2 |  (optional)
+    ) # ReasonRequest |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
@@ -1797,7 +1797,7 @@ with crossly.ApiClient(configuration) as api_client:
     # and optional values
     try:
         # Decline a quote request, with an optional reason the buyer sees.
-        api_response = api_instance.create_wholesale_quote_decline(id, reason_request2=reason_request2)
+        api_response = api_instance.create_wholesale_quote_decline(id, reason_request=reason_request)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling WholesaleApi->create_wholesale_quote_decline: %s\n" % e)
@@ -1809,7 +1809,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
- **reason_request2** | **ReasonRequest2**|  | [optional]
+ **reason_request** | **ReasonRequest**|  | [optional]
 
 ### Return type
 

@@ -75,12 +75,12 @@ class ListLookbookCampaignsItem(ModelNormal):
                 and the value is attribute type.
         """
         return {
+            'status': (str,),  # noqa: E501
             'id': (str,),  # noqa: E501
             'created_at': (datetime,),  # noqa: E501
-            'status': (str,),  # noqa: E501
-            'seller_user_id': (str,),  # noqa: E501
             'subject': (str,),  # noqa: E501
             'skipped_count': (float,),  # noqa: E501
+            'seller_user_id': (str,),  # noqa: E501
             'scheduled_at': (datetime,),  # noqa: E501
             'design_version': (float,),  # noqa: E501
             'collection_id': (str,),  # noqa: E501
@@ -108,12 +108,12 @@ class ListLookbookCampaignsItem(ModelNormal):
 
 
     attribute_map = {
+        'status': 'status',  # noqa: E501
         'id': 'id',  # noqa: E501
         'created_at': 'createdAt',  # noqa: E501
-        'status': 'status',  # noqa: E501
-        'seller_user_id': 'sellerUserId',  # noqa: E501
         'subject': 'subject',  # noqa: E501
         'skipped_count': 'skippedCount',  # noqa: E501
+        'seller_user_id': 'sellerUserId',  # noqa: E501
         'scheduled_at': 'scheduledAt',  # noqa: E501
         'design_version': 'designVersion',  # noqa: E501
         'collection_id': 'collectionId',  # noqa: E501
@@ -142,16 +142,16 @@ class ListLookbookCampaignsItem(ModelNormal):
 
     @classmethod
     @convert_js_args_to_python_args
-    def _from_openapi_data(cls, id, created_at, status, seller_user_id, subject, skipped_count, scheduled_at, design_version, collection_id, footer_address, recipients_total, sent_count, failed_count, opened_count, clicked_count, bounced_count, unsubscribed_count, created_via, *args, **kwargs):  # noqa: E501
+    def _from_openapi_data(cls, status, id, created_at, subject, skipped_count, seller_user_id, scheduled_at, design_version, collection_id, footer_address, recipients_total, sent_count, failed_count, opened_count, clicked_count, bounced_count, unsubscribed_count, created_via, *args, **kwargs):  # noqa: E501
         """ListLookbookCampaignsItem - a model defined in OpenAPI
 
         Args:
+            status (str):
             id (str):
             created_at (datetime):
-            status (str):
-            seller_user_id (str):
             subject (str):
             skipped_count (float):
+            seller_user_id (str):
             scheduled_at (datetime):
             design_version (float):
             collection_id (str):
@@ -230,12 +230,12 @@ class ListLookbookCampaignsItem(ModelNormal):
         self._configuration = _configuration
         self._visited_composed_classes = _visited_composed_classes + (self.__class__,)
 
+        self.status = status
         self.id = id
         self.created_at = created_at
-        self.status = status
-        self.seller_user_id = seller_user_id
         self.subject = subject
         self.skipped_count = skipped_count
+        self.seller_user_id = seller_user_id
         self.scheduled_at = scheduled_at
         self.design_version = design_version
         self.collection_id = collection_id
@@ -268,16 +268,16 @@ class ListLookbookCampaignsItem(ModelNormal):
     ])
 
     @convert_js_args_to_python_args
-    def __init__(self, id, created_at, status, seller_user_id, subject, skipped_count, scheduled_at, design_version, collection_id, footer_address, recipients_total, sent_count, failed_count, opened_count, clicked_count, bounced_count, unsubscribed_count, created_via, *args, **kwargs):  # noqa: E501
+    def __init__(self, status, id, created_at, subject, skipped_count, seller_user_id, scheduled_at, design_version, collection_id, footer_address, recipients_total, sent_count, failed_count, opened_count, clicked_count, bounced_count, unsubscribed_count, created_via, *args, **kwargs):  # noqa: E501
         """ListLookbookCampaignsItem - a model defined in OpenAPI
 
         Args:
+            status (str):
             id (str):
             created_at (datetime):
-            status (str):
-            seller_user_id (str):
             subject (str):
             skipped_count (float):
+            seller_user_id (str):
             scheduled_at (datetime):
             design_version (float):
             collection_id (str):
@@ -354,12 +354,12 @@ class ListLookbookCampaignsItem(ModelNormal):
         self._configuration = _configuration
         self._visited_composed_classes = _visited_composed_classes + (self.__class__,)
 
+        self.status = status
         self.id = id
         self.created_at = created_at
-        self.status = status
-        self.seller_user_id = seller_user_id
         self.subject = subject
         self.skipped_count = skipped_count
+        self.seller_user_id = seller_user_id
         self.scheduled_at = scheduled_at
         self.design_version = design_version
         self.collection_id = collection_id

@@ -56,8 +56,8 @@ class GetVaultMarketPredictionRulebookResponseOneOf1Current(ModelNormal):
 
     allowed_values = {
         ('scope',): {
-            'VENUE': "venue",
             'SERIES': "series",
+            'VENUE': "venue",
         },
     }
 

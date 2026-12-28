@@ -57,8 +57,8 @@ class UpdateWorldConventionStatusRequest(ModelNormal):
     allowed_values = {
         ('status',): {
             'LIVE': "live",
-            'CANCELLED': "cancelled",
             'OPEN': "open",
+            'CANCELLED': "cancelled",
             'ENDED': "ended",
         },
     }

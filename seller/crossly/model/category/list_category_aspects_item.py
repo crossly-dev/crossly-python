@@ -87,6 +87,7 @@ class ListCategoryAspectsItem(ModelNormal):
             'values': ([str],),  # noqa: E501
             'values_truncated': (bool,),  # noqa: E501
             'marketplaces': ({str: (bool, date, datetime, dict, float, int, list, str, none_type)},),  # noqa: E501
+            'required_on': ([str], none_type,),  # noqa: E501
         }
 
     @cached_property
@@ -103,6 +104,7 @@ class ListCategoryAspectsItem(ModelNormal):
         'values': 'values',  # noqa: E501
         'values_truncated': 'valuesTruncated',  # noqa: E501
         'marketplaces': 'marketplaces',  # noqa: E501
+        'required_on': 'requiredOn',  # noqa: E501
     }
 
     read_only_vars = {
@@ -156,6 +158,7 @@ class ListCategoryAspectsItem(ModelNormal):
                                 Animal class but this time we won't travel
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
+            required_on ([str], none_type): The marketplaces that require it (display names), when `required`. Absent on older callers = eBay.. [optional]  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)
@@ -255,6 +258,7 @@ class ListCategoryAspectsItem(ModelNormal):
                                 Animal class but this time we won't travel
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
+            required_on ([str], none_type): The marketplaces that require it (display names), when `required`. Absent on older callers = eBay.. [optional]  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)

@@ -60,13 +60,13 @@ class ListInventoryStockCountsItem(ModelNormal):
 
     allowed_values = {
         ('scope',): {
+            'LOCATION': "location",
             'ALL': "all",
             'LABEL': "label",
-            'LOCATION': "location",
         },
         ('status',): {
-            'CANCELLED': "cancelled",
             'OPEN': "open",
+            'CANCELLED': "cancelled",
             'APPLIED': "applied",
             'REVIEWING': "reviewing",
         },

@@ -82,8 +82,8 @@ class ListWholesaleGroupsItem(ModelNormal):
         return {
             'members': ([ListWholesaleGroupsItemMembers],),  # noqa: E501
             'id': (str,),  # noqa: E501
-            'name': (str,),  # noqa: E501
             'active': (bool,),  # noqa: E501
+            'name': (str,),  # noqa: E501
             'created_at': (datetime,),  # noqa: E501
             'seller_user_id': (str,),  # noqa: E501
             'discount_percent_bps': (float,),  # noqa: E501
@@ -98,8 +98,8 @@ class ListWholesaleGroupsItem(ModelNormal):
     attribute_map = {
         'members': 'members',  # noqa: E501
         'id': 'id',  # noqa: E501
-        'name': 'name',  # noqa: E501
         'active': 'active',  # noqa: E501
+        'name': 'name',  # noqa: E501
         'created_at': 'createdAt',  # noqa: E501
         'seller_user_id': 'sellerUserId',  # noqa: E501
         'discount_percent_bps': 'discountPercentBps',  # noqa: E501
@@ -113,14 +113,14 @@ class ListWholesaleGroupsItem(ModelNormal):
 
     @classmethod
     @convert_js_args_to_python_args
-    def _from_openapi_data(cls, members, id, name, active, created_at, seller_user_id, discount_percent_bps, *args, **kwargs):  # noqa: E501
+    def _from_openapi_data(cls, members, id, active, name, created_at, seller_user_id, discount_percent_bps, *args, **kwargs):  # noqa: E501
         """ListWholesaleGroupsItem - a model defined in OpenAPI
 
         Args:
             members ([ListWholesaleGroupsItemMembers]):
             id (str):
-            name (str):
             active (bool):
+            name (str):
             created_at (datetime):
             seller_user_id (str):
             discount_percent_bps (float):
@@ -186,8 +186,8 @@ class ListWholesaleGroupsItem(ModelNormal):
 
         self.members = members
         self.id = id
-        self.name = name
         self.active = active
+        self.name = name
         self.created_at = created_at
         self.seller_user_id = seller_user_id
         self.discount_percent_bps = discount_percent_bps
@@ -211,14 +211,14 @@ class ListWholesaleGroupsItem(ModelNormal):
     ])
 
     @convert_js_args_to_python_args
-    def __init__(self, members, id, name, active, created_at, seller_user_id, discount_percent_bps, *args, **kwargs):  # noqa: E501
+    def __init__(self, members, id, active, name, created_at, seller_user_id, discount_percent_bps, *args, **kwargs):  # noqa: E501
         """ListWholesaleGroupsItem - a model defined in OpenAPI
 
         Args:
             members ([ListWholesaleGroupsItemMembers]):
             id (str):
-            name (str):
             active (bool):
+            name (str):
             created_at (datetime):
             seller_user_id (str):
             discount_percent_bps (float):
@@ -282,8 +282,8 @@ class ListWholesaleGroupsItem(ModelNormal):
 
         self.members = members
         self.id = id
-        self.name = name
         self.active = active
+        self.name = name
         self.created_at = created_at
         self.seller_user_id = seller_user_id
         self.discount_percent_bps = discount_percent_bps

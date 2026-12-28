@@ -78,10 +78,10 @@ class GetInventoryValueHistoryResponseDataPoints(ModelNormal):
             'id': (str,),  # noqa: E501
             'created_at': (datetime,),  # noqa: E501
             'user_id': (str,),  # noqa: E501
+            'cost_cents': (float,),  # noqa: E501
             'snapshot_date': (str,),  # noqa: E501
             'item_count': (float,),  # noqa: E501
             'unit_count': (float,),  # noqa: E501
-            'cost_cents': (float,),  # noqa: E501
             'retail_cents': (float,),  # noqa: E501
             'stuck_cost_cents': (float,),  # noqa: E501
             'reconstructed': (bool,),  # noqa: E501
@@ -99,10 +99,10 @@ class GetInventoryValueHistoryResponseDataPoints(ModelNormal):
         'id': 'id',  # noqa: E501
         'created_at': 'createdAt',  # noqa: E501
         'user_id': 'userId',  # noqa: E501
+        'cost_cents': 'costCents',  # noqa: E501
         'snapshot_date': 'snapshotDate',  # noqa: E501
         'item_count': 'itemCount',  # noqa: E501
         'unit_count': 'unitCount',  # noqa: E501
-        'cost_cents': 'costCents',  # noqa: E501
         'retail_cents': 'retailCents',  # noqa: E501
         'stuck_cost_cents': 'stuckCostCents',  # noqa: E501
         'reconstructed': 'reconstructed',  # noqa: E501
@@ -118,17 +118,17 @@ class GetInventoryValueHistoryResponseDataPoints(ModelNormal):
 
     @classmethod
     @convert_js_args_to_python_args
-    def _from_openapi_data(cls, id, created_at, user_id, snapshot_date, item_count, unit_count, cost_cents, retail_cents, stuck_cost_cents, reconstructed, *args, **kwargs):  # noqa: E501
+    def _from_openapi_data(cls, id, created_at, user_id, cost_cents, snapshot_date, item_count, unit_count, retail_cents, stuck_cost_cents, reconstructed, *args, **kwargs):  # noqa: E501
         """GetInventoryValueHistoryResponseDataPoints - a model defined in OpenAPI
 
         Args:
             id (str):
             created_at (datetime):
             user_id (str):
+            cost_cents (float):
             snapshot_date (str):
             item_count (float):
             unit_count (float):
-            cost_cents (float):
             retail_cents (float):
             stuck_cost_cents (float):
             reconstructed (bool):
@@ -197,10 +197,10 @@ class GetInventoryValueHistoryResponseDataPoints(ModelNormal):
         self.id = id
         self.created_at = created_at
         self.user_id = user_id
+        self.cost_cents = cost_cents
         self.snapshot_date = snapshot_date
         self.item_count = item_count
         self.unit_count = unit_count
-        self.cost_cents = cost_cents
         self.retail_cents = retail_cents
         self.stuck_cost_cents = stuck_cost_cents
         self.reconstructed = reconstructed
@@ -224,17 +224,17 @@ class GetInventoryValueHistoryResponseDataPoints(ModelNormal):
     ])
 
     @convert_js_args_to_python_args
-    def __init__(self, id, created_at, user_id, snapshot_date, item_count, unit_count, cost_cents, retail_cents, stuck_cost_cents, reconstructed, *args, **kwargs):  # noqa: E501
+    def __init__(self, id, created_at, user_id, cost_cents, snapshot_date, item_count, unit_count, retail_cents, stuck_cost_cents, reconstructed, *args, **kwargs):  # noqa: E501
         """GetInventoryValueHistoryResponseDataPoints - a model defined in OpenAPI
 
         Args:
             id (str):
             created_at (datetime):
             user_id (str):
+            cost_cents (float):
             snapshot_date (str):
             item_count (float):
             unit_count (float):
-            cost_cents (float):
             retail_cents (float):
             stuck_cost_cents (float):
             reconstructed (bool):
@@ -301,10 +301,10 @@ class GetInventoryValueHistoryResponseDataPoints(ModelNormal):
         self.id = id
         self.created_at = created_at
         self.user_id = user_id
+        self.cost_cents = cost_cents
         self.snapshot_date = snapshot_date
         self.item_count = item_count
         self.unit_count = unit_count
-        self.cost_cents = cost_cents
         self.retail_cents = retail_cents
         self.stuck_cost_cents = stuck_cost_cents
         self.reconstructed = reconstructed

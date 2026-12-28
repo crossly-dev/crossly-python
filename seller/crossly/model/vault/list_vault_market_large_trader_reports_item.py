@@ -56,8 +56,8 @@ class ListVaultMarketLargeTraderReportsItem(ModelNormal):
 
     allowed_values = {
         ('action',): {
-            'NONE': "none",
             'FILE': "file",
+            'NONE': "none",
             'AMEND': "amend",
             'REFILE': "refile",
         },

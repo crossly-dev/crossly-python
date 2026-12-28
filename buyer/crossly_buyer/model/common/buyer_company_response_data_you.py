@@ -57,8 +57,8 @@ class BuyerCompanyResponseDataYou(ModelNormal):
     allowed_values = {
         ('role',): {
             'BUYER': "buyer",
-            'OWNER': "owner",
             'VIEWER': "viewer",
+            'OWNER': "owner",
             'ACCOUNTS_PAYABLE': "accounts_payable",
         },
     }

@@ -56,8 +56,8 @@ class CreateWorldExperiencePlaceCheckResponseDataProblems(ModelNormal):
 
     allowed_values = {
         ('severity',): {
-            'WARNING': "warning",
             'ERROR': "error",
+            'WARNING': "warning",
         },
         ('source',): {
             'SETTINGS': "settings",

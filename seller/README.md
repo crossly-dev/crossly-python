@@ -12,7 +12,7 @@ inventory, analytics and signed webhooks.
 pip install crossly
 ```
 
-Python 3.8 or newer. It authenticates with a Personal Access Token (`crossly_pat_…`, Crossly → Settings → Developer) or a seller OAuth token.
+Python 3.8 or newer. It authenticates with a Personal Access Token (`crossly_pat_…`, Crossly → Settings → API & developers → Personal access tokens) or a seller OAuth token.
 
 ## First call
 

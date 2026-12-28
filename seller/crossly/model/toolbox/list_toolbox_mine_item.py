@@ -64,10 +64,10 @@ class ListToolboxMineItem(ModelNormal):
 
     allowed_values = {
         ('kind',): {
-            'PACKAGE': "package",
             'IMAGE': "image",
             'MODEL': "model",
             'SCRIPT': "script",
+            'PACKAGE': "package",
             'SOUND': "sound",
             'ANIMATION': "animation",
         },

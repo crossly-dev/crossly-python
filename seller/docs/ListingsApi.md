@@ -35,6 +35,7 @@ Method | HTTP request | Description
 [**create_listing_duplicate**](ListingsApi.md#create_listing_duplicate) | **POST** /v1/listings/{id}/duplicate | Copy a listing into 1-50 new drafts titled like the original (no \&quot;[COPY]\&quot; suffix; &#x60;duplicatedFromId&#x60; links back). Content, photos and overrides are copied; marketplace state, stats and sale state never are. Works on sold and archived listings too (list similar).
 [**create_listing_import_by_url**](ListingsApi.md#create_listing_import_by_url) | **POST** /v1/listings/{id}/import-by-url | Attach a real platform listing to this listing by pasting its live URL.
 [**create_listing_issue_dismiss**](ListingsApi.md#create_listing_issue_dismiss) | **POST** /v1/listings/issues/{key}/dismiss | Dismiss a listing issue for 7 or 30 days, or for good.
+[**create_listing_issue_ebay_variation**](ListingsApi.md#create_listing_issue_ebay_variation) | **POST** /v1/listings/issues/{key}/ebay-variations | Resolve an ebay_multi_variation issue: split into variations, or pick the one variation.
 [**create_listing_issue_fix**](ListingsApi.md#create_listing_issue_fix) | **POST** /v1/listings/issues/{key}/fix | Run a listing issue&#39;s one-click fix.
 [**create_listing_magic_fill**](ListingsApi.md#create_listing_magic_fill) | **POST** /v1/listings/{id}/magic-fill | Auto-fill empty fields on one platform tab from the master listing + AI/deterministic taxonomy resolution.
 [**create_listing_marketplace_fit**](ListingsApi.md#create_listing_marketplace_fit) | **POST** /v1/listings/marketplace-fit | Rank your marketplaces for an item: est. net after fees and price rules, days to sell, sell-through.
@@ -98,6 +99,7 @@ Method | HTTP request | Description
 [**get_listing_csv_column**](ListingsApi.md#get_listing_csv_column) | **GET** /v1/listings/csv/columns | The columns a listings CSV export can carry (master fields + each connected marketplace) and the saved presets.
 [**get_listing_default**](ListingsApi.md#get_listing_default) | **GET** /v1/listing-defaults | Get the store&#39;s listing defaults.
 [**get_listing_facet**](ListingsApi.md#get_listing_facet) | **GET** /v1/listings/facets | Distinct brands + categories across listings + inventory.
+[**get_listing_issue_ebay_variation**](ListingsApi.md#get_listing_issue_ebay_variation) | **GET** /v1/listings/issues/{key}/ebay-variations | An ebay_multi_variation issue&#39;s eBay variations, read live from eBay.
 [**get_listing_photo_cleanup**](ListingsApi.md#get_listing_photo_cleanup) | **GET** /v1/listings/photos/cleanup/{jobId} | A photo cleanup&#39;s progress and every photo it replaced (sourceUrl → url, with the variant id to revert).
 [**get_listing_proposal**](ListingsApi.md#get_listing_proposal) | **GET** /v1/listings/proposals/{id} | Get a proposal with its items.
 [**get_listing_readiness**](ListingsApi.md#get_listing_readiness) | **GET** /v1/listings/{id}/readiness | Check whether a listing has everything each marketplace requires before publishing.
@@ -452,7 +454,7 @@ Name | Type | Description  | Notes
 
 Create a listing and fan out crosspost jobs across platforms.
 
-Listing fields go in `data`. Channel apps can also send `categoryId` (GET /v1/categories/search), `itemSpecifics` (validated against GET /v1/categories/:id/aspects; `warnings` lists soft problems), `condition`, `brand`, per-marketplace `overrides` and `policies` (preset ids from GET /v1/policies), folded in the way the web form does: an override replaces the master value on that marketplace, anything derived only fills blanks.
+Listing fields go in `data`. Channel apps can also send `categoryId` (GET /v1/categories/search), `itemSpecifics` (validated against GET /v1/categories/:id/aspects; `warnings` lists soft problems), `condition`, `brand`, per-marketplace `overrides` and `policies` (preset ids from GET /v1/policies), folded in the way the web form does: an override replaces the master value on that marketplace, anything derived only fills blanks. Omit `platforms` (or send []) to save a draft and dispatch nothing: the only create a `listings:draft` token may make (it also may not schedule or set status active; 403 insufficient_scope otherwise). `clientReferenceId` is your own id for the item: a repeat returns the listing already made, and it comes back on listings, orders, sales and webhooks.
 
 ### Example
 
@@ -487,9 +489,6 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = listings_api.ListingsApi(api_client)
     create_listing_request = CreateListingRequest(
-        platforms=[
-            "platforms_example",
-        ],
         data={
             "key": None,
         },
@@ -531,6 +530,9 @@ with crossly.ApiClient(configuration) as api_client:
         create_inventory_item=True,
         inventory_item_quantity=3.14,
         composition_quantity=3.14,
+        platforms=[
+            "platforms_example",
+        ],
         storefront_id="storefront_id_example",
         automation_assigned_rule_ids=[
             "automation_assigned_rule_ids_example",
@@ -601,7 +603,7 @@ Name | Type | Description  | Notes
 
 Create up to 50 listings in one call, with a result per item.
 
-Each item is a POST /v1/listings body plus a required `clientReferenceId` (your id for it). Items run in order and independently: `data[i].status` is `created`, `existing` (that reference was already used — the listing is returned, nothing is created) or `error` with the code the single route would give. `error` means no listing exists for the item. A listing that was saved but could not be sent to a platform (e.g. no weight) is `created`, with that platform in `skipped` (reason, code, details). `meta` counts each. Retrying a batch only creates what is missing.
+Each item is a POST /v1/listings body plus a required `clientReferenceId` (your id for it). Items run in order and independently: `data[i].status` is `created`, `existing` (that reference was already used — the listing is returned, nothing is created) or `error` with the code the single route would give. `error` means no listing exists for the item. A listing that was saved but could not be sent to a platform (e.g. no weight) is `created`, with that platform in `skipped` (reason, code, details). `meta` counts each. Retrying a batch only creates what is missing. With a `listings:draft` token every item must have no `platforms` (a draft); an item that would publish is that item’s 403 insufficient_scope.
 
 ### Example
 
@@ -2082,13 +2084,13 @@ with crossly.ApiClient(configuration) as api_client:
         ],
         updates=CreateListingBulkUpdatePreviewRequestUpdates(
             title=CreateListingBulkUpdatePreviewRequestUpdatesTitle(
-                action="set",
+                action="remove",
                 value="value_example",
                 find="find_example",
                 replace="replace_example",
             ),
             description=CreateListingBulkUpdatePreviewRequestUpdatesTitle(
-                action="set",
+                action="remove",
                 value="value_example",
                 find="find_example",
                 replace="replace_example",
@@ -2096,7 +2098,7 @@ with crossly.ApiClient(configuration) as api_client:
             price=CreateListingBulkUpdatePreviewRequestUpdatesPrice(
                 action="set",
                 value=3.14,
-                rounding="none",
+                rounding="up",
             ),
             condition=CreateListingBulkUpdatePreviewRequestUpdatesCondition(
                 set="new",
@@ -2158,9 +2160,9 @@ with crossly.ApiClient(configuration) as api_client:
             ),
             platform_price=CreateListingBulkUpdatePreviewRequestUpdatesPlatformPrice(
                 platform="platform_example",
-                op="amount",
+                op="set",
                 value=3.14,
-                rounding="none",
+                rounding="up",
             ),
             description_footer=CreateListingBulkUpdatePreviewRequestUpdatesDescriptionFooter(
                 append="append_example",
@@ -3284,6 +3286,96 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
+# **create_listing_issue_ebay_variation**
+> CreateListingIssueEbayVariationResponse create_listing_issue_ebay_variation(key, create_listing_issue_ebay_variation_request)
+
+Resolve an ebay_multi_variation issue: split into variations, or pick the one variation.
+
+`split`: the listing becomes a variation group with one option per eBay variation (the listing itself is the first option; prices and available quantities come from eBay), so each variation syncs on its own. `pick` with `sku`: the listing is that one eBay variation; its SKU is sent with every price/stock update. Returns { key, action, message, groupListingId?, sku? }. 409 when the issue has cleared or the listing is already split / picked; 400 when a split is refused (e.g. a variation without a SKU on eBay).
+
+### Example
+
+* Bearer Authentication (PersonalAccessToken):
+
+```python
+import time
+import crossly
+from crossly.api import listings_api
+from crossly.model.listing.create_listing_issue_ebay_variation_response import CreateListingIssueEbayVariationResponse
+from crossly.model.common.error import Error
+from crossly.model.listing.create_listing_issue_ebay_variation_request import CreateListingIssueEbayVariationRequest
+from pprint import pprint
+# Defining the host is optional and defaults to https://crossly.net/api
+# See configuration.py for a list of all supported configuration parameters.
+configuration = crossly.Configuration(
+    host = "https://crossly.net/api"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure Bearer authorization: PersonalAccessToken
+configuration = crossly.Configuration(
+    access_token = 'YOUR_BEARER_TOKEN'
+)
+
+# Enter a context with an instance of the API client
+with crossly.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = listings_api.ListingsApi(api_client)
+    key = "key_example" # str | The issue key (from GET /api/v1/listings/issues).
+    create_listing_issue_ebay_variation_request = CreateListingIssueEbayVariationRequest(
+        action="split",
+        sku="sku_example",
+    ) # CreateListingIssueEbayVariationRequest | 
+
+    # example passing only required values which don't have defaults set
+    try:
+        # Resolve an ebay_multi_variation issue: split into variations, or pick the one variation.
+        api_response = api_instance.create_listing_issue_ebay_variation(key, create_listing_issue_ebay_variation_request)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling ListingsApi->create_listing_issue_ebay_variation: %s\n" % e)
+```
+
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **key** | **str**| The issue key (from GET /api/v1/listings/issues). |
+ **create_listing_issue_ebay_variation_request** | **CreateListingIssueEbayVariationRequest**|  |
+
+### Return type
+
+**CreateListingIssueEbayVariationResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**400** | Error |  -  |
+**401** | Error |  -  |
+**403** | Error |  -  |
+**404** | Error |  -  |
+**429** | Error |  -  |
+**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
 # **create_listing_issue_fix**
 > CreateListingIssueFixResponse create_listing_issue_fix(key)
 
@@ -3862,14 +3954,14 @@ with crossly.ApiClient(configuration) as api_client:
         ],
         generate=CreateListingProposalRequestGenerate(
             fields=[
-                CreateListingProposalRequestGenerateFieldsItem("description"),
+                CreateListingProposalRequestGenerateFieldsItem("tags"),
             ],
             instructions="instructions_example",
         ),
         items=[
             CreateListingProposalRequestItems(
                 listing_id="listing_id_example",
-                field="brand",
+                field="condition",
                 after=None,
             ),
         ],
@@ -8844,6 +8936,90 @@ This endpoint does not need any parameter.
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
+# **get_listing_issue_ebay_variation**
+> GetListingIssueEbayVariationResponse get_listing_issue_ebay_variation(key)
+
+An ebay_multi_variation issue's eBay variations, read live from eBay.
+
+For an `ebay_multi_variation` issue (an eBay listing with variations that Crossly holds as one listing, so eBay refuses its price and stock updates). Returns { data: { key, itemId, title, url, axes, variations: [{ sku, specifics, label, price, currency, available, pictureUrl }], splitBlockedReason } }. Resolve it with POST /api/v1/listings/issues/:key/ebay-variations.
+
+### Example
+
+* Bearer Authentication (PersonalAccessToken):
+
+```python
+import time
+import crossly
+from crossly.api import listings_api
+from crossly.model.listing.get_listing_issue_ebay_variation_response import GetListingIssueEbayVariationResponse
+from crossly.model.common.error import Error
+from pprint import pprint
+# Defining the host is optional and defaults to https://crossly.net/api
+# See configuration.py for a list of all supported configuration parameters.
+configuration = crossly.Configuration(
+    host = "https://crossly.net/api"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure Bearer authorization: PersonalAccessToken
+configuration = crossly.Configuration(
+    access_token = 'YOUR_BEARER_TOKEN'
+)
+
+# Enter a context with an instance of the API client
+with crossly.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = listings_api.ListingsApi(api_client)
+    key = "key_example" # str | The issue key (from GET /api/v1/listings/issues).
+
+    # example passing only required values which don't have defaults set
+    try:
+        # An ebay_multi_variation issue's eBay variations, read live from eBay.
+        api_response = api_instance.get_listing_issue_ebay_variation(key)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling ListingsApi->get_listing_issue_ebay_variation: %s\n" % e)
+```
+
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **key** | **str**| The issue key (from GET /api/v1/listings/issues). |
+
+### Return type
+
+**GetListingIssueEbayVariationResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**400** | Error |  -  |
+**401** | Error |  -  |
+**403** | Error |  -  |
+**404** | Error |  -  |
+**429** | Error |  -  |
+**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
 # **get_listing_photo_cleanup**
 > GetListingPhotoCleanupResponse get_listing_photo_cleanup(job_id)
 
@@ -10874,7 +11050,7 @@ with crossly.ApiClient(configuration) as api_client:
     api_instance = listings_api.ListingsApi(api_client)
     _from = "from_example" # str | Start: YYYY-MM-DD or an ISO 8601 date-time. (optional)
     to = "to_example" # str | End: YYYY-MM-DD (that whole day) or an ISO 8601 date-time. (optional)
-    kinds = "kinds_example" # str | Comma list of kinds: scheduled_publish, drop, live_show, sale, event, rental, workflow_run, vacation, tax_deadline, goal_period_end. Default: every kind. (optional)
+    kinds = "kinds_example" # str | Comma list of kinds: scheduled_publish, drop, live_show, sale, event, rental, workflow_run, vacation, tax_deadline, goal_period_end, appointment. Default: every kind. (optional)
 
     # example passing only required values which don't have defaults set
     # and optional values
@@ -10893,7 +11069,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **_from** | **str**| Start: YYYY-MM-DD or an ISO 8601 date-time. | [optional]
  **to** | **str**| End: YYYY-MM-DD (that whole day) or an ISO 8601 date-time. | [optional]
- **kinds** | **str**| Comma list of kinds: scheduled_publish, drop, live_show, sale, event, rental, workflow_run, vacation, tax_deadline, goal_period_end. Default: every kind. | [optional]
+ **kinds** | **str**| Comma list of kinds: scheduled_publish, drop, live_show, sale, event, rental, workflow_run, vacation, tax_deadline, goal_period_end, appointment. Default: every kind. | [optional]
 
 ### Return type
 
@@ -11512,7 +11688,7 @@ This endpoint does not need any parameter.
 
 List listing issues: what needs attention across the inventory, each with a one-click fix.
 
-Open (not dismissed) issues, most severe first. Each: `key`, `type` (one of sold_but_live, partially_delisted, qty_mismatch, price_drift, missing_sku, publish_failed, stale_sync, unlinked_live), `severity`, `listingId`, `listingTitle`, `platform`, `accountSlot`, `reason`, `fix` ({ verb, label }), and for qty_mismatch `listedQuantity` / `expectedQuantity`, for price_drift `listedPrice` / `suggestedPrice` / `currency`. `meta.counts` holds the open issues per type whatever `type` filter is on. Fix one with POST /api/v1/listings/issues/:key/fix, set one aside with POST /api/v1/listings/issues/:key/dismiss.
+Open (not dismissed) issues, most severe first. Each: `key`, `type` (one of sold_but_live, partially_delisted, qty_mismatch, price_drift, missing_sku, publish_failed, stale_sync, unlinked_live, platform_hidden, ebay_multi_variation), `severity`, `listingId`, `listingTitle`, `platform`, `accountSlot`, `reason`, `fix` ({ verb, label }), and for qty_mismatch `listedQuantity` / `expectedQuantity`, for price_drift `listedPrice` / `suggestedPrice` / `currency`. `meta.counts` holds the open issues per type whatever `type` filter is on. Fix one with POST /api/v1/listings/issues/:key/fix, set one aside with POST /api/v1/listings/issues/:key/dismiss.
 
 ### Example
 
@@ -12140,7 +12316,7 @@ Name | Type | Description  | Notes
 
 List active platform listings.
 
-Each row carries `pricing`: `avgAsking` (average price across its active marketplace rows, per-platform overrides and price rules applied) and `avgSale` (average price per unit sold, refunds netted), each `{ amount, currency, count }` or null. Never averaged across currencies.
+Each row carries `pricing`: `avgAsking` (average price across its active marketplace rows, per-platform overrides and price rules applied) and `avgSale` (average price per unit sold, refunds netted), each `{ amount, currency, count }` or null. Never averaged across currencies. `clientReferenceId` is your own id for the listing (set on create or PATCH), null when you gave none; another app’s reference is never shown. `dashboardUrl` is the listing’s page in the seller dashboard (https://crossly.net/listings/<id>/edit): link a seller there.
 
 ### Example
 
@@ -12177,6 +12353,7 @@ with crossly.ApiClient(configuration) as api_client:
     limit = 25 # int |  (optional) if omitted the server will use the default value of 25
     platform = "platform_example" # str |  (optional)
     status = "status_example" # str |  (optional)
+    client_reference_id = "clientReferenceId_example" # str | Only the listing carrying this clientReferenceId of yours (exact match; reaches chain children). (optional)
     sku = "sku_example" # str | Exact SKU match: look up the row a supplier product maps to. (optional)
     updated_since = dateutil_parser('1970-01-01T00:00:00.00Z') # datetime | Only rows created or changed at or after this time (ISO 8601), oldest change first. Poll with the updatedAt of the last row you saw. (optional)
     kind = "physical" # str | Physical goods or Web3 assets (NFT listings). Omit for both. (optional)
@@ -12196,7 +12373,7 @@ with crossly.ApiClient(configuration) as api_client:
     # and optional values
     try:
         # List active platform listings.
-        api_response = api_instance.list_listings(page=page, limit=limit, platform=platform, status=status, sku=sku, updated_since=updated_since, kind=kind, tag=tag, still_live=still_live, assignee=assignee, sort_by=sort_by, sort_order=sort_order, listed_days_min=listed_days_min, listed_days_max=listed_days_max, no_price_change_days=no_price_change_days, engagement_min=engagement_min)
+        api_response = api_instance.list_listings(page=page, limit=limit, platform=platform, status=status, client_reference_id=client_reference_id, sku=sku, updated_since=updated_since, kind=kind, tag=tag, still_live=still_live, assignee=assignee, sort_by=sort_by, sort_order=sort_order, listed_days_min=listed_days_min, listed_days_max=listed_days_max, no_price_change_days=no_price_change_days, engagement_min=engagement_min)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling ListingsApi->list_listings: %s\n" % e)
@@ -12211,6 +12388,7 @@ Name | Type | Description  | Notes
  **limit** | **int**|  | [optional] if omitted the server will use the default value of 25
  **platform** | **str**|  | [optional]
  **status** | **str**|  | [optional]
+ **client_reference_id** | **str**| Only the listing carrying this clientReferenceId of yours (exact match; reaches chain children). | [optional]
  **sku** | **str**| Exact SKU match: look up the row a supplier product maps to. | [optional]
  **updated_since** | **datetime**| Only rows created or changed at or after this time (ISO 8601), oldest change first. Poll with the updatedAt of the last row you saw. | [optional]
  **kind** | **str**| Physical goods or Web3 assets (NFT listings). Omit for both. | [optional]
@@ -13197,7 +13375,7 @@ Name | Type | Description  | Notes
 
 Edit a listing and fan out update jobs to existing platform listings.
 
-The fields to change go in `changes` (a sparse object, e.g. `{ \"changes\": { \"price\": 24.99 } }`). `data` is accepted as an alias of `changes` (the name create and bulk create use); sending both is a 400. Omit `platforms` to push the edit everywhere the listing is live.
+The fields to change go in `changes` (a sparse object, e.g. `{ \"changes\": { \"price\": 24.99 } }`). `data` is accepted as an alias of `changes` (the name create and bulk create use); sending both is a 400. Omit `platforms` to push the edit everywhere the listing is live. `clientReferenceId` sets (null clears) your own id for the listing; a body with only it needs no `changes`. A `listings:draft` token may edit draft listings only (403 insufficient_scope otherwise), except a clientReferenceId-only body.
 
 ### Example
 
@@ -13284,6 +13462,7 @@ with crossly.ApiClient(configuration) as api_client:
         shipping_details=None,
         dispatch_time_max=None,
         shipping_package_details=None,
+        client_reference_id="client_reference_id_example",
         data={
             "key": None,
         },

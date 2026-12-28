@@ -56,8 +56,8 @@ class CreateInventoryCsvImportResponseRows(ModelNormal):
 
     allowed_values = {
         ('action',): {
-            'OVER': "over",
             'UPDATE': "update",
+            'OVER': "over",
             'CREATE': "create",
         },
     }

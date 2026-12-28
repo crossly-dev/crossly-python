@@ -73,7 +73,7 @@ from crossly.model.wholesale.list_wholesale_quotes_response import ListWholesale
 from crossly.model.wholesale.list_wholesale_requests_response import ListWholesaleRequestsResponse
 from crossly.model.wholesale.list_wholesale_setup_steps_response import ListWholesaleSetupStepsResponse
 from crossly.model.common.note_request import NoteRequest
-from crossly.model.common.reason_request2 import ReasonRequest2
+from crossly.model.common.reason_request import ReasonRequest
 from crossly.model.wholesale.update_wholesale_buyer_term_request import UpdateWholesaleBuyerTermRequest
 from crossly.model.wholesale.update_wholesale_buyer_term_response import UpdateWholesaleBuyerTermResponse
 from crossly.model.wholesale.update_wholesale_catalog_item_by_platform_listing_id_request import UpdateWholesaleCatalogItemByPlatformListingIdRequest
@@ -1076,7 +1076,7 @@ class WholesaleApi(object):
             params_map={
                 'all': [
                     'id',
-                    'reason_request2',
+                    'reason_request',
                 ],
                 'required': [
                     'id',
@@ -1096,15 +1096,15 @@ class WholesaleApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
-                    'reason_request2':
-                        (ReasonRequest2,),
+                    'reason_request':
+                        (ReasonRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
-                    'reason_request2': 'body',
+                    'reason_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -2366,11 +2366,11 @@ class WholesaleApi(object):
                     ('status',): {
 
                         "PARTIAL": "partial",
-                        "OPEN": "open",
                         "VOID": "void",
+                        "OPEN": "open",
                         "PAID": "paid",
-                        "WRITTEN_OFF": "written_off",
                         "OVERDUE": "overdue",
+                        "WRITTEN_OFF": "written_off",
                         "UNPAID": "unpaid"
                     },
                 },
@@ -4556,7 +4556,7 @@ class WholesaleApi(object):
             id (str):
 
         Keyword Args:
-            reason_request2 (ReasonRequest2): [optional]
+            reason_request (ReasonRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object

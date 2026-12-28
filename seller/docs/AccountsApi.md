@@ -6,6 +6,7 @@ Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**create_account**](AccountsApi.md#create_account) | **POST** /v1/accounts | Connect a new platform account (kicks off OAuth or extension handshake).
 [**create_connection_cardnexus_api_key**](AccountsApi.md#create_connection_cardnexus_api_key) | **POST** /v1/connections/cardnexus/api-key | Connect CardNexus with a personal API key (validated live before it is stored).
+[**create_connection_ebay_business_policy_turn_on**](AccountsApi.md#create_connection_ebay_business_policy_turn_on) | **POST** /v1/connections/{accountId}/ebay-business-policies/turn-on | Turn on eBay Business Policies for an eBay account: opts it in (eBay can take up to 24 h), then Crossly sets up shipping, return and payment policies and publishes the listings that were waiting. Already on: no change.
 [**create_connection_email_check**](AccountsApi.md#create_connection_email_check) | **POST** /v1/connections/email/{id}/check | Check an email connection now: sign in to it live (IMAP login, or a working Gmail / Outlook token) and, when that works and it is not paused, scan it straight away. data.ok false carries a plain reason.
 [**create_connection_email_imap**](AccountsApi.md#create_connection_email_imap) | **POST** /v1/connections/email/imap | Add an IMAP mailbox. The sign-in is verified before it is saved; most providers need an app password. watchedPlatforms picks the marketplaces it is read for (null &#x3D; all).
 [**create_connection_email_imap_test**](AccountsApi.md#create_connection_email_imap_test) | **POST** /v1/connections/email/imap/test | Check IMAP credentials without saving them. A failure is a 400 with a plain reason.
@@ -24,6 +25,7 @@ Method | HTTP request | Description
 [**delete_connection_email_imap**](AccountsApi.md#delete_connection_email_imap) | **DELETE** /v1/connections/email/imap/{id} | Disconnect an email connection.
 [**delete_connection_own_app**](AccountsApi.md#delete_connection_own_app) | **DELETE** /v1/connections/own-apps/{platform} | Remove your own developer app for a marketplace; the connections it authorized are switched off.
 [**get_channel_account_history_import**](AccountsApi.md#get_channel_account_history_import) | **GET** /v1/channel-accounts/{accountId}/history-import | Get one platform account&#39;s order-history import window (how far back its past sales and active listings import): days null &#x3D; All time, 0 &#x3D; None, N &#x3D; the last N days; chosen&#x3D;false &#x3D; never chosen.
+[**get_connection_ebay_business_policy**](AccountsApi.md#get_connection_ebay_business_policy) | **GET** /v1/connections/{accountId}/ebay-business-policies | Whether an eBay account uses Business Policies (off, turning_on, on), and the publishes waiting for them.
 [**get_connection_email**](AccountsApi.md#get_connection_email) | **GET** /v1/connections/email/{id} | One email connection: health, last scan, the marketplaces it watches and its 7-day counts.
 [**get_connection_extension_online**](AccountsApi.md#get_connection_extension_online) | **GET** /v1/connections/extension-online | Check if the browser extension is online.
 [**get_connection_policy_management_option**](AccountsApi.md#get_connection_policy_management_option) | **GET** /v1/connections/policy-management/{connectionId}/options/{source} | List the live options a marketplace policy field offers (e.g. Allegro delivery methods).
@@ -203,6 +205,88 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
  - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**400** | Error |  -  |
+**401** | Error |  -  |
+**403** | Error |  -  |
+**404** | Error |  -  |
+**429** | Error |  -  |
+**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **create_connection_ebay_business_policy_turn_on**
+> GetConnectionEbayBusinessPolicyResponse create_connection_ebay_business_policy_turn_on(account_id)
+
+Turn on eBay Business Policies for an eBay account: opts it in (eBay can take up to 24 h), then Crossly sets up shipping, return and payment policies and publishes the listings that were waiting. Already on: no change.
+
+### Example
+
+* Bearer Authentication (PersonalAccessToken):
+
+```python
+import time
+import crossly
+from crossly.api import accounts_api
+from crossly.model.connection.get_connection_ebay_business_policy_response import GetConnectionEbayBusinessPolicyResponse
+from crossly.model.common.error import Error
+from pprint import pprint
+# Defining the host is optional and defaults to https://crossly.net/api
+# See configuration.py for a list of all supported configuration parameters.
+configuration = crossly.Configuration(
+    host = "https://crossly.net/api"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure Bearer authorization: PersonalAccessToken
+configuration = crossly.Configuration(
+    access_token = 'YOUR_BEARER_TOKEN'
+)
+
+# Enter a context with an instance of the API client
+with crossly.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = accounts_api.AccountsApi(api_client)
+    account_id = "accountId_example" # str | The eBay OAuth connection id (GET /v1/connections).
+
+    # example passing only required values which don't have defaults set
+    try:
+        # Turn on eBay Business Policies for an eBay account: opts it in (eBay can take up to 24 h), then Crossly sets up shipping, return and payment policies and publishes the listings that were waiting. Already on: no change.
+        api_response = api_instance.create_connection_ebay_business_policy_turn_on(account_id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling AccountsApi->create_connection_ebay_business_policy_turn_on: %s\n" % e)
+```
+
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **account_id** | **str**| The eBay OAuth connection id (GET /v1/connections). |
+
+### Return type
+
+**GetConnectionEbayBusinessPolicyResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
  - **Accept**: application/json
 
 
@@ -692,7 +776,7 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = accounts_api.AccountsApi(api_client)
     create_connection_store_attach_request = CreateConnectionStoreAttachRequest(
-        kind="api",
+        kind="cookie",
         connection_id="connection_id_example",
         storefront_id="storefront_id_example",
     ) # CreateConnectionStoreAttachRequest |  (optional)
@@ -780,7 +864,7 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = accounts_api.AccountsApi(api_client)
     create_connection_store_copy_request = CreateConnectionStoreCopyRequest(
-        kind="api",
+        kind="cookie",
         connection_id="connection_id_example",
         storefront_ids=[
             "storefront_ids_example",
@@ -870,7 +954,7 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = accounts_api.AccountsApi(api_client)
     create_connection_store_attach_request = CreateConnectionStoreAttachRequest(
-        kind="api",
+        kind="cookie",
         connection_id="connection_id_example",
         storefront_id="storefront_id_example",
     ) # CreateConnectionStoreAttachRequest |  (optional)
@@ -1731,6 +1815,88 @@ Name | Type | Description  | Notes
 ### Return type
 
 **GetChannelAccountHistoryImportResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**400** | Error |  -  |
+**401** | Error |  -  |
+**403** | Error |  -  |
+**404** | Error |  -  |
+**429** | Error |  -  |
+**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **get_connection_ebay_business_policy**
+> GetConnectionEbayBusinessPolicyResponse get_connection_ebay_business_policy(account_id)
+
+Whether an eBay account uses Business Policies (off, turning_on, on), and the publishes waiting for them.
+
+### Example
+
+* Bearer Authentication (PersonalAccessToken):
+
+```python
+import time
+import crossly
+from crossly.api import accounts_api
+from crossly.model.connection.get_connection_ebay_business_policy_response import GetConnectionEbayBusinessPolicyResponse
+from crossly.model.common.error import Error
+from pprint import pprint
+# Defining the host is optional and defaults to https://crossly.net/api
+# See configuration.py for a list of all supported configuration parameters.
+configuration = crossly.Configuration(
+    host = "https://crossly.net/api"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure Bearer authorization: PersonalAccessToken
+configuration = crossly.Configuration(
+    access_token = 'YOUR_BEARER_TOKEN'
+)
+
+# Enter a context with an instance of the API client
+with crossly.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = accounts_api.AccountsApi(api_client)
+    account_id = "accountId_example" # str | The eBay OAuth connection id (GET /v1/connections).
+
+    # example passing only required values which don't have defaults set
+    try:
+        # Whether an eBay account uses Business Policies (off, turning_on, on), and the publishes waiting for them.
+        api_response = api_instance.get_connection_ebay_business_policy(account_id)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling AccountsApi->get_connection_ebay_business_policy: %s\n" % e)
+```
+
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **account_id** | **str**| The eBay OAuth connection id (GET /v1/connections). |
+
+### Return type
+
+**GetConnectionEbayBusinessPolicyResponse**
 
 ### Authorization
 

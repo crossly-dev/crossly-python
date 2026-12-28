@@ -63,9 +63,9 @@ class GetWorldGameMineResponseDataTimeline(ModelNormal):
         },
         ('state',): {
             'SKIPPED': "skipped",
+            'UPCOMING': "upcoming",
             'CURRENT': "current",
             'FAILED': "failed",
-            'UPCOMING': "upcoming",
             'DONE': "done",
         },
     }

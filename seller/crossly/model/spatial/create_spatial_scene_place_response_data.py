@@ -80,8 +80,8 @@ class CreateSpatialScenePlaceResponseData(ModelNormal):
             'updated_at': (datetime,),  # noqa: E501
             'inventory_item_id': (str,),  # noqa: E501
             'pinned': (bool,),  # noqa: E501
-            'node_id': (str,),  # noqa: E501
             'scene_id': (str,),  # noqa: E501
+            'node_id': (str,),  # noqa: E501
             'slot_index': (float,),  # noqa: E501
             'inventory_unit_id': (str, none_type,),  # noqa: E501
         }
@@ -97,8 +97,8 @@ class CreateSpatialScenePlaceResponseData(ModelNormal):
         'updated_at': 'updatedAt',  # noqa: E501
         'inventory_item_id': 'inventoryItemId',  # noqa: E501
         'pinned': 'pinned',  # noqa: E501
-        'node_id': 'nodeId',  # noqa: E501
         'scene_id': 'sceneId',  # noqa: E501
+        'node_id': 'nodeId',  # noqa: E501
         'slot_index': 'slotIndex',  # noqa: E501
         'inventory_unit_id': 'inventoryUnitId',  # noqa: E501
     }
@@ -110,7 +110,7 @@ class CreateSpatialScenePlaceResponseData(ModelNormal):
 
     @classmethod
     @convert_js_args_to_python_args
-    def _from_openapi_data(cls, id, created_at, updated_at, inventory_item_id, pinned, node_id, scene_id, slot_index, *args, **kwargs):  # noqa: E501
+    def _from_openapi_data(cls, id, created_at, updated_at, inventory_item_id, pinned, scene_id, node_id, slot_index, *args, **kwargs):  # noqa: E501
         """CreateSpatialScenePlaceResponseData - a model defined in OpenAPI
 
         Args:
@@ -119,8 +119,8 @@ class CreateSpatialScenePlaceResponseData(ModelNormal):
             updated_at (datetime):
             inventory_item_id (str):
             pinned (bool):
-            node_id (str):
             scene_id (str):
+            node_id (str):
             slot_index (float):
 
         Keyword Args:
@@ -187,8 +187,8 @@ class CreateSpatialScenePlaceResponseData(ModelNormal):
         self.updated_at = updated_at
         self.inventory_item_id = inventory_item_id
         self.pinned = pinned
-        self.node_id = node_id
         self.scene_id = scene_id
+        self.node_id = node_id
         self.slot_index = slot_index
         for var_name, var_value in kwargs.items():
             if var_name not in self.attribute_map and \
@@ -210,7 +210,7 @@ class CreateSpatialScenePlaceResponseData(ModelNormal):
     ])
 
     @convert_js_args_to_python_args
-    def __init__(self, id, created_at, updated_at, inventory_item_id, pinned, node_id, scene_id, slot_index, *args, **kwargs):  # noqa: E501
+    def __init__(self, id, created_at, updated_at, inventory_item_id, pinned, scene_id, node_id, slot_index, *args, **kwargs):  # noqa: E501
         """CreateSpatialScenePlaceResponseData - a model defined in OpenAPI
 
         Args:
@@ -219,8 +219,8 @@ class CreateSpatialScenePlaceResponseData(ModelNormal):
             updated_at (datetime):
             inventory_item_id (str):
             pinned (bool):
-            node_id (str):
             scene_id (str):
+            node_id (str):
             slot_index (float):
 
         Keyword Args:
@@ -285,8 +285,8 @@ class CreateSpatialScenePlaceResponseData(ModelNormal):
         self.updated_at = updated_at
         self.inventory_item_id = inventory_item_id
         self.pinned = pinned
-        self.node_id = node_id
         self.scene_id = scene_id
+        self.node_id = node_id
         self.slot_index = slot_index
         for var_name, var_value in kwargs.items():
             if var_name not in self.attribute_map and \

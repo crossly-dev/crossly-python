@@ -64,11 +64,11 @@ class ListAuthSessionsItem(ModelNormal):
             'EXPIRED': "expired",
         },
         ('device_type',): {
+            'UNKNOWN': "unknown",
             'DESKTOP': "desktop",
             'MOBILE': "mobile",
             'TABLET': "tablet",
             'APP': "app",
-            'UNKNOWN': "unknown",
         },
     }
 

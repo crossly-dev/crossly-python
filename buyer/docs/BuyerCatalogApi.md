@@ -67,7 +67,7 @@ with crossly_buyer.ApiClient(configuration) as api_client:
     api_instance = buyer_catalog_api.BuyerCatalogApi(api_client)
     create_buyer_identify_request = CreateBuyerIdentifyRequest(
         identifier=NsValue(
-            ns="discogs",
+            ns="gtin",
             value="value_example",
         ),
         image_base64="image_base64_example",
@@ -340,7 +340,7 @@ with crossly_buyer.ApiClient(configuration) as api_client:
     id = "id_example" # str | 
     create_buyer_lockon_observe_request = CreateBuyerLockonObserveRequest(
         barcode=NsValue(
-            ns="discogs",
+            ns="gtin",
             value="value_example",
         ),
         ocr_text="ocr_text_example",
@@ -453,7 +453,7 @@ with crossly_buyer.ApiClient(configuration) as api_client:
     api_instance = buyer_catalog_api.BuyerCatalogApi(api_client)
     create_buyer_scan_request = CreateBuyerScanRequest(
         identifier=NsValue(
-            ns="discogs",
+            ns="gtin",
             value="value_example",
         ),
         image_base64="image_base64_example",
@@ -716,7 +716,7 @@ configuration = crossly_buyer.Configuration(
 with crossly_buyer.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = buyer_catalog_api.BuyerCatalogApi(api_client)
-    ns = "discogs" # str | An identifier the item actually carries. No free-text fallback, ever — see docs/IDENTIFIER-FIRST.md. A title-matched \"cheaper elsewhere\" is a claim about a different product.  The ALLOW-LIST, not a free string. `compare.ts` explains why: the namespace goes straight into a query, and an open passthrough lets a caller enumerate every namespace we hold — a map of the catalogue's provenance. Reusing the same list here keeps the two from drifting.
+    ns = "gtin" # str | An identifier the item actually carries. No free-text fallback, ever — see docs/IDENTIFIER-FIRST.md. A title-matched \"cheaper elsewhere\" is a claim about a different product.  The ALLOW-LIST, not a free string. `compare.ts` explains why: the namespace goes straight into a query, and an open passthrough lets a caller enumerate every namespace we hold — a map of the catalogue's provenance. Reusing the same list here keeps the two from drifting.
     value = "value_example" # str | 
     page_price_cents = 3.14 # float | What the buyer is looking at, so \"cheaper\" means cheaper than THAT. (optional)
     currency = "currency_example" # str |  (optional)

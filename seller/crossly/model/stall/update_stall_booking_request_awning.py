@@ -56,15 +56,15 @@ class UpdateStallBookingRequestAwning(ModelNormal):
 
     allowed_values = {
         ('colour',): {
-            'YELLOW': "yellow",
-            'BLUE': "blue",
-            'GREEN': "green",
-            'PINK': "pink",
-            'PURPLE': "purple",
             'CHARCOAL': "charcoal",
             'RED': "red",
             'ORANGE': "orange",
+            'YELLOW': "yellow",
+            'GREEN': "green",
             'TEAL': "teal",
+            'BLUE': "blue",
+            'PURPLE': "purple",
+            'PINK': "pink",
             'CREAM': "cream",
         },
         ('pattern',): {

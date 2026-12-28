@@ -72,7 +72,7 @@ with crossly.ApiClient(configuration) as api_client:
             category="other",
             material_tier="standard",
             complexity="simple",
-            packaging="box",
+            packaging="poly",
             custom_hardware=True,
         ),
         designer_royalty_bps=None,
@@ -540,7 +540,7 @@ with crossly.ApiClient(configuration) as api_client:
         category="other",
         material_tier="standard",
         complexity="simple",
-        packaging="box",
+        packaging="poly",
         custom_hardware=True,
     ) # CreateProductionDesignSpecRequest | 
 
@@ -631,7 +631,7 @@ with crossly.ApiClient(configuration) as api_client:
             category="other",
             material_tier="standard",
             complexity="simple",
-            packaging="box",
+            packaging="poly",
             custom_hardware=True,
         ),
         edition_size=None,

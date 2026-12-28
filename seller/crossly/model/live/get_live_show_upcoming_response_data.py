@@ -56,8 +56,8 @@ class GetLiveShowUpcomingResponseData(ModelNormal):
 
     allowed_values = {
         ('source',): {
-            'WHATNOT': "whatnot",
             'CROSSLY': "crossly",
+            'WHATNOT': "whatnot",
         },
     }
 

@@ -56,8 +56,8 @@ class CreateMagicScanResponsePossibleDuplicates(ModelNormal):
 
     allowed_values = {
         ('match_type',): {
-            'TITLE': "title",
             'IMAGE': "image",
+            'TITLE': "title",
         },
     }
 

@@ -84,22 +84,22 @@ class ListMeTemplatesItem(ModelNormal):
             'sort_order': (float,),  # noqa: E501
             'scope': (str,),  # noqa: E501
             'default_for_all': (bool,),  # noqa: E501
-            'brand': (str, none_type,),  # noqa: E501
-            'description': (str, none_type,),  # noqa: E501
-            'notes': (str, none_type,),  # noqa: E501
             'condition': (str, none_type,),  # noqa: E501
+            'tags': ([str], none_type,),  # noqa: E501
+            'description': (str, none_type,),  # noqa: E501
+            'pattern': (str, none_type,),  # noqa: E501
+            'brand': (str, none_type,),  # noqa: E501
+            'notes': (str, none_type,),  # noqa: E501
+            'title': (str, none_type,),  # noqa: E501
             'size': (str, none_type,),  # noqa: E501
+            'department': (str, none_type,),  # noqa: E501
             'material': (str, none_type,),  # noqa: E501
             'style': (str, none_type,),  # noqa: E501
-            'pattern': (str, none_type,),  # noqa: E501
-            'department': (str, none_type,),  # noqa: E501
             'gender': (str, none_type,),  # noqa: E501
             'item_type': (str, none_type,),  # noqa: E501
             'size_system': (str, none_type,),  # noqa: E501
             'color': (str, none_type,),  # noqa: E501
-            'tags': ([str], none_type,),  # noqa: E501
             'weight_oz': (float, none_type,),  # noqa: E501
-            'title': (str, none_type,),  # noqa: E501
             'description_variants': ([str], none_type,),  # noqa: E501
             'title_variants': ([str], none_type,),  # noqa: E501
             'default_for_category': (str, none_type,),  # noqa: E501
@@ -121,22 +121,22 @@ class ListMeTemplatesItem(ModelNormal):
         'sort_order': 'sortOrder',  # noqa: E501
         'scope': 'scope',  # noqa: E501
         'default_for_all': 'defaultForAll',  # noqa: E501
-        'brand': 'brand',  # noqa: E501
-        'description': 'description',  # noqa: E501
-        'notes': 'notes',  # noqa: E501
         'condition': 'condition',  # noqa: E501
+        'tags': 'tags',  # noqa: E501
+        'description': 'description',  # noqa: E501
+        'pattern': 'pattern',  # noqa: E501
+        'brand': 'brand',  # noqa: E501
+        'notes': 'notes',  # noqa: E501
+        'title': 'title',  # noqa: E501
         'size': 'size',  # noqa: E501
+        'department': 'department',  # noqa: E501
         'material': 'material',  # noqa: E501
         'style': 'style',  # noqa: E501
-        'pattern': 'pattern',  # noqa: E501
-        'department': 'department',  # noqa: E501
         'gender': 'gender',  # noqa: E501
         'item_type': 'itemType',  # noqa: E501
         'size_system': 'sizeSystem',  # noqa: E501
         'color': 'color',  # noqa: E501
-        'tags': 'tags',  # noqa: E501
         'weight_oz': 'weightOz',  # noqa: E501
-        'title': 'title',  # noqa: E501
         'description_variants': 'descriptionVariants',  # noqa: E501
         'title_variants': 'titleVariants',  # noqa: E501
         'default_for_category': 'defaultForCategory',  # noqa: E501
@@ -195,22 +195,22 @@ class ListMeTemplatesItem(ModelNormal):
                                 Animal class but this time we won't travel
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
-            brand (str, none_type): [optional]  # noqa: E501
-            description (str, none_type): [optional]  # noqa: E501
-            notes (str, none_type): [optional]  # noqa: E501
             condition (str, none_type): [optional]  # noqa: E501
+            tags ([str], none_type): [optional]  # noqa: E501
+            description (str, none_type): [optional]  # noqa: E501
+            pattern (str, none_type): [optional]  # noqa: E501
+            brand (str, none_type): [optional]  # noqa: E501
+            notes (str, none_type): [optional]  # noqa: E501
+            title (str, none_type): [optional]  # noqa: E501
             size (str, none_type): [optional]  # noqa: E501
+            department (str, none_type): [optional]  # noqa: E501
             material (str, none_type): [optional]  # noqa: E501
             style (str, none_type): [optional]  # noqa: E501
-            pattern (str, none_type): [optional]  # noqa: E501
-            department (str, none_type): [optional]  # noqa: E501
             gender (str, none_type): [optional]  # noqa: E501
             item_type (str, none_type): [optional]  # noqa: E501
             size_system (str, none_type): [optional]  # noqa: E501
             color (str, none_type): [optional]  # noqa: E501
-            tags ([str], none_type): [optional]  # noqa: E501
             weight_oz (float, none_type): [optional]  # noqa: E501
-            title (str, none_type): [optional]  # noqa: E501
             description_variants ([str], none_type): [optional]  # noqa: E501
             title_variants ([str], none_type): [optional]  # noqa: E501
             default_for_category (str, none_type): [optional]  # noqa: E501
@@ -316,22 +316,22 @@ class ListMeTemplatesItem(ModelNormal):
                                 Animal class but this time we won't travel
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
-            brand (str, none_type): [optional]  # noqa: E501
-            description (str, none_type): [optional]  # noqa: E501
-            notes (str, none_type): [optional]  # noqa: E501
             condition (str, none_type): [optional]  # noqa: E501
+            tags ([str], none_type): [optional]  # noqa: E501
+            description (str, none_type): [optional]  # noqa: E501
+            pattern (str, none_type): [optional]  # noqa: E501
+            brand (str, none_type): [optional]  # noqa: E501
+            notes (str, none_type): [optional]  # noqa: E501
+            title (str, none_type): [optional]  # noqa: E501
             size (str, none_type): [optional]  # noqa: E501
+            department (str, none_type): [optional]  # noqa: E501
             material (str, none_type): [optional]  # noqa: E501
             style (str, none_type): [optional]  # noqa: E501
-            pattern (str, none_type): [optional]  # noqa: E501
-            department (str, none_type): [optional]  # noqa: E501
             gender (str, none_type): [optional]  # noqa: E501
             item_type (str, none_type): [optional]  # noqa: E501
             size_system (str, none_type): [optional]  # noqa: E501
             color (str, none_type): [optional]  # noqa: E501
-            tags ([str], none_type): [optional]  # noqa: E501
             weight_oz (float, none_type): [optional]  # noqa: E501
-            title (str, none_type): [optional]  # noqa: E501
             description_variants ([str], none_type): [optional]  # noqa: E501
             title_variants ([str], none_type): [optional]  # noqa: E501
             default_for_category (str, none_type): [optional]  # noqa: E501

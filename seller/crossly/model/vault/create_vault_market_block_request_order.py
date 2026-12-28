@@ -98,8 +98,8 @@ class CreateVaultMarketBlockRequestOrder(ModelNormal):
             'quantity': (float,),  # noqa: E501
             'side': (str,),  # noqa: E501
             'book_key': (str,),  # noqa: E501
-            'expires_at': (str,),  # noqa: E501
             'type': (str,),  # noqa: E501
+            'expires_at': (str,),  # noqa: E501
             'tif': (str,),  # noqa: E501
             'client_order_id': (str,),  # noqa: E501
             'limit_cents': (float,),  # noqa: E501
@@ -119,8 +119,8 @@ class CreateVaultMarketBlockRequestOrder(ModelNormal):
         'quantity': 'quantity',  # noqa: E501
         'side': 'side',  # noqa: E501
         'book_key': 'bookKey',  # noqa: E501
-        'expires_at': 'expiresAt',  # noqa: E501
         'type': 'type',  # noqa: E501
+        'expires_at': 'expiresAt',  # noqa: E501
         'tif': 'tif',  # noqa: E501
         'client_order_id': 'clientOrderId',  # noqa: E501
         'limit_cents': 'limitCents',  # noqa: E501
@@ -177,8 +177,8 @@ class CreateVaultMarketBlockRequestOrder(ModelNormal):
                                 Animal class but this time we won't travel
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
-            expires_at (str): [optional]  # noqa: E501
             type (str): [optional]  # noqa: E501
+            expires_at (str): [optional]  # noqa: E501
             tif (str): [optional]  # noqa: E501
             client_order_id (str): [optional]  # noqa: E501
             limit_cents (float): [optional]  # noqa: E501
@@ -276,8 +276,8 @@ class CreateVaultMarketBlockRequestOrder(ModelNormal):
                                 Animal class but this time we won't travel
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
-            expires_at (str): [optional]  # noqa: E501
             type (str): [optional]  # noqa: E501
+            expires_at (str): [optional]  # noqa: E501
             tif (str): [optional]  # noqa: E501
             client_order_id (str): [optional]  # noqa: E501
             limit_cents (float): [optional]  # noqa: E501

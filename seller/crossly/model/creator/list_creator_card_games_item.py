@@ -86,10 +86,10 @@ class ListCreatorCardGamesItem(ModelNormal):
         """
         lazy_import()
         return {
+            'check': (ListCreatorCardGamesItemCheck,),  # noqa: E501
             'id': (str,),  # noqa: E501
             'name': (str,),  # noqa: E501
             'updated_at': (str,),  # noqa: E501
-            'check': (ListCreatorCardGamesItemCheck,),  # noqa: E501
             'game_id': (str,),  # noqa: E501
             'sets': ([ListCreatorCardGamesItemSets],),  # noqa: E501
             'set_code': (str,),  # noqa: E501
@@ -106,10 +106,10 @@ class ListCreatorCardGamesItem(ModelNormal):
 
 
     attribute_map = {
+        'check': 'check',  # noqa: E501
         'id': 'id',  # noqa: E501
         'name': 'name',  # noqa: E501
         'updated_at': 'updatedAt',  # noqa: E501
-        'check': 'check',  # noqa: E501
         'game_id': 'gameId',  # noqa: E501
         'sets': 'sets',  # noqa: E501
         'set_code': 'setCode',  # noqa: E501
@@ -127,14 +127,14 @@ class ListCreatorCardGamesItem(ModelNormal):
 
     @classmethod
     @convert_js_args_to_python_args
-    def _from_openapi_data(cls, id, name, updated_at, check, game_id, sets, set_code, cover_cards, spec, *args, **kwargs):  # noqa: E501
+    def _from_openapi_data(cls, check, id, name, updated_at, game_id, sets, set_code, cover_cards, spec, *args, **kwargs):  # noqa: E501
         """ListCreatorCardGamesItem - a model defined in OpenAPI
 
         Args:
+            check (ListCreatorCardGamesItemCheck):
             id (str):
             name (str):
             updated_at (str):
-            check (ListCreatorCardGamesItemCheck):
             game_id (str):
             sets ([ListCreatorCardGamesItemSets]): The picked sets, as the creator knows them (missing ones dropped; the check names them).
             set_code (str):
@@ -202,10 +202,10 @@ class ListCreatorCardGamesItem(ModelNormal):
         self._configuration = _configuration
         self._visited_composed_classes = _visited_composed_classes + (self.__class__,)
 
+        self.check = check
         self.id = id
         self.name = name
         self.updated_at = updated_at
-        self.check = check
         self.game_id = game_id
         self.sets = sets
         self.set_code = set_code
@@ -231,14 +231,14 @@ class ListCreatorCardGamesItem(ModelNormal):
     ])
 
     @convert_js_args_to_python_args
-    def __init__(self, id, name, updated_at, check, game_id, sets, set_code, cover_cards, spec, *args, **kwargs):  # noqa: E501
+    def __init__(self, check, id, name, updated_at, game_id, sets, set_code, cover_cards, spec, *args, **kwargs):  # noqa: E501
         """ListCreatorCardGamesItem - a model defined in OpenAPI
 
         Args:
+            check (ListCreatorCardGamesItemCheck):
             id (str):
             name (str):
             updated_at (str):
-            check (ListCreatorCardGamesItemCheck):
             game_id (str):
             sets ([ListCreatorCardGamesItemSets]): The picked sets, as the creator knows them (missing ones dropped; the check names them).
             set_code (str):
@@ -304,10 +304,10 @@ class ListCreatorCardGamesItem(ModelNormal):
         self._configuration = _configuration
         self._visited_composed_classes = _visited_composed_classes + (self.__class__,)
 
+        self.check = check
         self.id = id
         self.name = name
         self.updated_at = updated_at
-        self.check = check
         self.game_id = game_id
         self.sets = sets
         self.set_code = set_code

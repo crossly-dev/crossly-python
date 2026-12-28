@@ -84,9 +84,9 @@ class ListHubAgentChangesItem(ModelNormal):
             'PENDING': "pending",
             'CANCELLED': "cancelled",
             'FAILED': "failed",
-            'APPLIED': "applied",
-            'REJECTED': "rejected",
             'APPROVED': "approved",
+            'REJECTED': "rejected",
+            'APPLIED': "applied",
         },
     }
 

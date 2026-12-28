@@ -64,8 +64,8 @@ class CreateBuyerCatalogListingRentalQuoteResponseData(ModelNormal):
 
     allowed_values = {
         ('fulfilment',): {
-            'SHIP': "ship",
             'PICKUP': "pickup",
+            'SHIP': "ship",
         },
     }
 

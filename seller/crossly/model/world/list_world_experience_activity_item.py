@@ -62,10 +62,10 @@ class ListWorldExperienceActivityItem(ModelNormal):
         ('via',): {
             'API': "api",
             'SYSTEM': "system",
-            'PACKAGE': "package",
             'MCP': "mcp",
             'STUDIO': "studio",
             'ASSISTANT': "assistant",
+            'PACKAGE': "package",
             'CLI': "cli",
         },
     }

@@ -56,9 +56,9 @@ class CreateVaultMarketPartnerApplyResponsePartner(ModelNormal):
 
     allowed_values = {
         ('status',): {
-            'APPLIED': "applied",
-            'REJECTED': "rejected",
             'APPROVED': "approved",
+            'REJECTED': "rejected",
+            'APPLIED': "applied",
             'SUSPENDED': "suspended",
         },
     }

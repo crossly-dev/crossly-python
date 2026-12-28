@@ -63,9 +63,9 @@ class GetDeveloperAppCertificationResponseData(ModelNormal):
     allowed_values = {
         ('status',): {
             'DRAFT': "draft",
-            'SUBMITTED': "submitted",
-            'REJECTED': "rejected",
             'APPROVED': "approved",
+            'REJECTED': "rejected",
+            'SUBMITTED': "submitted",
             'REVOKED': "revoked",
         },
         ('platform',): {

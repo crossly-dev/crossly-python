@@ -34,11 +34,13 @@ def lazy_import():
     from crossly_buyer.model.event.get_buyer_event_response_data_host import GetBuyerEventResponseDataHost
     from crossly_buyer.model.event.get_buyer_event_response_data_listings import GetBuyerEventResponseDataListings
     from crossly_buyer.model.event.get_buyer_event_response_data_live_show import GetBuyerEventResponseDataLiveShow
+    from crossly_buyer.model.event.get_buyer_event_response_data_occurrences import GetBuyerEventResponseDataOccurrences
     from crossly_buyer.model.event.get_buyer_event_response_data_promo import GetBuyerEventResponseDataPromo
     globals()['GetBuyerEventResponseDataDropRef'] = GetBuyerEventResponseDataDropRef
     globals()['GetBuyerEventResponseDataHost'] = GetBuyerEventResponseDataHost
     globals()['GetBuyerEventResponseDataListings'] = GetBuyerEventResponseDataListings
     globals()['GetBuyerEventResponseDataLiveShow'] = GetBuyerEventResponseDataLiveShow
+    globals()['GetBuyerEventResponseDataOccurrences'] = GetBuyerEventResponseDataOccurrences
     globals()['GetBuyerEventResponseDataPromo'] = GetBuyerEventResponseDataPromo
 
 
@@ -104,6 +106,7 @@ class GetBuyerEventResponseData(ModelNormal):
             'rsvp_enabled': (bool,),  # noqa: E501
             'going_count': (float,),  # noqa: E501
             'interested_count': (float,),  # noqa: E501
+            'occurrences': ([GetBuyerEventResponseDataOccurrences],),  # noqa: E501
             'listings': ([GetBuyerEventResponseDataListings],),  # noqa: E501
             'description': (str, none_type,),  # noqa: E501
             'cover_image_url': (str, none_type,),  # noqa: E501
@@ -113,6 +116,7 @@ class GetBuyerEventResponseData(ModelNormal):
             'capacity': (float, none_type,),  # noqa: E501
             'spots_left': (float, none_type,),  # noqa: E501
             'my_rsvp': (str, none_type,),  # noqa: E501
+            'next_occurrence_at': (str, none_type,),  # noqa: E501
             'host': (GetBuyerEventResponseDataHost,),  # noqa: E501
             'live_show': (GetBuyerEventResponseDataLiveShow,),  # noqa: E501
             'drop_ref': (GetBuyerEventResponseDataDropRef,),  # noqa: E501
@@ -136,6 +140,7 @@ class GetBuyerEventResponseData(ModelNormal):
         'rsvp_enabled': 'rsvpEnabled',  # noqa: E501
         'going_count': 'goingCount',  # noqa: E501
         'interested_count': 'interestedCount',  # noqa: E501
+        'occurrences': 'occurrences',  # noqa: E501
         'listings': 'listings',  # noqa: E501
         'description': 'description',  # noqa: E501
         'cover_image_url': 'coverImageUrl',  # noqa: E501
@@ -145,6 +150,7 @@ class GetBuyerEventResponseData(ModelNormal):
         'capacity': 'capacity',  # noqa: E501
         'spots_left': 'spotsLeft',  # noqa: E501
         'my_rsvp': 'myRsvp',  # noqa: E501
+        'next_occurrence_at': 'nextOccurrenceAt',  # noqa: E501
         'host': 'host',  # noqa: E501
         'live_show': 'liveShow',  # noqa: E501
         'drop_ref': 'dropRef',  # noqa: E501
@@ -158,7 +164,7 @@ class GetBuyerEventResponseData(ModelNormal):
 
     @classmethod
     @convert_js_args_to_python_args
-    def _from_openapi_data(cls, id, slug, kind, title, starts_at, phase, status, location_type, rsvp_enabled, going_count, interested_count, listings, *args, **kwargs):  # noqa: E501
+    def _from_openapi_data(cls, id, slug, kind, title, starts_at, phase, status, location_type, rsvp_enabled, going_count, interested_count, occurrences, listings, *args, **kwargs):  # noqa: E501
         """GetBuyerEventResponseData - a model defined in OpenAPI
 
         Args:
@@ -173,6 +179,7 @@ class GetBuyerEventResponseData(ModelNormal):
             rsvp_enabled (bool):
             going_count (float):
             interested_count (float):
+            occurrences ([GetBuyerEventResponseDataOccurrences]):
             listings ([GetBuyerEventResponseDataListings]):
 
         Keyword Args:
@@ -214,6 +221,7 @@ class GetBuyerEventResponseData(ModelNormal):
             capacity (float, none_type): [optional]  # noqa: E501
             spots_left (float, none_type): [optional]  # noqa: E501
             my_rsvp (str, none_type): [optional]  # noqa: E501
+            next_occurrence_at (str, none_type): [optional]  # noqa: E501
             host (GetBuyerEventResponseDataHost): [optional]  # noqa: E501
             live_show (GetBuyerEventResponseDataLiveShow): [optional]  # noqa: E501
             drop_ref (GetBuyerEventResponseDataDropRef): [optional]  # noqa: E501
@@ -256,6 +264,7 @@ class GetBuyerEventResponseData(ModelNormal):
         self.rsvp_enabled = rsvp_enabled
         self.going_count = going_count
         self.interested_count = interested_count
+        self.occurrences = occurrences
         self.listings = listings
         for var_name, var_value in kwargs.items():
             if var_name not in self.attribute_map and \
@@ -277,7 +286,7 @@ class GetBuyerEventResponseData(ModelNormal):
     ])
 
     @convert_js_args_to_python_args
-    def __init__(self, id, slug, kind, title, starts_at, phase, status, location_type, rsvp_enabled, going_count, interested_count, listings, *args, **kwargs):  # noqa: E501
+    def __init__(self, id, slug, kind, title, starts_at, phase, status, location_type, rsvp_enabled, going_count, interested_count, occurrences, listings, *args, **kwargs):  # noqa: E501
         """GetBuyerEventResponseData - a model defined in OpenAPI
 
         Args:
@@ -292,6 +301,7 @@ class GetBuyerEventResponseData(ModelNormal):
             rsvp_enabled (bool):
             going_count (float):
             interested_count (float):
+            occurrences ([GetBuyerEventResponseDataOccurrences]):
             listings ([GetBuyerEventResponseDataListings]):
 
         Keyword Args:
@@ -333,6 +343,7 @@ class GetBuyerEventResponseData(ModelNormal):
             capacity (float, none_type): [optional]  # noqa: E501
             spots_left (float, none_type): [optional]  # noqa: E501
             my_rsvp (str, none_type): [optional]  # noqa: E501
+            next_occurrence_at (str, none_type): [optional]  # noqa: E501
             host (GetBuyerEventResponseDataHost): [optional]  # noqa: E501
             live_show (GetBuyerEventResponseDataLiveShow): [optional]  # noqa: E501
             drop_ref (GetBuyerEventResponseDataDropRef): [optional]  # noqa: E501
@@ -373,6 +384,7 @@ class GetBuyerEventResponseData(ModelNormal):
         self.rsvp_enabled = rsvp_enabled
         self.going_count = going_count
         self.interested_count = interested_count
+        self.occurrences = occurrences
         self.listings = listings
         for var_name, var_value in kwargs.items():
             if var_name not in self.attribute_map and \

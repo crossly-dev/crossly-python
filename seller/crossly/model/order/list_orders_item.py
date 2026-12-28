@@ -90,8 +90,8 @@ class ListOrdersItem(ModelNormal):
         """
         lazy_import()
         return {
-            'details_pending': (bool,),  # noqa: E501
             'quantity': (float,),  # noqa: E501
+            'details_pending': (bool,),  # noqa: E501
             'id': (str,),  # noqa: E501
             'user_id': (str,),  # noqa: E501
             'platform': (str,),  # noqa: E501
@@ -105,16 +105,17 @@ class ListOrdersItem(ModelNormal):
             'fulfillment_method': (str,),  # noqa: E501
             'created_at': (datetime,),  # noqa: E501
             'updated_at': (datetime,),  # noqa: E501
+            'client_reference_id': (str, none_type,),  # noqa: E501
             'app_share': (GetOrderResponseAppShare,),  # noqa: E501
             'trade': (GetOrderResponseTrade,),  # noqa: E501
             'buyer_company': (GetOrderResponseBuyerCompany,),  # noqa: E501
             'buyer_address': (GetOrderResponseBuyerAddress,),  # noqa: E501
+            'shipping_charged': (float, none_type,),  # noqa: E501
+            'sku': (str, none_type,),  # noqa: E501
             'sale_price': (float, none_type,),  # noqa: E501
             'platform_fee': (float, none_type,),  # noqa: E501
             'tax_collected': (float, none_type,),  # noqa: E501
-            'shipping_charged': (float, none_type,),  # noqa: E501
             'fee_source': (str, none_type,),  # noqa: E501
-            'sku': (str, none_type,),  # noqa: E501
             'line_items': ([GetOrderResponseLineItems], none_type,),  # noqa: E501
             'inventory_item_id': (str, none_type,),  # noqa: E501
             'listing_id': (str, none_type,),  # noqa: E501
@@ -188,8 +189,8 @@ class ListOrdersItem(ModelNormal):
 
 
     attribute_map = {
-        'details_pending': 'detailsPending',  # noqa: E501
         'quantity': 'quantity',  # noqa: E501
+        'details_pending': 'detailsPending',  # noqa: E501
         'id': 'id',  # noqa: E501
         'user_id': 'userId',  # noqa: E501
         'platform': 'platform',  # noqa: E501
@@ -203,16 +204,17 @@ class ListOrdersItem(ModelNormal):
         'fulfillment_method': 'fulfillmentMethod',  # noqa: E501
         'created_at': 'createdAt',  # noqa: E501
         'updated_at': 'updatedAt',  # noqa: E501
+        'client_reference_id': 'clientReferenceId',  # noqa: E501
         'app_share': 'appShare',  # noqa: E501
         'trade': 'trade',  # noqa: E501
         'buyer_company': 'buyerCompany',  # noqa: E501
         'buyer_address': 'buyerAddress',  # noqa: E501
+        'shipping_charged': 'shippingCharged',  # noqa: E501
+        'sku': 'sku',  # noqa: E501
         'sale_price': 'salePrice',  # noqa: E501
         'platform_fee': 'platformFee',  # noqa: E501
         'tax_collected': 'taxCollected',  # noqa: E501
-        'shipping_charged': 'shippingCharged',  # noqa: E501
         'fee_source': 'feeSource',  # noqa: E501
-        'sku': 'sku',  # noqa: E501
         'line_items': 'lineItems',  # noqa: E501
         'inventory_item_id': 'inventoryItemId',  # noqa: E501
         'listing_id': 'listingId',  # noqa: E501
@@ -287,12 +289,12 @@ class ListOrdersItem(ModelNormal):
 
     @classmethod
     @convert_js_args_to_python_args
-    def _from_openapi_data(cls, details_pending, quantity, id, user_id, platform, duties_cents, status, sales_channel, channel, oversold_by, is_disputed, arrival_condition_photos, fulfillment_method, created_at, updated_at, *args, **kwargs):  # noqa: E501
+    def _from_openapi_data(cls, quantity, details_pending, id, user_id, platform, duties_cents, status, sales_channel, channel, oversold_by, is_disputed, arrival_condition_photos, fulfillment_method, created_at, updated_at, *args, **kwargs):  # noqa: E501
         """ListOrdersItem - a model defined in OpenAPI
 
         Args:
-            details_pending (bool):
             quantity (float): Units purchased in this order (default 1). Drives how many units the Available→Reserved→Sold state machine moves. See migration 0139. Units on the order (order.created `quantity`).
+            details_pending (bool):
             id (str):
             user_id (str):
             platform (str):
@@ -338,16 +340,17 @@ class ListOrdersItem(ModelNormal):
                                 Animal class but this time we won't travel
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
+            client_reference_id (str, none_type): [optional]  # noqa: E501
             app_share (GetOrderResponseAppShare): [optional]  # noqa: E501
             trade (GetOrderResponseTrade): [optional]  # noqa: E501
             buyer_company (GetOrderResponseBuyerCompany): [optional]  # noqa: E501
             buyer_address (GetOrderResponseBuyerAddress): [optional]  # noqa: E501
+            shipping_charged (float, none_type): [optional]  # noqa: E501
+            sku (str, none_type): The listing's SKU (order.created `sku`).. [optional]  # noqa: E501
             sale_price (float, none_type): DOLLARS (numbers, as order.created sends them). null = not known (no sale row, or details pending).. [optional]  # noqa: E501
             platform_fee (float, none_type): [optional]  # noqa: E501
             tax_collected (float, none_type): [optional]  # noqa: E501
-            shipping_charged (float, none_type): [optional]  # noqa: E501
             fee_source (str, none_type): 'exact' (the marketplace's charged fee) | 'estimated'.. [optional]  # noqa: E501
-            sku (str, none_type): The listing's SKU (order.created `sku`).. [optional]  # noqa: E501
             line_items ([GetOrderResponseLineItems], none_type): [optional]  # noqa: E501
             inventory_item_id (str, none_type): [optional]  # noqa: E501
             listing_id (str, none_type): [optional]  # noqa: E501
@@ -440,8 +443,8 @@ class ListOrdersItem(ModelNormal):
         self._configuration = _configuration
         self._visited_composed_classes = _visited_composed_classes + (self.__class__,)
 
-        self.details_pending = details_pending
         self.quantity = quantity
+        self.details_pending = details_pending
         self.id = id
         self.user_id = user_id
         self.platform = platform
@@ -475,12 +478,12 @@ class ListOrdersItem(ModelNormal):
     ])
 
     @convert_js_args_to_python_args
-    def __init__(self, details_pending, quantity, id, user_id, platform, duties_cents, status, sales_channel, channel, oversold_by, is_disputed, arrival_condition_photos, fulfillment_method, created_at, updated_at, *args, **kwargs):  # noqa: E501
+    def __init__(self, quantity, details_pending, id, user_id, platform, duties_cents, status, sales_channel, channel, oversold_by, is_disputed, arrival_condition_photos, fulfillment_method, created_at, updated_at, *args, **kwargs):  # noqa: E501
         """ListOrdersItem - a model defined in OpenAPI
 
         Args:
-            details_pending (bool):
             quantity (float): Units purchased in this order (default 1). Drives how many units the Available→Reserved→Sold state machine moves. See migration 0139. Units on the order (order.created `quantity`).
+            details_pending (bool):
             id (str):
             user_id (str):
             platform (str):
@@ -526,16 +529,17 @@ class ListOrdersItem(ModelNormal):
                                 Animal class but this time we won't travel
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
+            client_reference_id (str, none_type): [optional]  # noqa: E501
             app_share (GetOrderResponseAppShare): [optional]  # noqa: E501
             trade (GetOrderResponseTrade): [optional]  # noqa: E501
             buyer_company (GetOrderResponseBuyerCompany): [optional]  # noqa: E501
             buyer_address (GetOrderResponseBuyerAddress): [optional]  # noqa: E501
+            shipping_charged (float, none_type): [optional]  # noqa: E501
+            sku (str, none_type): The listing's SKU (order.created `sku`).. [optional]  # noqa: E501
             sale_price (float, none_type): DOLLARS (numbers, as order.created sends them). null = not known (no sale row, or details pending).. [optional]  # noqa: E501
             platform_fee (float, none_type): [optional]  # noqa: E501
             tax_collected (float, none_type): [optional]  # noqa: E501
-            shipping_charged (float, none_type): [optional]  # noqa: E501
             fee_source (str, none_type): 'exact' (the marketplace's charged fee) | 'estimated'.. [optional]  # noqa: E501
-            sku (str, none_type): The listing's SKU (order.created `sku`).. [optional]  # noqa: E501
             line_items ([GetOrderResponseLineItems], none_type): [optional]  # noqa: E501
             inventory_item_id (str, none_type): [optional]  # noqa: E501
             listing_id (str, none_type): [optional]  # noqa: E501
@@ -626,8 +630,8 @@ class ListOrdersItem(ModelNormal):
         self._configuration = _configuration
         self._visited_composed_classes = _visited_composed_classes + (self.__class__,)
 
-        self.details_pending = details_pending
         self.quantity = quantity
+        self.details_pending = details_pending
         self.id = id
         self.user_id = user_id
         self.platform = platform

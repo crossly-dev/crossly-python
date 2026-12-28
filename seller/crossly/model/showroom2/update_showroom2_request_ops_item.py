@@ -61,9 +61,9 @@ class UpdateShowroom2RequestOpsItem(ModelNormal):
         },
         ('by',): {
             'age': "age",
+            'valueOption': "value",
             'title': "title",
             'price': "price",
-            'valueOption': "value",
         },
         ('dir',): {
             'ASC': "asc",

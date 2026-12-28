@@ -61,6 +61,10 @@ class ListSalesItem(ModelNormal):
     """
 
     allowed_values = {
+        ('sale_kind',): {
+            'None': None,
+            'GIVEAWAY': "giveaway",
+        },
     }
 
     validations = {
@@ -83,15 +87,16 @@ class ListSalesItem(ModelNormal):
         lazy_import()
         return {
             'id': (str,),  # noqa: E501
-            'user_id': (str,),  # noqa: E501
             'platform': (str,),  # noqa: E501
+            'user_id': (str,),  # noqa: E501
             'detected_by': (str,),  # noqa: E501
             'detected_at': (datetime,),  # noqa: E501
             'details_pending': (bool,),  # noqa: E501
+            'client_reference_id': (str, none_type,),  # noqa: E501
+            'listing_dashboard_url': (str, none_type,),  # noqa: E501
             'app_share': (GetOrderResponseAppShare,),  # noqa: E501
             'currency': (str, none_type,),  # noqa: E501
             'storefront_id': (str, none_type,),  # noqa: E501
-            'variant_id': (str, none_type,),  # noqa: E501
             'net_profit': (str, none_type,),  # noqa: E501
             'shipping_cost': (str, none_type,),  # noqa: E501
             'shipping_charged': (str, none_type,),  # noqa: E501
@@ -110,6 +115,8 @@ class ListSalesItem(ModelNormal):
             'documents': ([ListSalesItemDocuments], none_type,),  # noqa: E501
             'refunded_amount': (str, none_type,),  # noqa: E501
             'variant_sku': (str, none_type,),  # noqa: E501
+            'variant_id': (str, none_type,),  # noqa: E501
+            'sale_kind': (str, none_type,),  # noqa: E501
         }
 
     @cached_property
@@ -119,15 +126,16 @@ class ListSalesItem(ModelNormal):
 
     attribute_map = {
         'id': 'id',  # noqa: E501
-        'user_id': 'userId',  # noqa: E501
         'platform': 'platform',  # noqa: E501
+        'user_id': 'userId',  # noqa: E501
         'detected_by': 'detectedBy',  # noqa: E501
         'detected_at': 'detectedAt',  # noqa: E501
         'details_pending': 'detailsPending',  # noqa: E501
+        'client_reference_id': 'clientReferenceId',  # noqa: E501
+        'listing_dashboard_url': 'listingDashboardUrl',  # noqa: E501
         'app_share': 'appShare',  # noqa: E501
         'currency': 'currency',  # noqa: E501
         'storefront_id': 'storefrontId',  # noqa: E501
-        'variant_id': 'variantId',  # noqa: E501
         'net_profit': 'netProfit',  # noqa: E501
         'shipping_cost': 'shippingCost',  # noqa: E501
         'shipping_charged': 'shippingCharged',  # noqa: E501
@@ -146,6 +154,8 @@ class ListSalesItem(ModelNormal):
         'documents': 'documents',  # noqa: E501
         'refunded_amount': 'refundedAmount',  # noqa: E501
         'variant_sku': 'variantSku',  # noqa: E501
+        'variant_id': 'variantId',  # noqa: E501
+        'sale_kind': 'saleKind',  # noqa: E501
     }
 
     read_only_vars = {
@@ -155,13 +165,13 @@ class ListSalesItem(ModelNormal):
 
     @classmethod
     @convert_js_args_to_python_args
-    def _from_openapi_data(cls, id, user_id, platform, detected_by, detected_at, details_pending, *args, **kwargs):  # noqa: E501
+    def _from_openapi_data(cls, id, platform, user_id, detected_by, detected_at, details_pending, *args, **kwargs):  # noqa: E501
         """ListSalesItem - a model defined in OpenAPI
 
         Args:
             id (str):
-            user_id (str):
             platform (str):
+            user_id (str):
             detected_by (str):
             detected_at (datetime):
             details_pending (bool):
@@ -197,10 +207,11 @@ class ListSalesItem(ModelNormal):
                                 Animal class but this time we won't travel
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
+            client_reference_id (str, none_type): [optional]  # noqa: E501
+            listing_dashboard_url (str, none_type): [optional]  # noqa: E501
             app_share (GetOrderResponseAppShare): [optional]  # noqa: E501
             currency (str, none_type): [optional]  # noqa: E501
             storefront_id (str, none_type): [optional]  # noqa: E501
-            variant_id (str, none_type): [optional]  # noqa: E501
             net_profit (str, none_type): [optional]  # noqa: E501
             shipping_cost (str, none_type): [optional]  # noqa: E501
             shipping_charged (str, none_type): [optional]  # noqa: E501
@@ -219,6 +230,8 @@ class ListSalesItem(ModelNormal):
             documents ([ListSalesItemDocuments], none_type): [optional]  # noqa: E501
             refunded_amount (str, none_type): [optional]  # noqa: E501
             variant_sku (str, none_type): [optional]  # noqa: E501
+            variant_id (str, none_type): [optional]  # noqa: E501
+            sale_kind (str, none_type): [optional] if omitted the server will use the default value of "giveaway"  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)
@@ -247,8 +260,8 @@ class ListSalesItem(ModelNormal):
         self._visited_composed_classes = _visited_composed_classes + (self.__class__,)
 
         self.id = id
-        self.user_id = user_id
         self.platform = platform
+        self.user_id = user_id
         self.detected_by = detected_by
         self.detected_at = detected_at
         self.details_pending = details_pending
@@ -272,13 +285,13 @@ class ListSalesItem(ModelNormal):
     ])
 
     @convert_js_args_to_python_args
-    def __init__(self, id, user_id, platform, detected_by, detected_at, details_pending, *args, **kwargs):  # noqa: E501
+    def __init__(self, id, platform, user_id, detected_by, detected_at, details_pending, *args, **kwargs):  # noqa: E501
         """ListSalesItem - a model defined in OpenAPI
 
         Args:
             id (str):
-            user_id (str):
             platform (str):
+            user_id (str):
             detected_by (str):
             detected_at (datetime):
             details_pending (bool):
@@ -314,10 +327,11 @@ class ListSalesItem(ModelNormal):
                                 Animal class but this time we won't travel
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
+            client_reference_id (str, none_type): [optional]  # noqa: E501
+            listing_dashboard_url (str, none_type): [optional]  # noqa: E501
             app_share (GetOrderResponseAppShare): [optional]  # noqa: E501
             currency (str, none_type): [optional]  # noqa: E501
             storefront_id (str, none_type): [optional]  # noqa: E501
-            variant_id (str, none_type): [optional]  # noqa: E501
             net_profit (str, none_type): [optional]  # noqa: E501
             shipping_cost (str, none_type): [optional]  # noqa: E501
             shipping_charged (str, none_type): [optional]  # noqa: E501
@@ -336,6 +350,8 @@ class ListSalesItem(ModelNormal):
             documents ([ListSalesItemDocuments], none_type): [optional]  # noqa: E501
             refunded_amount (str, none_type): [optional]  # noqa: E501
             variant_sku (str, none_type): [optional]  # noqa: E501
+            variant_id (str, none_type): [optional]  # noqa: E501
+            sale_kind (str, none_type): [optional] if omitted the server will use the default value of "giveaway"  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)
@@ -362,8 +378,8 @@ class ListSalesItem(ModelNormal):
         self._visited_composed_classes = _visited_composed_classes + (self.__class__,)
 
         self.id = id
-        self.user_id = user_id
         self.platform = platform
+        self.user_id = user_id
         self.detected_by = detected_by
         self.detected_at = detected_at
         self.details_pending = details_pending

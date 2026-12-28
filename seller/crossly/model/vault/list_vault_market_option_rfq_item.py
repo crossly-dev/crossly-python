@@ -57,8 +57,8 @@ class ListVaultMarketOptionRfqItem(ModelNormal):
     allowed_values = {
         ('status',): {
             'EXPIRED': "expired",
-            'CANCELLED': "cancelled",
             'OPEN': "open",
+            'CANCELLED': "cancelled",
             'FILLED': "filled",
         },
         ('side',): {
@@ -85,10 +85,10 @@ class ListVaultMarketOptionRfqItem(ModelNormal):
                 and the value is attribute type.
         """
         return {
+            'status': (str,),  # noqa: E501
             'id': (str,),  # noqa: E501
             'created_at': (datetime,),  # noqa: E501
             'expires_at': (datetime,),  # noqa: E501
-            'status': (str,),  # noqa: E501
             'side': (str,),  # noqa: E501
             'qty_milli': (float,),  # noqa: E501
             'filled_milli': (float,),  # noqa: E501
@@ -104,10 +104,10 @@ class ListVaultMarketOptionRfqItem(ModelNormal):
 
 
     attribute_map = {
+        'status': 'status',  # noqa: E501
         'id': 'id',  # noqa: E501
         'created_at': 'createdAt',  # noqa: E501
         'expires_at': 'expiresAt',  # noqa: E501
-        'status': 'status',  # noqa: E501
         'side': 'side',  # noqa: E501
         'qty_milli': 'qtyMilli',  # noqa: E501
         'filled_milli': 'filledMilli',  # noqa: E501
@@ -124,14 +124,14 @@ class ListVaultMarketOptionRfqItem(ModelNormal):
 
     @classmethod
     @convert_js_args_to_python_args
-    def _from_openapi_data(cls, id, created_at, expires_at, status, side, qty_milli, filled_milli, contract_id, requester_user_id, *args, **kwargs):  # noqa: E501
+    def _from_openapi_data(cls, status, id, created_at, expires_at, side, qty_milli, filled_milli, contract_id, requester_user_id, *args, **kwargs):  # noqa: E501
         """ListVaultMarketOptionRfqItem - a model defined in OpenAPI
 
         Args:
+            status (str):
             id (str):
             created_at (datetime):
             expires_at (datetime):
-            status (str):
             side (str):
             qty_milli (float):
             filled_milli (float):
@@ -198,10 +198,10 @@ class ListVaultMarketOptionRfqItem(ModelNormal):
         self._configuration = _configuration
         self._visited_composed_classes = _visited_composed_classes + (self.__class__,)
 
+        self.status = status
         self.id = id
         self.created_at = created_at
         self.expires_at = expires_at
-        self.status = status
         self.side = side
         self.qty_milli = qty_milli
         self.filled_milli = filled_milli
@@ -227,14 +227,14 @@ class ListVaultMarketOptionRfqItem(ModelNormal):
     ])
 
     @convert_js_args_to_python_args
-    def __init__(self, id, created_at, expires_at, status, side, qty_milli, filled_milli, contract_id, requester_user_id, *args, **kwargs):  # noqa: E501
+    def __init__(self, status, id, created_at, expires_at, side, qty_milli, filled_milli, contract_id, requester_user_id, *args, **kwargs):  # noqa: E501
         """ListVaultMarketOptionRfqItem - a model defined in OpenAPI
 
         Args:
+            status (str):
             id (str):
             created_at (datetime):
             expires_at (datetime):
-            status (str):
             side (str):
             qty_milli (float):
             filled_milli (float):
@@ -299,10 +299,10 @@ class ListVaultMarketOptionRfqItem(ModelNormal):
         self._configuration = _configuration
         self._visited_composed_classes = _visited_composed_classes + (self.__class__,)
 
+        self.status = status
         self.id = id
         self.created_at = created_at
         self.expires_at = expires_at
-        self.status = status
         self.side = side
         self.qty_milli = qty_milli
         self.filled_milli = filled_milli

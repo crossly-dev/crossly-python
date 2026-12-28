@@ -56,8 +56,8 @@ class GetWeb3CollectionItemResponseIndexed(ModelNormal):
 
     allowed_values = {
         ('status',): {
-            'NONE': "none",
             'RUNNING': "running",
+            'NONE': "none",
             'DONE': "done",
         },
     }

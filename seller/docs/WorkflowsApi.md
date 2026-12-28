@@ -454,7 +454,7 @@ with crossly.ApiClient(configuration) as api_client:
         trigger_id="trigger_id_example",
         steps=[
             CreateWorkflowChainRequestSteps(
-                step_type="action",
+                step_type="condition",
                 action_id="action_id_example",
                 action_config={
                     "key": None,
@@ -3670,7 +3670,7 @@ with crossly.ApiClient(configuration) as api_client:
         trigger_id="trigger_id_example",
         steps=[
             CreateWorkflowChainRequestSteps(
-                step_type="action",
+                step_type="condition",
                 action_id="action_id_example",
                 action_config={
                     "key": None,

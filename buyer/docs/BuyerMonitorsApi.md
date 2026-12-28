@@ -52,7 +52,7 @@ with crossly_buyer.ApiClient(configuration) as api_client:
     api_instance = buyer_monitors_api.BuyerMonitorsApi(api_client)
     create_buyer_monitor_request = CreateBuyerMonitorRequest(
         name="name_example",
-        kind="new_listing",
+        kind="back_in_stock",
         query=CreateBuyerMonitorRequestQuery(
             slug="slug_example",
             q="q_example",

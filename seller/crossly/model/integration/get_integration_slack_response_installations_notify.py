@@ -75,8 +75,8 @@ class GetIntegrationSlackResponseInstallationsNotify(ModelNormal):
                 and the value is attribute type.
         """
         return {
-            'sale': (bool,),  # noqa: E501
             'message': (bool,),  # noqa: E501
+            'sale': (bool,),  # noqa: E501
             'offer': (bool,),  # noqa: E501
             'disconnected': (bool,),  # noqa: E501
             'publish_failed': (bool,),  # noqa: E501
@@ -91,8 +91,8 @@ class GetIntegrationSlackResponseInstallationsNotify(ModelNormal):
 
 
     attribute_map = {
-        'sale': 'sale',  # noqa: E501
         'message': 'message',  # noqa: E501
+        'sale': 'sale',  # noqa: E501
         'offer': 'offer',  # noqa: E501
         'disconnected': 'disconnected',  # noqa: E501
         'publish_failed': 'publish_failed',  # noqa: E501
@@ -108,12 +108,12 @@ class GetIntegrationSlackResponseInstallationsNotify(ModelNormal):
 
     @classmethod
     @convert_js_args_to_python_args
-    def _from_openapi_data(cls, sale, message, offer, disconnected, publish_failed, stock, order_shipped, listing_published, *args, **kwargs):  # noqa: E501
+    def _from_openapi_data(cls, message, sale, offer, disconnected, publish_failed, stock, order_shipped, listing_published, *args, **kwargs):  # noqa: E501
         """GetIntegrationSlackResponseInstallationsNotify - a model defined in OpenAPI
 
         Args:
-            sale (bool):
             message (bool):
+            sale (bool):
             offer (bool):
             disconnected (bool):
             publish_failed (bool):
@@ -179,8 +179,8 @@ class GetIntegrationSlackResponseInstallationsNotify(ModelNormal):
         self._configuration = _configuration
         self._visited_composed_classes = _visited_composed_classes + (self.__class__,)
 
-        self.sale = sale
         self.message = message
+        self.sale = sale
         self.offer = offer
         self.disconnected = disconnected
         self.publish_failed = publish_failed
@@ -207,12 +207,12 @@ class GetIntegrationSlackResponseInstallationsNotify(ModelNormal):
     ])
 
     @convert_js_args_to_python_args
-    def __init__(self, sale, message, offer, disconnected, publish_failed, stock, order_shipped, listing_published, *args, **kwargs):  # noqa: E501
+    def __init__(self, message, sale, offer, disconnected, publish_failed, stock, order_shipped, listing_published, *args, **kwargs):  # noqa: E501
         """GetIntegrationSlackResponseInstallationsNotify - a model defined in OpenAPI
 
         Args:
-            sale (bool):
             message (bool):
+            sale (bool):
             offer (bool):
             disconnected (bool):
             publish_failed (bool):
@@ -276,8 +276,8 @@ class GetIntegrationSlackResponseInstallationsNotify(ModelNormal):
         self._configuration = _configuration
         self._visited_composed_classes = _visited_composed_classes + (self.__class__,)
 
-        self.sale = sale
         self.message = message
+        self.sale = sale
         self.offer = offer
         self.disconnected = disconnected
         self.publish_failed = publish_failed

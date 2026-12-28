@@ -30,17 +30,27 @@ from crossly.exceptions import ApiAttributeError
 
 
 def lazy_import():
+    from crossly.model.magic.create_magic_scan_response_condition import CreateMagicScanResponseCondition
     from crossly.model.magic.create_magic_scan_response_ebay_hits import CreateMagicScanResponseEbayHits
     from crossly.model.magic.create_magic_scan_response_ebay_match import CreateMagicScanResponseEbayMatch
     from crossly.model.magic.create_magic_scan_response_match_reference import CreateMagicScanResponseMatchReference
     from crossly.model.magic.create_magic_scan_response_photo_identifier import CreateMagicScanResponsePhotoIdentifier
+    from crossly.model.magic.create_magic_scan_response_photo_slots import CreateMagicScanResponsePhotoSlots
     from crossly.model.magic.create_magic_scan_response_possible_duplicates import CreateMagicScanResponsePossibleDuplicates
+    from crossly.model.magic.create_magic_scan_response_price_suggestions import CreateMagicScanResponsePriceSuggestions
+    from crossly.model.magic.create_magic_scan_response_read_text import CreateMagicScanResponseReadText
+    from crossly.model.magic.create_magic_scan_response_retail_product import CreateMagicScanResponseRetailProduct
     from crossly.model.magic.create_magic_scan_response_top_hits import CreateMagicScanResponseTopHits
+    globals()['CreateMagicScanResponseCondition'] = CreateMagicScanResponseCondition
     globals()['CreateMagicScanResponseEbayHits'] = CreateMagicScanResponseEbayHits
     globals()['CreateMagicScanResponseEbayMatch'] = CreateMagicScanResponseEbayMatch
     globals()['CreateMagicScanResponseMatchReference'] = CreateMagicScanResponseMatchReference
     globals()['CreateMagicScanResponsePhotoIdentifier'] = CreateMagicScanResponsePhotoIdentifier
+    globals()['CreateMagicScanResponsePhotoSlots'] = CreateMagicScanResponsePhotoSlots
     globals()['CreateMagicScanResponsePossibleDuplicates'] = CreateMagicScanResponsePossibleDuplicates
+    globals()['CreateMagicScanResponsePriceSuggestions'] = CreateMagicScanResponsePriceSuggestions
+    globals()['CreateMagicScanResponseReadText'] = CreateMagicScanResponseReadText
+    globals()['CreateMagicScanResponseRetailProduct'] = CreateMagicScanResponseRetailProduct
     globals()['CreateMagicScanResponseTopHits'] = CreateMagicScanResponseTopHits
 
 
@@ -69,6 +79,24 @@ class CreateMagicScanResponse(ModelNormal):
     """
 
     allowed_values = {
+        ('confidence',): {
+            'NONE': "none",
+            'MATCHED': "matched",
+            'SIMILAR': "similar",
+            'IDENTIFIED': "identified",
+        },
+        ('kind',): {
+            'OTHER': "other",
+            'MEDIA': "media",
+            'HOME': "home",
+            'COLLECTIBLE': "collectible",
+            'BAG': "bag",
+            'ELECTRONICS': "electronics",
+            'TRADING_CARD': "trading_card",
+            'CLOTHING': "clothing",
+            'SHOES': "shoes",
+            'BOOK': "book",
+        },
     }
 
     validations = {
@@ -91,17 +119,24 @@ class CreateMagicScanResponse(ModelNormal):
         lazy_import()
         return {
             'run_id': (str,),  # noqa: E501
+            'confidence': (str,),  # noqa: E501
             'top_hits': ([CreateMagicScanResponseTopHits],),  # noqa: E501
             'ebay_hits': ([CreateMagicScanResponseEbayHits],),  # noqa: E501
             'other_matches': ({str: (bool, date, datetime, dict, float, int, list, str, none_type)},),  # noqa: E501
             'image_urls': ([str],),  # noqa: E501
             'vision_aspects': ({str: (bool, date, datetime, dict, float, int, list, str, none_type)},),  # noqa: E501
             'possible_duplicates': ([CreateMagicScanResponsePossibleDuplicates],),  # noqa: E501
+            'kind': (str,),  # noqa: E501
+            'photo_slots': ([CreateMagicScanResponsePhotoSlots],),  # noqa: E501
+            'condition': (CreateMagicScanResponseCondition,),  # noqa: E501
+            'read_text': (CreateMagicScanResponseReadText,),  # noqa: E501
             'cached': (bool,),  # noqa: E501
             'photo_identifier': (CreateMagicScanResponsePhotoIdentifier,),  # noqa: E501
             'match_reference': (CreateMagicScanResponseMatchReference,),  # noqa: E501
             'ebay_match': (CreateMagicScanResponseEbayMatch,),  # noqa: E501
+            'price_suggestions': ([CreateMagicScanResponsePriceSuggestions], none_type,),  # noqa: E501
             'vision_calls_used': (float, none_type,),  # noqa: E501
+            'retail_product': (CreateMagicScanResponseRetailProduct,),  # noqa: E501
         }
 
     @cached_property
@@ -111,17 +146,24 @@ class CreateMagicScanResponse(ModelNormal):
 
     attribute_map = {
         'run_id': 'runId',  # noqa: E501
+        'confidence': 'confidence',  # noqa: E501
         'top_hits': 'topHits',  # noqa: E501
         'ebay_hits': 'ebayHits',  # noqa: E501
         'other_matches': 'otherMatches',  # noqa: E501
         'image_urls': 'imageUrls',  # noqa: E501
         'vision_aspects': 'visionAspects',  # noqa: E501
         'possible_duplicates': 'possibleDuplicates',  # noqa: E501
+        'kind': 'kind',  # noqa: E501
+        'photo_slots': 'photoSlots',  # noqa: E501
+        'condition': 'condition',  # noqa: E501
+        'read_text': 'readText',  # noqa: E501
         'cached': 'cached',  # noqa: E501
         'photo_identifier': 'photoIdentifier',  # noqa: E501
         'match_reference': 'matchReference',  # noqa: E501
         'ebay_match': 'ebayMatch',  # noqa: E501
+        'price_suggestions': 'priceSuggestions',  # noqa: E501
         'vision_calls_used': 'visionCallsUsed',  # noqa: E501
+        'retail_product': 'retailProduct',  # noqa: E501
     }
 
     read_only_vars = {
@@ -131,17 +173,22 @@ class CreateMagicScanResponse(ModelNormal):
 
     @classmethod
     @convert_js_args_to_python_args
-    def _from_openapi_data(cls, run_id, top_hits, ebay_hits, other_matches, image_urls, vision_aspects, possible_duplicates, cached, *args, **kwargs):  # noqa: E501
+    def _from_openapi_data(cls, run_id, confidence, top_hits, ebay_hits, other_matches, image_urls, vision_aspects, possible_duplicates, kind, photo_slots, condition, read_text, cached, *args, **kwargs):  # noqa: E501
         """CreateMagicScanResponse - a model defined in OpenAPI
 
         Args:
             run_id (str):
+            confidence (str): How sure the scan is of what the item is (scan/consensus.ts scanConfidenceOf): 'identified' (an identifier resolved to one catalogue product), 'matched' (several confirmed look-alikes agree), 'similar' (look-alikes only: the UI says so and asks for a hint or a tag photo), 'none' (nothing found).
             top_hits ([CreateMagicScanResponseTopHits]): Unified top-10-globally list, ranked by CLIP visual similarity to the seller's source photo. Each hit carries its origin platform.
             ebay_hits ([CreateMagicScanResponseEbayHits]): Legacy compat — UI's existing render. ebayHits now == visually- validated eBay subset; otherMatches is re-grouped from topHits.
             other_matches ({str: (bool, date, datetime, dict, float, int, list, str, none_type)}):
             image_urls ([str]): Every photo the seller uploaded for this scan, primary first.
             vision_aspects ({str: (bool, date, datetime, dict, float, int, list, str, none_type)}): Vision-LLM aspects extracted across all photos. Populated only when the seller has magic-list-vision-aspects enabled + a vision provider configured. Empty otherwise.
             possible_duplicates ([CreateMagicScanResponsePossibleDuplicates]): The seller's OWN listings/inventory that this scan probably duplicates (image + fuzzy-title self-dedup). Empty when nothing matched. Drives the \"you may already have this\" prompt.
+            kind (str): What kind of thing it is (scan/item-kind.ts), from the reference title and the standing look-alike's category.
+            photo_slots ([CreateMagicScanResponsePhotoSlots]): The photos worth taking for this kind, in shooting order, each marked when the seller already sent one.
+            condition (CreateMagicScanResponseCondition):
+            read_text (CreateMagicScanResponseReadText):
             cached (bool):
 
         Keyword Args:
@@ -178,7 +225,9 @@ class CreateMagicScanResponse(ModelNormal):
             photo_identifier (CreateMagicScanResponsePhotoIdentifier): [optional]  # noqa: E501
             match_reference (CreateMagicScanResponseMatchReference): [optional]  # noqa: E501
             ebay_match (CreateMagicScanResponseEbayMatch): [optional]  # noqa: E501
+            price_suggestions ([CreateMagicScanResponsePriceSuggestions], none_type): What the item should be priced at, one entry per pricing path, each marked with its source (price-buckets.ts):   `live_comps`     — the median of this scan's live comp fanout (always present when the fanout priced anything)   `pooled_history` — the pooled price-history (bank) resale median for the catalogue product the scan's identifier                      resolved to, surfaced BESIDE the live median, never instead of it (scan/run.ts resolveBankPrice) Additive: absent on runs cached before this field existed and empty when nothing could be priced. The live path is never dropped, so a consumer that wants one number can keep reading the `live_comps` entry exactly as before.. [optional]  # noqa: E501
             vision_calls_used (float, none_type): Monthly vision calls (vision-quota.ts) this scan spent: the seller's Activity Log shows them as credits used. 0 for a single-photo scan and for a re-scan of the same photos.. [optional]  # noqa: E501
+            retail_product (CreateMagicScanResponseRetailProduct): [optional]  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)
@@ -207,12 +256,17 @@ class CreateMagicScanResponse(ModelNormal):
         self._visited_composed_classes = _visited_composed_classes + (self.__class__,)
 
         self.run_id = run_id
+        self.confidence = confidence
         self.top_hits = top_hits
         self.ebay_hits = ebay_hits
         self.other_matches = other_matches
         self.image_urls = image_urls
         self.vision_aspects = vision_aspects
         self.possible_duplicates = possible_duplicates
+        self.kind = kind
+        self.photo_slots = photo_slots
+        self.condition = condition
+        self.read_text = read_text
         self.cached = cached
         for var_name, var_value in kwargs.items():
             if var_name not in self.attribute_map and \
@@ -234,17 +288,22 @@ class CreateMagicScanResponse(ModelNormal):
     ])
 
     @convert_js_args_to_python_args
-    def __init__(self, run_id, top_hits, ebay_hits, other_matches, image_urls, vision_aspects, possible_duplicates, cached, *args, **kwargs):  # noqa: E501
+    def __init__(self, run_id, confidence, top_hits, ebay_hits, other_matches, image_urls, vision_aspects, possible_duplicates, kind, photo_slots, condition, read_text, cached, *args, **kwargs):  # noqa: E501
         """CreateMagicScanResponse - a model defined in OpenAPI
 
         Args:
             run_id (str):
+            confidence (str): How sure the scan is of what the item is (scan/consensus.ts scanConfidenceOf): 'identified' (an identifier resolved to one catalogue product), 'matched' (several confirmed look-alikes agree), 'similar' (look-alikes only: the UI says so and asks for a hint or a tag photo), 'none' (nothing found).
             top_hits ([CreateMagicScanResponseTopHits]): Unified top-10-globally list, ranked by CLIP visual similarity to the seller's source photo. Each hit carries its origin platform.
             ebay_hits ([CreateMagicScanResponseEbayHits]): Legacy compat — UI's existing render. ebayHits now == visually- validated eBay subset; otherMatches is re-grouped from topHits.
             other_matches ({str: (bool, date, datetime, dict, float, int, list, str, none_type)}):
             image_urls ([str]): Every photo the seller uploaded for this scan, primary first.
             vision_aspects ({str: (bool, date, datetime, dict, float, int, list, str, none_type)}): Vision-LLM aspects extracted across all photos. Populated only when the seller has magic-list-vision-aspects enabled + a vision provider configured. Empty otherwise.
             possible_duplicates ([CreateMagicScanResponsePossibleDuplicates]): The seller's OWN listings/inventory that this scan probably duplicates (image + fuzzy-title self-dedup). Empty when nothing matched. Drives the \"you may already have this\" prompt.
+            kind (str): What kind of thing it is (scan/item-kind.ts), from the reference title and the standing look-alike's category.
+            photo_slots ([CreateMagicScanResponsePhotoSlots]): The photos worth taking for this kind, in shooting order, each marked when the seller already sent one.
+            condition (CreateMagicScanResponseCondition):
+            read_text (CreateMagicScanResponseReadText):
             cached (bool):
 
         Keyword Args:
@@ -281,7 +340,9 @@ class CreateMagicScanResponse(ModelNormal):
             photo_identifier (CreateMagicScanResponsePhotoIdentifier): [optional]  # noqa: E501
             match_reference (CreateMagicScanResponseMatchReference): [optional]  # noqa: E501
             ebay_match (CreateMagicScanResponseEbayMatch): [optional]  # noqa: E501
+            price_suggestions ([CreateMagicScanResponsePriceSuggestions], none_type): What the item should be priced at, one entry per pricing path, each marked with its source (price-buckets.ts):   `live_comps`     — the median of this scan's live comp fanout (always present when the fanout priced anything)   `pooled_history` — the pooled price-history (bank) resale median for the catalogue product the scan's identifier                      resolved to, surfaced BESIDE the live median, never instead of it (scan/run.ts resolveBankPrice) Additive: absent on runs cached before this field existed and empty when nothing could be priced. The live path is never dropped, so a consumer that wants one number can keep reading the `live_comps` entry exactly as before.. [optional]  # noqa: E501
             vision_calls_used (float, none_type): Monthly vision calls (vision-quota.ts) this scan spent: the seller's Activity Log shows them as credits used. 0 for a single-photo scan and for a re-scan of the same photos.. [optional]  # noqa: E501
+            retail_product (CreateMagicScanResponseRetailProduct): [optional]  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)
@@ -308,12 +369,17 @@ class CreateMagicScanResponse(ModelNormal):
         self._visited_composed_classes = _visited_composed_classes + (self.__class__,)
 
         self.run_id = run_id
+        self.confidence = confidence
         self.top_hits = top_hits
         self.ebay_hits = ebay_hits
         self.other_matches = other_matches
         self.image_urls = image_urls
         self.vision_aspects = vision_aspects
         self.possible_duplicates = possible_duplicates
+        self.kind = kind
+        self.photo_slots = photo_slots
+        self.condition = condition
+        self.read_text = read_text
         self.cached = cached
         for var_name, var_value in kwargs.items():
             if var_name not in self.attribute_map and \

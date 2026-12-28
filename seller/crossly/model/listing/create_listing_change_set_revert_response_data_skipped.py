@@ -56,18 +56,18 @@ class CreateListingChangeSetRevertResponseDataSkipped(ModelNormal):
 
     allowed_values = {
         ('field',): {
-            'BRAND': "brand",
+            'CONDITION': "condition",
+            'TAGS': "tags",
             'DESCRIPTION': "description",
+            'BRAND': "brand",
             'CATEGORY': "category",
             'IMAGES': "images",
-            'SKU': "sku",
-            'QUANTITY': "quantity",
-            'CONDITION': "condition",
-            'SIZE': "size",
-            'COLOR': "color",
-            'TAGS': "tags",
             'TITLE': "title",
             'PRICE': "price",
+            'SIZE': "size",
+            'SKU': "sku",
+            'QUANTITY': "quantity",
+            'COLOR': "color",
         },
     }
 

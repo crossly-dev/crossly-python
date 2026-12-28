@@ -60,8 +60,8 @@ class UpdateSavedViewRequest(ModelNormal):
 
     allowed_values = {
         ('visibility',): {
-            'PRIVATE': "private",
             'STORE': "store",
+            'PRIVATE': "private",
         },
     }
 

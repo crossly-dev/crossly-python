@@ -58,8 +58,8 @@ class GetOrderSuggestedParcelResponse(ModelNormal):
         ('source',): {
             'NONE': "none",
             'ITEM': "item",
-            'LEARNED': "learned",
             'BOX': "box",
+            'LEARNED': "learned",
         },
     }
 

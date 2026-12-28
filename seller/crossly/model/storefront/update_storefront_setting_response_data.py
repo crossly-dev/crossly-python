@@ -144,6 +144,8 @@ class UpdateStorefrontSettingResponseData(ModelNormal):
             'site_draft_updated_at': (datetime, none_type,),  # noqa: E501
             'trade_site_published_at': (datetime, none_type,),  # noqa: E501
             'trade_site_draft_updated_at': (datetime, none_type,),  # noqa: E501
+            'hermetica_subaccount_id': (str, none_type,),  # noqa: E501
+            'hermetica_subaccount_at': (datetime, none_type,),  # noqa: E501
         }
 
     @cached_property
@@ -207,6 +209,8 @@ class UpdateStorefrontSettingResponseData(ModelNormal):
         'site_draft_updated_at': 'siteDraftUpdatedAt',  # noqa: E501
         'trade_site_published_at': 'tradeSitePublishedAt',  # noqa: E501
         'trade_site_draft_updated_at': 'tradeSiteDraftUpdatedAt',  # noqa: E501
+        'hermetica_subaccount_id': 'hermeticaSubaccountId',  # noqa: E501
+        'hermetica_subaccount_at': 'hermeticaSubaccountAt',  # noqa: E501
     }
 
     read_only_vars = {
@@ -307,6 +311,8 @@ class UpdateStorefrontSettingResponseData(ModelNormal):
             site_draft_updated_at (datetime, none_type): [optional]  # noqa: E501
             trade_site_published_at (datetime, none_type): [optional]  # noqa: E501
             trade_site_draft_updated_at (datetime, none_type): [optional]  # noqa: E501
+            hermetica_subaccount_id (str, none_type): [optional]  # noqa: E501
+            hermetica_subaccount_at (datetime, none_type): [optional]  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)
@@ -459,6 +465,8 @@ class UpdateStorefrontSettingResponseData(ModelNormal):
             site_draft_updated_at (datetime, none_type): [optional]  # noqa: E501
             trade_site_published_at (datetime, none_type): [optional]  # noqa: E501
             trade_site_draft_updated_at (datetime, none_type): [optional]  # noqa: E501
+            hermetica_subaccount_id (str, none_type): [optional]  # noqa: E501
+            hermetica_subaccount_at (datetime, none_type): [optional]  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)

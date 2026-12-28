@@ -61,8 +61,8 @@ class UpdateDeveloperAppProfileResponseDataDecision(ModelNormal):
     allowed_values = {
         ('status',): {
             'UNLISTED': "unlisted",
-            'LISTED': "listed",
             'REJECTED': "rejected",
+            'LISTED': "listed",
             'PENDING_REVIEW': "pending_review",
         },
     }

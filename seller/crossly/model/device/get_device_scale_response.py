@@ -60,8 +60,8 @@ class GetDeviceScaleResponse(ModelNormal):
 
     allowed_values = {
         ('reason',): {
-            'FAILED': "failed",
             'TIMEOUT': "timeout",
+            'FAILED': "failed",
             'NO_AGENT': "no_agent",
             'OFFLINE': "offline",
             'NOT_CAPABLE': "not_capable",

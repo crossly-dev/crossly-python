@@ -47,6 +47,7 @@ from crossly.model.connection.delete_connection_email_response import DeleteConn
 from crossly.model.connection.delete_connection_own_app_response import DeleteConnectionOwnAppResponse
 from crossly.model.common.error import Error
 from crossly.model.channel.get_channel_account_history_import_response import GetChannelAccountHistoryImportResponse
+from crossly.model.connection.get_connection_ebay_business_policy_response import GetConnectionEbayBusinessPolicyResponse
 from crossly.model.connection.get_connection_email_response import GetConnectionEmailResponse
 from crossly.model.connection.get_connection_extension_online_response import GetConnectionExtensionOnlineResponse
 from crossly.model.connection.get_connection_policy_management_option_response import GetConnectionPolicyManagementOptionResponse
@@ -189,6 +190,57 @@ class AccountsApi(object):
                 'content_type': [
                     'application/json'
                 ]
+            },
+            api_client=api_client
+        )
+        self.create_connection_ebay_business_policy_turn_on_endpoint = _Endpoint(
+            settings={
+                'response_type': (GetConnectionEbayBusinessPolicyResponse,),
+                'auth': [
+                    'PersonalAccessToken'
+                ],
+                'endpoint_path': '/v1/connections/{accountId}/ebay-business-policies/turn-on',
+                'operation_id': 'create_connection_ebay_business_policy_turn_on',
+                'http_method': 'POST',
+                'servers': None,
+            },
+            params_map={
+                'all': [
+                    'account_id',
+                ],
+                'required': [
+                    'account_id',
+                ],
+                'nullable': [
+                ],
+                'enum': [
+                ],
+                'validation': [
+                ]
+            },
+            root_map={
+                'validations': {
+                },
+                'allowed_values': {
+                },
+                'openapi_types': {
+                    'account_id':
+                        (str,),
+                },
+                'attribute_map': {
+                    'account_id': 'accountId',
+                },
+                'location_map': {
+                    'account_id': 'path',
+                },
+                'collection_format_map': {
+                }
+            },
+            headers_map={
+                'accept': [
+                    'application/json'
+                ],
+                'content_type': [],
             },
             api_client=api_client
         )
@@ -1100,6 +1152,57 @@ class AccountsApi(object):
                 ],
                 'endpoint_path': '/v1/channel-accounts/{accountId}/history-import',
                 'operation_id': 'get_channel_account_history_import',
+                'http_method': 'GET',
+                'servers': None,
+            },
+            params_map={
+                'all': [
+                    'account_id',
+                ],
+                'required': [
+                    'account_id',
+                ],
+                'nullable': [
+                ],
+                'enum': [
+                ],
+                'validation': [
+                ]
+            },
+            root_map={
+                'validations': {
+                },
+                'allowed_values': {
+                },
+                'openapi_types': {
+                    'account_id':
+                        (str,),
+                },
+                'attribute_map': {
+                    'account_id': 'accountId',
+                },
+                'location_map': {
+                    'account_id': 'path',
+                },
+                'collection_format_map': {
+                }
+            },
+            headers_map={
+                'accept': [
+                    'application/json'
+                ],
+                'content_type': [],
+            },
+            api_client=api_client
+        )
+        self.get_connection_ebay_business_policy_endpoint = _Endpoint(
+            settings={
+                'response_type': (GetConnectionEbayBusinessPolicyResponse,),
+                'auth': [
+                    'PersonalAccessToken'
+                ],
+                'endpoint_path': '/v1/connections/{accountId}/ebay-business-policies',
+                'operation_id': 'get_connection_ebay_business_policy',
                 'http_method': 'GET',
                 'servers': None,
             },
@@ -2522,6 +2625,83 @@ class AccountsApi(object):
             update_web3_marketplace_key_request
         return self.create_connection_cardnexus_api_key_endpoint.call_with_http_info(**kwargs)
 
+    def create_connection_ebay_business_policy_turn_on(
+        self,
+        account_id,
+        **kwargs
+    ):
+        """Turn on eBay Business Policies for an eBay account: opts it in (eBay can take up to 24 h), then Crossly sets up shipping, return and payment policies and publishes the listings that were waiting. Already on: no change.  # noqa: E501
+
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.create_connection_ebay_business_policy_turn_on(account_id, async_req=True)
+        >>> result = thread.get()
+
+        Args:
+            account_id (str): The eBay OAuth connection id (GET /v1/connections).
+
+        Keyword Args:
+            _return_http_data_only (bool): response data without head status
+                code and headers. Default is True.
+            _preload_content (bool): if False, the urllib3.HTTPResponse object
+                will be returned without reading/decoding response data.
+                Default is True.
+            _request_timeout (int/float/tuple): timeout setting for this request. If
+                one number provided, it will be total request timeout. It can also
+                be a pair (tuple) of (connection, read) timeouts.
+                Default is None.
+            _check_input_type (bool): specifies if type checking
+                should be done one the data sent to the server.
+                Default is True.
+            _check_return_type (bool): specifies if type checking
+                should be done one the data received from the server.
+                Default is True.
+            _spec_property_naming (bool): True if the variable names in the input data
+                are serialized names, as specified in the OpenAPI document.
+                False if the variable names in the input data
+                are pythonic names, e.g. snake case (default)
+            _content_type (str/None): force body content-type.
+                Default is None and content-type will be predicted by allowed
+                content-types and body.
+            _host_index (int/None): specifies the index of the server
+                that we want to use.
+                Default is read from the configuration.
+            async_req (bool): execute request asynchronously
+
+        Returns:
+            GetConnectionEbayBusinessPolicyResponse
+                If the method is called asynchronously, returns the request
+                thread.
+        """
+        kwargs['async_req'] = kwargs.get(
+            'async_req', False
+        )
+        kwargs['_return_http_data_only'] = kwargs.get(
+            '_return_http_data_only', True
+        )
+        kwargs['_preload_content'] = kwargs.get(
+            '_preload_content', True
+        )
+        kwargs['_request_timeout'] = kwargs.get(
+            '_request_timeout', None
+        )
+        kwargs['_check_input_type'] = kwargs.get(
+            '_check_input_type', True
+        )
+        kwargs['_check_return_type'] = kwargs.get(
+            '_check_return_type', True
+        )
+        kwargs['_spec_property_naming'] = kwargs.get(
+            '_spec_property_naming', False
+        )
+        kwargs['_content_type'] = kwargs.get(
+            '_content_type')
+        kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['account_id'] = \
+            account_id
+        return self.create_connection_ebay_business_policy_turn_on_endpoint.call_with_http_info(**kwargs)
+
     def create_connection_email_check(
         self,
         id,
@@ -3903,6 +4083,83 @@ class AccountsApi(object):
         kwargs['account_id'] = \
             account_id
         return self.get_channel_account_history_import_endpoint.call_with_http_info(**kwargs)
+
+    def get_connection_ebay_business_policy(
+        self,
+        account_id,
+        **kwargs
+    ):
+        """Whether an eBay account uses Business Policies (off, turning_on, on), and the publishes waiting for them.  # noqa: E501
+
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.get_connection_ebay_business_policy(account_id, async_req=True)
+        >>> result = thread.get()
+
+        Args:
+            account_id (str): The eBay OAuth connection id (GET /v1/connections).
+
+        Keyword Args:
+            _return_http_data_only (bool): response data without head status
+                code and headers. Default is True.
+            _preload_content (bool): if False, the urllib3.HTTPResponse object
+                will be returned without reading/decoding response data.
+                Default is True.
+            _request_timeout (int/float/tuple): timeout setting for this request. If
+                one number provided, it will be total request timeout. It can also
+                be a pair (tuple) of (connection, read) timeouts.
+                Default is None.
+            _check_input_type (bool): specifies if type checking
+                should be done one the data sent to the server.
+                Default is True.
+            _check_return_type (bool): specifies if type checking
+                should be done one the data received from the server.
+                Default is True.
+            _spec_property_naming (bool): True if the variable names in the input data
+                are serialized names, as specified in the OpenAPI document.
+                False if the variable names in the input data
+                are pythonic names, e.g. snake case (default)
+            _content_type (str/None): force body content-type.
+                Default is None and content-type will be predicted by allowed
+                content-types and body.
+            _host_index (int/None): specifies the index of the server
+                that we want to use.
+                Default is read from the configuration.
+            async_req (bool): execute request asynchronously
+
+        Returns:
+            GetConnectionEbayBusinessPolicyResponse
+                If the method is called asynchronously, returns the request
+                thread.
+        """
+        kwargs['async_req'] = kwargs.get(
+            'async_req', False
+        )
+        kwargs['_return_http_data_only'] = kwargs.get(
+            '_return_http_data_only', True
+        )
+        kwargs['_preload_content'] = kwargs.get(
+            '_preload_content', True
+        )
+        kwargs['_request_timeout'] = kwargs.get(
+            '_request_timeout', None
+        )
+        kwargs['_check_input_type'] = kwargs.get(
+            '_check_input_type', True
+        )
+        kwargs['_check_return_type'] = kwargs.get(
+            '_check_return_type', True
+        )
+        kwargs['_spec_property_naming'] = kwargs.get(
+            '_spec_property_naming', False
+        )
+        kwargs['_content_type'] = kwargs.get(
+            '_content_type')
+        kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['account_id'] = \
+            account_id
+        return self.get_connection_ebay_business_policy_endpoint.call_with_http_info(**kwargs)
 
     def get_connection_email(
         self,

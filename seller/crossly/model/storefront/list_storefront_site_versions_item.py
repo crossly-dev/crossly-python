@@ -57,8 +57,8 @@ class ListStorefrontSiteVersionsItem(ModelNormal):
     allowed_values = {
         ('reason',): {
             'TEMPLATE': "template",
-            'PUBLISH': "publish",
             'RESTORE': "restore",
+            'PUBLISH': "publish",
             'AUTOSAVE': "autosave",
         },
     }

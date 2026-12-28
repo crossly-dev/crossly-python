@@ -60,11 +60,11 @@ class GetEmailEventResponseDataOutcome(ModelNormal):
 
     allowed_values = {
         ('kind',): {
-            'DISMISSED': "dismissed",
             'FAILED': "failed",
             'MATCHED': "matched",
             'ACTED': "acted",
             'IGNORED': "ignored",
+            'DISMISSED': "dismissed",
             'WAITING': "waiting",
             'TOLD_YOU': "told_you",
             'LOGGED': "logged",

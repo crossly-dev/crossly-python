@@ -60,6 +60,7 @@ class CreateDeveloperAppRequest(ModelNormal):
             'REVENUE_SHARE': "revenue_share",
         },
         ('payout_method',): {
+            'None': None,
             'EXTERNAL': "external",
             'CBX': "cbx",
         },
@@ -168,7 +169,7 @@ class CreateDeveloperAppRequest(ModelNormal):
             'rev_share_bps': (int, none_type,),  # noqa: E501
             'rev_share_cap_cents': (int, none_type,),  # noqa: E501
             'rev_share_min_order_cents': (int, none_type,),  # noqa: E501
-            'payout_method': (str,),  # noqa: E501
+            'payout_method': (str, none_type,),  # noqa: E501
             'storefront_id': (str,),  # noqa: E501
         }
 
@@ -261,7 +262,7 @@ class CreateDeveloperAppRequest(ModelNormal):
             rev_share_bps (int, none_type): [optional]  # noqa: E501
             rev_share_cap_cents (int, none_type): [optional]  # noqa: E501
             rev_share_min_order_cents (int, none_type): [optional]  # noqa: E501
-            payout_method (str): [optional]  # noqa: E501
+            payout_method (str, none_type): [optional]  # noqa: E501
             storefront_id (str): [optional]  # noqa: E501
         """
 
@@ -367,7 +368,7 @@ class CreateDeveloperAppRequest(ModelNormal):
             rev_share_bps (int, none_type): [optional]  # noqa: E501
             rev_share_cap_cents (int, none_type): [optional]  # noqa: E501
             rev_share_min_order_cents (int, none_type): [optional]  # noqa: E501
-            payout_method (str): [optional]  # noqa: E501
+            payout_method (str, none_type): [optional]  # noqa: E501
             storefront_id (str): [optional]  # noqa: E501
         """
 

@@ -58,8 +58,8 @@ class GetWorldConventionManageResponseConvention(ModelNormal):
         ('status',): {
             'DRAFT': "draft",
             'LIVE': "live",
-            'CANCELLED': "cancelled",
             'OPEN': "open",
+            'CANCELLED': "cancelled",
             'ENDED': "ended",
         },
     }

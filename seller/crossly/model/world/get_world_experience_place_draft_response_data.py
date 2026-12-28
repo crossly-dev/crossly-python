@@ -60,8 +60,8 @@ class GetWorldExperiencePlaceDraftResponseData(ModelNormal):
 
     allowed_values = {
         ('source',): {
-            'DRAFT': "draft",
             'VERSION': "version",
+            'DRAFT': "draft",
             'EMPTY': "empty",
         },
     }

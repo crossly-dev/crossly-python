@@ -75,9 +75,9 @@ class GetSpatialPropertyResponseDataTenancies(ModelNormal):
                 and the value is attribute type.
         """
         return {
+            'status': (str,),  # noqa: E501
             'id': (str,),  # noqa: E501
             'created_at': (datetime,),  # noqa: E501
-            'status': (str,),  # noqa: E501
             'owner_user_id': (str,),  # noqa: E501
             'plot_id': (str,),  # noqa: E501
             'deed_id': (str,),  # noqa: E501
@@ -101,9 +101,9 @@ class GetSpatialPropertyResponseDataTenancies(ModelNormal):
 
 
     attribute_map = {
+        'status': 'status',  # noqa: E501
         'id': 'id',  # noqa: E501
         'created_at': 'createdAt',  # noqa: E501
-        'status': 'status',  # noqa: E501
         'owner_user_id': 'ownerUserId',  # noqa: E501
         'plot_id': 'plotId',  # noqa: E501
         'deed_id': 'deedId',  # noqa: E501
@@ -128,13 +128,13 @@ class GetSpatialPropertyResponseDataTenancies(ModelNormal):
 
     @classmethod
     @convert_js_args_to_python_args
-    def _from_openapi_data(cls, id, created_at, status, owner_user_id, plot_id, deed_id, rent_weekly_cents, autopay, *args, **kwargs):  # noqa: E501
+    def _from_openapi_data(cls, status, id, created_at, owner_user_id, plot_id, deed_id, rent_weekly_cents, autopay, *args, **kwargs):  # noqa: E501
         """GetSpatialPropertyResponseDataTenancies - a model defined in OpenAPI
 
         Args:
+            status (str):
             id (str):
             created_at (datetime):
-            status (str):
             owner_user_id (str):
             plot_id (str):
             deed_id (str):
@@ -209,9 +209,9 @@ class GetSpatialPropertyResponseDataTenancies(ModelNormal):
         self._configuration = _configuration
         self._visited_composed_classes = _visited_composed_classes + (self.__class__,)
 
+        self.status = status
         self.id = id
         self.created_at = created_at
-        self.status = status
         self.owner_user_id = owner_user_id
         self.plot_id = plot_id
         self.deed_id = deed_id
@@ -237,13 +237,13 @@ class GetSpatialPropertyResponseDataTenancies(ModelNormal):
     ])
 
     @convert_js_args_to_python_args
-    def __init__(self, id, created_at, status, owner_user_id, plot_id, deed_id, rent_weekly_cents, autopay, *args, **kwargs):  # noqa: E501
+    def __init__(self, status, id, created_at, owner_user_id, plot_id, deed_id, rent_weekly_cents, autopay, *args, **kwargs):  # noqa: E501
         """GetSpatialPropertyResponseDataTenancies - a model defined in OpenAPI
 
         Args:
+            status (str):
             id (str):
             created_at (datetime):
-            status (str):
             owner_user_id (str):
             plot_id (str):
             deed_id (str):
@@ -316,9 +316,9 @@ class GetSpatialPropertyResponseDataTenancies(ModelNormal):
         self._configuration = _configuration
         self._visited_composed_classes = _visited_composed_classes + (self.__class__,)
 
+        self.status = status
         self.id = id
         self.created_at = created_at
-        self.status = status
         self.owner_user_id = owner_user_id
         self.plot_id = plot_id
         self.deed_id = deed_id

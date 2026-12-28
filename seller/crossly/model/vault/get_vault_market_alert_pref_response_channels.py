@@ -58,8 +58,8 @@ class GetVaultMarketAlertPrefResponseChannels(ModelNormal):
         ('key',): {
             'EMAIL': "email",
             'PUSH': "push",
-            'TELEGRAM': "telegram",
             'WEBHOOK': "webhook",
+            'TELEGRAM': "telegram",
             'TERMINAL': "terminal",
         },
     }

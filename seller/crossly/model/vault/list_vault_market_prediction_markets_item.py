@@ -65,8 +65,8 @@ class ListVaultMarketPredictionMarketsItem(ModelNormal):
             'CATEGORY_PAIR': "category_pair",
         },
         ('unit',): {
-            'CENTS': "cents",
             'POINTS': "points",
+            'CENTS': "cents",
         },
     }
 

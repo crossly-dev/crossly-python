@@ -60,8 +60,8 @@ class GetWorldExperiencePlaceStudioTreeResponseData(ModelNormal):
 
     allowed_values = {
         ('role',): {
-            'OWNER': "owner",
             'EDITOR': "editor",
+            'OWNER': "owner",
             'ADMIN': "admin",
             'SCRIPTER': "scripter",
             'BUILDER': "builder",

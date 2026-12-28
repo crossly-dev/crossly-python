@@ -80,8 +80,8 @@ class CreateSpatialSceneNodeResponseData(ModelNormal):
         """
         lazy_import()
         return {
-            'transform': (CreateSpatialSceneNodeResponseDataTransform,),  # noqa: E501
             'id': (str,),  # noqa: E501
+            'transform': (CreateSpatialSceneNodeResponseDataTransform,),  # noqa: E501
             'created_at': (datetime,),  # noqa: E501
             'updated_at': (datetime,),  # noqa: E501
             'sort': (float,),  # noqa: E501
@@ -98,8 +98,8 @@ class CreateSpatialSceneNodeResponseData(ModelNormal):
 
 
     attribute_map = {
-        'transform': 'transform',  # noqa: E501
         'id': 'id',  # noqa: E501
+        'transform': 'transform',  # noqa: E501
         'created_at': 'createdAt',  # noqa: E501
         'updated_at': 'updatedAt',  # noqa: E501
         'sort': 'sort',  # noqa: E501
@@ -117,12 +117,12 @@ class CreateSpatialSceneNodeResponseData(ModelNormal):
 
     @classmethod
     @convert_js_args_to_python_args
-    def _from_openapi_data(cls, transform, id, created_at, updated_at, sort, scene_id, unit_key, *args, **kwargs):  # noqa: E501
+    def _from_openapi_data(cls, id, transform, created_at, updated_at, sort, scene_id, unit_key, *args, **kwargs):  # noqa: E501
         """CreateSpatialSceneNodeResponseData - a model defined in OpenAPI
 
         Args:
-            transform (CreateSpatialSceneNodeResponseDataTransform):
             id (str):
+            transform (CreateSpatialSceneNodeResponseDataTransform):
             created_at (datetime):
             updated_at (datetime):
             sort (float):
@@ -190,8 +190,8 @@ class CreateSpatialSceneNodeResponseData(ModelNormal):
         self._configuration = _configuration
         self._visited_composed_classes = _visited_composed_classes + (self.__class__,)
 
-        self.transform = transform
         self.id = id
+        self.transform = transform
         self.created_at = created_at
         self.updated_at = updated_at
         self.sort = sort
@@ -217,12 +217,12 @@ class CreateSpatialSceneNodeResponseData(ModelNormal):
     ])
 
     @convert_js_args_to_python_args
-    def __init__(self, transform, id, created_at, updated_at, sort, scene_id, unit_key, *args, **kwargs):  # noqa: E501
+    def __init__(self, id, transform, created_at, updated_at, sort, scene_id, unit_key, *args, **kwargs):  # noqa: E501
         """CreateSpatialSceneNodeResponseData - a model defined in OpenAPI
 
         Args:
-            transform (CreateSpatialSceneNodeResponseDataTransform):
             id (str):
+            transform (CreateSpatialSceneNodeResponseDataTransform):
             created_at (datetime):
             updated_at (datetime):
             sort (float):
@@ -288,8 +288,8 @@ class CreateSpatialSceneNodeResponseData(ModelNormal):
         self._configuration = _configuration
         self._visited_composed_classes = _visited_composed_classes + (self.__class__,)
 
-        self.transform = transform
         self.id = id
+        self.transform = transform
         self.created_at = created_at
         self.updated_at = updated_at
         self.sort = sort

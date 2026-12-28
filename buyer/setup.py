@@ -5,7 +5,7 @@ from pathlib import Path
 from setuptools import setup, find_packages  # noqa: H301
 
 NAME = "crossly-buyer"
-VERSION = "0.4.0"
+VERSION = "0.5.0"
 
 REQUIRES = [
   "urllib3 >= 1.25.3",
@@ -23,6 +23,7 @@ setup(
     url="https://crossly.net",
     project_urls={
         "Documentation": "https://crossly.net/docs/api-quickstart",
+        "API reference": "https://crossly.readthedocs.io/",
         "Source": "https://github.com/crossly-dev/crossly-python",
         "Issues": "https://github.com/crossly-dev/crossly-python/issues",
         "Changelog": "https://github.com/crossly-dev/crossly-python/blob/main/CHANGELOG.md",

@@ -77,6 +77,7 @@ class ListEventAttendeesItem(ModelNormal):
         return {
             'user_id': (str,),  # noqa: E501
             'status': (str,),  # noqa: E501
+            'occurrence_at': (str,),  # noqa: E501
             'created_at': (str,),  # noqa: E501
             'name': (str,),  # noqa: E501
             'username': (str, none_type,),  # noqa: E501
@@ -91,6 +92,7 @@ class ListEventAttendeesItem(ModelNormal):
     attribute_map = {
         'user_id': 'userId',  # noqa: E501
         'status': 'status',  # noqa: E501
+        'occurrence_at': 'occurrenceAt',  # noqa: E501
         'created_at': 'createdAt',  # noqa: E501
         'name': 'name',  # noqa: E501
         'username': 'username',  # noqa: E501
@@ -104,12 +106,13 @@ class ListEventAttendeesItem(ModelNormal):
 
     @classmethod
     @convert_js_args_to_python_args
-    def _from_openapi_data(cls, user_id, status, created_at, name, *args, **kwargs):  # noqa: E501
+    def _from_openapi_data(cls, user_id, status, occurrence_at, created_at, name, *args, **kwargs):  # noqa: E501
         """ListEventAttendeesItem - a model defined in OpenAPI
 
         Args:
             user_id (str):
             status (str):
+            occurrence_at (str):
             created_at (str):
             name (str):
 
@@ -175,6 +178,7 @@ class ListEventAttendeesItem(ModelNormal):
 
         self.user_id = user_id
         self.status = status
+        self.occurrence_at = occurrence_at
         self.created_at = created_at
         self.name = name
         for var_name, var_value in kwargs.items():
@@ -197,12 +201,13 @@ class ListEventAttendeesItem(ModelNormal):
     ])
 
     @convert_js_args_to_python_args
-    def __init__(self, user_id, status, created_at, name, *args, **kwargs):  # noqa: E501
+    def __init__(self, user_id, status, occurrence_at, created_at, name, *args, **kwargs):  # noqa: E501
         """ListEventAttendeesItem - a model defined in OpenAPI
 
         Args:
             user_id (str):
             status (str):
+            occurrence_at (str):
             created_at (str):
             name (str):
 
@@ -266,6 +271,7 @@ class ListEventAttendeesItem(ModelNormal):
 
         self.user_id = user_id
         self.status = status
+        self.occurrence_at = occurrence_at
         self.created_at = created_at
         self.name = name
         for var_name, var_value in kwargs.items():

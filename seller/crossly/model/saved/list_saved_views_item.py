@@ -56,8 +56,8 @@ class ListSavedViewsItem(ModelNormal):
 
     allowed_values = {
         ('visibility',): {
-            'PRIVATE': "private",
             'STORE': "store",
+            'PRIVATE': "private",
         },
     }
 

@@ -1985,10 +1985,10 @@ class AdsApi(object):
                     },
                     ('sort',): {
 
+                        "PLATFORM": "platform",
                         "NAME": "name",
                         "SALES": "sales",
-                        "LISTINGS": "listings",
-                        "PLATFORM": "platform"
+                        "LISTINGS": "listings"
                     },
                     ('refresh',): {
 

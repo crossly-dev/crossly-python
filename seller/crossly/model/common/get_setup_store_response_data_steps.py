@@ -56,9 +56,9 @@ class GetSetupStoreResponseDataSteps(ModelNormal):
 
     allowed_values = {
         ('id',): {
+            'MARKETPLACE': "marketplace",
             'EMAIL': "email",
             'DESKTOP': "desktop",
-            'MARKETPLACE': "marketplace",
             'PLAN': "plan",
             'EXTENSION': "extension",
             'POLICIES': "policies",

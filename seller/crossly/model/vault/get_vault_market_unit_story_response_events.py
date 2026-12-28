@@ -64,12 +64,12 @@ class GetVaultMarketUnitStoryResponseEvents(ModelNormal):
 
     allowed_values = {
         ('kind',): {
+            'GRADED': "graded",
             'SALE': "sale",
             'RECEIPT': "receipt",
             'RECEIVED': "received",
             'EVIDENCE': "evidence",
             'RELEASED': "released",
-            'GRADED': "graded",
             'TRANSFER': "transfer",
             'PLEDGED': "pledged",
             'LENT': "lent",

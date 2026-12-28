@@ -65,9 +65,9 @@ class ListCreatorItemModelsItem(ModelNormal):
         },
         ('status',): {
             'DRAFT': "draft",
-            'IN_REVIEW': "in_review",
-            'REJECTED': "rejected",
             'APPROVED': "approved",
+            'REJECTED': "rejected",
+            'IN_REVIEW': "in_review",
         },
     }
 

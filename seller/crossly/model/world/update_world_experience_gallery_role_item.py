@@ -61,8 +61,8 @@ class UpdateWorldExperienceGalleryRoleItem(ModelNormal):
     allowed_values = {
         ('status',): {
             'PENDING': "pending",
-            'REJECTED': "rejected",
             'APPROVED': "approved",
+            'REJECTED': "rejected",
         },
         ('kind',): {
             'IMAGE': "image",

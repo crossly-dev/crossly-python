@@ -75,16 +75,16 @@ class ListLookbookCampaignRecipientsItem(ModelNormal):
                 and the value is attribute type.
         """
         return {
+            'status': (str,),  # noqa: E501
             'id': (str,),  # noqa: E501
             'created_at': (datetime,),  # noqa: E501
-            'status': (str,),  # noqa: E501
             'attempts': (float,),  # noqa: E501
             'email_lower': (str,),  # noqa: E501
             'campaign_id': (str,),  # noqa: E501
             'open_count': (float,),  # noqa: E501
             'click_count': (float,),  # noqa: E501
-            'name': (str, none_type,),  # noqa: E501
             'error': (str, none_type,),  # noqa: E501
+            'name': (str, none_type,),  # noqa: E501
             'sent_at': (datetime, none_type,),  # noqa: E501
             'handle_lower': (str, none_type,),  # noqa: E501
             'skip_reason': (str, none_type,),  # noqa: E501
@@ -102,16 +102,16 @@ class ListLookbookCampaignRecipientsItem(ModelNormal):
 
 
     attribute_map = {
+        'status': 'status',  # noqa: E501
         'id': 'id',  # noqa: E501
         'created_at': 'createdAt',  # noqa: E501
-        'status': 'status',  # noqa: E501
         'attempts': 'attempts',  # noqa: E501
         'email_lower': 'emailLower',  # noqa: E501
         'campaign_id': 'campaignId',  # noqa: E501
         'open_count': 'openCount',  # noqa: E501
         'click_count': 'clickCount',  # noqa: E501
-        'name': 'name',  # noqa: E501
         'error': 'error',  # noqa: E501
+        'name': 'name',  # noqa: E501
         'sent_at': 'sentAt',  # noqa: E501
         'handle_lower': 'handleLower',  # noqa: E501
         'skip_reason': 'skipReason',  # noqa: E501
@@ -130,13 +130,13 @@ class ListLookbookCampaignRecipientsItem(ModelNormal):
 
     @classmethod
     @convert_js_args_to_python_args
-    def _from_openapi_data(cls, id, created_at, status, attempts, email_lower, campaign_id, open_count, click_count, *args, **kwargs):  # noqa: E501
+    def _from_openapi_data(cls, status, id, created_at, attempts, email_lower, campaign_id, open_count, click_count, *args, **kwargs):  # noqa: E501
         """ListLookbookCampaignRecipientsItem - a model defined in OpenAPI
 
         Args:
+            status (str):
             id (str):
             created_at (datetime):
-            status (str):
             attempts (float):
             email_lower (str):
             campaign_id (str):
@@ -174,8 +174,8 @@ class ListLookbookCampaignRecipientsItem(ModelNormal):
                                 Animal class but this time we won't travel
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
-            name (str, none_type): [optional]  # noqa: E501
             error (str, none_type): [optional]  # noqa: E501
+            name (str, none_type): [optional]  # noqa: E501
             sent_at (datetime, none_type): [optional]  # noqa: E501
             handle_lower (str, none_type): [optional]  # noqa: E501
             skip_reason (str, none_type): [optional]  # noqa: E501
@@ -212,9 +212,9 @@ class ListLookbookCampaignRecipientsItem(ModelNormal):
         self._configuration = _configuration
         self._visited_composed_classes = _visited_composed_classes + (self.__class__,)
 
+        self.status = status
         self.id = id
         self.created_at = created_at
-        self.status = status
         self.attempts = attempts
         self.email_lower = email_lower
         self.campaign_id = campaign_id
@@ -240,13 +240,13 @@ class ListLookbookCampaignRecipientsItem(ModelNormal):
     ])
 
     @convert_js_args_to_python_args
-    def __init__(self, id, created_at, status, attempts, email_lower, campaign_id, open_count, click_count, *args, **kwargs):  # noqa: E501
+    def __init__(self, status, id, created_at, attempts, email_lower, campaign_id, open_count, click_count, *args, **kwargs):  # noqa: E501
         """ListLookbookCampaignRecipientsItem - a model defined in OpenAPI
 
         Args:
+            status (str):
             id (str):
             created_at (datetime):
-            status (str):
             attempts (float):
             email_lower (str):
             campaign_id (str):
@@ -284,8 +284,8 @@ class ListLookbookCampaignRecipientsItem(ModelNormal):
                                 Animal class but this time we won't travel
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
-            name (str, none_type): [optional]  # noqa: E501
             error (str, none_type): [optional]  # noqa: E501
+            name (str, none_type): [optional]  # noqa: E501
             sent_at (datetime, none_type): [optional]  # noqa: E501
             handle_lower (str, none_type): [optional]  # noqa: E501
             skip_reason (str, none_type): [optional]  # noqa: E501
@@ -320,9 +320,9 @@ class ListLookbookCampaignRecipientsItem(ModelNormal):
         self._configuration = _configuration
         self._visited_composed_classes = _visited_composed_classes + (self.__class__,)
 
+        self.status = status
         self.id = id
         self.created_at = created_at
-        self.status = status
         self.attempts = attempts
         self.email_lower = email_lower
         self.campaign_id = campaign_id

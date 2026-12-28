@@ -58,8 +58,8 @@ class GetWeb3CollectionInsightResponseTransfers(ModelNormal):
         ('kind',): {
             'SALE': "sale",
             'LISTING': "listing",
-            'TRANSFER': "transfer",
             'MINT': "mint",
+            'TRANSFER': "transfer",
             'BURN': "burn",
         },
     }

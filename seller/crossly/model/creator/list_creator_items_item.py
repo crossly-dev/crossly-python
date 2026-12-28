@@ -71,9 +71,9 @@ class ListCreatorItemsItem(ModelNormal):
         ('status',): {
             'DRAFT': "draft",
             'LIVE': "live",
+            'REJECTED': "rejected",
             'IN_REVIEW': "in_review",
             'CHANGES_REQUESTED': "changes_requested",
-            'REJECTED': "rejected",
             'RETIRED': "retired",
         },
         ('rail',): {

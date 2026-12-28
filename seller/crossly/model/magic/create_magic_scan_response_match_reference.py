@@ -67,6 +67,16 @@ class CreateMagicScanResponseMatchReference(ModelNormal):
             'CATALOG': "catalog",
             'HINT': "hint",
         },
+        ('basis',): {
+            'None': None,
+            'CONSENSUS': "consensus",
+            'TOP_HIT': "top_hit",
+        },
+        ('confidence',): {
+            'None': None,
+            'STRONG': "strong",
+            'WEAK': "weak",
+        },
     }
 
     validations = {
@@ -94,6 +104,10 @@ class CreateMagicScanResponseMatchReference(ModelNormal):
             'hint': (str, none_type,),  # noqa: E501
             'identifier': (CreateMagicScanResponseMatchReferenceIdentifier,),  # noqa: E501
             'catalog': (CreateMagicScanResponseMatchReferenceCatalog,),  # noqa: E501
+            'basis': (str, none_type,),  # noqa: E501
+            'confidence': (str, none_type,),  # noqa: E501
+            'supporters': (float, none_type,),  # noqa: E501
+            'anchor_sim': (float, none_type,),  # noqa: E501
         }
 
     @cached_property
@@ -108,6 +122,10 @@ class CreateMagicScanResponseMatchReference(ModelNormal):
         'hint': 'hint',  # noqa: E501
         'identifier': 'identifier',  # noqa: E501
         'catalog': 'catalog',  # noqa: E501
+        'basis': 'basis',  # noqa: E501
+        'confidence': 'confidence',  # noqa: E501
+        'supporters': 'supporters',  # noqa: E501
+        'anchor_sim': 'anchorSim',  # noqa: E501
     }
 
     read_only_vars = {
@@ -159,6 +177,10 @@ class CreateMagicScanResponseMatchReference(ModelNormal):
             hint (str, none_type): [optional]  # noqa: E501
             identifier (CreateMagicScanResponseMatchReferenceIdentifier): [optional]  # noqa: E501
             catalog (CreateMagicScanResponseMatchReferenceCatalog): [optional]  # noqa: E501
+            basis (str, none_type): An 'ebay' reference only (scan/consensus.ts): the words the verified look-alikes share, or one listing's title.. [optional]  # noqa: E501
+            confidence (str, none_type): An 'ebay' reference only: 'strong' = several confirmed look-alikes agree; 'weak' = a resemblance, not an identity.. [optional]  # noqa: E501
+            supporters (float, none_type): How many verified look-alikes the title was drawn from.. [optional]  # noqa: E501
+            anchor_sim (float, none_type): The verified look-alikes' median similarity to the photo: the visual bar every comp is held to.. [optional]  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)
@@ -250,6 +272,10 @@ class CreateMagicScanResponseMatchReference(ModelNormal):
             hint (str, none_type): [optional]  # noqa: E501
             identifier (CreateMagicScanResponseMatchReferenceIdentifier): [optional]  # noqa: E501
             catalog (CreateMagicScanResponseMatchReferenceCatalog): [optional]  # noqa: E501
+            basis (str, none_type): An 'ebay' reference only (scan/consensus.ts): the words the verified look-alikes share, or one listing's title.. [optional]  # noqa: E501
+            confidence (str, none_type): An 'ebay' reference only: 'strong' = several confirmed look-alikes agree; 'weak' = a resemblance, not an identity.. [optional]  # noqa: E501
+            supporters (float, none_type): How many verified look-alikes the title was drawn from.. [optional]  # noqa: E501
+            anchor_sim (float, none_type): The verified look-alikes' median similarity to the photo: the visual bar every comp is held to.. [optional]  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)

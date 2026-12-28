@@ -84,10 +84,10 @@ class GetWebhookDeliveryResponse(ModelNormal):
         return {
             'request': (GetWebhookDeliveryResponseRequest,),  # noqa: E501
             'response': (GetWebhookDeliveryResponseResponse,),  # noqa: E501
+            'status': (str,),  # noqa: E501
             'id': (str,),  # noqa: E501
             'created_at': (datetime,),  # noqa: E501
             'user_id': (str,),  # noqa: E501
-            'status': (str,),  # noqa: E501
             'attempts': (float,),  # noqa: E501
             'event_id': (str,),  # noqa: E501
             'webhook_id': (str,),  # noqa: E501
@@ -109,10 +109,10 @@ class GetWebhookDeliveryResponse(ModelNormal):
     attribute_map = {
         'request': 'request',  # noqa: E501
         'response': 'response',  # noqa: E501
+        'status': 'status',  # noqa: E501
         'id': 'id',  # noqa: E501
         'created_at': 'createdAt',  # noqa: E501
         'user_id': 'userId',  # noqa: E501
-        'status': 'status',  # noqa: E501
         'attempts': 'attempts',  # noqa: E501
         'event_id': 'eventId',  # noqa: E501
         'webhook_id': 'webhookId',  # noqa: E501
@@ -133,16 +133,16 @@ class GetWebhookDeliveryResponse(ModelNormal):
 
     @classmethod
     @convert_js_args_to_python_args
-    def _from_openapi_data(cls, request, response, id, created_at, user_id, status, attempts, event_id, webhook_id, event_name, *args, **kwargs):  # noqa: E501
+    def _from_openapi_data(cls, request, response, status, id, created_at, user_id, attempts, event_id, webhook_id, event_name, *args, **kwargs):  # noqa: E501
         """GetWebhookDeliveryResponse - a model defined in OpenAPI
 
         Args:
             request (GetWebhookDeliveryResponseRequest):
             response (GetWebhookDeliveryResponseResponse):
+            status (str):
             id (str):
             created_at (datetime):
             user_id (str):
-            status (str):
             attempts (float):
             event_id (str):
             webhook_id (str):
@@ -215,10 +215,10 @@ class GetWebhookDeliveryResponse(ModelNormal):
 
         self.request = request
         self.response = response
+        self.status = status
         self.id = id
         self.created_at = created_at
         self.user_id = user_id
-        self.status = status
         self.attempts = attempts
         self.event_id = event_id
         self.webhook_id = webhook_id
@@ -243,16 +243,16 @@ class GetWebhookDeliveryResponse(ModelNormal):
     ])
 
     @convert_js_args_to_python_args
-    def __init__(self, request, response, id, created_at, user_id, status, attempts, event_id, webhook_id, event_name, *args, **kwargs):  # noqa: E501
+    def __init__(self, request, response, status, id, created_at, user_id, attempts, event_id, webhook_id, event_name, *args, **kwargs):  # noqa: E501
         """GetWebhookDeliveryResponse - a model defined in OpenAPI
 
         Args:
             request (GetWebhookDeliveryResponseRequest):
             response (GetWebhookDeliveryResponseResponse):
+            status (str):
             id (str):
             created_at (datetime):
             user_id (str):
-            status (str):
             attempts (float):
             event_id (str):
             webhook_id (str):
@@ -323,10 +323,10 @@ class GetWebhookDeliveryResponse(ModelNormal):
 
         self.request = request
         self.response = response
+        self.status = status
         self.id = id
         self.created_at = created_at
         self.user_id = user_id
-        self.status = status
         self.attempts = attempts
         self.event_id = event_id
         self.webhook_id = webhook_id

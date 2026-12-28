@@ -75,15 +75,15 @@ class ListBrandingBrandSellersItem(ModelNormal):
                 and the value is attribute type.
         """
         return {
-            'id': (str,),  # noqa: E501
-            'created_at': (datetime,),  # noqa: E501
             'status': (str,),  # noqa: E501
-            'seller_user_id': (str,),  # noqa: E501
+            'id': (str,),  # noqa: E501
             'partner_id': (str,),  # noqa: E501
+            'created_at': (datetime,),  # noqa: E501
+            'seller_user_id': (str,),  # noqa: E501
             'store_name': (str, none_type,),  # noqa: E501
             'store_slug': (str, none_type,),  # noqa: E501
-            'storefront_id': (str, none_type,),  # noqa: E501
             'note': (str, none_type,),  # noqa: E501
+            'storefront_id': (str, none_type,),  # noqa: E501
             'decided_at': (datetime, none_type,),  # noqa: E501
         }
 
@@ -93,15 +93,15 @@ class ListBrandingBrandSellersItem(ModelNormal):
 
 
     attribute_map = {
-        'id': 'id',  # noqa: E501
-        'created_at': 'createdAt',  # noqa: E501
         'status': 'status',  # noqa: E501
-        'seller_user_id': 'sellerUserId',  # noqa: E501
+        'id': 'id',  # noqa: E501
         'partner_id': 'partnerId',  # noqa: E501
+        'created_at': 'createdAt',  # noqa: E501
+        'seller_user_id': 'sellerUserId',  # noqa: E501
         'store_name': 'storeName',  # noqa: E501
         'store_slug': 'storeSlug',  # noqa: E501
-        'storefront_id': 'storefrontId',  # noqa: E501
         'note': 'note',  # noqa: E501
+        'storefront_id': 'storefrontId',  # noqa: E501
         'decided_at': 'decidedAt',  # noqa: E501
     }
 
@@ -112,15 +112,15 @@ class ListBrandingBrandSellersItem(ModelNormal):
 
     @classmethod
     @convert_js_args_to_python_args
-    def _from_openapi_data(cls, id, created_at, status, seller_user_id, partner_id, *args, **kwargs):  # noqa: E501
+    def _from_openapi_data(cls, status, id, partner_id, created_at, seller_user_id, *args, **kwargs):  # noqa: E501
         """ListBrandingBrandSellersItem - a model defined in OpenAPI
 
         Args:
-            id (str):
-            created_at (datetime):
             status (str):
-            seller_user_id (str):
+            id (str):
             partner_id (str):
+            created_at (datetime):
+            seller_user_id (str):
 
         Keyword Args:
             _check_type (bool): if True, values for parameters in openapi_types
@@ -155,8 +155,8 @@ class ListBrandingBrandSellersItem(ModelNormal):
                                 _visited_composed_classes = (Animal,)
             store_name (str, none_type): [optional]  # noqa: E501
             store_slug (str, none_type): [optional]  # noqa: E501
-            storefront_id (str, none_type): [optional]  # noqa: E501
             note (str, none_type): [optional]  # noqa: E501
+            storefront_id (str, none_type): [optional]  # noqa: E501
             decided_at (datetime, none_type): [optional]  # noqa: E501
         """
 
@@ -185,11 +185,11 @@ class ListBrandingBrandSellersItem(ModelNormal):
         self._configuration = _configuration
         self._visited_composed_classes = _visited_composed_classes + (self.__class__,)
 
-        self.id = id
-        self.created_at = created_at
         self.status = status
-        self.seller_user_id = seller_user_id
+        self.id = id
         self.partner_id = partner_id
+        self.created_at = created_at
+        self.seller_user_id = seller_user_id
         for var_name, var_value in kwargs.items():
             if var_name not in self.attribute_map and \
                         self._configuration is not None and \
@@ -210,15 +210,15 @@ class ListBrandingBrandSellersItem(ModelNormal):
     ])
 
     @convert_js_args_to_python_args
-    def __init__(self, id, created_at, status, seller_user_id, partner_id, *args, **kwargs):  # noqa: E501
+    def __init__(self, status, id, partner_id, created_at, seller_user_id, *args, **kwargs):  # noqa: E501
         """ListBrandingBrandSellersItem - a model defined in OpenAPI
 
         Args:
-            id (str):
-            created_at (datetime):
             status (str):
-            seller_user_id (str):
+            id (str):
             partner_id (str):
+            created_at (datetime):
+            seller_user_id (str):
 
         Keyword Args:
             _check_type (bool): if True, values for parameters in openapi_types
@@ -253,8 +253,8 @@ class ListBrandingBrandSellersItem(ModelNormal):
                                 _visited_composed_classes = (Animal,)
             store_name (str, none_type): [optional]  # noqa: E501
             store_slug (str, none_type): [optional]  # noqa: E501
-            storefront_id (str, none_type): [optional]  # noqa: E501
             note (str, none_type): [optional]  # noqa: E501
+            storefront_id (str, none_type): [optional]  # noqa: E501
             decided_at (datetime, none_type): [optional]  # noqa: E501
         """
 
@@ -281,11 +281,11 @@ class ListBrandingBrandSellersItem(ModelNormal):
         self._configuration = _configuration
         self._visited_composed_classes = _visited_composed_classes + (self.__class__,)
 
-        self.id = id
-        self.created_at = created_at
         self.status = status
-        self.seller_user_id = seller_user_id
+        self.id = id
         self.partner_id = partner_id
+        self.created_at = created_at
+        self.seller_user_id = seller_user_id
         for var_name, var_value in kwargs.items():
             if var_name not in self.attribute_map and \
                         self._configuration is not None and \

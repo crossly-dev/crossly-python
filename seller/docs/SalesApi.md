@@ -100,6 +100,8 @@ Name | Type | Description  | Notes
 
 List sales (each unique sale event).
 
+Each sale carries `clientReferenceId`: YOUR id for the listing that sold, as you set it on POST or PATCH /v1/listings (null when you gave none; another app’s id is never shown). Filter with ?clientReferenceId=.
+
 ### Example
 
 * Bearer Authentication (PersonalAccessToken):
@@ -133,12 +135,13 @@ with crossly.ApiClient(configuration) as api_client:
     api_instance = sales_api.SalesApi(api_client)
     page = 1 # int |  (optional) if omitted the server will use the default value of 1
     limit = 25 # int |  (optional) if omitted the server will use the default value of 25
+    client_reference_id = "clientReferenceId_example" # str | Only rows whose listing carries this clientReferenceId of yours (your own item id, set on POST or PATCH /v1/listings). (optional)
 
     # example passing only required values which don't have defaults set
     # and optional values
     try:
         # List sales (each unique sale event).
-        api_response = api_instance.list_sales(page=page, limit=limit)
+        api_response = api_instance.list_sales(page=page, limit=limit, client_reference_id=client_reference_id)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling SalesApi->list_sales: %s\n" % e)
@@ -151,6 +154,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **page** | **int**|  | [optional] if omitted the server will use the default value of 1
  **limit** | **int**|  | [optional] if omitted the server will use the default value of 25
+ **client_reference_id** | **str**| Only rows whose listing carries this clientReferenceId of yours (your own item id, set on POST or PATCH /v1/listings). | [optional]
 
 ### Return type
 

@@ -75,12 +75,12 @@ class CreateInboxCannedResponseResponseCannedResponse(ModelNormal):
                 and the value is attribute type.
         """
         return {
+            'body': (str,),  # noqa: E501
             'id': (str,),  # noqa: E501
             'name': (str,),  # noqa: E501
             'created_at': (datetime,),  # noqa: E501
             'user_id': (str,),  # noqa: E501
             'sort_order': (float,),  # noqa: E501
-            'body': (str,),  # noqa: E501
             'surface': (str,),  # noqa: E501
             'title': (str, none_type,),  # noqa: E501
         }
@@ -91,12 +91,12 @@ class CreateInboxCannedResponseResponseCannedResponse(ModelNormal):
 
 
     attribute_map = {
+        'body': 'body',  # noqa: E501
         'id': 'id',  # noqa: E501
         'name': 'name',  # noqa: E501
         'created_at': 'createdAt',  # noqa: E501
         'user_id': 'userId',  # noqa: E501
         'sort_order': 'sortOrder',  # noqa: E501
-        'body': 'body',  # noqa: E501
         'surface': 'surface',  # noqa: E501
         'title': 'title',  # noqa: E501
     }
@@ -108,16 +108,16 @@ class CreateInboxCannedResponseResponseCannedResponse(ModelNormal):
 
     @classmethod
     @convert_js_args_to_python_args
-    def _from_openapi_data(cls, id, name, created_at, user_id, sort_order, body, surface, *args, **kwargs):  # noqa: E501
+    def _from_openapi_data(cls, body, id, name, created_at, user_id, sort_order, surface, *args, **kwargs):  # noqa: E501
         """CreateInboxCannedResponseResponseCannedResponse - a model defined in OpenAPI
 
         Args:
+            body (str):
             id (str):
             name (str):
             created_at (datetime):
             user_id (str):
             sort_order (float):
-            body (str):
             surface (str):
 
         Keyword Args:
@@ -179,12 +179,12 @@ class CreateInboxCannedResponseResponseCannedResponse(ModelNormal):
         self._configuration = _configuration
         self._visited_composed_classes = _visited_composed_classes + (self.__class__,)
 
+        self.body = body
         self.id = id
         self.name = name
         self.created_at = created_at
         self.user_id = user_id
         self.sort_order = sort_order
-        self.body = body
         self.surface = surface
         for var_name, var_value in kwargs.items():
             if var_name not in self.attribute_map and \
@@ -206,16 +206,16 @@ class CreateInboxCannedResponseResponseCannedResponse(ModelNormal):
     ])
 
     @convert_js_args_to_python_args
-    def __init__(self, id, name, created_at, user_id, sort_order, body, surface, *args, **kwargs):  # noqa: E501
+    def __init__(self, body, id, name, created_at, user_id, sort_order, surface, *args, **kwargs):  # noqa: E501
         """CreateInboxCannedResponseResponseCannedResponse - a model defined in OpenAPI
 
         Args:
+            body (str):
             id (str):
             name (str):
             created_at (datetime):
             user_id (str):
             sort_order (float):
-            body (str):
             surface (str):
 
         Keyword Args:
@@ -275,12 +275,12 @@ class CreateInboxCannedResponseResponseCannedResponse(ModelNormal):
         self._configuration = _configuration
         self._visited_composed_classes = _visited_composed_classes + (self.__class__,)
 
+        self.body = body
         self.id = id
         self.name = name
         self.created_at = created_at
         self.user_id = user_id
         self.sort_order = sort_order
-        self.body = body
         self.surface = surface
         for var_name, var_value in kwargs.items():
             if var_name not in self.attribute_map and \

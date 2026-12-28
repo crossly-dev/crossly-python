@@ -57,11 +57,11 @@ class ListWorldDecorStreetsItemDecor(ModelNormal):
     allowed_values = {
         ('banner_colour',): {
             'None': None,
-            'BLUE': "blue",
-            'GREEN': "green",
-            'PURPLE': "purple",
             'RED': "red",
+            'GREEN': "green",
             'TEAL': "teal",
+            'BLUE': "blue",
+            'PURPLE': "purple",
             'CREAM': "cream",
             'INK': "ink",
             'AMBER': "amber",

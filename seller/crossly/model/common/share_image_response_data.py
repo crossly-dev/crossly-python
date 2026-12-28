@@ -56,9 +56,9 @@ class ShareImageResponseData(ModelNormal):
 
     allowed_values = {
         ('kind',): {
+            'EVENT': "event",
             'DROP': "drop",
             'LIVE_SHOW': "live_show",
-            'EVENT': "event",
             'GROUP_BUY': "group_buy",
         },
     }

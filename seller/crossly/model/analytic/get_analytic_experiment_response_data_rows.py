@@ -60,13 +60,13 @@ class GetAnalyticExperimentResponseDataRows(ModelNormal):
             'SEQUENTIAL': "sequential",
         },
         ('field',): {
+            'MARKETPLACE': "marketplace",
             'DESCRIPTION': "description",
             'CATEGORY': "category",
             'SHIPPING': "shipping",
             'TITLE': "title",
             'PRICE': "price",
             'PHOTOS': "photos",
-            'MARKETPLACE': "marketplace",
             'OTHER': "other",
         },
         ('primary_metric',): {

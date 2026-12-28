@@ -46,7 +46,7 @@ from crossly.model.branding.list_branding_brand_sellers_response import ListBran
 from crossly.model.branding.list_branding_drop_buyers_response import ListBrandingDropBuyersResponse
 from crossly.model.branding.list_branding_drops_response import ListBrandingDropsResponse
 from crossly.model.live.list_live_stream_vault_fulfilment_response import ListLiveStreamVaultFulfilmentResponse
-from crossly.model.common.reason_request import ReasonRequest
+from crossly.model.common.reason_request2 import ReasonRequest2
 from crossly.model.branding.update_branding_brand_seller_request import UpdateBrandingBrandSellerRequest
 from crossly.model.branding.update_branding_brand_seller_response import UpdateBrandingBrandSellerResponse
 from crossly.model.branding.update_branding_drop_request import UpdateBrandingDropRequest
@@ -364,11 +364,11 @@ class BrandingApi(object):
             params_map={
                 'all': [
                     'id',
-                    'reason_request',
+                    'reason_request2',
                 ],
                 'required': [
                     'id',
-                    'reason_request',
+                    'reason_request2',
                 ],
                 'nullable': [
                 ],
@@ -385,15 +385,15 @@ class BrandingApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
-                    'reason_request':
-                        (ReasonRequest,),
+                    'reason_request2':
+                        (ReasonRequest2,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
-                    'reason_request': 'body',
+                    'reason_request2': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -1781,7 +1781,7 @@ class BrandingApi(object):
     def create_branding_event_cancel(
         self,
         id,
-        reason_request,
+        reason_request2,
         **kwargs
     ):
         """Cancel a published event with the reason attendees see.  # noqa: E501
@@ -1789,12 +1789,12 @@ class BrandingApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_branding_event_cancel(id, reason_request, async_req=True)
+        >>> thread = api.create_branding_event_cancel(id, reason_request2, async_req=True)
         >>> result = thread.get()
 
         Args:
             id (str):
-            reason_request (ReasonRequest):
+            reason_request2 (ReasonRequest2):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -1855,8 +1855,8 @@ class BrandingApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['id'] = \
             id
-        kwargs['reason_request'] = \
-            reason_request
+        kwargs['reason_request2'] = \
+            reason_request2
         return self.create_branding_event_cancel_endpoint.call_with_http_info(**kwargs)
 
     def create_branding_event_check_in(

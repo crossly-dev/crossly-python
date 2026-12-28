@@ -64,8 +64,8 @@ class ListStallMineItemQuote(ModelNormal):
             'NIGHT': "night",
         },
         ('mode',): {
-            'SHARE': "share",
             'BOTH': "both",
+            'SHARE': "share",
             'RENT': "rent",
         },
     }

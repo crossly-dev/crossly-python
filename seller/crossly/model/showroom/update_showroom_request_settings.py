@@ -64,14 +64,14 @@ class UpdateShowroomRequestSettings(ModelNormal):
 
     allowed_values = {
         ('visibility',): {
-            'PRIVATE': "private",
             'UNLISTED': "unlisted",
+            'PRIVATE': "private",
             'PUBLIC': "public",
         },
         ('overlay',): {
             'status': "status",
-            'none': "none",
             'valueOption': "value",
+            'none': "none",
             'aging': "aging",
         },
     }

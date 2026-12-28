@@ -56,10 +56,10 @@ class GetVaultMarketMarketResponseTier(ModelNormal):
 
     allowed_values = {
         ('tier',): {
+            'THIN': "thin",
             'CLOSED': "closed",
             'STANDARD': "standard",
             'DEEP': "deep",
-            'THIN': "thin",
         },
         ('liquidity_tier',): {
             'None': None,

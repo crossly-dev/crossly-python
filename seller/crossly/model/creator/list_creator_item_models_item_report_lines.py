@@ -57,8 +57,8 @@ class ListCreatorItemModelsItemReportLines(ModelNormal):
     allowed_values = {
         ('tier',): {
             'DESKTOP': "desktop",
-            'PHONE': "phone",
             'ANY': "any",
+            'PHONE': "phone",
         },
         ('unit',): {
             'COUNT': "count",

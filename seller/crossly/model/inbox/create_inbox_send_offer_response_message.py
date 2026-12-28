@@ -97,14 +97,14 @@ class CreateInboxSendOfferResponseMessage(ModelNormal):
             'conversation_id': (str,),  # noqa: E501
             'sender': (str,),  # noqa: E501
             'sent_at': (datetime,),  # noqa: E501
+            'body': (str, none_type,),  # noqa: E501
             'video_url': (str, none_type,),  # noqa: E501
-            'synced_at': (datetime, none_type,),  # noqa: E501
             'offer_amount': (str, none_type,),  # noqa: E501
             'offer_status': (str, none_type,),  # noqa: E501
             'platform_message_id': (str, none_type,),  # noqa: E501
-            'body': (str, none_type,),  # noqa: E501
             'author_user_id': (str, none_type,),  # noqa: E501
             'attachments': ([str], none_type,),  # noqa: E501
+            'synced_at': (datetime, none_type,),  # noqa: E501
             'ai_intent': (str, none_type,),  # noqa: E501
             'ai_urgency': (str, none_type,),  # noqa: E501
             'ai_scam_score': (float, none_type,),  # noqa: E501
@@ -133,14 +133,14 @@ class CreateInboxSendOfferResponseMessage(ModelNormal):
         'conversation_id': 'conversationId',  # noqa: E501
         'sender': 'sender',  # noqa: E501
         'sent_at': 'sentAt',  # noqa: E501
+        'body': 'body',  # noqa: E501
         'video_url': 'videoUrl',  # noqa: E501
-        'synced_at': 'syncedAt',  # noqa: E501
         'offer_amount': 'offerAmount',  # noqa: E501
         'offer_status': 'offerStatus',  # noqa: E501
         'platform_message_id': 'platformMessageId',  # noqa: E501
-        'body': 'body',  # noqa: E501
         'author_user_id': 'authorUserId',  # noqa: E501
         'attachments': 'attachments',  # noqa: E501
+        'synced_at': 'syncedAt',  # noqa: E501
         'ai_intent': 'aiIntent',  # noqa: E501
         'ai_urgency': 'aiUrgency',  # noqa: E501
         'ai_scam_score': 'aiScamScore',  # noqa: E501
@@ -206,14 +206,14 @@ class CreateInboxSendOfferResponseMessage(ModelNormal):
                                 Animal class but this time we won't travel
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
+            body (str, none_type): [optional]  # noqa: E501
             video_url (str, none_type): [optional]  # noqa: E501
-            synced_at (datetime, none_type): [optional]  # noqa: E501
             offer_amount (str, none_type): [optional]  # noqa: E501
             offer_status (str, none_type): [optional]  # noqa: E501
             platform_message_id (str, none_type): [optional]  # noqa: E501
-            body (str, none_type): [optional]  # noqa: E501
             author_user_id (str, none_type): [optional]  # noqa: E501
             attachments ([str], none_type): [optional]  # noqa: E501
+            synced_at (datetime, none_type): [optional]  # noqa: E501
             ai_intent (str, none_type): [optional]  # noqa: E501
             ai_urgency (str, none_type): [optional]  # noqa: E501
             ai_scam_score (float, none_type): [optional]  # noqa: E501
@@ -321,14 +321,14 @@ class CreateInboxSendOfferResponseMessage(ModelNormal):
                                 Animal class but this time we won't travel
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
+            body (str, none_type): [optional]  # noqa: E501
             video_url (str, none_type): [optional]  # noqa: E501
-            synced_at (datetime, none_type): [optional]  # noqa: E501
             offer_amount (str, none_type): [optional]  # noqa: E501
             offer_status (str, none_type): [optional]  # noqa: E501
             platform_message_id (str, none_type): [optional]  # noqa: E501
-            body (str, none_type): [optional]  # noqa: E501
             author_user_id (str, none_type): [optional]  # noqa: E501
             attachments ([str], none_type): [optional]  # noqa: E501
+            synced_at (datetime, none_type): [optional]  # noqa: E501
             ai_intent (str, none_type): [optional]  # noqa: E501
             ai_urgency (str, none_type): [optional]  # noqa: E501
             ai_scam_score (float, none_type): [optional]  # noqa: E501

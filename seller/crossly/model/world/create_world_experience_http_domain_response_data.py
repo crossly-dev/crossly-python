@@ -57,8 +57,8 @@ class CreateWorldExperienceHttpDomainResponseData(ModelNormal):
     allowed_values = {
         ('state',): {
             'PENDING': "pending",
-            'REJECTED': "rejected",
             'APPROVED': "approved",
+            'REJECTED': "rejected",
         },
         ('source',): {
             'API': "api",

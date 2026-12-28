@@ -79,8 +79,8 @@ class ListMileageItem(ModelNormal):
             'id': (str,),  # noqa: E501
             'created_at': (datetime,),  # noqa: E501
             'user_id': (str,),  # noqa: E501
-            'purpose': (str,),  # noqa: E501
             'miles': (str,),  # noqa: E501
+            'purpose': (str,),  # noqa: E501
             'round_trip': (bool,),  # noqa: E501
             'notes': (str, none_type,),  # noqa: E501
             'start_location': (str, none_type,),  # noqa: E501
@@ -102,8 +102,8 @@ class ListMileageItem(ModelNormal):
         'id': 'id',  # noqa: E501
         'created_at': 'createdAt',  # noqa: E501
         'user_id': 'userId',  # noqa: E501
-        'purpose': 'purpose',  # noqa: E501
         'miles': 'miles',  # noqa: E501
+        'purpose': 'purpose',  # noqa: E501
         'round_trip': 'roundTrip',  # noqa: E501
         'notes': 'notes',  # noqa: E501
         'start_location': 'startLocation',  # noqa: E501
@@ -122,7 +122,7 @@ class ListMileageItem(ModelNormal):
 
     @classmethod
     @convert_js_args_to_python_args
-    def _from_openapi_data(cls, date, id, created_at, user_id, purpose, miles, round_trip, *args, **kwargs):  # noqa: E501
+    def _from_openapi_data(cls, date, id, created_at, user_id, miles, purpose, round_trip, *args, **kwargs):  # noqa: E501
         """ListMileageItem - a model defined in OpenAPI
 
         Args:
@@ -130,8 +130,8 @@ class ListMileageItem(ModelNormal):
             id (str):
             created_at (datetime):
             user_id (str):
-            purpose (str):
             miles (str):
+            purpose (str):
             round_trip (bool):
 
         Keyword Args:
@@ -204,8 +204,8 @@ class ListMileageItem(ModelNormal):
         self.id = id
         self.created_at = created_at
         self.user_id = user_id
-        self.purpose = purpose
         self.miles = miles
+        self.purpose = purpose
         self.round_trip = round_trip
         for var_name, var_value in kwargs.items():
             if var_name not in self.attribute_map and \
@@ -227,7 +227,7 @@ class ListMileageItem(ModelNormal):
     ])
 
     @convert_js_args_to_python_args
-    def __init__(self, date, id, created_at, user_id, purpose, miles, round_trip, *args, **kwargs):  # noqa: E501
+    def __init__(self, date, id, created_at, user_id, miles, purpose, round_trip, *args, **kwargs):  # noqa: E501
         """ListMileageItem - a model defined in OpenAPI
 
         Args:
@@ -235,8 +235,8 @@ class ListMileageItem(ModelNormal):
             id (str):
             created_at (datetime):
             user_id (str):
-            purpose (str):
             miles (str):
+            purpose (str):
             round_trip (bool):
 
         Keyword Args:
@@ -307,8 +307,8 @@ class ListMileageItem(ModelNormal):
         self.id = id
         self.created_at = created_at
         self.user_id = user_id
-        self.purpose = purpose
         self.miles = miles
+        self.purpose = purpose
         self.round_trip = round_trip
         for var_name, var_value in kwargs.items():
             if var_name not in self.attribute_map and \

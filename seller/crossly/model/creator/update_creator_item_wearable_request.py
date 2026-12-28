@@ -80,8 +80,8 @@ class UpdateCreatorItemWearableRequest(ModelNormal):
         """
         lazy_import()
         return {
-            'name': (str,),  # noqa: E501
             'description': (str,),  # noqa: E501
+            'name': (str,),  # noqa: E501
             'max_supply': (float, none_type,),  # noqa: E501
             'colourways': ([ListCreatorItemWearablesItemColourways],),  # noqa: E501
             'price_cosm': (float,),  # noqa: E501
@@ -93,8 +93,8 @@ class UpdateCreatorItemWearableRequest(ModelNormal):
 
 
     attribute_map = {
-        'name': 'name',  # noqa: E501
         'description': 'description',  # noqa: E501
+        'name': 'name',  # noqa: E501
         'max_supply': 'maxSupply',  # noqa: E501
         'colourways': 'colourways',  # noqa: E501
         'price_cosm': 'priceCosm',  # noqa: E501
@@ -141,8 +141,8 @@ class UpdateCreatorItemWearableRequest(ModelNormal):
                                 Animal class but this time we won't travel
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
-            name (str): [optional]  # noqa: E501
             description (str): [optional]  # noqa: E501
+            name (str): [optional]  # noqa: E501
             max_supply (float, none_type): [optional]  # noqa: E501
             colourways ([ListCreatorItemWearablesItemColourways]): [optional]  # noqa: E501
             price_cosm (float): Whole COSM.. [optional]  # noqa: E501
@@ -227,8 +227,8 @@ class UpdateCreatorItemWearableRequest(ModelNormal):
                                 Animal class but this time we won't travel
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
-            name (str): [optional]  # noqa: E501
             description (str): [optional]  # noqa: E501
+            name (str): [optional]  # noqa: E501
             max_supply (float, none_type): [optional]  # noqa: E501
             colourways ([ListCreatorItemWearablesItemColourways]): [optional]  # noqa: E501
             price_cosm (float): Whole COSM.. [optional]  # noqa: E501

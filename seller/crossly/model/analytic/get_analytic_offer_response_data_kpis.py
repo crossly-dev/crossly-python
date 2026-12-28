@@ -30,8 +30,8 @@ from crossly.exceptions import ApiAttributeError
 
 
 def lazy_import():
-    from crossly.model.analytic.get_analytic_offer_response_data_kpis_offers import GetAnalyticOfferResponseDataKpisOffers
-    globals()['GetAnalyticOfferResponseDataKpisOffers'] = GetAnalyticOfferResponseDataKpisOffers
+    from crossly.model.analytic.get_analytic_offer_response_data_kpis_offer_accept_rate import GetAnalyticOfferResponseDataKpisOfferAcceptRate
+    globals()['GetAnalyticOfferResponseDataKpisOfferAcceptRate'] = GetAnalyticOfferResponseDataKpisOfferAcceptRate
 
 
 class GetAnalyticOfferResponseDataKpis(ModelNormal):
@@ -80,14 +80,14 @@ class GetAnalyticOfferResponseDataKpis(ModelNormal):
         """
         lazy_import()
         return {
-            'offers': (GetAnalyticOfferResponseDataKpisOffers,),  # noqa: E501
-            'offer_accept_rate': (GetAnalyticOfferResponseDataKpisOffers,),  # noqa: E501
-            'avg_offer_pct_of_ask': (GetAnalyticOfferResponseDataKpisOffers,),  # noqa: E501
-            'offers_sent': (GetAnalyticOfferResponseDataKpisOffers,),  # noqa: E501
-            'offer_convert_rate': (GetAnalyticOfferResponseDataKpisOffers,),  # noqa: E501
-            'offer_gross_sales': (GetAnalyticOfferResponseDataKpisOffers,),  # noqa: E501
-            'offer_net_profit': (GetAnalyticOfferResponseDataKpisOffers,),  # noqa: E501
-            'offer_discount_given': (GetAnalyticOfferResponseDataKpisOffers,),  # noqa: E501
+            'offer_accept_rate': (GetAnalyticOfferResponseDataKpisOfferAcceptRate,),  # noqa: E501
+            'avg_offer_pct_of_ask': (GetAnalyticOfferResponseDataKpisOfferAcceptRate,),  # noqa: E501
+            'offers': (GetAnalyticOfferResponseDataKpisOfferAcceptRate,),  # noqa: E501
+            'offers_sent': (GetAnalyticOfferResponseDataKpisOfferAcceptRate,),  # noqa: E501
+            'offer_convert_rate': (GetAnalyticOfferResponseDataKpisOfferAcceptRate,),  # noqa: E501
+            'offer_gross_sales': (GetAnalyticOfferResponseDataKpisOfferAcceptRate,),  # noqa: E501
+            'offer_net_profit': (GetAnalyticOfferResponseDataKpisOfferAcceptRate,),  # noqa: E501
+            'offer_discount_given': (GetAnalyticOfferResponseDataKpisOfferAcceptRate,),  # noqa: E501
         }
 
     @cached_property
@@ -96,9 +96,9 @@ class GetAnalyticOfferResponseDataKpis(ModelNormal):
 
 
     attribute_map = {
-        'offers': 'offers',  # noqa: E501
         'offer_accept_rate': 'offerAcceptRate',  # noqa: E501
         'avg_offer_pct_of_ask': 'avgOfferPctOfAsk',  # noqa: E501
+        'offers': 'offers',  # noqa: E501
         'offers_sent': 'offersSent',  # noqa: E501
         'offer_convert_rate': 'offerConvertRate',  # noqa: E501
         'offer_gross_sales': 'offerGrossSales',  # noqa: E501
@@ -113,18 +113,18 @@ class GetAnalyticOfferResponseDataKpis(ModelNormal):
 
     @classmethod
     @convert_js_args_to_python_args
-    def _from_openapi_data(cls, offers, offer_accept_rate, avg_offer_pct_of_ask, offers_sent, offer_convert_rate, offer_gross_sales, offer_net_profit, offer_discount_given, *args, **kwargs):  # noqa: E501
+    def _from_openapi_data(cls, offer_accept_rate, avg_offer_pct_of_ask, offers, offers_sent, offer_convert_rate, offer_gross_sales, offer_net_profit, offer_discount_given, *args, **kwargs):  # noqa: E501
         """GetAnalyticOfferResponseDataKpis - a model defined in OpenAPI
 
         Args:
-            offers (GetAnalyticOfferResponseDataKpisOffers):
-            offer_accept_rate (GetAnalyticOfferResponseDataKpisOffers):
-            avg_offer_pct_of_ask (GetAnalyticOfferResponseDataKpisOffers):
-            offers_sent (GetAnalyticOfferResponseDataKpisOffers):
-            offer_convert_rate (GetAnalyticOfferResponseDataKpisOffers):
-            offer_gross_sales (GetAnalyticOfferResponseDataKpisOffers):
-            offer_net_profit (GetAnalyticOfferResponseDataKpisOffers):
-            offer_discount_given (GetAnalyticOfferResponseDataKpisOffers):
+            offer_accept_rate (GetAnalyticOfferResponseDataKpisOfferAcceptRate):
+            avg_offer_pct_of_ask (GetAnalyticOfferResponseDataKpisOfferAcceptRate):
+            offers (GetAnalyticOfferResponseDataKpisOfferAcceptRate):
+            offers_sent (GetAnalyticOfferResponseDataKpisOfferAcceptRate):
+            offer_convert_rate (GetAnalyticOfferResponseDataKpisOfferAcceptRate):
+            offer_gross_sales (GetAnalyticOfferResponseDataKpisOfferAcceptRate):
+            offer_net_profit (GetAnalyticOfferResponseDataKpisOfferAcceptRate):
+            offer_discount_given (GetAnalyticOfferResponseDataKpisOfferAcceptRate):
 
         Keyword Args:
             _check_type (bool): if True, values for parameters in openapi_types
@@ -184,9 +184,9 @@ class GetAnalyticOfferResponseDataKpis(ModelNormal):
         self._configuration = _configuration
         self._visited_composed_classes = _visited_composed_classes + (self.__class__,)
 
-        self.offers = offers
         self.offer_accept_rate = offer_accept_rate
         self.avg_offer_pct_of_ask = avg_offer_pct_of_ask
+        self.offers = offers
         self.offers_sent = offers_sent
         self.offer_convert_rate = offer_convert_rate
         self.offer_gross_sales = offer_gross_sales
@@ -212,18 +212,18 @@ class GetAnalyticOfferResponseDataKpis(ModelNormal):
     ])
 
     @convert_js_args_to_python_args
-    def __init__(self, offers, offer_accept_rate, avg_offer_pct_of_ask, offers_sent, offer_convert_rate, offer_gross_sales, offer_net_profit, offer_discount_given, *args, **kwargs):  # noqa: E501
+    def __init__(self, offer_accept_rate, avg_offer_pct_of_ask, offers, offers_sent, offer_convert_rate, offer_gross_sales, offer_net_profit, offer_discount_given, *args, **kwargs):  # noqa: E501
         """GetAnalyticOfferResponseDataKpis - a model defined in OpenAPI
 
         Args:
-            offers (GetAnalyticOfferResponseDataKpisOffers):
-            offer_accept_rate (GetAnalyticOfferResponseDataKpisOffers):
-            avg_offer_pct_of_ask (GetAnalyticOfferResponseDataKpisOffers):
-            offers_sent (GetAnalyticOfferResponseDataKpisOffers):
-            offer_convert_rate (GetAnalyticOfferResponseDataKpisOffers):
-            offer_gross_sales (GetAnalyticOfferResponseDataKpisOffers):
-            offer_net_profit (GetAnalyticOfferResponseDataKpisOffers):
-            offer_discount_given (GetAnalyticOfferResponseDataKpisOffers):
+            offer_accept_rate (GetAnalyticOfferResponseDataKpisOfferAcceptRate):
+            avg_offer_pct_of_ask (GetAnalyticOfferResponseDataKpisOfferAcceptRate):
+            offers (GetAnalyticOfferResponseDataKpisOfferAcceptRate):
+            offers_sent (GetAnalyticOfferResponseDataKpisOfferAcceptRate):
+            offer_convert_rate (GetAnalyticOfferResponseDataKpisOfferAcceptRate):
+            offer_gross_sales (GetAnalyticOfferResponseDataKpisOfferAcceptRate):
+            offer_net_profit (GetAnalyticOfferResponseDataKpisOfferAcceptRate):
+            offer_discount_given (GetAnalyticOfferResponseDataKpisOfferAcceptRate):
 
         Keyword Args:
             _check_type (bool): if True, values for parameters in openapi_types
@@ -281,9 +281,9 @@ class GetAnalyticOfferResponseDataKpis(ModelNormal):
         self._configuration = _configuration
         self._visited_composed_classes = _visited_composed_classes + (self.__class__,)
 
-        self.offers = offers
         self.offer_accept_rate = offer_accept_rate
         self.avg_offer_pct_of_ask = avg_offer_pct_of_ask
+        self.offers = offers
         self.offers_sent = offers_sent
         self.offer_convert_rate = offer_convert_rate
         self.offer_gross_sales = offer_gross_sales

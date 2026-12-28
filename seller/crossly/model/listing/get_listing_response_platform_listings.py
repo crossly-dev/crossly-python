@@ -105,12 +105,12 @@ class GetListingResponsePlatformListings(ModelNormal):
         """
         lazy_import()
         return {
-            'id': (str,),  # noqa: E501
-            'user_id': (str,),  # noqa: E501
-            'platform': (str,),  # noqa: E501
-            'account_slot': (float,),  # noqa: E501
-            'status': (str,),  # noqa: E501
             'origin': (str,),  # noqa: E501
+            'status': (str,),  # noqa: E501
+            'id': (str,),  # noqa: E501
+            'platform': (str,),  # noqa: E501
+            'user_id': (str,),  # noqa: E501
+            'account_slot': (float,),  # noqa: E501
             'views': (float,),  # noqa: E501
             'favorites': (float,),  # noqa: E501
             'quantity': (float,),  # noqa: E501
@@ -212,12 +212,12 @@ class GetListingResponsePlatformListings(ModelNormal):
 
 
     attribute_map = {
-        'id': 'id',  # noqa: E501
-        'user_id': 'userId',  # noqa: E501
-        'platform': 'platform',  # noqa: E501
-        'account_slot': 'accountSlot',  # noqa: E501
-        'status': 'status',  # noqa: E501
         'origin': 'origin',  # noqa: E501
+        'status': 'status',  # noqa: E501
+        'id': 'id',  # noqa: E501
+        'platform': 'platform',  # noqa: E501
+        'user_id': 'userId',  # noqa: E501
+        'account_slot': 'accountSlot',  # noqa: E501
         'views': 'views',  # noqa: E501
         'favorites': 'favorites',  # noqa: E501
         'quantity': 'quantity',  # noqa: E501
@@ -320,16 +320,16 @@ class GetListingResponsePlatformListings(ModelNormal):
 
     @classmethod
     @convert_js_args_to_python_args
-    def _from_openapi_data(cls, id, user_id, platform, account_slot, status, origin, views, favorites, quantity, listing_id, platform_listing_id, stock_location, comments_count, is_draft, is_dutch_auction, is_pre_order, best_offer_enabled, allows_local_pickup, authentication_required, has_variants, min_order_quantity, is_gtc, handling_time_days, verification_failed, details_pending, *args, **kwargs):  # noqa: E501
+    def _from_openapi_data(cls, origin, status, id, platform, user_id, account_slot, views, favorites, quantity, listing_id, platform_listing_id, stock_location, comments_count, is_draft, is_dutch_auction, is_pre_order, best_offer_enabled, allows_local_pickup, authentication_required, has_variants, min_order_quantity, is_gtc, handling_time_days, verification_failed, details_pending, *args, **kwargs):  # noqa: E501
         """GetListingResponsePlatformListings - a model defined in OpenAPI
 
         Args:
-            id (str):
-            user_id (str):
-            platform (str):
-            account_slot (float):
-            status (str):
             origin (str):
+            status (str):
+            id (str):
+            platform (str):
+            user_id (str):
+            account_slot (float):
             views (float):
             favorites (float):
             quantity (float):
@@ -482,12 +482,12 @@ class GetListingResponsePlatformListings(ModelNormal):
         self._configuration = _configuration
         self._visited_composed_classes = _visited_composed_classes + (self.__class__,)
 
-        self.id = id
-        self.user_id = user_id
-        self.platform = platform
-        self.account_slot = account_slot
-        self.status = status
         self.origin = origin
+        self.status = status
+        self.id = id
+        self.platform = platform
+        self.user_id = user_id
+        self.account_slot = account_slot
         self.views = views
         self.favorites = favorites
         self.quantity = quantity
@@ -527,16 +527,16 @@ class GetListingResponsePlatformListings(ModelNormal):
     ])
 
     @convert_js_args_to_python_args
-    def __init__(self, id, user_id, platform, account_slot, status, origin, views, favorites, quantity, listing_id, platform_listing_id, stock_location, comments_count, is_draft, is_dutch_auction, is_pre_order, best_offer_enabled, allows_local_pickup, authentication_required, has_variants, min_order_quantity, is_gtc, handling_time_days, verification_failed, details_pending, *args, **kwargs):  # noqa: E501
+    def __init__(self, origin, status, id, platform, user_id, account_slot, views, favorites, quantity, listing_id, platform_listing_id, stock_location, comments_count, is_draft, is_dutch_auction, is_pre_order, best_offer_enabled, allows_local_pickup, authentication_required, has_variants, min_order_quantity, is_gtc, handling_time_days, verification_failed, details_pending, *args, **kwargs):  # noqa: E501
         """GetListingResponsePlatformListings - a model defined in OpenAPI
 
         Args:
-            id (str):
-            user_id (str):
-            platform (str):
-            account_slot (float):
-            status (str):
             origin (str):
+            status (str):
+            id (str):
+            platform (str):
+            user_id (str):
+            account_slot (float):
             views (float):
             favorites (float):
             quantity (float):
@@ -687,12 +687,12 @@ class GetListingResponsePlatformListings(ModelNormal):
         self._configuration = _configuration
         self._visited_composed_classes = _visited_composed_classes + (self.__class__,)
 
-        self.id = id
-        self.user_id = user_id
-        self.platform = platform
-        self.account_slot = account_slot
-        self.status = status
         self.origin = origin
+        self.status = status
+        self.id = id
+        self.platform = platform
+        self.user_id = user_id
+        self.account_slot = account_slot
         self.views = views
         self.favorites = favorites
         self.quantity = quantity

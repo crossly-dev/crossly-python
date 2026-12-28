@@ -60,19 +60,19 @@ class GetDeveloperAppProfileResponseData(ModelNormal):
 
     allowed_values = {
         ('audience',): {
-            'SELLER': "seller",
             'BOTH': "both",
+            'SELLER': "seller",
             'BUYER': "buyer",
         },
         ('inferred_audience',): {
-            'SELLER': "seller",
             'BOTH': "both",
+            'SELLER': "seller",
             'BUYER': "buyer",
         },
         ('audience_override',): {
             'None': None,
-            'SELLER': "seller",
             'BOTH': "both",
+            'SELLER': "seller",
             'BUYER': "buyer",
         },
     }
@@ -103,6 +103,8 @@ class GetDeveloperAppProfileResponseData(ModelNormal):
             'inferred_audience': (str,),  # noqa: E501
             'preview': (ListAppsItem,),  # noqa: E501
             'audience_override': (str, none_type,),  # noqa: E501
+            'developer_name': (str, none_type,),  # noqa: E501
+            'developer_name_fallback': (str, none_type,),  # noqa: E501
         }
 
     @cached_property
@@ -118,6 +120,8 @@ class GetDeveloperAppProfileResponseData(ModelNormal):
         'inferred_audience': 'inferredAudience',  # noqa: E501
         'preview': 'preview',  # noqa: E501
         'audience_override': 'audienceOverride',  # noqa: E501
+        'developer_name': 'developerName',  # noqa: E501
+        'developer_name_fallback': 'developerNameFallback',  # noqa: E501
     }
 
     read_only_vars = {
@@ -170,6 +174,8 @@ class GetDeveloperAppProfileResponseData(ModelNormal):
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
             audience_override (str, none_type): [optional]  # noqa: E501
+            developer_name (str, none_type): The app's own developer or business name as set (null = not set). preview.developerName is the resolved one.. [optional]  # noqa: E501
+            developer_name_fallback (str, none_type): What \"Built by\" shows when developerName is not set: the store's name, else the owner's display name.. [optional]  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)
@@ -266,6 +272,8 @@ class GetDeveloperAppProfileResponseData(ModelNormal):
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
             audience_override (str, none_type): [optional]  # noqa: E501
+            developer_name (str, none_type): The app's own developer or business name as set (null = not set). preview.developerName is the resolved one.. [optional]  # noqa: E501
+            developer_name_fallback (str, none_type): What \"Built by\" shows when developerName is not set: the store's name, else the owner's display name.. [optional]  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)

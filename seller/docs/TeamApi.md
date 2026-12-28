@@ -1512,7 +1512,7 @@ with crossly.ApiClient(configuration) as api_client:
     api_instance = team_api.TeamApi(api_client)
     store = "store_example" # str |  (optional)
     status = "all" # str |  (optional)
-    sort = "email" # str |  (optional)
+    sort = "expires" # str |  (optional)
     q = "q_example" # str |  (optional)
     page = 3.14 # float |  (optional)
     page_size = 3.14 # float |  (optional)

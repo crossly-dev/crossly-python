@@ -75,6 +75,7 @@ class ListProductFeedsItemLastStatsIssues(ModelNormal):
                 and the value is attribute type.
         """
         return {
+            'invalid_link': (float, none_type,),  # noqa: E501
             'missing_image': (float, none_type,),  # noqa: E501
             'missing_title': (float, none_type,),  # noqa: E501
             'missing_price': (float, none_type,),  # noqa: E501
@@ -84,7 +85,6 @@ class ListProductFeedsItemLastStatsIssues(ModelNormal):
             'missing_category': (float, none_type,),  # noqa: E501
             'invalid_gtin': (float, none_type,),  # noqa: E501
             'missing_link': (float, none_type,),  # noqa: E501
-            'invalid_link': (float, none_type,),  # noqa: E501
             'title_too_long': (float, none_type,),  # noqa: E501
             'description_too_long': (float, none_type,),  # noqa: E501
         }
@@ -95,6 +95,7 @@ class ListProductFeedsItemLastStatsIssues(ModelNormal):
 
 
     attribute_map = {
+        'invalid_link': 'invalid_link',  # noqa: E501
         'missing_image': 'missing_image',  # noqa: E501
         'missing_title': 'missing_title',  # noqa: E501
         'missing_price': 'missing_price',  # noqa: E501
@@ -104,7 +105,6 @@ class ListProductFeedsItemLastStatsIssues(ModelNormal):
         'missing_category': 'missing_category',  # noqa: E501
         'invalid_gtin': 'invalid_gtin',  # noqa: E501
         'missing_link': 'missing_link',  # noqa: E501
-        'invalid_link': 'invalid_link',  # noqa: E501
         'title_too_long': 'title_too_long',  # noqa: E501
         'description_too_long': 'description_too_long',  # noqa: E501
     }
@@ -150,6 +150,7 @@ class ListProductFeedsItemLastStatsIssues(ModelNormal):
                                 Animal class but this time we won't travel
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
+            invalid_link (float, none_type): [optional]  # noqa: E501
             missing_image (float, none_type): [optional]  # noqa: E501
             missing_title (float, none_type): [optional]  # noqa: E501
             missing_price (float, none_type): [optional]  # noqa: E501
@@ -159,7 +160,6 @@ class ListProductFeedsItemLastStatsIssues(ModelNormal):
             missing_category (float, none_type): [optional]  # noqa: E501
             invalid_gtin (float, none_type): [optional]  # noqa: E501
             missing_link (float, none_type): [optional]  # noqa: E501
-            invalid_link (float, none_type): [optional]  # noqa: E501
             title_too_long (float, none_type): [optional]  # noqa: E501
             description_too_long (float, none_type): [optional]  # noqa: E501
         """
@@ -243,6 +243,7 @@ class ListProductFeedsItemLastStatsIssues(ModelNormal):
                                 Animal class but this time we won't travel
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
+            invalid_link (float, none_type): [optional]  # noqa: E501
             missing_image (float, none_type): [optional]  # noqa: E501
             missing_title (float, none_type): [optional]  # noqa: E501
             missing_price (float, none_type): [optional]  # noqa: E501
@@ -252,7 +253,6 @@ class ListProductFeedsItemLastStatsIssues(ModelNormal):
             missing_category (float, none_type): [optional]  # noqa: E501
             invalid_gtin (float, none_type): [optional]  # noqa: E501
             missing_link (float, none_type): [optional]  # noqa: E501
-            invalid_link (float, none_type): [optional]  # noqa: E501
             title_too_long (float, none_type): [optional]  # noqa: E501
             description_too_long (float, none_type): [optional]  # noqa: E501
         """

@@ -56,14 +56,14 @@ class DetectedEventEventResponseDataEvent(ModelNormal):
 
     allowed_values = {
         ('status',): {
-            'CONFIRMED': "confirmed",
-            'DISMISSED': "dismissed",
             'FAILED': "failed",
             'ACTED': "acted",
             'HELD': "held",
             'ASKED': "asked",
+            'CONFIRMED': "confirmed",
             'IGNORED': "ignored",
             'UNDONE': "undone",
+            'DISMISSED': "dismissed",
         },
     }
 

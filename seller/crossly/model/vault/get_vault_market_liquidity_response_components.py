@@ -67,8 +67,8 @@ class GetVaultMarketLiquidityResponseComponents(ModelNormal):
             'ROLLBPS': "rollBps",
         },
         ('better',): {
-            'LOW': "low",
             'HIGH': "high",
+            'LOW': "low",
         },
     }
 

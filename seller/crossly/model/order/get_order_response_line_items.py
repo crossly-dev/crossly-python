@@ -80,10 +80,12 @@ class GetOrderResponseLineItems(ModelNormal):
             'quantity': (float,),  # noqa: E501
             'unit_price': (float,),  # noqa: E501
             'total': (float,),  # noqa: E501
+            'dashboard_url': (str,),  # noqa: E501
             'line_key': (str, none_type,),  # noqa: E501
             'inventory_item_id': (str, none_type,),  # noqa: E501
             'sku': (str, none_type,),  # noqa: E501
             'variant_id': (str, none_type,),  # noqa: E501
+            'client_reference_id': (str, none_type,),  # noqa: E501
         }
 
     @cached_property
@@ -97,10 +99,12 @@ class GetOrderResponseLineItems(ModelNormal):
         'quantity': 'quantity',  # noqa: E501
         'unit_price': 'unitPrice',  # noqa: E501
         'total': 'total',  # noqa: E501
+        'dashboard_url': 'dashboardUrl',  # noqa: E501
         'line_key': 'lineKey',  # noqa: E501
         'inventory_item_id': 'inventoryItemId',  # noqa: E501
         'sku': 'sku',  # noqa: E501
         'variant_id': 'variantId',  # noqa: E501
+        'client_reference_id': 'clientReferenceId',  # noqa: E501
     }
 
     read_only_vars = {
@@ -110,7 +114,7 @@ class GetOrderResponseLineItems(ModelNormal):
 
     @classmethod
     @convert_js_args_to_python_args
-    def _from_openapi_data(cls, listing_id, platform_listing_id, quantity, unit_price, total, *args, **kwargs):  # noqa: E501
+    def _from_openapi_data(cls, listing_id, platform_listing_id, quantity, unit_price, total, dashboard_url, *args, **kwargs):  # noqa: E501
         """GetOrderResponseLineItems - a model defined in OpenAPI
 
         Args:
@@ -119,6 +123,7 @@ class GetOrderResponseLineItems(ModelNormal):
             quantity (float):
             unit_price (float): DOLLARS per unit (salePrice / quantity, rounded to the cent).
             total (float): DOLLARS for the line: the sale price.
+            dashboard_url (str):
 
         Keyword Args:
             _check_type (bool): if True, values for parameters in openapi_types
@@ -155,6 +160,7 @@ class GetOrderResponseLineItems(ModelNormal):
             inventory_item_id (str, none_type): [optional]  # noqa: E501
             sku (str, none_type): The variant SKU the marketplace reported, else the listing's SKU.. [optional]  # noqa: E501
             variant_id (str, none_type): [optional]  # noqa: E501
+            client_reference_id (str, none_type): [optional]  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)
@@ -187,6 +193,7 @@ class GetOrderResponseLineItems(ModelNormal):
         self.quantity = quantity
         self.unit_price = unit_price
         self.total = total
+        self.dashboard_url = dashboard_url
         for var_name, var_value in kwargs.items():
             if var_name not in self.attribute_map and \
                         self._configuration is not None and \
@@ -207,7 +214,7 @@ class GetOrderResponseLineItems(ModelNormal):
     ])
 
     @convert_js_args_to_python_args
-    def __init__(self, listing_id, platform_listing_id, quantity, unit_price, total, *args, **kwargs):  # noqa: E501
+    def __init__(self, listing_id, platform_listing_id, quantity, unit_price, total, dashboard_url, *args, **kwargs):  # noqa: E501
         """GetOrderResponseLineItems - a model defined in OpenAPI
 
         Args:
@@ -216,6 +223,7 @@ class GetOrderResponseLineItems(ModelNormal):
             quantity (float):
             unit_price (float): DOLLARS per unit (salePrice / quantity, rounded to the cent).
             total (float): DOLLARS for the line: the sale price.
+            dashboard_url (str):
 
         Keyword Args:
             _check_type (bool): if True, values for parameters in openapi_types
@@ -252,6 +260,7 @@ class GetOrderResponseLineItems(ModelNormal):
             inventory_item_id (str, none_type): [optional]  # noqa: E501
             sku (str, none_type): The variant SKU the marketplace reported, else the listing's SKU.. [optional]  # noqa: E501
             variant_id (str, none_type): [optional]  # noqa: E501
+            client_reference_id (str, none_type): [optional]  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)
@@ -282,6 +291,7 @@ class GetOrderResponseLineItems(ModelNormal):
         self.quantity = quantity
         self.unit_price = unit_price
         self.total = total
+        self.dashboard_url = dashboard_url
         for var_name, var_value in kwargs.items():
             if var_name not in self.attribute_map and \
                         self._configuration is not None and \

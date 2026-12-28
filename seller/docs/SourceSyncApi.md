@@ -380,7 +380,7 @@ with crossly.ApiClient(configuration) as api_client:
     update_source_sync_request = UpdateSourceSyncRequest(
         enabled=True,
         source_owned_fields=[
-            UpdateSourceSyncRequestSourceOwnedFieldsItem("brand"),
+            UpdateSourceSyncRequestSourceOwnedFieldsItem("tags"),
         ],
         import_new_products=True,
         on_source_delete="delist_everywhere",

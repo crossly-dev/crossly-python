@@ -60,8 +60,8 @@ class ListBillingAppAllowancesItem(ModelNormal):
             'SHARED': "shared",
         },
         ('limit_period',): {
-            'MONTHLY': "monthly",
             'TOTAL': "total",
+            'MONTHLY': "monthly",
         },
     }
 

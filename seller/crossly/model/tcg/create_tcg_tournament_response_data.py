@@ -75,11 +75,11 @@ class CreateTcgTournamentResponseData(ModelNormal):
                 and the value is attribute type.
         """
         return {
+            'status': (str,),  # noqa: E501
             'id': (str,),  # noqa: E501
             'name': (str,),  # noqa: E501
             'created_at': (datetime,),  # noqa: E501
             'updated_at': (datetime,),  # noqa: E501
-            'status': (str,),  # noqa: E501
             'game': (str,),  # noqa: E501
             'round': (float,),  # noqa: E501
             'max_players': (float,),  # noqa: E501
@@ -97,11 +97,11 @@ class CreateTcgTournamentResponseData(ModelNormal):
 
 
     attribute_map = {
+        'status': 'status',  # noqa: E501
         'id': 'id',  # noqa: E501
         'name': 'name',  # noqa: E501
         'created_at': 'createdAt',  # noqa: E501
         'updated_at': 'updatedAt',  # noqa: E501
-        'status': 'status',  # noqa: E501
         'game': 'game',  # noqa: E501
         'round': 'round',  # noqa: E501
         'max_players': 'maxPlayers',  # noqa: E501
@@ -120,15 +120,15 @@ class CreateTcgTournamentResponseData(ModelNormal):
 
     @classmethod
     @convert_js_args_to_python_args
-    def _from_openapi_data(cls, id, name, created_at, updated_at, status, game, round, max_players, host_id, rounds, round_minutes, top_cut, *args, **kwargs):  # noqa: E501
+    def _from_openapi_data(cls, status, id, name, created_at, updated_at, game, round, max_players, host_id, rounds, round_minutes, top_cut, *args, **kwargs):  # noqa: E501
         """CreateTcgTournamentResponseData - a model defined in OpenAPI
 
         Args:
+            status (str):
             id (str):
             name (str):
             created_at (datetime):
             updated_at (datetime):
-            status (str):
             game (str):
             round (float):
             max_players (float):
@@ -197,11 +197,11 @@ class CreateTcgTournamentResponseData(ModelNormal):
         self._configuration = _configuration
         self._visited_composed_classes = _visited_composed_classes + (self.__class__,)
 
+        self.status = status
         self.id = id
         self.name = name
         self.created_at = created_at
         self.updated_at = updated_at
-        self.status = status
         self.game = game
         self.round = round
         self.max_players = max_players
@@ -229,15 +229,15 @@ class CreateTcgTournamentResponseData(ModelNormal):
     ])
 
     @convert_js_args_to_python_args
-    def __init__(self, id, name, created_at, updated_at, status, game, round, max_players, host_id, rounds, round_minutes, top_cut, *args, **kwargs):  # noqa: E501
+    def __init__(self, status, id, name, created_at, updated_at, game, round, max_players, host_id, rounds, round_minutes, top_cut, *args, **kwargs):  # noqa: E501
         """CreateTcgTournamentResponseData - a model defined in OpenAPI
 
         Args:
+            status (str):
             id (str):
             name (str):
             created_at (datetime):
             updated_at (datetime):
-            status (str):
             game (str):
             round (float):
             max_players (float):
@@ -304,11 +304,11 @@ class CreateTcgTournamentResponseData(ModelNormal):
         self._configuration = _configuration
         self._visited_composed_classes = _visited_composed_classes + (self.__class__,)
 
+        self.status = status
         self.id = id
         self.name = name
         self.created_at = created_at
         self.updated_at = updated_at
-        self.status = status
         self.game = game
         self.round = round
         self.max_players = max_players

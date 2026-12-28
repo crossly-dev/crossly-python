@@ -30,8 +30,8 @@ from crossly.exceptions import ApiAttributeError
 
 
 def lazy_import():
-    from crossly.model.analytic.get_analytic_offer_response_data_kpis_offers import GetAnalyticOfferResponseDataKpisOffers
-    globals()['GetAnalyticOfferResponseDataKpisOffers'] = GetAnalyticOfferResponseDataKpisOffers
+    from crossly.model.analytic.get_analytic_offer_response_data_kpis_offer_accept_rate import GetAnalyticOfferResponseDataKpisOfferAcceptRate
+    globals()['GetAnalyticOfferResponseDataKpisOfferAcceptRate'] = GetAnalyticOfferResponseDataKpisOfferAcceptRate
 
 
 class GetBookResponseDataKpis(ModelNormal):
@@ -80,13 +80,13 @@ class GetBookResponseDataKpis(ModelNormal):
         """
         lazy_import()
         return {
-            'net_sales': (GetAnalyticOfferResponseDataKpisOffers,),  # noqa: E501
-            'net_profit': (GetAnalyticOfferResponseDataKpisOffers,),  # noqa: E501
-            'margin_rate': (GetAnalyticOfferResponseDataKpisOffers,),  # noqa: E501
-            'gross_sales': (GetAnalyticOfferResponseDataKpisOffers,),  # noqa: E501
-            'refunds': (GetAnalyticOfferResponseDataKpisOffers,),  # noqa: E501
-            'gross_profit': (GetAnalyticOfferResponseDataKpisOffers,),  # noqa: E501
-            'set_aside': (GetAnalyticOfferResponseDataKpisOffers,),  # noqa: E501
+            'net_sales': (GetAnalyticOfferResponseDataKpisOfferAcceptRate,),  # noqa: E501
+            'net_profit': (GetAnalyticOfferResponseDataKpisOfferAcceptRate,),  # noqa: E501
+            'margin_rate': (GetAnalyticOfferResponseDataKpisOfferAcceptRate,),  # noqa: E501
+            'gross_sales': (GetAnalyticOfferResponseDataKpisOfferAcceptRate,),  # noqa: E501
+            'refunds': (GetAnalyticOfferResponseDataKpisOfferAcceptRate,),  # noqa: E501
+            'gross_profit': (GetAnalyticOfferResponseDataKpisOfferAcceptRate,),  # noqa: E501
+            'set_aside': (GetAnalyticOfferResponseDataKpisOfferAcceptRate,),  # noqa: E501
         }
 
     @cached_property
@@ -115,13 +115,13 @@ class GetBookResponseDataKpis(ModelNormal):
         """GetBookResponseDataKpis - a model defined in OpenAPI
 
         Args:
-            net_sales (GetAnalyticOfferResponseDataKpisOffers):
-            net_profit (GetAnalyticOfferResponseDataKpisOffers):
-            margin_rate (GetAnalyticOfferResponseDataKpisOffers):
-            gross_sales (GetAnalyticOfferResponseDataKpisOffers):
-            refunds (GetAnalyticOfferResponseDataKpisOffers):
-            gross_profit (GetAnalyticOfferResponseDataKpisOffers):
-            set_aside (GetAnalyticOfferResponseDataKpisOffers):
+            net_sales (GetAnalyticOfferResponseDataKpisOfferAcceptRate):
+            net_profit (GetAnalyticOfferResponseDataKpisOfferAcceptRate):
+            margin_rate (GetAnalyticOfferResponseDataKpisOfferAcceptRate):
+            gross_sales (GetAnalyticOfferResponseDataKpisOfferAcceptRate):
+            refunds (GetAnalyticOfferResponseDataKpisOfferAcceptRate):
+            gross_profit (GetAnalyticOfferResponseDataKpisOfferAcceptRate):
+            set_aside (GetAnalyticOfferResponseDataKpisOfferAcceptRate):
 
         Keyword Args:
             _check_type (bool): if True, values for parameters in openapi_types
@@ -212,13 +212,13 @@ class GetBookResponseDataKpis(ModelNormal):
         """GetBookResponseDataKpis - a model defined in OpenAPI
 
         Args:
-            net_sales (GetAnalyticOfferResponseDataKpisOffers):
-            net_profit (GetAnalyticOfferResponseDataKpisOffers):
-            margin_rate (GetAnalyticOfferResponseDataKpisOffers):
-            gross_sales (GetAnalyticOfferResponseDataKpisOffers):
-            refunds (GetAnalyticOfferResponseDataKpisOffers):
-            gross_profit (GetAnalyticOfferResponseDataKpisOffers):
-            set_aside (GetAnalyticOfferResponseDataKpisOffers):
+            net_sales (GetAnalyticOfferResponseDataKpisOfferAcceptRate):
+            net_profit (GetAnalyticOfferResponseDataKpisOfferAcceptRate):
+            margin_rate (GetAnalyticOfferResponseDataKpisOfferAcceptRate):
+            gross_sales (GetAnalyticOfferResponseDataKpisOfferAcceptRate):
+            refunds (GetAnalyticOfferResponseDataKpisOfferAcceptRate):
+            gross_profit (GetAnalyticOfferResponseDataKpisOfferAcceptRate):
+            set_aside (GetAnalyticOfferResponseDataKpisOfferAcceptRate):
 
         Keyword Args:
             _check_type (bool): if True, values for parameters in openapi_types

@@ -7946,7 +7946,7 @@ with crossly.ApiClient(configuration) as api_client:
     chain = "ethereum" # str |  (optional)
     category = "pfps" # str |  (optional)
     q = "q_example" # str |  (optional)
-    sort = "name" # str |  (optional)
+    sort = "new" # str |  (optional)
     listed = True # bool |  (optional)
     verified = True # bool |  (optional)
     floor_min = "floorMin_example" # str | Floor range in the chosen chain's native coin, e.g. 0.5 (ETH); ignored without a chain. (optional)

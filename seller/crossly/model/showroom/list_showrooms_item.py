@@ -62,8 +62,8 @@ class ListShowroomsItem(ModelNormal):
 
     allowed_values = {
         ('visibility',): {
-            'PRIVATE': "private",
             'UNLISTED': "unlisted",
+            'PRIVATE': "private",
             'PUBLIC': "public",
         },
     }

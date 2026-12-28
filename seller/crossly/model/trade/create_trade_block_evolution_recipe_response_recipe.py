@@ -75,13 +75,13 @@ class CreateTradeBlockEvolutionRecipeResponseRecipe(ModelNormal):
                 and the value is attribute type.
         """
         return {
+            'version': (float,),  # noqa: E501
             'id': (str,),  # noqa: E501
-            'name': (str,),  # noqa: E501
             'active': (bool,),  # noqa: E501
+            'name': (str,),  # noqa: E501
             'created_at': (datetime,),  # noqa: E501
             'updated_at': (datetime,),  # noqa: E501
             'merchant_id': (str,),  # noqa: E501
-            'version': (float,),  # noqa: E501
             'creator_subject_id': (str,),  # noqa: E501
             'output_cosmetic_id': (str,),  # noqa: E501
             'input_a_variant_id': (str,),  # noqa: E501
@@ -101,13 +101,13 @@ class CreateTradeBlockEvolutionRecipeResponseRecipe(ModelNormal):
 
 
     attribute_map = {
+        'version': 'version',  # noqa: E501
         'id': 'id',  # noqa: E501
-        'name': 'name',  # noqa: E501
         'active': 'active',  # noqa: E501
+        'name': 'name',  # noqa: E501
         'created_at': 'createdAt',  # noqa: E501
         'updated_at': 'updatedAt',  # noqa: E501
         'merchant_id': 'merchantId',  # noqa: E501
-        'version': 'version',  # noqa: E501
         'creator_subject_id': 'creatorSubjectId',  # noqa: E501
         'output_cosmetic_id': 'outputCosmeticId',  # noqa: E501
         'input_a_variant_id': 'inputAVariantId',  # noqa: E501
@@ -128,17 +128,17 @@ class CreateTradeBlockEvolutionRecipeResponseRecipe(ModelNormal):
 
     @classmethod
     @convert_js_args_to_python_args
-    def _from_openapi_data(cls, id, name, active, created_at, updated_at, merchant_id, version, creator_subject_id, output_cosmetic_id, input_a_variant_id, *args, **kwargs):  # noqa: E501
+    def _from_openapi_data(cls, version, id, active, name, created_at, updated_at, merchant_id, creator_subject_id, output_cosmetic_id, input_a_variant_id, *args, **kwargs):  # noqa: E501
         """CreateTradeBlockEvolutionRecipeResponseRecipe - a model defined in OpenAPI
 
         Args:
+            version (float):
             id (str):
-            name (str):
             active (bool):
+            name (str):
             created_at (datetime):
             updated_at (datetime):
             merchant_id (str):
-            version (float):
             creator_subject_id (str):
             output_cosmetic_id (str):
             input_a_variant_id (str):
@@ -209,13 +209,13 @@ class CreateTradeBlockEvolutionRecipeResponseRecipe(ModelNormal):
         self._configuration = _configuration
         self._visited_composed_classes = _visited_composed_classes + (self.__class__,)
 
+        self.version = version
         self.id = id
-        self.name = name
         self.active = active
+        self.name = name
         self.created_at = created_at
         self.updated_at = updated_at
         self.merchant_id = merchant_id
-        self.version = version
         self.creator_subject_id = creator_subject_id
         self.output_cosmetic_id = output_cosmetic_id
         self.input_a_variant_id = input_a_variant_id
@@ -239,17 +239,17 @@ class CreateTradeBlockEvolutionRecipeResponseRecipe(ModelNormal):
     ])
 
     @convert_js_args_to_python_args
-    def __init__(self, id, name, active, created_at, updated_at, merchant_id, version, creator_subject_id, output_cosmetic_id, input_a_variant_id, *args, **kwargs):  # noqa: E501
+    def __init__(self, version, id, active, name, created_at, updated_at, merchant_id, creator_subject_id, output_cosmetic_id, input_a_variant_id, *args, **kwargs):  # noqa: E501
         """CreateTradeBlockEvolutionRecipeResponseRecipe - a model defined in OpenAPI
 
         Args:
+            version (float):
             id (str):
-            name (str):
             active (bool):
+            name (str):
             created_at (datetime):
             updated_at (datetime):
             merchant_id (str):
-            version (float):
             creator_subject_id (str):
             output_cosmetic_id (str):
             input_a_variant_id (str):
@@ -318,13 +318,13 @@ class CreateTradeBlockEvolutionRecipeResponseRecipe(ModelNormal):
         self._configuration = _configuration
         self._visited_composed_classes = _visited_composed_classes + (self.__class__,)
 
+        self.version = version
         self.id = id
-        self.name = name
         self.active = active
+        self.name = name
         self.created_at = created_at
         self.updated_at = updated_at
         self.merchant_id = merchant_id
-        self.version = version
         self.creator_subject_id = creator_subject_id
         self.output_cosmetic_id = output_cosmetic_id
         self.input_a_variant_id = input_a_variant_id

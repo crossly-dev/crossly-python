@@ -52,19 +52,19 @@ class UpdateShowroom2ResponseDataSettingsGroupByItem(ModelSimple):
 
     allowed_values = {
         ('value',): {
+            'condition': "condition",
+            'age': "age",
+            'status': "status",
+            'valueOption': "value",
             'brand': "brand",
             'label': "label",
-            'status': "status",
-            'age': "age",
-            'condition': "condition",
-            'size': "size",
             'title': "title",
-            'valueOption': "value",
+            'size': "size",
             'set': "set",
             'year': "year",
-            'team': "team",
             'grade': "grade",
             'game': "game",
+            'team': "team",
             'franchise': "franchise",
             'era': "era",
             'genre': "genre",
@@ -120,10 +120,10 @@ class UpdateShowroom2ResponseDataSettingsGroupByItem(ModelSimple):
         Note that value can be passed either in args or in kwargs, but not in both.
 
         Args:
-            args[0] (str):, must be one of ["brand", "label", "status", "age", "condition", "size", "title", "value", "set", "year", "team", "grade", "game", "franchise", "era", "genre", "colour", ]  # noqa: E501
+            args[0] (str):, must be one of ["condition", "age", "status", "value", "brand", "label", "title", "size", "set", "year", "grade", "game", "team", "franchise", "era", "genre", "colour", ]  # noqa: E501
 
         Keyword Args:
-            value (str):, must be one of ["brand", "label", "status", "age", "condition", "size", "title", "value", "set", "year", "team", "grade", "game", "franchise", "era", "genre", "colour", ]  # noqa: E501
+            value (str):, must be one of ["condition", "age", "status", "value", "brand", "label", "title", "size", "set", "year", "grade", "game", "team", "franchise", "era", "genre", "colour", ]  # noqa: E501
             _check_type (bool): if True, values for parameters in openapi_types
                                 will be type checked and a TypeError will be
                                 raised if the wrong type is input.
@@ -210,10 +210,10 @@ class UpdateShowroom2ResponseDataSettingsGroupByItem(ModelSimple):
         Note that value can be passed either in args or in kwargs, but not in both.
 
         Args:
-            args[0] (str):, must be one of ["brand", "label", "status", "age", "condition", "size", "title", "value", "set", "year", "team", "grade", "game", "franchise", "era", "genre", "colour", ]  # noqa: E501
+            args[0] (str):, must be one of ["condition", "age", "status", "value", "brand", "label", "title", "size", "set", "year", "grade", "game", "team", "franchise", "era", "genre", "colour", ]  # noqa: E501
 
         Keyword Args:
-            value (str):, must be one of ["brand", "label", "status", "age", "condition", "size", "title", "value", "set", "year", "team", "grade", "game", "franchise", "era", "genre", "colour", ]  # noqa: E501
+            value (str):, must be one of ["condition", "age", "status", "value", "brand", "label", "title", "size", "set", "year", "grade", "game", "team", "franchise", "era", "genre", "colour", ]  # noqa: E501
             _check_type (bool): if True, values for parameters in openapi_types
                                 will be type checked and a TypeError will be
                                 raised if the wrong type is input.

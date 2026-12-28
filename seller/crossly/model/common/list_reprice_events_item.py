@@ -83,9 +83,9 @@ class ListRepriceEventsItem(ModelNormal):
             'changed': (bool,),  # noqa: E501
             'floor_was_net': (bool,),  # noqa: E501
             'platform': (str, none_type,),  # noqa: E501
+            'rule_id': (str, none_type,),  # noqa: E501
             'listing_id': (str, none_type,),  # noqa: E501
             'platform_listing_id': (str, none_type,),  # noqa: E501
-            'rule_id': (str, none_type,),  # noqa: E501
             'floor_cents': (float, none_type,),  # noqa: E501
             'decided_at': (datetime, none_type,),  # noqa: E501
             'new_price_cents': (float, none_type,),  # noqa: E501
@@ -107,9 +107,9 @@ class ListRepriceEventsItem(ModelNormal):
         'changed': 'changed',  # noqa: E501
         'floor_was_net': 'floorWasNet',  # noqa: E501
         'platform': 'platform',  # noqa: E501
+        'rule_id': 'ruleId',  # noqa: E501
         'listing_id': 'listingId',  # noqa: E501
         'platform_listing_id': 'platformListingId',  # noqa: E501
-        'rule_id': 'ruleId',  # noqa: E501
         'floor_cents': 'floorCents',  # noqa: E501
         'decided_at': 'decidedAt',  # noqa: E501
         'new_price_cents': 'newPriceCents',  # noqa: E501
@@ -168,9 +168,9 @@ class ListRepriceEventsItem(ModelNormal):
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
             platform (str, none_type): [optional]  # noqa: E501
+            rule_id (str, none_type): [optional]  # noqa: E501
             listing_id (str, none_type): [optional]  # noqa: E501
             platform_listing_id (str, none_type): [optional]  # noqa: E501
-            rule_id (str, none_type): [optional]  # noqa: E501
             floor_cents (float, none_type): [optional]  # noqa: E501
             decided_at (datetime, none_type): [optional]  # noqa: E501
             new_price_cents (float, none_type): [optional]  # noqa: E501
@@ -274,9 +274,9 @@ class ListRepriceEventsItem(ModelNormal):
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
             platform (str, none_type): [optional]  # noqa: E501
+            rule_id (str, none_type): [optional]  # noqa: E501
             listing_id (str, none_type): [optional]  # noqa: E501
             platform_listing_id (str, none_type): [optional]  # noqa: E501
-            rule_id (str, none_type): [optional]  # noqa: E501
             floor_cents (float, none_type): [optional]  # noqa: E501
             decided_at (datetime, none_type): [optional]  # noqa: E501
             new_price_cents (float, none_type): [optional]  # noqa: E501

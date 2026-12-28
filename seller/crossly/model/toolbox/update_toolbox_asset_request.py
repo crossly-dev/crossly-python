@@ -75,9 +75,9 @@ class UpdateToolboxAssetRequest(ModelNormal):
                 and the value is attribute type.
         """
         return {
-            'name': (str,),  # noqa: E501
-            'description': (str,),  # noqa: E501
             'tags': ([str],),  # noqa: E501
+            'description': (str,),  # noqa: E501
+            'name': (str,),  # noqa: E501
             'price_cents': (float,),  # noqa: E501
             'thumbnail_url': (str, none_type,),  # noqa: E501
         }
@@ -88,9 +88,9 @@ class UpdateToolboxAssetRequest(ModelNormal):
 
 
     attribute_map = {
-        'name': 'name',  # noqa: E501
-        'description': 'description',  # noqa: E501
         'tags': 'tags',  # noqa: E501
+        'description': 'description',  # noqa: E501
+        'name': 'name',  # noqa: E501
         'price_cents': 'priceCents',  # noqa: E501
         'thumbnail_url': 'thumbnailUrl',  # noqa: E501
     }
@@ -136,9 +136,9 @@ class UpdateToolboxAssetRequest(ModelNormal):
                                 Animal class but this time we won't travel
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
-            name (str): [optional]  # noqa: E501
-            description (str): [optional]  # noqa: E501
             tags ([str]): [optional]  # noqa: E501
+            description (str): [optional]  # noqa: E501
+            name (str): [optional]  # noqa: E501
             price_cents (float): [optional]  # noqa: E501
             thumbnail_url (str, none_type): [optional]  # noqa: E501
         """
@@ -222,9 +222,9 @@ class UpdateToolboxAssetRequest(ModelNormal):
                                 Animal class but this time we won't travel
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
-            name (str): [optional]  # noqa: E501
-            description (str): [optional]  # noqa: E501
             tags ([str]): [optional]  # noqa: E501
+            description (str): [optional]  # noqa: E501
+            name (str): [optional]  # noqa: E501
             price_cents (float): [optional]  # noqa: E501
             thumbnail_url (str, none_type): [optional]  # noqa: E501
         """

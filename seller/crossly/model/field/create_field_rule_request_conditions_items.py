@@ -56,17 +56,17 @@ class CreateFieldRuleRequestConditionsItems(ModelNormal):
 
     allowed_values = {
         ('field',): {
-            'BRAND': "brand",
-            'DESCRIPTION': "description",
-            'CATEGORY': "category",
-            'SKU': "sku",
             'CONDITION': "condition",
-            'SIZE': "size",
-            'MATERIAL': "material",
-            'COLOR': "color",
+            'DESCRIPTION': "description",
+            'BRAND': "brand",
+            'CATEGORY': "category",
             'TITLE': "title",
             'PRICE': "price",
+            'SIZE': "size",
             'TAG': "tag",
+            'SKU': "sku",
+            'MATERIAL': "material",
+            'COLOR': "color",
         },
         ('op',): {
             'IN': "in",

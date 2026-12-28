@@ -66,11 +66,11 @@ class ListCreatorReviewsItem(ModelNormal):
             'GAME_MEDIA': "game_media",
         },
         ('state',): {
-            'SUPERSEDED': "superseded",
-            'IN_REVIEW': "in_review",
-            'REJECTED': "rejected",
             'APPROVED': "approved",
+            'REJECTED': "rejected",
+            'IN_REVIEW': "in_review",
             'WITHDRAWN': "withdrawn",
+            'SUPERSEDED': "superseded",
         },
     }
 

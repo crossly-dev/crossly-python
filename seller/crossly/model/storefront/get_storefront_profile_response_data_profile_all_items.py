@@ -60,8 +60,8 @@ class GetStorefrontProfileResponseDataProfileAllItems(ModelNormal):
 
     allowed_values = {
         ('sort',): {
-            'MANUAL': "manual",
             'TITLE': "title",
+            'MANUAL': "manual",
             'NEWEST': "newest",
             'POPULAR': "popular",
             'PRICE_ASC': "price_asc",

@@ -63,11 +63,11 @@ class CreateListingRequest(ModelNormal):
     allowed_values = {
         ('condition',): {
             'NEW': "new",
-            'GOOD': "good",
-            'LIKE_NEW': "like_new",
             'FAIR': "fair",
-            'POOR': "poor",
+            'GOOD': "good",
             'REFURBISHED': "refurbished",
+            'LIKE_NEW': "like_new",
+            'POOR': "poor",
         },
     }
 
@@ -90,7 +90,6 @@ class CreateListingRequest(ModelNormal):
         """
         lazy_import()
         return {
-            'platforms': ([str],),  # noqa: E501
             'data': ({str: (bool, date, datetime, dict, float, int, list, str, none_type)},),  # noqa: E501
             'client_reference_id': (str,),  # noqa: E501
             'package_weight_and_size': (bool, date, datetime, dict, float, int, list, str, none_type,),  # noqa: E501
@@ -112,6 +111,7 @@ class CreateListingRequest(ModelNormal):
             'create_inventory_item': (bool,),  # noqa: E501
             'inventory_item_quantity': (float,),  # noqa: E501
             'composition_quantity': (float,),  # noqa: E501
+            'platforms': ([str],),  # noqa: E501
             'storefront_id': (str,),  # noqa: E501
             'automation_assigned_rule_ids': ([str],),  # noqa: E501
             'automation_blocked_rule_ids': ([str],),  # noqa: E501
@@ -127,7 +127,6 @@ class CreateListingRequest(ModelNormal):
 
 
     attribute_map = {
-        'platforms': 'platforms',  # noqa: E501
         'data': 'data',  # noqa: E501
         'client_reference_id': 'clientReferenceId',  # noqa: E501
         'package_weight_and_size': 'packageWeightAndSize',  # noqa: E501
@@ -149,6 +148,7 @@ class CreateListingRequest(ModelNormal):
         'create_inventory_item': 'createInventoryItem',  # noqa: E501
         'inventory_item_quantity': 'inventoryItemQuantity',  # noqa: E501
         'composition_quantity': 'compositionQuantity',  # noqa: E501
+        'platforms': 'platforms',  # noqa: E501
         'storefront_id': 'storefrontId',  # noqa: E501
         'automation_assigned_rule_ids': 'automationAssignedRuleIds',  # noqa: E501
         'automation_blocked_rule_ids': 'automationBlockedRuleIds',  # noqa: E501
@@ -165,11 +165,10 @@ class CreateListingRequest(ModelNormal):
 
     @classmethod
     @convert_js_args_to_python_args
-    def _from_openapi_data(cls, platforms, data, *args, **kwargs):  # noqa: E501
+    def _from_openapi_data(cls, data, *args, **kwargs):  # noqa: E501
         """CreateListingRequest - a model defined in OpenAPI
 
         Args:
-            platforms ([str]): Platforms to crosspost to. Each entry gets a dispatched job.
             data ({str: (bool, date, datetime, dict, float, int, list, str, none_type)}): Listing data — merged with any inventory-item defaults.
 
         Keyword Args:
@@ -223,6 +222,7 @@ class CreateListingRequest(ModelNormal):
             create_inventory_item (bool): Create the inventory item behind this listing from its own fields.  Without an item there is no quantity to decrement on a sale, no cost basis, no aging, and the listing is invisible to every inventory analytic — an agent bulk-creating a catalogue would produce a shelf that reports as empty. Ignored when `inventoryItemId` is supplied.. [optional]  # noqa: E501
             inventory_item_quantity (float): Physical units on the shelf. Defaults to the listing's `quantity`, then 1. Distinct from the advertised quantity when a listing consumes several units per sale.. [optional]  # noqa: E501
             composition_quantity (float): Units of the item consumed per sale of this listing.. [optional]  # noqa: E501
+            platforms ([str]): Platforms to crosspost to. Each entry gets a dispatched job. Empty or absent = save a draft and dispatch nothing (the only create a `listings:draft` token may make).. [optional]  # noqa: E501
             storefront_id (str): Crossly only: the store to publish into (default store when omitted); 422 storefront_requirements_missing if it is not set up.. [optional]  # noqa: E501
             automation_assigned_rule_ids ([str]): Per-listing automation overrides (see migration 0098). Force-include or exempt this listing from specific rules / workflow chains.. [optional]  # noqa: E501
             automation_blocked_rule_ids ([str]): [optional]  # noqa: E501
@@ -257,7 +257,6 @@ class CreateListingRequest(ModelNormal):
         self._configuration = _configuration
         self._visited_composed_classes = _visited_composed_classes + (self.__class__,)
 
-        self.platforms = platforms
         self.data = data
         for var_name, var_value in kwargs.items():
             if var_name not in self.attribute_map and \
@@ -279,11 +278,10 @@ class CreateListingRequest(ModelNormal):
     ])
 
     @convert_js_args_to_python_args
-    def __init__(self, platforms, data, *args, **kwargs):  # noqa: E501
+    def __init__(self, data, *args, **kwargs):  # noqa: E501
         """CreateListingRequest - a model defined in OpenAPI
 
         Args:
-            platforms ([str]): Platforms to crosspost to. Each entry gets a dispatched job.
             data ({str: (bool, date, datetime, dict, float, int, list, str, none_type)}): Listing data — merged with any inventory-item defaults.
 
         Keyword Args:
@@ -337,6 +335,7 @@ class CreateListingRequest(ModelNormal):
             create_inventory_item (bool): Create the inventory item behind this listing from its own fields.  Without an item there is no quantity to decrement on a sale, no cost basis, no aging, and the listing is invisible to every inventory analytic — an agent bulk-creating a catalogue would produce a shelf that reports as empty. Ignored when `inventoryItemId` is supplied.. [optional]  # noqa: E501
             inventory_item_quantity (float): Physical units on the shelf. Defaults to the listing's `quantity`, then 1. Distinct from the advertised quantity when a listing consumes several units per sale.. [optional]  # noqa: E501
             composition_quantity (float): Units of the item consumed per sale of this listing.. [optional]  # noqa: E501
+            platforms ([str]): Platforms to crosspost to. Each entry gets a dispatched job. Empty or absent = save a draft and dispatch nothing (the only create a `listings:draft` token may make).. [optional]  # noqa: E501
             storefront_id (str): Crossly only: the store to publish into (default store when omitted); 422 storefront_requirements_missing if it is not set up.. [optional]  # noqa: E501
             automation_assigned_rule_ids ([str]): Per-listing automation overrides (see migration 0098). Force-include or exempt this listing from specific rules / workflow chains.. [optional]  # noqa: E501
             automation_blocked_rule_ids ([str]): [optional]  # noqa: E501
@@ -369,7 +368,6 @@ class CreateListingRequest(ModelNormal):
         self._configuration = _configuration
         self._visited_composed_classes = _visited_composed_classes + (self.__class__,)
 
-        self.platforms = platforms
         self.data = data
         for var_name, var_value in kwargs.items():
             if var_name not in self.attribute_map and \

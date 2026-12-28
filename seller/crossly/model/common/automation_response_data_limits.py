@@ -61,6 +61,7 @@ class AutomationResponseDataLimits(ModelNormal):
             'FOLLOWS': "follows",
             'RELISTS': "relists",
             'PRICE_CHANGES': "price_changes",
+            'LIKES': "likes",
         },
     }
 

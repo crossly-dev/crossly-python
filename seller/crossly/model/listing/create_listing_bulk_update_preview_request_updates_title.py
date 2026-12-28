@@ -56,8 +56,8 @@ class CreateListingBulkUpdatePreviewRequestUpdatesTitle(ModelNormal):
 
     allowed_values = {
         ('action',): {
-            'SET': "set",
             'REMOVE': "remove",
+            'SET': "set",
             'INSERT_START': "insert_start",
             'INSERT_END': "insert_end",
             'FIND_REPLACE': "find_replace",

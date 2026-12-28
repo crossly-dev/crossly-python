@@ -76,8 +76,8 @@ class CreateWholesaleGroupResponseData(ModelNormal):
         """
         return {
             'id': (str,),  # noqa: E501
-            'name': (str,),  # noqa: E501
             'active': (bool,),  # noqa: E501
+            'name': (str,),  # noqa: E501
             'created_at': (datetime,),  # noqa: E501
             'seller_user_id': (str,),  # noqa: E501
             'discount_percent_bps': (float,),  # noqa: E501
@@ -91,8 +91,8 @@ class CreateWholesaleGroupResponseData(ModelNormal):
 
     attribute_map = {
         'id': 'id',  # noqa: E501
-        'name': 'name',  # noqa: E501
         'active': 'active',  # noqa: E501
+        'name': 'name',  # noqa: E501
         'created_at': 'createdAt',  # noqa: E501
         'seller_user_id': 'sellerUserId',  # noqa: E501
         'discount_percent_bps': 'discountPercentBps',  # noqa: E501
@@ -106,13 +106,13 @@ class CreateWholesaleGroupResponseData(ModelNormal):
 
     @classmethod
     @convert_js_args_to_python_args
-    def _from_openapi_data(cls, id, name, active, created_at, seller_user_id, discount_percent_bps, *args, **kwargs):  # noqa: E501
+    def _from_openapi_data(cls, id, active, name, created_at, seller_user_id, discount_percent_bps, *args, **kwargs):  # noqa: E501
         """CreateWholesaleGroupResponseData - a model defined in OpenAPI
 
         Args:
             id (str):
-            name (str):
             active (bool):
+            name (str):
             created_at (datetime):
             seller_user_id (str):
             discount_percent_bps (float):
@@ -177,8 +177,8 @@ class CreateWholesaleGroupResponseData(ModelNormal):
         self._visited_composed_classes = _visited_composed_classes + (self.__class__,)
 
         self.id = id
-        self.name = name
         self.active = active
+        self.name = name
         self.created_at = created_at
         self.seller_user_id = seller_user_id
         self.discount_percent_bps = discount_percent_bps
@@ -202,13 +202,13 @@ class CreateWholesaleGroupResponseData(ModelNormal):
     ])
 
     @convert_js_args_to_python_args
-    def __init__(self, id, name, active, created_at, seller_user_id, discount_percent_bps, *args, **kwargs):  # noqa: E501
+    def __init__(self, id, active, name, created_at, seller_user_id, discount_percent_bps, *args, **kwargs):  # noqa: E501
         """CreateWholesaleGroupResponseData - a model defined in OpenAPI
 
         Args:
             id (str):
-            name (str):
             active (bool):
+            name (str):
             created_at (datetime):
             seller_user_id (str):
             discount_percent_bps (float):
@@ -271,8 +271,8 @@ class CreateWholesaleGroupResponseData(ModelNormal):
         self._visited_composed_classes = _visited_composed_classes + (self.__class__,)
 
         self.id = id
-        self.name = name
         self.active = active
+        self.name = name
         self.created_at = created_at
         self.seller_user_id = seller_user_id
         self.discount_percent_bps = discount_percent_bps

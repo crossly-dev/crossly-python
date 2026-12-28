@@ -62,9 +62,9 @@ class ListWebhookTypesItem(ModelNormal):
         ('id',): {
             'JSON': "json",
             'TEAMS': "teams",
+            'TELEGRAM': "telegram",
             'DISCORD': "discord",
             'SLACK': "slack",
-            'TELEGRAM': "telegram",
             'GOOGLE_CHAT': "google_chat",
             'MATTERMOST': "mattermost",
             'BASECAMP': "basecamp",

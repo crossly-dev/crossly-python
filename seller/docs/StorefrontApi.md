@@ -1258,7 +1258,7 @@ with crossly.ApiClient(configuration) as api_client:
     api_instance = storefront_api.StorefrontApi(api_client)
     id = "id_example" # str | 
     create_storefront_review_suggest_reply_request = CreateStorefrontReviewSuggestReplyRequest(
-        tone="minimal",
+        tone="friendly",
     ) # CreateStorefrontReviewSuggestReplyRequest |  (optional)
 
     # example passing only required values which don't have defaults set
@@ -4047,7 +4047,7 @@ with crossly.ApiClient(configuration) as api_client:
     api_instance = storefront_api.StorefrontApi(api_client)
     q = "q_example" # str |  (optional)
     source = "all" # str | REVIEW_SOURCES, or all. (optional)
-    rating = "all" # str |  (optional)
+    rating = "5" # str |  (optional)
     reply = "all" # str | needs = no reply yet; replied = has one. (optional)
     visibility = "all" # str | shown = on the showcase; hidden = taken off it; featured = pinned. (optional)
     sort = "newest" # str |  (optional)
@@ -4479,9 +4479,9 @@ with crossly.ApiClient(configuration) as api_client:
         seo_title="seo_title_example",
         seo_description="seo_description_example",
         social_links=GetStorefrontResponseDataSocialLinks(
-            facebook="facebook_example",
             website="website_example",
             x="x_example",
+            facebook="facebook_example",
             instagram="instagram_example",
             tiktok="tiktok_example",
             youtube="youtube_example",

@@ -63,10 +63,10 @@ class GetListingCsvColumnResponseDataColumns(ModelNormal):
         },
         ('field',): {
             'None': None,
+            'URL': "url",
             'STATUS': "status",
             'PRICE': "price",
             'LISTED_AT': "listed_at",
-            'URL': "url",
         },
     }
 

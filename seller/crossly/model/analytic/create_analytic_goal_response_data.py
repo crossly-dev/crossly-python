@@ -56,10 +56,10 @@ class CreateAnalyticGoalResponseData(ModelNormal):
 
     allowed_values = {
         ('metric',): {
-            'LISTINGS_CREATED': "listings_created",
             'PROFIT': "profit",
             'REVENUE': "revenue",
             'UNITS_SOLD': "units_sold",
+            'LISTINGS_CREATED': "listings_created",
             'SELL_THROUGH': "sell_through",
         },
         ('period',): {

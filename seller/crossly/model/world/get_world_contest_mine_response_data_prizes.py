@@ -83,16 +83,16 @@ class GetWorldContestMineResponseDataPrizes(ModelNormal):
                 and the value is attribute type.
         """
         return {
+            'status': (str,),  # noqa: E501
             'id': (str,),  # noqa: E501
+            'kind': (str,),  # noqa: E501
             'created_at': (datetime,),  # noqa: E501
             'user_id': (str,),  # noqa: E501
-            'status': (str,),  # noqa: E501
-            'kind': (str,),  # noqa: E501
             'amount': (float,),  # noqa: E501
             'place': (float,),  # noqa: E501
             'contest_id': (str,),  # noqa: E501
-            'ref': (str, none_type,),  # noqa: E501
             'note': (str, none_type,),  # noqa: E501
+            'ref': (str, none_type,),  # noqa: E501
         }
 
     @cached_property
@@ -101,16 +101,16 @@ class GetWorldContestMineResponseDataPrizes(ModelNormal):
 
 
     attribute_map = {
+        'status': 'status',  # noqa: E501
         'id': 'id',  # noqa: E501
+        'kind': 'kind',  # noqa: E501
         'created_at': 'createdAt',  # noqa: E501
         'user_id': 'userId',  # noqa: E501
-        'status': 'status',  # noqa: E501
-        'kind': 'kind',  # noqa: E501
         'amount': 'amount',  # noqa: E501
         'place': 'place',  # noqa: E501
         'contest_id': 'contestId',  # noqa: E501
-        'ref': 'ref',  # noqa: E501
         'note': 'note',  # noqa: E501
+        'ref': 'ref',  # noqa: E501
     }
 
     read_only_vars = {
@@ -120,15 +120,15 @@ class GetWorldContestMineResponseDataPrizes(ModelNormal):
 
     @classmethod
     @convert_js_args_to_python_args
-    def _from_openapi_data(cls, id, created_at, user_id, status, kind, amount, place, contest_id, *args, **kwargs):  # noqa: E501
+    def _from_openapi_data(cls, status, id, kind, created_at, user_id, amount, place, contest_id, *args, **kwargs):  # noqa: E501
         """GetWorldContestMineResponseDataPrizes - a model defined in OpenAPI
 
         Args:
+            status (str):
             id (str):
+            kind (str):
             created_at (datetime):
             user_id (str):
-            status (str):
-            kind (str):
             amount (float):
             place (float):
             contest_id (str):
@@ -164,8 +164,8 @@ class GetWorldContestMineResponseDataPrizes(ModelNormal):
                                 Animal class but this time we won't travel
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
-            ref (str, none_type): [optional]  # noqa: E501
             note (str, none_type): [optional]  # noqa: E501
+            ref (str, none_type): [optional]  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)
@@ -193,11 +193,11 @@ class GetWorldContestMineResponseDataPrizes(ModelNormal):
         self._configuration = _configuration
         self._visited_composed_classes = _visited_composed_classes + (self.__class__,)
 
+        self.status = status
         self.id = id
+        self.kind = kind
         self.created_at = created_at
         self.user_id = user_id
-        self.status = status
-        self.kind = kind
         self.amount = amount
         self.place = place
         self.contest_id = contest_id
@@ -221,15 +221,15 @@ class GetWorldContestMineResponseDataPrizes(ModelNormal):
     ])
 
     @convert_js_args_to_python_args
-    def __init__(self, id, created_at, user_id, status, kind, amount, place, contest_id, *args, **kwargs):  # noqa: E501
+    def __init__(self, status, id, kind, created_at, user_id, amount, place, contest_id, *args, **kwargs):  # noqa: E501
         """GetWorldContestMineResponseDataPrizes - a model defined in OpenAPI
 
         Args:
+            status (str):
             id (str):
+            kind (str):
             created_at (datetime):
             user_id (str):
-            status (str):
-            kind (str):
             amount (float):
             place (float):
             contest_id (str):
@@ -265,8 +265,8 @@ class GetWorldContestMineResponseDataPrizes(ModelNormal):
                                 Animal class but this time we won't travel
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
-            ref (str, none_type): [optional]  # noqa: E501
             note (str, none_type): [optional]  # noqa: E501
+            ref (str, none_type): [optional]  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)
@@ -292,11 +292,11 @@ class GetWorldContestMineResponseDataPrizes(ModelNormal):
         self._configuration = _configuration
         self._visited_composed_classes = _visited_composed_classes + (self.__class__,)
 
+        self.status = status
         self.id = id
+        self.kind = kind
         self.created_at = created_at
         self.user_id = user_id
-        self.status = status
-        self.kind = kind
         self.amount = amount
         self.place = place
         self.contest_id = contest_id

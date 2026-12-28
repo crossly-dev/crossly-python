@@ -21,6 +21,7 @@ Method | HTTP request | Description
 [**delete_repricing_assignment**](AutomationApi.md#delete_repricing_assignment) | **DELETE** /v1/repricing/assignments/{id} | Stop a repricing assignment. Its past decisions stay in /v1/reprice-events.
 [**get_automation_activity**](AutomationApi.md#get_automation_activity) | **GET** /v1/automation/activity | What your sharing and engagement bots did, what runs next, and today&#39;s cap usage.
 [**get_automation_activity_outcome**](AutomationApi.md#get_automation_activity_outcome) | **GET** /v1/automation/activity/outcomes | What sharing and relisting earned: likes, offers and sales in the 72 hours after.
+[**get_automation_auto_print**](AutomationApi.md#get_automation_auto_print) | **GET** /v1/automation/auto-print | Whether labels print automatically: enabled, workflowId, lastPrintedAt, printedToday.
 [**get_automation_catalog**](AutomationApi.md#get_automation_catalog) | **GET** /v1/automation/catalog | Supported triggerType / actionType / conditionType values for automation rules.
 [**get_automation_guardrail**](AutomationApi.md#get_automation_guardrail) | **GET** /v1/automation/guardrails | Get the store&#39;s automation guardrails.
 [**get_automation_guardrail_usage**](AutomationApi.md#get_automation_guardrail_usage) | **GET** /v1/automation/guardrails/usage | Get today&#39;s automation usage against the daily limits.
@@ -36,6 +37,7 @@ Method | HTTP request | Description
 [**list_automation_sharing_schedules**](AutomationApi.md#list_automation_sharing_schedules) | **GET** /v1/automation/sharing-schedules | Sharing schedules: per marketplace, what is shared or bumped, in which order and pace, in which active window, how many rounds a day, with on/off, the last and the next run.
 [**list_reprice_events**](AutomationApi.md#list_reprice_events) | **GET** /v1/reprice-events | Reprice decisions, newest first: applied, held at a floor, or pending approval (pending&#x3D;true for only those waiting).
 [**list_repricing_assignments**](AutomationApi.md#list_repricing_assignments) | **GET** /v1/repricing/assignments | Repricing assignments: which listings are repriced with which strategy, floor and approval mode, with the last price moved, the next check and how many changes wait for approval.
+[**update_automation_auto_print**](AutomationApi.md#update_automation_auto_print) | **PUT** /v1/automation/auto-print | Turn auto-print labels on or off. On creates the one \&quot;Auto-print labels\&quot; workflow (or re-enables it); it never buys a label; labels print once per parcel and only while your print agent is online. Pause and quiet hours apply.
 [**update_automation_guardrail**](AutomationApi.md#update_automation_guardrail) | **PUT** /v1/automation/guardrails | Update the store&#39;s automation guardrails.
 [**update_automation_rule**](AutomationApi.md#update_automation_rule) | **PUT** /v1/automation/rules/{id} | Update an automation rule (full replace).
 [**update_automation_sharing_schedule**](AutomationApi.md#update_automation_sharing_schedule) | **PATCH** /v1/automation/sharing-schedules/{id} | Change a sharing schedule (any setting; the marketplace is fixed), or pause / resume it with enabled.
@@ -1635,6 +1637,84 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
+# **get_automation_auto_print**
+> GetAutomationAutoPrintResponse get_automation_auto_print()
+
+Whether labels print automatically: enabled, workflowId, lastPrintedAt, printedToday.
+
+### Example
+
+* Bearer Authentication (PersonalAccessToken):
+
+```python
+import time
+import crossly
+from crossly.api import automation_api
+from crossly.model.common.error import Error
+from crossly.model.automation.get_automation_auto_print_response import GetAutomationAutoPrintResponse
+from pprint import pprint
+# Defining the host is optional and defaults to https://crossly.net/api
+# See configuration.py for a list of all supported configuration parameters.
+configuration = crossly.Configuration(
+    host = "https://crossly.net/api"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure Bearer authorization: PersonalAccessToken
+configuration = crossly.Configuration(
+    access_token = 'YOUR_BEARER_TOKEN'
+)
+
+# Enter a context with an instance of the API client
+with crossly.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = automation_api.AutomationApi(api_client)
+
+    # example, this endpoint has no required or optional parameters
+    try:
+        # Whether labels print automatically: enabled, workflowId, lastPrintedAt, printedToday.
+        api_response = api_instance.get_automation_auto_print()
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling AutomationApi->get_automation_auto_print: %s\n" % e)
+```
+
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+**GetAutomationAutoPrintResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**400** | Error |  -  |
+**401** | Error |  -  |
+**403** | Error |  -  |
+**404** | Error |  -  |
+**429** | Error |  -  |
+**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
 # **get_automation_catalog**
 > GetAutomationCatalogResponse get_automation_catalog()
 
@@ -1798,7 +1878,7 @@ This endpoint does not need any parameter.
 
 Get today's automation usage against the daily limits.
 
-One row per marketplace and action (`shares`, `follows`, `relists`, `offers`, `price_changes`) with `used` today, the `cap` in force and the `recommended` value. `day` is the local day in `timezone`; counters reset at local midnight.
+One row per marketplace and action (`shares`, `follows`, `relists`, `offers`, `price_changes`, `likes`) with `used` today, the `cap` in force and the `recommended` value. `day` is the local day in `timezone`; counters reset at local midnight.
 
 ### Example
 
@@ -2853,6 +2933,92 @@ This endpoint does not need any parameter.
 ### HTTP request headers
 
  - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**400** | Error |  -  |
+**401** | Error |  -  |
+**403** | Error |  -  |
+**404** | Error |  -  |
+**429** | Error |  -  |
+**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **update_automation_auto_print**
+> GetAutomationAutoPrintResponse update_automation_auto_print()
+
+Turn auto-print labels on or off. On creates the one \"Auto-print labels\" workflow (or re-enables it); it never buys a label; labels print once per parcel and only while your print agent is online. Pause and quiet hours apply.
+
+### Example
+
+* Bearer Authentication (PersonalAccessToken):
+
+```python
+import time
+import crossly
+from crossly.api import automation_api
+from crossly.model.common.error import Error
+from crossly.model.common.enabled_request import EnabledRequest
+from crossly.model.automation.get_automation_auto_print_response import GetAutomationAutoPrintResponse
+from pprint import pprint
+# Defining the host is optional and defaults to https://crossly.net/api
+# See configuration.py for a list of all supported configuration parameters.
+configuration = crossly.Configuration(
+    host = "https://crossly.net/api"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure Bearer authorization: PersonalAccessToken
+configuration = crossly.Configuration(
+    access_token = 'YOUR_BEARER_TOKEN'
+)
+
+# Enter a context with an instance of the API client
+with crossly.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = automation_api.AutomationApi(api_client)
+    enabled_request = EnabledRequest(
+        enabled=True,
+    ) # EnabledRequest |  (optional)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Turn auto-print labels on or off. On creates the one \"Auto-print labels\" workflow (or re-enables it); it never buys a label; labels print once per parcel and only while your print agent is online. Pause and quiet hours apply.
+        api_response = api_instance.update_automation_auto_print(enabled_request=enabled_request)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling AutomationApi->update_automation_auto_print: %s\n" % e)
+```
+
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **enabled_request** | **EnabledRequest**|  | [optional]
+
+### Return type
+
+**GetAutomationAutoPrintResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 

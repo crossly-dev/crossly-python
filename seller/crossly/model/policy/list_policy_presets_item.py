@@ -79,12 +79,12 @@ class ListPolicyPresetsItem(ModelNormal):
             'incomplete': (bool,),  # noqa: E501
             'listing_count': (float,),  # noqa: E501
             'id': (str,),  # noqa: E501
+            'kind': (str,),  # noqa: E501
             'name': (str,),  # noqa: E501
             'created_at': (datetime,),  # noqa: E501
             'updated_at': (datetime,),  # noqa: E501
             'user_id': (str,),  # noqa: E501
             'is_default': (bool,),  # noqa: E501
-            'kind': (str,),  # noqa: E501
             'revision': (float,),  # noqa: E501
             'has_domestic_rules': (bool,),  # noqa: E501
             'storefront_id': (str, none_type,),  # noqa: E501
@@ -100,12 +100,12 @@ class ListPolicyPresetsItem(ModelNormal):
         'incomplete': 'incomplete',  # noqa: E501
         'listing_count': 'listingCount',  # noqa: E501
         'id': 'id',  # noqa: E501
+        'kind': 'kind',  # noqa: E501
         'name': 'name',  # noqa: E501
         'created_at': 'createdAt',  # noqa: E501
         'updated_at': 'updatedAt',  # noqa: E501
         'user_id': 'userId',  # noqa: E501
         'is_default': 'isDefault',  # noqa: E501
-        'kind': 'kind',  # noqa: E501
         'revision': 'revision',  # noqa: E501
         'has_domestic_rules': 'hasDomesticRules',  # noqa: E501
         'storefront_id': 'storefrontId',  # noqa: E501
@@ -118,7 +118,7 @@ class ListPolicyPresetsItem(ModelNormal):
 
     @classmethod
     @convert_js_args_to_python_args
-    def _from_openapi_data(cls, summary, incomplete, listing_count, id, name, created_at, updated_at, user_id, is_default, kind, revision, has_domestic_rules, *args, **kwargs):  # noqa: E501
+    def _from_openapi_data(cls, summary, incomplete, listing_count, id, kind, name, created_at, updated_at, user_id, is_default, revision, has_domestic_rules, *args, **kwargs):  # noqa: E501
         """ListPolicyPresetsItem - a model defined in OpenAPI
 
         Args:
@@ -126,12 +126,12 @@ class ListPolicyPresetsItem(ModelNormal):
             incomplete (bool):
             listing_count (float):
             id (str):
+            kind (str):
             name (str):
             created_at (datetime):
             updated_at (datetime):
             user_id (str):
             is_default (bool):
-            kind (str):
             revision (float):
             has_domestic_rules (bool):
 
@@ -198,12 +198,12 @@ class ListPolicyPresetsItem(ModelNormal):
         self.incomplete = incomplete
         self.listing_count = listing_count
         self.id = id
+        self.kind = kind
         self.name = name
         self.created_at = created_at
         self.updated_at = updated_at
         self.user_id = user_id
         self.is_default = is_default
-        self.kind = kind
         self.revision = revision
         self.has_domestic_rules = has_domestic_rules
         for var_name, var_value in kwargs.items():
@@ -226,7 +226,7 @@ class ListPolicyPresetsItem(ModelNormal):
     ])
 
     @convert_js_args_to_python_args
-    def __init__(self, summary, incomplete, listing_count, id, name, created_at, updated_at, user_id, is_default, kind, revision, has_domestic_rules, *args, **kwargs):  # noqa: E501
+    def __init__(self, summary, incomplete, listing_count, id, kind, name, created_at, updated_at, user_id, is_default, revision, has_domestic_rules, *args, **kwargs):  # noqa: E501
         """ListPolicyPresetsItem - a model defined in OpenAPI
 
         Args:
@@ -234,12 +234,12 @@ class ListPolicyPresetsItem(ModelNormal):
             incomplete (bool):
             listing_count (float):
             id (str):
+            kind (str):
             name (str):
             created_at (datetime):
             updated_at (datetime):
             user_id (str):
             is_default (bool):
-            kind (str):
             revision (float):
             has_domestic_rules (bool):
 
@@ -304,12 +304,12 @@ class ListPolicyPresetsItem(ModelNormal):
         self.incomplete = incomplete
         self.listing_count = listing_count
         self.id = id
+        self.kind = kind
         self.name = name
         self.created_at = created_at
         self.updated_at = updated_at
         self.user_id = user_id
         self.is_default = is_default
-        self.kind = kind
         self.revision = revision
         self.has_domestic_rules = has_domestic_rules
         for var_name, var_value in kwargs.items():

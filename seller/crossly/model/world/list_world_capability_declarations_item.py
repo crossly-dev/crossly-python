@@ -62,8 +62,8 @@ class ListWorldCapabilityDeclarationsItem(ModelNormal):
 
     allowed_values = {
         ('declarer',): {
-            'CROSSLY': "crossly",
             'CREATOR': "creator",
+            'CROSSLY': "crossly",
             'COMMUNITY': "community",
         },
         ('review_state',): {

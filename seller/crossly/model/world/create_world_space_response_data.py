@@ -75,11 +75,11 @@ class CreateWorldSpaceResponseData(ModelNormal):
                 and the value is attribute type.
         """
         return {
+            'status': (str,),  # noqa: E501
             'id': (str,),  # noqa: E501
             'name': (str,),  # noqa: E501
             'created_at': (datetime,),  # noqa: E501
             'updated_at': (datetime,),  # noqa: E501
-            'status': (str,),  # noqa: E501
             'slug': (str,),  # noqa: E501
             'venue': (str,),  # noqa: E501
             'host_user_id': (str,),  # noqa: E501
@@ -96,11 +96,11 @@ class CreateWorldSpaceResponseData(ModelNormal):
 
 
     attribute_map = {
+        'status': 'status',  # noqa: E501
         'id': 'id',  # noqa: E501
         'name': 'name',  # noqa: E501
         'created_at': 'createdAt',  # noqa: E501
         'updated_at': 'updatedAt',  # noqa: E501
-        'status': 'status',  # noqa: E501
         'slug': 'slug',  # noqa: E501
         'venue': 'venue',  # noqa: E501
         'host_user_id': 'hostUserId',  # noqa: E501
@@ -118,15 +118,15 @@ class CreateWorldSpaceResponseData(ModelNormal):
 
     @classmethod
     @convert_js_args_to_python_args
-    def _from_openapi_data(cls, id, name, created_at, updated_at, status, slug, venue, host_user_id, membership, *args, **kwargs):  # noqa: E501
+    def _from_openapi_data(cls, status, id, name, created_at, updated_at, slug, venue, host_user_id, membership, *args, **kwargs):  # noqa: E501
         """CreateWorldSpaceResponseData - a model defined in OpenAPI
 
         Args:
+            status (str):
             id (str):
             name (str):
             created_at (datetime):
             updated_at (datetime):
-            status (str):
             slug (str):
             venue (str):
             host_user_id (str):
@@ -194,11 +194,11 @@ class CreateWorldSpaceResponseData(ModelNormal):
         self._configuration = _configuration
         self._visited_composed_classes = _visited_composed_classes + (self.__class__,)
 
+        self.status = status
         self.id = id
         self.name = name
         self.created_at = created_at
         self.updated_at = updated_at
-        self.status = status
         self.slug = slug
         self.venue = venue
         self.host_user_id = host_user_id
@@ -223,15 +223,15 @@ class CreateWorldSpaceResponseData(ModelNormal):
     ])
 
     @convert_js_args_to_python_args
-    def __init__(self, id, name, created_at, updated_at, status, slug, venue, host_user_id, membership, *args, **kwargs):  # noqa: E501
+    def __init__(self, status, id, name, created_at, updated_at, slug, venue, host_user_id, membership, *args, **kwargs):  # noqa: E501
         """CreateWorldSpaceResponseData - a model defined in OpenAPI
 
         Args:
+            status (str):
             id (str):
             name (str):
             created_at (datetime):
             updated_at (datetime):
-            status (str):
             slug (str):
             venue (str):
             host_user_id (str):
@@ -297,11 +297,11 @@ class CreateWorldSpaceResponseData(ModelNormal):
         self._configuration = _configuration
         self._visited_composed_classes = _visited_composed_classes + (self.__class__,)
 
+        self.status = status
         self.id = id
         self.name = name
         self.created_at = created_at
         self.updated_at = updated_at
-        self.status = status
         self.slug = slug
         self.venue = venue
         self.host_user_id = host_user_id

@@ -57,8 +57,8 @@ class GetSpatialPublicResponseDataProfileContainers(ModelNormal):
     allowed_values = {
         ('access',): {
             'None': None,
-            'SURFACE': "surface",
             'TOP': "top",
+            'SURFACE': "surface",
             'FRONT': "front",
         },
     }

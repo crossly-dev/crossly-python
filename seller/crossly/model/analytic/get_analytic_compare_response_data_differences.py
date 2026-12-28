@@ -56,10 +56,10 @@ class GetAnalyticCompareResponseDataDifferences(ModelNormal):
 
     allowed_values = {
         ('field',): {
+            'CONDITION': "condition",
             'DESCRIPTION': "description",
             'CATEGORY': "category",
             'SHIPPING': "shipping",
-            'CONDITION': "condition",
             'TITLE': "title",
             'PRICE': "price",
             'PHOTOS': "photos",

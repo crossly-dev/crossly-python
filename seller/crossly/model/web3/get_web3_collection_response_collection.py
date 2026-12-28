@@ -82,14 +82,14 @@ class GetWeb3CollectionResponseCollection(ModelNormal):
             'first_seen_at': (datetime,),  # noqa: E501
             'collectors': (float,),  # noqa: E501
             'symbol': (str, none_type,),  # noqa: E501
-            'name': (str, none_type,),  # noqa: E501
             'description': (str, none_type,),  # noqa: E501
+            'name': (str, none_type,),  # noqa: E501
             'slug': (str, none_type,),  # noqa: E501
             'category': (str, none_type,),  # noqa: E501
             'image_url': (str, none_type,),  # noqa: E501
             'hidden_at': (datetime, none_type,),  # noqa: E501
-            'discord': (str, none_type,),  # noqa: E501
             'external_url': (str, none_type,),  # noqa: E501
+            'discord': (str, none_type,),  # noqa: E501
             'token_type': (str, none_type,),  # noqa: E501
             'total_supply': (str, none_type,),  # noqa: E501
             'featured_rank': (float, none_type,),  # noqa: E501
@@ -120,14 +120,14 @@ class GetWeb3CollectionResponseCollection(ModelNormal):
         'first_seen_at': 'firstSeenAt',  # noqa: E501
         'collectors': 'collectors',  # noqa: E501
         'symbol': 'symbol',  # noqa: E501
-        'name': 'name',  # noqa: E501
         'description': 'description',  # noqa: E501
+        'name': 'name',  # noqa: E501
         'slug': 'slug',  # noqa: E501
         'category': 'category',  # noqa: E501
         'image_url': 'imageUrl',  # noqa: E501
         'hidden_at': 'hiddenAt',  # noqa: E501
-        'discord': 'discord',  # noqa: E501
         'external_url': 'externalUrl',  # noqa: E501
+        'discord': 'discord',  # noqa: E501
         'token_type': 'tokenType',  # noqa: E501
         'total_supply': 'totalSupply',  # noqa: E501
         'featured_rank': 'featuredRank',  # noqa: E501
@@ -195,14 +195,14 @@ class GetWeb3CollectionResponseCollection(ModelNormal):
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
             symbol (str, none_type): [optional]  # noqa: E501
-            name (str, none_type): [optional]  # noqa: E501
             description (str, none_type): [optional]  # noqa: E501
+            name (str, none_type): [optional]  # noqa: E501
             slug (str, none_type): [optional]  # noqa: E501
             category (str, none_type): [optional]  # noqa: E501
             image_url (str, none_type): [optional]  # noqa: E501
             hidden_at (datetime, none_type): [optional]  # noqa: E501
-            discord (str, none_type): [optional]  # noqa: E501
             external_url (str, none_type): [optional]  # noqa: E501
+            discord (str, none_type): [optional]  # noqa: E501
             token_type (str, none_type): [optional]  # noqa: E501
             total_supply (str, none_type): [optional]  # noqa: E501
             featured_rank (float, none_type): [optional]  # noqa: E501
@@ -314,14 +314,14 @@ class GetWeb3CollectionResponseCollection(ModelNormal):
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
             symbol (str, none_type): [optional]  # noqa: E501
-            name (str, none_type): [optional]  # noqa: E501
             description (str, none_type): [optional]  # noqa: E501
+            name (str, none_type): [optional]  # noqa: E501
             slug (str, none_type): [optional]  # noqa: E501
             category (str, none_type): [optional]  # noqa: E501
             image_url (str, none_type): [optional]  # noqa: E501
             hidden_at (datetime, none_type): [optional]  # noqa: E501
-            discord (str, none_type): [optional]  # noqa: E501
             external_url (str, none_type): [optional]  # noqa: E501
+            discord (str, none_type): [optional]  # noqa: E501
             token_type (str, none_type): [optional]  # noqa: E501
             total_supply (str, none_type): [optional]  # noqa: E501
             featured_rank (float, none_type): [optional]  # noqa: E501

@@ -57,8 +57,8 @@ class CreateVaultMarketEntityKybResponse(ModelNormal):
     allowed_values = {
         ('kyb_status',): {
             'PENDING': "pending",
-            'REJECTED': "rejected",
             'APPROVED': "approved",
+            'REJECTED': "rejected",
             'RESTRICTED': "restricted",
         },
     }

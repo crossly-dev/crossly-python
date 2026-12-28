@@ -60,8 +60,8 @@ class ListMarketplaceAdCampaignListingsItem(ModelNormal):
             'PAUSED': "paused",
             'PENDING': "pending",
             'FAILED': "failed",
-            'ENDED': "ended",
             'REJECTED': "rejected",
+            'ENDED': "ended",
             'REMOVED': "removed",
         },
     }

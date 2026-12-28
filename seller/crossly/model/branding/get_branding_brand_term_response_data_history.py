@@ -75,10 +75,10 @@ class GetBrandingBrandTermResponseDataHistory(ModelNormal):
                 and the value is attribute type.
         """
         return {
-            'id': (str,),  # noqa: E501
-            'created_at': (datetime,),  # noqa: E501
             'version': (float,),  # noqa: E501
+            'id': (str,),  # noqa: E501
             'partner_id': (str,),  # noqa: E501
+            'created_at': (datetime,),  # noqa: E501
             'terms': ({str: (bool, date, datetime, dict, float, int, list, str, none_type)},),  # noqa: E501
             'changed_by': (str, none_type,),  # noqa: E501
         }
@@ -89,10 +89,10 @@ class GetBrandingBrandTermResponseDataHistory(ModelNormal):
 
 
     attribute_map = {
-        'id': 'id',  # noqa: E501
-        'created_at': 'createdAt',  # noqa: E501
         'version': 'version',  # noqa: E501
+        'id': 'id',  # noqa: E501
         'partner_id': 'partnerId',  # noqa: E501
+        'created_at': 'createdAt',  # noqa: E501
         'terms': 'terms',  # noqa: E501
         'changed_by': 'changedBy',  # noqa: E501
     }
@@ -104,14 +104,14 @@ class GetBrandingBrandTermResponseDataHistory(ModelNormal):
 
     @classmethod
     @convert_js_args_to_python_args
-    def _from_openapi_data(cls, id, created_at, version, partner_id, terms, *args, **kwargs):  # noqa: E501
+    def _from_openapi_data(cls, version, id, partner_id, created_at, terms, *args, **kwargs):  # noqa: E501
         """GetBrandingBrandTermResponseDataHistory - a model defined in OpenAPI
 
         Args:
-            id (str):
-            created_at (datetime):
             version (float):
+            id (str):
             partner_id (str):
+            created_at (datetime):
             terms ({str: (bool, date, datetime, dict, float, int, list, str, none_type)}):
 
         Keyword Args:
@@ -173,10 +173,10 @@ class GetBrandingBrandTermResponseDataHistory(ModelNormal):
         self._configuration = _configuration
         self._visited_composed_classes = _visited_composed_classes + (self.__class__,)
 
-        self.id = id
-        self.created_at = created_at
         self.version = version
+        self.id = id
         self.partner_id = partner_id
+        self.created_at = created_at
         self.terms = terms
         for var_name, var_value in kwargs.items():
             if var_name not in self.attribute_map and \
@@ -198,14 +198,14 @@ class GetBrandingBrandTermResponseDataHistory(ModelNormal):
     ])
 
     @convert_js_args_to_python_args
-    def __init__(self, id, created_at, version, partner_id, terms, *args, **kwargs):  # noqa: E501
+    def __init__(self, version, id, partner_id, created_at, terms, *args, **kwargs):  # noqa: E501
         """GetBrandingBrandTermResponseDataHistory - a model defined in OpenAPI
 
         Args:
-            id (str):
-            created_at (datetime):
             version (float):
+            id (str):
             partner_id (str):
+            created_at (datetime):
             terms ({str: (bool, date, datetime, dict, float, int, list, str, none_type)}):
 
         Keyword Args:
@@ -265,10 +265,10 @@ class GetBrandingBrandTermResponseDataHistory(ModelNormal):
         self._configuration = _configuration
         self._visited_composed_classes = _visited_composed_classes + (self.__class__,)
 
-        self.id = id
-        self.created_at = created_at
         self.version = version
+        self.id = id
         self.partner_id = partner_id
+        self.created_at = created_at
         self.terms = terms
         for var_name, var_value in kwargs.items():
             if var_name not in self.attribute_map and \

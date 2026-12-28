@@ -27,6 +27,8 @@ from crossly.model.offer.create_offer_rule_copy_request import CreateOfferRuleCo
 from crossly.model.offer.create_offer_rule_copy_response import CreateOfferRuleCopyResponse
 from crossly.model.offer.create_offer_rule_request import CreateOfferRuleRequest
 from crossly.model.offer.create_offer_rule_response import CreateOfferRuleResponse
+from crossly.model.offer.create_offer_rule_run_now_request import CreateOfferRuleRunNowRequest
+from crossly.model.offer.create_offer_rule_run_now_response import CreateOfferRuleRunNowResponse
 from crossly.model.story.delete_story_response import DeleteStoryResponse
 from crossly.model.common.error import Error
 from crossly.model.listing.get_listing_offer_floor_response import GetListingOfferFloorResponse
@@ -199,6 +201,56 @@ class OffersApi(object):
                 'location_map': {
                     'id': 'path',
                     'create_offer_rule_copy_request': 'body',
+                },
+                'collection_format_map': {
+                }
+            },
+            headers_map={
+                'accept': [
+                    'application/json'
+                ],
+                'content_type': [
+                    'application/json'
+                ]
+            },
+            api_client=api_client
+        )
+        self.create_offer_rule_run_now_endpoint = _Endpoint(
+            settings={
+                'response_type': (CreateOfferRuleRunNowResponse,),
+                'auth': [
+                    'PersonalAccessToken'
+                ],
+                'endpoint_path': '/v1/offer-rules/run-now',
+                'operation_id': 'create_offer_rule_run_now',
+                'http_method': 'POST',
+                'servers': None,
+            },
+            params_map={
+                'all': [
+                    'create_offer_rule_run_now_request',
+                ],
+                'required': [],
+                'nullable': [
+                ],
+                'enum': [
+                ],
+                'validation': [
+                ]
+            },
+            root_map={
+                'validations': {
+                },
+                'allowed_values': {
+                },
+                'openapi_types': {
+                    'create_offer_rule_run_now_request':
+                        (CreateOfferRuleRunNowRequest,),
+                },
+                'attribute_map': {
+                },
+                'location_map': {
+                    'create_offer_rule_run_now_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -831,6 +883,80 @@ class OffersApi(object):
         kwargs['id'] = \
             id
         return self.create_offer_rule_copy_endpoint.call_with_http_info(**kwargs)
+
+    def create_offer_rule_run_now(
+        self,
+        **kwargs
+    ):
+        """Run the offer rules now on the open incoming offers: a preview, or with `confirm: true` the answers.  # noqa: E501
+
+        Each open offer (a thread with a pending offer; `conversationIds` narrows it, at most 50 per call) is answered by the seller’s active \"Answer offers automatically\" workflow steps, with the seller’s offer floor and break-even guard. Without `confirm` nothing is sent: `results` says per offer what would happen (`action` accept, counter at `counterCents`, decline, or none with the `reason`). With `confirm: true` the answers go to the marketplaces and `sent` says which went out.  # noqa: E501
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.create_offer_rule_run_now(async_req=True)
+        >>> result = thread.get()
+
+
+        Keyword Args:
+            create_offer_rule_run_now_request (CreateOfferRuleRunNowRequest): [optional]
+            _return_http_data_only (bool): response data without head status
+                code and headers. Default is True.
+            _preload_content (bool): if False, the urllib3.HTTPResponse object
+                will be returned without reading/decoding response data.
+                Default is True.
+            _request_timeout (int/float/tuple): timeout setting for this request. If
+                one number provided, it will be total request timeout. It can also
+                be a pair (tuple) of (connection, read) timeouts.
+                Default is None.
+            _check_input_type (bool): specifies if type checking
+                should be done one the data sent to the server.
+                Default is True.
+            _check_return_type (bool): specifies if type checking
+                should be done one the data received from the server.
+                Default is True.
+            _spec_property_naming (bool): True if the variable names in the input data
+                are serialized names, as specified in the OpenAPI document.
+                False if the variable names in the input data
+                are pythonic names, e.g. snake case (default)
+            _content_type (str/None): force body content-type.
+                Default is None and content-type will be predicted by allowed
+                content-types and body.
+            _host_index (int/None): specifies the index of the server
+                that we want to use.
+                Default is read from the configuration.
+            async_req (bool): execute request asynchronously
+
+        Returns:
+            CreateOfferRuleRunNowResponse
+                If the method is called asynchronously, returns the request
+                thread.
+        """
+        kwargs['async_req'] = kwargs.get(
+            'async_req', False
+        )
+        kwargs['_return_http_data_only'] = kwargs.get(
+            '_return_http_data_only', True
+        )
+        kwargs['_preload_content'] = kwargs.get(
+            '_preload_content', True
+        )
+        kwargs['_request_timeout'] = kwargs.get(
+            '_request_timeout', None
+        )
+        kwargs['_check_input_type'] = kwargs.get(
+            '_check_input_type', True
+        )
+        kwargs['_check_return_type'] = kwargs.get(
+            '_check_return_type', True
+        )
+        kwargs['_spec_property_naming'] = kwargs.get(
+            '_spec_property_naming', False
+        )
+        kwargs['_content_type'] = kwargs.get(
+            '_content_type')
+        kwargs['_host_index'] = kwargs.get('_host_index')
+        return self.create_offer_rule_run_now_endpoint.call_with_http_info(**kwargs)
 
     def delete_offer_rule(
         self,

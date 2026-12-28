@@ -56,10 +56,10 @@ class CreateBuyerAgentSessionActResponseQuotePriceCheck(ModelNormal):
 
     allowed_values = {
         ('verdict',): {
-            'GOOD': "good",
+            'GREAT': "great",
             'FAIR': "fair",
             'HIGH': "high",
-            'GREAT': "great",
+            'GOOD': "good",
         },
     }
 

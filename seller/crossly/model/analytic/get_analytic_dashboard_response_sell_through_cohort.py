@@ -32,10 +32,10 @@ from crossly.exceptions import ApiAttributeError
 def lazy_import():
     from crossly.model.listing.create_listing_tag_rename_request import CreateListingTagRenameRequest
     from crossly.model.analytic.get_analytic_dashboard_response_sell_through_cohort_prev import GetAnalyticDashboardResponseSellThroughCohortPrev
-    from crossly.model.analytic.get_analytic_offer_response_data_kpis_offers_delta import GetAnalyticOfferResponseDataKpisOffersDelta
+    from crossly.model.analytic.get_analytic_offer_response_data_kpis_offer_accept_rate_delta import GetAnalyticOfferResponseDataKpisOfferAcceptRateDelta
     globals()['CreateListingTagRenameRequest'] = CreateListingTagRenameRequest
     globals()['GetAnalyticDashboardResponseSellThroughCohortPrev'] = GetAnalyticDashboardResponseSellThroughCohortPrev
-    globals()['GetAnalyticOfferResponseDataKpisOffersDelta'] = GetAnalyticOfferResponseDataKpisOffersDelta
+    globals()['GetAnalyticOfferResponseDataKpisOfferAcceptRateDelta'] = GetAnalyticOfferResponseDataKpisOfferAcceptRateDelta
 
 
 class GetAnalyticDashboardResponseSellThroughCohort(ModelNormal):
@@ -89,7 +89,7 @@ class GetAnalyticDashboardResponseSellThroughCohort(ModelNormal):
             'sold': (float,),  # noqa: E501
             'n': (float,),  # noqa: E501
             'immature': (float,),  # noqa: E501
-            'delta': (GetAnalyticOfferResponseDataKpisOffersDelta,),  # noqa: E501
+            'delta': (GetAnalyticOfferResponseDataKpisOfferAcceptRateDelta,),  # noqa: E501
             'rate': (float, none_type,),  # noqa: E501
             'prev': (GetAnalyticDashboardResponseSellThroughCohortPrev,),  # noqa: E501
         }
@@ -126,7 +126,7 @@ class GetAnalyticDashboardResponseSellThroughCohort(ModelNormal):
             sold (float):
             n (float):
             immature (float):
-            delta (GetAnalyticOfferResponseDataKpisOffersDelta):
+            delta (GetAnalyticOfferResponseDataKpisOfferAcceptRateDelta):
 
         Keyword Args:
             _check_type (bool): if True, values for parameters in openapi_types
@@ -223,7 +223,7 @@ class GetAnalyticDashboardResponseSellThroughCohort(ModelNormal):
             sold (float):
             n (float):
             immature (float):
-            delta (GetAnalyticOfferResponseDataKpisOffersDelta):
+            delta (GetAnalyticOfferResponseDataKpisOfferAcceptRateDelta):
 
         Keyword Args:
             _check_type (bool): if True, values for parameters in openapi_types

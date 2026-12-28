@@ -64,10 +64,10 @@ class ListVaultMarketPositionsRiskItem(ModelNormal):
             'LONG': "long",
         },
         ('tier',): {
+            'THIN': "thin",
             'CLOSED': "closed",
             'STANDARD': "standard",
             'DEEP': "deep",
-            'THIN': "thin",
         },
         ('margin_state',): {
             'None': None,

@@ -5,6 +5,7 @@ All URIs are relative to *https://crossly.net/api*
 Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**create_buyer_activity**](BuyerApi.md#create_buyer_activity) | **POST** /v1/buyer/activity | Report an item your user is looking at, and get our answer.
+[**create_buyer_appointment_cancel**](BuyerApi.md#create_buyer_appointment_cancel) | **POST** /v1/buyer/appointments/{id}/cancel | Cancel one of your upcoming appointments.
 [**create_buyer_auction_bid**](BuyerApi.md#create_buyer_auction_bid) | **POST** /v1/buyer/auctions/{slug}/bids | Place a bid, optionally with a proxy maximum. A WINNING BID IS CHARGED AUTOMATICALLY.
 [**create_buyer_auction_pay**](BuyerApi.md#create_buyer_auction_pay) | **POST** /v1/buyer/auctions/{slug}/pay | Pay for an auction you won whose automatic charge did not go through.
 [**create_buyer_auction_retract**](BuyerApi.md#create_buyer_auction_retract) | **POST** /v1/buyer/auctions/{slug}/retract | Retract your bids under eBay’s rules — a typo, a changed listing, or an unreachable seller.
@@ -31,7 +32,7 @@ Method | HTTP request | Description
 [**create_buyer_company_member**](BuyerApi.md#create_buyer_company_member) | **POST** /v1/buyer/company/members | Invite a teammate by email (owner): role owner | buyer | accounts_payable | viewer, approvalLimitCents for a buyer (orders above it need an approval).
 [**create_buyer_conversation_invite**](BuyerApi.md#create_buyer_conversation_invite) | **POST** /v1/buyer/conversations/{id}/invite | Invite a friend into a chat with a seller: a single-use link (7 days) that makes whoever opens it a guest who can read and post. Only the thread’s buyer can invite; at most 5 guests.
 [**create_buyer_conversation_join**](BuyerApi.md#create_buyer_conversation_join) | **POST** /v1/buyer/conversations/join/{token} | Join a chat you were invited into, as a guest.
-[**create_buyer_event_rsvp**](BuyerApi.md#create_buyer_event_rsvp) | **POST** /v1/buyer/events/{slug}/rsvp | RSVP to an event: going (counts against its capacity) or interested.
+[**create_buyer_event_rsvp**](BuyerApi.md#create_buyer_event_rsvp) | **POST** /v1/buyer/events/{slug}/rsvp | RSVP to an event: going (counts against its capacity) or interested. A repeating event takes RSVPs per date: pass occurrence (one of the occurrences[].startsAt); default the next date.
 [**create_buyer_feedback**](BuyerApi.md#create_buyer_feedback) | **POST** /v1/buyer/feedback | Leave feedback on up to 25 orders at once, with optional detailed seller ratings.
 [**create_buyer_fit_ref**](BuyerApi.md#create_buyer_fit_ref) | **POST** /v1/buyer/fit/refs | Save a reference garment (flat measurements, inches) to compare listings against.
 [**create_buyer_following_seller_seen**](BuyerApi.md#create_buyer_following_seller_seen) | **POST** /v1/buyer/following/sellers/seen | Clear the \&quot;new listings\&quot; count on a followed seller, or on all of them.
@@ -112,7 +113,7 @@ Method | HTTP request | Description
 [**delete_buyer_company_member**](BuyerApi.md#delete_buyer_company_member) | **DELETE** /v1/buyer/company/members/{id} | Remove a member or cancel an invite (owner), or leave the company (your own member id).
 [**delete_buyer_conversation_guest**](BuyerApi.md#delete_buyer_conversation_guest) | **DELETE** /v1/buyer/conversations/{id}/guests/{userId} | Remove a guest (the thread’s buyer), or leave (a guest, with your own user id).
 [**delete_buyer_creation_review**](BuyerApi.md#delete_buyer_creation_review) | **DELETE** /v1/buyer/creations/{format}/{id}/review | Remove your review of a creation (its vote leaves the rating with it).
-[**delete_buyer_event_rsvp**](BuyerApi.md#delete_buyer_event_rsvp) | **DELETE** /v1/buyer/events/{slug}/rsvp | Take back your RSVP.
+[**delete_buyer_event_rsvp**](BuyerApi.md#delete_buyer_event_rsvp) | **DELETE** /v1/buyer/events/{slug}/rsvp | Take back your RSVP: for one date (?occurrence&#x3D;), or every date still ahead.
 [**delete_buyer_fit_ref**](BuyerApi.md#delete_buyer_fit_ref) | **DELETE** /v1/buyer/fit/refs/{id} | Delete a reference garment.
 [**delete_buyer_home_guestbook**](BuyerApi.md#delete_buyer_home_guestbook) | **DELETE** /v1/buyer/home/guestbook/{id} | Hide a line from your home’s guestbook.
 [**delete_buyer_market_bid**](BuyerApi.md#delete_buyer_market_bid) | **DELETE** /v1/buyer/market/bids/{id} | Cancel a resting market bid.
@@ -130,6 +131,7 @@ Method | HTTP request | Description
 [**delete_buyer_wishlist**](BuyerApi.md#delete_buyer_wishlist) | **DELETE** /v1/buyer/wishlists/{id} | Delete a wishlist and everything on it.
 [**delete_buyer_wishlist_item**](BuyerApi.md#delete_buyer_wishlist_item) | **DELETE** /v1/buyer/wishlists/{id}/items/{slug} | Take a listing off a wishlist.
 [**delete_buyer_wishlist_member**](BuyerApi.md#delete_buyer_wishlist_member) | **DELETE** /v1/buyer/wishlists/{id}/members/{userId} | Remove a co-editor (the owner), or leave a list shared with you (your own user id).
+[**get_buyer_appointment**](BuyerApi.md#get_buyer_appointment) | **GET** /v1/buyer/appointments | Your appointments with stores: upcoming (soonest first) and past (latest first).
 [**get_buyer_auction_me**](BuyerApi.md#get_buyer_auction_me) | **GET** /v1/buyer/auctions/{slug}/me | Where you stand in one auction — your max, leading, won, must you pay.
 [**get_buyer_badge**](BuyerApi.md#get_buyer_badge) | **GET** /v1/buyer/badges | The counts behind the account badge — unread messages, offers waiting, orders to review.
 [**get_buyer_board**](BuyerApi.md#get_buyer_board) | **GET** /v1/buyer/boards/{id} | One of your boards with its layout: each item’s x, y and width as fractions of the board, and stacking order.
@@ -396,6 +398,102 @@ Name | Type | Description  | Notes
 ### Return type
 
 **CreateBuyerActivityResponse**
+
+### Authorization
+
+[BuyerOAuth](../README.md#BuyerOAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**400** | Error |  -  |
+**401** | Error |  -  |
+**403** | Error |  -  |
+**404** | Error |  -  |
+**429** | Error |  -  |
+**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **create_buyer_appointment_cancel**
+> BuyerResponse create_buyer_appointment_cancel(id)
+
+Cancel one of your upcoming appointments.
+
+### Example
+
+* Bearer Authentication (BuyerOAuth):
+
+```python
+import time
+import crossly_buyer
+from crossly_buyer.api import buyer_api
+from crossly_buyer.model.common.create_buyer_appointment_cancel_request import CreateBuyerAppointmentCancelRequest
+from crossly_buyer.model.common.buyer_response import BuyerResponse
+from crossly_buyer.model.common.error import Error
+from pprint import pprint
+# Defining the host is optional and defaults to https://crossly.net/api
+# See configuration.py for a list of all supported configuration parameters.
+configuration = crossly_buyer.Configuration(
+    host = "https://crossly.net/api"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure Bearer authorization: BuyerOAuth
+configuration = crossly_buyer.Configuration(
+    access_token = 'YOUR_BEARER_TOKEN'
+)
+
+# Enter a context with an instance of the API client
+with crossly_buyer.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = buyer_api.BuyerApi(api_client)
+    id = "id_example" # str | 
+    create_buyer_appointment_cancel_request = CreateBuyerAppointmentCancelRequest(
+        reason="reason_example",
+    ) # CreateBuyerAppointmentCancelRequest |  (optional)
+
+    # example passing only required values which don't have defaults set
+    try:
+        # Cancel one of your upcoming appointments.
+        api_response = api_instance.create_buyer_appointment_cancel(id)
+        pprint(api_response)
+    except crossly_buyer.ApiException as e:
+        print("Exception when calling BuyerApi->create_buyer_appointment_cancel: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Cancel one of your upcoming appointments.
+        api_response = api_instance.create_buyer_appointment_cancel(id, create_buyer_appointment_cancel_request=create_buyer_appointment_cancel_request)
+        pprint(api_response)
+    except crossly_buyer.ApiException as e:
+        print("Exception when calling BuyerApi->create_buyer_appointment_cancel: %s\n" % e)
+```
+
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **str**|  |
+ **create_buyer_appointment_cancel_request** | **CreateBuyerAppointmentCancelRequest**|  | [optional]
+
+### Return type
+
+**BuyerResponse**
 
 ### Authorization
 
@@ -1948,7 +2046,7 @@ with crossly_buyer.ApiClient(configuration) as api_client:
         ),
         address_id="address_id_example",
         damage_waiver=True,
-        fulfilment="ship",
+        fulfilment="pickup",
         code="code_example",
     ) # CreateBuyerCatalogListingRentalRequest | 
 
@@ -2050,7 +2148,7 @@ with crossly_buyer.ApiClient(configuration) as api_client:
         ),
         address_id="address_id_example",
         damage_waiver=True,
-        fulfilment="ship",
+        fulfilment="pickup",
         code="code_example",
     ) # CreateBuyerCatalogListingRentalRequest | 
 
@@ -2678,7 +2776,7 @@ Name | Type | Description  | Notes
 # **create_buyer_event_rsvp**
 > CreateBuyerEventRsvpResponse create_buyer_event_rsvp(slug)
 
-RSVP to an event: going (counts against its capacity) or interested.
+RSVP to an event: going (counts against its capacity) or interested. A repeating event takes RSVPs per date: pass occurrence (one of the occurrences[].startsAt); default the next date.
 
 ### Example
 
@@ -2715,11 +2813,12 @@ with crossly_buyer.ApiClient(configuration) as api_client:
     slug = "slug_example" # str | 
     create_buyer_event_rsvp_request = CreateBuyerEventRsvpRequest(
         status="going",
+        occurrence="occurrence_example",
     ) # CreateBuyerEventRsvpRequest |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
-        # RSVP to an event: going (counts against its capacity) or interested.
+        # RSVP to an event: going (counts against its capacity) or interested. A repeating event takes RSVPs per date: pass occurrence (one of the occurrences[].startsAt); default the next date.
         api_response = api_instance.create_buyer_event_rsvp(slug)
         pprint(api_response)
     except crossly_buyer.ApiException as e:
@@ -2728,7 +2827,7 @@ with crossly_buyer.ApiClient(configuration) as api_client:
     # example passing only required values which don't have defaults set
     # and optional values
     try:
-        # RSVP to an event: going (counts against its capacity) or interested.
+        # RSVP to an event: going (counts against its capacity) or interested. A repeating event takes RSVPs per date: pass occurrence (one of the occurrences[].startsAt); default the next date.
         api_response = api_instance.create_buyer_event_rsvp(slug, create_buyer_event_rsvp_request=create_buyer_event_rsvp_request)
         pprint(api_response)
     except crossly_buyer.ApiException as e:
@@ -9527,7 +9626,7 @@ Name | Type | Description  | Notes
 # **delete_buyer_event_rsvp**
 > BuyerResponse delete_buyer_event_rsvp(slug)
 
-Take back your RSVP.
+Take back your RSVP: for one date (?occurrence=), or every date still ahead.
 
 ### Example
 
@@ -9561,11 +9660,21 @@ with crossly_buyer.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = buyer_api.BuyerApi(api_client)
     slug = "slug_example" # str | 
+    occurrence = "occurrence_example" # str |  (optional)
 
     # example passing only required values which don't have defaults set
     try:
-        # Take back your RSVP.
+        # Take back your RSVP: for one date (?occurrence=), or every date still ahead.
         api_response = api_instance.delete_buyer_event_rsvp(slug)
+        pprint(api_response)
+    except crossly_buyer.ApiException as e:
+        print("Exception when calling BuyerApi->delete_buyer_event_rsvp: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Take back your RSVP: for one date (?occurrence=), or every date still ahead.
+        api_response = api_instance.delete_buyer_event_rsvp(slug, occurrence=occurrence)
         pprint(api_response)
     except crossly_buyer.ApiException as e:
         print("Exception when calling BuyerApi->delete_buyer_event_rsvp: %s\n" % e)
@@ -9577,6 +9686,7 @@ with crossly_buyer.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **slug** | **str**|  |
+ **occurrence** | **str**|  | [optional]
 
 ### Return type
 
@@ -10979,6 +11089,84 @@ Name | Type | Description  | Notes
 ### Return type
 
 **BuyerResponse**
+
+### Authorization
+
+[BuyerOAuth](../README.md#BuyerOAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**400** | Error |  -  |
+**401** | Error |  -  |
+**403** | Error |  -  |
+**404** | Error |  -  |
+**429** | Error |  -  |
+**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **get_buyer_appointment**
+> GetBuyerAppointmentResponse get_buyer_appointment()
+
+Your appointments with stores: upcoming (soonest first) and past (latest first).
+
+### Example
+
+* Bearer Authentication (BuyerOAuth):
+
+```python
+import time
+import crossly_buyer
+from crossly_buyer.api import buyer_api
+from crossly_buyer.model.common.get_buyer_appointment_response import GetBuyerAppointmentResponse
+from crossly_buyer.model.common.error import Error
+from pprint import pprint
+# Defining the host is optional and defaults to https://crossly.net/api
+# See configuration.py for a list of all supported configuration parameters.
+configuration = crossly_buyer.Configuration(
+    host = "https://crossly.net/api"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure Bearer authorization: BuyerOAuth
+configuration = crossly_buyer.Configuration(
+    access_token = 'YOUR_BEARER_TOKEN'
+)
+
+# Enter a context with an instance of the API client
+with crossly_buyer.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = buyer_api.BuyerApi(api_client)
+
+    # example, this endpoint has no required or optional parameters
+    try:
+        # Your appointments with stores: upcoming (soonest first) and past (latest first).
+        api_response = api_instance.get_buyer_appointment()
+        pprint(api_response)
+    except crossly_buyer.ApiException as e:
+        print("Exception when calling BuyerApi->get_buyer_appointment: %s\n" % e)
+```
+
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+**GetBuyerAppointmentResponse**
 
 ### Authorization
 

@@ -58,9 +58,9 @@ class GetStorefrontProfileResponseDataProfileBlocks(ModelNormal):
         ('kind',): {
             'EVENTS': "events",
             'SHELVES': "shelves",
+            'POLICIES': "policies",
             'ABOUT': "about",
             'REVIEWS': "reviews",
-            'POLICIES': "policies",
             'CLUB': "club",
             'LOOKBOOKS': "lookbooks",
             'HIGHLIGHTS': "highlights",

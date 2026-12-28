@@ -56,9 +56,9 @@ class UpdatePolicyPresetApplicationRequestApplications(ModelNormal):
 
     allowed_values = {
         ('mode',): {
+            'MARKETPLACE': "marketplace",
             'PUSH': "push",
             'OFF': "off",
-            'MARKETPLACE': "marketplace",
         },
     }
 

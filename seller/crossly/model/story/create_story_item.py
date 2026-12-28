@@ -78,8 +78,8 @@ class CreateStoryItem(ModelNormal):
             'id': (str,),  # noqa: E501
             'created_at': (datetime,),  # noqa: E501
             'expires_at': (datetime,),  # noqa: E501
-            'seller_user_id': (str,),  # noqa: E501
             'position': (float,),  # noqa: E501
+            'seller_user_id': (str,),  # noqa: E501
             'view_count': (float,),  # noqa: E501
             'audience': (str,),  # noqa: E501
             'media_url': (str,),  # noqa: E501
@@ -101,8 +101,8 @@ class CreateStoryItem(ModelNormal):
         'id': 'id',  # noqa: E501
         'created_at': 'createdAt',  # noqa: E501
         'expires_at': 'expiresAt',  # noqa: E501
-        'seller_user_id': 'sellerUserId',  # noqa: E501
         'position': 'position',  # noqa: E501
+        'seller_user_id': 'sellerUserId',  # noqa: E501
         'view_count': 'viewCount',  # noqa: E501
         'audience': 'audience',  # noqa: E501
         'media_url': 'mediaUrl',  # noqa: E501
@@ -122,15 +122,15 @@ class CreateStoryItem(ModelNormal):
 
     @classmethod
     @convert_js_args_to_python_args
-    def _from_openapi_data(cls, id, created_at, expires_at, seller_user_id, position, view_count, audience, media_url, fit, media_kind, *args, **kwargs):  # noqa: E501
+    def _from_openapi_data(cls, id, created_at, expires_at, position, seller_user_id, view_count, audience, media_url, fit, media_kind, *args, **kwargs):  # noqa: E501
         """CreateStoryItem - a model defined in OpenAPI
 
         Args:
             id (str):
             created_at (datetime):
             expires_at (datetime):
-            seller_user_id (str):
             position (float):
+            seller_user_id (str):
             view_count (float):
             audience (str):
             media_url (str):
@@ -203,8 +203,8 @@ class CreateStoryItem(ModelNormal):
         self.id = id
         self.created_at = created_at
         self.expires_at = expires_at
-        self.seller_user_id = seller_user_id
         self.position = position
+        self.seller_user_id = seller_user_id
         self.view_count = view_count
         self.audience = audience
         self.media_url = media_url
@@ -230,15 +230,15 @@ class CreateStoryItem(ModelNormal):
     ])
 
     @convert_js_args_to_python_args
-    def __init__(self, id, created_at, expires_at, seller_user_id, position, view_count, audience, media_url, fit, media_kind, *args, **kwargs):  # noqa: E501
+    def __init__(self, id, created_at, expires_at, position, seller_user_id, view_count, audience, media_url, fit, media_kind, *args, **kwargs):  # noqa: E501
         """CreateStoryItem - a model defined in OpenAPI
 
         Args:
             id (str):
             created_at (datetime):
             expires_at (datetime):
-            seller_user_id (str):
             position (float):
+            seller_user_id (str):
             view_count (float):
             audience (str):
             media_url (str):
@@ -309,8 +309,8 @@ class CreateStoryItem(ModelNormal):
         self.id = id
         self.created_at = created_at
         self.expires_at = expires_at
-        self.seller_user_id = seller_user_id
         self.position = position
+        self.seller_user_id = seller_user_id
         self.view_count = view_count
         self.audience = audience
         self.media_url = media_url

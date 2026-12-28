@@ -56,9 +56,9 @@ class GetPolicyPresetResponseApplicationsResolved(ModelNormal):
 
     allowed_values = {
         ('mode',): {
+            'MARKETPLACE': "marketplace",
             'PUSH': "push",
             'OFF': "off",
-            'MARKETPLACE': "marketplace",
         },
         ('source',): {
             'NONE': "none",

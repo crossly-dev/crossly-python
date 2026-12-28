@@ -56,13 +56,13 @@ class GetEventPolicyResponseDataRules(ModelNormal):
 
     allowed_values = {
         ('scope',): {
-            'APP': "app",
             'PLATFORM': "platform",
+            'APP': "app",
             'GLOBAL': "global",
         },
         ('event',): {
-            'SALE': "sale",
             'MESSAGE': "message",
+            'SALE': "sale",
             'REFUNDED': "refunded",
             'OFFER': "offer",
             'ORDER_CANCELLED': "order_cancelled",
@@ -74,15 +74,15 @@ class GetEventPolicyResponseDataRules(ModelNormal):
             'LISTING_ENDED': "listing_ended",
         },
         ('ownership',): {
-            'CROSSLY': "crossly",
             'IMPORTED': "imported",
+            'CROSSLY': "crossly",
             'OTHER_TOOL': "other_tool",
             'APP_MANAGED': "app_managed",
             'UNTRACKED': "untracked",
         },
         ('action',): {
-            'RECORD': "record",
             'IGNORE': "ignore",
+            'RECORD': "record",
             'NOTIFY': "notify",
             'REVIEW': "review",
             'MARK_ENDED': "mark_ended",

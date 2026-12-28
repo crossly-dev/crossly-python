@@ -80,12 +80,12 @@ class UpdateRentalOfferResponseData(ModelNormal):
         """
         lazy_import()
         return {
+            'options': ({str: (bool, date, datetime, dict, float, int, list, str, none_type)},),  # noqa: E501
             'active': (bool,),  # noqa: E501
             'created_at': (datetime,),  # noqa: E501
             'updated_at': (datetime,),  # noqa: E501
             'quantity': (float,),  # noqa: E501
             'platform_listing_id': (str,),  # noqa: E501
-            'options': ({str: (bool, date, datetime, dict, float, int, list, str, none_type)},),  # noqa: E501
             'seller_user_id': (str,),  # noqa: E501
             'deposit_cents': (float,),  # noqa: E501
             'min_days': (float,),  # noqa: E501
@@ -106,12 +106,12 @@ class UpdateRentalOfferResponseData(ModelNormal):
 
 
     attribute_map = {
+        'options': 'options',  # noqa: E501
         'active': 'active',  # noqa: E501
         'created_at': 'createdAt',  # noqa: E501
         'updated_at': 'updatedAt',  # noqa: E501
         'quantity': 'quantity',  # noqa: E501
         'platform_listing_id': 'platformListingId',  # noqa: E501
-        'options': 'options',  # noqa: E501
         'seller_user_id': 'sellerUserId',  # noqa: E501
         'deposit_cents': 'depositCents',  # noqa: E501
         'min_days': 'minDays',  # noqa: E501
@@ -133,16 +133,16 @@ class UpdateRentalOfferResponseData(ModelNormal):
 
     @classmethod
     @convert_js_args_to_python_args
-    def _from_openapi_data(cls, active, created_at, updated_at, quantity, platform_listing_id, options, seller_user_id, deposit_cents, min_days, max_days, daily_cents, buffer_days, rent_only, require_approval, blackout_ranges, *args, **kwargs):  # noqa: E501
+    def _from_openapi_data(cls, options, active, created_at, updated_at, quantity, platform_listing_id, seller_user_id, deposit_cents, min_days, max_days, daily_cents, buffer_days, rent_only, require_approval, blackout_ranges, *args, **kwargs):  # noqa: E501
         """UpdateRentalOfferResponseData - a model defined in OpenAPI
 
         Args:
+            options ({str: (bool, date, datetime, dict, float, int, list, str, none_type)}):
             active (bool):
             created_at (datetime):
             updated_at (datetime):
             quantity (float):
             platform_listing_id (str):
-            options ({str: (bool, date, datetime, dict, float, int, list, str, none_type)}):
             seller_user_id (str):
             deposit_cents (float):
             min_days (float):
@@ -214,12 +214,12 @@ class UpdateRentalOfferResponseData(ModelNormal):
         self._configuration = _configuration
         self._visited_composed_classes = _visited_composed_classes + (self.__class__,)
 
+        self.options = options
         self.active = active
         self.created_at = created_at
         self.updated_at = updated_at
         self.quantity = quantity
         self.platform_listing_id = platform_listing_id
-        self.options = options
         self.seller_user_id = seller_user_id
         self.deposit_cents = deposit_cents
         self.min_days = min_days
@@ -249,16 +249,16 @@ class UpdateRentalOfferResponseData(ModelNormal):
     ])
 
     @convert_js_args_to_python_args
-    def __init__(self, active, created_at, updated_at, quantity, platform_listing_id, options, seller_user_id, deposit_cents, min_days, max_days, daily_cents, buffer_days, rent_only, require_approval, blackout_ranges, *args, **kwargs):  # noqa: E501
+    def __init__(self, options, active, created_at, updated_at, quantity, platform_listing_id, seller_user_id, deposit_cents, min_days, max_days, daily_cents, buffer_days, rent_only, require_approval, blackout_ranges, *args, **kwargs):  # noqa: E501
         """UpdateRentalOfferResponseData - a model defined in OpenAPI
 
         Args:
+            options ({str: (bool, date, datetime, dict, float, int, list, str, none_type)}):
             active (bool):
             created_at (datetime):
             updated_at (datetime):
             quantity (float):
             platform_listing_id (str):
-            options ({str: (bool, date, datetime, dict, float, int, list, str, none_type)}):
             seller_user_id (str):
             deposit_cents (float):
             min_days (float):
@@ -328,12 +328,12 @@ class UpdateRentalOfferResponseData(ModelNormal):
         self._configuration = _configuration
         self._visited_composed_classes = _visited_composed_classes + (self.__class__,)
 
+        self.options = options
         self.active = active
         self.created_at = created_at
         self.updated_at = updated_at
         self.quantity = quantity
         self.platform_listing_id = platform_listing_id
-        self.options = options
         self.seller_user_id = seller_user_id
         self.deposit_cents = deposit_cents
         self.min_days = min_days

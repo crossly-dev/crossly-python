@@ -62,8 +62,8 @@ class CreateBulkBatchItemBulkRequestPatch(ModelNormal):
         ('identify_route',): {
             'None': None,
             'MAGIC': "magic",
-            'MARKET': "market",
             'AUTO': "auto",
+            'MARKET': "market",
         },
     }
 

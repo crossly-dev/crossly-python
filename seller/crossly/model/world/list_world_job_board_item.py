@@ -107,14 +107,14 @@ class ListWorldJobBoardItem(ModelNormal):
         return {
             'employer': (ListWorldJobBoardItemEmployer,),  # noqa: E501
             'open_seats': (float,),  # noqa: E501
+            'status': (str,),  # noqa: E501
             'id': (str,),  # noqa: E501
             'created_at': (str,),  # noqa: E501
-            'status': (str,),  # noqa: E501
-            'role': (str,),  # noqa: E501
             'title': (str,),  # noqa: E501
+            'target': (WorldStaffPostingResponseDataTarget,),  # noqa: E501
+            'role': (str,),  # noqa: E501
             'ends_at': (str,),  # noqa: E501
             'visibility': (str,),  # noqa: E501
-            'target': (WorldStaffPostingResponseDataTarget,),  # noqa: E501
             'starts_at': (str,),  # noqa: E501
             'timezone': (str,),  # noqa: E501
             'recurrence': (WorldStaffPostingResponseDataRecurrence,),  # noqa: E501
@@ -139,14 +139,14 @@ class ListWorldJobBoardItem(ModelNormal):
     attribute_map = {
         'employer': 'employer',  # noqa: E501
         'open_seats': 'openSeats',  # noqa: E501
+        'status': 'status',  # noqa: E501
         'id': 'id',  # noqa: E501
         'created_at': 'createdAt',  # noqa: E501
-        'status': 'status',  # noqa: E501
-        'role': 'role',  # noqa: E501
         'title': 'title',  # noqa: E501
+        'target': 'target',  # noqa: E501
+        'role': 'role',  # noqa: E501
         'ends_at': 'endsAt',  # noqa: E501
         'visibility': 'visibility',  # noqa: E501
-        'target': 'target',  # noqa: E501
         'starts_at': 'startsAt',  # noqa: E501
         'timezone': 'timezone',  # noqa: E501
         'recurrence': 'recurrence',  # noqa: E501
@@ -170,20 +170,20 @@ class ListWorldJobBoardItem(ModelNormal):
 
     @classmethod
     @convert_js_args_to_python_args
-    def _from_openapi_data(cls, employer, open_seats, id, created_at, status, role, title, ends_at, visibility, target, starts_at, timezone, recurrence, check_in, pay, no_show, required_badges, max_staff, *args, **kwargs):  # noqa: E501
+    def _from_openapi_data(cls, employer, open_seats, status, id, created_at, title, target, role, ends_at, visibility, starts_at, timezone, recurrence, check_in, pay, no_show, required_badges, max_staff, *args, **kwargs):  # noqa: E501
         """ListWorldJobBoardItem - a model defined in OpenAPI
 
         Args:
             employer (ListWorldJobBoardItemEmployer):
             open_seats (float):
+            status (str):
             id (str):
             created_at (str):
-            status (str):
-            role (str):
             title (str):
+            target (WorldStaffPostingResponseDataTarget):
+            role (str):
             ends_at (str):
             visibility (str):
-            target (WorldStaffPostingResponseDataTarget):
             starts_at (str):
             timezone (str):
             recurrence (WorldStaffPostingResponseDataRecurrence):
@@ -259,14 +259,14 @@ class ListWorldJobBoardItem(ModelNormal):
 
         self.employer = employer
         self.open_seats = open_seats
+        self.status = status
         self.id = id
         self.created_at = created_at
-        self.status = status
-        self.role = role
         self.title = title
+        self.target = target
+        self.role = role
         self.ends_at = ends_at
         self.visibility = visibility
-        self.target = target
         self.starts_at = starts_at
         self.timezone = timezone
         self.recurrence = recurrence
@@ -295,20 +295,20 @@ class ListWorldJobBoardItem(ModelNormal):
     ])
 
     @convert_js_args_to_python_args
-    def __init__(self, employer, open_seats, id, created_at, status, role, title, ends_at, visibility, target, starts_at, timezone, recurrence, check_in, pay, no_show, required_badges, max_staff, *args, **kwargs):  # noqa: E501
+    def __init__(self, employer, open_seats, status, id, created_at, title, target, role, ends_at, visibility, starts_at, timezone, recurrence, check_in, pay, no_show, required_badges, max_staff, *args, **kwargs):  # noqa: E501
         """ListWorldJobBoardItem - a model defined in OpenAPI
 
         Args:
             employer (ListWorldJobBoardItemEmployer):
             open_seats (float):
+            status (str):
             id (str):
             created_at (str):
-            status (str):
-            role (str):
             title (str):
+            target (WorldStaffPostingResponseDataTarget):
+            role (str):
             ends_at (str):
             visibility (str):
-            target (WorldStaffPostingResponseDataTarget):
             starts_at (str):
             timezone (str):
             recurrence (WorldStaffPostingResponseDataRecurrence):
@@ -382,14 +382,14 @@ class ListWorldJobBoardItem(ModelNormal):
 
         self.employer = employer
         self.open_seats = open_seats
+        self.status = status
         self.id = id
         self.created_at = created_at
-        self.status = status
-        self.role = role
         self.title = title
+        self.target = target
+        self.role = role
         self.ends_at = ends_at
         self.visibility = visibility
-        self.target = target
         self.starts_at = starts_at
         self.timezone = timezone
         self.recurrence = recurrence

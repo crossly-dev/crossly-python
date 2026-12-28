@@ -85,12 +85,12 @@ class GetVaultMarketPositionResponseAuctionsItem(ModelNormal):
                 and the value is attribute type.
         """
         return {
-            'id': (str,),  # noqa: E501
             'status': (str,),  # noqa: E501
+            'id': (str,),  # noqa: E501
             'kind': (str,),  # noqa: E501
+            'started_at': (datetime,),  # noqa: E501
             'ends_at': (datetime,),  # noqa: E501
             'reason': (str,),  # noqa: E501
-            'started_at': (datetime,),  # noqa: E501
             'price_cents': (bool, date, datetime, dict, float, int, list, str, none_type,),  # noqa: E501
             'position_id': (str,),  # noqa: E501
             'mark_cents': (bool, date, datetime, dict, float, int, list, str, none_type,),  # noqa: E501
@@ -108,12 +108,12 @@ class GetVaultMarketPositionResponseAuctionsItem(ModelNormal):
 
 
     attribute_map = {
-        'id': 'id',  # noqa: E501
         'status': 'status',  # noqa: E501
+        'id': 'id',  # noqa: E501
         'kind': 'kind',  # noqa: E501
+        'started_at': 'startedAt',  # noqa: E501
         'ends_at': 'endsAt',  # noqa: E501
         'reason': 'reason',  # noqa: E501
-        'started_at': 'startedAt',  # noqa: E501
         'price_cents': 'priceCents',  # noqa: E501
         'position_id': 'positionId',  # noqa: E501
         'mark_cents': 'markCents',  # noqa: E501
@@ -132,16 +132,16 @@ class GetVaultMarketPositionResponseAuctionsItem(ModelNormal):
 
     @classmethod
     @convert_js_args_to_python_args
-    def _from_openapi_data(cls, id, status, kind, ends_at, reason, started_at, price_cents, position_id, mark_cents, *args, **kwargs):  # noqa: E501
+    def _from_openapi_data(cls, status, id, kind, started_at, ends_at, reason, price_cents, position_id, mark_cents, *args, **kwargs):  # noqa: E501
         """GetVaultMarketPositionResponseAuctionsItem - a model defined in OpenAPI
 
         Args:
-            id (str):
             status (str):
+            id (str):
             kind (str):
+            started_at (datetime):
             ends_at (datetime):
             reason (str):
-            started_at (datetime):
             price_cents (bool, date, datetime, dict, float, int, list, str, none_type):
             position_id (str):
             mark_cents (bool, date, datetime, dict, float, int, list, str, none_type):
@@ -210,12 +210,12 @@ class GetVaultMarketPositionResponseAuctionsItem(ModelNormal):
         self._configuration = _configuration
         self._visited_composed_classes = _visited_composed_classes + (self.__class__,)
 
-        self.id = id
         self.status = status
+        self.id = id
         self.kind = kind
+        self.started_at = started_at
         self.ends_at = ends_at
         self.reason = reason
-        self.started_at = started_at
         self.price_cents = price_cents
         self.position_id = position_id
         self.mark_cents = mark_cents
@@ -239,16 +239,16 @@ class GetVaultMarketPositionResponseAuctionsItem(ModelNormal):
     ])
 
     @convert_js_args_to_python_args
-    def __init__(self, id, status, kind, ends_at, reason, started_at, price_cents, position_id, mark_cents, *args, **kwargs):  # noqa: E501
+    def __init__(self, status, id, kind, started_at, ends_at, reason, price_cents, position_id, mark_cents, *args, **kwargs):  # noqa: E501
         """GetVaultMarketPositionResponseAuctionsItem - a model defined in OpenAPI
 
         Args:
-            id (str):
             status (str):
+            id (str):
             kind (str):
+            started_at (datetime):
             ends_at (datetime):
             reason (str):
-            started_at (datetime):
             price_cents (bool, date, datetime, dict, float, int, list, str, none_type):
             position_id (str):
             mark_cents (bool, date, datetime, dict, float, int, list, str, none_type):
@@ -315,12 +315,12 @@ class GetVaultMarketPositionResponseAuctionsItem(ModelNormal):
         self._configuration = _configuration
         self._visited_composed_classes = _visited_composed_classes + (self.__class__,)
 
-        self.id = id
         self.status = status
+        self.id = id
         self.kind = kind
+        self.started_at = started_at
         self.ends_at = ends_at
         self.reason = reason
-        self.started_at = started_at
         self.price_cents = price_cents
         self.position_id = position_id
         self.mark_cents = mark_cents

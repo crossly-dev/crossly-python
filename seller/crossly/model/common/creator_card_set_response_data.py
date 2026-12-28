@@ -82,10 +82,10 @@ class CreatorCardSetResponseData(ModelNormal):
         """
         lazy_import()
         return {
+            'check': (CreatorCardSetResponseDataCheck,),  # noqa: E501
             'id': (str,),  # noqa: E501
             'name': (str,),  # noqa: E501
             'updated_at': (str,),  # noqa: E501
-            'check': (CreatorCardSetResponseDataCheck,),  # noqa: E501
             'game_id': (str,),  # noqa: E501
             'set_code': (str,),  # noqa: E501
             'draft': (CreatorCardSetResponseDataDraft,),  # noqa: E501
@@ -100,10 +100,10 @@ class CreatorCardSetResponseData(ModelNormal):
 
 
     attribute_map = {
+        'check': 'check',  # noqa: E501
         'id': 'id',  # noqa: E501
         'name': 'name',  # noqa: E501
         'updated_at': 'updatedAt',  # noqa: E501
-        'check': 'check',  # noqa: E501
         'game_id': 'gameId',  # noqa: E501
         'set_code': 'setCode',  # noqa: E501
         'draft': 'draft',  # noqa: E501
@@ -119,14 +119,14 @@ class CreatorCardSetResponseData(ModelNormal):
 
     @classmethod
     @convert_js_args_to_python_args
-    def _from_openapi_data(cls, id, name, updated_at, check, game_id, set_code, draft, *args, **kwargs):  # noqa: E501
+    def _from_openapi_data(cls, check, id, name, updated_at, game_id, set_code, draft, *args, **kwargs):  # noqa: E501
         """CreatorCardSetResponseData - a model defined in OpenAPI
 
         Args:
+            check (CreatorCardSetResponseDataCheck):
             id (str):
             name (str):
             updated_at (str):
-            check (CreatorCardSetResponseDataCheck):
             game_id (str):
             set_code (str):
             draft (CreatorCardSetResponseDataDraft):
@@ -192,10 +192,10 @@ class CreatorCardSetResponseData(ModelNormal):
         self._configuration = _configuration
         self._visited_composed_classes = _visited_composed_classes + (self.__class__,)
 
+        self.check = check
         self.id = id
         self.name = name
         self.updated_at = updated_at
-        self.check = check
         self.game_id = game_id
         self.set_code = set_code
         self.draft = draft
@@ -219,14 +219,14 @@ class CreatorCardSetResponseData(ModelNormal):
     ])
 
     @convert_js_args_to_python_args
-    def __init__(self, id, name, updated_at, check, game_id, set_code, draft, *args, **kwargs):  # noqa: E501
+    def __init__(self, check, id, name, updated_at, game_id, set_code, draft, *args, **kwargs):  # noqa: E501
         """CreatorCardSetResponseData - a model defined in OpenAPI
 
         Args:
+            check (CreatorCardSetResponseDataCheck):
             id (str):
             name (str):
             updated_at (str):
-            check (CreatorCardSetResponseDataCheck):
             game_id (str):
             set_code (str):
             draft (CreatorCardSetResponseDataDraft):
@@ -290,10 +290,10 @@ class CreatorCardSetResponseData(ModelNormal):
         self._configuration = _configuration
         self._visited_composed_classes = _visited_composed_classes + (self.__class__,)
 
+        self.check = check
         self.id = id
         self.name = name
         self.updated_at = updated_at
-        self.check = check
         self.game_id = game_id
         self.set_code = set_code
         self.draft = draft

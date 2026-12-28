@@ -66,8 +66,12 @@ class CreateListingBulkAutomationResponseData(ModelNormal):
         ('verb',): {
             'SHARE': "share",
             'RELIST': "relist",
+            'BUMP': "bump",
             'PRICE_DROP': "price_drop",
             'OFFER_LIKERS': "offer_likers",
+            'SHARE_PARTY': "share_party",
+            'FOLLOW_BACK': "follow_back",
+            'LIKE_BACK': "like_back",
         },
     }
 

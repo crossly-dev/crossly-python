@@ -80,12 +80,12 @@ class UpdateOrderResponse(ModelNormal):
         """
         lazy_import()
         return {
+            'status': (str,),  # noqa: E501
             'id': (str,),  # noqa: E501
+            'platform': (str,),  # noqa: E501
             'created_at': (datetime,),  # noqa: E501
             'updated_at': (datetime,),  # noqa: E501
             'user_id': (str,),  # noqa: E501
-            'platform': (str,),  # noqa: E501
-            'status': (str,),  # noqa: E501
             'quantity': (float,),  # noqa: E501
             'duties_cents': (float,),  # noqa: E501
             'sales_channel': (str,),  # noqa: E501
@@ -166,12 +166,12 @@ class UpdateOrderResponse(ModelNormal):
 
 
     attribute_map = {
+        'status': 'status',  # noqa: E501
         'id': 'id',  # noqa: E501
+        'platform': 'platform',  # noqa: E501
         'created_at': 'createdAt',  # noqa: E501
         'updated_at': 'updatedAt',  # noqa: E501
         'user_id': 'userId',  # noqa: E501
-        'platform': 'platform',  # noqa: E501
-        'status': 'status',  # noqa: E501
         'quantity': 'quantity',  # noqa: E501
         'duties_cents': 'dutiesCents',  # noqa: E501
         'sales_channel': 'salesChannel',  # noqa: E501
@@ -253,16 +253,16 @@ class UpdateOrderResponse(ModelNormal):
 
     @classmethod
     @convert_js_args_to_python_args
-    def _from_openapi_data(cls, id, created_at, updated_at, user_id, platform, status, quantity, duties_cents, sales_channel, channel, oversold_by, is_disputed, arrival_condition_photos, fulfillment_method, *args, **kwargs):  # noqa: E501
+    def _from_openapi_data(cls, status, id, platform, created_at, updated_at, user_id, quantity, duties_cents, sales_channel, channel, oversold_by, is_disputed, arrival_condition_photos, fulfillment_method, *args, **kwargs):  # noqa: E501
         """UpdateOrderResponse - a model defined in OpenAPI
 
         Args:
+            status (str):
             id (str):
+            platform (str):
             created_at (datetime):
             updated_at (datetime):
             user_id (str):
-            platform (str):
-            status (str):
             quantity (float):
             duties_cents (float):
             sales_channel (str):
@@ -394,12 +394,12 @@ class UpdateOrderResponse(ModelNormal):
         self._configuration = _configuration
         self._visited_composed_classes = _visited_composed_classes + (self.__class__,)
 
+        self.status = status
         self.id = id
+        self.platform = platform
         self.created_at = created_at
         self.updated_at = updated_at
         self.user_id = user_id
-        self.platform = platform
-        self.status = status
         self.quantity = quantity
         self.duties_cents = duties_cents
         self.sales_channel = sales_channel
@@ -428,16 +428,16 @@ class UpdateOrderResponse(ModelNormal):
     ])
 
     @convert_js_args_to_python_args
-    def __init__(self, id, created_at, updated_at, user_id, platform, status, quantity, duties_cents, sales_channel, channel, oversold_by, is_disputed, arrival_condition_photos, fulfillment_method, *args, **kwargs):  # noqa: E501
+    def __init__(self, status, id, platform, created_at, updated_at, user_id, quantity, duties_cents, sales_channel, channel, oversold_by, is_disputed, arrival_condition_photos, fulfillment_method, *args, **kwargs):  # noqa: E501
         """UpdateOrderResponse - a model defined in OpenAPI
 
         Args:
+            status (str):
             id (str):
+            platform (str):
             created_at (datetime):
             updated_at (datetime):
             user_id (str):
-            platform (str):
-            status (str):
             quantity (float):
             duties_cents (float):
             sales_channel (str):
@@ -567,12 +567,12 @@ class UpdateOrderResponse(ModelNormal):
         self._configuration = _configuration
         self._visited_composed_classes = _visited_composed_classes + (self.__class__,)
 
+        self.status = status
         self.id = id
+        self.platform = platform
         self.created_at = created_at
         self.updated_at = updated_at
         self.user_id = user_id
-        self.platform = platform
-        self.status = status
         self.quantity = quantity
         self.duties_cents = duties_cents
         self.sales_channel = sales_channel

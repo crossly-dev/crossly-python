@@ -247,7 +247,7 @@ with crossly.ApiClient(configuration) as api_client:
             "key": None,
         },
         current="current_example",
-        tone="minimal",
+        tone="friendly",
         variants=3.14,
         max_chars=3.14,
     ) # CreateAiCopyRequest |  (optional)

@@ -56,8 +56,8 @@ class GetWorldConventionHallResponseProblems(ModelNormal):
 
     allowed_values = {
         ('level',): {
-            'WARNING': "warning",
             'ERROR': "error",
+            'WARNING': "warning",
         },
     }
 

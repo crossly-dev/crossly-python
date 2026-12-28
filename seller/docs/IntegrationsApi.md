@@ -1544,7 +1544,7 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = integrations_api.IntegrationsApi(api_client)
     create_notification_integration_request = CreateNotificationIntegrationRequest(
-        provider="discord",
+        provider="webhook",
         name="name_example",
         enabled=True,
         config={
@@ -5505,7 +5505,7 @@ with crossly.ApiClient(configuration) as api_client:
     api_instance = integrations_api.IntegrationsApi(api_client)
     update_discord_alert_request = UpdateDiscordAlertRequest(
         muted=[
-            UpdateDiscordAlertRequestMutedItem("sale"),
+            UpdateDiscordAlertRequestMutedItem("message"),
         ],
         mode="daily",
         daily_hour=3.14,

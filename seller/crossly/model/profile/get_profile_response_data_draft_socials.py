@@ -56,11 +56,10 @@ class GetProfileResponseDataDraftSocials(ModelNormal):
 
     allowed_values = {
         ('kind',): {
-            'FACEBOOK': "facebook",
-            'WHATNOT': "whatnot",
             'WEBSITE': "website",
             'X': "x",
-            'TELEGRAM': "telegram",
+            'FACEBOOK': "facebook",
+            'WHATNOT': "whatnot",
             'INSTAGRAM': "instagram",
             'TIKTOK': "tiktok",
             'YOUTUBE': "youtube",
@@ -71,6 +70,7 @@ class GetProfileResponseDataDraftSocials(ModelNormal):
             'THREADS': "threads",
             'BLUESKY': "bluesky",
             'REDDIT': "reddit",
+            'TELEGRAM': "telegram",
             'LINKTREE': "linktree",
         },
     }

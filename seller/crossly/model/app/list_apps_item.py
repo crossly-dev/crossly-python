@@ -62,8 +62,8 @@ class ListAppsItem(ModelNormal):
 
     allowed_values = {
         ('audience',): {
-            'SELLER': "seller",
             'BOTH': "both",
+            'SELLER': "seller",
             'BUYER': "buyer",
         },
     }
@@ -226,7 +226,7 @@ class ListAppsItem(ModelNormal):
             logo_url (str, none_type): [optional]  # noqa: E501
             banner_url (str, none_type): [optional]  # noqa: E501
             demo_video_url (str, none_type): [optional]  # noqa: E501
-            developer_name (str, none_type): [optional]  # noqa: E501
+            developer_name (str, none_type): \"Built by\" (api-kit lib/oauth-provider/developer-name.ts): the app's developer name, its store, its owner.. [optional]  # noqa: E501
             rev_share_bps (float, none_type): [optional]  # noqa: E501
             rev_share_cap_cents (float, none_type): [optional]  # noqa: E501
             rev_share_min_order_cents (float, none_type): [optional]  # noqa: E501
@@ -354,7 +354,7 @@ class ListAppsItem(ModelNormal):
             logo_url (str, none_type): [optional]  # noqa: E501
             banner_url (str, none_type): [optional]  # noqa: E501
             demo_video_url (str, none_type): [optional]  # noqa: E501
-            developer_name (str, none_type): [optional]  # noqa: E501
+            developer_name (str, none_type): \"Built by\" (api-kit lib/oauth-provider/developer-name.ts): the app's developer name, its store, its owner.. [optional]  # noqa: E501
             rev_share_bps (float, none_type): [optional]  # noqa: E501
             rev_share_cap_cents (float, none_type): [optional]  # noqa: E501
             rev_share_min_order_cents (float, none_type): [optional]  # noqa: E501

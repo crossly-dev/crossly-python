@@ -867,7 +867,7 @@ with crossly.ApiClient(configuration) as api_client:
         rating_answers={
             "key": None,
         },
-        access="private",
+        access="unlisted",
     ) # CreateWorldExperiencePlaceStudioPublishRequest |  (optional)
 
     # example passing only required values which don't have defaults set
@@ -1427,7 +1427,7 @@ with crossly.ApiClient(configuration) as api_client:
     place_id = "placeId_example" # str | 
     since = 3.14 # float |  (optional)
     server_id = "serverId_example" # str |  (optional)
-    level = "info" # str |  (optional)
+    level = "error" # str |  (optional)
     scope = "all" # str |  (optional)
     limit = 3.14 # float |  (optional)
 

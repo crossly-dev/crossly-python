@@ -53,8 +53,8 @@ class GetWorldExperienceTeamResponseDataYouPermissionsItem(ModelSimple):
     allowed_values = {
         ('value',): {
             'SETTINGS': "settings",
-            'VIEW': "view",
             'PUBLISH': "publish",
+            'VIEW': "view",
             'MONETIZE': "monetize",
             'EDIT_INSTANCES': "edit_instances",
             'EDIT_SCRIPTS': "edit_scripts",
@@ -117,10 +117,10 @@ class GetWorldExperienceTeamResponseDataYouPermissionsItem(ModelSimple):
         Note that value can be passed either in args or in kwargs, but not in both.
 
         Args:
-            args[0] (str):, must be one of ["settings", "view", "publish", "monetize", "edit_instances", "edit_scripts", "data_live_read", "data_live_write", "analytics", "playtest", "manage_collaborators", "payout_splits", "upload", "archive", ]  # noqa: E501
+            args[0] (str):, must be one of ["settings", "publish", "view", "monetize", "edit_instances", "edit_scripts", "data_live_read", "data_live_write", "analytics", "playtest", "manage_collaborators", "payout_splits", "upload", "archive", ]  # noqa: E501
 
         Keyword Args:
-            value (str):, must be one of ["settings", "view", "publish", "monetize", "edit_instances", "edit_scripts", "data_live_read", "data_live_write", "analytics", "playtest", "manage_collaborators", "payout_splits", "upload", "archive", ]  # noqa: E501
+            value (str):, must be one of ["settings", "publish", "view", "monetize", "edit_instances", "edit_scripts", "data_live_read", "data_live_write", "analytics", "playtest", "manage_collaborators", "payout_splits", "upload", "archive", ]  # noqa: E501
             _check_type (bool): if True, values for parameters in openapi_types
                                 will be type checked and a TypeError will be
                                 raised if the wrong type is input.
@@ -207,10 +207,10 @@ class GetWorldExperienceTeamResponseDataYouPermissionsItem(ModelSimple):
         Note that value can be passed either in args or in kwargs, but not in both.
 
         Args:
-            args[0] (str):, must be one of ["settings", "view", "publish", "monetize", "edit_instances", "edit_scripts", "data_live_read", "data_live_write", "analytics", "playtest", "manage_collaborators", "payout_splits", "upload", "archive", ]  # noqa: E501
+            args[0] (str):, must be one of ["settings", "publish", "view", "monetize", "edit_instances", "edit_scripts", "data_live_read", "data_live_write", "analytics", "playtest", "manage_collaborators", "payout_splits", "upload", "archive", ]  # noqa: E501
 
         Keyword Args:
-            value (str):, must be one of ["settings", "view", "publish", "monetize", "edit_instances", "edit_scripts", "data_live_read", "data_live_write", "analytics", "playtest", "manage_collaborators", "payout_splits", "upload", "archive", ]  # noqa: E501
+            value (str):, must be one of ["settings", "publish", "view", "monetize", "edit_instances", "edit_scripts", "data_live_read", "data_live_write", "analytics", "playtest", "manage_collaborators", "payout_splits", "upload", "archive", ]  # noqa: E501
             _check_type (bool): if True, values for parameters in openapi_types
                                 will be type checked and a TypeError will be
                                 raised if the wrong type is input.

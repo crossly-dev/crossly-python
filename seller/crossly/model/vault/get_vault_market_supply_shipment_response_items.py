@@ -56,9 +56,9 @@ class GetVaultMarketSupplyShipmentResponseItems(ModelNormal):
 
     allowed_values = {
         ('status',): {
+            'GRADED': "graded",
             'LISTED': "listed",
             'RECEIVED': "received",
-            'GRADED': "graded",
             'AUTHENTICATED': "authenticated",
             'IN_TRANSIT': "in_transit",
             'SHIPPING_OUT': "shipping_out",

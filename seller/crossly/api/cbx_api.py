@@ -115,7 +115,7 @@ from crossly.model.cbx.list_cbx_stake_tiers_response import ListCbxStakeTiersRes
 from crossly.model.cbx.list_cbx_subject_grants_response import ListCbxSubjectGrantsResponse
 from crossly.model.cbx.list_cbx_subject_ledger_response import ListCbxSubjectLedgerResponse
 from crossly.model.cbx.list_cbx_wallet_payment_review_response import ListCbxWalletPaymentReviewResponse
-from crossly.model.common.reason_request import ReasonRequest
+from crossly.model.common.reason_request2 import ReasonRequest2
 
 
 class CBXApi(object):
@@ -247,11 +247,11 @@ class CBXApi(object):
             params_map={
                 'all': [
                     'accrual_id',
-                    'reason_request',
+                    'reason_request2',
                 ],
                 'required': [
                     'accrual_id',
-                    'reason_request',
+                    'reason_request2',
                 ],
                 'nullable': [
                 ],
@@ -268,15 +268,15 @@ class CBXApi(object):
                 'openapi_types': {
                     'accrual_id':
                         (str,),
-                    'reason_request':
-                        (ReasonRequest,),
+                    'reason_request2':
+                        (ReasonRequest2,),
                 },
                 'attribute_map': {
                     'accrual_id': 'accrualId',
                 },
                 'location_map': {
                     'accrual_id': 'path',
-                    'reason_request': 'body',
+                    'reason_request2': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -1647,11 +1647,11 @@ class CBXApi(object):
             params_map={
                 'all': [
                     'external_id',
-                    'reason_request',
+                    'reason_request2',
                 ],
                 'required': [
                     'external_id',
-                    'reason_request',
+                    'reason_request2',
                 ],
                 'nullable': [
                 ],
@@ -1668,15 +1668,15 @@ class CBXApi(object):
                 'openapi_types': {
                     'external_id':
                         (str,),
-                    'reason_request':
-                        (ReasonRequest,),
+                    'reason_request2':
+                        (ReasonRequest2,),
                 },
                 'attribute_map': {
                     'external_id': 'externalId',
                 },
                 'location_map': {
                     'external_id': 'path',
-                    'reason_request': 'body',
+                    'reason_request2': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -3576,7 +3576,7 @@ class CBXApi(object):
     def create_cbx_accrual_reverse(
         self,
         accrual_id,
-        reason_request,
+        reason_request2,
         **kwargs
     ):
         """Claw back a pending accrual — a refund, a cancellation, fraud.  # noqa: E501
@@ -3585,12 +3585,12 @@ class CBXApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_cbx_accrual_reverse(accrual_id, reason_request, async_req=True)
+        >>> thread = api.create_cbx_accrual_reverse(accrual_id, reason_request2, async_req=True)
         >>> result = thread.get()
 
         Args:
             accrual_id (str):
-            reason_request (ReasonRequest):
+            reason_request2 (ReasonRequest2):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -3651,8 +3651,8 @@ class CBXApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['accrual_id'] = \
             accrual_id
-        kwargs['reason_request'] = \
-            reason_request
+        kwargs['reason_request2'] = \
+            reason_request2
         return self.create_cbx_accrual_reverse_endpoint.call_with_http_info(**kwargs)
 
     def create_cbx_ad_credit_purchase(
@@ -5678,7 +5678,7 @@ class CBXApi(object):
     def create_cbx_spend_reverse(
         self,
         external_id,
-        reason_request,
+        reason_request2,
         **kwargs
     ):
         """Refund a spend — give the tokens back and claw the skim back.  # noqa: E501
@@ -5687,12 +5687,12 @@ class CBXApi(object):
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.create_cbx_spend_reverse(external_id, reason_request, async_req=True)
+        >>> thread = api.create_cbx_spend_reverse(external_id, reason_request2, async_req=True)
         >>> result = thread.get()
 
         Args:
             external_id (str):
-            reason_request (ReasonRequest):
+            reason_request2 (ReasonRequest2):
 
         Keyword Args:
             _return_http_data_only (bool): response data without head status
@@ -5753,8 +5753,8 @@ class CBXApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         kwargs['external_id'] = \
             external_id
-        kwargs['reason_request'] = \
-            reason_request
+        kwargs['reason_request2'] = \
+            reason_request2
         return self.create_cbx_spend_reverse_endpoint.call_with_http_info(**kwargs)
 
     def create_cbx_stake_tier(

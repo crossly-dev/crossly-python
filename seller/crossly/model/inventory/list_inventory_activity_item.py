@@ -75,21 +75,21 @@ class ListInventoryActivityItem(ModelNormal):
                 and the value is attribute type.
         """
         return {
+            'type': (str,),  # noqa: E501
             'id': (str,),  # noqa: E501
             'created_at': (datetime,),  # noqa: E501
             'user_id': (str,),  # noqa: E501
-            'type': (str,),  # noqa: E501
+            'note': (str, none_type,),  # noqa: E501
             'platform': (str, none_type,),  # noqa: E501
             'actor_user_id': (str, none_type,),  # noqa: E501
             'inventory_item_id': (str, none_type,),  # noqa: E501
             'order_id': (str, none_type,),  # noqa: E501
-            'cost_cents': (float, none_type,),  # noqa: E501
-            'note': (str, none_type,),  # noqa: E501
             'reason': (str, none_type,),  # noqa: E501
             'delta': (float, none_type,),  # noqa: E501
             'quantity_before': (float, none_type,),  # noqa: E501
             'quantity_after': (float, none_type,),  # noqa: E501
             'sale_id': (str, none_type,),  # noqa: E501
+            'cost_cents': (float, none_type,),  # noqa: E501
         }
 
     @cached_property
@@ -98,21 +98,21 @@ class ListInventoryActivityItem(ModelNormal):
 
 
     attribute_map = {
+        'type': 'type',  # noqa: E501
         'id': 'id',  # noqa: E501
         'created_at': 'createdAt',  # noqa: E501
         'user_id': 'userId',  # noqa: E501
-        'type': 'type',  # noqa: E501
+        'note': 'note',  # noqa: E501
         'platform': 'platform',  # noqa: E501
         'actor_user_id': 'actorUserId',  # noqa: E501
         'inventory_item_id': 'inventoryItemId',  # noqa: E501
         'order_id': 'orderId',  # noqa: E501
-        'cost_cents': 'costCents',  # noqa: E501
-        'note': 'note',  # noqa: E501
         'reason': 'reason',  # noqa: E501
         'delta': 'delta',  # noqa: E501
         'quantity_before': 'quantityBefore',  # noqa: E501
         'quantity_after': 'quantityAfter',  # noqa: E501
         'sale_id': 'saleId',  # noqa: E501
+        'cost_cents': 'costCents',  # noqa: E501
     }
 
     read_only_vars = {
@@ -122,14 +122,14 @@ class ListInventoryActivityItem(ModelNormal):
 
     @classmethod
     @convert_js_args_to_python_args
-    def _from_openapi_data(cls, id, created_at, user_id, type, *args, **kwargs):  # noqa: E501
+    def _from_openapi_data(cls, type, id, created_at, user_id, *args, **kwargs):  # noqa: E501
         """ListInventoryActivityItem - a model defined in OpenAPI
 
         Args:
+            type (str):
             id (str):
             created_at (datetime):
             user_id (str):
-            type (str):
 
         Keyword Args:
             _check_type (bool): if True, values for parameters in openapi_types
@@ -162,17 +162,17 @@ class ListInventoryActivityItem(ModelNormal):
                                 Animal class but this time we won't travel
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
+            note (str, none_type): [optional]  # noqa: E501
             platform (str, none_type): [optional]  # noqa: E501
             actor_user_id (str, none_type): [optional]  # noqa: E501
             inventory_item_id (str, none_type): [optional]  # noqa: E501
             order_id (str, none_type): [optional]  # noqa: E501
-            cost_cents (float, none_type): [optional]  # noqa: E501
-            note (str, none_type): [optional]  # noqa: E501
             reason (str, none_type): [optional]  # noqa: E501
             delta (float, none_type): [optional]  # noqa: E501
             quantity_before (float, none_type): [optional]  # noqa: E501
             quantity_after (float, none_type): [optional]  # noqa: E501
             sale_id (str, none_type): [optional]  # noqa: E501
+            cost_cents (float, none_type): [optional]  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)
@@ -200,10 +200,10 @@ class ListInventoryActivityItem(ModelNormal):
         self._configuration = _configuration
         self._visited_composed_classes = _visited_composed_classes + (self.__class__,)
 
+        self.type = type
         self.id = id
         self.created_at = created_at
         self.user_id = user_id
-        self.type = type
         for var_name, var_value in kwargs.items():
             if var_name not in self.attribute_map and \
                         self._configuration is not None and \
@@ -224,14 +224,14 @@ class ListInventoryActivityItem(ModelNormal):
     ])
 
     @convert_js_args_to_python_args
-    def __init__(self, id, created_at, user_id, type, *args, **kwargs):  # noqa: E501
+    def __init__(self, type, id, created_at, user_id, *args, **kwargs):  # noqa: E501
         """ListInventoryActivityItem - a model defined in OpenAPI
 
         Args:
+            type (str):
             id (str):
             created_at (datetime):
             user_id (str):
-            type (str):
 
         Keyword Args:
             _check_type (bool): if True, values for parameters in openapi_types
@@ -264,17 +264,17 @@ class ListInventoryActivityItem(ModelNormal):
                                 Animal class but this time we won't travel
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
+            note (str, none_type): [optional]  # noqa: E501
             platform (str, none_type): [optional]  # noqa: E501
             actor_user_id (str, none_type): [optional]  # noqa: E501
             inventory_item_id (str, none_type): [optional]  # noqa: E501
             order_id (str, none_type): [optional]  # noqa: E501
-            cost_cents (float, none_type): [optional]  # noqa: E501
-            note (str, none_type): [optional]  # noqa: E501
             reason (str, none_type): [optional]  # noqa: E501
             delta (float, none_type): [optional]  # noqa: E501
             quantity_before (float, none_type): [optional]  # noqa: E501
             quantity_after (float, none_type): [optional]  # noqa: E501
             sale_id (str, none_type): [optional]  # noqa: E501
+            cost_cents (float, none_type): [optional]  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)
@@ -300,10 +300,10 @@ class ListInventoryActivityItem(ModelNormal):
         self._configuration = _configuration
         self._visited_composed_classes = _visited_composed_classes + (self.__class__,)
 
+        self.type = type
         self.id = id
         self.created_at = created_at
         self.user_id = user_id
-        self.type = type
         for var_name, var_value in kwargs.items():
             if var_name not in self.attribute_map and \
                         self._configuration is not None and \

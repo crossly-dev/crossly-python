@@ -82,8 +82,8 @@ class ListCreatorCardGamesItemSpec(ModelNormal):
         """
         lazy_import()
         return {
-            'name': (str,),  # noqa: E501
             'description': (str,),  # noqa: E501
+            'name': (str,),  # noqa: E501
             'game_id': (str,),  # noqa: E501
             'win': (ListCreatorCardGamesItemSpecWin,),  # noqa: E501
             'set_code': (str,),  # noqa: E501
@@ -100,8 +100,8 @@ class ListCreatorCardGamesItemSpec(ModelNormal):
 
 
     attribute_map = {
-        'name': 'name',  # noqa: E501
         'description': 'description',  # noqa: E501
+        'name': 'name',  # noqa: E501
         'game_id': 'gameId',  # noqa: E501
         'win': 'win',  # noqa: E501
         'set_code': 'setCode',  # noqa: E501
@@ -119,12 +119,12 @@ class ListCreatorCardGamesItemSpec(ModelNormal):
 
     @classmethod
     @convert_js_args_to_python_args
-    def _from_openapi_data(cls, name, description, game_id, win, set_code, set_ids, deck_size, copies_per_card, cover, set_title, *args, **kwargs):  # noqa: E501
+    def _from_openapi_data(cls, description, name, game_id, win, set_code, set_ids, deck_size, copies_per_card, cover, set_title, *args, **kwargs):  # noqa: E501
         """ListCreatorCardGamesItemSpec - a model defined in OpenAPI
 
         Args:
-            name (str):
             description (str):
+            name (str):
             game_id (str):
             win (ListCreatorCardGamesItemSpecWin):
             set_code (str):
@@ -192,8 +192,8 @@ class ListCreatorCardGamesItemSpec(ModelNormal):
         self._configuration = _configuration
         self._visited_composed_classes = _visited_composed_classes + (self.__class__,)
 
-        self.name = name
         self.description = description
+        self.name = name
         self.game_id = game_id
         self.win = win
         self.set_code = set_code
@@ -222,12 +222,12 @@ class ListCreatorCardGamesItemSpec(ModelNormal):
     ])
 
     @convert_js_args_to_python_args
-    def __init__(self, name, description, game_id, win, set_code, set_ids, deck_size, copies_per_card, cover, set_title, *args, **kwargs):  # noqa: E501
+    def __init__(self, description, name, game_id, win, set_code, set_ids, deck_size, copies_per_card, cover, set_title, *args, **kwargs):  # noqa: E501
         """ListCreatorCardGamesItemSpec - a model defined in OpenAPI
 
         Args:
-            name (str):
             description (str):
+            name (str):
             game_id (str):
             win (ListCreatorCardGamesItemSpecWin):
             set_code (str):
@@ -293,8 +293,8 @@ class ListCreatorCardGamesItemSpec(ModelNormal):
         self._configuration = _configuration
         self._visited_composed_classes = _visited_composed_classes + (self.__class__,)
 
-        self.name = name
         self.description = description
+        self.name = name
         self.game_id = game_id
         self.win = win
         self.set_code = set_code

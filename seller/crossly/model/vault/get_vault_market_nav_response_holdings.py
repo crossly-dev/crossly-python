@@ -34,12 +34,12 @@ def lazy_import():
     from crossly.model.vault.get_vault_market_nav_response_holdings_bid import GetVaultMarketNavResponseHoldingsBid
     from crossly.model.vault.get_vault_market_nav_response_holdings_liquidation import GetVaultMarketNavResponseHoldingsLiquidation
     from crossly.model.vault.get_vault_market_nav_response_holdings_mark import GetVaultMarketNavResponseHoldingsMark
-    from crossly.model.common.reason_request import ReasonRequest
+    from crossly.model.common.reason_request2 import ReasonRequest2
     globals()['GetVaultMarketNavResponseHoldingsAdministratorMark'] = GetVaultMarketNavResponseHoldingsAdministratorMark
     globals()['GetVaultMarketNavResponseHoldingsBid'] = GetVaultMarketNavResponseHoldingsBid
     globals()['GetVaultMarketNavResponseHoldingsLiquidation'] = GetVaultMarketNavResponseHoldingsLiquidation
     globals()['GetVaultMarketNavResponseHoldingsMark'] = GetVaultMarketNavResponseHoldingsMark
-    globals()['ReasonRequest'] = ReasonRequest
+    globals()['ReasonRequest2'] = ReasonRequest2
 
 
 class GetVaultMarketNavResponseHoldings(ModelNormal):
@@ -95,7 +95,7 @@ class GetVaultMarketNavResponseHoldings(ModelNormal):
             'pledged_units': (float,),  # noqa: E501
             'lent_units': (float,),  # noqa: E501
             'mark': (GetVaultMarketNavResponseHoldingsMark,),  # noqa: E501
-            'asc820': (ReasonRequest,),  # noqa: E501
+            'asc820': (ReasonRequest2,),  # noqa: E501
             'mark_value_cents': (float,),  # noqa: E501
             'bid': (GetVaultMarketNavResponseHoldingsBid,),  # noqa: E501
             'liquidation': (GetVaultMarketNavResponseHoldingsLiquidation,),  # noqa: E501
@@ -146,7 +146,7 @@ class GetVaultMarketNavResponseHoldings(ModelNormal):
             pledged_units (float):
             lent_units (float):
             mark (GetVaultMarketNavResponseHoldingsMark):
-            asc820 (ReasonRequest):
+            asc820 (ReasonRequest2):
             mark_value_cents (float):
             bid (GetVaultMarketNavResponseHoldingsBid):
             liquidation (GetVaultMarketNavResponseHoldingsLiquidation):
@@ -255,7 +255,7 @@ class GetVaultMarketNavResponseHoldings(ModelNormal):
             pledged_units (float):
             lent_units (float):
             mark (GetVaultMarketNavResponseHoldingsMark):
-            asc820 (ReasonRequest):
+            asc820 (ReasonRequest2):
             mark_value_cents (float):
             bid (GetVaultMarketNavResponseHoldingsBid):
             liquidation (GetVaultMarketNavResponseHoldingsLiquidation):

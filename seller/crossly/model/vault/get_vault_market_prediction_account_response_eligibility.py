@@ -56,9 +56,9 @@ class GetVaultMarketPredictionAccountResponseEligibility(ModelNormal):
 
     allowed_values = {
         ('code',): {
-            'REGION': "region",
-            'AGE': "age",
             'OK': "ok",
+            'AGE': "age",
+            'REGION': "region",
             'EXCLUDED': "excluded",
             'AGE_UNKNOWN': "age_unknown",
         },

@@ -75,23 +75,23 @@ class DiscountCodeResponseData(ModelNormal):
                 and the value is attribute type.
         """
         return {
+            'status': (str,),  # noqa: E501
             'id': (str,),  # noqa: E501
             'active': (bool,),  # noqa: E501
             'created_at': (datetime,),  # noqa: E501
             'updated_at': (datetime,),  # noqa: E501
-            'status': (str,),  # noqa: E501
             'code': (str,),  # noqa: E501
             'discount_type': (str,),  # noqa: E501
             'min_order_cents': (float,),  # noqa: E501
             'redemption_count': (float,),  # noqa: E501
             'given_cents': (float,),  # noqa: E501
             'auto_apply': (bool,),  # noqa: E501
+            'kind': (str, none_type,),  # noqa: E501
             'name': (str, none_type,),  # noqa: E501
             'expires_at': (datetime, none_type,),  # noqa: E501
             'storefront_id': (str, none_type,),  # noqa: E501
-            'kind': (str, none_type,),  # noqa: E501
-            'seller_user_id': (str, none_type,),  # noqa: E501
             'batch_id': (str, none_type,),  # noqa: E501
+            'seller_user_id': (str, none_type,),  # noqa: E501
             'starts_at': (datetime, none_type,),  # noqa: E501
             'percent_off_bps': (float, none_type,),  # noqa: E501
             'fixed_off_cents': (float, none_type,),  # noqa: E501
@@ -107,23 +107,23 @@ class DiscountCodeResponseData(ModelNormal):
 
 
     attribute_map = {
+        'status': 'status',  # noqa: E501
         'id': 'id',  # noqa: E501
         'active': 'active',  # noqa: E501
         'created_at': 'createdAt',  # noqa: E501
         'updated_at': 'updatedAt',  # noqa: E501
-        'status': 'status',  # noqa: E501
         'code': 'code',  # noqa: E501
         'discount_type': 'discountType',  # noqa: E501
         'min_order_cents': 'minOrderCents',  # noqa: E501
         'redemption_count': 'redemptionCount',  # noqa: E501
         'given_cents': 'givenCents',  # noqa: E501
         'auto_apply': 'autoApply',  # noqa: E501
+        'kind': 'kind',  # noqa: E501
         'name': 'name',  # noqa: E501
         'expires_at': 'expiresAt',  # noqa: E501
         'storefront_id': 'storefrontId',  # noqa: E501
-        'kind': 'kind',  # noqa: E501
-        'seller_user_id': 'sellerUserId',  # noqa: E501
         'batch_id': 'batchId',  # noqa: E501
+        'seller_user_id': 'sellerUserId',  # noqa: E501
         'starts_at': 'startsAt',  # noqa: E501
         'percent_off_bps': 'percentOffBps',  # noqa: E501
         'fixed_off_cents': 'fixedOffCents',  # noqa: E501
@@ -140,15 +140,15 @@ class DiscountCodeResponseData(ModelNormal):
 
     @classmethod
     @convert_js_args_to_python_args
-    def _from_openapi_data(cls, id, active, created_at, updated_at, status, code, discount_type, min_order_cents, redemption_count, given_cents, auto_apply, *args, **kwargs):  # noqa: E501
+    def _from_openapi_data(cls, status, id, active, created_at, updated_at, code, discount_type, min_order_cents, redemption_count, given_cents, auto_apply, *args, **kwargs):  # noqa: E501
         """DiscountCodeResponseData - a model defined in OpenAPI
 
         Args:
+            status (str):
             id (str):
             active (bool):
             created_at (datetime):
             updated_at (datetime):
-            status (str):
             code (str):
             discount_type (str):
             min_order_cents (float):
@@ -187,12 +187,12 @@ class DiscountCodeResponseData(ModelNormal):
                                 Animal class but this time we won't travel
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
+            kind (str, none_type): [optional]  # noqa: E501
             name (str, none_type): [optional]  # noqa: E501
             expires_at (datetime, none_type): [optional]  # noqa: E501
             storefront_id (str, none_type): [optional]  # noqa: E501
-            kind (str, none_type): [optional]  # noqa: E501
-            seller_user_id (str, none_type): [optional]  # noqa: E501
             batch_id (str, none_type): [optional]  # noqa: E501
+            seller_user_id (str, none_type): [optional]  # noqa: E501
             starts_at (datetime, none_type): [optional]  # noqa: E501
             percent_off_bps (float, none_type): [optional]  # noqa: E501
             fixed_off_cents (float, none_type): [optional]  # noqa: E501
@@ -227,11 +227,11 @@ class DiscountCodeResponseData(ModelNormal):
         self._configuration = _configuration
         self._visited_composed_classes = _visited_composed_classes + (self.__class__,)
 
+        self.status = status
         self.id = id
         self.active = active
         self.created_at = created_at
         self.updated_at = updated_at
-        self.status = status
         self.code = code
         self.discount_type = discount_type
         self.min_order_cents = min_order_cents
@@ -258,15 +258,15 @@ class DiscountCodeResponseData(ModelNormal):
     ])
 
     @convert_js_args_to_python_args
-    def __init__(self, id, active, created_at, updated_at, status, code, discount_type, min_order_cents, redemption_count, given_cents, auto_apply, *args, **kwargs):  # noqa: E501
+    def __init__(self, status, id, active, created_at, updated_at, code, discount_type, min_order_cents, redemption_count, given_cents, auto_apply, *args, **kwargs):  # noqa: E501
         """DiscountCodeResponseData - a model defined in OpenAPI
 
         Args:
+            status (str):
             id (str):
             active (bool):
             created_at (datetime):
             updated_at (datetime):
-            status (str):
             code (str):
             discount_type (str):
             min_order_cents (float):
@@ -305,12 +305,12 @@ class DiscountCodeResponseData(ModelNormal):
                                 Animal class but this time we won't travel
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
+            kind (str, none_type): [optional]  # noqa: E501
             name (str, none_type): [optional]  # noqa: E501
             expires_at (datetime, none_type): [optional]  # noqa: E501
             storefront_id (str, none_type): [optional]  # noqa: E501
-            kind (str, none_type): [optional]  # noqa: E501
-            seller_user_id (str, none_type): [optional]  # noqa: E501
             batch_id (str, none_type): [optional]  # noqa: E501
+            seller_user_id (str, none_type): [optional]  # noqa: E501
             starts_at (datetime, none_type): [optional]  # noqa: E501
             percent_off_bps (float, none_type): [optional]  # noqa: E501
             fixed_off_cents (float, none_type): [optional]  # noqa: E501
@@ -343,11 +343,11 @@ class DiscountCodeResponseData(ModelNormal):
         self._configuration = _configuration
         self._visited_composed_classes = _visited_composed_classes + (self.__class__,)
 
+        self.status = status
         self.id = id
         self.active = active
         self.created_at = created_at
         self.updated_at = updated_at
-        self.status = status
         self.code = code
         self.discount_type = discount_type
         self.min_order_cents = min_order_cents

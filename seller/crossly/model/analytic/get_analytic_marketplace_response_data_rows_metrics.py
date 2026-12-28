@@ -83,12 +83,12 @@ class GetAnalyticMarketplaceResponseDataRowsMetrics(ModelNormal):
             'sell_through_rate': ({str: (bool, date, datetime, dict, float, int, list, str, none_type)},),  # noqa: E501
             'median_days_to_sell': ({str: (bool, date, datetime, dict, float, int, list, str, none_type)},),  # noqa: E501
             'take_rate': ({str: (bool, date, datetime, dict, float, int, list, str, none_type)},),  # noqa: E501
+            'favorite_rate': ({str: (bool, date, datetime, dict, float, int, list, str, none_type)},),  # noqa: E501
             'shipping_subsidy': ({str: (bool, date, datetime, dict, float, int, list, str, none_type)},),  # noqa: E501
             'cancel_rate': ({str: (bool, date, datetime, dict, float, int, list, str, none_type)},),  # noqa: E501
             'return_rate': ({str: (bool, date, datetime, dict, float, int, list, str, none_type)},),  # noqa: E501
             'offer_accept_rate': ({str: (bool, date, datetime, dict, float, int, list, str, none_type)},),  # noqa: E501
             'avg_offer_pct_of_ask': ({str: (bool, date, datetime, dict, float, int, list, str, none_type)},),  # noqa: E501
-            'favorite_rate': ({str: (bool, date, datetime, dict, float, int, list, str, none_type)},),  # noqa: E501
             'views_per_listing_day': ({str: (bool, date, datetime, dict, float, int, list, str, none_type)},),  # noqa: E501
         }
 
@@ -106,12 +106,12 @@ class GetAnalyticMarketplaceResponseDataRowsMetrics(ModelNormal):
         'sell_through_rate': 'sellThroughRate',  # noqa: E501
         'median_days_to_sell': 'medianDaysToSell',  # noqa: E501
         'take_rate': 'takeRate',  # noqa: E501
+        'favorite_rate': 'favoriteRate',  # noqa: E501
         'shipping_subsidy': 'shippingSubsidy',  # noqa: E501
         'cancel_rate': 'cancelRate',  # noqa: E501
         'return_rate': 'returnRate',  # noqa: E501
         'offer_accept_rate': 'offerAcceptRate',  # noqa: E501
         'avg_offer_pct_of_ask': 'avgOfferPctOfAsk',  # noqa: E501
-        'favorite_rate': 'favoriteRate',  # noqa: E501
         'views_per_listing_day': 'viewsPerListingDay',  # noqa: E501
     }
 
@@ -122,7 +122,7 @@ class GetAnalyticMarketplaceResponseDataRowsMetrics(ModelNormal):
 
     @classmethod
     @convert_js_args_to_python_args
-    def _from_openapi_data(cls, net_sales, net_profit, units_sold, asp, margin_rate, sell_through_rate, median_days_to_sell, take_rate, shipping_subsidy, cancel_rate, return_rate, offer_accept_rate, avg_offer_pct_of_ask, favorite_rate, views_per_listing_day, *args, **kwargs):  # noqa: E501
+    def _from_openapi_data(cls, net_sales, net_profit, units_sold, asp, margin_rate, sell_through_rate, median_days_to_sell, take_rate, favorite_rate, shipping_subsidy, cancel_rate, return_rate, offer_accept_rate, avg_offer_pct_of_ask, views_per_listing_day, *args, **kwargs):  # noqa: E501
         """GetAnalyticMarketplaceResponseDataRowsMetrics - a model defined in OpenAPI
 
         Args:
@@ -134,12 +134,12 @@ class GetAnalyticMarketplaceResponseDataRowsMetrics(ModelNormal):
             sell_through_rate ({str: (bool, date, datetime, dict, float, int, list, str, none_type)}):
             median_days_to_sell ({str: (bool, date, datetime, dict, float, int, list, str, none_type)}):
             take_rate ({str: (bool, date, datetime, dict, float, int, list, str, none_type)}):
+            favorite_rate ({str: (bool, date, datetime, dict, float, int, list, str, none_type)}):
             shipping_subsidy ({str: (bool, date, datetime, dict, float, int, list, str, none_type)}):
             cancel_rate ({str: (bool, date, datetime, dict, float, int, list, str, none_type)}):
             return_rate ({str: (bool, date, datetime, dict, float, int, list, str, none_type)}):
             offer_accept_rate ({str: (bool, date, datetime, dict, float, int, list, str, none_type)}):
             avg_offer_pct_of_ask ({str: (bool, date, datetime, dict, float, int, list, str, none_type)}):
-            favorite_rate ({str: (bool, date, datetime, dict, float, int, list, str, none_type)}):
             views_per_listing_day ({str: (bool, date, datetime, dict, float, int, list, str, none_type)}):
 
         Keyword Args:
@@ -208,12 +208,12 @@ class GetAnalyticMarketplaceResponseDataRowsMetrics(ModelNormal):
         self.sell_through_rate = sell_through_rate
         self.median_days_to_sell = median_days_to_sell
         self.take_rate = take_rate
+        self.favorite_rate = favorite_rate
         self.shipping_subsidy = shipping_subsidy
         self.cancel_rate = cancel_rate
         self.return_rate = return_rate
         self.offer_accept_rate = offer_accept_rate
         self.avg_offer_pct_of_ask = avg_offer_pct_of_ask
-        self.favorite_rate = favorite_rate
         self.views_per_listing_day = views_per_listing_day
         for var_name, var_value in kwargs.items():
             if var_name not in self.attribute_map and \
@@ -235,7 +235,7 @@ class GetAnalyticMarketplaceResponseDataRowsMetrics(ModelNormal):
     ])
 
     @convert_js_args_to_python_args
-    def __init__(self, net_sales, net_profit, units_sold, asp, margin_rate, sell_through_rate, median_days_to_sell, take_rate, shipping_subsidy, cancel_rate, return_rate, offer_accept_rate, avg_offer_pct_of_ask, favorite_rate, views_per_listing_day, *args, **kwargs):  # noqa: E501
+    def __init__(self, net_sales, net_profit, units_sold, asp, margin_rate, sell_through_rate, median_days_to_sell, take_rate, favorite_rate, shipping_subsidy, cancel_rate, return_rate, offer_accept_rate, avg_offer_pct_of_ask, views_per_listing_day, *args, **kwargs):  # noqa: E501
         """GetAnalyticMarketplaceResponseDataRowsMetrics - a model defined in OpenAPI
 
         Args:
@@ -247,12 +247,12 @@ class GetAnalyticMarketplaceResponseDataRowsMetrics(ModelNormal):
             sell_through_rate ({str: (bool, date, datetime, dict, float, int, list, str, none_type)}):
             median_days_to_sell ({str: (bool, date, datetime, dict, float, int, list, str, none_type)}):
             take_rate ({str: (bool, date, datetime, dict, float, int, list, str, none_type)}):
+            favorite_rate ({str: (bool, date, datetime, dict, float, int, list, str, none_type)}):
             shipping_subsidy ({str: (bool, date, datetime, dict, float, int, list, str, none_type)}):
             cancel_rate ({str: (bool, date, datetime, dict, float, int, list, str, none_type)}):
             return_rate ({str: (bool, date, datetime, dict, float, int, list, str, none_type)}):
             offer_accept_rate ({str: (bool, date, datetime, dict, float, int, list, str, none_type)}):
             avg_offer_pct_of_ask ({str: (bool, date, datetime, dict, float, int, list, str, none_type)}):
-            favorite_rate ({str: (bool, date, datetime, dict, float, int, list, str, none_type)}):
             views_per_listing_day ({str: (bool, date, datetime, dict, float, int, list, str, none_type)}):
 
         Keyword Args:
@@ -319,12 +319,12 @@ class GetAnalyticMarketplaceResponseDataRowsMetrics(ModelNormal):
         self.sell_through_rate = sell_through_rate
         self.median_days_to_sell = median_days_to_sell
         self.take_rate = take_rate
+        self.favorite_rate = favorite_rate
         self.shipping_subsidy = shipping_subsidy
         self.cancel_rate = cancel_rate
         self.return_rate = return_rate
         self.offer_accept_rate = offer_accept_rate
         self.avg_offer_pct_of_ask = avg_offer_pct_of_ask
-        self.favorite_rate = favorite_rate
         self.views_per_listing_day = views_per_listing_day
         for var_name, var_value in kwargs.items():
             if var_name not in self.attribute_map and \

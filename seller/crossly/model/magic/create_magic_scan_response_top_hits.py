@@ -59,6 +59,17 @@ class CreateMagicScanResponseTopHits(ModelNormal):
             'ACTIVE': "active",
             'SOLD': "sold",
         },
+        ('condition_class',): {
+            'None': None,
+            'NEW': "new",
+            'USED': "used",
+            'UNKNOWN': "unknown",
+        },
+        ('match',): {
+            'None': None,
+            'CONFIRMED': "confirmed",
+            'SIMILAR': "similar",
+        },
         ('format',): {
             'None': None,
             'AUCTION': "auction",
@@ -96,7 +107,11 @@ class CreateMagicScanResponseTopHits(ModelNormal):
             'carries_identifier': (bool, none_type,),  # noqa: E501
             'price_outlier': (bool, none_type,),  # noqa: E501
             'condition': (str, none_type,),  # noqa: E501
+            'condition_class': (str, none_type,),  # noqa: E501
+            'condition_label': (str, none_type,),  # noqa: E501
+            'condition_match': (bool, none_type,),  # noqa: E501
             'brand': (str, none_type,),  # noqa: E501
+            'match': (str, none_type,),  # noqa: E501
             'shipping_cents': (float, none_type,),  # noqa: E501
             'format': (str, none_type,),  # noqa: E501
         }
@@ -119,7 +134,11 @@ class CreateMagicScanResponseTopHits(ModelNormal):
         'carries_identifier': 'carriesIdentifier',  # noqa: E501
         'price_outlier': 'priceOutlier',  # noqa: E501
         'condition': 'condition',  # noqa: E501
+        'condition_class': 'conditionClass',  # noqa: E501
+        'condition_label': 'conditionLabel',  # noqa: E501
+        'condition_match': 'conditionMatch',  # noqa: E501
         'brand': 'brand',  # noqa: E501
+        'match': 'match',  # noqa: E501
         'shipping_cents': 'shippingCents',  # noqa: E501
         'format': 'format',  # noqa: E501
     }
@@ -138,7 +157,7 @@ class CreateMagicScanResponseTopHits(ModelNormal):
             platform (str):
             title (str):
             price_cents (float):
-            origin (str): Origin marker for the UI badge. Every eBay hit is an image-search hit ('ebay-image'); 'ebay-text' is kept in the union only for rows cached before that was fixed.
+            origin (str): Where the hit came from. An image-search look-alike is '<platform>-image' ('ebay-image', 'mercari-image'); a text-search comp carries its platform. 'ebay-text' is kept only for rows cached before eBay's were fixed.
             state (str): 'active' = currently for sale; 'sold' = historical comp. UI renders distinct badges so the seller can see both at a glance.
 
         Keyword Args:
@@ -179,7 +198,11 @@ class CreateMagicScanResponseTopHits(ModelNormal):
             carries_identifier (bool, none_type): True when the comp states the photo's own identifier (GTIN / style code).. [optional]  # noqa: E501
             price_outlier (bool, none_type): Price outlier within its condition / grade bucket: shown, but not used for pricing.. [optional]  # noqa: E501
             condition (str, none_type): Condition text the platform reported, for the pricing buckets.. [optional]  # noqa: E501
+            condition_class (str, none_type): That text classed (scan/condition.ts); 'unknown' when the platform stated none. Absent on older runs.. [optional]  # noqa: E501
+            condition_label (str, none_type): That text as the seller should read it (\"Pre-owned\", \"New with tags\", \"Used, good\"); absent when none was stated.. [optional]  # noqa: E501
+            condition_match (bool, none_type): True when the comp's class equals the item's. Absent when the item's condition is not known, and on a comp that stated none ('unknown' neither matches nor mismatches).. [optional]  # noqa: E501
             brand (str, none_type): Brand the platform reported, for the brand gate at verdict time.. [optional]  # noqa: E501
+            match (str, none_type): 'confirmed' = it states the photo's identifier, or it looks as much like the photo as the verified look-alikes AND its title agrees with the reference; 'similar' = shown as a look-alike only. Absent on older runs and when nothing could be measured.. [optional]  # noqa: E501
             shipping_cents (float, none_type): Shipping in cents (0 = free), where the platform reports it (ExternalSoldComp.shippingCents).. [optional]  # noqa: E501
             format (str, none_type): Auction vs fixed price, where the platform says; an active auction's price is a bid (compPriceIsBid).. [optional]  # noqa: E501
         """
@@ -241,7 +264,7 @@ class CreateMagicScanResponseTopHits(ModelNormal):
             platform (str):
             title (str):
             price_cents (float):
-            origin (str): Origin marker for the UI badge. Every eBay hit is an image-search hit ('ebay-image'); 'ebay-text' is kept in the union only for rows cached before that was fixed.
+            origin (str): Where the hit came from. An image-search look-alike is '<platform>-image' ('ebay-image', 'mercari-image'); a text-search comp carries its platform. 'ebay-text' is kept only for rows cached before eBay's were fixed.
             state (str): 'active' = currently for sale; 'sold' = historical comp. UI renders distinct badges so the seller can see both at a glance.
 
         Keyword Args:
@@ -282,7 +305,11 @@ class CreateMagicScanResponseTopHits(ModelNormal):
             carries_identifier (bool, none_type): True when the comp states the photo's own identifier (GTIN / style code).. [optional]  # noqa: E501
             price_outlier (bool, none_type): Price outlier within its condition / grade bucket: shown, but not used for pricing.. [optional]  # noqa: E501
             condition (str, none_type): Condition text the platform reported, for the pricing buckets.. [optional]  # noqa: E501
+            condition_class (str, none_type): That text classed (scan/condition.ts); 'unknown' when the platform stated none. Absent on older runs.. [optional]  # noqa: E501
+            condition_label (str, none_type): That text as the seller should read it (\"Pre-owned\", \"New with tags\", \"Used, good\"); absent when none was stated.. [optional]  # noqa: E501
+            condition_match (bool, none_type): True when the comp's class equals the item's. Absent when the item's condition is not known, and on a comp that stated none ('unknown' neither matches nor mismatches).. [optional]  # noqa: E501
             brand (str, none_type): Brand the platform reported, for the brand gate at verdict time.. [optional]  # noqa: E501
+            match (str, none_type): 'confirmed' = it states the photo's identifier, or it looks as much like the photo as the verified look-alikes AND its title agrees with the reference; 'similar' = shown as a look-alike only. Absent on older runs and when nothing could be measured.. [optional]  # noqa: E501
             shipping_cents (float, none_type): Shipping in cents (0 = free), where the platform reports it (ExternalSoldComp.shippingCents).. [optional]  # noqa: E501
             format (str, none_type): Auction vs fixed price, where the platform says; an active auction's price is a bid (compPriceIsBid).. [optional]  # noqa: E501
         """

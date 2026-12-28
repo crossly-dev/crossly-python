@@ -5424,8 +5424,8 @@ class InventoryApi(object):
                 'allowed_values': {
                     ('status',): {
 
-                        "CANCELLED": "cancelled",
                         "OPEN": "open",
+                        "CANCELLED": "cancelled",
                         "APPLIED": "applied",
                         "REVIEWING": "reviewing"
                     },

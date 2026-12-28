@@ -81,11 +81,11 @@ class ListStorefrontsItem(ModelNormal):
                 and the value is attribute type.
         """
         return {
+            'status': (str,),  # noqa: E501
             'id': (str,),  # noqa: E501
             'name': (str,),  # noqa: E501
             'created_at': (datetime,),  # noqa: E501
             'updated_at': (datetime,),  # noqa: E501
-            'status': (str,),  # noqa: E501
             'is_default': (bool,),  # noqa: E501
             'owner_user_id': (str,),  # noqa: E501
             'slug': (str,),  # noqa: E501
@@ -100,11 +100,11 @@ class ListStorefrontsItem(ModelNormal):
 
 
     attribute_map = {
+        'status': 'status',  # noqa: E501
         'id': 'id',  # noqa: E501
         'name': 'name',  # noqa: E501
         'created_at': 'createdAt',  # noqa: E501
         'updated_at': 'updatedAt',  # noqa: E501
-        'status': 'status',  # noqa: E501
         'is_default': 'isDefault',  # noqa: E501
         'owner_user_id': 'ownerUserId',  # noqa: E501
         'slug': 'slug',  # noqa: E501
@@ -120,15 +120,15 @@ class ListStorefrontsItem(ModelNormal):
 
     @classmethod
     @convert_js_args_to_python_args
-    def _from_openapi_data(cls, id, name, created_at, updated_at, status, is_default, owner_user_id, slug, name_auto, *args, **kwargs):  # noqa: E501
+    def _from_openapi_data(cls, status, id, name, created_at, updated_at, is_default, owner_user_id, slug, name_auto, *args, **kwargs):  # noqa: E501
         """ListStorefrontsItem - a model defined in OpenAPI
 
         Args:
+            status (str):
             id (str):
             name (str):
             created_at (datetime):
             updated_at (datetime):
-            status (str):
             is_default (bool):
             owner_user_id (str):
             slug (str):
@@ -194,11 +194,11 @@ class ListStorefrontsItem(ModelNormal):
         self._configuration = _configuration
         self._visited_composed_classes = _visited_composed_classes + (self.__class__,)
 
+        self.status = status
         self.id = id
         self.name = name
         self.created_at = created_at
         self.updated_at = updated_at
-        self.status = status
         self.is_default = is_default
         self.owner_user_id = owner_user_id
         self.slug = slug
@@ -223,15 +223,15 @@ class ListStorefrontsItem(ModelNormal):
     ])
 
     @convert_js_args_to_python_args
-    def __init__(self, id, name, created_at, updated_at, status, is_default, owner_user_id, slug, name_auto, *args, **kwargs):  # noqa: E501
+    def __init__(self, status, id, name, created_at, updated_at, is_default, owner_user_id, slug, name_auto, *args, **kwargs):  # noqa: E501
         """ListStorefrontsItem - a model defined in OpenAPI
 
         Args:
+            status (str):
             id (str):
             name (str):
             created_at (datetime):
             updated_at (datetime):
-            status (str):
             is_default (bool):
             owner_user_id (str):
             slug (str):
@@ -295,11 +295,11 @@ class ListStorefrontsItem(ModelNormal):
         self._configuration = _configuration
         self._visited_composed_classes = _visited_composed_classes + (self.__class__,)
 
+        self.status = status
         self.id = id
         self.name = name
         self.created_at = created_at
         self.updated_at = updated_at
-        self.status = status
         self.is_default = is_default
         self.owner_user_id = owner_user_id
         self.slug = slug

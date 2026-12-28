@@ -35,7 +35,7 @@ from crossly.model.toolbox.list_toolbox_assets_response import ListToolboxAssets
 from crossly.model.toolbox.list_toolbox_library_response import ListToolboxLibraryResponse
 from crossly.model.toolbox.list_toolbox_mine_response import ListToolboxMineResponse
 from crossly.model.toolbox.list_toolbox_sales_response import ListToolboxSalesResponse
-from crossly.model.common.reason_request2 import ReasonRequest2
+from crossly.model.common.reason_request import ReasonRequest
 from crossly.model.common.toolbox_asset_response import ToolboxAssetResponse
 from crossly.model.toolbox.update_toolbox_asset_rating_mine_request import UpdateToolboxAssetRatingMineRequest
 from crossly.model.toolbox.update_toolbox_asset_rating_mine_response import UpdateToolboxAssetRatingMineResponse
@@ -333,7 +333,7 @@ class ToolboxApi(object):
             params_map={
                 'all': [
                     'purchase_id',
-                    'reason_request2',
+                    'reason_request',
                 ],
                 'required': [
                     'purchase_id',
@@ -353,15 +353,15 @@ class ToolboxApi(object):
                 'openapi_types': {
                     'purchase_id':
                         (str,),
-                    'reason_request2':
-                        (ReasonRequest2,),
+                    'reason_request':
+                        (ReasonRequest,),
                 },
                 'attribute_map': {
                     'purchase_id': 'purchaseId',
                 },
                 'location_map': {
                     'purchase_id': 'path',
-                    'reason_request2': 'body',
+                    'reason_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -618,10 +618,10 @@ class ToolboxApi(object):
                 'allowed_values': {
                     ('kind',): {
 
-                        "PACKAGE": "package",
                         "IMAGE": "image",
                         "MODEL": "model",
                         "SCRIPT": "script",
+                        "PACKAGE": "package",
                         "SOUND": "sound",
                         "ANIMATION": "animation",
                         "PLUGIN": "plugin"
@@ -634,8 +634,8 @@ class ToolboxApi(object):
                     },
                     ('sort',): {
 
-                        "PRICE": "price",
                         "NEW": "new",
+                        "PRICE": "price",
                         "TOP_RATED": "top_rated",
                         "POPULAR": "popular"
                     },
@@ -1342,7 +1342,7 @@ class ToolboxApi(object):
             purchase_id (str):
 
         Keyword Args:
-            reason_request2 (ReasonRequest2): [optional]
+            reason_request (ReasonRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object

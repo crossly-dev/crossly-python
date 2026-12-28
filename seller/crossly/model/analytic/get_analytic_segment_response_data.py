@@ -68,14 +68,14 @@ class GetAnalyticSegmentResponseData(ModelNormal):
 
     allowed_values = {
         ('dim',): {
+            'CONDITION': "condition",
             'BRAND': "brand",
             'LABEL': "label",
             'CATEGORY': "category",
             'SOURCE': "source",
-            'CONDITION': "condition",
             'SIZE': "size",
-            'DEPARTMENT': "department",
             'SUBCATEGORY': "subcategory",
+            'DEPARTMENT': "department",
             'PRICEBAND': "priceBand",
             'AGEBAND': "ageBand",
             'TAG': "tag",

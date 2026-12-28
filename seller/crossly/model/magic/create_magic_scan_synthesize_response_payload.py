@@ -68,11 +68,11 @@ class CreateMagicScanSynthesizeResponsePayload(ModelNormal):
         ('condition',): {
             'None': None,
             'NEW': "new",
-            'GOOD': "good",
-            'LIKE_NEW': "like_new",
             'FAIR': "fair",
-            'POOR': "poor",
+            'GOOD': "good",
             'REFURBISHED': "refurbished",
+            'LIKE_NEW': "like_new",
+            'POOR': "poor",
         },
         ('shipping_paid_by',): {
             'None': None,
@@ -137,6 +137,7 @@ class CreateMagicScanSynthesizeResponsePayload(ModelNormal):
             'pattern': (str, none_type,),  # noqa: E501
             'item_type': (str, none_type,),  # noqa: E501
             'upc': (str, none_type,),  # noqa: E501
+            'retail_price': (str, none_type,),  # noqa: E501
             'shipping_paid_by': (str, none_type,),  # noqa: E501
             'handling_time_days': (str, none_type,),  # noqa: E501
             'returns_accepted': (str, none_type,),  # noqa: E501
@@ -185,6 +186,7 @@ class CreateMagicScanSynthesizeResponsePayload(ModelNormal):
         'pattern': 'pattern',  # noqa: E501
         'item_type': 'itemType',  # noqa: E501
         'upc': 'upc',  # noqa: E501
+        'retail_price': 'retailPrice',  # noqa: E501
         'shipping_paid_by': 'shippingPaidBy',  # noqa: E501
         'handling_time_days': 'handlingTimeDays',  # noqa: E501
         'returns_accepted': 'returnsAccepted',  # noqa: E501
@@ -270,6 +272,7 @@ class CreateMagicScanSynthesizeResponsePayload(ModelNormal):
             pattern (str, none_type): [optional]  # noqa: E501
             item_type (str, none_type): [optional]  # noqa: E501
             upc (str, none_type): Universal product code, when eBay's enriched detail surfaced it. Hydrates the master form's UPC/GTIN field.. [optional]  # noqa: E501
+            retail_price (str, none_type): MSRP in dollars (\"129.99\"), for the form's retail price: the store's regular price when the scan came from a retail link (synthesize/retail-seed.ts). Never the listing price.. [optional]  # noqa: E501
             shipping_paid_by (str, none_type): Seller-policy defaults. Reasonable picks based on category + averages. Leave seller free to override.. [optional]  # noqa: E501
             handling_time_days (str, none_type): [optional]  # noqa: E501
             returns_accepted (str, none_type): [optional]  # noqa: E501
@@ -397,6 +400,7 @@ class CreateMagicScanSynthesizeResponsePayload(ModelNormal):
             pattern (str, none_type): [optional]  # noqa: E501
             item_type (str, none_type): [optional]  # noqa: E501
             upc (str, none_type): Universal product code, when eBay's enriched detail surfaced it. Hydrates the master form's UPC/GTIN field.. [optional]  # noqa: E501
+            retail_price (str, none_type): MSRP in dollars (\"129.99\"), for the form's retail price: the store's regular price when the scan came from a retail link (synthesize/retail-seed.ts). Never the listing price.. [optional]  # noqa: E501
             shipping_paid_by (str, none_type): Seller-policy defaults. Reasonable picks based on category + averages. Leave seller free to override.. [optional]  # noqa: E501
             handling_time_days (str, none_type): [optional]  # noqa: E501
             returns_accepted (str, none_type): [optional]  # noqa: E501

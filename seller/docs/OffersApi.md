@@ -7,6 +7,7 @@ Method | HTTP request | Description
 [**create_offer_respond**](OffersApi.md#create_offer_respond) | **POST** /v1/offers/{id}/respond | Accept, decline, or counter a buyer offer on a Crossly marketplace listing. The response carries floorCents and floorSource (listing | item | break_even | null): your floor for that listing, null for a bundle.
 [**create_offer_rule**](OffersApi.md#create_offer_rule) | **POST** /v1/offer-rules | Make offer rules for a marketplace.
 [**create_offer_rule_copy**](OffersApi.md#create_offer_rule_copy) | **POST** /v1/offer-rules/{id}/copy | Copy offer rules to other marketplaces.
+[**create_offer_rule_run_now**](OffersApi.md#create_offer_rule_run_now) | **POST** /v1/offer-rules/run-now | Run the offer rules now on the open incoming offers: a preview, or with &#x60;confirm: true&#x60; the answers.
 [**delete_offer_rule**](OffersApi.md#delete_offer_rule) | **DELETE** /v1/offer-rules/{id} | Remove offer rules. Their past runs stay in the workflow history.
 [**get_listing_offer_floor**](OffersApi.md#get_listing_offer_floor) | **GET** /v1/listings/{id}/offer-floor | The lowest price an offer may be accepted or countered at for this listing on a platform: grossCents, origin (listing | item | break_even | null), text, and the same as floorCents + floorSource.
 [**get_offer**](OffersApi.md#get_offer) | **GET** /v1/offers | List buyer offers on your Crossly marketplace listings, including bundles.
@@ -306,6 +307,97 @@ Name | Type | Description  | Notes
 ### Return type
 
 **CreateOfferRuleCopyResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**400** | Error |  -  |
+**401** | Error |  -  |
+**403** | Error |  -  |
+**404** | Error |  -  |
+**429** | Error |  -  |
+**500** | Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **create_offer_rule_run_now**
+> CreateOfferRuleRunNowResponse create_offer_rule_run_now()
+
+Run the offer rules now on the open incoming offers: a preview, or with `confirm: true` the answers.
+
+Each open offer (a thread with a pending offer; `conversationIds` narrows it, at most 50 per call) is answered by the seller’s active \"Answer offers automatically\" workflow steps, with the seller’s offer floor and break-even guard. Without `confirm` nothing is sent: `results` says per offer what would happen (`action` accept, counter at `counterCents`, decline, or none with the `reason`). With `confirm: true` the answers go to the marketplaces and `sent` says which went out.
+
+### Example
+
+* Bearer Authentication (PersonalAccessToken):
+
+```python
+import time
+import crossly
+from crossly.api import offers_api
+from crossly.model.common.error import Error
+from crossly.model.offer.create_offer_rule_run_now_response import CreateOfferRuleRunNowResponse
+from crossly.model.offer.create_offer_rule_run_now_request import CreateOfferRuleRunNowRequest
+from pprint import pprint
+# Defining the host is optional and defaults to https://crossly.net/api
+# See configuration.py for a list of all supported configuration parameters.
+configuration = crossly.Configuration(
+    host = "https://crossly.net/api"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure Bearer authorization: PersonalAccessToken
+configuration = crossly.Configuration(
+    access_token = 'YOUR_BEARER_TOKEN'
+)
+
+# Enter a context with an instance of the API client
+with crossly.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = offers_api.OffersApi(api_client)
+    create_offer_rule_run_now_request = CreateOfferRuleRunNowRequest(
+        confirm=True,
+        conversation_ids=[
+            "conversation_ids_example",
+        ],
+    ) # CreateOfferRuleRunNowRequest |  (optional)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Run the offer rules now on the open incoming offers: a preview, or with `confirm: true` the answers.
+        api_response = api_instance.create_offer_rule_run_now(create_offer_rule_run_now_request=create_offer_rule_run_now_request)
+        pprint(api_response)
+    except crossly.ApiException as e:
+        print("Exception when calling OffersApi->create_offer_rule_run_now: %s\n" % e)
+```
+
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_offer_rule_run_now_request** | **CreateOfferRuleRunNowRequest**|  | [optional]
+
+### Return type
+
+**CreateOfferRuleRunNowResponse**
 
 ### Authorization
 

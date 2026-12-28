@@ -61,8 +61,8 @@ class ListVaultMarketOptionComboRfqItem(ModelNormal):
     allowed_values = {
         ('status',): {
             'EXPIRED': "expired",
-            'CANCELLED': "cancelled",
             'OPEN': "open",
+            'CANCELLED': "cancelled",
             'FILLED': "filled",
         },
         ('side',): {
@@ -90,10 +90,10 @@ class ListVaultMarketOptionComboRfqItem(ModelNormal):
         """
         lazy_import()
         return {
+            'status': (str,),  # noqa: E501
             'id': (str,),  # noqa: E501
             'created_at': (datetime,),  # noqa: E501
             'expires_at': (datetime,),  # noqa: E501
-            'status': (str,),  # noqa: E501
             'series_id': (str,),  # noqa: E501
             'side': (str,),  # noqa: E501
             'strategy': (str,),  # noqa: E501
@@ -113,10 +113,10 @@ class ListVaultMarketOptionComboRfqItem(ModelNormal):
 
 
     attribute_map = {
+        'status': 'status',  # noqa: E501
         'id': 'id',  # noqa: E501
         'created_at': 'createdAt',  # noqa: E501
         'expires_at': 'expiresAt',  # noqa: E501
-        'status': 'status',  # noqa: E501
         'series_id': 'seriesId',  # noqa: E501
         'side': 'side',  # noqa: E501
         'strategy': 'strategy',  # noqa: E501
@@ -137,14 +137,14 @@ class ListVaultMarketOptionComboRfqItem(ModelNormal):
 
     @classmethod
     @convert_js_args_to_python_args
-    def _from_openapi_data(cls, id, created_at, expires_at, status, series_id, side, strategy, combo_key, legs, qty_milli, requester_user_id, *args, **kwargs):  # noqa: E501
+    def _from_openapi_data(cls, status, id, created_at, expires_at, series_id, side, strategy, combo_key, legs, qty_milli, requester_user_id, *args, **kwargs):  # noqa: E501
         """ListVaultMarketOptionComboRfqItem - a model defined in OpenAPI
 
         Args:
+            status (str):
             id (str):
             created_at (datetime):
             expires_at (datetime):
-            status (str):
             series_id (str):
             side (str):
             strategy (str):
@@ -215,10 +215,10 @@ class ListVaultMarketOptionComboRfqItem(ModelNormal):
         self._configuration = _configuration
         self._visited_composed_classes = _visited_composed_classes + (self.__class__,)
 
+        self.status = status
         self.id = id
         self.created_at = created_at
         self.expires_at = expires_at
-        self.status = status
         self.series_id = series_id
         self.side = side
         self.strategy = strategy
@@ -246,14 +246,14 @@ class ListVaultMarketOptionComboRfqItem(ModelNormal):
     ])
 
     @convert_js_args_to_python_args
-    def __init__(self, id, created_at, expires_at, status, series_id, side, strategy, combo_key, legs, qty_milli, requester_user_id, *args, **kwargs):  # noqa: E501
+    def __init__(self, status, id, created_at, expires_at, series_id, side, strategy, combo_key, legs, qty_milli, requester_user_id, *args, **kwargs):  # noqa: E501
         """ListVaultMarketOptionComboRfqItem - a model defined in OpenAPI
 
         Args:
+            status (str):
             id (str):
             created_at (datetime):
             expires_at (datetime):
-            status (str):
             series_id (str):
             side (str):
             strategy (str):
@@ -322,10 +322,10 @@ class ListVaultMarketOptionComboRfqItem(ModelNormal):
         self._configuration = _configuration
         self._visited_composed_classes = _visited_composed_classes + (self.__class__,)
 
+        self.status = status
         self.id = id
         self.created_at = created_at
         self.expires_at = expires_at
-        self.status = status
         self.series_id = series_id
         self.side = side
         self.strategy = strategy

@@ -62,8 +62,8 @@ class ListListingAdPlatformsItem(ModelNormal):
 
     allowed_values = {
         ('track',): {
-            'API': "api",
             'COOKIE': "cookie",
+            'API': "api",
             'NATIVE': "native",
         },
     }

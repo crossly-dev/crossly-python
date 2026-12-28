@@ -60,8 +60,8 @@ class GetBuyerVaultMarketShareSeryPerkResponseViewingDays(ModelNormal):
 
     allowed_values = {
         ('status',): {
-            'CANCELLED': "cancelled",
             'OPEN': "open",
+            'CANCELLED': "cancelled",
             'CLOSED': "closed",
         },
     }

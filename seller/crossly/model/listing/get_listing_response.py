@@ -90,17 +90,18 @@ class GetListingResponse(ModelNormal):
         return {
             'ai_media': (bool,),  # noqa: E501
             'ai_media_detected': (bool,),  # noqa: E501
+            'dashboard_url': (str,),  # noqa: E501
             'platform_listings': ([GetListingResponsePlatformListings],),  # noqa: E501
+            'tags': ([str],),  # noqa: E501
+            'status': (str,),  # noqa: E501
             'id': (str,),  # noqa: E501
             'created_at': (datetime,),  # noqa: E501
             'updated_at': (datetime,),  # noqa: E501
             'user_id': (str,),  # noqa: E501
-            'status': (str,),  # noqa: E501
             'source': (str,),  # noqa: E501
             'quantity': (float,),  # noqa: E501
             'quantity_available': (float,),  # noqa: E501
             'color': ([str],),  # noqa: E501
-            'tags': ([str],),  # noqa: E501
             'floor_is_net': (bool,),  # noqa: E501
             'ai_media_urls': ([str],),  # noqa: E501
             'ai_media_declared': (bool,),  # noqa: E501
@@ -113,19 +114,21 @@ class GetListingResponse(ModelNormal):
             'automation_blocked_chain_ids': ([str],),  # noqa: E501
             'workflow_blocked_ids': ([str],),  # noqa: E501
             'workflow_assigned_ids': ([str],),  # noqa: E501
+            'condition': (str, none_type,),  # noqa: E501
+            'description': (str, none_type,),  # noqa: E501
+            'pattern': (str, none_type,),  # noqa: E501
             'brand': (str, none_type,),  # noqa: E501
             'name': (str, none_type,),  # noqa: E501
-            'description': (str, none_type,),  # noqa: E501
             'currency': (str, none_type,),  # noqa: E501
             'storefront_id': (str, none_type,),  # noqa: E501
             'images': ([str], none_type,),  # noqa: E501
-            'sku': (str, none_type,),  # noqa: E501
-            'condition': (str, none_type,),  # noqa: E501
+            'title': (str, none_type,),  # noqa: E501
+            'price': (str, none_type,),  # noqa: E501
             'size': (str, none_type,),  # noqa: E501
+            'department': (str, none_type,),  # noqa: E501
+            'sku': (str, none_type,),  # noqa: E501
             'material': (str, none_type,),  # noqa: E501
             'style': (str, none_type,),  # noqa: E501
-            'pattern': (str, none_type,),  # noqa: E501
-            'department': (str, none_type,),  # noqa: E501
             'gender': (str, none_type,),  # noqa: E501
             'item_type': (str, none_type,),  # noqa: E501
             'size_system': (str, none_type,),  # noqa: E501
@@ -140,9 +143,7 @@ class GetListingResponse(ModelNormal):
             'dimension_win': (str, none_type,),  # noqa: E501
             'dimension_hin': (str, none_type,),  # noqa: E501
             'assignee_member_id': (str, none_type,),  # noqa: E501
-            'title': (str, none_type,),  # noqa: E501
             'description_html': (str, none_type,),  # noqa: E501
-            'price': (str, none_type,),  # noqa: E501
             'publish_at': (datetime, none_type,),  # noqa: E501
             'scheduled_platforms': ([str], none_type,),  # noqa: E501
             'parent_listing_id': (str, none_type,),  # noqa: E501
@@ -152,14 +153,15 @@ class GetListingResponse(ModelNormal):
             'delisted_at': (datetime, none_type,),  # noqa: E501
             'sold_at': (datetime, none_type,),  # noqa: E501
             'ebay_attributes_enriched_at': (datetime, none_type,),  # noqa: E501
+            'ebay_specifics_read_at': (datetime, none_type,),  # noqa: E501
             'duplicate_of_listing_id': (str, none_type,),  # noqa: E501
             'duplicated_from_id': (str, none_type,),  # noqa: E501
-            'client_draft_id': (str, none_type,),  # noqa: E501
             'attributed_oauth_app_id': (str, none_type,),  # noqa: E501
             'attributed_grant_id': (str, none_type,),  # noqa: E501
             'quota_bucket': (str, none_type,),  # noqa: E501
             'last_price_change_at': (datetime, none_type,),  # noqa: E501
             'quality_score': (float, none_type,),  # noqa: E501
+            'client_reference_id': (str, none_type,),  # noqa: E501
         }
 
     @cached_property
@@ -170,17 +172,18 @@ class GetListingResponse(ModelNormal):
     attribute_map = {
         'ai_media': 'aiMedia',  # noqa: E501
         'ai_media_detected': 'aiMediaDetected',  # noqa: E501
+        'dashboard_url': 'dashboardUrl',  # noqa: E501
         'platform_listings': 'platformListings',  # noqa: E501
+        'tags': 'tags',  # noqa: E501
+        'status': 'status',  # noqa: E501
         'id': 'id',  # noqa: E501
         'created_at': 'createdAt',  # noqa: E501
         'updated_at': 'updatedAt',  # noqa: E501
         'user_id': 'userId',  # noqa: E501
-        'status': 'status',  # noqa: E501
         'source': 'source',  # noqa: E501
         'quantity': 'quantity',  # noqa: E501
         'quantity_available': 'quantityAvailable',  # noqa: E501
         'color': 'color',  # noqa: E501
-        'tags': 'tags',  # noqa: E501
         'floor_is_net': 'floorIsNet',  # noqa: E501
         'ai_media_urls': 'aiMediaUrls',  # noqa: E501
         'ai_media_declared': 'aiMediaDeclared',  # noqa: E501
@@ -193,19 +196,21 @@ class GetListingResponse(ModelNormal):
         'automation_blocked_chain_ids': 'automationBlockedChainIds',  # noqa: E501
         'workflow_blocked_ids': 'workflowBlockedIds',  # noqa: E501
         'workflow_assigned_ids': 'workflowAssignedIds',  # noqa: E501
+        'condition': 'condition',  # noqa: E501
+        'description': 'description',  # noqa: E501
+        'pattern': 'pattern',  # noqa: E501
         'brand': 'brand',  # noqa: E501
         'name': 'name',  # noqa: E501
-        'description': 'description',  # noqa: E501
         'currency': 'currency',  # noqa: E501
         'storefront_id': 'storefrontId',  # noqa: E501
         'images': 'images',  # noqa: E501
-        'sku': 'sku',  # noqa: E501
-        'condition': 'condition',  # noqa: E501
+        'title': 'title',  # noqa: E501
+        'price': 'price',  # noqa: E501
         'size': 'size',  # noqa: E501
+        'department': 'department',  # noqa: E501
+        'sku': 'sku',  # noqa: E501
         'material': 'material',  # noqa: E501
         'style': 'style',  # noqa: E501
-        'pattern': 'pattern',  # noqa: E501
-        'department': 'department',  # noqa: E501
         'gender': 'gender',  # noqa: E501
         'item_type': 'itemType',  # noqa: E501
         'size_system': 'sizeSystem',  # noqa: E501
@@ -220,9 +225,7 @@ class GetListingResponse(ModelNormal):
         'dimension_win': 'dimensionWIn',  # noqa: E501
         'dimension_hin': 'dimensionHIn',  # noqa: E501
         'assignee_member_id': 'assigneeMemberId',  # noqa: E501
-        'title': 'title',  # noqa: E501
         'description_html': 'descriptionHtml',  # noqa: E501
-        'price': 'price',  # noqa: E501
         'publish_at': 'publishAt',  # noqa: E501
         'scheduled_platforms': 'scheduledPlatforms',  # noqa: E501
         'parent_listing_id': 'parentListingId',  # noqa: E501
@@ -232,14 +235,15 @@ class GetListingResponse(ModelNormal):
         'delisted_at': 'delistedAt',  # noqa: E501
         'sold_at': 'soldAt',  # noqa: E501
         'ebay_attributes_enriched_at': 'ebayAttributesEnrichedAt',  # noqa: E501
+        'ebay_specifics_read_at': 'ebaySpecificsReadAt',  # noqa: E501
         'duplicate_of_listing_id': 'duplicateOfListingId',  # noqa: E501
         'duplicated_from_id': 'duplicatedFromId',  # noqa: E501
-        'client_draft_id': 'clientDraftId',  # noqa: E501
         'attributed_oauth_app_id': 'attributedOauthAppId',  # noqa: E501
         'attributed_grant_id': 'attributedGrantId',  # noqa: E501
         'quota_bucket': 'quotaBucket',  # noqa: E501
         'last_price_change_at': 'lastPriceChangeAt',  # noqa: E501
         'quality_score': 'qualityScore',  # noqa: E501
+        'client_reference_id': 'clientReferenceId',  # noqa: E501
     }
 
     read_only_vars = {
@@ -249,23 +253,24 @@ class GetListingResponse(ModelNormal):
 
     @classmethod
     @convert_js_args_to_python_args
-    def _from_openapi_data(cls, ai_media, ai_media_detected, platform_listings, id, created_at, updated_at, user_id, status, source, quantity, quantity_available, color, tags, floor_is_net, ai_media_urls, ai_media_declared, ai_media_detected_urls, is_digital, is_bundle, automation_assigned_rule_ids, automation_blocked_rule_ids, automation_assigned_chain_ids, automation_blocked_chain_ids, workflow_blocked_ids, workflow_assigned_ids, *args, **kwargs):  # noqa: E501
+    def _from_openapi_data(cls, ai_media, ai_media_detected, dashboard_url, platform_listings, tags, status, id, created_at, updated_at, user_id, source, quantity, quantity_available, color, floor_is_net, ai_media_urls, ai_media_declared, ai_media_detected_urls, is_digital, is_bundle, automation_assigned_rule_ids, automation_blocked_rule_ids, automation_assigned_chain_ids, automation_blocked_chain_ids, workflow_blocked_ids, workflow_assigned_ids, *args, **kwargs):  # noqa: E501
         """GetListingResponse - a model defined in OpenAPI
 
         Args:
             ai_media (bool):
             ai_media_detected (bool):
+            dashboard_url (str):
             platform_listings ([GetListingResponsePlatformListings]):
+            tags ([str]):
+            status (str):
             id (str):
             created_at (datetime):
             updated_at (datetime):
             user_id (str):
-            status (str):
             source (str):
             quantity (float):
             quantity_available (float):
             color ([str]):
-            tags ([str]):
             floor_is_net (bool):
             ai_media_urls ([str]):
             ai_media_declared (bool):
@@ -310,19 +315,21 @@ class GetListingResponse(ModelNormal):
                                 Animal class but this time we won't travel
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
+            condition (str, none_type): [optional]  # noqa: E501
+            description (str, none_type): [optional]  # noqa: E501
+            pattern (str, none_type): [optional]  # noqa: E501
             brand (str, none_type): [optional]  # noqa: E501
             name (str, none_type): [optional]  # noqa: E501
-            description (str, none_type): [optional]  # noqa: E501
             currency (str, none_type): [optional]  # noqa: E501
             storefront_id (str, none_type): [optional]  # noqa: E501
             images ([str], none_type): [optional]  # noqa: E501
-            sku (str, none_type): [optional]  # noqa: E501
-            condition (str, none_type): [optional]  # noqa: E501
+            title (str, none_type): [optional]  # noqa: E501
+            price (str, none_type): [optional]  # noqa: E501
             size (str, none_type): [optional]  # noqa: E501
+            department (str, none_type): [optional]  # noqa: E501
+            sku (str, none_type): [optional]  # noqa: E501
             material (str, none_type): [optional]  # noqa: E501
             style (str, none_type): [optional]  # noqa: E501
-            pattern (str, none_type): [optional]  # noqa: E501
-            department (str, none_type): [optional]  # noqa: E501
             gender (str, none_type): [optional]  # noqa: E501
             item_type (str, none_type): [optional]  # noqa: E501
             size_system (str, none_type): [optional]  # noqa: E501
@@ -337,9 +344,7 @@ class GetListingResponse(ModelNormal):
             dimension_win (str, none_type): [optional]  # noqa: E501
             dimension_hin (str, none_type): [optional]  # noqa: E501
             assignee_member_id (str, none_type): [optional]  # noqa: E501
-            title (str, none_type): [optional]  # noqa: E501
             description_html (str, none_type): [optional]  # noqa: E501
-            price (str, none_type): [optional]  # noqa: E501
             publish_at (datetime, none_type): [optional]  # noqa: E501
             scheduled_platforms ([str], none_type): [optional]  # noqa: E501
             parent_listing_id (str, none_type): [optional]  # noqa: E501
@@ -349,14 +354,15 @@ class GetListingResponse(ModelNormal):
             delisted_at (datetime, none_type): [optional]  # noqa: E501
             sold_at (datetime, none_type): [optional]  # noqa: E501
             ebay_attributes_enriched_at (datetime, none_type): [optional]  # noqa: E501
+            ebay_specifics_read_at (datetime, none_type): [optional]  # noqa: E501
             duplicate_of_listing_id (str, none_type): [optional]  # noqa: E501
             duplicated_from_id (str, none_type): [optional]  # noqa: E501
-            client_draft_id (str, none_type): [optional]  # noqa: E501
             attributed_oauth_app_id (str, none_type): [optional]  # noqa: E501
             attributed_grant_id (str, none_type): [optional]  # noqa: E501
             quota_bucket (str, none_type): [optional]  # noqa: E501
             last_price_change_at (datetime, none_type): [optional]  # noqa: E501
             quality_score (float, none_type): [optional]  # noqa: E501
+            client_reference_id (str, none_type): [optional]  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)
@@ -386,17 +392,18 @@ class GetListingResponse(ModelNormal):
 
         self.ai_media = ai_media
         self.ai_media_detected = ai_media_detected
+        self.dashboard_url = dashboard_url
         self.platform_listings = platform_listings
+        self.tags = tags
+        self.status = status
         self.id = id
         self.created_at = created_at
         self.updated_at = updated_at
         self.user_id = user_id
-        self.status = status
         self.source = source
         self.quantity = quantity
         self.quantity_available = quantity_available
         self.color = color
-        self.tags = tags
         self.floor_is_net = floor_is_net
         self.ai_media_urls = ai_media_urls
         self.ai_media_declared = ai_media_declared
@@ -429,23 +436,24 @@ class GetListingResponse(ModelNormal):
     ])
 
     @convert_js_args_to_python_args
-    def __init__(self, ai_media, ai_media_detected, platform_listings, id, created_at, updated_at, user_id, status, source, quantity, quantity_available, color, tags, floor_is_net, ai_media_urls, ai_media_declared, ai_media_detected_urls, is_digital, is_bundle, automation_assigned_rule_ids, automation_blocked_rule_ids, automation_assigned_chain_ids, automation_blocked_chain_ids, workflow_blocked_ids, workflow_assigned_ids, *args, **kwargs):  # noqa: E501
+    def __init__(self, ai_media, ai_media_detected, dashboard_url, platform_listings, tags, status, id, created_at, updated_at, user_id, source, quantity, quantity_available, color, floor_is_net, ai_media_urls, ai_media_declared, ai_media_detected_urls, is_digital, is_bundle, automation_assigned_rule_ids, automation_blocked_rule_ids, automation_assigned_chain_ids, automation_blocked_chain_ids, workflow_blocked_ids, workflow_assigned_ids, *args, **kwargs):  # noqa: E501
         """GetListingResponse - a model defined in OpenAPI
 
         Args:
             ai_media (bool):
             ai_media_detected (bool):
+            dashboard_url (str):
             platform_listings ([GetListingResponsePlatformListings]):
+            tags ([str]):
+            status (str):
             id (str):
             created_at (datetime):
             updated_at (datetime):
             user_id (str):
-            status (str):
             source (str):
             quantity (float):
             quantity_available (float):
             color ([str]):
-            tags ([str]):
             floor_is_net (bool):
             ai_media_urls ([str]):
             ai_media_declared (bool):
@@ -490,19 +498,21 @@ class GetListingResponse(ModelNormal):
                                 Animal class but this time we won't travel
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
+            condition (str, none_type): [optional]  # noqa: E501
+            description (str, none_type): [optional]  # noqa: E501
+            pattern (str, none_type): [optional]  # noqa: E501
             brand (str, none_type): [optional]  # noqa: E501
             name (str, none_type): [optional]  # noqa: E501
-            description (str, none_type): [optional]  # noqa: E501
             currency (str, none_type): [optional]  # noqa: E501
             storefront_id (str, none_type): [optional]  # noqa: E501
             images ([str], none_type): [optional]  # noqa: E501
-            sku (str, none_type): [optional]  # noqa: E501
-            condition (str, none_type): [optional]  # noqa: E501
+            title (str, none_type): [optional]  # noqa: E501
+            price (str, none_type): [optional]  # noqa: E501
             size (str, none_type): [optional]  # noqa: E501
+            department (str, none_type): [optional]  # noqa: E501
+            sku (str, none_type): [optional]  # noqa: E501
             material (str, none_type): [optional]  # noqa: E501
             style (str, none_type): [optional]  # noqa: E501
-            pattern (str, none_type): [optional]  # noqa: E501
-            department (str, none_type): [optional]  # noqa: E501
             gender (str, none_type): [optional]  # noqa: E501
             item_type (str, none_type): [optional]  # noqa: E501
             size_system (str, none_type): [optional]  # noqa: E501
@@ -517,9 +527,7 @@ class GetListingResponse(ModelNormal):
             dimension_win (str, none_type): [optional]  # noqa: E501
             dimension_hin (str, none_type): [optional]  # noqa: E501
             assignee_member_id (str, none_type): [optional]  # noqa: E501
-            title (str, none_type): [optional]  # noqa: E501
             description_html (str, none_type): [optional]  # noqa: E501
-            price (str, none_type): [optional]  # noqa: E501
             publish_at (datetime, none_type): [optional]  # noqa: E501
             scheduled_platforms ([str], none_type): [optional]  # noqa: E501
             parent_listing_id (str, none_type): [optional]  # noqa: E501
@@ -529,14 +537,15 @@ class GetListingResponse(ModelNormal):
             delisted_at (datetime, none_type): [optional]  # noqa: E501
             sold_at (datetime, none_type): [optional]  # noqa: E501
             ebay_attributes_enriched_at (datetime, none_type): [optional]  # noqa: E501
+            ebay_specifics_read_at (datetime, none_type): [optional]  # noqa: E501
             duplicate_of_listing_id (str, none_type): [optional]  # noqa: E501
             duplicated_from_id (str, none_type): [optional]  # noqa: E501
-            client_draft_id (str, none_type): [optional]  # noqa: E501
             attributed_oauth_app_id (str, none_type): [optional]  # noqa: E501
             attributed_grant_id (str, none_type): [optional]  # noqa: E501
             quota_bucket (str, none_type): [optional]  # noqa: E501
             last_price_change_at (datetime, none_type): [optional]  # noqa: E501
             quality_score (float, none_type): [optional]  # noqa: E501
+            client_reference_id (str, none_type): [optional]  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)
@@ -564,17 +573,18 @@ class GetListingResponse(ModelNormal):
 
         self.ai_media = ai_media
         self.ai_media_detected = ai_media_detected
+        self.dashboard_url = dashboard_url
         self.platform_listings = platform_listings
+        self.tags = tags
+        self.status = status
         self.id = id
         self.created_at = created_at
         self.updated_at = updated_at
         self.user_id = user_id
-        self.status = status
         self.source = source
         self.quantity = quantity
         self.quantity_available = quantity_available
         self.color = color
-        self.tags = tags
         self.floor_is_net = floor_is_net
         self.ai_media_urls = ai_media_urls
         self.ai_media_declared = ai_media_declared

@@ -65,9 +65,9 @@ class GetEmailEventResponseData(ModelNormal):
     allowed_values = {
         ('type',): {
             'None': None,
+            'MESSAGE': "message",
             'LABEL': "label",
             'SALE': "sale",
-            'MESSAGE': "message",
             'DELIST': "delist",
             'OFFER': "offer",
             'SHIPPED': "shipped",

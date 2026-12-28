@@ -58,11 +58,11 @@ class CreateListingBulkUpdatePreviewRequestUpdatesCondition(ModelNormal):
         ('set',): {
             'None': None,
             'NEW': "new",
-            'GOOD': "good",
-            'LIKE_NEW': "like_new",
             'FAIR': "fair",
-            'POOR': "poor",
+            'GOOD': "good",
             'REFURBISHED': "refurbished",
+            'LIKE_NEW': "like_new",
+            'POOR': "poor",
         },
     }
 

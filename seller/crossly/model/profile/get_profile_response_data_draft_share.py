@@ -56,9 +56,9 @@ class GetProfileResponseDataDraftShare(ModelNormal):
 
     allowed_values = {
         ('template',): {
+            'GRID': "grid",
             'MINIMAL': "minimal",
             'SPOTLIGHT': "spotlight",
-            'GRID': "grid",
             'LEADERBOARD': "leaderboard",
         },
     }

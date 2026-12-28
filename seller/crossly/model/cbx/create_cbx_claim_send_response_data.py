@@ -56,8 +56,8 @@ class CreateCbxClaimSendResponseData(ModelNormal):
 
     allowed_values = {
         ('status',): {
-            'CONFIRMED': "confirmed",
             'FAILED': "failed",
+            'CONFIRMED': "confirmed",
             'UNCONFIRMED': "unconfirmed",
         },
     }

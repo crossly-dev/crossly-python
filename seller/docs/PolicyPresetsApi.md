@@ -1013,7 +1013,7 @@ with crossly.ApiClient(configuration) as api_client:
         applications=[
             UpdatePolicyPresetApplicationRequestApplications(
                 platform="platform_example",
-                mode="push",
+                mode="marketplace",
                 account_slot=3.14,
                 connection_id="connection_id_example",
                 is_default=True,

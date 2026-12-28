@@ -56,8 +56,8 @@ class CreateWorkflowChainRequestSteps(ModelNormal):
 
     allowed_values = {
         ('step_type',): {
-            'ACTION': "action",
             'CONDITION': "condition",
+            'ACTION': "action",
             'WAIT': "wait",
         },
     }

@@ -56,10 +56,10 @@ class GetLiveStreamDestinationResponseDataDestinations(ModelNormal):
 
     allowed_values = {
         ('status',): {
+            'ERROR': "error",
             'OFF': "off",
             'LIVE': "live",
             'PENDING': "pending",
-            'ERROR': "error",
             'ENDED': "ended",
             'UNSUPPORTED': "unsupported",
             'WAITING': "waiting",

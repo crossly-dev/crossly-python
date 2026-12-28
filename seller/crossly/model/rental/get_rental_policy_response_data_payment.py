@@ -56,11 +56,11 @@ class GetRentalPolicyResponseDataPayment(ModelNormal):
 
     allowed_values = {
         ('level',): {
+            'STORE': "store",
             'DEFAULT': "default",
             'OVERRIDE': "override",
             'LEGACY': "legacy",
             'LISTING': "listing",
-            'STORE': "store",
             'SELLER_DEFAULT': "seller_default",
         },
     }

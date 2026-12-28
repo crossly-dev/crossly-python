@@ -56,9 +56,9 @@ class CreateNotificationIntegrationRequest(ModelNormal):
 
     allowed_values = {
         ('provider',): {
+            'WEBHOOK': "webhook",
             'DISCORD': "discord",
             'SLACK': "slack",
-            'WEBHOOK': "webhook",
         },
     }
 

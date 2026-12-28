@@ -68,8 +68,10 @@ from crossly.api.network_api import NetworkApi
 from crossly.api.offers_api import OffersApi
 from crossly.api.orders_api import OrdersApi
 from crossly.api.pat_api import PATApi
+from crossly.api.partner_api import PartnerApi
 from crossly.api.payout_api import PayoutApi
 from crossly.api.policy_presets_api import PolicyPresetsApi
+from crossly.api.price_history_api import PriceHistoryApi
 from crossly.api.price_rules_api import PriceRulesApi
 from crossly.api.product_feeds_api import ProductFeedsApi
 from crossly.api.product_sets_api import ProductSetsApi

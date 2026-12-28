@@ -61,8 +61,8 @@ class GetVaultMarketTodMyClaimResponseClaims(ModelNormal):
     allowed_values = {
         ('status',): {
             'DRAFT': "draft",
-            'SUBMITTED': "submitted",
             'REJECTED': "rejected",
+            'SUBMITTED': "submitted",
             'WITHDRAWN': "withdrawn",
             'RELEASED': "released",
             'WAITING': "waiting",

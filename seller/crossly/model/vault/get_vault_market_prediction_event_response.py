@@ -64,8 +64,8 @@ class GetVaultMarketPredictionEventResponse(ModelNormal):
 
     allowed_values = {
         ('unit',): {
-            'CENTS': "cents",
             'POINTS': "points",
+            'CENTS': "cents",
         },
         ('venue',): {
             'SELF': "self",

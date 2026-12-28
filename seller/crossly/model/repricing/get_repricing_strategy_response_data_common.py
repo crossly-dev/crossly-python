@@ -58,9 +58,9 @@ class GetRepricingStrategyResponseDataCommon(ModelNormal):
         ('type',): {
             'NUMBER': "number",
             'SELECT': "select",
-            'CENTS': "cents",
             'INTEGER': "integer",
             'PERCENT': "percent",
+            'CENTS': "cents",
         },
     }
 

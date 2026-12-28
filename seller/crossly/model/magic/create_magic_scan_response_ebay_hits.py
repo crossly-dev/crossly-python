@@ -78,6 +78,7 @@ class CreateMagicScanResponseEbayHits(ModelNormal):
             'item_id': (str,),  # noqa: E501
             'title': (str,),  # noqa: E501
             'item_url': (str,),  # noqa: E501
+            'platform': (str, none_type,),  # noqa: E501
             'legacy_item_id': (str, none_type,),  # noqa: E501
             'brand': (str, none_type,),  # noqa: E501
             'price_cents': (float, none_type,),  # noqa: E501
@@ -98,6 +99,7 @@ class CreateMagicScanResponseEbayHits(ModelNormal):
         'item_id': 'itemId',  # noqa: E501
         'title': 'title',  # noqa: E501
         'item_url': 'itemUrl',  # noqa: E501
+        'platform': 'platform',  # noqa: E501
         'legacy_item_id': 'legacyItemId',  # noqa: E501
         'brand': 'brand',  # noqa: E501
         'price_cents': 'priceCents',  # noqa: E501
@@ -155,6 +157,7 @@ class CreateMagicScanResponseEbayHits(ModelNormal):
                                 Animal class but this time we won't travel
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
+            platform (str, none_type): The marketplace the look-alike is listed on. Absent = the leading image-search platform (eBay).. [optional]  # noqa: E501
             legacy_item_id (str, none_type): [optional]  # noqa: E501
             brand (str, none_type): [optional]  # noqa: E501
             price_cents (float, none_type): Integer cents.. [optional]  # noqa: E501
@@ -253,6 +256,7 @@ class CreateMagicScanResponseEbayHits(ModelNormal):
                                 Animal class but this time we won't travel
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
+            platform (str, none_type): The marketplace the look-alike is listed on. Absent = the leading image-search platform (eBay).. [optional]  # noqa: E501
             legacy_item_id (str, none_type): [optional]  # noqa: E501
             brand (str, none_type): [optional]  # noqa: E501
             price_cents (float, none_type): Integer cents.. [optional]  # noqa: E501

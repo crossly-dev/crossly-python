@@ -58,10 +58,10 @@ class GetWorkflowExportResponseGraphNotes(ModelNormal):
         ('color',): {
             'None': None,
             'YELLOW': "yellow",
-            'BLUE': "blue",
             'GREEN': "green",
-            'PINK': "pink",
+            'BLUE': "blue",
             'PURPLE': "purple",
+            'PINK': "pink",
             'GRAY': "gray",
         },
     }

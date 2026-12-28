@@ -64,9 +64,9 @@ class CreateAiCopyRequest(ModelNormal):
         },
         ('tone',): {
             'None': None,
-            'MINIMAL': "minimal",
             'FRIENDLY': "friendly",
             'PROFESSIONAL': "professional",
+            'MINIMAL': "minimal",
             'PLAYFUL': "playful",
         },
     }

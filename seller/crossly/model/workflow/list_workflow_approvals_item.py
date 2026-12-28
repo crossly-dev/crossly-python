@@ -62,8 +62,8 @@ class ListWorkflowApprovalsItem(ModelNormal):
         ('status',): {
             'EXPIRED': "expired",
             'PENDING': "pending",
-            'REJECTED': "rejected",
             'APPROVED': "approved",
+            'REJECTED': "rejected",
         },
     }
 

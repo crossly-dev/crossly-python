@@ -56,11 +56,11 @@ class GetRentalInventoryResponseDataRentals(ModelNormal):
 
     allowed_values = {
         ('status',): {
+            'OUT': "out",
             'EXPIRED': "expired",
             'CANCELLED': "cancelled",
             'DECLINED': "declined",
             'REQUESTED': "requested",
-            'OUT': "out",
             'PENDING_PAYMENT': "pending_payment",
             'CLOSED': "closed",
             'LOST': "lost",

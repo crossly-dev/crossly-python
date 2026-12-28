@@ -75,10 +75,10 @@ class GetReturnResponse(ModelNormal):
                 and the value is attribute type.
         """
         return {
+            'status': (str,),  # noqa: E501
             'id': (str,),  # noqa: E501
             'created_at': (datetime,),  # noqa: E501
             'user_id': (str,),  # noqa: E501
-            'status': (str,),  # noqa: E501
             'order_id': (str,),  # noqa: E501
             'requested_at': (datetime,),  # noqa: E501
             'identity_check': (str,),  # noqa: E501
@@ -86,8 +86,8 @@ class GetReturnResponse(ModelNormal):
             'notes': (str, none_type,),  # noqa: E501
             'assignee_member_id': (str, none_type,),  # noqa: E501
             'refund_amount': (str, none_type,),  # noqa: E501
-            'received_at': (datetime, none_type,),  # noqa: E501
             'reason': (str, none_type,),  # noqa: E501
+            'received_at': (datetime, none_type,),  # noqa: E501
             'restocked_to_inventory_item_id': (str, none_type,),  # noqa: E501
             'inspected_at': (datetime, none_type,),  # noqa: E501
             'inspected_unit_id': (str, none_type,),  # noqa: E501
@@ -111,10 +111,10 @@ class GetReturnResponse(ModelNormal):
 
 
     attribute_map = {
+        'status': 'status',  # noqa: E501
         'id': 'id',  # noqa: E501
         'created_at': 'createdAt',  # noqa: E501
         'user_id': 'userId',  # noqa: E501
-        'status': 'status',  # noqa: E501
         'order_id': 'orderId',  # noqa: E501
         'requested_at': 'requestedAt',  # noqa: E501
         'identity_check': 'identityCheck',  # noqa: E501
@@ -122,8 +122,8 @@ class GetReturnResponse(ModelNormal):
         'notes': 'notes',  # noqa: E501
         'assignee_member_id': 'assigneeMemberId',  # noqa: E501
         'refund_amount': 'refundAmount',  # noqa: E501
-        'received_at': 'receivedAt',  # noqa: E501
         'reason': 'reason',  # noqa: E501
+        'received_at': 'receivedAt',  # noqa: E501
         'restocked_to_inventory_item_id': 'restockedToInventoryItemId',  # noqa: E501
         'inspected_at': 'inspectedAt',  # noqa: E501
         'inspected_unit_id': 'inspectedUnitId',  # noqa: E501
@@ -148,14 +148,14 @@ class GetReturnResponse(ModelNormal):
 
     @classmethod
     @convert_js_args_to_python_args
-    def _from_openapi_data(cls, id, created_at, user_id, status, order_id, requested_at, identity_check, refund_on_receipt, *args, **kwargs):  # noqa: E501
+    def _from_openapi_data(cls, status, id, created_at, user_id, order_id, requested_at, identity_check, refund_on_receipt, *args, **kwargs):  # noqa: E501
         """GetReturnResponse - a model defined in OpenAPI
 
         Args:
+            status (str):
             id (str):
             created_at (datetime):
             user_id (str):
-            status (str):
             order_id (str):
             requested_at (datetime):
             identity_check (str):
@@ -195,8 +195,8 @@ class GetReturnResponse(ModelNormal):
             notes (str, none_type): [optional]  # noqa: E501
             assignee_member_id (str, none_type): [optional]  # noqa: E501
             refund_amount (str, none_type): [optional]  # noqa: E501
-            received_at (datetime, none_type): [optional]  # noqa: E501
             reason (str, none_type): [optional]  # noqa: E501
+            received_at (datetime, none_type): [optional]  # noqa: E501
             restocked_to_inventory_item_id (str, none_type): [optional]  # noqa: E501
             inspected_at (datetime, none_type): [optional]  # noqa: E501
             inspected_unit_id (str, none_type): [optional]  # noqa: E501
@@ -239,10 +239,10 @@ class GetReturnResponse(ModelNormal):
         self._configuration = _configuration
         self._visited_composed_classes = _visited_composed_classes + (self.__class__,)
 
+        self.status = status
         self.id = id
         self.created_at = created_at
         self.user_id = user_id
-        self.status = status
         self.order_id = order_id
         self.requested_at = requested_at
         self.identity_check = identity_check
@@ -267,14 +267,14 @@ class GetReturnResponse(ModelNormal):
     ])
 
     @convert_js_args_to_python_args
-    def __init__(self, id, created_at, user_id, status, order_id, requested_at, identity_check, refund_on_receipt, *args, **kwargs):  # noqa: E501
+    def __init__(self, status, id, created_at, user_id, order_id, requested_at, identity_check, refund_on_receipt, *args, **kwargs):  # noqa: E501
         """GetReturnResponse - a model defined in OpenAPI
 
         Args:
+            status (str):
             id (str):
             created_at (datetime):
             user_id (str):
-            status (str):
             order_id (str):
             requested_at (datetime):
             identity_check (str):
@@ -314,8 +314,8 @@ class GetReturnResponse(ModelNormal):
             notes (str, none_type): [optional]  # noqa: E501
             assignee_member_id (str, none_type): [optional]  # noqa: E501
             refund_amount (str, none_type): [optional]  # noqa: E501
-            received_at (datetime, none_type): [optional]  # noqa: E501
             reason (str, none_type): [optional]  # noqa: E501
+            received_at (datetime, none_type): [optional]  # noqa: E501
             restocked_to_inventory_item_id (str, none_type): [optional]  # noqa: E501
             inspected_at (datetime, none_type): [optional]  # noqa: E501
             inspected_unit_id (str, none_type): [optional]  # noqa: E501
@@ -356,10 +356,10 @@ class GetReturnResponse(ModelNormal):
         self._configuration = _configuration
         self._visited_composed_classes = _visited_composed_classes + (self.__class__,)
 
+        self.status = status
         self.id = id
         self.created_at = created_at
         self.user_id = user_id
-        self.status = status
         self.order_id = order_id
         self.requested_at = requested_at
         self.identity_check = identity_check

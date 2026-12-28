@@ -74,8 +74,8 @@ class CreateApprovalDecideResponseData(ModelNormal):
         ('outcome',): {
             'None': None,
             'EXPIRED': "expired",
-            'REJECTED': "rejected",
             'APPROVED': "approved",
+            'REJECTED': "rejected",
         },
     }
 

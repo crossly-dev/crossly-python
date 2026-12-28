@@ -77,8 +77,8 @@ class GetVaultMarketAlertPrefResponseMatrixFill(ModelNormal):
         return {
             'email': (bool,),  # noqa: E501
             'push': (bool,),  # noqa: E501
-            'telegram': (bool,),  # noqa: E501
             'webhook': (bool,),  # noqa: E501
+            'telegram': (bool,),  # noqa: E501
             'terminal': (bool,),  # noqa: E501
         }
 
@@ -90,8 +90,8 @@ class GetVaultMarketAlertPrefResponseMatrixFill(ModelNormal):
     attribute_map = {
         'email': 'email',  # noqa: E501
         'push': 'push',  # noqa: E501
-        'telegram': 'telegram',  # noqa: E501
         'webhook': 'webhook',  # noqa: E501
+        'telegram': 'telegram',  # noqa: E501
         'terminal': 'terminal',  # noqa: E501
     }
 
@@ -102,14 +102,14 @@ class GetVaultMarketAlertPrefResponseMatrixFill(ModelNormal):
 
     @classmethod
     @convert_js_args_to_python_args
-    def _from_openapi_data(cls, email, push, telegram, webhook, terminal, *args, **kwargs):  # noqa: E501
+    def _from_openapi_data(cls, email, push, webhook, telegram, terminal, *args, **kwargs):  # noqa: E501
         """GetVaultMarketAlertPrefResponseMatrixFill - a model defined in OpenAPI
 
         Args:
             email (bool):
             push (bool):
-            telegram (bool):
             webhook (bool):
+            telegram (bool):
             terminal (bool):
 
         Keyword Args:
@@ -172,8 +172,8 @@ class GetVaultMarketAlertPrefResponseMatrixFill(ModelNormal):
 
         self.email = email
         self.push = push
-        self.telegram = telegram
         self.webhook = webhook
+        self.telegram = telegram
         self.terminal = terminal
         for var_name, var_value in kwargs.items():
             if var_name not in self.attribute_map and \
@@ -195,14 +195,14 @@ class GetVaultMarketAlertPrefResponseMatrixFill(ModelNormal):
     ])
 
     @convert_js_args_to_python_args
-    def __init__(self, email, push, telegram, webhook, terminal, *args, **kwargs):  # noqa: E501
+    def __init__(self, email, push, webhook, telegram, terminal, *args, **kwargs):  # noqa: E501
         """GetVaultMarketAlertPrefResponseMatrixFill - a model defined in OpenAPI
 
         Args:
             email (bool):
             push (bool):
-            telegram (bool):
             webhook (bool):
+            telegram (bool):
             terminal (bool):
 
         Keyword Args:
@@ -263,8 +263,8 @@ class GetVaultMarketAlertPrefResponseMatrixFill(ModelNormal):
 
         self.email = email
         self.push = push
-        self.telegram = telegram
         self.webhook = webhook
+        self.telegram = telegram
         self.terminal = terminal
         for var_name, var_value in kwargs.items():
             if var_name not in self.attribute_map and \

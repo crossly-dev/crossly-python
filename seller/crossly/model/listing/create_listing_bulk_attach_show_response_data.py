@@ -60,8 +60,8 @@ class CreateListingBulkAttachShowResponseData(ModelNormal):
 
     allowed_values = {
         ('source',): {
-            'WHATNOT': "whatnot",
             'CROSSLY': "crossly",
+            'WHATNOT': "whatnot",
         },
         ('mode',): {
             'LINEUP': "lineup",

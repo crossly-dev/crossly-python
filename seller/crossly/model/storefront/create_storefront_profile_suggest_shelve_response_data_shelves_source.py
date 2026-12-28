@@ -56,15 +56,15 @@ class CreateStorefrontProfileSuggestShelveResponseDataShelvesSource(ModelNormal)
 
     allowed_values = {
         ('mode',): {
+            'TAGS': "tags",
             'ALL': "all",
             'CATEGORY': "category",
-            'TAGS': "tags",
             'MANUAL': "manual",
             'SMART': "smart",
         },
         ('sort',): {
-            'MANUAL': "manual",
             'TITLE': "title",
+            'MANUAL': "manual",
             'NEWEST': "newest",
             'POPULAR': "popular",
             'PRICE_ASC': "price_asc",
@@ -77,9 +77,9 @@ class CreateStorefrontProfileSuggestShelveResponseDataShelvesSource(ModelNormal)
         },
         ('smart',): {
             'None': None,
+            'BACK_IN_STOCK': "back_in_stock",
             'NEWEST': "newest",
             'ENDING_SOON': "ending_soon",
-            'BACK_IN_STOCK': "back_in_stock",
             'ON_SALE': "on_sale",
             'PRICE_DROPS': "price_drops",
             'BEST_SELLERS': "best_sellers",

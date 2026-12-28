@@ -76,9 +76,9 @@ class ListVaultMarketAlertsItem(ModelNormal):
         """
         return {
             'id': (str,),  # noqa: E501
+            'threshold_cents': (float,),  # noqa: E501
             'created_at': (datetime,),  # noqa: E501
             'user_id': (str,),  # noqa: E501
-            'threshold_cents': (float,),  # noqa: E501
             'book_key': (str,),  # noqa: E501
             'direction': (str,),  # noqa: E501
             'fired_at': (datetime, none_type,),  # noqa: E501
@@ -91,9 +91,9 @@ class ListVaultMarketAlertsItem(ModelNormal):
 
     attribute_map = {
         'id': 'id',  # noqa: E501
+        'threshold_cents': 'thresholdCents',  # noqa: E501
         'created_at': 'createdAt',  # noqa: E501
         'user_id': 'userId',  # noqa: E501
-        'threshold_cents': 'thresholdCents',  # noqa: E501
         'book_key': 'bookKey',  # noqa: E501
         'direction': 'direction',  # noqa: E501
         'fired_at': 'firedAt',  # noqa: E501
@@ -106,14 +106,14 @@ class ListVaultMarketAlertsItem(ModelNormal):
 
     @classmethod
     @convert_js_args_to_python_args
-    def _from_openapi_data(cls, id, created_at, user_id, threshold_cents, book_key, direction, *args, **kwargs):  # noqa: E501
+    def _from_openapi_data(cls, id, threshold_cents, created_at, user_id, book_key, direction, *args, **kwargs):  # noqa: E501
         """ListVaultMarketAlertsItem - a model defined in OpenAPI
 
         Args:
             id (str):
+            threshold_cents (float):
             created_at (datetime):
             user_id (str):
-            threshold_cents (float):
             book_key (str):
             direction (str):
 
@@ -177,9 +177,9 @@ class ListVaultMarketAlertsItem(ModelNormal):
         self._visited_composed_classes = _visited_composed_classes + (self.__class__,)
 
         self.id = id
+        self.threshold_cents = threshold_cents
         self.created_at = created_at
         self.user_id = user_id
-        self.threshold_cents = threshold_cents
         self.book_key = book_key
         self.direction = direction
         for var_name, var_value in kwargs.items():
@@ -202,14 +202,14 @@ class ListVaultMarketAlertsItem(ModelNormal):
     ])
 
     @convert_js_args_to_python_args
-    def __init__(self, id, created_at, user_id, threshold_cents, book_key, direction, *args, **kwargs):  # noqa: E501
+    def __init__(self, id, threshold_cents, created_at, user_id, book_key, direction, *args, **kwargs):  # noqa: E501
         """ListVaultMarketAlertsItem - a model defined in OpenAPI
 
         Args:
             id (str):
+            threshold_cents (float):
             created_at (datetime):
             user_id (str):
-            threshold_cents (float):
             book_key (str):
             direction (str):
 
@@ -271,9 +271,9 @@ class ListVaultMarketAlertsItem(ModelNormal):
         self._visited_composed_classes = _visited_composed_classes + (self.__class__,)
 
         self.id = id
+        self.threshold_cents = threshold_cents
         self.created_at = created_at
         self.user_id = user_id
-        self.threshold_cents = threshold_cents
         self.book_key = book_key
         self.direction = direction
         for var_name, var_value in kwargs.items():

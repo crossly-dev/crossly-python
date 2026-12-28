@@ -107,10 +107,10 @@ class ListActionLogItemView(ModelNormal):
             'SKIPPED': "Skipped",
         },
         ('tone',): {
+            'WARNING': "warning",
+            'INFO': "info",
             'SUCCESS': "success",
             'NEUTRAL': "neutral",
-            'INFO': "info",
-            'WARNING': "warning",
             'DANGER': "danger",
         },
     }

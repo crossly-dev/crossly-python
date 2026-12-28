@@ -67,8 +67,8 @@ class GetCreatorImportResponseDataResultIssues(ModelNormal):
             'MODERATION': "moderation",
         },
         ('severity',): {
-            'WARNING': "warning",
             'ERROR': "error",
+            'WARNING': "warning",
         },
     }
 

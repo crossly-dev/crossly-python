@@ -77,9 +77,9 @@ class ListVaultMarketRecurringRunsItem(ModelNormal):
         return {
             'due_at': (str,),  # noqa: E501
             'created_at': (str,),  # noqa: E501
+            'status': (str,),  # noqa: E501
             'id': (str,),  # noqa: E501
             'user_id': (str,),  # noqa: E501
-            'status': (str,),  # noqa: E501
             'schedule_id': (str,),  # noqa: E501
             'used_backup': (bool,),  # noqa: E501
             'order_id': (str, none_type,),  # noqa: E501
@@ -97,9 +97,9 @@ class ListVaultMarketRecurringRunsItem(ModelNormal):
     attribute_map = {
         'due_at': 'dueAt',  # noqa: E501
         'created_at': 'createdAt',  # noqa: E501
+        'status': 'status',  # noqa: E501
         'id': 'id',  # noqa: E501
         'user_id': 'userId',  # noqa: E501
-        'status': 'status',  # noqa: E501
         'schedule_id': 'scheduleId',  # noqa: E501
         'used_backup': 'usedBackup',  # noqa: E501
         'order_id': 'orderId',  # noqa: E501
@@ -116,15 +116,15 @@ class ListVaultMarketRecurringRunsItem(ModelNormal):
 
     @classmethod
     @convert_js_args_to_python_args
-    def _from_openapi_data(cls, due_at, created_at, id, user_id, status, schedule_id, used_backup, *args, **kwargs):  # noqa: E501
+    def _from_openapi_data(cls, due_at, created_at, status, id, user_id, schedule_id, used_backup, *args, **kwargs):  # noqa: E501
         """ListVaultMarketRecurringRunsItem - a model defined in OpenAPI
 
         Args:
             due_at (str):
             created_at (str):
+            status (str):
             id (str):
             user_id (str):
-            status (str):
             schedule_id (str):
             used_backup (bool):
 
@@ -193,9 +193,9 @@ class ListVaultMarketRecurringRunsItem(ModelNormal):
 
         self.due_at = due_at
         self.created_at = created_at
+        self.status = status
         self.id = id
         self.user_id = user_id
-        self.status = status
         self.schedule_id = schedule_id
         self.used_backup = used_backup
         for var_name, var_value in kwargs.items():
@@ -218,15 +218,15 @@ class ListVaultMarketRecurringRunsItem(ModelNormal):
     ])
 
     @convert_js_args_to_python_args
-    def __init__(self, due_at, created_at, id, user_id, status, schedule_id, used_backup, *args, **kwargs):  # noqa: E501
+    def __init__(self, due_at, created_at, status, id, user_id, schedule_id, used_backup, *args, **kwargs):  # noqa: E501
         """ListVaultMarketRecurringRunsItem - a model defined in OpenAPI
 
         Args:
             due_at (str):
             created_at (str):
+            status (str):
             id (str):
             user_id (str):
-            status (str):
             schedule_id (str):
             used_backup (bool):
 
@@ -293,9 +293,9 @@ class ListVaultMarketRecurringRunsItem(ModelNormal):
 
         self.due_at = due_at
         self.created_at = created_at
+        self.status = status
         self.id = id
         self.user_id = user_id
-        self.status = status
         self.schedule_id = schedule_id
         self.used_backup = used_backup
         for var_name, var_value in kwargs.items():

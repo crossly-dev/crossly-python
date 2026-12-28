@@ -63,6 +63,8 @@ from crossly.model.listing.create_listing_import_by_url_request import CreateLis
 from crossly.model.listing.create_listing_import_by_url_response import CreateListingImportByUrlResponse
 from crossly.model.listing.create_listing_issue_dismiss_request import CreateListingIssueDismissRequest
 from crossly.model.listing.create_listing_issue_dismiss_response import CreateListingIssueDismissResponse
+from crossly.model.listing.create_listing_issue_ebay_variation_request import CreateListingIssueEbayVariationRequest
+from crossly.model.listing.create_listing_issue_ebay_variation_response import CreateListingIssueEbayVariationResponse
 from crossly.model.listing.create_listing_issue_fix_response import CreateListingIssueFixResponse
 from crossly.model.listing.create_listing_magic_fill_request import CreateListingMagicFillRequest
 from crossly.model.listing.create_listing_magic_fill_response import CreateListingMagicFillResponse
@@ -137,6 +139,7 @@ from crossly.model.listing.get_listing_change_set_response import GetListingChan
 from crossly.model.listing.get_listing_csv_column_response import GetListingCsvColumnResponse
 from crossly.model.listing.get_listing_default_response import GetListingDefaultResponse
 from crossly.model.listing.get_listing_facet_response import GetListingFacetResponse
+from crossly.model.listing.get_listing_issue_ebay_variation_response import GetListingIssueEbayVariationResponse
 from crossly.model.listing.get_listing_photo_cleanup_response import GetListingPhotoCleanupResponse
 from crossly.model.listing.get_listing_readiness_response import GetListingReadinessResponse
 from crossly.model.listing.get_listing_response import GetListingResponse
@@ -1837,6 +1840,68 @@ class ListingsApi(object):
                 'location_map': {
                     'key': 'path',
                     'create_listing_issue_dismiss_request': 'body',
+                },
+                'collection_format_map': {
+                }
+            },
+            headers_map={
+                'accept': [
+                    'application/json'
+                ],
+                'content_type': [
+                    'application/json'
+                ]
+            },
+            api_client=api_client
+        )
+        self.create_listing_issue_ebay_variation_endpoint = _Endpoint(
+            settings={
+                'response_type': (CreateListingIssueEbayVariationResponse,),
+                'auth': [
+                    'PersonalAccessToken'
+                ],
+                'endpoint_path': '/v1/listings/issues/{key}/ebay-variations',
+                'operation_id': 'create_listing_issue_ebay_variation',
+                'http_method': 'POST',
+                'servers': None,
+            },
+            params_map={
+                'all': [
+                    'key',
+                    'create_listing_issue_ebay_variation_request',
+                ],
+                'required': [
+                    'key',
+                    'create_listing_issue_ebay_variation_request',
+                ],
+                'nullable': [
+                ],
+                'enum': [
+                ],
+                'validation': [
+                    'key',
+                ]
+            },
+            root_map={
+                'validations': {
+                    ('key',): {
+                        'max_length': 120,
+                    },
+                },
+                'allowed_values': {
+                },
+                'openapi_types': {
+                    'key':
+                        (str,),
+                    'create_listing_issue_ebay_variation_request':
+                        (CreateListingIssueEbayVariationRequest,),
+                },
+                'attribute_map': {
+                    'key': 'key',
+                },
+                'location_map': {
+                    'key': 'path',
+                    'create_listing_issue_ebay_variation_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -5111,6 +5176,61 @@ class ListingsApi(object):
             },
             api_client=api_client
         )
+        self.get_listing_issue_ebay_variation_endpoint = _Endpoint(
+            settings={
+                'response_type': (GetListingIssueEbayVariationResponse,),
+                'auth': [
+                    'PersonalAccessToken'
+                ],
+                'endpoint_path': '/v1/listings/issues/{key}/ebay-variations',
+                'operation_id': 'get_listing_issue_ebay_variation',
+                'http_method': 'GET',
+                'servers': None,
+            },
+            params_map={
+                'all': [
+                    'key',
+                ],
+                'required': [
+                    'key',
+                ],
+                'nullable': [
+                ],
+                'enum': [
+                ],
+                'validation': [
+                    'key',
+                ]
+            },
+            root_map={
+                'validations': {
+                    ('key',): {
+                        'max_length': 120,
+                    },
+                },
+                'allowed_values': {
+                },
+                'openapi_types': {
+                    'key':
+                        (str,),
+                },
+                'attribute_map': {
+                    'key': 'key',
+                },
+                'location_map': {
+                    'key': 'path',
+                },
+                'collection_format_map': {
+                }
+            },
+            headers_map={
+                'accept': [
+                    'application/json'
+                ],
+                'content_type': [],
+            },
+            api_client=api_client
+        )
         self.get_listing_photo_cleanup_endpoint = _Endpoint(
             settings={
                 'response_type': (GetListingPhotoCleanupResponse,),
@@ -6591,9 +6711,9 @@ class ListingsApi(object):
                         "API": "api",
                         "WORKFLOW": "workflow",
                         "MCP": "mcp",
-                        "GRID": "grid",
                         "EDITOR": "editor",
                         "BULK_EDIT": "bulk_edit",
+                        "GRID": "grid",
                         "AI_IMPROVE": "ai_improve",
                         "REPRICER": "repricer",
                         "RESTORE": "restore",
@@ -6864,7 +6984,9 @@ class ListingsApi(object):
                         "MISSING_SKU": "missing_sku",
                         "PUBLISH_FAILED": "publish_failed",
                         "STALE_SYNC": "stale_sync",
-                        "UNLINKED_LIVE": "unlinked_live"
+                        "UNLINKED_LIVE": "unlinked_live",
+                        "PLATFORM_HIDDEN": "platform_hidden",
+                        "EBAY_MULTI_VARIATION": "ebay_multi_variation"
                     },
                 },
                 'openapi_types': {
@@ -7311,6 +7433,7 @@ class ListingsApi(object):
                     'limit',
                     'platform',
                     'status',
+                    'client_reference_id',
                     'sku',
                     'updated_since',
                     'kind',
@@ -7335,6 +7458,7 @@ class ListingsApi(object):
                 'validation': [
                     'page',
                     'limit',
+                    'client_reference_id',
                     'sku',
                     'listed_days_min',
                     'listed_days_max',
@@ -7352,6 +7476,10 @@ class ListingsApi(object):
 
                         'inclusive_maximum': 100,
                         'inclusive_minimum': 1,
+                    },
+                    ('client_reference_id',): {
+                        'max_length': 100,
+                        'min_length': 1,
                     },
                     ('sku',): {
                         'max_length': 200,
@@ -7406,6 +7534,8 @@ class ListingsApi(object):
                         (str,),
                     'status':
                         (str,),
+                    'client_reference_id':
+                        (str,),
                     'sku':
                         (str,),
                     'updated_since':
@@ -7436,6 +7566,7 @@ class ListingsApi(object):
                     'limit': 'limit',
                     'platform': 'platform',
                     'status': 'status',
+                    'client_reference_id': 'clientReferenceId',
                     'sku': 'sku',
                     'updated_since': 'updatedSince',
                     'kind': 'kind',
@@ -7454,6 +7585,7 @@ class ListingsApi(object):
                     'limit': 'query',
                     'platform': 'query',
                     'status': 'query',
+                    'client_reference_id': 'query',
                     'sku': 'query',
                     'updated_since': 'query',
                     'kind': 'query',
@@ -9506,7 +9638,7 @@ class ListingsApi(object):
     ):
         """Create a listing and fan out crosspost jobs across platforms.  # noqa: E501
 
-        Listing fields go in `data`. Channel apps can also send `categoryId` (GET /v1/categories/search), `itemSpecifics` (validated against GET /v1/categories/:id/aspects; `warnings` lists soft problems), `condition`, `brand`, per-marketplace `overrides` and `policies` (preset ids from GET /v1/policies), folded in the way the web form does: an override replaces the master value on that marketplace, anything derived only fills blanks.  # noqa: E501
+        Listing fields go in `data`. Channel apps can also send `categoryId` (GET /v1/categories/search), `itemSpecifics` (validated against GET /v1/categories/:id/aspects; `warnings` lists soft problems), `condition`, `brand`, per-marketplace `overrides` and `policies` (preset ids from GET /v1/policies), folded in the way the web form does: an override replaces the master value on that marketplace, anything derived only fills blanks. Omit `platforms` (or send []) to save a draft and dispatch nothing: the only create a `listings:draft` token may make (it also may not schedule or set status active; 403 insufficient_scope otherwise). `clientReferenceId` is your own id for the item: a repeat returns the listing already made, and it comes back on listings, orders, sales and webhooks.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
@@ -9584,7 +9716,7 @@ class ListingsApi(object):
     ):
         """Create up to 50 listings in one call, with a result per item.  # noqa: E501
 
-        Each item is a POST /v1/listings body plus a required `clientReferenceId` (your id for it). Items run in order and independently: `data[i].status` is `created`, `existing` (that reference was already used — the listing is returned, nothing is created) or `error` with the code the single route would give. `error` means no listing exists for the item. A listing that was saved but could not be sent to a platform (e.g. no weight) is `created`, with that platform in `skipped` (reason, code, details). `meta` counts each. Retrying a batch only creates what is missing.  # noqa: E501
+        Each item is a POST /v1/listings body plus a required `clientReferenceId` (your id for it). Items run in order and independently: `data[i].status` is `created`, `existing` (that reference was already used — the listing is returned, nothing is created) or `error` with the code the single route would give. `error` means no listing exists for the item. A listing that was saved but could not be sent to a platform (e.g. no weight) is `created`, with that platform in `skipped` (reason, code, details). `meta` counts each. Retrying a batch only creates what is missing. With a `listings:draft` token every item must have no `platforms` (a draft); an item that would publish is that item’s 403 insufficient_scope.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
@@ -11661,6 +11793,88 @@ class ListingsApi(object):
         kwargs['create_listing_issue_dismiss_request'] = \
             create_listing_issue_dismiss_request
         return self.create_listing_issue_dismiss_endpoint.call_with_http_info(**kwargs)
+
+    def create_listing_issue_ebay_variation(
+        self,
+        key,
+        create_listing_issue_ebay_variation_request,
+        **kwargs
+    ):
+        """Resolve an ebay_multi_variation issue: split into variations, or pick the one variation.  # noqa: E501
+
+        `split`: the listing becomes a variation group with one option per eBay variation (the listing itself is the first option; prices and available quantities come from eBay), so each variation syncs on its own. `pick` with `sku`: the listing is that one eBay variation; its SKU is sent with every price/stock update. Returns { key, action, message, groupListingId?, sku? }. 409 when the issue has cleared or the listing is already split / picked; 400 when a split is refused (e.g. a variation without a SKU on eBay).  # noqa: E501
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.create_listing_issue_ebay_variation(key, create_listing_issue_ebay_variation_request, async_req=True)
+        >>> result = thread.get()
+
+        Args:
+            key (str): The issue key (from GET /api/v1/listings/issues).
+            create_listing_issue_ebay_variation_request (CreateListingIssueEbayVariationRequest):
+
+        Keyword Args:
+            _return_http_data_only (bool): response data without head status
+                code and headers. Default is True.
+            _preload_content (bool): if False, the urllib3.HTTPResponse object
+                will be returned without reading/decoding response data.
+                Default is True.
+            _request_timeout (int/float/tuple): timeout setting for this request. If
+                one number provided, it will be total request timeout. It can also
+                be a pair (tuple) of (connection, read) timeouts.
+                Default is None.
+            _check_input_type (bool): specifies if type checking
+                should be done one the data sent to the server.
+                Default is True.
+            _check_return_type (bool): specifies if type checking
+                should be done one the data received from the server.
+                Default is True.
+            _spec_property_naming (bool): True if the variable names in the input data
+                are serialized names, as specified in the OpenAPI document.
+                False if the variable names in the input data
+                are pythonic names, e.g. snake case (default)
+            _content_type (str/None): force body content-type.
+                Default is None and content-type will be predicted by allowed
+                content-types and body.
+            _host_index (int/None): specifies the index of the server
+                that we want to use.
+                Default is read from the configuration.
+            async_req (bool): execute request asynchronously
+
+        Returns:
+            CreateListingIssueEbayVariationResponse
+                If the method is called asynchronously, returns the request
+                thread.
+        """
+        kwargs['async_req'] = kwargs.get(
+            'async_req', False
+        )
+        kwargs['_return_http_data_only'] = kwargs.get(
+            '_return_http_data_only', True
+        )
+        kwargs['_preload_content'] = kwargs.get(
+            '_preload_content', True
+        )
+        kwargs['_request_timeout'] = kwargs.get(
+            '_request_timeout', None
+        )
+        kwargs['_check_input_type'] = kwargs.get(
+            '_check_input_type', True
+        )
+        kwargs['_check_return_type'] = kwargs.get(
+            '_check_return_type', True
+        )
+        kwargs['_spec_property_naming'] = kwargs.get(
+            '_spec_property_naming', False
+        )
+        kwargs['_content_type'] = kwargs.get(
+            '_content_type')
+        kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['key'] = \
+            key
+        kwargs['create_listing_issue_ebay_variation_request'] = \
+            create_listing_issue_ebay_variation_request
+        return self.create_listing_issue_ebay_variation_endpoint.call_with_http_info(**kwargs)
 
     def create_listing_issue_fix(
         self,
@@ -16506,6 +16720,84 @@ class ListingsApi(object):
         kwargs['_host_index'] = kwargs.get('_host_index')
         return self.get_listing_facet_endpoint.call_with_http_info(**kwargs)
 
+    def get_listing_issue_ebay_variation(
+        self,
+        key,
+        **kwargs
+    ):
+        """An ebay_multi_variation issue's eBay variations, read live from eBay.  # noqa: E501
+
+        For an `ebay_multi_variation` issue (an eBay listing with variations that Crossly holds as one listing, so eBay refuses its price and stock updates). Returns { data: { key, itemId, title, url, axes, variations: [{ sku, specifics, label, price, currency, available, pictureUrl }], splitBlockedReason } }. Resolve it with POST /api/v1/listings/issues/:key/ebay-variations.  # noqa: E501
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.get_listing_issue_ebay_variation(key, async_req=True)
+        >>> result = thread.get()
+
+        Args:
+            key (str): The issue key (from GET /api/v1/listings/issues).
+
+        Keyword Args:
+            _return_http_data_only (bool): response data without head status
+                code and headers. Default is True.
+            _preload_content (bool): if False, the urllib3.HTTPResponse object
+                will be returned without reading/decoding response data.
+                Default is True.
+            _request_timeout (int/float/tuple): timeout setting for this request. If
+                one number provided, it will be total request timeout. It can also
+                be a pair (tuple) of (connection, read) timeouts.
+                Default is None.
+            _check_input_type (bool): specifies if type checking
+                should be done one the data sent to the server.
+                Default is True.
+            _check_return_type (bool): specifies if type checking
+                should be done one the data received from the server.
+                Default is True.
+            _spec_property_naming (bool): True if the variable names in the input data
+                are serialized names, as specified in the OpenAPI document.
+                False if the variable names in the input data
+                are pythonic names, e.g. snake case (default)
+            _content_type (str/None): force body content-type.
+                Default is None and content-type will be predicted by allowed
+                content-types and body.
+            _host_index (int/None): specifies the index of the server
+                that we want to use.
+                Default is read from the configuration.
+            async_req (bool): execute request asynchronously
+
+        Returns:
+            GetListingIssueEbayVariationResponse
+                If the method is called asynchronously, returns the request
+                thread.
+        """
+        kwargs['async_req'] = kwargs.get(
+            'async_req', False
+        )
+        kwargs['_return_http_data_only'] = kwargs.get(
+            '_return_http_data_only', True
+        )
+        kwargs['_preload_content'] = kwargs.get(
+            '_preload_content', True
+        )
+        kwargs['_request_timeout'] = kwargs.get(
+            '_request_timeout', None
+        )
+        kwargs['_check_input_type'] = kwargs.get(
+            '_check_input_type', True
+        )
+        kwargs['_check_return_type'] = kwargs.get(
+            '_check_return_type', True
+        )
+        kwargs['_spec_property_naming'] = kwargs.get(
+            '_spec_property_naming', False
+        )
+        kwargs['_content_type'] = kwargs.get(
+            '_content_type')
+        kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['key'] = \
+            key
+        return self.get_listing_issue_ebay_variation_endpoint.call_with_http_info(**kwargs)
+
     def get_listing_photo_cleanup(
         self,
         job_id,
@@ -18337,7 +18629,7 @@ class ListingsApi(object):
         Keyword Args:
             _from (str): Start: YYYY-MM-DD or an ISO 8601 date-time.. [optional]
             to (str): End: YYYY-MM-DD (that whole day) or an ISO 8601 date-time.. [optional]
-            kinds (str): Comma list of kinds: scheduled_publish, drop, live_show, sale, event, rental, workflow_run, vacation, tax_deadline, goal_period_end. Default: every kind.. [optional]
+            kinds (str): Comma list of kinds: scheduled_publish, drop, live_show, sale, event, rental, workflow_run, vacation, tax_deadline, goal_period_end, appointment. Default: every kind.. [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -18931,7 +19223,7 @@ class ListingsApi(object):
     ):
         """List listing issues: what needs attention across the inventory, each with a one-click fix.  # noqa: E501
 
-        Open (not dismissed) issues, most severe first. Each: `key`, `type` (one of sold_but_live, partially_delisted, qty_mismatch, price_drift, missing_sku, publish_failed, stale_sync, unlinked_live), `severity`, `listingId`, `listingTitle`, `platform`, `accountSlot`, `reason`, `fix` ({ verb, label }), and for qty_mismatch `listedQuantity` / `expectedQuantity`, for price_drift `listedPrice` / `suggestedPrice` / `currency`. `meta.counts` holds the open issues per type whatever `type` filter is on. Fix one with POST /api/v1/listings/issues/:key/fix, set one aside with POST /api/v1/listings/issues/:key/dismiss.  # noqa: E501
+        Open (not dismissed) issues, most severe first. Each: `key`, `type` (one of sold_but_live, partially_delisted, qty_mismatch, price_drift, missing_sku, publish_failed, stale_sync, unlinked_live, platform_hidden, ebay_multi_variation), `severity`, `listingId`, `listingTitle`, `platform`, `accountSlot`, `reason`, `fix` ({ verb, label }), and for qty_mismatch `listedQuantity` / `expectedQuantity`, for price_drift `listedPrice` / `suggestedPrice` / `currency`. `meta.counts` holds the open issues per type whatever `type` filter is on. Fix one with POST /api/v1/listings/issues/:key/fix, set one aside with POST /api/v1/listings/issues/:key/dismiss.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
@@ -19470,7 +19762,7 @@ class ListingsApi(object):
     ):
         """List active platform listings.  # noqa: E501
 
-        Each row carries `pricing`: `avgAsking` (average price across its active marketplace rows, per-platform overrides and price rules applied) and `avgSale` (average price per unit sold, refunds netted), each `{ amount, currency, count }` or null. Never averaged across currencies.  # noqa: E501
+        Each row carries `pricing`: `avgAsking` (average price across its active marketplace rows, per-platform overrides and price rules applied) and `avgSale` (average price per unit sold, refunds netted), each `{ amount, currency, count }` or null. Never averaged across currencies. `clientReferenceId` is your own id for the listing (set on create or PATCH), null when you gave none; another app’s reference is never shown. `dashboardUrl` is the listing’s page in the seller dashboard (https://crossly.net/listings/<id>/edit): link a seller there.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
@@ -19483,6 +19775,7 @@ class ListingsApi(object):
             limit (int): [optional] if omitted the server will use the default value of 25
             platform (str): [optional]
             status (str): [optional]
+            client_reference_id (str): Only the listing carrying this clientReferenceId of yours (exact match; reaches chain children).. [optional]
             sku (str): Exact SKU match: look up the row a supplier product maps to.. [optional]
             updated_since (datetime): Only rows created or changed at or after this time (ISO 8601), oldest change first. Poll with the updatedAt of the last row you saw.. [optional]
             kind (str): Physical goods or Web3 assets (NFT listings). Omit for both.. [optional]
@@ -20391,7 +20684,7 @@ class ListingsApi(object):
     ):
         """Edit a listing and fan out update jobs to existing platform listings.  # noqa: E501
 
-        The fields to change go in `changes` (a sparse object, e.g. `{ \"changes\": { \"price\": 24.99 } }`). `data` is accepted as an alias of `changes` (the name create and bulk create use); sending both is a 400. Omit `platforms` to push the edit everywhere the listing is live.  # noqa: E501
+        The fields to change go in `changes` (a sparse object, e.g. `{ \"changes\": { \"price\": 24.99 } }`). `data` is accepted as an alias of `changes` (the name create and bulk create use); sending both is a 400. Omit `platforms` to push the edit everywhere the listing is live. `clientReferenceId` sets (null clears) your own id for the listing; a body with only it needs no `changes`. A `listings:draft` token may edit draft listings only (403 insufficient_scope otherwise), except a clientReferenceId-only body.  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 

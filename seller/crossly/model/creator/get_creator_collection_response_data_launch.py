@@ -31,9 +31,9 @@ from crossly.exceptions import ApiAttributeError
 
 def lazy_import():
     from crossly.model.common.contract_name import ContractName
-    from crossly.model.common.name_object2 import NameObject2
+    from crossly.model.common.name_object import NameObject
     globals()['ContractName'] = ContractName
-    globals()['NameObject2'] = NameObject2
+    globals()['NameObject'] = NameObject
 
 
 class GetCreatorCollectionResponseDataLaunch(ModelNormal):
@@ -116,7 +116,7 @@ class GetCreatorCollectionResponseDataLaunch(ModelNormal):
             'royalty_bps': (float,),  # noqa: E501
             'platform_bps': (float,),  # noqa: E501
             'phase': (str,),  # noqa: E501
-            'creator': (NameObject2,),  # noqa: E501
+            'creator': (NameObject,),  # noqa: E501
             'card': (bool,),  # noqa: E501
             'allowlist': (bool,),  # noqa: E501
             'revealed': (bool,),  # noqa: E501
@@ -189,7 +189,7 @@ class GetCreatorCollectionResponseDataLaunch(ModelNormal):
             royalty_bps (float):
             platform_bps (float):
             phase (str):
-            creator (NameObject2):
+            creator (NameObject):
             card (bool): Card checkout (Crossmint) is set up and the collection is verified there.
             allowlist (bool): The creator set an early-phase allowlist (check a wallet with /launch/:id/allowlist/:address).
             revealed (bool): Per-token art has been revealed.
@@ -315,7 +315,7 @@ class GetCreatorCollectionResponseDataLaunch(ModelNormal):
             royalty_bps (float):
             platform_bps (float):
             phase (str):
-            creator (NameObject2):
+            creator (NameObject):
             card (bool): Card checkout (Crossmint) is set up and the collection is verified there.
             allowlist (bool): The creator set an early-phase allowlist (check a wallet with /launch/:id/allowlist/:address).
             revealed (bool): Per-token art has been revealed.

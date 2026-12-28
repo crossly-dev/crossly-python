@@ -57,8 +57,8 @@ class CreateBuyerLockonConfirmResponseHudFacts(ModelNormal):
     allowed_values = {
         ('tone',): {
             'None': None,
-            'NEUTRAL': "neutral",
             'WARN': "warn",
+            'NEUTRAL': "neutral",
             'GOOD': "good",
         },
     }

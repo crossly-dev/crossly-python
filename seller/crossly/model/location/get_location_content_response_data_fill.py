@@ -56,8 +56,8 @@ class GetLocationContentResponseDataFill(ModelNormal):
 
     allowed_values = {
         ('state',): {
-            'FULL': "full",
             'OK': "ok",
+            'FULL': "full",
             'OVER': "over",
             'NEAR': "near",
         },

@@ -117,7 +117,7 @@ from crossly.model.world.list_world_regions_response import ListWorldRegionsResp
 from crossly.model.world.list_world_shop_listings_response import ListWorldShopListingsResponse
 from crossly.model.world.list_world_transfer_requests_response import ListWorldTransferRequestsResponse
 from crossly.model.world.list_world_transparency_response import ListWorldTransparencyResponse
-from crossly.model.common.reason_request2 import ReasonRequest2
+from crossly.model.common.reason_request import ReasonRequest
 from crossly.model.brand.update_brand_drop_listing_request import UpdateBrandDropListingRequest
 from crossly.model.world.update_world_experience_access_limit_request import UpdateWorldExperienceAccessLimitRequest
 from crossly.model.world.update_world_experience_alert_setting_request import UpdateWorldExperienceAlertSettingRequest
@@ -907,7 +907,7 @@ class WorldsApi(object):
                 'all': [
                     'experience_id',
                     'experiment_id',
-                    'reason_request2',
+                    'reason_request',
                 ],
                 'required': [
                     'experience_id',
@@ -930,8 +930,8 @@ class WorldsApi(object):
                         (str,),
                     'experiment_id':
                         (str,),
-                    'reason_request2':
-                        (ReasonRequest2,),
+                    'reason_request':
+                        (ReasonRequest,),
                 },
                 'attribute_map': {
                     'experience_id': 'experienceId',
@@ -940,7 +940,7 @@ class WorldsApi(object):
                 'location_map': {
                     'experience_id': 'path',
                     'experiment_id': 'path',
-                    'reason_request2': 'body',
+                    'reason_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -1786,7 +1786,7 @@ class WorldsApi(object):
                 'all': [
                     'experience_id',
                     'request_id',
-                    'reason_request2',
+                    'reason_request',
                 ],
                 'required': [
                     'experience_id',
@@ -1809,8 +1809,8 @@ class WorldsApi(object):
                         (str,),
                     'request_id':
                         (str,),
-                    'reason_request2':
-                        (ReasonRequest2,),
+                    'reason_request':
+                        (ReasonRequest,),
                 },
                 'attribute_map': {
                     'experience_id': 'experienceId',
@@ -1819,7 +1819,7 @@ class WorldsApi(object):
                 'location_map': {
                     'experience_id': 'path',
                     'request_id': 'path',
-                    'reason_request2': 'body',
+                    'reason_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -5878,8 +5878,8 @@ class WorldsApi(object):
                         "ALL": "all",
                         "DRAFT": "draft",
                         "ARCHIVED": "archived",
-                        "PRIVATE": "private",
                         "UNLISTED": "unlisted",
+                        "PRIVATE": "private",
                         "PUBLIC": "public",
                         "IN_REVIEW": "in_review",
                         "CHANGES_REQUESTED": "changes_requested",
@@ -8466,7 +8466,7 @@ class WorldsApi(object):
             experiment_id (str):
 
         Keyword Args:
-            reason_request2 (ReasonRequest2): [optional]
+            reason_request (ReasonRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -9673,7 +9673,7 @@ class WorldsApi(object):
             request_id (str):
 
         Keyword Args:
-            reason_request2 (ReasonRequest2): [optional]
+            reason_request (ReasonRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object

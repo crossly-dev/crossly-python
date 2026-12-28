@@ -57,8 +57,8 @@ class GetOrderResponseTrade(ModelNormal):
     allowed_values = {
         ('invoice_status',): {
             'PARTIAL': "partial",
-            'OPEN': "open",
             'VOID': "void",
+            'OPEN': "open",
             'PAID': "paid",
             'OVERDUE': "overdue",
         },

@@ -86,22 +86,27 @@ class CreateListingByIdResponseItems(ModelNormal):
         """
         lazy_import()
         return {
+            'dashboard_url': (str,),  # noqa: E501
             'effective_title': (str,),  # noqa: E501
             'effective_images': ([str],),  # noqa: E501
             'effective_color': ([str],),  # noqa: E501
             'effective_tags': ([str],),  # noqa: E501
             'platform_listings': ([{str: (bool, date, datetime, dict, float, int, list, str, none_type)}],),  # noqa: E501
+            'tags': ([str],),  # noqa: E501
+            'status': (str,),  # noqa: E501
             'id': (str,),  # noqa: E501
+            'created_at': (datetime,),  # noqa: E501
+            'updated_at': (datetime,),  # noqa: E501
             'user_id': (str,),  # noqa: E501
+            'source': (str,),  # noqa: E501
+            'quantity': (float,),  # noqa: E501
+            'quantity_available': (float,),  # noqa: E501
+            'color': ([str],),  # noqa: E501
+            'floor_is_net': (bool,),  # noqa: E501
             'ai_media_urls': ([str],),  # noqa: E501
             'ai_media_declared': (bool,),  # noqa: E501
             'ai_media_detected_urls': ([str],),  # noqa: E501
-            'status': (str,),  # noqa: E501
-            'color': ([str],),  # noqa: E501
-            'tags': ([str],),  # noqa: E501
             'is_digital': (bool,),  # noqa: E501
-            'quantity': (float,),  # noqa: E501
-            'quantity_available': (float,),  # noqa: E501
             'is_bundle': (bool,),  # noqa: E501
             'automation_assigned_rule_ids': ([str],),  # noqa: E501
             'automation_blocked_rule_ids': ([str],),  # noqa: E501
@@ -109,64 +114,61 @@ class CreateListingByIdResponseItems(ModelNormal):
             'automation_blocked_chain_ids': ([str],),  # noqa: E501
             'workflow_blocked_ids': ([str],),  # noqa: E501
             'workflow_assigned_ids': ([str],),  # noqa: E501
-            'floor_is_net': (bool,),  # noqa: E501
-            'source': (str,),  # noqa: E501
-            'created_at': (datetime,),  # noqa: E501
-            'updated_at': (datetime,),  # noqa: E501
             'effective_price': (str, none_type,),  # noqa: E501
             'effective_description': (str, none_type,),  # noqa: E501
             'effective_brand': (str, none_type,),  # noqa: E501
             'effective_condition': (str, none_type,),  # noqa: E501
             'effective_size': (str, none_type,),  # noqa: E501
             'effective_sku': (str, none_type,),  # noqa: E501
-            'inventory_item_id': (str, none_type,),  # noqa: E501
-            'name': (str, none_type,),  # noqa: E501
-            'title': (str, none_type,),  # noqa: E501
-            'description': (str, none_type,),  # noqa: E501
-            'description_html': (str, none_type,),  # noqa: E501
-            'price': (str, none_type,),  # noqa: E501
-            'currency': (str, none_type,),  # noqa: E501
-            'images': ([str], none_type,),  # noqa: E501
-            'video_url': (str, none_type,),  # noqa: E501
             'condition': (str, none_type,),  # noqa: E501
-            'grade_key': (str, none_type,),  # noqa: E501
-            'grading': (CreateBulkBatchItemResponseGrading,),  # noqa: E501
+            'description': (str, none_type,),  # noqa: E501
+            'pattern': (str, none_type,),  # noqa: E501
             'brand': (str, none_type,),  # noqa: E501
+            'name': (str, none_type,),  # noqa: E501
+            'currency': (str, none_type,),  # noqa: E501
+            'storefront_id': (str, none_type,),  # noqa: E501
+            'images': ([str], none_type,),  # noqa: E501
+            'title': (str, none_type,),  # noqa: E501
+            'price': (str, none_type,),  # noqa: E501
             'size': (str, none_type,),  # noqa: E501
+            'department': (str, none_type,),  # noqa: E501
+            'sku': (str, none_type,),  # noqa: E501
             'material': (str, none_type,),  # noqa: E501
             'style': (str, none_type,),  # noqa: E501
-            'pattern': (str, none_type,),  # noqa: E501
-            'department': (str, none_type,),  # noqa: E501
             'gender': (str, none_type,),  # noqa: E501
             'item_type': (str, none_type,),  # noqa: E501
             'size_system': (str, none_type,),  # noqa: E501
-            'sku': (str, none_type,),  # noqa: E501
+            'video_url': (str, none_type,),  # noqa: E501
+            'grade_key': (str, none_type,),  # noqa: E501
+            'grading': (CreateBulkBatchItemResponseGrading,),  # noqa: E501
+            'first_listed_at': (datetime, none_type,),  # noqa: E501
+            'price_floor_cents': (float, none_type,),  # noqa: E501
             'weight_lb': (str, none_type,),  # noqa: E501
             'weight_oz': (str, none_type,),  # noqa: E501
             'dimension_lin': (str, none_type,),  # noqa: E501
             'dimension_win': (str, none_type,),  # noqa: E501
             'dimension_hin': (str, none_type,),  # noqa: E501
+            'assignee_member_id': (str, none_type,),  # noqa: E501
+            'inventory_item_id': (str, none_type,),  # noqa: E501
+            'description_html': (str, none_type,),  # noqa: E501
             'publish_at': (datetime, none_type,),  # noqa: E501
             'scheduled_platforms': ([str], none_type,),  # noqa: E501
             'parent_listing_id': (str, none_type,),  # noqa: E501
             'group_kind': (str, none_type,),  # noqa: E501
             'hs_code': (str, none_type,),  # noqa: E501
             'country_of_origin': (str, none_type,),  # noqa: E501
-            'price_floor_cents': (float, none_type,),  # noqa: E501
             'delisted_at': (datetime, none_type,),  # noqa: E501
             'sold_at': (datetime, none_type,),  # noqa: E501
             'ebay_attributes_enriched_at': (datetime, none_type,),  # noqa: E501
+            'ebay_specifics_read_at': (datetime, none_type,),  # noqa: E501
             'duplicate_of_listing_id': (str, none_type,),  # noqa: E501
             'duplicated_from_id': (str, none_type,),  # noqa: E501
-            'client_draft_id': (str, none_type,),  # noqa: E501
             'attributed_oauth_app_id': (str, none_type,),  # noqa: E501
             'attributed_grant_id': (str, none_type,),  # noqa: E501
             'quota_bucket': (str, none_type,),  # noqa: E501
-            'storefront_id': (str, none_type,),  # noqa: E501
-            'assignee_member_id': (str, none_type,),  # noqa: E501
-            'first_listed_at': (datetime, none_type,),  # noqa: E501
             'last_price_change_at': (datetime, none_type,),  # noqa: E501
             'quality_score': (float, none_type,),  # noqa: E501
+            'client_reference_id': (str, none_type,),  # noqa: E501
         }
 
     @cached_property
@@ -175,22 +177,27 @@ class CreateListingByIdResponseItems(ModelNormal):
 
 
     attribute_map = {
+        'dashboard_url': 'dashboardUrl',  # noqa: E501
         'effective_title': 'effectiveTitle',  # noqa: E501
         'effective_images': 'effectiveImages',  # noqa: E501
         'effective_color': 'effectiveColor',  # noqa: E501
         'effective_tags': 'effectiveTags',  # noqa: E501
         'platform_listings': 'platformListings',  # noqa: E501
+        'tags': 'tags',  # noqa: E501
+        'status': 'status',  # noqa: E501
         'id': 'id',  # noqa: E501
+        'created_at': 'createdAt',  # noqa: E501
+        'updated_at': 'updatedAt',  # noqa: E501
         'user_id': 'userId',  # noqa: E501
+        'source': 'source',  # noqa: E501
+        'quantity': 'quantity',  # noqa: E501
+        'quantity_available': 'quantityAvailable',  # noqa: E501
+        'color': 'color',  # noqa: E501
+        'floor_is_net': 'floorIsNet',  # noqa: E501
         'ai_media_urls': 'aiMediaUrls',  # noqa: E501
         'ai_media_declared': 'aiMediaDeclared',  # noqa: E501
         'ai_media_detected_urls': 'aiMediaDetectedUrls',  # noqa: E501
-        'status': 'status',  # noqa: E501
-        'color': 'color',  # noqa: E501
-        'tags': 'tags',  # noqa: E501
         'is_digital': 'isDigital',  # noqa: E501
-        'quantity': 'quantity',  # noqa: E501
-        'quantity_available': 'quantityAvailable',  # noqa: E501
         'is_bundle': 'isBundle',  # noqa: E501
         'automation_assigned_rule_ids': 'automationAssignedRuleIds',  # noqa: E501
         'automation_blocked_rule_ids': 'automationBlockedRuleIds',  # noqa: E501
@@ -198,64 +205,61 @@ class CreateListingByIdResponseItems(ModelNormal):
         'automation_blocked_chain_ids': 'automationBlockedChainIds',  # noqa: E501
         'workflow_blocked_ids': 'workflowBlockedIds',  # noqa: E501
         'workflow_assigned_ids': 'workflowAssignedIds',  # noqa: E501
-        'floor_is_net': 'floorIsNet',  # noqa: E501
-        'source': 'source',  # noqa: E501
-        'created_at': 'createdAt',  # noqa: E501
-        'updated_at': 'updatedAt',  # noqa: E501
         'effective_price': 'effectivePrice',  # noqa: E501
         'effective_description': 'effectiveDescription',  # noqa: E501
         'effective_brand': 'effectiveBrand',  # noqa: E501
         'effective_condition': 'effectiveCondition',  # noqa: E501
         'effective_size': 'effectiveSize',  # noqa: E501
         'effective_sku': 'effectiveSku',  # noqa: E501
-        'inventory_item_id': 'inventoryItemId',  # noqa: E501
-        'name': 'name',  # noqa: E501
-        'title': 'title',  # noqa: E501
-        'description': 'description',  # noqa: E501
-        'description_html': 'descriptionHtml',  # noqa: E501
-        'price': 'price',  # noqa: E501
-        'currency': 'currency',  # noqa: E501
-        'images': 'images',  # noqa: E501
-        'video_url': 'videoUrl',  # noqa: E501
         'condition': 'condition',  # noqa: E501
-        'grade_key': 'gradeKey',  # noqa: E501
-        'grading': 'grading',  # noqa: E501
+        'description': 'description',  # noqa: E501
+        'pattern': 'pattern',  # noqa: E501
         'brand': 'brand',  # noqa: E501
+        'name': 'name',  # noqa: E501
+        'currency': 'currency',  # noqa: E501
+        'storefront_id': 'storefrontId',  # noqa: E501
+        'images': 'images',  # noqa: E501
+        'title': 'title',  # noqa: E501
+        'price': 'price',  # noqa: E501
         'size': 'size',  # noqa: E501
+        'department': 'department',  # noqa: E501
+        'sku': 'sku',  # noqa: E501
         'material': 'material',  # noqa: E501
         'style': 'style',  # noqa: E501
-        'pattern': 'pattern',  # noqa: E501
-        'department': 'department',  # noqa: E501
         'gender': 'gender',  # noqa: E501
         'item_type': 'itemType',  # noqa: E501
         'size_system': 'sizeSystem',  # noqa: E501
-        'sku': 'sku',  # noqa: E501
+        'video_url': 'videoUrl',  # noqa: E501
+        'grade_key': 'gradeKey',  # noqa: E501
+        'grading': 'grading',  # noqa: E501
+        'first_listed_at': 'firstListedAt',  # noqa: E501
+        'price_floor_cents': 'priceFloorCents',  # noqa: E501
         'weight_lb': 'weightLb',  # noqa: E501
         'weight_oz': 'weightOz',  # noqa: E501
         'dimension_lin': 'dimensionLIn',  # noqa: E501
         'dimension_win': 'dimensionWIn',  # noqa: E501
         'dimension_hin': 'dimensionHIn',  # noqa: E501
+        'assignee_member_id': 'assigneeMemberId',  # noqa: E501
+        'inventory_item_id': 'inventoryItemId',  # noqa: E501
+        'description_html': 'descriptionHtml',  # noqa: E501
         'publish_at': 'publishAt',  # noqa: E501
         'scheduled_platforms': 'scheduledPlatforms',  # noqa: E501
         'parent_listing_id': 'parentListingId',  # noqa: E501
         'group_kind': 'groupKind',  # noqa: E501
         'hs_code': 'hsCode',  # noqa: E501
         'country_of_origin': 'countryOfOrigin',  # noqa: E501
-        'price_floor_cents': 'priceFloorCents',  # noqa: E501
         'delisted_at': 'delistedAt',  # noqa: E501
         'sold_at': 'soldAt',  # noqa: E501
         'ebay_attributes_enriched_at': 'ebayAttributesEnrichedAt',  # noqa: E501
+        'ebay_specifics_read_at': 'ebaySpecificsReadAt',  # noqa: E501
         'duplicate_of_listing_id': 'duplicateOfListingId',  # noqa: E501
         'duplicated_from_id': 'duplicatedFromId',  # noqa: E501
-        'client_draft_id': 'clientDraftId',  # noqa: E501
         'attributed_oauth_app_id': 'attributedOauthAppId',  # noqa: E501
         'attributed_grant_id': 'attributedGrantId',  # noqa: E501
         'quota_bucket': 'quotaBucket',  # noqa: E501
-        'storefront_id': 'storefrontId',  # noqa: E501
-        'assignee_member_id': 'assigneeMemberId',  # noqa: E501
-        'first_listed_at': 'firstListedAt',  # noqa: E501
         'last_price_change_at': 'lastPriceChangeAt',  # noqa: E501
         'quality_score': 'qualityScore',  # noqa: E501
+        'client_reference_id': 'clientReferenceId',  # noqa: E501
     }
 
     read_only_vars = {
@@ -265,26 +269,31 @@ class CreateListingByIdResponseItems(ModelNormal):
 
     @classmethod
     @convert_js_args_to_python_args
-    def _from_openapi_data(cls, effective_title, effective_images, effective_color, effective_tags, platform_listings, id, user_id, ai_media_urls, ai_media_declared, ai_media_detected_urls, status, color, tags, is_digital, quantity, quantity_available, is_bundle, automation_assigned_rule_ids, automation_blocked_rule_ids, automation_assigned_chain_ids, automation_blocked_chain_ids, workflow_blocked_ids, workflow_assigned_ids, floor_is_net, source, created_at, updated_at, *args, **kwargs):  # noqa: E501
+    def _from_openapi_data(cls, dashboard_url, effective_title, effective_images, effective_color, effective_tags, platform_listings, tags, status, id, created_at, updated_at, user_id, source, quantity, quantity_available, color, floor_is_net, ai_media_urls, ai_media_declared, ai_media_detected_urls, is_digital, is_bundle, automation_assigned_rule_ids, automation_blocked_rule_ids, automation_assigned_chain_ids, automation_blocked_chain_ids, workflow_blocked_ids, workflow_assigned_ids, *args, **kwargs):  # noqa: E501
         """CreateListingByIdResponseItems - a model defined in OpenAPI
 
         Args:
+            dashboard_url (str):
             effective_title (str):
             effective_images ([str]):
             effective_color ([str]):
             effective_tags ([str]):
             platform_listings ([{str: (bool, date, datetime, dict, float, int, list, str, none_type)}]):
+            tags ([str]):
+            status (str):
             id (str):
+            created_at (datetime):
+            updated_at (datetime):
             user_id (str):
+            source (str): Mirrors inventory_items.source. 'manual' for every seller-created listing; external-stub.ts sets 'external_sale' on the synthetic listing it fabricates for a sale detected on a platform id Crossly never listed — those rows have no real photos/description of their own (everything is lifted from the platform's sale payload) and are otherwise indistinguishable from a real listing in the UI.
+            quantity (float):
+            quantity_available (float):
+            color ([str]):
+            floor_is_net (bool): When true the floor is a TAKE-HOME target, converted to a per-platform gross at reprice time. A gross floor is four different promises across four platforms; this is the one number a seller actually cares about.
             ai_media_urls ([str]): URLs among images/videoUrl that a generative model made (0495). The shop's AI tag fires while any of them is still on the listing.
             ai_media_declared (bool): Seller's own declaration that the listing uses AI images/video (0495).
             ai_media_detected_urls ([str]): Images Crossly's AI-image detector flagged (0507; ai_media_detections, kept in step by services/ai-images/detected.ts). Never client-written.
-            status (str):
-            color ([str]):
-            tags ([str]):
             is_digital (bool): Physical good (false, the default) or digital one. Migration 0314.  The discriminator the whole physical/digital boundary is evaluated against: physical items are CBX/cash only and NEVER reach the COSM auction house, digital items may use either rail. Before this the rule existed only as prose — nothing in schema/ could ask whether an item was physical, so `docs/METAVERSE-ECONOMY-PLAN.md` §1 was unenforceable by construction.  Why it is a fact about the LISTING: a listing is what gets sold (`crossly_auctions` keys on a platform listing, the shop cart sells listings), while inventory is what is owned, and the two are M:N — so an inventory-side flag could not answer \"is this sale digital\" for a multi-item listing, nor at all for the listings that have no inventory row (external-sale stubs, bundle parents).  Why the default is false: fail closed. A row nobody classified is barred from the auction house rather than admitted to it.  `scripts/check-auction-physical.mjs` (in `pnpm typecheck`) fails the build on any code path that can carry a listing into COSM's cosmetics/auction tables without gating on this column. Migration 0314 also adds UNIQUE (id, is_digital) so a future COSM-side table can make the refusal a composite FK rather than a convention.
-            quantity (float):
-            quantity_available (float):
             is_bundle (bool):
             automation_assigned_rule_ids ([str]): Per-listing automation overrides. See migration 0098.   automationAssignedRuleIds  — force-include for these rules  automationBlockedRuleIds   — exempt from these rules  automationAssignedChainIds — force-include for these workflow chains  automationBlockedChainIds  — exempt from these workflow chains
             automation_blocked_rule_ids ([str]):
@@ -292,10 +301,6 @@ class CreateListingByIdResponseItems(ModelNormal):
             automation_blocked_chain_ids ([str]):
             workflow_blocked_ids ([str]): Per-listing workflow overrides (migration 1099, docs/WORKFLOWS.md §10): the automation_* rule/chain ids above map here on conversion; `find.listings` and listing action nodes honour them.   workflowBlockedIds  — workflows (workflows.id) this listing is exempt from  workflowAssignedIds — workflows this listing is force-included in
             workflow_assigned_ids ([str]):
-            floor_is_net (bool): When true the floor is a TAKE-HOME target, converted to a per-platform gross at reprice time. A gross floor is four different promises across four platforms; this is the one number a seller actually cares about.
-            source (str): Mirrors inventory_items.source. 'manual' for every seller-created listing; external-stub.ts sets 'external_sale' on the synthetic listing it fabricates for a sale detected on a platform id Crossly never listed — those rows have no real photos/description of their own (everything is lifted from the platform's sale payload) and are otherwise indistinguishable from a real listing in the UI.
-            created_at (datetime):
-            updated_at (datetime):
 
         Keyword Args:
             _check_type (bool): if True, values for parameters in openapi_types
@@ -334,54 +339,55 @@ class CreateListingByIdResponseItems(ModelNormal):
             effective_condition (str, none_type): [optional]  # noqa: E501
             effective_size (str, none_type): [optional]  # noqa: E501
             effective_sku (str, none_type): [optional]  # noqa: E501
-            inventory_item_id (str, none_type): [optional]  # noqa: E501
-            name (str, none_type): [optional]  # noqa: E501
-            title (str, none_type): [optional]  # noqa: E501
-            description (str, none_type): [optional]  # noqa: E501
-            description_html (str, none_type): [optional]  # noqa: E501
-            price (str, none_type): [optional]  # noqa: E501
-            currency (str, none_type): ISO display currency for `price` (GBP for a UK-eBay store). NULL = USD.. [optional]  # noqa: E501
-            images ([str], none_type): [optional]  # noqa: E501
-            video_url (str, none_type): Optional single product video (R2/CDN URL). Shown on the Crossly buyer page.. [optional]  # noqa: E501
             condition (str, none_type): [optional]  # noqa: E501
-            grade_key (str, none_type): Third-party grading, when the item is slabbed. Migration 0277.  Separate from `condition` on purpose and never derived from it: a grade is a claim about what a GRADING COMPANY certified, and inferring \"PSA 10\" from a coarse condition would be a false authenticity claim. It is also never filled from our own AI estimate (`bulk_market_items.grade`), which carries an explicit \"not a professional grade\" disclaimer.  `gradeKey` is the canonical form from `gradeKey()` in shared/constants/graders.ts; `grading` holds the full GradingInfo including the cert number and whether a cert lookup verified it.. [optional]  # noqa: E501
-            grading (CreateBulkBatchItemResponseGrading): [optional]  # noqa: E501
+            description (str, none_type): [optional]  # noqa: E501
+            pattern (str, none_type): [optional]  # noqa: E501
             brand (str, none_type): [optional]  # noqa: E501
+            name (str, none_type): [optional]  # noqa: E501
+            currency (str, none_type): ISO display currency for `price` (GBP for a UK-eBay store). NULL = USD.. [optional]  # noqa: E501
+            storefront_id (str, none_type): The store this listing belongs to (STORE-SCOPE-PLAN D7, migration 1342): stamped at write time from the request store, the connection's home store or the default store. NULL = not stamped yet, which belongs to the owner's DEFAULT store (services/storefronts/scope.ts inStore) until backfill-store-usage.ts stamps it. Hot table: nullable, no default; the index is built CONCURRENTLY in 1343.. [optional]  # noqa: E501
+            images ([str], none_type): [optional]  # noqa: E501
+            title (str, none_type): [optional]  # noqa: E501
+            price (str, none_type): [optional]  # noqa: E501
             size (str, none_type): [optional]  # noqa: E501
+            department (str, none_type): [optional]  # noqa: E501
+            sku (str, none_type): [optional]  # noqa: E501
             material (str, none_type): Migration 0179 — see the matching fields on inventory_items above.. [optional]  # noqa: E501
             style (str, none_type): [optional]  # noqa: E501
-            pattern (str, none_type): [optional]  # noqa: E501
-            department (str, none_type): [optional]  # noqa: E501
             gender (str, none_type): [optional]  # noqa: E501
             item_type (str, none_type): [optional]  # noqa: E501
             size_system (str, none_type): [optional]  # noqa: E501
-            sku (str, none_type): [optional]  # noqa: E501
+            video_url (str, none_type): Optional single product video (R2/CDN URL). Shown on the Crossly buyer page.. [optional]  # noqa: E501
+            grade_key (str, none_type): Third-party grading, when the item is slabbed. Migration 0277.  Separate from `condition` on purpose and never derived from it: a grade is a claim about what a GRADING COMPANY certified, and inferring \"PSA 10\" from a coarse condition would be a false authenticity claim. It is also never filled from our own AI estimate (`bulk_market_items.grade`), which carries an explicit \"not a professional grade\" disclaimer.  `gradeKey` is the canonical form from `gradeKey()` in shared/constants/graders.ts; `grading` holds the full GradingInfo including the cert number and whether a cert lookup verified it.. [optional]  # noqa: E501
+            grading (CreateBulkBatchItemResponseGrading): [optional]  # noqa: E501
+            first_listed_at (datetime, none_type): When the listing first went live (migration 1696): stamped by the listings_age_quality_stamp trigger on the first write that leaves it 'active', never cleared (a relist keeps the age). NULL = never listed. Days listed (GET /listings sortBy=days_listed, listedDaysMin/Max, the stale badge) counts from here.. [optional]  # noqa: E501
+            price_floor_cents (float, none_type): Never let a repricing rule go below this. On the ITEM because it is a fact about the thing owned, not about any one rule — \"this jacket never goes below $45\" should apply to every rule, and before this it was expressible only as one rule per jacket. Listings inherit when null.. [optional]  # noqa: E501
             weight_lb (str, none_type): [optional]  # noqa: E501
             weight_oz (str, none_type): [optional]  # noqa: E501
             dimension_lin (str, none_type): [optional]  # noqa: E501
             dimension_win (str, none_type): [optional]  # noqa: E501
             dimension_hin (str, none_type): [optional]  # noqa: E501
+            assignee_member_id (str, none_type): The teammate this listing (or draft) is assigned to (team_members.id, migration 1613); NULL = unassigned. Written only through the work-assignment service (api-orders services/work-assignment). Hot table: nullable, no default; the partial index is built CONCURRENTLY in 1613.. [optional]  # noqa: E501
+            inventory_item_id (str, none_type): [optional]  # noqa: E501
+            description_html (str, none_type): [optional]  # noqa: E501
             publish_at (datetime, none_type): Scheduled go-live time. When set on a draft, the listing-scheduler worker waits until this passes then dispatches the crosspost to scheduledPlatforms and flips status from 'draft' to 'active'.. [optional]  # noqa: E501
             scheduled_platforms ([str], none_type): Which platforms to publish to when publishAt fires. JSON array of platform ids. Null/empty = scheduler skips (listing won't auto- publish, even after publishAt — gives the seller an escape hatch).. [optional]  # noqa: E501
             parent_listing_id (str, none_type): Parent listing when this row is a CHILD in a listing chain. Null = standalone. What being a child means depends on the parent's `groupKind` — see it.. [optional]  # noqa: E501
             group_kind (str, none_type): What kind of chain this listing is the PARENT of. Null = not a parent.  `parentListingId` alone models \"N listings chained under one\" and that shape is not bundle-specific — three features want it, differing only in what happens when something sells:    'bundle'     buy the whole thing as one unit. Children never publish                on their own; the parent is what goes to marketplaces;                selling the parent marks every child sold.   'variation'  buy one of N (sizes, card conditions, vinyl pressings).                Children DO publish — individually on single-axis                platforms like Depop/Poshmark, as one group on                eBay/Shopify/Etsy. Selling one child must NOT touch its                siblings.   'group'      buy N of these together under a purchase rule (\"three                $1 cards, or pair it with something\") so shipping does                not eat the margin.  A boolean could not express three, and the dangerous direction is specific: `sale/detect/bundle-cascade.ts` reading `isBundle` on a variation parent would mark every other size sold when one size sold. That is why the cascade gates on this column, not on isBundle.  Chains are depth-1, enforced by a DB trigger (migration 0238) — every consumer assumes two levels and discovering otherwise inside the sale cascade costs a wrongly-delisted inventory.. [optional]  # noqa: E501
             hs_code (str, none_type): Harmonised System customs code — international shipping declarations.. [optional]  # noqa: E501
             country_of_origin (str, none_type): Customs country of origin. Distinct from the seller's location.. [optional]  # noqa: E501
-            price_floor_cents (float, none_type): Never let a repricing rule go below this. On the ITEM because it is a fact about the thing owned, not about any one rule — \"this jacket never goes below $45\" should apply to every rule, and before this it was expressible only as one rule per jacket. Listings inherit when null.. [optional]  # noqa: E501
             delisted_at (datetime, none_type): [optional]  # noqa: E501
             sold_at (datetime, none_type): [optional]  # noqa: E501
             ebay_attributes_enriched_at (datetime, none_type): When the eBay per-item attribute back-fill (GetItem → condition/ category/item-specifics/…) last RAN for this listing — set whether or not it found anything, so the background enrichment pass (services/import-listings/ebay-attribute-enrich.ts) terminates and resumes cleanly: it only picks up eBay listings where this is null. The bulk import leaves it null (it only reads GetMyeBaySelling, which carries none of those fields); null on a non-eBay listing is just \"n/a\". See quota.ts for why this is decoupled from the import.. [optional]  # noqa: E501
+            ebay_specifics_read_at (datetime, none_type): When that back-fill actually READ the item specifics from eBay (Inventory API record or the Browse gap-fill), found or not. A listing with empty specifics and no read stays pending even once attempted (migration 1789).. [optional]  # noqa: E501
             duplicate_of_listing_id (str, none_type): Set when import's bin-packing (see _import-one.ts) created THIS listing to hold a same-platform straggler it couldn't fit onto an existing candidate listing for the same physical item — points at the primary/first candidate. Purely informational: this listing is a real, independently listable/delistable row, not a shadow. Null for every ordinarily-created listing.. [optional]  # noqa: E501
             duplicated_from_id (str, none_type): The listing this draft was copied from (Duplicate / List similar, migration 1700; api-listings services/listings/duplicate.ts). Informational, not FK'd: the copy is a fully independent listing and the original may be deleted. Null for every listing that was not made as a copy.. [optional]  # noqa: E501
-            client_draft_id (str, none_type): UUID minted on a seller's machine for a draft written offline.  The idempotency key for desktop sync. The failure it guards is a POST that succeeds server-side whose reply is lost — the client cannot tell that from a failure, retries, and one item becomes two live listings against one piece of stock. Unique per user (partial index, migration 0268); null for every listing that did not come from an offline draft.. [optional]  # noqa: E501
             attributed_oauth_app_id (str, none_type): The third-party OAuth app that created this listing (via its access token), if any — the anchor for developer revenue-share: the app that created the item earns a cut of its sales. Stamped once at create time (first writer wins, never overwritten); null for the web app, a PAT, or anything first-party. `attributedGrantId` pins the specific install whose agreed terms apply. See services/developer-earnings/.. [optional]  # noqa: E501
             attributed_grant_id (str, none_type): [optional]  # noqa: E501
             quota_bucket (str, none_type): Which quota this listing is counted in (migration 1064): 'app_allowance' = the attributed app's per-seller allowance (services/app-allowance/), 'plan' = the seller's plan, null = created before allowances / by no app (plan rules). Stays 'app_allowance' after an unlink (grandfathered, no longer counted).. [optional]  # noqa: E501
-            storefront_id (str, none_type): The store this listing belongs to (STORE-SCOPE-PLAN D7, migration 1342): stamped at write time from the request store, the connection's home store or the default store. NULL = not stamped yet, which belongs to the owner's DEFAULT store (services/storefronts/scope.ts inStore) until backfill-store-usage.ts stamps it. Hot table: nullable, no default; the index is built CONCURRENTLY in 1343.. [optional]  # noqa: E501
-            assignee_member_id (str, none_type): The teammate this listing (or draft) is assigned to (team_members.id, migration 1613); NULL = unassigned. Written only through the work-assignment service (api-orders services/work-assignment). Hot table: nullable, no default; the partial index is built CONCURRENTLY in 1613.. [optional]  # noqa: E501
-            first_listed_at (datetime, none_type): When the listing first went live (migration 1696): stamped by the listings_age_quality_stamp trigger on the first write that leaves it 'active', never cleared (a relist keeps the age). NULL = never listed. Days listed (GET /listings sortBy=days_listed, listedDaysMin/Max, the stale badge) counts from here.. [optional]  # noqa: E501
             last_price_change_at (datetime, none_type): When `price` last changed (1696, same trigger). NULL = never changed: readers fall back to firstListedAt.. [optional]  # noqa: E501
             quality_score (float, none_type): scoreListing() stored (1696) so the health sort is an ORDER BY. NULL = not scored yet: the trigger nulls it when a field the score reads changes; api-commerce-core services/listing-quality/stored-score.ts fills it.. [optional]  # noqa: E501
+            client_reference_id (str, none_type): [optional]  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)
@@ -409,22 +415,27 @@ class CreateListingByIdResponseItems(ModelNormal):
         self._configuration = _configuration
         self._visited_composed_classes = _visited_composed_classes + (self.__class__,)
 
+        self.dashboard_url = dashboard_url
         self.effective_title = effective_title
         self.effective_images = effective_images
         self.effective_color = effective_color
         self.effective_tags = effective_tags
         self.platform_listings = platform_listings
+        self.tags = tags
+        self.status = status
         self.id = id
+        self.created_at = created_at
+        self.updated_at = updated_at
         self.user_id = user_id
+        self.source = source
+        self.quantity = quantity
+        self.quantity_available = quantity_available
+        self.color = color
+        self.floor_is_net = floor_is_net
         self.ai_media_urls = ai_media_urls
         self.ai_media_declared = ai_media_declared
         self.ai_media_detected_urls = ai_media_detected_urls
-        self.status = status
-        self.color = color
-        self.tags = tags
         self.is_digital = is_digital
-        self.quantity = quantity
-        self.quantity_available = quantity_available
         self.is_bundle = is_bundle
         self.automation_assigned_rule_ids = automation_assigned_rule_ids
         self.automation_blocked_rule_ids = automation_blocked_rule_ids
@@ -432,10 +443,6 @@ class CreateListingByIdResponseItems(ModelNormal):
         self.automation_blocked_chain_ids = automation_blocked_chain_ids
         self.workflow_blocked_ids = workflow_blocked_ids
         self.workflow_assigned_ids = workflow_assigned_ids
-        self.floor_is_net = floor_is_net
-        self.source = source
-        self.created_at = created_at
-        self.updated_at = updated_at
         for var_name, var_value in kwargs.items():
             if var_name not in self.attribute_map and \
                         self._configuration is not None and \
@@ -456,26 +463,31 @@ class CreateListingByIdResponseItems(ModelNormal):
     ])
 
     @convert_js_args_to_python_args
-    def __init__(self, effective_title, effective_images, effective_color, effective_tags, platform_listings, id, user_id, ai_media_urls, ai_media_declared, ai_media_detected_urls, status, color, tags, is_digital, quantity, quantity_available, is_bundle, automation_assigned_rule_ids, automation_blocked_rule_ids, automation_assigned_chain_ids, automation_blocked_chain_ids, workflow_blocked_ids, workflow_assigned_ids, floor_is_net, source, created_at, updated_at, *args, **kwargs):  # noqa: E501
+    def __init__(self, dashboard_url, effective_title, effective_images, effective_color, effective_tags, platform_listings, tags, status, id, created_at, updated_at, user_id, source, quantity, quantity_available, color, floor_is_net, ai_media_urls, ai_media_declared, ai_media_detected_urls, is_digital, is_bundle, automation_assigned_rule_ids, automation_blocked_rule_ids, automation_assigned_chain_ids, automation_blocked_chain_ids, workflow_blocked_ids, workflow_assigned_ids, *args, **kwargs):  # noqa: E501
         """CreateListingByIdResponseItems - a model defined in OpenAPI
 
         Args:
+            dashboard_url (str):
             effective_title (str):
             effective_images ([str]):
             effective_color ([str]):
             effective_tags ([str]):
             platform_listings ([{str: (bool, date, datetime, dict, float, int, list, str, none_type)}]):
+            tags ([str]):
+            status (str):
             id (str):
+            created_at (datetime):
+            updated_at (datetime):
             user_id (str):
+            source (str): Mirrors inventory_items.source. 'manual' for every seller-created listing; external-stub.ts sets 'external_sale' on the synthetic listing it fabricates for a sale detected on a platform id Crossly never listed — those rows have no real photos/description of their own (everything is lifted from the platform's sale payload) and are otherwise indistinguishable from a real listing in the UI.
+            quantity (float):
+            quantity_available (float):
+            color ([str]):
+            floor_is_net (bool): When true the floor is a TAKE-HOME target, converted to a per-platform gross at reprice time. A gross floor is four different promises across four platforms; this is the one number a seller actually cares about.
             ai_media_urls ([str]): URLs among images/videoUrl that a generative model made (0495). The shop's AI tag fires while any of them is still on the listing.
             ai_media_declared (bool): Seller's own declaration that the listing uses AI images/video (0495).
             ai_media_detected_urls ([str]): Images Crossly's AI-image detector flagged (0507; ai_media_detections, kept in step by services/ai-images/detected.ts). Never client-written.
-            status (str):
-            color ([str]):
-            tags ([str]):
             is_digital (bool): Physical good (false, the default) or digital one. Migration 0314.  The discriminator the whole physical/digital boundary is evaluated against: physical items are CBX/cash only and NEVER reach the COSM auction house, digital items may use either rail. Before this the rule existed only as prose — nothing in schema/ could ask whether an item was physical, so `docs/METAVERSE-ECONOMY-PLAN.md` §1 was unenforceable by construction.  Why it is a fact about the LISTING: a listing is what gets sold (`crossly_auctions` keys on a platform listing, the shop cart sells listings), while inventory is what is owned, and the two are M:N — so an inventory-side flag could not answer \"is this sale digital\" for a multi-item listing, nor at all for the listings that have no inventory row (external-sale stubs, bundle parents).  Why the default is false: fail closed. A row nobody classified is barred from the auction house rather than admitted to it.  `scripts/check-auction-physical.mjs` (in `pnpm typecheck`) fails the build on any code path that can carry a listing into COSM's cosmetics/auction tables without gating on this column. Migration 0314 also adds UNIQUE (id, is_digital) so a future COSM-side table can make the refusal a composite FK rather than a convention.
-            quantity (float):
-            quantity_available (float):
             is_bundle (bool):
             automation_assigned_rule_ids ([str]): Per-listing automation overrides. See migration 0098.   automationAssignedRuleIds  — force-include for these rules  automationBlockedRuleIds   — exempt from these rules  automationAssignedChainIds — force-include for these workflow chains  automationBlockedChainIds  — exempt from these workflow chains
             automation_blocked_rule_ids ([str]):
@@ -483,10 +495,6 @@ class CreateListingByIdResponseItems(ModelNormal):
             automation_blocked_chain_ids ([str]):
             workflow_blocked_ids ([str]): Per-listing workflow overrides (migration 1099, docs/WORKFLOWS.md §10): the automation_* rule/chain ids above map here on conversion; `find.listings` and listing action nodes honour them.   workflowBlockedIds  — workflows (workflows.id) this listing is exempt from  workflowAssignedIds — workflows this listing is force-included in
             workflow_assigned_ids ([str]):
-            floor_is_net (bool): When true the floor is a TAKE-HOME target, converted to a per-platform gross at reprice time. A gross floor is four different promises across four platforms; this is the one number a seller actually cares about.
-            source (str): Mirrors inventory_items.source. 'manual' for every seller-created listing; external-stub.ts sets 'external_sale' on the synthetic listing it fabricates for a sale detected on a platform id Crossly never listed — those rows have no real photos/description of their own (everything is lifted from the platform's sale payload) and are otherwise indistinguishable from a real listing in the UI.
-            created_at (datetime):
-            updated_at (datetime):
 
         Keyword Args:
             _check_type (bool): if True, values for parameters in openapi_types
@@ -525,54 +533,55 @@ class CreateListingByIdResponseItems(ModelNormal):
             effective_condition (str, none_type): [optional]  # noqa: E501
             effective_size (str, none_type): [optional]  # noqa: E501
             effective_sku (str, none_type): [optional]  # noqa: E501
-            inventory_item_id (str, none_type): [optional]  # noqa: E501
-            name (str, none_type): [optional]  # noqa: E501
-            title (str, none_type): [optional]  # noqa: E501
-            description (str, none_type): [optional]  # noqa: E501
-            description_html (str, none_type): [optional]  # noqa: E501
-            price (str, none_type): [optional]  # noqa: E501
-            currency (str, none_type): ISO display currency for `price` (GBP for a UK-eBay store). NULL = USD.. [optional]  # noqa: E501
-            images ([str], none_type): [optional]  # noqa: E501
-            video_url (str, none_type): Optional single product video (R2/CDN URL). Shown on the Crossly buyer page.. [optional]  # noqa: E501
             condition (str, none_type): [optional]  # noqa: E501
-            grade_key (str, none_type): Third-party grading, when the item is slabbed. Migration 0277.  Separate from `condition` on purpose and never derived from it: a grade is a claim about what a GRADING COMPANY certified, and inferring \"PSA 10\" from a coarse condition would be a false authenticity claim. It is also never filled from our own AI estimate (`bulk_market_items.grade`), which carries an explicit \"not a professional grade\" disclaimer.  `gradeKey` is the canonical form from `gradeKey()` in shared/constants/graders.ts; `grading` holds the full GradingInfo including the cert number and whether a cert lookup verified it.. [optional]  # noqa: E501
-            grading (CreateBulkBatchItemResponseGrading): [optional]  # noqa: E501
+            description (str, none_type): [optional]  # noqa: E501
+            pattern (str, none_type): [optional]  # noqa: E501
             brand (str, none_type): [optional]  # noqa: E501
+            name (str, none_type): [optional]  # noqa: E501
+            currency (str, none_type): ISO display currency for `price` (GBP for a UK-eBay store). NULL = USD.. [optional]  # noqa: E501
+            storefront_id (str, none_type): The store this listing belongs to (STORE-SCOPE-PLAN D7, migration 1342): stamped at write time from the request store, the connection's home store or the default store. NULL = not stamped yet, which belongs to the owner's DEFAULT store (services/storefronts/scope.ts inStore) until backfill-store-usage.ts stamps it. Hot table: nullable, no default; the index is built CONCURRENTLY in 1343.. [optional]  # noqa: E501
+            images ([str], none_type): [optional]  # noqa: E501
+            title (str, none_type): [optional]  # noqa: E501
+            price (str, none_type): [optional]  # noqa: E501
             size (str, none_type): [optional]  # noqa: E501
+            department (str, none_type): [optional]  # noqa: E501
+            sku (str, none_type): [optional]  # noqa: E501
             material (str, none_type): Migration 0179 — see the matching fields on inventory_items above.. [optional]  # noqa: E501
             style (str, none_type): [optional]  # noqa: E501
-            pattern (str, none_type): [optional]  # noqa: E501
-            department (str, none_type): [optional]  # noqa: E501
             gender (str, none_type): [optional]  # noqa: E501
             item_type (str, none_type): [optional]  # noqa: E501
             size_system (str, none_type): [optional]  # noqa: E501
-            sku (str, none_type): [optional]  # noqa: E501
+            video_url (str, none_type): Optional single product video (R2/CDN URL). Shown on the Crossly buyer page.. [optional]  # noqa: E501
+            grade_key (str, none_type): Third-party grading, when the item is slabbed. Migration 0277.  Separate from `condition` on purpose and never derived from it: a grade is a claim about what a GRADING COMPANY certified, and inferring \"PSA 10\" from a coarse condition would be a false authenticity claim. It is also never filled from our own AI estimate (`bulk_market_items.grade`), which carries an explicit \"not a professional grade\" disclaimer.  `gradeKey` is the canonical form from `gradeKey()` in shared/constants/graders.ts; `grading` holds the full GradingInfo including the cert number and whether a cert lookup verified it.. [optional]  # noqa: E501
+            grading (CreateBulkBatchItemResponseGrading): [optional]  # noqa: E501
+            first_listed_at (datetime, none_type): When the listing first went live (migration 1696): stamped by the listings_age_quality_stamp trigger on the first write that leaves it 'active', never cleared (a relist keeps the age). NULL = never listed. Days listed (GET /listings sortBy=days_listed, listedDaysMin/Max, the stale badge) counts from here.. [optional]  # noqa: E501
+            price_floor_cents (float, none_type): Never let a repricing rule go below this. On the ITEM because it is a fact about the thing owned, not about any one rule — \"this jacket never goes below $45\" should apply to every rule, and before this it was expressible only as one rule per jacket. Listings inherit when null.. [optional]  # noqa: E501
             weight_lb (str, none_type): [optional]  # noqa: E501
             weight_oz (str, none_type): [optional]  # noqa: E501
             dimension_lin (str, none_type): [optional]  # noqa: E501
             dimension_win (str, none_type): [optional]  # noqa: E501
             dimension_hin (str, none_type): [optional]  # noqa: E501
+            assignee_member_id (str, none_type): The teammate this listing (or draft) is assigned to (team_members.id, migration 1613); NULL = unassigned. Written only through the work-assignment service (api-orders services/work-assignment). Hot table: nullable, no default; the partial index is built CONCURRENTLY in 1613.. [optional]  # noqa: E501
+            inventory_item_id (str, none_type): [optional]  # noqa: E501
+            description_html (str, none_type): [optional]  # noqa: E501
             publish_at (datetime, none_type): Scheduled go-live time. When set on a draft, the listing-scheduler worker waits until this passes then dispatches the crosspost to scheduledPlatforms and flips status from 'draft' to 'active'.. [optional]  # noqa: E501
             scheduled_platforms ([str], none_type): Which platforms to publish to when publishAt fires. JSON array of platform ids. Null/empty = scheduler skips (listing won't auto- publish, even after publishAt — gives the seller an escape hatch).. [optional]  # noqa: E501
             parent_listing_id (str, none_type): Parent listing when this row is a CHILD in a listing chain. Null = standalone. What being a child means depends on the parent's `groupKind` — see it.. [optional]  # noqa: E501
             group_kind (str, none_type): What kind of chain this listing is the PARENT of. Null = not a parent.  `parentListingId` alone models \"N listings chained under one\" and that shape is not bundle-specific — three features want it, differing only in what happens when something sells:    'bundle'     buy the whole thing as one unit. Children never publish                on their own; the parent is what goes to marketplaces;                selling the parent marks every child sold.   'variation'  buy one of N (sizes, card conditions, vinyl pressings).                Children DO publish — individually on single-axis                platforms like Depop/Poshmark, as one group on                eBay/Shopify/Etsy. Selling one child must NOT touch its                siblings.   'group'      buy N of these together under a purchase rule (\"three                $1 cards, or pair it with something\") so shipping does                not eat the margin.  A boolean could not express three, and the dangerous direction is specific: `sale/detect/bundle-cascade.ts` reading `isBundle` on a variation parent would mark every other size sold when one size sold. That is why the cascade gates on this column, not on isBundle.  Chains are depth-1, enforced by a DB trigger (migration 0238) — every consumer assumes two levels and discovering otherwise inside the sale cascade costs a wrongly-delisted inventory.. [optional]  # noqa: E501
             hs_code (str, none_type): Harmonised System customs code — international shipping declarations.. [optional]  # noqa: E501
             country_of_origin (str, none_type): Customs country of origin. Distinct from the seller's location.. [optional]  # noqa: E501
-            price_floor_cents (float, none_type): Never let a repricing rule go below this. On the ITEM because it is a fact about the thing owned, not about any one rule — \"this jacket never goes below $45\" should apply to every rule, and before this it was expressible only as one rule per jacket. Listings inherit when null.. [optional]  # noqa: E501
             delisted_at (datetime, none_type): [optional]  # noqa: E501
             sold_at (datetime, none_type): [optional]  # noqa: E501
             ebay_attributes_enriched_at (datetime, none_type): When the eBay per-item attribute back-fill (GetItem → condition/ category/item-specifics/…) last RAN for this listing — set whether or not it found anything, so the background enrichment pass (services/import-listings/ebay-attribute-enrich.ts) terminates and resumes cleanly: it only picks up eBay listings where this is null. The bulk import leaves it null (it only reads GetMyeBaySelling, which carries none of those fields); null on a non-eBay listing is just \"n/a\". See quota.ts for why this is decoupled from the import.. [optional]  # noqa: E501
+            ebay_specifics_read_at (datetime, none_type): When that back-fill actually READ the item specifics from eBay (Inventory API record or the Browse gap-fill), found or not. A listing with empty specifics and no read stays pending even once attempted (migration 1789).. [optional]  # noqa: E501
             duplicate_of_listing_id (str, none_type): Set when import's bin-packing (see _import-one.ts) created THIS listing to hold a same-platform straggler it couldn't fit onto an existing candidate listing for the same physical item — points at the primary/first candidate. Purely informational: this listing is a real, independently listable/delistable row, not a shadow. Null for every ordinarily-created listing.. [optional]  # noqa: E501
             duplicated_from_id (str, none_type): The listing this draft was copied from (Duplicate / List similar, migration 1700; api-listings services/listings/duplicate.ts). Informational, not FK'd: the copy is a fully independent listing and the original may be deleted. Null for every listing that was not made as a copy.. [optional]  # noqa: E501
-            client_draft_id (str, none_type): UUID minted on a seller's machine for a draft written offline.  The idempotency key for desktop sync. The failure it guards is a POST that succeeds server-side whose reply is lost — the client cannot tell that from a failure, retries, and one item becomes two live listings against one piece of stock. Unique per user (partial index, migration 0268); null for every listing that did not come from an offline draft.. [optional]  # noqa: E501
             attributed_oauth_app_id (str, none_type): The third-party OAuth app that created this listing (via its access token), if any — the anchor for developer revenue-share: the app that created the item earns a cut of its sales. Stamped once at create time (first writer wins, never overwritten); null for the web app, a PAT, or anything first-party. `attributedGrantId` pins the specific install whose agreed terms apply. See services/developer-earnings/.. [optional]  # noqa: E501
             attributed_grant_id (str, none_type): [optional]  # noqa: E501
             quota_bucket (str, none_type): Which quota this listing is counted in (migration 1064): 'app_allowance' = the attributed app's per-seller allowance (services/app-allowance/), 'plan' = the seller's plan, null = created before allowances / by no app (plan rules). Stays 'app_allowance' after an unlink (grandfathered, no longer counted).. [optional]  # noqa: E501
-            storefront_id (str, none_type): The store this listing belongs to (STORE-SCOPE-PLAN D7, migration 1342): stamped at write time from the request store, the connection's home store or the default store. NULL = not stamped yet, which belongs to the owner's DEFAULT store (services/storefronts/scope.ts inStore) until backfill-store-usage.ts stamps it. Hot table: nullable, no default; the index is built CONCURRENTLY in 1343.. [optional]  # noqa: E501
-            assignee_member_id (str, none_type): The teammate this listing (or draft) is assigned to (team_members.id, migration 1613); NULL = unassigned. Written only through the work-assignment service (api-orders services/work-assignment). Hot table: nullable, no default; the partial index is built CONCURRENTLY in 1613.. [optional]  # noqa: E501
-            first_listed_at (datetime, none_type): When the listing first went live (migration 1696): stamped by the listings_age_quality_stamp trigger on the first write that leaves it 'active', never cleared (a relist keeps the age). NULL = never listed. Days listed (GET /listings sortBy=days_listed, listedDaysMin/Max, the stale badge) counts from here.. [optional]  # noqa: E501
             last_price_change_at (datetime, none_type): When `price` last changed (1696, same trigger). NULL = never changed: readers fall back to firstListedAt.. [optional]  # noqa: E501
             quality_score (float, none_type): scoreListing() stored (1696) so the health sort is an ORDER BY. NULL = not scored yet: the trigger nulls it when a field the score reads changes; api-commerce-core services/listing-quality/stored-score.ts fills it.. [optional]  # noqa: E501
+            client_reference_id (str, none_type): [optional]  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)
@@ -598,22 +607,27 @@ class CreateListingByIdResponseItems(ModelNormal):
         self._configuration = _configuration
         self._visited_composed_classes = _visited_composed_classes + (self.__class__,)
 
+        self.dashboard_url = dashboard_url
         self.effective_title = effective_title
         self.effective_images = effective_images
         self.effective_color = effective_color
         self.effective_tags = effective_tags
         self.platform_listings = platform_listings
+        self.tags = tags
+        self.status = status
         self.id = id
+        self.created_at = created_at
+        self.updated_at = updated_at
         self.user_id = user_id
+        self.source = source
+        self.quantity = quantity
+        self.quantity_available = quantity_available
+        self.color = color
+        self.floor_is_net = floor_is_net
         self.ai_media_urls = ai_media_urls
         self.ai_media_declared = ai_media_declared
         self.ai_media_detected_urls = ai_media_detected_urls
-        self.status = status
-        self.color = color
-        self.tags = tags
         self.is_digital = is_digital
-        self.quantity = quantity
-        self.quantity_available = quantity_available
         self.is_bundle = is_bundle
         self.automation_assigned_rule_ids = automation_assigned_rule_ids
         self.automation_blocked_rule_ids = automation_blocked_rule_ids
@@ -621,10 +635,6 @@ class CreateListingByIdResponseItems(ModelNormal):
         self.automation_blocked_chain_ids = automation_blocked_chain_ids
         self.workflow_blocked_ids = workflow_blocked_ids
         self.workflow_assigned_ids = workflow_assigned_ids
-        self.floor_is_net = floor_is_net
-        self.source = source
-        self.created_at = created_at
-        self.updated_at = updated_at
         for var_name, var_value in kwargs.items():
             if var_name not in self.attribute_map and \
                         self._configuration is not None and \

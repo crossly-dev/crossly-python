@@ -8669,7 +8669,7 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = world_api.WorldApi(api_client)
     create_world_property_trespassed_request = CreateWorldPropertyTrespassedRequest(
-        scope="owner",
+        scope="place",
         user_id="user_id_example",
         handle="handle_example",
         showroom_id="showroom_id_example",
@@ -8761,7 +8761,7 @@ with crossly.ApiClient(configuration) as api_client:
         slug="slug_example",
         name="name_example",
         venue="stage",
-        membership="open",
+        membership="request",
         about="about_example",
     ) # CreateWorldSpaceRequest | 
 
@@ -25661,13 +25661,13 @@ with crossly.ApiClient(configuration) as api_client:
             ),
         ],
         settings=UpdateShowroomRequestSettings(
-            visibility="private",
+            visibility="unlisted",
             open_to_all=True,
             group_by=[
-                UpdateShowroomRequestSettingsGroupByItem("brand"),
+                UpdateShowroomRequestSettingsGroupByItem("condition"),
             ],
             sort_by=[
-                UpdateShowroomRequestSettingsSortByItem("brand"),
+                UpdateShowroomRequestSettingsSortByItem("condition"),
             ],
             overlay="status",
             auto_include_inventory=True,
@@ -26088,13 +26088,13 @@ with crossly.ApiClient(configuration) as api_client:
             ),
         ],
         settings=UpdateShowroomRequestSettings(
-            visibility="private",
+            visibility="unlisted",
             open_to_all=True,
             group_by=[
-                UpdateShowroomRequestSettingsGroupByItem("brand"),
+                UpdateShowroomRequestSettingsGroupByItem("condition"),
             ],
             sort_by=[
-                UpdateShowroomRequestSettingsSortByItem("brand"),
+                UpdateShowroomRequestSettingsSortByItem("condition"),
             ],
             overlay="status",
             auto_include_inventory=True,
@@ -29145,7 +29145,7 @@ with crossly.ApiClient(configuration) as api_client:
     update_world_space_request = UpdateWorldSpaceRequest(
         name="name_example",
         about="about_example",
-        membership="open",
+        membership="request",
     ) # UpdateWorldSpaceRequest | 
 
     # example passing only required values which don't have defaults set

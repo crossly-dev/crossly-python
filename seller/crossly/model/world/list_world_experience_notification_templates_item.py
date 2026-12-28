@@ -56,10 +56,10 @@ class ListWorldExperienceNotificationTemplatesItem(ModelNormal):
 
     allowed_values = {
         ('status',): {
-            'IN_REVIEW': "in_review",
-            'REJECTED': "rejected",
-            'RETIRED': "retired",
             'APPROVED': "approved",
+            'REJECTED': "rejected",
+            'IN_REVIEW': "in_review",
+            'RETIRED': "retired",
         },
         ('lane',): {
             'AUTO': "auto",

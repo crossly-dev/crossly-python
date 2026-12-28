@@ -69,9 +69,9 @@ class ListVaultMarketPredictionProposalsItem(ModelNormal):
         },
         ('status',): {
             'PENDING': "pending",
-            'LISTED': "listed",
-            'REJECTED': "rejected",
             'APPROVED': "approved",
+            'REJECTED': "rejected",
+            'LISTED': "listed",
             'WITHDRAWN': "withdrawn",
         },
     }

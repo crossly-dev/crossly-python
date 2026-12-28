@@ -75,11 +75,11 @@ class CreateSpatialStreetApplyResponseData(ModelNormal):
                 and the value is attribute type.
         """
         return {
+            'status': (str,),  # noqa: E501
             'id': (str,),  # noqa: E501
+            'kind': (str,),  # noqa: E501
             'created_at': (datetime,),  # noqa: E501
             'user_id': (str,),  # noqa: E501
-            'status': (str,),  # noqa: E501
-            'kind': (str,),  # noqa: E501
             'scene_id': (str,),  # noqa: E501
             'street_id': (str,),  # noqa: E501
             'decided_at': (datetime, none_type,),  # noqa: E501
@@ -91,11 +91,11 @@ class CreateSpatialStreetApplyResponseData(ModelNormal):
 
 
     attribute_map = {
+        'status': 'status',  # noqa: E501
         'id': 'id',  # noqa: E501
+        'kind': 'kind',  # noqa: E501
         'created_at': 'createdAt',  # noqa: E501
         'user_id': 'userId',  # noqa: E501
-        'status': 'status',  # noqa: E501
-        'kind': 'kind',  # noqa: E501
         'scene_id': 'sceneId',  # noqa: E501
         'street_id': 'streetId',  # noqa: E501
         'decided_at': 'decidedAt',  # noqa: E501
@@ -108,15 +108,15 @@ class CreateSpatialStreetApplyResponseData(ModelNormal):
 
     @classmethod
     @convert_js_args_to_python_args
-    def _from_openapi_data(cls, id, created_at, user_id, status, kind, scene_id, street_id, *args, **kwargs):  # noqa: E501
+    def _from_openapi_data(cls, status, id, kind, created_at, user_id, scene_id, street_id, *args, **kwargs):  # noqa: E501
         """CreateSpatialStreetApplyResponseData - a model defined in OpenAPI
 
         Args:
+            status (str):
             id (str):
+            kind (str):
             created_at (datetime):
             user_id (str):
-            status (str):
-            kind (str):
             scene_id (str):
             street_id (str):
 
@@ -179,11 +179,11 @@ class CreateSpatialStreetApplyResponseData(ModelNormal):
         self._configuration = _configuration
         self._visited_composed_classes = _visited_composed_classes + (self.__class__,)
 
+        self.status = status
         self.id = id
+        self.kind = kind
         self.created_at = created_at
         self.user_id = user_id
-        self.status = status
-        self.kind = kind
         self.scene_id = scene_id
         self.street_id = street_id
         for var_name, var_value in kwargs.items():
@@ -206,15 +206,15 @@ class CreateSpatialStreetApplyResponseData(ModelNormal):
     ])
 
     @convert_js_args_to_python_args
-    def __init__(self, id, created_at, user_id, status, kind, scene_id, street_id, *args, **kwargs):  # noqa: E501
+    def __init__(self, status, id, kind, created_at, user_id, scene_id, street_id, *args, **kwargs):  # noqa: E501
         """CreateSpatialStreetApplyResponseData - a model defined in OpenAPI
 
         Args:
+            status (str):
             id (str):
+            kind (str):
             created_at (datetime):
             user_id (str):
-            status (str):
-            kind (str):
             scene_id (str):
             street_id (str):
 
@@ -275,11 +275,11 @@ class CreateSpatialStreetApplyResponseData(ModelNormal):
         self._configuration = _configuration
         self._visited_composed_classes = _visited_composed_classes + (self.__class__,)
 
+        self.status = status
         self.id = id
+        self.kind = kind
         self.created_at = created_at
         self.user_id = user_id
-        self.status = status
-        self.kind = kind
         self.scene_id = scene_id
         self.street_id = street_id
         for var_name, var_value in kwargs.items():

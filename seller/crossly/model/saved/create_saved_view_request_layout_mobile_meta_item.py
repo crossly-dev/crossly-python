@@ -52,11 +52,11 @@ class CreateSavedViewRequestLayoutMobileMetaItem(ModelSimple):
 
     allowed_values = {
         ('value',): {
+            'TAGS': "tags",
             'UPDATED_AT': "updated_at",
+            'LABELS': "labels",
             'SKU': "sku",
             'QUANTITY': "quantity",
-            'TAGS': "tags",
-            'LABELS': "labels",
             'DAYS_LISTED': "days_listed",
             'QUALITY': "quality",
             'ENGAGEMENT': "engagement",
@@ -111,10 +111,10 @@ class CreateSavedViewRequestLayoutMobileMetaItem(ModelSimple):
         Note that value can be passed either in args or in kwargs, but not in both.
 
         Args:
-            args[0] (str):, must be one of ["updated_at", "sku", "quantity", "tags", "labels", "days_listed", "quality", "engagement", ]  # noqa: E501
+            args[0] (str):, must be one of ["tags", "updated_at", "labels", "sku", "quantity", "days_listed", "quality", "engagement", ]  # noqa: E501
 
         Keyword Args:
-            value (str):, must be one of ["updated_at", "sku", "quantity", "tags", "labels", "days_listed", "quality", "engagement", ]  # noqa: E501
+            value (str):, must be one of ["tags", "updated_at", "labels", "sku", "quantity", "days_listed", "quality", "engagement", ]  # noqa: E501
             _check_type (bool): if True, values for parameters in openapi_types
                                 will be type checked and a TypeError will be
                                 raised if the wrong type is input.
@@ -201,10 +201,10 @@ class CreateSavedViewRequestLayoutMobileMetaItem(ModelSimple):
         Note that value can be passed either in args or in kwargs, but not in both.
 
         Args:
-            args[0] (str):, must be one of ["updated_at", "sku", "quantity", "tags", "labels", "days_listed", "quality", "engagement", ]  # noqa: E501
+            args[0] (str):, must be one of ["tags", "updated_at", "labels", "sku", "quantity", "days_listed", "quality", "engagement", ]  # noqa: E501
 
         Keyword Args:
-            value (str):, must be one of ["updated_at", "sku", "quantity", "tags", "labels", "days_listed", "quality", "engagement", ]  # noqa: E501
+            value (str):, must be one of ["tags", "updated_at", "labels", "sku", "quantity", "days_listed", "quality", "engagement", ]  # noqa: E501
             _check_type (bool): if True, values for parameters in openapi_types
                                 will be type checked and a TypeError will be
                                 raised if the wrong type is input.

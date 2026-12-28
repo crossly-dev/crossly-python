@@ -62,8 +62,8 @@ class GetVaultMarketBullionPegPreviewResponseSpot(ModelNormal):
             'PALLADIUM': "palladium",
         },
         ('state',): {
-            'NONE': "none",
             'STALE': "stale",
+            'NONE': "none",
             'FRESH': "fresh",
         },
     }

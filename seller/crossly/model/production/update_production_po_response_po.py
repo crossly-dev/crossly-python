@@ -75,10 +75,10 @@ class UpdateProductionPoResponsePo(ModelNormal):
                 and the value is attribute type.
         """
         return {
+            'status': (str,),  # noqa: E501
             'id': (str,),  # noqa: E501
             'created_at': (datetime,),  # noqa: E501
             'updated_at': (datetime,),  # noqa: E501
-            'status': (str,),  # noqa: E501
             'merchant_id': (str,),  # noqa: E501
             'candidate_id': (str,),  # noqa: E501
             'sample_rounds': (float,),  # noqa: E501
@@ -106,10 +106,10 @@ class UpdateProductionPoResponsePo(ModelNormal):
 
 
     attribute_map = {
+        'status': 'status',  # noqa: E501
         'id': 'id',  # noqa: E501
         'created_at': 'createdAt',  # noqa: E501
         'updated_at': 'updatedAt',  # noqa: E501
-        'status': 'status',  # noqa: E501
         'merchant_id': 'merchantId',  # noqa: E501
         'candidate_id': 'candidateId',  # noqa: E501
         'sample_rounds': 'sampleRounds',  # noqa: E501
@@ -138,14 +138,14 @@ class UpdateProductionPoResponsePo(ModelNormal):
 
     @classmethod
     @convert_js_args_to_python_args
-    def _from_openapi_data(cls, id, created_at, updated_at, status, merchant_id, candidate_id, sample_rounds, *args, **kwargs):  # noqa: E501
+    def _from_openapi_data(cls, status, id, created_at, updated_at, merchant_id, candidate_id, sample_rounds, *args, **kwargs):  # noqa: E501
         """UpdateProductionPoResponsePo - a model defined in OpenAPI
 
         Args:
+            status (str):
             id (str):
             created_at (datetime):
             updated_at (datetime):
-            status (str):
             merchant_id (str):
             candidate_id (str):
             sample_rounds (float):
@@ -224,10 +224,10 @@ class UpdateProductionPoResponsePo(ModelNormal):
         self._configuration = _configuration
         self._visited_composed_classes = _visited_composed_classes + (self.__class__,)
 
+        self.status = status
         self.id = id
         self.created_at = created_at
         self.updated_at = updated_at
-        self.status = status
         self.merchant_id = merchant_id
         self.candidate_id = candidate_id
         self.sample_rounds = sample_rounds
@@ -251,14 +251,14 @@ class UpdateProductionPoResponsePo(ModelNormal):
     ])
 
     @convert_js_args_to_python_args
-    def __init__(self, id, created_at, updated_at, status, merchant_id, candidate_id, sample_rounds, *args, **kwargs):  # noqa: E501
+    def __init__(self, status, id, created_at, updated_at, merchant_id, candidate_id, sample_rounds, *args, **kwargs):  # noqa: E501
         """UpdateProductionPoResponsePo - a model defined in OpenAPI
 
         Args:
+            status (str):
             id (str):
             created_at (datetime):
             updated_at (datetime):
-            status (str):
             merchant_id (str):
             candidate_id (str):
             sample_rounds (float):
@@ -335,10 +335,10 @@ class UpdateProductionPoResponsePo(ModelNormal):
         self._configuration = _configuration
         self._visited_composed_classes = _visited_composed_classes + (self.__class__,)
 
+        self.status = status
         self.id = id
         self.created_at = created_at
         self.updated_at = updated_at
-        self.status = status
         self.merchant_id = merchant_id
         self.candidate_id = candidate_id
         self.sample_rounds = sample_rounds

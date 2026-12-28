@@ -56,8 +56,8 @@ class GetEventPolicyResponseDataMatrixEffective(ModelNormal):
 
     allowed_values = {
         ('action',): {
-            'RECORD': "record",
             'IGNORE': "ignore",
+            'RECORD': "record",
             'NOTIFY': "notify",
             'REVIEW': "review",
             'MARK_ENDED': "mark_ended",
@@ -69,8 +69,8 @@ class GetEventPolicyResponseDataMatrixEffective(ModelNormal):
             'APPLY_AND_RESTOCK': "apply_and_restock",
         },
         ('requested',): {
-            'RECORD': "record",
             'IGNORE': "ignore",
+            'RECORD': "record",
             'NOTIFY': "notify",
             'REVIEW': "review",
             'MARK_ENDED': "mark_ended",
@@ -83,8 +83,8 @@ class GetEventPolicyResponseDataMatrixEffective(ModelNormal):
         },
         ('scope',): {
             'DEFAULT': "default",
-            'APP': "app",
             'PLATFORM': "platform",
+            'APP': "app",
             'GLOBAL': "global",
         },
     }

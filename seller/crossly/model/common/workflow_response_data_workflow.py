@@ -61,10 +61,10 @@ class WorkflowResponseDataWorkflow(ModelNormal):
     allowed_values = {
         ('last_run_status',): {
             'None': None,
+            'RUNNING': "running",
             'CANCELLED': "cancelled",
             'FAILED': "failed",
             'QUEUED': "queued",
-            'RUNNING': "running",
             'WAITING': "waiting",
             'SUCCEEDED': "succeeded",
         },

@@ -56,8 +56,8 @@ class GetBrandingSettingResponseData(ModelNormal):
 
     allowed_values = {
         ('leftovers',): {
-            'RELIST': "relist",
             'CLOSE': "close",
+            'RELIST': "relist",
             'WAITLIST_NEXT': "waitlist_next",
         },
     }

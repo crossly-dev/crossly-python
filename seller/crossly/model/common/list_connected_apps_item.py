@@ -177,9 +177,9 @@ class ListConnectedAppsItem(ModelNormal):
             last_used_at (datetime, none_type): [optional]  # noqa: E501
             app_description (str, none_type): [optional]  # noqa: E501
             homepage_url (str, none_type): [optional]  # noqa: E501
-            developer_name (str, none_type): [optional]  # noqa: E501
+            developer_name (str, none_type): \"Built by\": the one resolver's answer (developer-name.ts): the app's developer name, its store, its owner.. [optional]  # noqa: E501
             rev_share_bps (float, none_type): The share of take-home THIS install agreed to (frozen at consent), not the app's current terms. Null = free.. [optional]  # noqa: E501
-            publisher_name (str, none_type): Who publishes it (spec DV2 \"by publisher\"): the store that owns the app (drizzle/1320), else its developer's display name for an app still waiting for a store.. [optional]  # noqa: E501
+            publisher_name (str, none_type): Who publishes it (spec DV2 \"by publisher\"). The same resolved name as developerName (developer-name.ts): the app's developer or business name, else the store that owns it (drizzle/1320), else its owner's display name.. [optional]  # noqa: E501
             tagline (str, none_type): \"About this app\" (spec DV2): the directory profile when it is listed, else these facts in a dialog.. [optional]  # noqa: E501
             slug (str, none_type): [optional]  # noqa: E501
             support_url (str, none_type): [optional]  # noqa: E501
@@ -287,9 +287,9 @@ class ListConnectedAppsItem(ModelNormal):
             last_used_at (datetime, none_type): [optional]  # noqa: E501
             app_description (str, none_type): [optional]  # noqa: E501
             homepage_url (str, none_type): [optional]  # noqa: E501
-            developer_name (str, none_type): [optional]  # noqa: E501
+            developer_name (str, none_type): \"Built by\": the one resolver's answer (developer-name.ts): the app's developer name, its store, its owner.. [optional]  # noqa: E501
             rev_share_bps (float, none_type): The share of take-home THIS install agreed to (frozen at consent), not the app's current terms. Null = free.. [optional]  # noqa: E501
-            publisher_name (str, none_type): Who publishes it (spec DV2 \"by publisher\"): the store that owns the app (drizzle/1320), else its developer's display name for an app still waiting for a store.. [optional]  # noqa: E501
+            publisher_name (str, none_type): Who publishes it (spec DV2 \"by publisher\"). The same resolved name as developerName (developer-name.ts): the app's developer or business name, else the store that owns it (drizzle/1320), else its owner's display name.. [optional]  # noqa: E501
             tagline (str, none_type): \"About this app\" (spec DV2): the directory profile when it is listed, else these facts in a dialog.. [optional]  # noqa: E501
             slug (str, none_type): [optional]  # noqa: E501
             support_url (str, none_type): [optional]  # noqa: E501

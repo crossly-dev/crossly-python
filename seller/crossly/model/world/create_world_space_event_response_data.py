@@ -76,8 +76,8 @@ class CreateWorldSpaceEventResponseData(ModelNormal):
         """
         return {
             'id': (str,),  # noqa: E501
-            'created_at': (datetime,),  # noqa: E501
             'kind': (str,),  # noqa: E501
+            'created_at': (datetime,),  # noqa: E501
             'title': (str,),  # noqa: E501
             'ends_at': (datetime,),  # noqa: E501
             'starts_at': (datetime,),  # noqa: E501
@@ -96,8 +96,8 @@ class CreateWorldSpaceEventResponseData(ModelNormal):
 
     attribute_map = {
         'id': 'id',  # noqa: E501
-        'created_at': 'createdAt',  # noqa: E501
         'kind': 'kind',  # noqa: E501
+        'created_at': 'createdAt',  # noqa: E501
         'title': 'title',  # noqa: E501
         'ends_at': 'endsAt',  # noqa: E501
         'starts_at': 'startsAt',  # noqa: E501
@@ -116,13 +116,13 @@ class CreateWorldSpaceEventResponseData(ModelNormal):
 
     @classmethod
     @convert_js_args_to_python_args
-    def _from_openapi_data(cls, id, created_at, kind, title, ends_at, starts_at, space_id, club_only, *args, **kwargs):  # noqa: E501
+    def _from_openapi_data(cls, id, kind, created_at, title, ends_at, starts_at, space_id, club_only, *args, **kwargs):  # noqa: E501
         """CreateWorldSpaceEventResponseData - a model defined in OpenAPI
 
         Args:
             id (str):
-            created_at (datetime):
             kind (str):
+            created_at (datetime):
             title (str):
             ends_at (datetime):
             starts_at (datetime):
@@ -192,8 +192,8 @@ class CreateWorldSpaceEventResponseData(ModelNormal):
         self._visited_composed_classes = _visited_composed_classes + (self.__class__,)
 
         self.id = id
-        self.created_at = created_at
         self.kind = kind
+        self.created_at = created_at
         self.title = title
         self.ends_at = ends_at
         self.starts_at = starts_at
@@ -219,13 +219,13 @@ class CreateWorldSpaceEventResponseData(ModelNormal):
     ])
 
     @convert_js_args_to_python_args
-    def __init__(self, id, created_at, kind, title, ends_at, starts_at, space_id, club_only, *args, **kwargs):  # noqa: E501
+    def __init__(self, id, kind, created_at, title, ends_at, starts_at, space_id, club_only, *args, **kwargs):  # noqa: E501
         """CreateWorldSpaceEventResponseData - a model defined in OpenAPI
 
         Args:
             id (str):
-            created_at (datetime):
             kind (str):
+            created_at (datetime):
             title (str):
             ends_at (datetime):
             starts_at (datetime):
@@ -293,8 +293,8 @@ class CreateWorldSpaceEventResponseData(ModelNormal):
         self._visited_composed_classes = _visited_composed_classes + (self.__class__,)
 
         self.id = id
-        self.created_at = created_at
         self.kind = kind
+        self.created_at = created_at
         self.title = title
         self.ends_at = ends_at
         self.starts_at = starts_at

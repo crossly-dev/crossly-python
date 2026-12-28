@@ -66,12 +66,12 @@ class GetVaultMarketGradingOrderResponseOrder(ModelNormal):
 
     allowed_values = {
         ('status',): {
+            'GRADED': "graded",
             'DRAFT': "draft",
             'GRADING': "grading",
             'CANCELLED': "cancelled",
             'PAID': "paid",
             'RECEIVED': "received",
-            'GRADED': "graded",
             'RETURNED': "returned",
             'SHIPPED_TO_GRADER': "shipped_to_grader",
         },

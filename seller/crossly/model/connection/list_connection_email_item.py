@@ -56,8 +56,8 @@ class ListConnectionEmailItem(ModelNormal):
 
     allowed_values = {
         ('health',): {
-            'PAUSED': "paused",
             'OK': "ok",
+            'PAUSED': "paused",
             'TROUBLE': "trouble",
             'NEEDS_RECONNECT': "needs_reconnect",
         },

@@ -78,8 +78,8 @@ class GetWorldCapabilityWearResponseDataPicks(ModelNormal):
             'body': (str, none_type,),  # noqa: E501
             'head': (str, none_type,),  # noqa: E501
             'legs': (str, none_type,),  # noqa: E501
-            'feet': (str, none_type,),  # noqa: E501
             'back': (str, none_type,),  # noqa: E501
+            'feet': (str, none_type,),  # noqa: E501
         }
 
     @cached_property
@@ -91,8 +91,8 @@ class GetWorldCapabilityWearResponseDataPicks(ModelNormal):
         'body': 'body',  # noqa: E501
         'head': 'head',  # noqa: E501
         'legs': 'legs',  # noqa: E501
-        'feet': 'feet',  # noqa: E501
         'back': 'back',  # noqa: E501
+        'feet': 'feet',  # noqa: E501
     }
 
     read_only_vars = {
@@ -139,8 +139,8 @@ class GetWorldCapabilityWearResponseDataPicks(ModelNormal):
             body (str, none_type): [optional]  # noqa: E501
             head (str, none_type): [optional]  # noqa: E501
             legs (str, none_type): [optional]  # noqa: E501
-            feet (str, none_type): [optional]  # noqa: E501
             back (str, none_type): [optional]  # noqa: E501
+            feet (str, none_type): [optional]  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)
@@ -225,8 +225,8 @@ class GetWorldCapabilityWearResponseDataPicks(ModelNormal):
             body (str, none_type): [optional]  # noqa: E501
             head (str, none_type): [optional]  # noqa: E501
             legs (str, none_type): [optional]  # noqa: E501
-            feet (str, none_type): [optional]  # noqa: E501
             back (str, none_type): [optional]  # noqa: E501
+            feet (str, none_type): [optional]  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)

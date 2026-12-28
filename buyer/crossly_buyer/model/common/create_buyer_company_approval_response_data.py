@@ -75,15 +75,15 @@ class CreateBuyerCompanyApprovalResponseData(ModelNormal):
                 and the value is attribute type.
         """
         return {
+            'status': (str,),  # noqa: E501
             'id': (str,),  # noqa: E501
             'created_at': (datetime,),  # noqa: E501
-            'status': (str,),  # noqa: E501
-            'seller_user_id': (str,),  # noqa: E501
             'amount_cents': (float,),  # noqa: E501
+            'seller_user_id': (str,),  # noqa: E501
             'requester_user_id': (str,),  # noqa: E501
             'company_id': (str,),  # noqa: E501
-            'expires_at': (datetime, none_type,),  # noqa: E501
             'note': (str, none_type,),  # noqa: E501
+            'expires_at': (datetime, none_type,),  # noqa: E501
             'po_reference': (str, none_type,),  # noqa: E501
             'decided_at': (datetime, none_type,),  # noqa: E501
             'decision_note': (str, none_type,),  # noqa: E501
@@ -97,15 +97,15 @@ class CreateBuyerCompanyApprovalResponseData(ModelNormal):
 
 
     attribute_map = {
+        'status': 'status',  # noqa: E501
         'id': 'id',  # noqa: E501
         'created_at': 'createdAt',  # noqa: E501
-        'status': 'status',  # noqa: E501
-        'seller_user_id': 'sellerUserId',  # noqa: E501
         'amount_cents': 'amountCents',  # noqa: E501
+        'seller_user_id': 'sellerUserId',  # noqa: E501
         'requester_user_id': 'requesterUserId',  # noqa: E501
         'company_id': 'companyId',  # noqa: E501
-        'expires_at': 'expiresAt',  # noqa: E501
         'note': 'note',  # noqa: E501
+        'expires_at': 'expiresAt',  # noqa: E501
         'po_reference': 'poReference',  # noqa: E501
         'decided_at': 'decidedAt',  # noqa: E501
         'decision_note': 'decisionNote',  # noqa: E501
@@ -120,15 +120,15 @@ class CreateBuyerCompanyApprovalResponseData(ModelNormal):
 
     @classmethod
     @convert_js_args_to_python_args
-    def _from_openapi_data(cls, id, created_at, status, seller_user_id, amount_cents, requester_user_id, company_id, *args, **kwargs):  # noqa: E501
+    def _from_openapi_data(cls, status, id, created_at, amount_cents, seller_user_id, requester_user_id, company_id, *args, **kwargs):  # noqa: E501
         """CreateBuyerCompanyApprovalResponseData - a model defined in OpenAPI
 
         Args:
+            status (str):
             id (str):
             created_at (datetime):
-            status (str):
-            seller_user_id (str):
             amount_cents (float):
+            seller_user_id (str):
             requester_user_id (str):
             company_id (str):
 
@@ -163,8 +163,8 @@ class CreateBuyerCompanyApprovalResponseData(ModelNormal):
                                 Animal class but this time we won't travel
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
-            expires_at (datetime, none_type): [optional]  # noqa: E501
             note (str, none_type): [optional]  # noqa: E501
+            expires_at (datetime, none_type): [optional]  # noqa: E501
             po_reference (str, none_type): [optional]  # noqa: E501
             decided_at (datetime, none_type): [optional]  # noqa: E501
             decision_note (str, none_type): [optional]  # noqa: E501
@@ -197,11 +197,11 @@ class CreateBuyerCompanyApprovalResponseData(ModelNormal):
         self._configuration = _configuration
         self._visited_composed_classes = _visited_composed_classes + (self.__class__,)
 
+        self.status = status
         self.id = id
         self.created_at = created_at
-        self.status = status
-        self.seller_user_id = seller_user_id
         self.amount_cents = amount_cents
+        self.seller_user_id = seller_user_id
         self.requester_user_id = requester_user_id
         self.company_id = company_id
         for var_name, var_value in kwargs.items():
@@ -224,15 +224,15 @@ class CreateBuyerCompanyApprovalResponseData(ModelNormal):
     ])
 
     @convert_js_args_to_python_args
-    def __init__(self, id, created_at, status, seller_user_id, amount_cents, requester_user_id, company_id, *args, **kwargs):  # noqa: E501
+    def __init__(self, status, id, created_at, amount_cents, seller_user_id, requester_user_id, company_id, *args, **kwargs):  # noqa: E501
         """CreateBuyerCompanyApprovalResponseData - a model defined in OpenAPI
 
         Args:
+            status (str):
             id (str):
             created_at (datetime):
-            status (str):
-            seller_user_id (str):
             amount_cents (float):
+            seller_user_id (str):
             requester_user_id (str):
             company_id (str):
 
@@ -267,8 +267,8 @@ class CreateBuyerCompanyApprovalResponseData(ModelNormal):
                                 Animal class but this time we won't travel
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
-            expires_at (datetime, none_type): [optional]  # noqa: E501
             note (str, none_type): [optional]  # noqa: E501
+            expires_at (datetime, none_type): [optional]  # noqa: E501
             po_reference (str, none_type): [optional]  # noqa: E501
             decided_at (datetime, none_type): [optional]  # noqa: E501
             decision_note (str, none_type): [optional]  # noqa: E501
@@ -299,11 +299,11 @@ class CreateBuyerCompanyApprovalResponseData(ModelNormal):
         self._configuration = _configuration
         self._visited_composed_classes = _visited_composed_classes + (self.__class__,)
 
+        self.status = status
         self.id = id
         self.created_at = created_at
-        self.status = status
-        self.seller_user_id = seller_user_id
         self.amount_cents = amount_cents
+        self.seller_user_id = seller_user_id
         self.requester_user_id = requester_user_id
         self.company_id = company_id
         for var_name, var_value in kwargs.items():

@@ -35,6 +35,7 @@ from crossly_buyer.model.common.buyer_wholesale_order_sheet_response import Buye
 from crossly_buyer.model.common.buyer_wholesale_quote_response import BuyerWholesaleQuoteResponse
 from crossly_buyer.model.activity.create_buyer_activity_request import CreateBuyerActivityRequest
 from crossly_buyer.model.activity.create_buyer_activity_response import CreateBuyerActivityResponse
+from crossly_buyer.model.common.create_buyer_appointment_cancel_request import CreateBuyerAppointmentCancelRequest
 from crossly_buyer.model.auction.create_buyer_auction_bid_request import CreateBuyerAuctionBidRequest
 from crossly_buyer.model.auction.create_buyer_auction_bid_response import CreateBuyerAuctionBidResponse
 from crossly_buyer.model.auction.create_buyer_auction_pay_response import CreateBuyerAuctionPayResponse
@@ -131,6 +132,7 @@ from crossly_buyer.model.common.delete_buyer_try_on_response import DeleteBuyerT
 from crossly_buyer.model.wholesale.delete_buyer_wholesale_order_sheet_response import DeleteBuyerWholesaleOrderSheetResponse
 from crossly_buyer.model.wishlist.delete_buyer_wishlist_item_response import DeleteBuyerWishlistItemResponse
 from crossly_buyer.model.common.error import Error
+from crossly_buyer.model.common.get_buyer_appointment_response import GetBuyerAppointmentResponse
 from crossly_buyer.model.auction.get_buyer_auction_me_response import GetBuyerAuctionMeResponse
 from crossly_buyer.model.common.get_buyer_badge_response import GetBuyerBadgeResponse
 from crossly_buyer.model.breaks.get_buyer_break_response import GetBuyerBreakResponse
@@ -348,6 +350,63 @@ class BuyerApi(object):
                 },
                 'location_map': {
                     'create_buyer_activity_request': 'body',
+                },
+                'collection_format_map': {
+                }
+            },
+            headers_map={
+                'accept': [
+                    'application/json'
+                ],
+                'content_type': [
+                    'application/json'
+                ]
+            },
+            api_client=api_client
+        )
+        self.create_buyer_appointment_cancel_endpoint = _Endpoint(
+            settings={
+                'response_type': (BuyerResponse,),
+                'auth': [
+                    'BuyerOAuth'
+                ],
+                'endpoint_path': '/v1/buyer/appointments/{id}/cancel',
+                'operation_id': 'create_buyer_appointment_cancel',
+                'http_method': 'POST',
+                'servers': None,
+            },
+            params_map={
+                'all': [
+                    'id',
+                    'create_buyer_appointment_cancel_request',
+                ],
+                'required': [
+                    'id',
+                ],
+                'nullable': [
+                ],
+                'enum': [
+                ],
+                'validation': [
+                ]
+            },
+            root_map={
+                'validations': {
+                },
+                'allowed_values': {
+                },
+                'openapi_types': {
+                    'id':
+                        (str,),
+                    'create_buyer_appointment_cancel_request':
+                        (CreateBuyerAppointmentCancelRequest,),
+                },
+                'attribute_map': {
+                    'id': 'id',
+                },
+                'location_map': {
+                    'id': 'path',
+                    'create_buyer_appointment_cancel_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -6007,6 +6066,7 @@ class BuyerApi(object):
             params_map={
                 'all': [
                     'slug',
+                    'occurrence',
                 ],
                 'required': [
                     'slug',
@@ -6026,12 +6086,16 @@ class BuyerApi(object):
                 'openapi_types': {
                     'slug':
                         (str,),
+                    'occurrence':
+                        (str,),
                 },
                 'attribute_map': {
                     'slug': 'slug',
+                    'occurrence': 'occurrence',
                 },
                 'location_map': {
                     'slug': 'path',
+                    'occurrence': 'query',
                 },
                 'collection_format_map': {
                 }
@@ -6910,6 +6974,50 @@ class BuyerApi(object):
                 'location_map': {
                     'id': 'path',
                     'user_id': 'path',
+                },
+                'collection_format_map': {
+                }
+            },
+            headers_map={
+                'accept': [
+                    'application/json'
+                ],
+                'content_type': [],
+            },
+            api_client=api_client
+        )
+        self.get_buyer_appointment_endpoint = _Endpoint(
+            settings={
+                'response_type': (GetBuyerAppointmentResponse,),
+                'auth': [
+                    'BuyerOAuth'
+                ],
+                'endpoint_path': '/v1/buyer/appointments',
+                'operation_id': 'get_buyer_appointment',
+                'http_method': 'GET',
+                'servers': None,
+            },
+            params_map={
+                'all': [
+                ],
+                'required': [],
+                'nullable': [
+                ],
+                'enum': [
+                ],
+                'validation': [
+                ]
+            },
+            root_map={
+                'validations': {
+                },
+                'allowed_values': {
+                },
+                'openapi_types': {
+                },
+                'attribute_map': {
+                },
+                'location_map': {
                 },
                 'collection_format_map': {
                 }
@@ -16651,6 +16759,84 @@ class BuyerApi(object):
             create_buyer_activity_request
         return self.create_buyer_activity_endpoint.call_with_http_info(**kwargs)
 
+    def create_buyer_appointment_cancel(
+        self,
+        id,
+        **kwargs
+    ):
+        """Cancel one of your upcoming appointments.  # noqa: E501
+
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.create_buyer_appointment_cancel(id, async_req=True)
+        >>> result = thread.get()
+
+        Args:
+            id (str):
+
+        Keyword Args:
+            create_buyer_appointment_cancel_request (CreateBuyerAppointmentCancelRequest): [optional]
+            _return_http_data_only (bool): response data without head status
+                code and headers. Default is True.
+            _preload_content (bool): if False, the urllib3.HTTPResponse object
+                will be returned without reading/decoding response data.
+                Default is True.
+            _request_timeout (int/float/tuple): timeout setting for this request. If
+                one number provided, it will be total request timeout. It can also
+                be a pair (tuple) of (connection, read) timeouts.
+                Default is None.
+            _check_input_type (bool): specifies if type checking
+                should be done one the data sent to the server.
+                Default is True.
+            _check_return_type (bool): specifies if type checking
+                should be done one the data received from the server.
+                Default is True.
+            _spec_property_naming (bool): True if the variable names in the input data
+                are serialized names, as specified in the OpenAPI document.
+                False if the variable names in the input data
+                are pythonic names, e.g. snake case (default)
+            _content_type (str/None): force body content-type.
+                Default is None and content-type will be predicted by allowed
+                content-types and body.
+            _host_index (int/None): specifies the index of the server
+                that we want to use.
+                Default is read from the configuration.
+            async_req (bool): execute request asynchronously
+
+        Returns:
+            BuyerResponse
+                If the method is called asynchronously, returns the request
+                thread.
+        """
+        kwargs['async_req'] = kwargs.get(
+            'async_req', False
+        )
+        kwargs['_return_http_data_only'] = kwargs.get(
+            '_return_http_data_only', True
+        )
+        kwargs['_preload_content'] = kwargs.get(
+            '_preload_content', True
+        )
+        kwargs['_request_timeout'] = kwargs.get(
+            '_request_timeout', None
+        )
+        kwargs['_check_input_type'] = kwargs.get(
+            '_check_input_type', True
+        )
+        kwargs['_check_return_type'] = kwargs.get(
+            '_check_return_type', True
+        )
+        kwargs['_spec_property_naming'] = kwargs.get(
+            '_spec_property_naming', False
+        )
+        kwargs['_content_type'] = kwargs.get(
+            '_content_type')
+        kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['id'] = \
+            id
+        return self.create_buyer_appointment_cancel_endpoint.call_with_http_info(**kwargs)
+
     def create_buyer_auction_bid(
         self,
         slug,
@@ -18686,7 +18872,7 @@ class BuyerApi(object):
         slug,
         **kwargs
     ):
-        """RSVP to an event: going (counts against its capacity) or interested.  # noqa: E501
+        """RSVP to an event: going (counts against its capacity) or interested. A repeating event takes RSVPs per date: pass occurrence (one of the occurrences[].startsAt); default the next date.  # noqa: E501
 
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
@@ -24974,7 +25160,7 @@ class BuyerApi(object):
         slug,
         **kwargs
     ):
-        """Take back your RSVP.  # noqa: E501
+        """Take back your RSVP: for one date (?occurrence=), or every date still ahead.  # noqa: E501
 
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
@@ -24986,6 +25172,7 @@ class BuyerApi(object):
             slug (str):
 
         Keyword Args:
+            occurrence (str): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -26363,6 +26550,78 @@ class BuyerApi(object):
         kwargs['user_id'] = \
             user_id
         return self.delete_buyer_wishlist_member_endpoint.call_with_http_info(**kwargs)
+
+    def get_buyer_appointment(
+        self,
+        **kwargs
+    ):
+        """Your appointments with stores: upcoming (soonest first) and past (latest first).  # noqa: E501
+
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.get_buyer_appointment(async_req=True)
+        >>> result = thread.get()
+
+
+        Keyword Args:
+            _return_http_data_only (bool): response data without head status
+                code and headers. Default is True.
+            _preload_content (bool): if False, the urllib3.HTTPResponse object
+                will be returned without reading/decoding response data.
+                Default is True.
+            _request_timeout (int/float/tuple): timeout setting for this request. If
+                one number provided, it will be total request timeout. It can also
+                be a pair (tuple) of (connection, read) timeouts.
+                Default is None.
+            _check_input_type (bool): specifies if type checking
+                should be done one the data sent to the server.
+                Default is True.
+            _check_return_type (bool): specifies if type checking
+                should be done one the data received from the server.
+                Default is True.
+            _spec_property_naming (bool): True if the variable names in the input data
+                are serialized names, as specified in the OpenAPI document.
+                False if the variable names in the input data
+                are pythonic names, e.g. snake case (default)
+            _content_type (str/None): force body content-type.
+                Default is None and content-type will be predicted by allowed
+                content-types and body.
+            _host_index (int/None): specifies the index of the server
+                that we want to use.
+                Default is read from the configuration.
+            async_req (bool): execute request asynchronously
+
+        Returns:
+            GetBuyerAppointmentResponse
+                If the method is called asynchronously, returns the request
+                thread.
+        """
+        kwargs['async_req'] = kwargs.get(
+            'async_req', False
+        )
+        kwargs['_return_http_data_only'] = kwargs.get(
+            '_return_http_data_only', True
+        )
+        kwargs['_preload_content'] = kwargs.get(
+            '_preload_content', True
+        )
+        kwargs['_request_timeout'] = kwargs.get(
+            '_request_timeout', None
+        )
+        kwargs['_check_input_type'] = kwargs.get(
+            '_check_input_type', True
+        )
+        kwargs['_check_return_type'] = kwargs.get(
+            '_check_return_type', True
+        )
+        kwargs['_spec_property_naming'] = kwargs.get(
+            '_spec_property_naming', False
+        )
+        kwargs['_content_type'] = kwargs.get(
+            '_content_type')
+        kwargs['_host_index'] = kwargs.get('_host_index')
+        return self.get_buyer_appointment_endpoint.call_with_http_info(**kwargs)
 
     def get_buyer_auction_me(
         self,

@@ -57,9 +57,9 @@ class CreatePolicyPresetRequest(ModelNormal):
     allowed_values = {
         ('kind',): {
             'SHIPPING': "shipping",
-            'PRICING': "pricing",
             'RETURN': "return",
             'PAYMENT': "payment",
+            'PRICING': "pricing",
         },
     }
 

@@ -91,12 +91,12 @@ class GetVaultMarketSetGoalResponse(ModelNormal):
         """
         lazy_import()
         return {
+            'options': (GetVaultMarketSetGoalResponseOptions,),  # noqa: E501
+            'status': (str,),  # noqa: E501
             'id': (str,),  # noqa: E501
             'created_at': (str,),  # noqa: E501
-            'status': (str,),  # noqa: E501
             'category': (str,),  # noqa: E501
             'title': (str,),  # noqa: E501
-            'options': (GetVaultMarketSetGoalResponseOptions,),  # noqa: E501
             'target': (GetVaultMarketSetGoalResponseTarget,),  # noqa: E501
             'total': (float,),  # noqa: E501
             'href': (str,),  # noqa: E501
@@ -122,12 +122,12 @@ class GetVaultMarketSetGoalResponse(ModelNormal):
 
 
     attribute_map = {
+        'options': 'options',  # noqa: E501
+        'status': 'status',  # noqa: E501
         'id': 'id',  # noqa: E501
         'created_at': 'createdAt',  # noqa: E501
-        'status': 'status',  # noqa: E501
         'category': 'category',  # noqa: E501
         'title': 'title',  # noqa: E501
-        'options': 'options',  # noqa: E501
         'target': 'target',  # noqa: E501
         'total': 'total',  # noqa: E501
         'href': 'href',  # noqa: E501
@@ -154,16 +154,16 @@ class GetVaultMarketSetGoalResponse(ModelNormal):
 
     @classmethod
     @convert_js_args_to_python_args
-    def _from_openapi_data(cls, id, created_at, status, category, title, options, target, total, href, brand_slug, progress, missing, held, model_slug, pieces, complete, set_found, priced, missing_mark_cents, too_big, card_set_href, *args, **kwargs):  # noqa: E501
+    def _from_openapi_data(cls, options, status, id, created_at, category, title, target, total, href, brand_slug, progress, missing, held, model_slug, pieces, complete, set_found, priced, missing_mark_cents, too_big, card_set_href, *args, **kwargs):  # noqa: E501
         """GetVaultMarketSetGoalResponse - a model defined in OpenAPI
 
         Args:
+            options (GetVaultMarketSetGoalResponseOptions):
+            status (str):
             id (str):
             created_at (str):
-            status (str):
             category (str):
             title (str):
-            options (GetVaultMarketSetGoalResponseOptions):
             target (GetVaultMarketSetGoalResponseTarget):
             total (float):
             href (str):
@@ -240,12 +240,12 @@ class GetVaultMarketSetGoalResponse(ModelNormal):
         self._configuration = _configuration
         self._visited_composed_classes = _visited_composed_classes + (self.__class__,)
 
+        self.options = options
+        self.status = status
         self.id = id
         self.created_at = created_at
-        self.status = status
         self.category = category
         self.title = title
-        self.options = options
         self.target = target
         self.total = total
         self.href = href
@@ -281,16 +281,16 @@ class GetVaultMarketSetGoalResponse(ModelNormal):
     ])
 
     @convert_js_args_to_python_args
-    def __init__(self, id, created_at, status, category, title, options, target, total, href, brand_slug, progress, missing, held, model_slug, pieces, complete, set_found, priced, missing_mark_cents, too_big, card_set_href, *args, **kwargs):  # noqa: E501
+    def __init__(self, options, status, id, created_at, category, title, target, total, href, brand_slug, progress, missing, held, model_slug, pieces, complete, set_found, priced, missing_mark_cents, too_big, card_set_href, *args, **kwargs):  # noqa: E501
         """GetVaultMarketSetGoalResponse - a model defined in OpenAPI
 
         Args:
+            options (GetVaultMarketSetGoalResponseOptions):
+            status (str):
             id (str):
             created_at (str):
-            status (str):
             category (str):
             title (str):
-            options (GetVaultMarketSetGoalResponseOptions):
             target (GetVaultMarketSetGoalResponseTarget):
             total (float):
             href (str):
@@ -365,12 +365,12 @@ class GetVaultMarketSetGoalResponse(ModelNormal):
         self._configuration = _configuration
         self._visited_composed_classes = _visited_composed_classes + (self.__class__,)
 
+        self.options = options
+        self.status = status
         self.id = id
         self.created_at = created_at
-        self.status = status
         self.category = category
         self.title = title
-        self.options = options
         self.target = target
         self.total = total
         self.href = href

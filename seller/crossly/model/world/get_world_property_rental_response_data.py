@@ -35,13 +35,13 @@ def lazy_import():
     from crossly.model.world.get_world_property_rental_response_data_render import GetWorldPropertyRentalResponseDataRender
     from crossly.model.world.get_world_property_rental_response_data_terms import GetWorldPropertyRentalResponseDataTerms
     from crossly.model.common.id_name import IdName
-    from crossly.model.common.name_object3 import NameObject3
+    from crossly.model.common.name_object2 import NameObject2
     globals()['GetWorldPropertyRentalResponseDataPayments'] = GetWorldPropertyRentalResponseDataPayments
     globals()['GetWorldPropertyRentalResponseDataPhoto'] = GetWorldPropertyRentalResponseDataPhoto
     globals()['GetWorldPropertyRentalResponseDataRender'] = GetWorldPropertyRentalResponseDataRender
     globals()['GetWorldPropertyRentalResponseDataTerms'] = GetWorldPropertyRentalResponseDataTerms
     globals()['IdName'] = IdName
-    globals()['NameObject3'] = NameObject3
+    globals()['NameObject2'] = NameObject2
 
 
 class GetWorldPropertyRentalResponseData(ModelNormal):
@@ -115,7 +115,7 @@ class GetWorldPropertyRentalResponseData(ModelNormal):
             'created_at': (str,),  # noqa: E501
             'autopay': (bool,),  # noqa: E501
             'next_payment_cents': (float, none_type,),  # noqa: E501
-            'standing': (NameObject3,),  # noqa: E501
+            'standing': (NameObject2,),  # noqa: E501
             'paid_through': (str, none_type,),  # noqa: E501
             'next_due_at': (str, none_type,),  # noqa: E501
             'ends_if_unpaid_at': (str, none_type,),  # noqa: E501
@@ -218,7 +218,7 @@ class GetWorldPropertyRentalResponseData(ModelNormal):
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
             next_payment_cents (float, none_type): The next week's rent, due at nextDueAt (null once the lease ended or before a tenant took it).. [optional]  # noqa: E501
-            standing (NameObject3): [optional]  # noqa: E501
+            standing (NameObject2): [optional]  # noqa: E501
             paid_through (str, none_type): [optional]  # noqa: E501
             next_due_at (str, none_type): When the next week is due (paid-through), and when an unpaid lease ends (paid-through + one week).. [optional]  # noqa: E501
             ends_if_unpaid_at (str, none_type): [optional]  # noqa: E501
@@ -340,7 +340,7 @@ class GetWorldPropertyRentalResponseData(ModelNormal):
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
             next_payment_cents (float, none_type): The next week's rent, due at nextDueAt (null once the lease ended or before a tenant took it).. [optional]  # noqa: E501
-            standing (NameObject3): [optional]  # noqa: E501
+            standing (NameObject2): [optional]  # noqa: E501
             paid_through (str, none_type): [optional]  # noqa: E501
             next_due_at (str, none_type): When the next week is due (paid-through), and when an unpaid lease ends (paid-through + one week).. [optional]  # noqa: E501
             ends_if_unpaid_at (str, none_type): [optional]  # noqa: E501

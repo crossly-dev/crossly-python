@@ -56,8 +56,8 @@ class CreateWorldExperienceLocalizationImportResponseDataIssues(ModelNormal):
 
     allowed_values = {
         ('severity',): {
-            'WARNING': "warning",
             'ERROR': "error",
+            'WARNING': "warning",
         },
     }
 

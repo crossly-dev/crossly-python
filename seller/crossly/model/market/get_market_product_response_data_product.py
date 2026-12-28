@@ -84,29 +84,28 @@ class GetMarketProductResponseDataProduct(ModelNormal):
         return {
             'images': (GetMarketProductResponseDataProductImages,),  # noqa: E501
             'id': (str,),  # noqa: E501
-            'name': (str,),  # noqa: E501
-            'created_at': (datetime,),  # noqa: E501
-            'status': (str,),  # noqa: E501
-            'featured': (bool,),  # noqa: E501
             'category_slug': (str,),  # noqa: E501
+            'name': (str,),  # noqa: E501
+            'status': (str,),  # noqa: E501
             'proposed_variants': ([GetMarketProductResponseDataProductProposedVariants],),  # noqa: E501
             'verification': ({str: (bool, date, datetime, dict, float, int, list, str, none_type)},),  # noqa: E501
             'allow_pre_bid': (bool,),  # noqa: E501
+            'featured': (bool,),  # noqa: E501
             'graded_grade_keys': ([str],),  # noqa: E501
             'trades_count': (float,),  # noqa: E501
             'popularity': (float,),  # noqa: E501
             'color_family': ([str],),  # noqa: E501
+            'created_at': (datetime,),  # noqa: E501
             'brand': (str, none_type,),  # noqa: E501
-            'retail_cents': (float, none_type,),  # noqa: E501
-            'external_id': (str, none_type,),  # noqa: E501
-            'approved_at': (datetime, none_type,),  # noqa: E501
-            'image_url': (str, none_type,),  # noqa: E501
-            'approved_by_user_id': (str, none_type,),  # noqa: E501
             'model': (str, none_type,),  # noqa: E501
             'colorway': (str, none_type,),  # noqa: E501
             'style_code': (str, none_type,),  # noqa: E501
+            'retail_cents': (float, none_type,),  # noqa: E501
             'release_date': (str, none_type,),  # noqa: E501
+            'image_url': (str, none_type,),  # noqa: E501
             'submitted_by_user_id': (str, none_type,),  # noqa: E501
+            'approved_by_user_id': (str, none_type,),  # noqa: E501
+            'approved_at': (datetime, none_type,),  # noqa: E501
             'rejection_reason': (str, none_type,),  # noqa: E501
             'ai_verdict': ({str: (bool, date, datetime, dict, float, int, list, str, none_type)}, none_type,),  # noqa: E501
             'submission_source': (str, none_type,),  # noqa: E501
@@ -114,6 +113,7 @@ class GetMarketProductResponseDataProduct(ModelNormal):
             'preferred_provider_slug': (str, none_type,),  # noqa: E501
             'pre_bid_opens_at': (datetime, none_type,),  # noqa: E501
             'external_source': (str, none_type,),  # noqa: E501
+            'external_id': (str, none_type,),  # noqa: E501
             'external_synced_at': (datetime, none_type,),  # noqa: E501
             'lowest_ask_cents': (float, none_type,),  # noqa: E501
             'highest_bid_cents': (float, none_type,),  # noqa: E501
@@ -132,29 +132,28 @@ class GetMarketProductResponseDataProduct(ModelNormal):
     attribute_map = {
         'images': 'images',  # noqa: E501
         'id': 'id',  # noqa: E501
-        'name': 'name',  # noqa: E501
-        'created_at': 'createdAt',  # noqa: E501
-        'status': 'status',  # noqa: E501
-        'featured': 'featured',  # noqa: E501
         'category_slug': 'categorySlug',  # noqa: E501
+        'name': 'name',  # noqa: E501
+        'status': 'status',  # noqa: E501
         'proposed_variants': 'proposedVariants',  # noqa: E501
         'verification': 'verification',  # noqa: E501
         'allow_pre_bid': 'allowPreBid',  # noqa: E501
+        'featured': 'featured',  # noqa: E501
         'graded_grade_keys': 'gradedGradeKeys',  # noqa: E501
         'trades_count': 'tradesCount',  # noqa: E501
         'popularity': 'popularity',  # noqa: E501
         'color_family': 'colorFamily',  # noqa: E501
+        'created_at': 'createdAt',  # noqa: E501
         'brand': 'brand',  # noqa: E501
-        'retail_cents': 'retailCents',  # noqa: E501
-        'external_id': 'externalId',  # noqa: E501
-        'approved_at': 'approvedAt',  # noqa: E501
-        'image_url': 'imageUrl',  # noqa: E501
-        'approved_by_user_id': 'approvedByUserId',  # noqa: E501
         'model': 'model',  # noqa: E501
         'colorway': 'colorway',  # noqa: E501
         'style_code': 'styleCode',  # noqa: E501
+        'retail_cents': 'retailCents',  # noqa: E501
         'release_date': 'releaseDate',  # noqa: E501
+        'image_url': 'imageUrl',  # noqa: E501
         'submitted_by_user_id': 'submittedByUserId',  # noqa: E501
+        'approved_by_user_id': 'approvedByUserId',  # noqa: E501
+        'approved_at': 'approvedAt',  # noqa: E501
         'rejection_reason': 'rejectionReason',  # noqa: E501
         'ai_verdict': 'aiVerdict',  # noqa: E501
         'submission_source': 'submissionSource',  # noqa: E501
@@ -162,6 +161,7 @@ class GetMarketProductResponseDataProduct(ModelNormal):
         'preferred_provider_slug': 'preferredProviderSlug',  # noqa: E501
         'pre_bid_opens_at': 'preBidOpensAt',  # noqa: E501
         'external_source': 'externalSource',  # noqa: E501
+        'external_id': 'externalId',  # noqa: E501
         'external_synced_at': 'externalSyncedAt',  # noqa: E501
         'lowest_ask_cents': 'lowestAskCents',  # noqa: E501
         'highest_bid_cents': 'highestBidCents',  # noqa: E501
@@ -179,24 +179,24 @@ class GetMarketProductResponseDataProduct(ModelNormal):
 
     @classmethod
     @convert_js_args_to_python_args
-    def _from_openapi_data(cls, images, id, name, created_at, status, featured, category_slug, proposed_variants, verification, allow_pre_bid, graded_grade_keys, trades_count, popularity, color_family, *args, **kwargs):  # noqa: E501
+    def _from_openapi_data(cls, images, id, category_slug, name, status, proposed_variants, verification, allow_pre_bid, featured, graded_grade_keys, trades_count, popularity, color_family, created_at, *args, **kwargs):  # noqa: E501
         """GetMarketProductResponseDataProduct - a model defined in OpenAPI
 
         Args:
             images (GetMarketProductResponseDataProductImages):
             id (str):
-            name (str):
-            created_at (datetime):
-            status (str):
-            featured (bool):
             category_slug (str):
-            proposed_variants ([GetMarketProductResponseDataProductProposedVariants]):
-            verification ({str: (bool, date, datetime, dict, float, int, list, str, none_type)}):
+            name (str):
+            status (str):
+            proposed_variants ([GetMarketProductResponseDataProductProposedVariants]): Variants the SUBMITTER proposed, e.g. the sizes a shoe comes in.  This used to be smuggled through `rejectionReason` as a JSON blob, and the approve path then nulled that column and inserted variants from the admin's own request body — so the seller's proposal was collected and discarded. Its own column, so the round trip is real.
+            verification ({str: (bool, date, datetime, dict, float, int, list, str, none_type)}): What the identifier lookup found at submission time — the evidence a reviewer needs, including a CONTRADICTION, which is the useful case.
             allow_pre_bid (bool):
-            graded_grade_keys ([str]):
+            featured (bool):
+            graded_grade_keys ([str]): Grade tiers this SKU has open asks in. Migration 0283.  A ROLLUP for the same reason the price columns are: browse must answer \"graded only\" from one table. Joining variants back in is the 42-second query 0239 removed, and `market-browse-shape.test.ts` guards against it.
             trades_count (float):
-            popularity (float):
-            color_family ([str]):
+            popularity (float): The browse ranking. Higher is more prominent; 0 means unranked.  Exists because the default sort had nothing to sort on: `trades_count` is 0 on all 14,380,403 approved rows, and the trades, asks, bids, variants and watches tables are all empty, so the \"trending\" order was heap order. Written by services/crossly-market/popularity.ts, which seeds it from a curated list and then adds real activity on top as it arrives — one column, so no second ordering path has to be built later.
+            color_family ([str]): Colour families named in this row's name, e.g. `{black,white}`.  DERIVED, not imported: the catalog has no colour, and `colorway` holds the model line rather than a colour. See packages/shared/src/constants/market-colors.ts for the measured coverage and why this is materialised instead of matched per request.
+            created_at (datetime):
 
         Keyword Args:
             _check_type (bool): if True, values for parameters in openapi_types
@@ -230,31 +230,31 @@ class GetMarketProductResponseDataProduct(ModelNormal):
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
             brand (str, none_type): [optional]  # noqa: E501
-            retail_cents (float, none_type): [optional]  # noqa: E501
-            external_id (str, none_type): [optional]  # noqa: E501
-            approved_at (datetime, none_type): [optional]  # noqa: E501
-            image_url (str, none_type): [optional]  # noqa: E501
-            approved_by_user_id (str, none_type): [optional]  # noqa: E501
             model (str, none_type): [optional]  # noqa: E501
             colorway (str, none_type): [optional]  # noqa: E501
             style_code (str, none_type): [optional]  # noqa: E501
+            retail_cents (float, none_type): [optional]  # noqa: E501
             release_date (str, none_type): [optional]  # noqa: E501
+            image_url (str, none_type): [optional]  # noqa: E501
             submitted_by_user_id (str, none_type): [optional]  # noqa: E501
+            approved_by_user_id (str, none_type): [optional]  # noqa: E501
+            approved_at (datetime, none_type): [optional]  # noqa: E501
             rejection_reason (str, none_type): [optional]  # noqa: E501
-            ai_verdict ({str: (bool, date, datetime, dict, float, int, list, str, none_type)}, none_type): [optional]  # noqa: E501
-            submission_source (str, none_type): [optional]  # noqa: E501
-            duplicate_of_sku_id (str, none_type): [optional]  # noqa: E501
+            ai_verdict ({str: (bool, date, datetime, dict, float, int, list, str, none_type)}, none_type): The screening verdict. Advisory: it never approves on its own.. [optional]  # noqa: E501
+            submission_source (str, none_type): Which surface it came from — listing_form | bulk_market | quick_list | …. [optional]  # noqa: E501
+            duplicate_of_sku_id (str, none_type): Set when the submission turned out to duplicate an existing product. Closing it as a DUPLICATE rather than a rejection is what lets the UI offer \"propose this as an edit instead\", which is the more useful outcome and keeps the contributor contributing.. [optional]  # noqa: E501
             preferred_provider_slug (str, none_type): [optional]  # noqa: E501
             pre_bid_opens_at (datetime, none_type): [optional]  # noqa: E501
-            external_source (str, none_type): [optional]  # noqa: E501
+            external_source (str, none_type): Identity for catalog rows imported from an outside source, e.g. ('discogs', '<master id>'). NULL for hand-created / seller-submitted rows. `UNIQUE(external_source, external_id) WHERE external_source IS NOT NULL` is what makes a scheduled re-import idempotent — the pre-existing `UNIQUE(style_code)` cannot do that job, because it is global across categories and a label's catalogue number is only unique within that label. See migration 0231.. [optional]  # noqa: E501
+            external_id (str, none_type): [optional]  # noqa: E501
             external_synced_at (datetime, none_type): [optional]  # noqa: E501
             lowest_ask_cents (float, none_type): [optional]  # noqa: E501
             highest_bid_cents (float, none_type): [optional]  # noqa: E501
             last_sale_cents (float, none_type): [optional]  # noqa: E501
-            metal (str, none_type): [optional]  # noqa: E501
+            metal (str, none_type): 0441 — precious metal content (docs/PRECIOUS-METALS.md §2). All four NULL on a product that is not metal. `fineness_ppm` may be NULL with a `metal` set: the coin says \"Silver\" but not its purity, and no melt is shown for it rather than a guessed one.. [optional]  # noqa: E501
             gross_weight_mg (float, none_type): [optional]  # noqa: E501
             fineness_ppm (float, none_type): [optional]  # noqa: E501
-            metal_form (str, none_type): [optional]  # noqa: E501
+            metal_form (str, none_type): bullion_coin | bar | round | numismatic. [optional]  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)
@@ -284,18 +284,18 @@ class GetMarketProductResponseDataProduct(ModelNormal):
 
         self.images = images
         self.id = id
-        self.name = name
-        self.created_at = created_at
-        self.status = status
-        self.featured = featured
         self.category_slug = category_slug
+        self.name = name
+        self.status = status
         self.proposed_variants = proposed_variants
         self.verification = verification
         self.allow_pre_bid = allow_pre_bid
+        self.featured = featured
         self.graded_grade_keys = graded_grade_keys
         self.trades_count = trades_count
         self.popularity = popularity
         self.color_family = color_family
+        self.created_at = created_at
         for var_name, var_value in kwargs.items():
             if var_name not in self.attribute_map and \
                         self._configuration is not None and \
@@ -316,24 +316,24 @@ class GetMarketProductResponseDataProduct(ModelNormal):
     ])
 
     @convert_js_args_to_python_args
-    def __init__(self, images, id, name, created_at, status, featured, category_slug, proposed_variants, verification, allow_pre_bid, graded_grade_keys, trades_count, popularity, color_family, *args, **kwargs):  # noqa: E501
+    def __init__(self, images, id, category_slug, name, status, proposed_variants, verification, allow_pre_bid, featured, graded_grade_keys, trades_count, popularity, color_family, created_at, *args, **kwargs):  # noqa: E501
         """GetMarketProductResponseDataProduct - a model defined in OpenAPI
 
         Args:
             images (GetMarketProductResponseDataProductImages):
             id (str):
-            name (str):
-            created_at (datetime):
-            status (str):
-            featured (bool):
             category_slug (str):
-            proposed_variants ([GetMarketProductResponseDataProductProposedVariants]):
-            verification ({str: (bool, date, datetime, dict, float, int, list, str, none_type)}):
+            name (str):
+            status (str):
+            proposed_variants ([GetMarketProductResponseDataProductProposedVariants]): Variants the SUBMITTER proposed, e.g. the sizes a shoe comes in.  This used to be smuggled through `rejectionReason` as a JSON blob, and the approve path then nulled that column and inserted variants from the admin's own request body — so the seller's proposal was collected and discarded. Its own column, so the round trip is real.
+            verification ({str: (bool, date, datetime, dict, float, int, list, str, none_type)}): What the identifier lookup found at submission time — the evidence a reviewer needs, including a CONTRADICTION, which is the useful case.
             allow_pre_bid (bool):
-            graded_grade_keys ([str]):
+            featured (bool):
+            graded_grade_keys ([str]): Grade tiers this SKU has open asks in. Migration 0283.  A ROLLUP for the same reason the price columns are: browse must answer \"graded only\" from one table. Joining variants back in is the 42-second query 0239 removed, and `market-browse-shape.test.ts` guards against it.
             trades_count (float):
-            popularity (float):
-            color_family ([str]):
+            popularity (float): The browse ranking. Higher is more prominent; 0 means unranked.  Exists because the default sort had nothing to sort on: `trades_count` is 0 on all 14,380,403 approved rows, and the trades, asks, bids, variants and watches tables are all empty, so the \"trending\" order was heap order. Written by services/crossly-market/popularity.ts, which seeds it from a curated list and then adds real activity on top as it arrives — one column, so no second ordering path has to be built later.
+            color_family ([str]): Colour families named in this row's name, e.g. `{black,white}`.  DERIVED, not imported: the catalog has no colour, and `colorway` holds the model line rather than a colour. See packages/shared/src/constants/market-colors.ts for the measured coverage and why this is materialised instead of matched per request.
+            created_at (datetime):
 
         Keyword Args:
             _check_type (bool): if True, values for parameters in openapi_types
@@ -367,31 +367,31 @@ class GetMarketProductResponseDataProduct(ModelNormal):
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
             brand (str, none_type): [optional]  # noqa: E501
-            retail_cents (float, none_type): [optional]  # noqa: E501
-            external_id (str, none_type): [optional]  # noqa: E501
-            approved_at (datetime, none_type): [optional]  # noqa: E501
-            image_url (str, none_type): [optional]  # noqa: E501
-            approved_by_user_id (str, none_type): [optional]  # noqa: E501
             model (str, none_type): [optional]  # noqa: E501
             colorway (str, none_type): [optional]  # noqa: E501
             style_code (str, none_type): [optional]  # noqa: E501
+            retail_cents (float, none_type): [optional]  # noqa: E501
             release_date (str, none_type): [optional]  # noqa: E501
+            image_url (str, none_type): [optional]  # noqa: E501
             submitted_by_user_id (str, none_type): [optional]  # noqa: E501
+            approved_by_user_id (str, none_type): [optional]  # noqa: E501
+            approved_at (datetime, none_type): [optional]  # noqa: E501
             rejection_reason (str, none_type): [optional]  # noqa: E501
-            ai_verdict ({str: (bool, date, datetime, dict, float, int, list, str, none_type)}, none_type): [optional]  # noqa: E501
-            submission_source (str, none_type): [optional]  # noqa: E501
-            duplicate_of_sku_id (str, none_type): [optional]  # noqa: E501
+            ai_verdict ({str: (bool, date, datetime, dict, float, int, list, str, none_type)}, none_type): The screening verdict. Advisory: it never approves on its own.. [optional]  # noqa: E501
+            submission_source (str, none_type): Which surface it came from — listing_form | bulk_market | quick_list | …. [optional]  # noqa: E501
+            duplicate_of_sku_id (str, none_type): Set when the submission turned out to duplicate an existing product. Closing it as a DUPLICATE rather than a rejection is what lets the UI offer \"propose this as an edit instead\", which is the more useful outcome and keeps the contributor contributing.. [optional]  # noqa: E501
             preferred_provider_slug (str, none_type): [optional]  # noqa: E501
             pre_bid_opens_at (datetime, none_type): [optional]  # noqa: E501
-            external_source (str, none_type): [optional]  # noqa: E501
+            external_source (str, none_type): Identity for catalog rows imported from an outside source, e.g. ('discogs', '<master id>'). NULL for hand-created / seller-submitted rows. `UNIQUE(external_source, external_id) WHERE external_source IS NOT NULL` is what makes a scheduled re-import idempotent — the pre-existing `UNIQUE(style_code)` cannot do that job, because it is global across categories and a label's catalogue number is only unique within that label. See migration 0231.. [optional]  # noqa: E501
+            external_id (str, none_type): [optional]  # noqa: E501
             external_synced_at (datetime, none_type): [optional]  # noqa: E501
             lowest_ask_cents (float, none_type): [optional]  # noqa: E501
             highest_bid_cents (float, none_type): [optional]  # noqa: E501
             last_sale_cents (float, none_type): [optional]  # noqa: E501
-            metal (str, none_type): [optional]  # noqa: E501
+            metal (str, none_type): 0441 — precious metal content (docs/PRECIOUS-METALS.md §2). All four NULL on a product that is not metal. `fineness_ppm` may be NULL with a `metal` set: the coin says \"Silver\" but not its purity, and no melt is shown for it rather than a guessed one.. [optional]  # noqa: E501
             gross_weight_mg (float, none_type): [optional]  # noqa: E501
             fineness_ppm (float, none_type): [optional]  # noqa: E501
-            metal_form (str, none_type): [optional]  # noqa: E501
+            metal_form (str, none_type): bullion_coin | bar | round | numismatic. [optional]  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)
@@ -419,18 +419,18 @@ class GetMarketProductResponseDataProduct(ModelNormal):
 
         self.images = images
         self.id = id
-        self.name = name
-        self.created_at = created_at
-        self.status = status
-        self.featured = featured
         self.category_slug = category_slug
+        self.name = name
+        self.status = status
         self.proposed_variants = proposed_variants
         self.verification = verification
         self.allow_pre_bid = allow_pre_bid
+        self.featured = featured
         self.graded_grade_keys = graded_grade_keys
         self.trades_count = trades_count
         self.popularity = popularity
         self.color_family = color_family
+        self.created_at = created_at
         for var_name, var_value in kwargs.items():
             if var_name not in self.attribute_map and \
                         self._configuration is not None and \

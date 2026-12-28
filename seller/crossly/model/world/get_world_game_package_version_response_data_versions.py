@@ -59,8 +59,8 @@ class GetWorldGamePackageVersionResponseDataVersions(ModelNormal):
             'DRAFT': "draft",
             'PENDING': "pending",
             'CANCELLED': "cancelled",
-            'REJECTED': "rejected",
             'APPROVED': "approved",
+            'REJECTED': "rejected",
             'WITHDRAWN': "withdrawn",
         },
     }

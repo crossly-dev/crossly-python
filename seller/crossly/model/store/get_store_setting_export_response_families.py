@@ -83,8 +83,8 @@ class GetStoreSettingExportResponseFamilies(ModelNormal):
             'currency': (GetStoreSettingExportResponseFamiliesCurrency,),  # noqa: E501
             'shipping': (GetStoreSettingExportResponseFamiliesCurrency,),  # noqa: E501
             'automation': (GetStoreSettingExportResponseFamiliesCurrency,),  # noqa: E501
-            'vacation': (GetStoreSettingExportResponseFamiliesCurrency,),  # noqa: E501
             'restock': (GetStoreSettingExportResponseFamiliesCurrency,),  # noqa: E501
+            'vacation': (GetStoreSettingExportResponseFamiliesCurrency,),  # noqa: E501
             'listing_defaults': (GetStoreSettingExportResponseFamiliesCurrency,),  # noqa: E501
             'packing_slip': (GetStoreSettingExportResponseFamiliesCurrency,),  # noqa: E501
             'shipping_protection': (GetStoreSettingExportResponseFamiliesCurrency,),  # noqa: E501
@@ -109,8 +109,8 @@ class GetStoreSettingExportResponseFamilies(ModelNormal):
         'currency': 'currency',  # noqa: E501
         'shipping': 'shipping',  # noqa: E501
         'automation': 'automation',  # noqa: E501
-        'vacation': 'vacation',  # noqa: E501
         'restock': 'restock',  # noqa: E501
+        'vacation': 'vacation',  # noqa: E501
         'listing_defaults': 'listing-defaults',  # noqa: E501
         'packing_slip': 'packing-slip',  # noqa: E501
         'shipping_protection': 'shipping-protection',  # noqa: E501
@@ -170,8 +170,8 @@ class GetStoreSettingExportResponseFamilies(ModelNormal):
             currency (GetStoreSettingExportResponseFamiliesCurrency): [optional]  # noqa: E501
             shipping (GetStoreSettingExportResponseFamiliesCurrency): [optional]  # noqa: E501
             automation (GetStoreSettingExportResponseFamiliesCurrency): [optional]  # noqa: E501
-            vacation (GetStoreSettingExportResponseFamiliesCurrency): [optional]  # noqa: E501
             restock (GetStoreSettingExportResponseFamiliesCurrency): [optional]  # noqa: E501
+            vacation (GetStoreSettingExportResponseFamiliesCurrency): [optional]  # noqa: E501
             listing_defaults (GetStoreSettingExportResponseFamiliesCurrency): [optional]  # noqa: E501
             packing_slip (GetStoreSettingExportResponseFamiliesCurrency): [optional]  # noqa: E501
             shipping_protection (GetStoreSettingExportResponseFamiliesCurrency): [optional]  # noqa: E501
@@ -269,8 +269,8 @@ class GetStoreSettingExportResponseFamilies(ModelNormal):
             currency (GetStoreSettingExportResponseFamiliesCurrency): [optional]  # noqa: E501
             shipping (GetStoreSettingExportResponseFamiliesCurrency): [optional]  # noqa: E501
             automation (GetStoreSettingExportResponseFamiliesCurrency): [optional]  # noqa: E501
-            vacation (GetStoreSettingExportResponseFamiliesCurrency): [optional]  # noqa: E501
             restock (GetStoreSettingExportResponseFamiliesCurrency): [optional]  # noqa: E501
+            vacation (GetStoreSettingExportResponseFamiliesCurrency): [optional]  # noqa: E501
             listing_defaults (GetStoreSettingExportResponseFamiliesCurrency): [optional]  # noqa: E501
             packing_slip (GetStoreSettingExportResponseFamiliesCurrency): [optional]  # noqa: E501
             shipping_protection (GetStoreSettingExportResponseFamiliesCurrency): [optional]  # noqa: E501

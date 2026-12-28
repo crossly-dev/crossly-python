@@ -63,9 +63,9 @@ class GetWorkflowRunNodeItem(ModelNormal):
     allowed_values = {
         ('status',): {
             'SKIPPED': "skipped",
+            'RUNNING': "running",
             'FAILED': "failed",
             'PINNED': "pinned",
-            'RUNNING': "running",
             'WAITING': "waiting",
             'SUCCEEDED': "succeeded",
             'DRY': "dry",

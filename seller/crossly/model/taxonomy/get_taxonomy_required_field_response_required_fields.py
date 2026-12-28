@@ -80,9 +80,9 @@ class GetTaxonomyRequiredFieldResponseRequiredFields(ModelNormal):
                 and the value is attribute type.
         """
         return {
+            'key': (str,),  # noqa: E501
             'data_type': (str,),  # noqa: E501
             'label': (str,),  # noqa: E501
-            'key': (str,),  # noqa: E501
             'required': (bool,),  # noqa: E501
             'master': (bool,),  # noqa: E501
             'selection_only': (bool,),  # noqa: E501
@@ -96,9 +96,9 @@ class GetTaxonomyRequiredFieldResponseRequiredFields(ModelNormal):
 
 
     attribute_map = {
+        'key': 'key',  # noqa: E501
         'data_type': 'dataType',  # noqa: E501
         'label': 'label',  # noqa: E501
-        'key': 'key',  # noqa: E501
         'required': 'required',  # noqa: E501
         'master': 'master',  # noqa: E501
         'selection_only': 'selectionOnly',  # noqa: E501
@@ -113,13 +113,13 @@ class GetTaxonomyRequiredFieldResponseRequiredFields(ModelNormal):
 
     @classmethod
     @convert_js_args_to_python_args
-    def _from_openapi_data(cls, data_type, label, key, required, master, selection_only, *args, **kwargs):  # noqa: E501
+    def _from_openapi_data(cls, key, data_type, label, required, master, selection_only, *args, **kwargs):  # noqa: E501
         """GetTaxonomyRequiredFieldResponseRequiredFields - a model defined in OpenAPI
 
         Args:
+            key (str):
             data_type (str):
             label (str):
-            key (str):
             required (bool):
             master (bool):
             selection_only (bool):
@@ -184,9 +184,9 @@ class GetTaxonomyRequiredFieldResponseRequiredFields(ModelNormal):
         self._configuration = _configuration
         self._visited_composed_classes = _visited_composed_classes + (self.__class__,)
 
+        self.key = key
         self.data_type = data_type
         self.label = label
-        self.key = key
         self.required = required
         self.master = master
         self.selection_only = selection_only
@@ -210,13 +210,13 @@ class GetTaxonomyRequiredFieldResponseRequiredFields(ModelNormal):
     ])
 
     @convert_js_args_to_python_args
-    def __init__(self, data_type, label, key, required, master, selection_only, *args, **kwargs):  # noqa: E501
+    def __init__(self, key, data_type, label, required, master, selection_only, *args, **kwargs):  # noqa: E501
         """GetTaxonomyRequiredFieldResponseRequiredFields - a model defined in OpenAPI
 
         Args:
+            key (str):
             data_type (str):
             label (str):
-            key (str):
             required (bool):
             master (bool):
             selection_only (bool):
@@ -279,9 +279,9 @@ class GetTaxonomyRequiredFieldResponseRequiredFields(ModelNormal):
         self._configuration = _configuration
         self._visited_composed_classes = _visited_composed_classes + (self.__class__,)
 
+        self.key = key
         self.data_type = data_type
         self.label = label
-        self.key = key
         self.required = required
         self.master = master
         self.selection_only = selection_only

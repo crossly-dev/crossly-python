@@ -58,10 +58,10 @@ class CreateStorefrontSectionRequest(ModelNormal):
         ('kind',): {
             'LISTINGS': "listings",
             'COLLECTIONS': "collections",
+            'POLICIES': "policies",
             'ABOUT': "about",
             'FAQ': "faq",
             'SOCIAL': "social",
-            'POLICIES': "policies",
             'HERO': "hero",
             'ANNOUNCEMENT': "announcement",
             'CREATIONS': "creations",

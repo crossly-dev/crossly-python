@@ -52,8 +52,8 @@ class UpdateDiscordAlertRequestMutedItem(ModelSimple):
 
     allowed_values = {
         ('value',): {
-            'SALE': "sale",
             'MESSAGE': "message",
+            'SALE': "sale",
             'OTHER': "other",
             'SHIP_BY': "ship_by",
             'OFFER': "offer",
@@ -112,10 +112,10 @@ class UpdateDiscordAlertRequestMutedItem(ModelSimple):
         Note that value can be passed either in args or in kwargs, but not in both.
 
         Args:
-            args[0] (str):, must be one of ["sale", "message", "other", "ship_by", "offer", "disconnected", "publish_failed", "delist_failed", "stale_listing", ]  # noqa: E501
+            args[0] (str):, must be one of ["message", "sale", "other", "ship_by", "offer", "disconnected", "publish_failed", "delist_failed", "stale_listing", ]  # noqa: E501
 
         Keyword Args:
-            value (str):, must be one of ["sale", "message", "other", "ship_by", "offer", "disconnected", "publish_failed", "delist_failed", "stale_listing", ]  # noqa: E501
+            value (str):, must be one of ["message", "sale", "other", "ship_by", "offer", "disconnected", "publish_failed", "delist_failed", "stale_listing", ]  # noqa: E501
             _check_type (bool): if True, values for parameters in openapi_types
                                 will be type checked and a TypeError will be
                                 raised if the wrong type is input.
@@ -202,10 +202,10 @@ class UpdateDiscordAlertRequestMutedItem(ModelSimple):
         Note that value can be passed either in args or in kwargs, but not in both.
 
         Args:
-            args[0] (str):, must be one of ["sale", "message", "other", "ship_by", "offer", "disconnected", "publish_failed", "delist_failed", "stale_listing", ]  # noqa: E501
+            args[0] (str):, must be one of ["message", "sale", "other", "ship_by", "offer", "disconnected", "publish_failed", "delist_failed", "stale_listing", ]  # noqa: E501
 
         Keyword Args:
-            value (str):, must be one of ["sale", "message", "other", "ship_by", "offer", "disconnected", "publish_failed", "delist_failed", "stale_listing", ]  # noqa: E501
+            value (str):, must be one of ["message", "sale", "other", "ship_by", "offer", "disconnected", "publish_failed", "delist_failed", "stale_listing", ]  # noqa: E501
             _check_type (bool): if True, values for parameters in openapi_types
                                 will be type checked and a TypeError will be
                                 raised if the wrong type is input.

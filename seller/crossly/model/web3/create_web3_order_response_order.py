@@ -63,8 +63,8 @@ class CreateWeb3OrderResponseOrder(ModelNormal):
     allowed_values = {
         ('status',): {
             'EXPIRED': "expired",
-            'CANCELLED': "cancelled",
             'OPEN': "open",
+            'CANCELLED': "cancelled",
             'FILLED': "filled",
             'INVALID': "invalid",
         },
@@ -97,14 +97,14 @@ class CreateWeb3OrderResponseOrder(ModelNormal):
         """
         lazy_import()
         return {
+            'marketplace': (str,),  # noqa: E501
+            'status': (str,),  # noqa: E501
             'id': (str,),  # noqa: E501
+            'kind': (str,),  # noqa: E501
             'created_at': (datetime,),  # noqa: E501
             'updated_at': (datetime,),  # noqa: E501
-            'status': (str,),  # noqa: E501
             'currency': (str,),  # noqa: E501
-            'kind': (str,),  # noqa: E501
             'quantity': (float,),  # noqa: E501
-            'marketplace': (str,),  # noqa: E501
             'chain': (str,),  # noqa: E501
             'contract': (str,),  # noqa: E501
             'order_hash': (str,),  # noqa: E501
@@ -139,14 +139,14 @@ class CreateWeb3OrderResponseOrder(ModelNormal):
 
 
     attribute_map = {
+        'marketplace': 'marketplace',  # noqa: E501
+        'status': 'status',  # noqa: E501
         'id': 'id',  # noqa: E501
+        'kind': 'kind',  # noqa: E501
         'created_at': 'createdAt',  # noqa: E501
         'updated_at': 'updatedAt',  # noqa: E501
-        'status': 'status',  # noqa: E501
         'currency': 'currency',  # noqa: E501
-        'kind': 'kind',  # noqa: E501
         'quantity': 'quantity',  # noqa: E501
-        'marketplace': 'marketplace',  # noqa: E501
         'chain': 'chain',  # noqa: E501
         'contract': 'contract',  # noqa: E501
         'order_hash': 'orderHash',  # noqa: E501
@@ -182,18 +182,18 @@ class CreateWeb3OrderResponseOrder(ModelNormal):
 
     @classmethod
     @convert_js_args_to_python_args
-    def _from_openapi_data(cls, id, created_at, updated_at, status, currency, kind, quantity, marketplace, chain, contract, order_hash, maker, price_wei, start_time, end_time, signature, *args, **kwargs):  # noqa: E501
+    def _from_openapi_data(cls, marketplace, status, id, kind, created_at, updated_at, currency, quantity, chain, contract, order_hash, maker, price_wei, start_time, end_time, signature, *args, **kwargs):  # noqa: E501
         """CreateWeb3OrderResponseOrder - a model defined in OpenAPI
 
         Args:
+            marketplace (str):
+            status (str):
             id (str):
+            kind (str):
             created_at (datetime):
             updated_at (datetime):
-            status (str):
             currency (str):
-            kind (str):
             quantity (float):
-            marketplace (str):
             chain (str):
             contract (str):
             order_hash (str):
@@ -279,14 +279,14 @@ class CreateWeb3OrderResponseOrder(ModelNormal):
         self._configuration = _configuration
         self._visited_composed_classes = _visited_composed_classes + (self.__class__,)
 
+        self.marketplace = marketplace
+        self.status = status
         self.id = id
+        self.kind = kind
         self.created_at = created_at
         self.updated_at = updated_at
-        self.status = status
         self.currency = currency
-        self.kind = kind
         self.quantity = quantity
-        self.marketplace = marketplace
         self.chain = chain
         self.contract = contract
         self.order_hash = order_hash
@@ -315,18 +315,18 @@ class CreateWeb3OrderResponseOrder(ModelNormal):
     ])
 
     @convert_js_args_to_python_args
-    def __init__(self, id, created_at, updated_at, status, currency, kind, quantity, marketplace, chain, contract, order_hash, maker, price_wei, start_time, end_time, signature, *args, **kwargs):  # noqa: E501
+    def __init__(self, marketplace, status, id, kind, created_at, updated_at, currency, quantity, chain, contract, order_hash, maker, price_wei, start_time, end_time, signature, *args, **kwargs):  # noqa: E501
         """CreateWeb3OrderResponseOrder - a model defined in OpenAPI
 
         Args:
+            marketplace (str):
+            status (str):
             id (str):
+            kind (str):
             created_at (datetime):
             updated_at (datetime):
-            status (str):
             currency (str):
-            kind (str):
             quantity (float):
-            marketplace (str):
             chain (str):
             contract (str):
             order_hash (str):
@@ -410,14 +410,14 @@ class CreateWeb3OrderResponseOrder(ModelNormal):
         self._configuration = _configuration
         self._visited_composed_classes = _visited_composed_classes + (self.__class__,)
 
+        self.marketplace = marketplace
+        self.status = status
         self.id = id
+        self.kind = kind
         self.created_at = created_at
         self.updated_at = updated_at
-        self.status = status
         self.currency = currency
-        self.kind = kind
         self.quantity = quantity
-        self.marketplace = marketplace
         self.chain = chain
         self.contract = contract
         self.order_hash = order_hash

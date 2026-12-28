@@ -75,18 +75,18 @@ class CreateNftMarketListingResponseListing(ModelNormal):
                 and the value is attribute type.
         """
         return {
+            'status': (str,),  # noqa: E501
             'id': (str,),  # noqa: E501
             'created_at': (datetime,),  # noqa: E501
             'updated_at': (datetime,),  # noqa: E501
-            'status': (str,),  # noqa: E501
-            'merchant_id': (str,),  # noqa: E501
             'price_cents': (float,),  # noqa: E501
             'cosmetic_id': (str,),  # noqa: E501
+            'merchant_id': (str,),  # noqa: E501
             'ownership_id': (str,),  # noqa: E501
             'seller_subject_id': (str,),  # noqa: E501
             'sold_at': (datetime, none_type,),  # noqa: E501
-            'seller_user_id': (str, none_type,),  # noqa: E501
             'buyer_user_id': (str, none_type,),  # noqa: E501
+            'seller_user_id': (str, none_type,),  # noqa: E501
             'tx_sig': (str, none_type,),  # noqa: E501
         }
 
@@ -96,18 +96,18 @@ class CreateNftMarketListingResponseListing(ModelNormal):
 
 
     attribute_map = {
+        'status': 'status',  # noqa: E501
         'id': 'id',  # noqa: E501
         'created_at': 'createdAt',  # noqa: E501
         'updated_at': 'updatedAt',  # noqa: E501
-        'status': 'status',  # noqa: E501
-        'merchant_id': 'merchantId',  # noqa: E501
         'price_cents': 'priceCents',  # noqa: E501
         'cosmetic_id': 'cosmeticId',  # noqa: E501
+        'merchant_id': 'merchantId',  # noqa: E501
         'ownership_id': 'ownershipId',  # noqa: E501
         'seller_subject_id': 'sellerSubjectId',  # noqa: E501
         'sold_at': 'soldAt',  # noqa: E501
-        'seller_user_id': 'sellerUserId',  # noqa: E501
         'buyer_user_id': 'buyerUserId',  # noqa: E501
+        'seller_user_id': 'sellerUserId',  # noqa: E501
         'tx_sig': 'txSig',  # noqa: E501
     }
 
@@ -118,17 +118,17 @@ class CreateNftMarketListingResponseListing(ModelNormal):
 
     @classmethod
     @convert_js_args_to_python_args
-    def _from_openapi_data(cls, id, created_at, updated_at, status, merchant_id, price_cents, cosmetic_id, ownership_id, seller_subject_id, *args, **kwargs):  # noqa: E501
+    def _from_openapi_data(cls, status, id, created_at, updated_at, price_cents, cosmetic_id, merchant_id, ownership_id, seller_subject_id, *args, **kwargs):  # noqa: E501
         """CreateNftMarketListingResponseListing - a model defined in OpenAPI
 
         Args:
+            status (str):
             id (str):
             created_at (datetime):
             updated_at (datetime):
-            status (str):
-            merchant_id (str):
             price_cents (float):
             cosmetic_id (str):
+            merchant_id (str):
             ownership_id (str):
             seller_subject_id (str):
 
@@ -164,8 +164,8 @@ class CreateNftMarketListingResponseListing(ModelNormal):
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
             sold_at (datetime, none_type): [optional]  # noqa: E501
-            seller_user_id (str, none_type): [optional]  # noqa: E501
             buyer_user_id (str, none_type): [optional]  # noqa: E501
+            seller_user_id (str, none_type): [optional]  # noqa: E501
             tx_sig (str, none_type): [optional]  # noqa: E501
         """
 
@@ -194,13 +194,13 @@ class CreateNftMarketListingResponseListing(ModelNormal):
         self._configuration = _configuration
         self._visited_composed_classes = _visited_composed_classes + (self.__class__,)
 
+        self.status = status
         self.id = id
         self.created_at = created_at
         self.updated_at = updated_at
-        self.status = status
-        self.merchant_id = merchant_id
         self.price_cents = price_cents
         self.cosmetic_id = cosmetic_id
+        self.merchant_id = merchant_id
         self.ownership_id = ownership_id
         self.seller_subject_id = seller_subject_id
         for var_name, var_value in kwargs.items():
@@ -223,17 +223,17 @@ class CreateNftMarketListingResponseListing(ModelNormal):
     ])
 
     @convert_js_args_to_python_args
-    def __init__(self, id, created_at, updated_at, status, merchant_id, price_cents, cosmetic_id, ownership_id, seller_subject_id, *args, **kwargs):  # noqa: E501
+    def __init__(self, status, id, created_at, updated_at, price_cents, cosmetic_id, merchant_id, ownership_id, seller_subject_id, *args, **kwargs):  # noqa: E501
         """CreateNftMarketListingResponseListing - a model defined in OpenAPI
 
         Args:
+            status (str):
             id (str):
             created_at (datetime):
             updated_at (datetime):
-            status (str):
-            merchant_id (str):
             price_cents (float):
             cosmetic_id (str):
+            merchant_id (str):
             ownership_id (str):
             seller_subject_id (str):
 
@@ -269,8 +269,8 @@ class CreateNftMarketListingResponseListing(ModelNormal):
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
             sold_at (datetime, none_type): [optional]  # noqa: E501
-            seller_user_id (str, none_type): [optional]  # noqa: E501
             buyer_user_id (str, none_type): [optional]  # noqa: E501
+            seller_user_id (str, none_type): [optional]  # noqa: E501
             tx_sig (str, none_type): [optional]  # noqa: E501
         """
 
@@ -297,13 +297,13 @@ class CreateNftMarketListingResponseListing(ModelNormal):
         self._configuration = _configuration
         self._visited_composed_classes = _visited_composed_classes + (self.__class__,)
 
+        self.status = status
         self.id = id
         self.created_at = created_at
         self.updated_at = updated_at
-        self.status = status
-        self.merchant_id = merchant_id
         self.price_cents = price_cents
         self.cosmetic_id = cosmetic_id
+        self.merchant_id = merchant_id
         self.ownership_id = ownership_id
         self.seller_subject_id = seller_subject_id
         for var_name, var_value in kwargs.items():

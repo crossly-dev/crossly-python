@@ -73,8 +73,8 @@ class CreateSavedViewRequest(ModelNormal):
             'AUTOMATION_RUNS': "automation_runs",
         },
         ('visibility',): {
-            'PRIVATE': "private",
             'STORE': "store",
+            'PRIVATE': "private",
         },
     }
 

@@ -56,9 +56,9 @@ class ListDetectedEventEventsItemPlan(ModelNormal):
 
     allowed_values = {
         ('action',): {
+            'IGNORE': "ignore",
             'SHARE': "share",
             'RELIST': "relist",
-            'IGNORE': "ignore",
             'CANCEL_ORDER': "cancel_order",
             'NOTIFY': "notify",
             'ASK': "ask",

@@ -63,9 +63,9 @@ class GetRepricingStrategyResponseDataItems(ModelNormal):
             'SOLD_MEDIAN': "sold_median",
         },
         ('direction',): {
+            'BOTH': "both",
             'UP': "up",
             'DOWN': "down",
-            'BOTH': "both",
         },
     }
 

@@ -56,8 +56,8 @@ class CreateListingBulkDelistPreviewResponseMarketplaces(ModelNormal):
 
     allowed_values = {
         ('account_status',): {
-            'ACTIVE': "active",
             'UNKNOWN': "unknown",
+            'ACTIVE': "active",
             'NEEDS_REAUTH': "needs_reauth",
         },
     }

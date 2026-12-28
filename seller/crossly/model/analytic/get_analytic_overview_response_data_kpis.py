@@ -30,8 +30,8 @@ from crossly.exceptions import ApiAttributeError
 
 
 def lazy_import():
-    from crossly.model.analytic.get_analytic_offer_response_data_kpis_offers import GetAnalyticOfferResponseDataKpisOffers
-    globals()['GetAnalyticOfferResponseDataKpisOffers'] = GetAnalyticOfferResponseDataKpisOffers
+    from crossly.model.analytic.get_analytic_offer_response_data_kpis_offer_accept_rate import GetAnalyticOfferResponseDataKpisOfferAcceptRate
+    globals()['GetAnalyticOfferResponseDataKpisOfferAcceptRate'] = GetAnalyticOfferResponseDataKpisOfferAcceptRate
 
 
 class GetAnalyticOverviewResponseDataKpis(ModelNormal):
@@ -80,15 +80,15 @@ class GetAnalyticOverviewResponseDataKpis(ModelNormal):
         """
         lazy_import()
         return {
-            'net_sales': (GetAnalyticOfferResponseDataKpisOffers,),  # noqa: E501
-            'net_profit': (GetAnalyticOfferResponseDataKpisOffers,),  # noqa: E501
-            'units_sold': (GetAnalyticOfferResponseDataKpisOffers,),  # noqa: E501
-            'asp': (GetAnalyticOfferResponseDataKpisOffers,),  # noqa: E501
-            'margin_rate': (GetAnalyticOfferResponseDataKpisOffers,),  # noqa: E501
-            'sell_through_rate': (GetAnalyticOfferResponseDataKpisOffers,),  # noqa: E501
-            'median_days_to_sell': (GetAnalyticOfferResponseDataKpisOffers,),  # noqa: E501
-            'active_listings': (GetAnalyticOfferResponseDataKpisOffers,),  # noqa: E501
-            'take_rate': (GetAnalyticOfferResponseDataKpisOffers,),  # noqa: E501
+            'net_sales': (GetAnalyticOfferResponseDataKpisOfferAcceptRate,),  # noqa: E501
+            'net_profit': (GetAnalyticOfferResponseDataKpisOfferAcceptRate,),  # noqa: E501
+            'units_sold': (GetAnalyticOfferResponseDataKpisOfferAcceptRate,),  # noqa: E501
+            'asp': (GetAnalyticOfferResponseDataKpisOfferAcceptRate,),  # noqa: E501
+            'margin_rate': (GetAnalyticOfferResponseDataKpisOfferAcceptRate,),  # noqa: E501
+            'sell_through_rate': (GetAnalyticOfferResponseDataKpisOfferAcceptRate,),  # noqa: E501
+            'median_days_to_sell': (GetAnalyticOfferResponseDataKpisOfferAcceptRate,),  # noqa: E501
+            'active_listings': (GetAnalyticOfferResponseDataKpisOfferAcceptRate,),  # noqa: E501
+            'take_rate': (GetAnalyticOfferResponseDataKpisOfferAcceptRate,),  # noqa: E501
         }
 
     @cached_property
@@ -119,15 +119,15 @@ class GetAnalyticOverviewResponseDataKpis(ModelNormal):
         """GetAnalyticOverviewResponseDataKpis - a model defined in OpenAPI
 
         Args:
-            net_sales (GetAnalyticOfferResponseDataKpisOffers):
-            net_profit (GetAnalyticOfferResponseDataKpisOffers):
-            units_sold (GetAnalyticOfferResponseDataKpisOffers):
-            asp (GetAnalyticOfferResponseDataKpisOffers):
-            margin_rate (GetAnalyticOfferResponseDataKpisOffers):
-            sell_through_rate (GetAnalyticOfferResponseDataKpisOffers):
-            median_days_to_sell (GetAnalyticOfferResponseDataKpisOffers):
-            active_listings (GetAnalyticOfferResponseDataKpisOffers):
-            take_rate (GetAnalyticOfferResponseDataKpisOffers):
+            net_sales (GetAnalyticOfferResponseDataKpisOfferAcceptRate):
+            net_profit (GetAnalyticOfferResponseDataKpisOfferAcceptRate):
+            units_sold (GetAnalyticOfferResponseDataKpisOfferAcceptRate):
+            asp (GetAnalyticOfferResponseDataKpisOfferAcceptRate):
+            margin_rate (GetAnalyticOfferResponseDataKpisOfferAcceptRate):
+            sell_through_rate (GetAnalyticOfferResponseDataKpisOfferAcceptRate):
+            median_days_to_sell (GetAnalyticOfferResponseDataKpisOfferAcceptRate):
+            active_listings (GetAnalyticOfferResponseDataKpisOfferAcceptRate):
+            take_rate (GetAnalyticOfferResponseDataKpisOfferAcceptRate):
 
         Keyword Args:
             _check_type (bool): if True, values for parameters in openapi_types
@@ -220,15 +220,15 @@ class GetAnalyticOverviewResponseDataKpis(ModelNormal):
         """GetAnalyticOverviewResponseDataKpis - a model defined in OpenAPI
 
         Args:
-            net_sales (GetAnalyticOfferResponseDataKpisOffers):
-            net_profit (GetAnalyticOfferResponseDataKpisOffers):
-            units_sold (GetAnalyticOfferResponseDataKpisOffers):
-            asp (GetAnalyticOfferResponseDataKpisOffers):
-            margin_rate (GetAnalyticOfferResponseDataKpisOffers):
-            sell_through_rate (GetAnalyticOfferResponseDataKpisOffers):
-            median_days_to_sell (GetAnalyticOfferResponseDataKpisOffers):
-            active_listings (GetAnalyticOfferResponseDataKpisOffers):
-            take_rate (GetAnalyticOfferResponseDataKpisOffers):
+            net_sales (GetAnalyticOfferResponseDataKpisOfferAcceptRate):
+            net_profit (GetAnalyticOfferResponseDataKpisOfferAcceptRate):
+            units_sold (GetAnalyticOfferResponseDataKpisOfferAcceptRate):
+            asp (GetAnalyticOfferResponseDataKpisOfferAcceptRate):
+            margin_rate (GetAnalyticOfferResponseDataKpisOfferAcceptRate):
+            sell_through_rate (GetAnalyticOfferResponseDataKpisOfferAcceptRate):
+            median_days_to_sell (GetAnalyticOfferResponseDataKpisOfferAcceptRate):
+            active_listings (GetAnalyticOfferResponseDataKpisOfferAcceptRate):
+            take_rate (GetAnalyticOfferResponseDataKpisOfferAcceptRate):
 
         Keyword Args:
             _check_type (bool): if True, values for parameters in openapi_types

@@ -63,6 +63,7 @@ class ListListingIssuesItemFix(ModelNormal):
             'RETRY_PUBLISH': "retry_publish",
             'CHECK_STATUS': "check_status",
             'LINK_INVENTORY': "link_inventory",
+            'RESOLVE_VARIATIONS': "resolve_variations",
         },
     }
 

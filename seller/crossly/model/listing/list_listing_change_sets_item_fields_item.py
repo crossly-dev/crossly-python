@@ -52,18 +52,18 @@ class ListListingChangeSetsItemFieldsItem(ModelSimple):
 
     allowed_values = {
         ('value',): {
-            'BRAND': "brand",
+            'CONDITION': "condition",
+            'TAGS': "tags",
             'DESCRIPTION': "description",
+            'BRAND': "brand",
             'CATEGORY': "category",
             'IMAGES': "images",
-            'SKU': "sku",
-            'QUANTITY': "quantity",
-            'CONDITION': "condition",
-            'SIZE': "size",
-            'COLOR': "color",
-            'TAGS': "tags",
             'TITLE': "title",
             'PRICE': "price",
+            'SIZE': "size",
+            'SKU': "sku",
+            'QUANTITY': "quantity",
+            'COLOR': "color",
         },
     }
 
@@ -115,10 +115,10 @@ class ListListingChangeSetsItemFieldsItem(ModelSimple):
         Note that value can be passed either in args or in kwargs, but not in both.
 
         Args:
-            args[0] (str):, must be one of ["brand", "description", "category", "images", "sku", "quantity", "condition", "size", "color", "tags", "title", "price", ]  # noqa: E501
+            args[0] (str):, must be one of ["condition", "tags", "description", "brand", "category", "images", "title", "price", "size", "sku", "quantity", "color", ]  # noqa: E501
 
         Keyword Args:
-            value (str):, must be one of ["brand", "description", "category", "images", "sku", "quantity", "condition", "size", "color", "tags", "title", "price", ]  # noqa: E501
+            value (str):, must be one of ["condition", "tags", "description", "brand", "category", "images", "title", "price", "size", "sku", "quantity", "color", ]  # noqa: E501
             _check_type (bool): if True, values for parameters in openapi_types
                                 will be type checked and a TypeError will be
                                 raised if the wrong type is input.
@@ -205,10 +205,10 @@ class ListListingChangeSetsItemFieldsItem(ModelSimple):
         Note that value can be passed either in args or in kwargs, but not in both.
 
         Args:
-            args[0] (str):, must be one of ["brand", "description", "category", "images", "sku", "quantity", "condition", "size", "color", "tags", "title", "price", ]  # noqa: E501
+            args[0] (str):, must be one of ["condition", "tags", "description", "brand", "category", "images", "title", "price", "size", "sku", "quantity", "color", ]  # noqa: E501
 
         Keyword Args:
-            value (str):, must be one of ["brand", "description", "category", "images", "sku", "quantity", "condition", "size", "color", "tags", "title", "price", ]  # noqa: E501
+            value (str):, must be one of ["condition", "tags", "description", "brand", "category", "images", "title", "price", "size", "sku", "quantity", "color", ]  # noqa: E501
             _check_type (bool): if True, values for parameters in openapi_types
                                 will be type checked and a TypeError will be
                                 raised if the wrong type is input.

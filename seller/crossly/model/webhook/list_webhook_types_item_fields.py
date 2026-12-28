@@ -56,9 +56,9 @@ class ListWebhookTypesItemFields(ModelNormal):
 
     allowed_values = {
         ('key',): {
+            'URL': "url",
             'USERNAME': "username",
             'CHANNEL': "channel",
-            'URL': "url",
             'CHATID': "chatId",
             'BOTTOKEN': "botToken",
         },

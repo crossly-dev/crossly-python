@@ -75,16 +75,6 @@ class AnalyticExperimentResponseData(ModelNormal):
             'SPLIT': "split",
             'SEQUENTIAL': "sequential",
         },
-        ('field',): {
-            'DESCRIPTION': "description",
-            'CATEGORY': "category",
-            'SHIPPING': "shipping",
-            'TITLE': "title",
-            'PRICE': "price",
-            'PHOTOS': "photos",
-            'MARKETPLACE': "marketplace",
-            'OTHER': "other",
-        },
         ('verdict',): {
             'INSUFFICIENT': "insufficient",
             'B_BETTER': "b_better",
@@ -92,6 +82,16 @@ class AnalyticExperimentResponseData(ModelNormal):
             'NO_DIFFERENCE': "no_difference",
             'LEADING_B': "leading_b",
             'LEADING_A': "leading_a",
+        },
+        ('field',): {
+            'MARKETPLACE': "marketplace",
+            'DESCRIPTION': "description",
+            'CATEGORY': "category",
+            'SHIPPING': "shipping",
+            'TITLE': "title",
+            'PRICE': "price",
+            'PHOTOS': "photos",
+            'OTHER': "other",
         },
         ('primary_metric',): {
             'SALE': "sale",
@@ -132,12 +132,12 @@ class AnalyticExperimentResponseData(ModelNormal):
             'guardrails': ([AnalyticExperimentResponseDataPrimary],),  # noqa: E501
             'daily': ([AnalyticExperimentResponseDataDaily],),  # noqa: E501
             'recommendation': (AnalyticExperimentResponseDataRecommendation,),  # noqa: E501
-            'id': (str,),  # noqa: E501
-            'name': (str,),  # noqa: E501
             'status': (str,),  # noqa: E501
+            'id': (str,),  # noqa: E501
             'kind': (str,),  # noqa: E501
-            'field': (str,),  # noqa: E501
+            'name': (str,),  # noqa: E501
             'verdict': (str,),  # noqa: E501
+            'field': (str,),  # noqa: E501
             'primary_metric': (str,),  # noqa: E501
             'days_running': (float,),  # noqa: E501
             'hypothesis': (str, none_type,),  # noqa: E501
@@ -162,12 +162,12 @@ class AnalyticExperimentResponseData(ModelNormal):
         'guardrails': 'guardrails',  # noqa: E501
         'daily': 'daily',  # noqa: E501
         'recommendation': 'recommendation',  # noqa: E501
-        'id': 'id',  # noqa: E501
-        'name': 'name',  # noqa: E501
         'status': 'status',  # noqa: E501
+        'id': 'id',  # noqa: E501
         'kind': 'kind',  # noqa: E501
-        'field': 'field',  # noqa: E501
+        'name': 'name',  # noqa: E501
         'verdict': 'verdict',  # noqa: E501
+        'field': 'field',  # noqa: E501
         'primary_metric': 'primaryMetric',  # noqa: E501
         'days_running': 'daysRunning',  # noqa: E501
         'hypothesis': 'hypothesis',  # noqa: E501
@@ -188,7 +188,7 @@ class AnalyticExperimentResponseData(ModelNormal):
 
     @classmethod
     @convert_js_args_to_python_args
-    def _from_openapi_data(cls, arms, primary, guardrails, daily, recommendation, id, name, status, kind, field, verdict, primary_metric, days_running, *args, **kwargs):  # noqa: E501
+    def _from_openapi_data(cls, arms, primary, guardrails, daily, recommendation, status, id, kind, name, verdict, field, primary_metric, days_running, *args, **kwargs):  # noqa: E501
         """AnalyticExperimentResponseData - a model defined in OpenAPI
 
         Args:
@@ -197,12 +197,12 @@ class AnalyticExperimentResponseData(ModelNormal):
             guardrails ([AnalyticExperimentResponseDataPrimary]):
             daily ([AnalyticExperimentResponseDataDaily]):
             recommendation (AnalyticExperimentResponseDataRecommendation):
-            id (str):
-            name (str):
             status (str):
+            id (str):
             kind (str):
-            field (str):
+            name (str):
             verdict (str):
+            field (str):
             primary_metric (str):
             days_running (float):
 
@@ -278,12 +278,12 @@ class AnalyticExperimentResponseData(ModelNormal):
         self.guardrails = guardrails
         self.daily = daily
         self.recommendation = recommendation
-        self.id = id
-        self.name = name
         self.status = status
+        self.id = id
         self.kind = kind
-        self.field = field
+        self.name = name
         self.verdict = verdict
+        self.field = field
         self.primary_metric = primary_metric
         self.days_running = days_running
         for var_name, var_value in kwargs.items():
@@ -306,7 +306,7 @@ class AnalyticExperimentResponseData(ModelNormal):
     ])
 
     @convert_js_args_to_python_args
-    def __init__(self, arms, primary, guardrails, daily, recommendation, id, name, status, kind, field, verdict, primary_metric, days_running, *args, **kwargs):  # noqa: E501
+    def __init__(self, arms, primary, guardrails, daily, recommendation, status, id, kind, name, verdict, field, primary_metric, days_running, *args, **kwargs):  # noqa: E501
         """AnalyticExperimentResponseData - a model defined in OpenAPI
 
         Args:
@@ -315,12 +315,12 @@ class AnalyticExperimentResponseData(ModelNormal):
             guardrails ([AnalyticExperimentResponseDataPrimary]):
             daily ([AnalyticExperimentResponseDataDaily]):
             recommendation (AnalyticExperimentResponseDataRecommendation):
-            id (str):
-            name (str):
             status (str):
+            id (str):
             kind (str):
-            field (str):
+            name (str):
             verdict (str):
+            field (str):
             primary_metric (str):
             days_running (float):
 
@@ -394,12 +394,12 @@ class AnalyticExperimentResponseData(ModelNormal):
         self.guardrails = guardrails
         self.daily = daily
         self.recommendation = recommendation
-        self.id = id
-        self.name = name
         self.status = status
+        self.id = id
         self.kind = kind
-        self.field = field
+        self.name = name
         self.verdict = verdict
+        self.field = field
         self.primary_metric = primary_metric
         self.days_running = days_running
         for var_name, var_value in kwargs.items():

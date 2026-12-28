@@ -8711,7 +8711,7 @@ configuration = crossly.Configuration(
 with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = inventory_api.InventoryApi(api_client)
-    status = "cancelled" # str |  (optional)
+    status = "open" # str |  (optional)
     limit = 3.14 # float |  (optional)
 
     # example passing only required values which don't have defaults set

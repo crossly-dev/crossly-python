@@ -60,8 +60,8 @@ class CreateBuyerCatalogListingRentalRequest(ModelNormal):
 
     allowed_values = {
         ('fulfilment',): {
-            'SHIP': "ship",
             'PICKUP': "pickup",
+            'SHIP': "ship",
         },
     }
 

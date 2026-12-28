@@ -56,18 +56,18 @@ class ListFundingDrawsItemTimeline(ModelNormal):
 
     allowed_values = {
         ('stage',): {
-            'DISBURSED': "disbursed",
             'REQUESTED': "requested",
+            'APPROVED': "approved",
             'REJECTED': "rejected",
             'REVERSED': "reversed",
-            'APPROVED': "approved",
+            'DISBURSED': "disbursed",
             'SPENT': "spent",
             'REPAID': "repaid",
         },
         ('state',): {
             'SKIPPED': "skipped",
-            'CURRENT': "current",
             'UPCOMING': "upcoming",
+            'CURRENT': "current",
             'DONE': "done",
         },
     }

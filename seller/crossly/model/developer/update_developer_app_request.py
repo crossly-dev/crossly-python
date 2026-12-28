@@ -60,6 +60,7 @@ class UpdateDeveloperAppRequest(ModelNormal):
             'REVENUE_SHARE': "revenue_share",
         },
         ('payout_method',): {
+            'None': None,
             'EXTERNAL': "external",
             'CBX': "cbx",
         },
@@ -163,7 +164,7 @@ class UpdateDeveloperAppRequest(ModelNormal):
             'rev_share_bps': (int, none_type,),  # noqa: E501
             'rev_share_cap_cents': (int, none_type,),  # noqa: E501
             'rev_share_min_order_cents': (int, none_type,),  # noqa: E501
-            'payout_method': (str,),  # noqa: E501
+            'payout_method': (str, none_type,),  # noqa: E501
         }
 
     @cached_property
@@ -254,7 +255,7 @@ class UpdateDeveloperAppRequest(ModelNormal):
             rev_share_bps (int, none_type): [optional]  # noqa: E501
             rev_share_cap_cents (int, none_type): [optional]  # noqa: E501
             rev_share_min_order_cents (int, none_type): [optional]  # noqa: E501
-            payout_method (str): [optional]  # noqa: E501
+            payout_method (str, none_type): [optional]  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)
@@ -359,7 +360,7 @@ class UpdateDeveloperAppRequest(ModelNormal):
             rev_share_bps (int, none_type): [optional]  # noqa: E501
             rev_share_cap_cents (int, none_type): [optional]  # noqa: E501
             rev_share_min_order_cents (int, none_type): [optional]  # noqa: E501
-            payout_method (str): [optional]  # noqa: E501
+            payout_method (str, none_type): [optional]  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)

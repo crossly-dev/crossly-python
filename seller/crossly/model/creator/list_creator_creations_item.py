@@ -33,11 +33,11 @@ def lazy_import():
     from crossly.model.creator.list_creator_creations_item_earnings import ListCreatorCreationsItemEarnings
     from crossly.model.creator.list_creator_creations_item_mint import ListCreatorCreationsItemMint
     from crossly.model.creator.list_creator_creations_item_rating import ListCreatorCreationsItemRating
-    from crossly.model.common.name_object3 import NameObject3
+    from crossly.model.common.name_object2 import NameObject2
     globals()['ListCreatorCreationsItemEarnings'] = ListCreatorCreationsItemEarnings
     globals()['ListCreatorCreationsItemMint'] = ListCreatorCreationsItemMint
     globals()['ListCreatorCreationsItemRating'] = ListCreatorCreationsItemRating
-    globals()['NameObject3'] = NameObject3
+    globals()['NameObject2'] = NameObject2
 
 
 class ListCreatorCreationsItem(ModelNormal):
@@ -85,9 +85,9 @@ class ListCreatorCreationsItem(ModelNormal):
             'DRAFT': "draft",
             'LIVE': "live",
             'PAUSED': "paused",
+            'REJECTED': "rejected",
             'IN_REVIEW': "in_review",
             'CHANGES_REQUESTED': "changes_requested",
-            'REJECTED': "rejected",
             'RETIRED': "retired",
         },
         ('rail',): {
@@ -127,7 +127,7 @@ class ListCreatorCreationsItem(ModelNormal):
             'earnings': ([ListCreatorCreationsItemEarnings],),  # noqa: E501
             'mint': (ListCreatorCreationsItemMint,),  # noqa: E501
             'can_pause': (bool,),  # noqa: E501
-            'collection': (NameObject3,),  # noqa: E501
+            'collection': (NameObject2,),  # noqa: E501
             'rail': (str, none_type,),  # noqa: E501
             'price_cents': (float, none_type,),  # noqa: E501
             'price_base_units': (str, none_type,),  # noqa: E501
@@ -218,7 +218,7 @@ class ListCreatorCreationsItem(ModelNormal):
                                 Animal class but this time we won't travel
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
-            collection (NameObject3): [optional]  # noqa: E501
+            collection (NameObject2): [optional]  # noqa: E501
             rail (str, none_type): [optional]  # noqa: E501
             price_cents (float, none_type): [optional]  # noqa: E501
             price_base_units (str, none_type): [optional]  # noqa: E501
@@ -331,7 +331,7 @@ class ListCreatorCreationsItem(ModelNormal):
                                 Animal class but this time we won't travel
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
-            collection (NameObject3): [optional]  # noqa: E501
+            collection (NameObject2): [optional]  # noqa: E501
             rail (str, none_type): [optional]  # noqa: E501
             price_cents (float, none_type): [optional]  # noqa: E501
             price_base_units (str, none_type): [optional]  # noqa: E501

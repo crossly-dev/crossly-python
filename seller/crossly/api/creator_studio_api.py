@@ -926,7 +926,7 @@ class CreatorStudioApi(object):
             params_map={
                 'all': [
                     'review_id',
-                    'reason_request2',
+                    'reason_request',
                 ],
                 'required': [
                     'review_id',
@@ -946,15 +946,15 @@ class CreatorStudioApi(object):
                 'openapi_types': {
                     'review_id':
                         (str,),
-                    'reason_request2':
-                        (ReasonRequest2,),
+                    'reason_request':
+                        (ReasonRequest,),
                 },
                 'attribute_map': {
                     'review_id': 'reviewId',
                 },
                 'location_map': {
                     'review_id': 'path',
-                    'reason_request2': 'body',
+                    'reason_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -1040,7 +1040,7 @@ class CreatorStudioApi(object):
             params_map={
                 'all': [
                     'review_id',
-                    'reason_request',
+                    'reason_request2',
                 ],
                 'required': [
                     'review_id',
@@ -1060,15 +1060,15 @@ class CreatorStudioApi(object):
                 'openapi_types': {
                     'review_id':
                         (str,),
-                    'reason_request':
-                        (ReasonRequest,),
+                    'reason_request2':
+                        (ReasonRequest2,),
                 },
                 'attribute_map': {
                     'review_id': 'reviewId',
                 },
                 'location_map': {
                     'review_id': 'path',
-                    'reason_request': 'body',
+                    'reason_request2': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -2490,9 +2490,9 @@ class CreatorStudioApi(object):
                         "DRAFT": "draft",
                         "LIVE": "live",
                         "PAUSED": "paused",
+                        "REJECTED": "rejected",
                         "IN_REVIEW": "in_review",
                         "CHANGES_REQUESTED": "changes_requested",
-                        "REJECTED": "rejected",
                         "RETIRED": "retired"
                     },
                 },
@@ -4478,7 +4478,7 @@ class CreatorStudioApi(object):
             review_id (str):
 
         Keyword Args:
-            reason_request2 (ReasonRequest2): [optional]
+            reason_request (ReasonRequest): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object
@@ -4634,7 +4634,7 @@ class CreatorStudioApi(object):
             review_id (str):
 
         Keyword Args:
-            reason_request (ReasonRequest): [optional]
+            reason_request2 (ReasonRequest2): [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object

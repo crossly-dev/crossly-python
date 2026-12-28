@@ -75,20 +75,20 @@ class ListBulkBatchesItem(ModelNormal):
                 and the value is attribute type.
         """
         return {
+            'status': (str,),  # noqa: E501
             'id': (str,),  # noqa: E501
             'mode': (str,),  # noqa: E501
             'created_at': (datetime,),  # noqa: E501
             'user_id': (str,),  # noqa: E501
-            'status': (str,),  # noqa: E501
-            'stage': (str,),  # noqa: E501
             'total_items': (float,),  # noqa: E501
             'failed_items': (float,),  # noqa: E501
             'vertical': (str,),  # noqa: E501
             'identify_route': (str,),  # noqa: E501
+            'stage': (str,),  # noqa: E501
             'destinations': ([str],),  # noqa: E501
             'resolved_items': (float,),  # noqa: E501
-            'last_error': (str, none_type,),  # noqa: E501
             'started_at': (datetime, none_type,),  # noqa: E501
+            'last_error': (str, none_type,),  # noqa: E501
             'finished_at': (datetime, none_type,),  # noqa: E501
             'back_source_image_url': (str, none_type,),  # noqa: E501
             'back_flip_axis': (str, none_type,),  # noqa: E501
@@ -101,20 +101,20 @@ class ListBulkBatchesItem(ModelNormal):
 
 
     attribute_map = {
+        'status': 'status',  # noqa: E501
         'id': 'id',  # noqa: E501
         'mode': 'mode',  # noqa: E501
         'created_at': 'createdAt',  # noqa: E501
         'user_id': 'userId',  # noqa: E501
-        'status': 'status',  # noqa: E501
-        'stage': 'stage',  # noqa: E501
         'total_items': 'totalItems',  # noqa: E501
         'failed_items': 'failedItems',  # noqa: E501
         'vertical': 'vertical',  # noqa: E501
         'identify_route': 'identifyRoute',  # noqa: E501
+        'stage': 'stage',  # noqa: E501
         'destinations': 'destinations',  # noqa: E501
         'resolved_items': 'resolvedItems',  # noqa: E501
-        'last_error': 'lastError',  # noqa: E501
         'started_at': 'startedAt',  # noqa: E501
+        'last_error': 'lastError',  # noqa: E501
         'finished_at': 'finishedAt',  # noqa: E501
         'back_source_image_url': 'backSourceImageUrl',  # noqa: E501
         'back_flip_axis': 'backFlipAxis',  # noqa: E501
@@ -128,20 +128,20 @@ class ListBulkBatchesItem(ModelNormal):
 
     @classmethod
     @convert_js_args_to_python_args
-    def _from_openapi_data(cls, id, mode, created_at, user_id, status, stage, total_items, failed_items, vertical, identify_route, destinations, resolved_items, *args, **kwargs):  # noqa: E501
+    def _from_openapi_data(cls, status, id, mode, created_at, user_id, total_items, failed_items, vertical, identify_route, stage, destinations, resolved_items, *args, **kwargs):  # noqa: E501
         """ListBulkBatchesItem - a model defined in OpenAPI
 
         Args:
+            status (str):
             id (str):
             mode (str):
             created_at (datetime):
             user_id (str):
-            status (str):
-            stage (str):
             total_items (float):
             failed_items (float):
             vertical (str):
             identify_route (str):
+            stage (str):
             destinations ([str]):
             resolved_items (float):
 
@@ -176,8 +176,8 @@ class ListBulkBatchesItem(ModelNormal):
                                 Animal class but this time we won't travel
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
-            last_error (str, none_type): [optional]  # noqa: E501
             started_at (datetime, none_type): [optional]  # noqa: E501
+            last_error (str, none_type): [optional]  # noqa: E501
             finished_at (datetime, none_type): [optional]  # noqa: E501
             back_source_image_url (str, none_type): [optional]  # noqa: E501
             back_flip_axis (str, none_type): [optional]  # noqa: E501
@@ -209,16 +209,16 @@ class ListBulkBatchesItem(ModelNormal):
         self._configuration = _configuration
         self._visited_composed_classes = _visited_composed_classes + (self.__class__,)
 
+        self.status = status
         self.id = id
         self.mode = mode
         self.created_at = created_at
         self.user_id = user_id
-        self.status = status
-        self.stage = stage
         self.total_items = total_items
         self.failed_items = failed_items
         self.vertical = vertical
         self.identify_route = identify_route
+        self.stage = stage
         self.destinations = destinations
         self.resolved_items = resolved_items
         for var_name, var_value in kwargs.items():
@@ -241,20 +241,20 @@ class ListBulkBatchesItem(ModelNormal):
     ])
 
     @convert_js_args_to_python_args
-    def __init__(self, id, mode, created_at, user_id, status, stage, total_items, failed_items, vertical, identify_route, destinations, resolved_items, *args, **kwargs):  # noqa: E501
+    def __init__(self, status, id, mode, created_at, user_id, total_items, failed_items, vertical, identify_route, stage, destinations, resolved_items, *args, **kwargs):  # noqa: E501
         """ListBulkBatchesItem - a model defined in OpenAPI
 
         Args:
+            status (str):
             id (str):
             mode (str):
             created_at (datetime):
             user_id (str):
-            status (str):
-            stage (str):
             total_items (float):
             failed_items (float):
             vertical (str):
             identify_route (str):
+            stage (str):
             destinations ([str]):
             resolved_items (float):
 
@@ -289,8 +289,8 @@ class ListBulkBatchesItem(ModelNormal):
                                 Animal class but this time we won't travel
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
-            last_error (str, none_type): [optional]  # noqa: E501
             started_at (datetime, none_type): [optional]  # noqa: E501
+            last_error (str, none_type): [optional]  # noqa: E501
             finished_at (datetime, none_type): [optional]  # noqa: E501
             back_source_image_url (str, none_type): [optional]  # noqa: E501
             back_flip_axis (str, none_type): [optional]  # noqa: E501
@@ -320,16 +320,16 @@ class ListBulkBatchesItem(ModelNormal):
         self._configuration = _configuration
         self._visited_composed_classes = _visited_composed_classes + (self.__class__,)
 
+        self.status = status
         self.id = id
         self.mode = mode
         self.created_at = created_at
         self.user_id = user_id
-        self.status = status
-        self.stage = stage
         self.total_items = total_items
         self.failed_items = failed_items
         self.vertical = vertical
         self.identify_route = identify_route
+        self.stage = stage
         self.destinations = destinations
         self.resolved_items = resolved_items
         for var_name, var_value in kwargs.items():

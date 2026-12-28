@@ -61,10 +61,10 @@ class GetListingPhotoCleanupResponse(ModelNormal):
     allowed_values = {
         ('status',): {
             'PARTIAL': "partial",
+            'RUNNING': "running",
             'COMPLETED': "completed",
             'FAILED': "failed",
             'QUEUED': "queued",
-            'RUNNING': "running",
         },
         ('photo_scope',): {
             'ALL': "all",

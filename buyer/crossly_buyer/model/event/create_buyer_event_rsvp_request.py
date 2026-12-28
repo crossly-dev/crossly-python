@@ -80,6 +80,7 @@ class CreateBuyerEventRsvpRequest(ModelNormal):
         """
         return {
             'status': (str,),  # noqa: E501
+            'occurrence': (str,),  # noqa: E501
         }
 
     @cached_property
@@ -89,6 +90,7 @@ class CreateBuyerEventRsvpRequest(ModelNormal):
 
     attribute_map = {
         'status': 'status',  # noqa: E501
+        'occurrence': 'occurrence',  # noqa: E501
     }
 
     read_only_vars = {
@@ -133,6 +135,7 @@ class CreateBuyerEventRsvpRequest(ModelNormal):
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
             status (str): [optional]  # noqa: E501
+            occurrence (str): [optional]  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)
@@ -215,6 +218,7 @@ class CreateBuyerEventRsvpRequest(ModelNormal):
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
             status (str): [optional]  # noqa: E501
+            occurrence (str): [optional]  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)

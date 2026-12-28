@@ -86,7 +86,7 @@ with crossly.ApiClient(configuration) as api_client:
             match="all",
             items=[
                 CreateFieldRuleRequestConditionsItems(
-                    field="brand",
+                    field="condition",
                     op="in",
                     value=None,
                     value_max=3.14,
@@ -639,7 +639,7 @@ with crossly.ApiClient(configuration) as api_client:
             match="all",
             items=[
                 CreateFieldRuleRequestConditionsItems(
-                    field="brand",
+                    field="condition",
                     op="in",
                     value=None,
                     value_max=3.14,

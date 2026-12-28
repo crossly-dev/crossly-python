@@ -102,8 +102,8 @@ class GetWholesaleProfileResponseData(ModelNormal):
             'invoice_settings_resolved': (GetWholesaleOverviewResponseDataProfileInvoiceSettingsResolved,),  # noqa: E501
             'storefront_id': (str, none_type,),  # noqa: E501
             'min_order_quantity': (float, none_type,),  # noqa: E501
-            'contact_email': (str, none_type,),  # noqa: E501
             'min_order_cents': (float, none_type,),  # noqa: E501
+            'contact_email': (str, none_type,),  # noqa: E501
             'tagline': (str, none_type,),  # noqa: E501
             'logo_url': (str, none_type,),  # noqa: E501
             'banner_url': (str, none_type,),  # noqa: E501
@@ -150,8 +150,8 @@ class GetWholesaleProfileResponseData(ModelNormal):
         'invoice_settings_resolved': 'invoiceSettingsResolved',  # noqa: E501
         'storefront_id': 'storefrontId',  # noqa: E501
         'min_order_quantity': 'minOrderQuantity',  # noqa: E501
-        'contact_email': 'contactEmail',  # noqa: E501
         'min_order_cents': 'minOrderCents',  # noqa: E501
+        'contact_email': 'contactEmail',  # noqa: E501
         'tagline': 'tagline',  # noqa: E501
         'logo_url': 'logoUrl',  # noqa: E501
         'banner_url': 'bannerUrl',  # noqa: E501
@@ -235,8 +235,8 @@ class GetWholesaleProfileResponseData(ModelNormal):
                                 _visited_composed_classes = (Animal,)
             storefront_id (str, none_type): [optional]  # noqa: E501
             min_order_quantity (float, none_type): [optional]  # noqa: E501
-            contact_email (str, none_type): [optional]  # noqa: E501
             min_order_cents (float, none_type): [optional]  # noqa: E501
+            contact_email (str, none_type): [optional]  # noqa: E501
             tagline (str, none_type): [optional]  # noqa: E501
             logo_url (str, none_type): [optional]  # noqa: E501
             banner_url (str, none_type): [optional]  # noqa: E501
@@ -372,8 +372,8 @@ class GetWholesaleProfileResponseData(ModelNormal):
                                 _visited_composed_classes = (Animal,)
             storefront_id (str, none_type): [optional]  # noqa: E501
             min_order_quantity (float, none_type): [optional]  # noqa: E501
-            contact_email (str, none_type): [optional]  # noqa: E501
             min_order_cents (float, none_type): [optional]  # noqa: E501
+            contact_email (str, none_type): [optional]  # noqa: E501
             tagline (str, none_type): [optional]  # noqa: E501
             logo_url (str, none_type): [optional]  # noqa: E501
             banner_url (str, none_type): [optional]  # noqa: E501

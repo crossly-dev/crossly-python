@@ -497,7 +497,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **create_branding_event_cancel**
-> CreateBrandingEventCancelResponse create_branding_event_cancel(id, reason_request)
+> CreateBrandingEventCancelResponse create_branding_event_cancel(id, reason_request2)
 
 Cancel a published event with the reason attendees see.
 
@@ -509,8 +509,8 @@ Cancel a published event with the reason attendees see.
 import time
 import crossly
 from crossly.api import branding_api
-from crossly.model.common.reason_request import ReasonRequest
 from crossly.model.common.error import Error
+from crossly.model.common.reason_request2 import ReasonRequest2
 from crossly.model.branding.create_branding_event_cancel_response import CreateBrandingEventCancelResponse
 from pprint import pprint
 # Defining the host is optional and defaults to https://crossly.net/api
@@ -534,14 +534,14 @@ with crossly.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = branding_api.BrandingApi(api_client)
     id = "id_example" # str | 
-    reason_request = ReasonRequest(
+    reason_request2 = ReasonRequest2(
         reason="reason_example",
-    ) # ReasonRequest | 
+    ) # ReasonRequest2 | 
 
     # example passing only required values which don't have defaults set
     try:
         # Cancel a published event with the reason attendees see.
-        api_response = api_instance.create_branding_event_cancel(id, reason_request)
+        api_response = api_instance.create_branding_event_cancel(id, reason_request2)
         pprint(api_response)
     except crossly.ApiException as e:
         print("Exception when calling BrandingApi->create_branding_event_cancel: %s\n" % e)
@@ -553,7 +553,7 @@ with crossly.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  |
- **reason_request** | **ReasonRequest**|  |
+ **reason_request2** | **ReasonRequest2**|  |
 
 ### Return type
 
@@ -2121,7 +2121,7 @@ with crossly.ApiClient(configuration) as api_client:
         bot_queue=True,
         bot_captcha=True,
         cart_hold_minutes=3.14,
-        leftovers="relist",
+        leftovers="close",
     ) # UpdateBrandingSettingRequest |  (optional)
 
     # example passing only required values which don't have defaults set

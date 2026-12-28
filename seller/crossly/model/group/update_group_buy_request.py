@@ -73,8 +73,8 @@ class UpdateGroupBuyRequest(ModelNormal):
         ('visibility',): {
             'LINK': "link",
             'PUBLIC': "public",
-            'FOLLOWERS': "followers",
             'LOYALTY_TIER': "loyalty_tier",
+            'FOLLOWERS': "followers",
         },
     }
 

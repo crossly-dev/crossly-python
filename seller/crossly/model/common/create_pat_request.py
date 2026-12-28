@@ -142,7 +142,7 @@ class CreatePatRequest(ModelNormal):
                                 Animal class but this time we won't travel
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
-            environment (str): Omitted → this server's own environment (live on production, test in the sandbox; lib/crossly-env.ts).. [optional]  # noqa: E501
+            environment (str): Omitted → live. `test` on a live account is 403 credential_environment_mismatch: a test token is minted for a sandbox seller from the developer sandbox (lib/crossly-env.ts).. [optional]  # noqa: E501
             expires_at (str, none_type): Optional expiry in ISO format. NULL = never expires (until revoked).. [optional]  # noqa: E501
         """
 
@@ -231,7 +231,7 @@ class CreatePatRequest(ModelNormal):
                                 Animal class but this time we won't travel
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
-            environment (str): Omitted → this server's own environment (live on production, test in the sandbox; lib/crossly-env.ts).. [optional]  # noqa: E501
+            environment (str): Omitted → live. `test` on a live account is 403 credential_environment_mismatch: a test token is minted for a sandbox seller from the developer sandbox (lib/crossly-env.ts).. [optional]  # noqa: E501
             expires_at (str, none_type): Optional expiry in ISO format. NULL = never expires (until revoked).. [optional]  # noqa: E501
         """
 

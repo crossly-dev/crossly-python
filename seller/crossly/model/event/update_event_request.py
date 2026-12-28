@@ -62,9 +62,9 @@ class UpdateEventRequest(ModelNormal):
         ('kind',): {
             'SALE': "sale",
             'OTHER': "other",
+            'PARTY': "party",
             'DROP': "drop",
             'LIVE_SHOW': "live_show",
-            'PARTY': "party",
             'LAUNCH': "launch",
             'PACK_BREAK': "pack_break",
             'SCAVENGER_HUNT': "scavenger_hunt",

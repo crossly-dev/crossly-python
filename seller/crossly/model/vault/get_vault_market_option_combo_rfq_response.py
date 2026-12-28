@@ -67,8 +67,8 @@ class GetVaultMarketOptionComboRfqResponse(ModelNormal):
         },
         ('status',): {
             'EXPIRED': "expired",
-            'CANCELLED': "cancelled",
             'OPEN': "open",
+            'CANCELLED': "cancelled",
             'FILLED': "filled",
         },
     }

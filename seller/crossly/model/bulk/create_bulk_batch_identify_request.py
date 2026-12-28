@@ -57,8 +57,8 @@ class CreateBulkBatchIdentifyRequest(ModelNormal):
     allowed_values = {
         ('route',): {
             'MAGIC': "magic",
-            'MARKET': "market",
             'AUTO': "auto",
+            'MARKET': "market",
         },
         ('magic_mode',): {
             'OFF': "off",

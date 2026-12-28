@@ -60,8 +60,8 @@ class CreateWorldExperiencePlaceStudioPublishRequest(ModelNormal):
 
     allowed_values = {
         ('access',): {
-            'PRIVATE': "private",
             'UNLISTED': "unlisted",
+            'PRIVATE': "private",
             'PUBLIC': "public",
             'FRIENDS': "friends",
         },

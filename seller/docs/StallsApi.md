@@ -817,7 +817,7 @@ with crossly.ApiClient(configuration) as api_client:
             "listing_ids_example",
         ],
         awning=UpdateStallBookingRequestAwning(
-            colour="yellow",
+            colour="charcoal",
             pattern="check",
         ),
         booth=UpdateStallBookingRequestBooth(

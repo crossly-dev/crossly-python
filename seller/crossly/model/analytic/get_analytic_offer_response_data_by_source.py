@@ -56,13 +56,13 @@ class GetAnalyticOfferResponseDataBySource(ModelNormal):
 
     allowed_values = {
         ('source',): {
+            'MARKETPLACE': "marketplace",
             'EXPIRED': "expired",
             'RULE': "rule",
             'MANUAL': "manual",
-            'OPEN': "open",
-            'MARKETPLACE': "marketplace",
             'WORKFLOW': "workflow",
             'DETECTED_EVENT': "detected_event",
+            'OPEN': "open",
         },
     }
 

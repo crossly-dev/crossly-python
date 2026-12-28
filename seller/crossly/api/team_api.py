@@ -974,8 +974,8 @@ class TeamApi(object):
                     },
                     ('sort',): {
 
-                        "EMAIL": "email",
                         "EXPIRES": "expires",
+                        "EMAIL": "email",
                         "NEWEST": "newest",
                         "OLDEST": "oldest"
                     },

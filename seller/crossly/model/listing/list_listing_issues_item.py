@@ -68,10 +68,12 @@ class ListListingIssuesItem(ModelNormal):
             'PUBLISH_FAILED': "publish_failed",
             'STALE_SYNC': "stale_sync",
             'UNLINKED_LIVE': "unlinked_live",
+            'PLATFORM_HIDDEN': "platform_hidden",
+            'EBAY_MULTI_VARIATION': "ebay_multi_variation",
         },
         ('severity',): {
-            'INFO': "info",
             'WARNING': "warning",
+            'INFO': "info",
             'DANGER': "danger",
         },
     }

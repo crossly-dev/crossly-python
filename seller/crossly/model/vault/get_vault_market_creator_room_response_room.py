@@ -58,8 +58,8 @@ class GetVaultMarketCreatorRoomResponseRoom(ModelNormal):
         ('status',): {
             'PAUSED': "paused",
             'VERIFIED': "verified",
-            'APPLIED': "applied",
             'REJECTED': "rejected",
+            'APPLIED': "applied",
         },
     }
 

@@ -56,8 +56,8 @@ class ListWorldPropertyTrespassedItem(ModelNormal):
 
     allowed_values = {
         ('scope',): {
-            'OWNER': "owner",
             'PLACE': "place",
+            'OWNER': "owner",
         },
     }
 

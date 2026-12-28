@@ -70,15 +70,15 @@ class GetAiKeyResolutionResponseFeatures(ModelNormal):
             'MARKETING': "marketing",
         },
         ('capability',): {
+            'IMAGE': "image",
             'TEXT': "text",
             'VISION': "vision",
-            'IMAGE': "image",
         },
         ('source',): {
-            'OFF': "off",
-            'CROSSLY': "crossly",
-            'NONE': "none",
             'STORE': "store",
+            'OFF': "off",
+            'NONE': "none",
+            'CROSSLY': "crossly",
             'PERSONAL': "personal",
         },
     }

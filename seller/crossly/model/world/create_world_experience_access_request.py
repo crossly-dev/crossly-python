@@ -56,8 +56,8 @@ class CreateWorldExperienceAccessRequest(ModelNormal):
 
     allowed_values = {
         ('visibility',): {
-            'PRIVATE': "private",
             'UNLISTED': "unlisted",
+            'PRIVATE': "private",
             'PUBLIC': "public",
             'FRIENDS': "friends",
         },

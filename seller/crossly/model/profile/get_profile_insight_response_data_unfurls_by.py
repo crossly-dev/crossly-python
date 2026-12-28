@@ -56,13 +56,13 @@ class GetProfileInsightResponseDataUnfurlsBy(ModelNormal):
 
     allowed_values = {
         ('family',): {
-            'FACEBOOK': "facebook",
             'OTHER': "other",
-            'DISCORD': "discord",
             'X': "x",
+            'FACEBOOK': "facebook",
+            'TELEGRAM': "telegram",
+            'DISCORD': "discord",
             'SLACK': "slack",
             'IMESSAGE': "imessage",
-            'TELEGRAM': "telegram",
             'WHATSAPP': "whatsapp",
         },
     }

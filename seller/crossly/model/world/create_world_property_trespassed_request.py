@@ -56,8 +56,8 @@ class CreateWorldPropertyTrespassedRequest(ModelNormal):
 
     allowed_values = {
         ('scope',): {
-            'OWNER': "owner",
             'PLACE': "place",
+            'OWNER': "owner",
         },
     }
 

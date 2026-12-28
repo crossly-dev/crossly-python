@@ -64,8 +64,8 @@ class CreateWorldSpaceRequest(ModelNormal):
             'CLUBHOUSE': "clubhouse",
         },
         ('membership',): {
-            'OPEN': "open",
             'REQUEST': "request",
+            'OPEN': "open",
             'INVITE': "invite",
         },
     }

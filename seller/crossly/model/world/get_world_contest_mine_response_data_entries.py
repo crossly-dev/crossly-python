@@ -59,8 +59,8 @@ class GetWorldContestMineResponseDataEntries(ModelNormal):
             'PENDING': "pending",
             'NONE': "none",
             'FAILED': "failed",
-            'REFUNDED': "refunded",
             'PAID': "paid",
+            'REFUNDED': "refunded",
         },
     }
 

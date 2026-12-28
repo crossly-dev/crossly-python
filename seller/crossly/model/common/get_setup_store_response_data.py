@@ -85,6 +85,7 @@ class GetSetupStoreResponseData(ModelNormal):
             'required_total': (float,),  # noqa: E501
             'complete': (bool,),  # noqa: E501
             'storefront_id': (str, none_type,),  # noqa: E501
+            'hidden': (bool, none_type,),  # noqa: E501
         }
 
     @cached_property
@@ -98,6 +99,7 @@ class GetSetupStoreResponseData(ModelNormal):
         'required_total': 'requiredTotal',  # noqa: E501
         'complete': 'complete',  # noqa: E501
         'storefront_id': 'storefrontId',  # noqa: E501
+        'hidden': 'hidden',  # noqa: E501
     }
 
     read_only_vars = {
@@ -148,6 +150,7 @@ class GetSetupStoreResponseData(ModelNormal):
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
             storefront_id (str, none_type): The store the checklist describes; null for an account with no store yet.. [optional]  # noqa: E501
+            hidden (bool, none_type): The seller hid the checklist for this store (it can be shown again). Absent from an older api = false.. [optional]  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)
@@ -240,6 +243,7 @@ class GetSetupStoreResponseData(ModelNormal):
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
             storefront_id (str, none_type): The store the checklist describes; null for an account with no store yet.. [optional]  # noqa: E501
+            hidden (bool, none_type): The seller hid the checklist for this store (it can be shown again). Absent from an older api = false.. [optional]  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)

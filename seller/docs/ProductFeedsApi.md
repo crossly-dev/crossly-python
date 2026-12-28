@@ -94,7 +94,7 @@ with crossly.ApiClient(configuration) as api_client:
             include_out_of_stock=True,
             min_quantity=3.14,
             statuses=[
-                CreateProductFeedRequestFiltersStatusesItem("in_stock"),
+                CreateProductFeedRequestFiltersStatusesItem("out_of_stock"),
             ],
             conditions=[
                 CreateProductFeedRequestFiltersConditionsItem("new"),
@@ -1395,7 +1395,7 @@ with crossly.ApiClient(configuration) as api_client:
             include_out_of_stock=True,
             min_quantity=3.14,
             statuses=[
-                CreateProductFeedRequestFiltersStatusesItem("in_stock"),
+                CreateProductFeedRequestFiltersStatusesItem("out_of_stock"),
             ],
             conditions=[
                 CreateProductFeedRequestFiltersConditionsItem("new"),

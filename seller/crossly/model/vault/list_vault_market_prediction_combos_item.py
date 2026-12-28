@@ -65,8 +65,8 @@ class ListVaultMarketPredictionCombosItem(ModelNormal):
             'PAPER': "paper",
         },
         ('status',): {
-            'OPEN': "open",
             'VOID': "void",
+            'OPEN': "open",
             'WON': "won",
             'LOST': "lost",
         },

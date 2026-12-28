@@ -75,9 +75,9 @@ class GetVaultMarketItemLocationResponseLocationsByStatus(ModelNormal):
                 and the value is attribute type.
         """
         return {
+            'graded': (float, none_type,),  # noqa: E501
             'listed': (float, none_type,),  # noqa: E501
             'received': (float, none_type,),  # noqa: E501
-            'graded': (float, none_type,),  # noqa: E501
             'authenticated': (float, none_type,),  # noqa: E501
             'in_transit': (float, none_type,),  # noqa: E501
             'shipping_out': (float, none_type,),  # noqa: E501
@@ -89,9 +89,9 @@ class GetVaultMarketItemLocationResponseLocationsByStatus(ModelNormal):
 
 
     attribute_map = {
+        'graded': 'graded',  # noqa: E501
         'listed': 'listed',  # noqa: E501
         'received': 'received',  # noqa: E501
-        'graded': 'graded',  # noqa: E501
         'authenticated': 'authenticated',  # noqa: E501
         'in_transit': 'in_transit',  # noqa: E501
         'shipping_out': 'shipping_out',  # noqa: E501
@@ -138,9 +138,9 @@ class GetVaultMarketItemLocationResponseLocationsByStatus(ModelNormal):
                                 Animal class but this time we won't travel
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
+            graded (float, none_type): [optional]  # noqa: E501
             listed (float, none_type): [optional]  # noqa: E501
             received (float, none_type): [optional]  # noqa: E501
-            graded (float, none_type): [optional]  # noqa: E501
             authenticated (float, none_type): [optional]  # noqa: E501
             in_transit (float, none_type): [optional]  # noqa: E501
             shipping_out (float, none_type): [optional]  # noqa: E501
@@ -225,9 +225,9 @@ class GetVaultMarketItemLocationResponseLocationsByStatus(ModelNormal):
                                 Animal class but this time we won't travel
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
+            graded (float, none_type): [optional]  # noqa: E501
             listed (float, none_type): [optional]  # noqa: E501
             received (float, none_type): [optional]  # noqa: E501
-            graded (float, none_type): [optional]  # noqa: E501
             authenticated (float, none_type): [optional]  # noqa: E501
             in_transit (float, none_type): [optional]  # noqa: E501
             shipping_out (float, none_type): [optional]  # noqa: E501

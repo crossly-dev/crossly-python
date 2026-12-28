@@ -56,8 +56,8 @@ class CreateConnectionStoreCopyRequest(ModelNormal):
 
     allowed_values = {
         ('kind',): {
-            'API': "api",
             'COOKIE': "cookie",
+            'API': "api",
         },
     }
 

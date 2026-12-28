@@ -75,10 +75,10 @@ class CreateOrderPickupResponseData(ModelNormal):
                 and the value is attribute type.
         """
         return {
+            'status': (str,),  # noqa: E501
             'id': (str,),  # noqa: E501
             'created_at': (datetime,),  # noqa: E501
             'user_id': (str,),  # noqa: E501
-            'status': (str,),  # noqa: E501
             'carrier': (str,),  # noqa: E501
             'order_ids': ([str],),  # noqa: E501
             'min_time': (str,),  # noqa: E501
@@ -98,10 +98,10 @@ class CreateOrderPickupResponseData(ModelNormal):
 
 
     attribute_map = {
+        'status': 'status',  # noqa: E501
         'id': 'id',  # noqa: E501
         'created_at': 'createdAt',  # noqa: E501
         'user_id': 'userId',  # noqa: E501
-        'status': 'status',  # noqa: E501
         'carrier': 'carrier',  # noqa: E501
         'order_ids': 'orderIds',  # noqa: E501
         'min_time': 'minTime',  # noqa: E501
@@ -122,14 +122,14 @@ class CreateOrderPickupResponseData(ModelNormal):
 
     @classmethod
     @convert_js_args_to_python_args
-    def _from_openapi_data(cls, id, created_at, user_id, status, carrier, order_ids, min_time, max_time, shippo_pickup_id, pickup_date, warnings, *args, **kwargs):  # noqa: E501
+    def _from_openapi_data(cls, status, id, created_at, user_id, carrier, order_ids, min_time, max_time, shippo_pickup_id, pickup_date, warnings, *args, **kwargs):  # noqa: E501
         """CreateOrderPickupResponseData - a model defined in OpenAPI
 
         Args:
+            status (str):
             id (str):
             created_at (datetime):
             user_id (str):
-            status (str):
             carrier (str):
             order_ids ([str]):
             min_time (str):
@@ -200,10 +200,10 @@ class CreateOrderPickupResponseData(ModelNormal):
         self._configuration = _configuration
         self._visited_composed_classes = _visited_composed_classes + (self.__class__,)
 
+        self.status = status
         self.id = id
         self.created_at = created_at
         self.user_id = user_id
-        self.status = status
         self.carrier = carrier
         self.order_ids = order_ids
         self.min_time = min_time
@@ -231,14 +231,14 @@ class CreateOrderPickupResponseData(ModelNormal):
     ])
 
     @convert_js_args_to_python_args
-    def __init__(self, id, created_at, user_id, status, carrier, order_ids, min_time, max_time, shippo_pickup_id, pickup_date, warnings, *args, **kwargs):  # noqa: E501
+    def __init__(self, status, id, created_at, user_id, carrier, order_ids, min_time, max_time, shippo_pickup_id, pickup_date, warnings, *args, **kwargs):  # noqa: E501
         """CreateOrderPickupResponseData - a model defined in OpenAPI
 
         Args:
+            status (str):
             id (str):
             created_at (datetime):
             user_id (str):
-            status (str):
             carrier (str):
             order_ids ([str]):
             min_time (str):
@@ -307,10 +307,10 @@ class CreateOrderPickupResponseData(ModelNormal):
         self._configuration = _configuration
         self._visited_composed_classes = _visited_composed_classes + (self.__class__,)
 
+        self.status = status
         self.id = id
         self.created_at = created_at
         self.user_id = user_id
-        self.status = status
         self.carrier = carrier
         self.order_ids = order_ids
         self.min_time = min_time

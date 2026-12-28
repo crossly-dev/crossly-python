@@ -81,9 +81,9 @@ class ListVaultMarketInstantExitHistoryItem(ModelNormal):
         lazy_import()
         return {
             'created_at': (str,),  # noqa: E501
+            'status': (str,),  # noqa: E501
             'id': (str,),  # noqa: E501
             'user_id': (str,),  # noqa: E501
-            'status': (str,),  # noqa: E501
             'book_key': (str,),  # noqa: E501
             'quoted_cents': (float,),  # noqa: E501
             'key': (CreateVaultMarketMmLpResponseKey,),  # noqa: E501
@@ -100,9 +100,9 @@ class ListVaultMarketInstantExitHistoryItem(ModelNormal):
 
     attribute_map = {
         'created_at': 'createdAt',  # noqa: E501
+        'status': 'status',  # noqa: E501
         'id': 'id',  # noqa: E501
         'user_id': 'userId',  # noqa: E501
-        'status': 'status',  # noqa: E501
         'book_key': 'bookKey',  # noqa: E501
         'quoted_cents': 'quotedCents',  # noqa: E501
         'key': 'key',  # noqa: E501
@@ -119,14 +119,14 @@ class ListVaultMarketInstantExitHistoryItem(ModelNormal):
 
     @classmethod
     @convert_js_args_to_python_args
-    def _from_openapi_data(cls, created_at, id, user_id, status, book_key, quoted_cents, *args, **kwargs):  # noqa: E501
+    def _from_openapi_data(cls, created_at, status, id, user_id, book_key, quoted_cents, *args, **kwargs):  # noqa: E501
         """ListVaultMarketInstantExitHistoryItem - a model defined in OpenAPI
 
         Args:
             created_at (str):
+            status (str):
             id (str):
             user_id (str):
-            status (str):
             book_key (str):
             quoted_cents (float):
 
@@ -194,9 +194,9 @@ class ListVaultMarketInstantExitHistoryItem(ModelNormal):
         self._visited_composed_classes = _visited_composed_classes + (self.__class__,)
 
         self.created_at = created_at
+        self.status = status
         self.id = id
         self.user_id = user_id
-        self.status = status
         self.book_key = book_key
         self.quoted_cents = quoted_cents
         for var_name, var_value in kwargs.items():
@@ -219,14 +219,14 @@ class ListVaultMarketInstantExitHistoryItem(ModelNormal):
     ])
 
     @convert_js_args_to_python_args
-    def __init__(self, created_at, id, user_id, status, book_key, quoted_cents, *args, **kwargs):  # noqa: E501
+    def __init__(self, created_at, status, id, user_id, book_key, quoted_cents, *args, **kwargs):  # noqa: E501
         """ListVaultMarketInstantExitHistoryItem - a model defined in OpenAPI
 
         Args:
             created_at (str):
+            status (str):
             id (str):
             user_id (str):
-            status (str):
             book_key (str):
             quoted_cents (float):
 
@@ -292,9 +292,9 @@ class ListVaultMarketInstantExitHistoryItem(ModelNormal):
         self._visited_composed_classes = _visited_composed_classes + (self.__class__,)
 
         self.created_at = created_at
+        self.status = status
         self.id = id
         self.user_id = user_id
-        self.status = status
         self.book_key = book_key
         self.quoted_cents = quoted_cents
         for var_name, var_value in kwargs.items():

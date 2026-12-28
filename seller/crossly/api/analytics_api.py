@@ -776,8 +776,8 @@ class AnalyticsApi(object):
                         "CUSTOM": "custom",
                         "7D": "7d",
                         "30D": "30d",
-                        "90D": "90d",
-                        "1Y": "1y"
+                        "1Y": "1y",
+                        "90D": "90d"
                     },
                 },
                 'openapi_types': {

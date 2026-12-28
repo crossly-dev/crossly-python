@@ -52,8 +52,8 @@ class ListProductFeedsItemFiltersStatusesItem(ModelSimple):
 
     allowed_values = {
         ('value',): {
-            'IN_STOCK': "in_stock",
             'OUT_OF_STOCK': "out_of_stock",
+            'IN_STOCK': "in_stock",
             'ON_SALE': "on_sale",
         },
     }
@@ -106,10 +106,10 @@ class ListProductFeedsItemFiltersStatusesItem(ModelSimple):
         Note that value can be passed either in args or in kwargs, but not in both.
 
         Args:
-            args[0] (str):, must be one of ["in_stock", "out_of_stock", "on_sale", ]  # noqa: E501
+            args[0] (str):, must be one of ["out_of_stock", "in_stock", "on_sale", ]  # noqa: E501
 
         Keyword Args:
-            value (str):, must be one of ["in_stock", "out_of_stock", "on_sale", ]  # noqa: E501
+            value (str):, must be one of ["out_of_stock", "in_stock", "on_sale", ]  # noqa: E501
             _check_type (bool): if True, values for parameters in openapi_types
                                 will be type checked and a TypeError will be
                                 raised if the wrong type is input.
@@ -196,10 +196,10 @@ class ListProductFeedsItemFiltersStatusesItem(ModelSimple):
         Note that value can be passed either in args or in kwargs, but not in both.
 
         Args:
-            args[0] (str):, must be one of ["in_stock", "out_of_stock", "on_sale", ]  # noqa: E501
+            args[0] (str):, must be one of ["out_of_stock", "in_stock", "on_sale", ]  # noqa: E501
 
         Keyword Args:
-            value (str):, must be one of ["in_stock", "out_of_stock", "on_sale", ]  # noqa: E501
+            value (str):, must be one of ["out_of_stock", "in_stock", "on_sale", ]  # noqa: E501
             _check_type (bool): if True, values for parameters in openapi_types
                                 will be type checked and a TypeError will be
                                 raised if the wrong type is input.

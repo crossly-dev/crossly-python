@@ -80,14 +80,14 @@ class RentalResponseData(ModelNormal):
         """
         lazy_import()
         return {
+            'status': (str,),  # noqa: E501
             'id': (str,),  # noqa: E501
             'created_at': (datetime,),  # noqa: E501
-            'status': (str,),  # noqa: E501
             'days': (float,),  # noqa: E501
             'platform_listing_id': (str,),  # noqa: E501
-            'shipping_cents': (float,),  # noqa: E501
             'seller_user_id': (str,),  # noqa: E501
             'crossly_fee_cents': (float,),  # noqa: E501
+            'shipping_cents': (float,),  # noqa: E501
             'terms': ({str: (bool, date, datetime, dict, float, int, list, str, none_type)},),  # noqa: E501
             'deposit_cents': (float,),  # noqa: E501
             'fulfilment': (str,),  # noqa: E501
@@ -117,12 +117,12 @@ class RentalResponseData(ModelNormal):
             'delivered_at': (datetime, none_type,),  # noqa: E501
             'cancelled_at': (datetime, none_type,),  # noqa: E501
             'order_id': (str, none_type,),  # noqa: E501
-            'approved_at': (datetime, none_type,),  # noqa: E501
-            'closed_at': (datetime, none_type,),  # noqa: E501
             'inspected_at': (datetime, none_type,),  # noqa: E501
             'return_label_url': (str, none_type,),  # noqa: E501
             'stripe_payment_intent_id': (str, none_type,),  # noqa: E501
             'payout_account_id': (str, none_type,),  # noqa: E501
+            'closed_at': (datetime, none_type,),  # noqa: E501
+            'approved_at': (datetime, none_type,),  # noqa: E501
             'outbound_label_url': (str, none_type,),  # noqa: E501
             'claimed_at': (datetime, none_type,),  # noqa: E501
             'ship_from': ({str: (bool, date, datetime, dict, float, int, list, str, none_type)}, none_type,),  # noqa: E501
@@ -144,14 +144,14 @@ class RentalResponseData(ModelNormal):
 
 
     attribute_map = {
+        'status': 'status',  # noqa: E501
         'id': 'id',  # noqa: E501
         'created_at': 'createdAt',  # noqa: E501
-        'status': 'status',  # noqa: E501
         'days': 'days',  # noqa: E501
         'platform_listing_id': 'platformListingId',  # noqa: E501
-        'shipping_cents': 'shippingCents',  # noqa: E501
         'seller_user_id': 'sellerUserId',  # noqa: E501
         'crossly_fee_cents': 'crosslyFeeCents',  # noqa: E501
+        'shipping_cents': 'shippingCents',  # noqa: E501
         'terms': 'terms',  # noqa: E501
         'deposit_cents': 'depositCents',  # noqa: E501
         'fulfilment': 'fulfilment',  # noqa: E501
@@ -181,12 +181,12 @@ class RentalResponseData(ModelNormal):
         'delivered_at': 'deliveredAt',  # noqa: E501
         'cancelled_at': 'cancelledAt',  # noqa: E501
         'order_id': 'orderId',  # noqa: E501
-        'approved_at': 'approvedAt',  # noqa: E501
-        'closed_at': 'closedAt',  # noqa: E501
         'inspected_at': 'inspectedAt',  # noqa: E501
         'return_label_url': 'returnLabelUrl',  # noqa: E501
         'stripe_payment_intent_id': 'stripePaymentIntentId',  # noqa: E501
         'payout_account_id': 'payoutAccountId',  # noqa: E501
+        'closed_at': 'closedAt',  # noqa: E501
+        'approved_at': 'approvedAt',  # noqa: E501
         'outbound_label_url': 'outboundLabelUrl',  # noqa: E501
         'claimed_at': 'claimedAt',  # noqa: E501
         'ship_from': 'shipFrom',  # noqa: E501
@@ -209,18 +209,18 @@ class RentalResponseData(ModelNormal):
 
     @classmethod
     @convert_js_args_to_python_args
-    def _from_openapi_data(cls, id, created_at, status, days, platform_listing_id, shipping_cents, seller_user_id, crossly_fee_cents, terms, deposit_cents, fulfilment, ship_to, renter_user_id, start_date, end_date, rent_cents, claim_cents, claim_photos, claim_disputed, deposit_refunded_cents, condition_photos_out, condition_photos_in, unit_index, charges, damage_waiver, cleaning_fee_cents, damage_waiver_cents, late_fee_cents, rent_refunded_cents, payout_timing, condition_photos_return, inspection, *args, **kwargs):  # noqa: E501
+    def _from_openapi_data(cls, status, id, created_at, days, platform_listing_id, seller_user_id, crossly_fee_cents, shipping_cents, terms, deposit_cents, fulfilment, ship_to, renter_user_id, start_date, end_date, rent_cents, claim_cents, claim_photos, claim_disputed, deposit_refunded_cents, condition_photos_out, condition_photos_in, unit_index, charges, damage_waiver, cleaning_fee_cents, damage_waiver_cents, late_fee_cents, rent_refunded_cents, payout_timing, condition_photos_return, inspection, *args, **kwargs):  # noqa: E501
         """RentalResponseData - a model defined in OpenAPI
 
         Args:
+            status (str):
             id (str):
             created_at (datetime):
-            status (str):
             days (float):
             platform_listing_id (str):
-            shipping_cents (float):
             seller_user_id (str):
             crossly_fee_cents (float):
+            shipping_cents (float):
             terms ({str: (bool, date, datetime, dict, float, int, list, str, none_type)}):
             deposit_cents (float):
             fulfilment (str):
@@ -282,12 +282,12 @@ class RentalResponseData(ModelNormal):
             delivered_at (datetime, none_type): [optional]  # noqa: E501
             cancelled_at (datetime, none_type): [optional]  # noqa: E501
             order_id (str, none_type): [optional]  # noqa: E501
-            approved_at (datetime, none_type): [optional]  # noqa: E501
-            closed_at (datetime, none_type): [optional]  # noqa: E501
             inspected_at (datetime, none_type): [optional]  # noqa: E501
             return_label_url (str, none_type): [optional]  # noqa: E501
             stripe_payment_intent_id (str, none_type): [optional]  # noqa: E501
             payout_account_id (str, none_type): [optional]  # noqa: E501
+            closed_at (datetime, none_type): [optional]  # noqa: E501
+            approved_at (datetime, none_type): [optional]  # noqa: E501
             outbound_label_url (str, none_type): [optional]  # noqa: E501
             claimed_at (datetime, none_type): [optional]  # noqa: E501
             ship_from ({str: (bool, date, datetime, dict, float, int, list, str, none_type)}, none_type): [optional]  # noqa: E501
@@ -328,14 +328,14 @@ class RentalResponseData(ModelNormal):
         self._configuration = _configuration
         self._visited_composed_classes = _visited_composed_classes + (self.__class__,)
 
+        self.status = status
         self.id = id
         self.created_at = created_at
-        self.status = status
         self.days = days
         self.platform_listing_id = platform_listing_id
-        self.shipping_cents = shipping_cents
         self.seller_user_id = seller_user_id
         self.crossly_fee_cents = crossly_fee_cents
+        self.shipping_cents = shipping_cents
         self.terms = terms
         self.deposit_cents = deposit_cents
         self.fulfilment = fulfilment
@@ -380,18 +380,18 @@ class RentalResponseData(ModelNormal):
     ])
 
     @convert_js_args_to_python_args
-    def __init__(self, id, created_at, status, days, platform_listing_id, shipping_cents, seller_user_id, crossly_fee_cents, terms, deposit_cents, fulfilment, ship_to, renter_user_id, start_date, end_date, rent_cents, claim_cents, claim_photos, claim_disputed, deposit_refunded_cents, condition_photos_out, condition_photos_in, unit_index, charges, damage_waiver, cleaning_fee_cents, damage_waiver_cents, late_fee_cents, rent_refunded_cents, payout_timing, condition_photos_return, inspection, *args, **kwargs):  # noqa: E501
+    def __init__(self, status, id, created_at, days, platform_listing_id, seller_user_id, crossly_fee_cents, shipping_cents, terms, deposit_cents, fulfilment, ship_to, renter_user_id, start_date, end_date, rent_cents, claim_cents, claim_photos, claim_disputed, deposit_refunded_cents, condition_photos_out, condition_photos_in, unit_index, charges, damage_waiver, cleaning_fee_cents, damage_waiver_cents, late_fee_cents, rent_refunded_cents, payout_timing, condition_photos_return, inspection, *args, **kwargs):  # noqa: E501
         """RentalResponseData - a model defined in OpenAPI
 
         Args:
+            status (str):
             id (str):
             created_at (datetime):
-            status (str):
             days (float):
             platform_listing_id (str):
-            shipping_cents (float):
             seller_user_id (str):
             crossly_fee_cents (float):
+            shipping_cents (float):
             terms ({str: (bool, date, datetime, dict, float, int, list, str, none_type)}):
             deposit_cents (float):
             fulfilment (str):
@@ -453,12 +453,12 @@ class RentalResponseData(ModelNormal):
             delivered_at (datetime, none_type): [optional]  # noqa: E501
             cancelled_at (datetime, none_type): [optional]  # noqa: E501
             order_id (str, none_type): [optional]  # noqa: E501
-            approved_at (datetime, none_type): [optional]  # noqa: E501
-            closed_at (datetime, none_type): [optional]  # noqa: E501
             inspected_at (datetime, none_type): [optional]  # noqa: E501
             return_label_url (str, none_type): [optional]  # noqa: E501
             stripe_payment_intent_id (str, none_type): [optional]  # noqa: E501
             payout_account_id (str, none_type): [optional]  # noqa: E501
+            closed_at (datetime, none_type): [optional]  # noqa: E501
+            approved_at (datetime, none_type): [optional]  # noqa: E501
             outbound_label_url (str, none_type): [optional]  # noqa: E501
             claimed_at (datetime, none_type): [optional]  # noqa: E501
             ship_from ({str: (bool, date, datetime, dict, float, int, list, str, none_type)}, none_type): [optional]  # noqa: E501
@@ -497,14 +497,14 @@ class RentalResponseData(ModelNormal):
         self._configuration = _configuration
         self._visited_composed_classes = _visited_composed_classes + (self.__class__,)
 
+        self.status = status
         self.id = id
         self.created_at = created_at
-        self.status = status
         self.days = days
         self.platform_listing_id = platform_listing_id
-        self.shipping_cents = shipping_cents
         self.seller_user_id = seller_user_id
         self.crossly_fee_cents = crossly_fee_cents
+        self.shipping_cents = shipping_cents
         self.terms = terms
         self.deposit_cents = deposit_cents
         self.fulfilment = fulfilment

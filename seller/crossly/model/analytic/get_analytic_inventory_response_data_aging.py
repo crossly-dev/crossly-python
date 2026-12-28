@@ -63,8 +63,8 @@ class GetAnalyticInventoryResponseDataAging(ModelNormal):
     allowed_values = {
         ('size_by',): {
             'valueOption': "value",
-            'units': "units",
             'cost': "cost",
+            'units': "units",
         },
     }
 
